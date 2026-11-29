@@ -4,7 +4,7 @@ import type { Detail } from "@/lib/types/grammar.types";
 export const WHB_DETAIL: Detail = {
   label: "WAS · HAVE · BEEN",
   title: "Tanya dulu: titik acuannya kapan?",
-  idea: 'Bahasa Indonesia memakai kata kerja yang sama lalu menambah keterangan: "tadi", "sudah", "sejak", "pernah". Bahasa Inggris mengganti bentuk kata kerjanya sesuai hubungan kejadian dengan titik acuan. Selesai di masa lampau → was. Dimulai dulu dan masih terasa sampai sekarang → have been. Sudah terjadi sebelum kejadian lampau lain → had been. Kata have sendiri punya dua tugas: arti "punya", dan kata bantu untuk bentuk "sudah" (have + V3).',
+  idea: 'Bahasa Indonesia memakai kata kerja yang sama lalu menambah "tadi", "sudah", "sejak", "pernah". Bahasa Inggris mengganti bentuk kata kerjanya, tergantung kejadiannya sudah selesai atau masih terasa sampai sekarang.',
   steps: [
     {
       t: "Was / were → keadaan yang sudah selesai di masa lampau",
@@ -17,7 +17,7 @@ export const WHB_DETAIL: Detail = {
     },
     {
       t: 'Have / has → arti "punya" (kata kerja biasa)',
-      b: 'Have untuk I, you, we, they. Has untuk he, she, it. Sebagai "punya", have adalah kata kerja biasa, jadi negatif dan tanyanya memakai do / does: I don\'t have, Does she have …? Have juga dipakai untuk makan dan minum (have lunch) serta keluhan badan (have a headache).',
+      b: 'Have untuk I, you, we, they. Has untuk he, she, it. Sebagai "punya", have adalah kata kerja biasa, jadi negatif dan tanyanya memakai do / does: I don\'t have, Does she have …?',
       ex: [
         ["I have two kids.", "Aku punya dua anak."],
         ["She doesn't have a car.", "Dia (pr) tidak punya mobil."],
@@ -54,57 +54,6 @@ export const WHB_DETAIL: Detail = {
         ["Have you ever been to Japan?", "Kamu pernah ke Jepang?"],
       ],
     },
-    {
-      t: "Have / has been + -ing → kegiatan yang sudah lama dan masih berlangsung",
-      b: "Kalau yang dibicarakan kegiatan (bukan keadaan) dan kamu ingin menekankan lamanya, pakai have been + kata kerja -ing (present perfect continuous). Penanda: for, since, all day, lately, How long …? Biasanya kegiatannya masih berjalan, atau baru saja berhenti dan bekasnya masih terlihat.",
-      ex: [
-        [
-          "I've been waiting for 20 minutes.",
-          "Aku sudah menunggu 20 menit (dan masih menunggu).",
-        ],
-        [
-          "How long have you been learning English?",
-          "Sudah berapa lama kamu belajar bahasa Inggris?",
-        ],
-        ["It's been raining all day.", "Hujan terus seharian."],
-      ],
-    },
-    {
-      t: 'Had + V3 / had been → "sudah" sebelum kejadian lampau lain (past perfect)',
-      b: "Bayangkan kamu sedang bercerita tentang masa lalu, lalu mundur satu langkah lagi. Had + V3 dipakai untuk kejadian yang terjadi lebih dulu sebelum titik lampau itu. Had been = keadaan yang sudah berlangsung sampai titik lampau itu. Had sama untuk semua subjek. Tanpa had, urutannya bisa berubah arti.",
-      ex: [
-        [
-          "When I arrived, the meeting had already started.",
-          "Waktu aku datang, rapatnya sudah mulai.",
-        ],
-        [
-          "He had been sick for a week before he saw a doctor.",
-          "Dia (lk) sudah sakit seminggu sebelum ke dokter.",
-        ],
-        [
-          "I had never been on a plane before 2015.",
-          "Sebelum 2015 aku belum pernah naik pesawat.",
-        ],
-      ],
-    },
-    {
-      t: "Had been + -ing → kegiatan yang sudah lama berlangsung sampai titik lampau",
-      b: "Versi -ing dari had been (past perfect continuous). Dipakai saat bercerita untuk menjelaskan kegiatan yang sudah berjalan lama ketika sesuatu terjadi, sering untuk menjelaskan sebab (kenapa capek, kenapa basah). Bandingkan dengan have been + -ing: titik acuannya sekarang, sedangkan had been + -ing titik acuannya di masa lampau.",
-      ex: [
-        [
-          "I had been waiting for an hour when the bus finally came.",
-          "Aku sudah menunggu sejam waktu busnya akhirnya datang.",
-        ],
-        [
-          "They had been driving all night, so they were exhausted.",
-          "Mereka sudah menyetir semalaman, jadi mereka kelelahan.",
-        ],
-        [
-          "Her eyes were red. She had been crying.",
-          "Matanya merah. Dia (pr) habis menangis.",
-        ],
-      ],
-    },
   ],
   traps: [
     [
@@ -128,23 +77,13 @@ export const WHB_DETAIL: Detail = {
       "have = punya → negatif pakai do",
     ],
     [
-      "She was been sick.",
-      "She was sick. / She has been sick.",
-      "was dan been tidak dipakai berdua",
-    ],
-    [
-      "When I arrived, the meeting already started.",
-      "When I arrived, the meeting had already started.",
-      "terjadi sebelum titik lampau lain → had + V3",
-    ],
-    [
       "I've been waiting since two hours.",
       "I've been waiting for two hours.",
       "lamanya → for · titik mulainya → since",
     ],
   ],
   summary:
-    "Selesai di masa lampau → was. Dari dulu sampai sekarang → have been. Sebelum kejadian lampau lain → had been. Tambah -ing kalau yang ditekankan lamanya kegiatan.",
+    'Selesai di masa lampau → was. Dari dulu sampai sekarang → have been. "Sudah", hasilnya terasa sekarang → have + V3.',
   drill: [
     [
       "Aku sakit kemarin.",
@@ -193,6 +132,74 @@ export const WHB_DETAIL: Detail = {
       "kegiatan lama sampai titik lampau → had been + -ing",
     ],
   ],
+  advanced: {
+    title: "had + V3, had been, dan bentuk -ing",
+    steps: [
+      {
+        t: "Have / has been + -ing → kegiatan yang sudah lama dan masih berlangsung",
+        b: "Kalau yang dibicarakan kegiatan (bukan keadaan) dan kamu ingin menekankan lamanya, pakai have been + kata kerja -ing (present perfect continuous). Penanda: for, since, all day, lately, How long …? Biasanya kegiatannya masih berjalan, atau baru saja berhenti dan bekasnya masih terlihat.",
+        ex: [
+          [
+            "I've been waiting for 20 minutes.",
+            "Aku sudah menunggu 20 menit (dan masih menunggu).",
+          ],
+          [
+            "How long have you been learning English?",
+            "Sudah berapa lama kamu belajar bahasa Inggris?",
+          ],
+          ["It's been raining all day.", "Hujan terus seharian."],
+        ],
+      },
+      {
+        t: 'Had + V3 / had been → "sudah" sebelum kejadian lampau lain (past perfect)',
+        b: "Bayangkan kamu sedang bercerita tentang masa lalu, lalu mundur satu langkah lagi. Had + V3 dipakai untuk kejadian yang terjadi lebih dulu sebelum titik lampau itu. Had been = keadaan yang sudah berlangsung sampai titik lampau itu. Had sama untuk semua subjek. Tanpa had, urutannya bisa berubah arti.",
+        ex: [
+          [
+            "When I arrived, the meeting had already started.",
+            "Waktu aku datang, rapatnya sudah mulai.",
+          ],
+          [
+            "He had been sick for a week before he saw a doctor.",
+            "Dia (lk) sudah sakit seminggu sebelum ke dokter.",
+          ],
+          [
+            "I had never been on a plane before 2015.",
+            "Sebelum 2015 aku belum pernah naik pesawat.",
+          ],
+        ],
+      },
+      {
+        t: "Had been + -ing → kegiatan yang sudah lama berlangsung sampai titik lampau",
+        b: "Versi -ing dari had been (past perfect continuous). Dipakai saat bercerita untuk menjelaskan kegiatan yang sudah berjalan lama ketika sesuatu terjadi, sering untuk menjelaskan sebab (kenapa capek, kenapa basah). Bandingkan dengan have been + -ing: titik acuannya sekarang, sedangkan had been + -ing titik acuannya di masa lampau.",
+        ex: [
+          [
+            "I had been waiting for an hour when the bus finally came.",
+            "Aku sudah menunggu sejam waktu busnya akhirnya datang.",
+          ],
+          [
+            "They had been driving all night, so they were exhausted.",
+            "Mereka sudah menyetir semalaman, jadi mereka kelelahan.",
+          ],
+          [
+            "Her eyes were red. She had been crying.",
+            "Matanya merah. Dia (pr) habis menangis.",
+          ],
+        ],
+      },
+    ],
+    traps: [
+      [
+        "She was been sick.",
+        "She was sick. / She has been sick.",
+        "was dan been tidak dipakai berdua",
+      ],
+      [
+        "When I arrived, the meeting already started.",
+        "When I arrived, the meeting had already started.",
+        "terjadi sebelum titik lampau lain → had + V3",
+      ],
+    ],
+  },
 };
 
 // Garis waktu. Posisi dalam persen sepanjang sumbu: 0 = dulu sekali, PAST = titik lampau, 100 = sekarang.
@@ -217,55 +224,47 @@ export const WHB_TIMELINE: [string, string, number, number, boolean, string][] =
       "mulai dulu, masih sampai sekarang",
     ],
     [
-      "have been + -ing",
-      "I've been waiting for 20 minutes.",
-      82,
+      "have + V3",
+      "I've finished the report.",
+      94,
       100,
       true,
-      "kegiatan, masih berjalan",
-    ],
-    [
-      "had + V3",
-      "The meeting had started.",
-      30,
-      34,
-      false,
-      "terjadi lebih dulu dari titik lampau",
-    ],
-    [
-      "had been",
-      "He had been sick for a week.",
-      18,
-      55,
-      false,
-      "keadaan sampai titik lampau",
-    ],
-    [
-      "had been + -ing",
-      "I had been waiting for an hour.",
-      30,
-      55,
-      false,
-      "kegiatan sampai titik lampau",
+      "sudah, hasilnya terasa sekarang",
     ],
   ];
-
-// Satu kalimat lintas bentuk; <b> menandai bagian yang berubah. [kalimat, bentuk]
-export const WHB_ROWS: [string, string][] = [
-  ["She <b>is</b> sick today.", "Present simple (be)"],
-  ["She <b>was</b> sick yesterday.", "Past simple (be)"],
-  ["She <b>has been</b> sick since Monday.", "Present perfect (be)"],
+// The upper-level forms, shown in "Lanjutan".
+export const WHB_TIMELINE_ADV: typeof WHB_TIMELINE = [
   [
-    "She <b>had been</b> sick for a week before she saw a doctor.",
-    "Past perfect (be)",
+    "have been + -ing",
+    "I've been waiting for 20 minutes.",
+    82,
+    100,
+    true,
+    "kegiatan, masih berjalan",
   ],
   [
-    "She <b>has been working</b> here since 2020.",
-    "Present perfect continuous",
+    "had + V3",
+    "The meeting had started.",
+    30,
+    34,
+    false,
+    "terjadi lebih dulu dari titik lampau",
   ],
   [
-    "She <b>had been working</b> there for five years when the company closed.",
-    "Past perfect continuous",
+    "had been",
+    "He had been sick for a week.",
+    18,
+    55,
+    false,
+    "keadaan sampai titik lampau",
+  ],
+  [
+    "had been + -ing",
+    "I had been waiting for an hour.",
+    30,
+    55,
+    false,
+    "kegiatan sampai titik lampau",
   ],
 ];
 
@@ -291,6 +290,8 @@ export const WHB_PAIRS: [string, string, string, string][] = [
     "I've been here for two years.",
     "sudah dua tahun, dan masih di sini",
   ],
+];
+export const WHB_PAIRS_ADV: typeof WHB_PAIRS = [
   [
     "When I arrived, she left.",
     "dia pergi setelah aku datang",

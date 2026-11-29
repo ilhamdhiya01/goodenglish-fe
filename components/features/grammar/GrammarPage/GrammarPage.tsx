@@ -16,7 +16,11 @@ import ThisItGuide from "@/components/features/grammar/ThisItGuide/ThisItGuide";
 import ListItem from "@/components/shared/patterns/list-item";
 import FieldLabel from "@/components/ui/field-label";
 import Select from "@/components/ui/select";
-import { GRAMMAR_SUBS, type GrammarSub } from "@/lib/types/grammar.types";
+import {
+  GRAMMAR_GROUPS,
+  GRAMMAR_SUBS,
+  type GrammarSub,
+} from "@/lib/types/grammar.types";
 
 const SUB: Record<GrammarSub, React.ComponentType> = {
   istilah: Glossary,
@@ -49,10 +53,16 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
             aria-label={`Bagian: ${current?.label ?? ""}`}
             onChange={(e) => router.push("/grammar/" + e.target.value)}
           >
-            {GRAMMAR_SUBS.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
+            {GRAMMAR_GROUPS.map((g) => (
+              <optgroup key={g} label={g}>
+                {GRAMMAR_SUBS.filter((x) => x.group === g).map(
+                  ({ id, label }) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ),
+                )}
+              </optgroup>
             ))}
           </Select>
         </FieldLabel>
@@ -60,10 +70,23 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
           aria-label="Bagian panduan grammar"
           className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 md:sticky md:top-[calc(var(--shell-top)+24px)] md:flex"
         >
-          {GRAMMAR_SUBS.map(({ id, label }) => (
-            <ListItem key={id} href={"/grammar/" + id} active={id === sub}>
-              {label}
-            </ListItem>
+          {GRAMMAR_GROUPS.map((g) => (
+            <React.Fragment key={g}>
+              <span className="px-3 pt-2.5 pb-1 text-[11.5px] font-black tracking-[0.08em] text-ink-3 uppercase first:pt-1">
+                {g}
+              </span>
+              {GRAMMAR_SUBS.filter((x) => x.group === g).map(
+                ({ id, label }) => (
+                  <ListItem
+                    key={id}
+                    href={"/grammar/" + id}
+                    active={id === sub}
+                  >
+                    {label}
+                  </ListItem>
+                ),
+              )}
+            </React.Fragment>
           ))}
         </nav>
         <div className="flex min-w-0 flex-col gap-5">

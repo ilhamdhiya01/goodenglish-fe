@@ -4,7 +4,7 @@ import type { Detail } from "@/lib/types/grammar.types";
 export const THIT_DETAIL: Detail = {
   label: "THIS · IT",
   title: "Tunjuk dulu pakai this, bicarakan lagi pakai it",
-  idea: 'Bahasa Indonesia memakai "ini" dan "itu" untuk hampir semuanya, bahkan sering tanpa subjek sama sekali ("Panas, ya."). Bahasa Inggris membedakan fungsinya. This is dipakai saat menunjuk atau memperkenalkan sesuatu untuk pertama kali. Setelah itu, benda yang sama dibicarakan dengan it. It juga wajib dipakai sebagai subjek "kosong" untuk cuaca, waktu, dan jarak, karena kalimat lengkap bahasa Inggris (selain kalimat perintah) wajib punya subjek.',
+  idea: 'Bahasa Indonesia memakai "ini" dan "itu" untuk hampir semuanya, bahkan sering tanpa subjek ("Panas, ya."). Bahasa Inggris membedakan fungsinya, dan kalimatnya wajib punya subjek.',
   steps: [
     {
       t: "This is → menunjuk atau memperkenalkan untuk pertama kali",

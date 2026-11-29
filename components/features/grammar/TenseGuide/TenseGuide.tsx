@@ -7,8 +7,6 @@ import BankPractice from "@/components/features/grammar/BankPractice/BankPractic
 import GrammarDetail from "@/components/features/grammar/GrammarDetail/GrammarDetail";
 import Rich from "@/components/shared/rich";
 import Card from "@/components/ui/card";
-import Lead from "@/components/ui/lead";
-import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import {
@@ -27,6 +25,13 @@ const COL =
   "minmax(140px,1fr) minmax(180px,1.4fr) minmax(200px,1.6fr) minmax(200px,1.6fr)";
 
 // Sub-tab "Memilih tense": 3 pertanyaan → detail → tabel semua tense level ini.
+// The tab opens with the three questions; the time markers are its steps.
+const TENSE = {
+  ...DETAIL.tense,
+  title: "Memilih tense dalam 3 pertanyaan",
+  idea: "Saat mau bicara, jangan pikirkan nama tense. Tanya diri sendiri tiga hal ini, lalu cek penanda waktunya.",
+};
+
 const TenseGuide = React.memo(() => {
   const { level, data } = useShellData();
   const [showAll, setShowAll] = useState(false);
@@ -63,31 +68,28 @@ const TenseGuide = React.memo(() => {
 
   return (
     <>
-      <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading>Memilih tense dalam 3 pertanyaan</PageHeading>
-        <Lead>
-          Saat mau bicara, jangan pikirkan nama tense. Tanya diri sendiri tiga
-          hal ini, lalu pakai polanya.
-        </Lead>
-      </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
-        {tips.map(([h, b]) => (
-          <Card key={h} pad="lg" className="gap-2">
-            <span className="text-[15px] leading-[22px] font-extrabold text-accent-edge">
-              {h}
-            </span>
-            <span className="text-[15px] leading-[22px] text-ink">
-              <Rich text={b} boldClassName="font-extrabold" />
-            </span>
-          </Card>
-        ))}
-      </div>
-
-      <GrammarDetail d={DETAIL.tense} />
+      <GrammarDetail
+        d={TENSE}
+        practice
+        reference={
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
+            {tips.map(([h, b]) => (
+              <Card key={h} pad="lg" className="gap-2">
+                <span className="text-[15px] leading-[22px] font-extrabold text-accent-edge">
+                  {h}
+                </span>
+                <span className="text-[15px] leading-[22px] text-ink">
+                  <Rich text={b} boldClassName="font-extrabold" />
+                </span>
+              </Card>
+            ))}
+          </div>
+        }
+      />
 
       <Card tone="ink" className="gap-2">
         <SectionLabel tone="green">
-          CUKUP {core.length} TENSE INI UNTUK ±90% PERCAKAPAN
+          {core.length} TENSE INI DULU · PALING SERING DIPAKAI SAAT NGOBROL
         </SectionLabel>
         <span className="text-[15px] leading-[22px] text-pretty text-ink">
           Kuasai yang ditandai hijau di tabel sampai otomatis:{" "}

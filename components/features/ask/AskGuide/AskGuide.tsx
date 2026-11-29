@@ -309,11 +309,11 @@ const AskGuide = React.memo(() => {
       <Card>
         <div className="flex flex-col gap-1">
           <span className="text-[17px] leading-[22px] font-extrabold text-ink">
-            Bertanya balik ke examiner / lawan bicara
+            Minta diulang atau diperjelas
           </span>
           <span className="text-[13px] font-semibold text-ink-2">
-            Di speaking kamu lebih banyak menjawab, tapi ini boleh dan berguna.
-            Memakai Rumus 4 dengan benar juga menunjukkan grammatical range.
+            Kalau belum menangkap maksud lawan bicara, tanya balik dengan sopan
+            (Rumus 4). Ini wajar dan lebih baik daripada menebak.
           </span>
         </div>
         {D.examiner.map(([en, id]: string[], i: number) => (

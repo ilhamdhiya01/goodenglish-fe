@@ -52,11 +52,10 @@ const Numbers = React.memo(() => {
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex max-w-[760px] flex-col gap-1">
-        <SectionLabel>NUMBERS</SectionLabel>
+        <SectionLabel>DUA JENIS ANGKA</SectionLabel>
         <span className="text-[15px] leading-[22px] font-semibold text-pretty text-ink-2">
-          Ketika berbicara tentang angka dalam bahasa Inggris, ada dua jenis
-          utama yang perlu kamu pahami: <b>Cardinal Numbers</b> dan{" "}
-          <b>Ordinal Numbers</b>. Apa bedanya?
+          <b>Cardinal</b> untuk menghitung (berapa banyak), <b>ordinal</b> untuk
+          urutan (yang keberapa).
         </span>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">

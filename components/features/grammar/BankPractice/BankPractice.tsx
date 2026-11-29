@@ -61,7 +61,7 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
   const meta = sets.find((s) => s[0] === set) || sets[0];
 
   return (
-    <Card pad="lg" className="gap-4">
+    <Card id="latihan-soal" pad="lg" className="scroll-mt-28 gap-4">
       <div className="flex flex-col gap-1">
         <SectionLabel tone="green">
           LATIHAN SOAL · {sets.length} SET

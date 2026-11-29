@@ -8,7 +8,7 @@ export const PREP_DETAIL: Detail = {
   steps: [
     {
       t: "Waktu: in → on → at",
-      b: "In untuk rentang panjang: bulan, tahun, musim, abad, bagian hari. On untuk hari dan tanggal. At untuk jam dan momen tertentu (noon, night, the weekend versi UK).",
+      b: "In untuk rentang panjang: bulan, tahun, musim, abad, bagian hari. On untuk hari dan tanggal. At untuk jam dan momen tertentu (noon, night).",
       ex: [
         ["I was born in 1998, in March.", "Aku lahir tahun 1998, bulan Maret."],
         [
@@ -94,9 +94,9 @@ export const PREP_DETAIL: Detail = {
 export const PREP_TABLE: [string, string, string, string][] = [
   [
     "Waktu",
-    "March · 2024 · summer · the morning · the 1990s",
-    "Monday · May 5th · my birthday · Christmas Day",
-    "7 o'clock · noon · night · the moment · Christmas",
+    "March · 2024 · summer · the morning",
+    "Monday · May 5th · my birthday",
+    "7 o'clock · noon · night · the moment",
   ],
   [
     "Tempat",
@@ -132,11 +132,4 @@ export const PREP_PAIRS: [string, string, string, string][] = [
     "at the end (of)",
     "di bagian akhir (titik)",
   ],
-  [
-    "in the corner",
-    "di pojok dalam ruangan",
-    "on / at the corner",
-    "di pojok jalan / persimpangan",
-  ],
-  ["at the weekend", "akhir pekan (UK)", "on the weekend", "akhir pekan (AS)"],
 ];

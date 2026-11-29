@@ -4,12 +4,11 @@ import GrammarDetail from "@/components/features/grammar/GrammarDetail/GrammarDe
 import Numbers from "@/components/features/grammar/Numbers/Numbers";
 import { DETAIL } from "@/const/grammar.constant";
 
-// Sub-tab "Angka": cardinal/ordinal dulu, lalu detail cara mengucapkan angka.
+// Sub-tab "Angka": cardinal vs ordinal to look up, then how numbers are read.
 const NumGuide = React.memo(() => {
   return (
     <>
-      <Numbers />
-      <GrammarDetail d={DETAIL.num} />
+      <GrammarDetail d={DETAIL.num} reference={<Numbers />} />
     </>
   );
 });

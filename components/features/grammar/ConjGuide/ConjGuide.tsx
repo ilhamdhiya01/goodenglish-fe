@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import React from "react";
+import React, { useState } from "react";
 
 import BankPractice from "@/components/features/grammar/BankPractice/BankPractice";
 import DrillGrid from "@/components/features/grammar/DrillGrid/DrillGrid";
@@ -10,6 +10,7 @@ import Lead from "@/components/ui/lead";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
+import TextButton from "@/components/ui/text-button";
 import {
   CONJ,
   CONJ_DRILL,
@@ -29,13 +30,51 @@ const It = ({ t }: { t: string }) => (
 // The "✗" after a wrong pattern: same glyph, in the "wrong" red.
 const X = () => <span className="font-black text-bad">✗</span>;
 
+// Typed as "cj" in the vocabulary, but they don't join two ideas (tags,
+// adverbs of time or opinion, fixed openers), so they stay out of this tab.
+// A group shows the ones to master first plus the next few; the rest open
+// on demand.
+const SHOWN = 3;
+const shownOf = <T extends { core: boolean }>(
+  items: T[],
+  all: boolean,
+): T[] => {
+  const sorted = [
+    ...items.filter((x) => x.core),
+    ...items.filter((x) => !x.core),
+  ];
+  return all
+    ? sorted
+    : sorted.slice(0, Math.max(SHOWN, items.filter((x) => x.core).length));
+};
+
+const NOT_LINKING = new Set([
+  "isn't it",
+  "right?",
+  "already",
+  "yet",
+  "maybe",
+  "seldom",
+  "lately",
+  "recently",
+  "so far",
+  "apparently",
+  "admittedly",
+  "arguably",
+  "what matters is",
+  "the thing is",
+]);
+
 // Sub-tab "Kata sambung": kelompok fungsi + pasangan arti-sama-pola-beda + latihan.
 const ConjGuide = React.memo(() => {
   const { level, all } = useShellData();
+  // Groups whose full list is open (by name).
+  const [more, setMore] = useState<Record<string, boolean>>({});
 
   const cjMap: Record<string, Item> = {};
   all.forEach(({ it }) => {
-    if (it[0] === "cj" && !cjMap[it[1]]) cjMap[it[1]] = it;
+    if (it[0] === "cj" && !cjMap[it[1]] && !NOT_LINKING.has(it[1]))
+      cjMap[it[1]] = it;
   });
   const groupsDef = level === "pre" ? CONJ : CONJ_L[level] || [];
   const coreMap = level === "pre" ? CORE : CORE_L[level] || {};
@@ -76,99 +115,6 @@ const ConjGuide = React.memo(() => {
           kelompok dulu (yang ditandai), baru tambah variasi.
         </Lead>
       </div>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
-        {groups.map((g) => (
-          <Card key={g.name}>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-lg leading-6 font-extrabold text-ink">
-                {g.name}
-              </span>
-              <span className="text-[13px] font-semibold text-ink-2">
-                {g.desc}
-              </span>
-            </div>
-            {!!CONJ_JOIN[g.name] && (
-              <div className="flex flex-col gap-1.5 rounded-lg border-2 border-line bg-sunken px-3.5 py-3">
-                <SectionLabel tone="green">DUA KALIMAT → SATU</SectionLabel>
-                <span className="text-[13.5px] font-semibold text-ink-2">
-                  {CONJ_JOIN[g.name][0]}{" "}
-                  <span className="font-extrabold text-ink-3">+</span>{" "}
-                  {CONJ_JOIN[g.name][1]}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="text-[15px] leading-[22px] font-bold text-ink">
-                    {CONJ_JOIN[g.name][2]}
-                  </span>
-                  <SpeakButton
-                    size={28}
-                    icon={13}
-                    text={CONJ_JOIN[g.name][2].split(" / ")[0]}
-                  />
-                </div>
-                <span className="text-[13px] text-ink-2">
-                  {CONJ_JOIN[g.name][3]}
-                </span>
-              </div>
-            )}
-            {g.items.map((c) => (
-              <div
-                key={c.en}
-                className="flex flex-col gap-1 border-t-2 border-dashed border-line pt-2.5"
-              >
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <span
-                    className={classNames(
-                      "text-base font-extrabold",
-                      c.core ? "text-accent-edge" : "text-ink",
-                    )}
-                  >
-                    {c.en}
-                  </span>
-                  <span className="text-[13px] text-ink-2">{c.id}</span>
-                  {c.core && (
-                    <span className="rounded-[7px] bg-accent-tint px-1.5 py-px text-[11px] font-extrabold tracking-[0.06em] text-accent-edge">
-                      KUASAI DULU
-                    </span>
-                  )}
-                </div>
-                <span className="text-[15px] leading-[22px] font-bold text-ink">
-                  {c.ex}
-                </span>
-              </div>
-            ))}
-          </Card>
-        ))}
-      </div>
-
-      <Card className="max-w-[760px] gap-2">
-        <SectionLabel>KESALAHAN YANG SERING TERJADI</SectionLabel>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>Although … but</b> <X /> → pakai salah satu saja:{" "}
-          <It t="Although it's late, I'll come." />
-        </span>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>Even though … but</b> <X /> → sama:{" "}
-          <It t="Even though he is rich, he is not happy." />
-        </span>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>Because … so</b> <X /> → pakai salah satu:{" "}
-          <It t="I'm tired, so I'm going home." />
-        </span>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>Despite + kalimat</b> <X /> → despite diikuti kata benda / -ing:{" "}
-          <It t="Despite being tired, she kept working." /> (bukan despite she
-          was tired)
-        </span>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>However</b> di tengah kalimat tanpa tanda baca <X /> → taruh di
-          awal kalimat baru: <It t="It's cheap. However, it's slow." />
-        </span>
-        <span className="text-sm leading-[22px] text-ink">
-          <b>If … will</b> di bagian if <X /> →{" "}
-          <It t="If it rains, we'll stay home." /> (bukan if it will rain)
-        </span>
-      </Card>
 
       {level !== "beginner" && (
         <Card pad="lg" className="gap-3">
@@ -213,6 +159,110 @@ const ConjGuide = React.memo(() => {
           </div>
         </Card>
       )}
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
+        {groups.map((g) => (
+          <Card key={g.name}>
+            <div className="flex flex-col gap-0.5">
+              <span className="text-lg leading-6 font-extrabold text-ink">
+                {g.name}
+              </span>
+              <span className="text-[13px] font-semibold text-ink-2">
+                {g.desc}
+              </span>
+            </div>
+            {!!CONJ_JOIN[g.name] && (
+              <div className="flex flex-col gap-1.5 rounded-lg border-2 border-line bg-sunken px-3.5 py-3">
+                <SectionLabel tone="green">DUA KALIMAT → SATU</SectionLabel>
+                <span className="text-[13.5px] font-semibold text-ink-2">
+                  {CONJ_JOIN[g.name][0]}{" "}
+                  <span className="font-extrabold text-ink-3">+</span>{" "}
+                  {CONJ_JOIN[g.name][1]}
+                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[15px] leading-[22px] font-bold text-ink">
+                    {CONJ_JOIN[g.name][2]}
+                  </span>
+                  <SpeakButton
+                    size={28}
+                    icon={13}
+                    text={CONJ_JOIN[g.name][2].split(" / ")[0]}
+                  />
+                </div>
+                <span className="text-[13px] text-ink-2">
+                  {CONJ_JOIN[g.name][3]}
+                </span>
+              </div>
+            )}
+            {shownOf(g.items, !!more[g.name]).map((c) => (
+              <div
+                key={c.en}
+                className="flex flex-col gap-1 border-t-2 border-dashed border-line pt-2.5"
+              >
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span
+                    className={classNames(
+                      "text-base font-extrabold",
+                      c.core ? "text-accent-edge" : "text-ink",
+                    )}
+                  >
+                    {c.en}
+                  </span>
+                  <span className="text-[13px] text-ink-2">{c.id}</span>
+                  {c.core && (
+                    <span className="rounded-[7px] bg-accent-tint px-1.5 py-px text-[11px] font-extrabold tracking-[0.06em] text-accent-edge">
+                      KUASAI DULU
+                    </span>
+                  )}
+                </div>
+                <span className="text-[15px] leading-[22px] font-bold text-ink">
+                  {c.ex}
+                </span>
+              </div>
+            ))}
+            {g.items.length > shownOf(g.items, false).length && (
+              <TextButton
+                aria-expanded={!!more[g.name]}
+                onClick={() => setMore((m) => ({ ...m, [g.name]: !m[g.name] }))}
+                className="self-start"
+              >
+                {more[g.name]
+                  ? "Tampilkan lebih sedikit"
+                  : `+${g.items.length - shownOf(g.items, false).length} lainnya`}
+              </TextButton>
+            )}
+          </Card>
+        ))}
+      </div>
+
+      <Card className="max-w-[760px] gap-2">
+        <SectionLabel>KESALAHAN YANG SERING TERJADI</SectionLabel>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>Although … but</b> <X /> → pakai salah satu saja:{" "}
+          <It t="Although it's late, I'll come." />
+        </span>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>Even though … but</b> <X /> → sama:{" "}
+          <It t="Even though he is rich, he is not happy." />
+        </span>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>Because … so</b> <X /> → pakai salah satu:{" "}
+          <It t="I'm tired, so I'm going home." />
+        </span>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>Despite + kalimat</b> <X /> → despite diikuti kata benda / -ing:{" "}
+          <It t="Despite being tired, she kept working." /> (bukan despite she
+          was tired)
+        </span>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>However</b> di tengah kalimat tanpa tanda baca <X /> → taruh di
+          awal kalimat baru: <It t="It's cheap. However, it's slow." />
+        </span>
+        <span className="text-sm leading-[22px] text-ink">
+          <b>If … will</b> di bagian if <X /> →{" "}
+          <It t="If it rains, we'll stay home." /> (bukan if it will rain)
+        </span>
+      </Card>
 
       <Card pad="lg" className="gap-3">
         <DrillGrid

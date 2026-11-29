@@ -101,28 +101,6 @@ export const IRR: [string, string, string][] = [
   ["spend", "spent", "menghabiskan"],
 ];
 
-// Kalimat "I … busy" dalam lima tense. [bentuk be, penanda waktu, nama tense]
-export const BE_ROWS: [string, string, string][] = [
-  ["am", "now", "Present simple"],
-  ["was", "last night", "Past simple"],
-  ["have been", "all week", "Present perfect"],
-  ["will be", "tomorrow", "Future (will)"],
-  ["had been", "all day before she came", "Past perfect"],
-];
-export const BE_DRILL: [string, string][] = [
-  ["Aku sibuk sekarang.", "I am busy now."],
-  ["Aku sibuk tadi malam.", "I was busy last night."],
-  ["Aku sibuk sepanjang minggu ini.", "I have been busy all week."],
-  ["Aku akan sibuk besok.", "I will be busy tomorrow."],
-  ["Aku sibuk belakangan ini.", "I have been busy lately."],
-  [
-    "Aku sudah sibuk seharian sebelum dia (pr) datang.",
-    "I had been busy all day before she came.",
-  ],
-  ["Dia (pr) lelah sejak pagi.", "She has been tired since this morning."],
-  ["Kami lapar tadi siang.", "We were hungry this afternoon."],
-];
-
 // Kalimat "I … eat" dalam enam bentuk; <b> menandai bagian yang berubah. [kalimat, tense]
 export const DO_ROWS: [string, string][] = [
   ["I <b>eat</b> rice every day.", "Present simple (+)"],
@@ -283,23 +261,11 @@ export const PRESENT_EXTRA: (Tense & { exId: string[] })[] = [
     ],
     markers:
       "now, right now, at the moment, today, this week, these days, Look!, Listen!",
-    ex: [
-      "I am studying.",
-      "You are playing.",
-      "He is writing.",
-      "She is writing.",
-      "It is raining.",
-      "We are speaking English.",
-      "They are watching TV.",
-    ],
+    ex: ["I am studying.", "You are playing.", "He is writing."],
     exId: [
       "Saya sedang belajar.",
       "Kamu sedang bermain.",
       "Dia (lk) sedang menulis.",
-      "Dia (pr) sedang menulis.",
-      "Sedang hujan.",
-      "Kami sedang berbicara bahasa Inggris.",
-      "Mereka sedang menonton TV.",
     ],
     tip: "Kata kerja perasaan atau keadaan (like, know, want, need) biasanya tidak pakai -ing: I'm wanting ✗ → I want ✓",
   },
@@ -318,19 +284,11 @@ export const PRESENT_EXTRA: (Tense & { exId: string[] })[] = [
       "I have finished my work.",
       "You have seen this movie.",
       "He has eaten lunch.",
-      "She has learned English.",
-      "It has stopped working.",
-      "We have met before.",
-      "They have travelled to Canada.",
     ],
     exId: [
       "Saya sudah menyelesaikan pekerjaan saya.",
       "Kamu sudah pernah menonton film ini.",
       "Dia (lk) sudah makan siang.",
-      "Dia (pr) sudah belajar bahasa Inggris.",
-      "Alat itu sudah tidak berfungsi.",
-      "Kami sudah pernah bertemu sebelumnya.",
-      "Mereka sudah pernah ke Kanada.",
     ],
     tip: "Kalau waktunya disebut (yesterday, last year), pakai past simple: I have seen it yesterday ✗ → I saw it yesterday ✓",
   },
@@ -355,19 +313,11 @@ export const PRESENT_EXTRA: (Tense & { exId: string[] })[] = [
       "I have been studying for 8 hours.",
       "You have been running since morning.",
       "He has been working for you since 2020.",
-      "She has been waiting all week.",
-      "It has been raining all week.",
-      "We have been practicing cricket since June.",
-      "They have been talking for hours.",
     ],
     exId: [
       "Saya sudah belajar selama 8 jam.",
       "Kamu sudah berlari sejak pagi.",
       "Dia (lk) sudah bekerja untukmu sejak 2020.",
-      "Dia (pr) sudah menunggu sepanjang minggu.",
-      "Sudah hujan sepanjang minggu.",
-      "Kami sudah berlatih kriket sejak Juni.",
-      "Mereka sudah mengobrol berjam-jam.",
     ],
     tip: "Bedakan: I've read the book (selesai, hasil) vs I've been reading the book (masih berlangsung, proses).",
   },
@@ -514,13 +464,10 @@ export const DETAIL: Record<string, Detail> = {
       },
       {
         t: "Diikuti kata kerja -ing → BE (continuous)",
-        b: "Be boleh bertemu kata kerja hanya jika kata kerjanya berbentuk -ing (sedang) atau bentuk ke-3 (pasif).",
+        b: "Be boleh bertemu kata kerja hanya jika kata kerjanya berbentuk -ing (sedang).",
         ex: [
           ["I'm working now.", "Aku sedang kerja"],
-          [
-            "The room is cleaned every day.",
-            "Ruangannya dibersihkan setiap hari",
-          ],
+          ["She's cooking dinner.", "Dia sedang masak makan malam"],
         ],
       },
       {

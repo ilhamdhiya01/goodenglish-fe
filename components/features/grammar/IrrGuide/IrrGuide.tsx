@@ -9,7 +9,8 @@ import { DETAIL, IRR } from "@/const/grammar.constant";
 import { VERB_FORMS } from "@/lib/content";
 import { useLevelStore } from "@/stores/useLevelStore";
 
-// Sub-tab "Kata kerja tak beraturan": detail + grid kata paling sering.
+// Sub-tab "Kata kerja tak beraturan": the patterns, then the most common
+// verbs (V1, V2 → V3) to look up.
 const IrrGuide = React.memo(() => {
   const level = useLevelStore((s) => s.level);
   const IRF = VERB_FORMS.IRREG || {};
@@ -23,26 +24,33 @@ const IrrGuide = React.memo(() => {
 
   return (
     <>
-      <GrammarDetail d={DETAIL.irr} />
-      <div className="flex flex-col gap-2.5">
-        <SectionLabel>KATA KERJA TIDAK BERATURAN PALING SERING</SectionLabel>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
-          {irregular.map((v) => (
-            <div
-              key={v.base}
-              className="flex flex-col gap-0.5 rounded-lg border-2 border-line bg-surface px-3 py-2.5"
-            >
-              <span className="text-[15px] font-extrabold text-ink">
-                {v.base}
-              </span>
-              <span className="text-[13px] font-bold text-accent-edge">
-                {v.past}
-              </span>
-              <span className="text-xs text-ink-2">{v.id}</span>
+      <GrammarDetail
+        d={DETAIL.irr}
+        practice
+        pairs={
+          <div className="flex flex-col gap-2.5">
+            <SectionLabel>
+              KATA KERJA TIDAK BERATURAN PALING SERING
+            </SectionLabel>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
+              {irregular.map((v) => (
+                <div
+                  key={v.base}
+                  className="flex flex-col gap-0.5 rounded-lg border-2 border-line bg-surface px-3 py-2.5"
+                >
+                  <span className="text-[15px] font-extrabold text-ink">
+                    {v.base}
+                  </span>
+                  <span className="text-[13px] font-bold text-accent-edge">
+                    {v.past}
+                  </span>
+                  <span className="text-xs text-ink-2">{v.id}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+        }
+      />
       <BankPractice topic="irr" />
     </>
   );

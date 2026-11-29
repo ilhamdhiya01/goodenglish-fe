@@ -29,7 +29,12 @@ test("pindah bagian lewat daftar (atau Select di HP)", async ({ page }) => {
 
 test("garis waktu Was / Have / Been berlabel", async ({ page }) => {
   await openApp(page, "/grammar/been");
-  for (const t of ["DULU", "TITIK LAMPAU", "SEKARANG", "have been", "had been"])
+  for (const t of ["DULU", "SEKARANG", "have been"])
+    await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
+  // The upper-level forms are folded away below Menengah.
+  await expect(page.getByText("TITIK LAMPAU", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: /^Lanjutan · had \+ V3/ }).click();
+  for (const t of ["TITIK LAMPAU", "had been"])
     await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
 });
 
