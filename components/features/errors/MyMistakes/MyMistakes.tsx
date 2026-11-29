@@ -183,8 +183,8 @@ const MyMistakes = () => {
         </span>
         <span className="max-w-[520px] text-sm leading-5 text-ink-2">
           Jawaban yang salah di latihan Panduan grammar, kuis Kesalahan umum,
-          Dikte, Main peran, serta kalimat yang dicek Tanya AI otomatis tercatat
-          di sini, lalu diulang di Ulang hari ini sampai kamu menguasainya.
+          Dikte, Main peran, serta Kalimatku yang kamu cek otomatis tercatat di
+          sini, lalu diulang di Ulang hari ini sampai kamu menguasainya.
         </span>
       </Card>
     );

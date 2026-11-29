@@ -8,5 +8,6 @@ module.exports = {
       ["feat", "fix", "docs", "style", "refactor", "test", "chore"],
     ],
     "body-max-line-length": [0],
+    "header-max-length": [0],
   },
 };

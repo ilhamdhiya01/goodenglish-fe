@@ -173,8 +173,10 @@ export const useAiChat = () => {
               answer += t;
               useAiChatStore.getState().update(replyId, { text: answer });
             },
-            // Every checked sentence counts for Rencana; a wrong one also
-            // goes to Buku kesalahanku.
+            // Every checked sentence counts for Rencana. Only a sentence sent
+            // by a check button (Kalimatku: `from`) goes to Buku kesalahanku
+            // when wrong; what is typed in the chat never does, since the
+            // learner may just be asking ("boleh gak bilang …?").
             onCheck: (c) => {
               // Asked from an Ulang mistake card: that card is already in Buku
               // kesalahanku, and a check of it would add it again (as
@@ -183,10 +185,10 @@ export const useAiChat = () => {
               laporAktivitas("kalimat_dicek", {
                 data: { benar: c.isCorrect, sumber: "tanya_ai" },
               });
-              if (c.isCorrect || !c.corrected) return;
+              if (!from || c.isCorrect || !c.corrected) return;
               addMistake({
-                source: from?.source ?? "Tanya AI",
-                wrong: from?.wrong || c.original || question,
+                source: from.source,
+                wrong: from.wrong || c.original || question,
                 correct: c.corrected,
                 explanation_id: c.explanationId,
                 category: c.category,

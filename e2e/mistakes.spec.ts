@@ -252,71 +252,106 @@ test.describe("Punyaku", () => {
   });
   test.describe.configure({ timeout: 90_000 });
 
-  test("Tanya AI dan kuis masuk tanpa duplikat; filter, arsip, aturan", async ({
-    page,
-    api,
-  }) => {
-    await openApp(page, "/errors?bagian=punyaku");
-    await expect(
-      page.getByText("Buku kesalahanmu masih kosong."),
-    ).toBeVisible();
+  test.describe("dengan satu kesalahan lama dari Tanya AI", () => {
+    // Recorded before chat sentences stopped being saved (Nov 2026).
+    test.use({
+      mock: {
+        progress: {
+          level: "pre",
+          mistakes: {
+            v: 2,
+            items: [
+              dueMistake({
+                key: "she go home→she goes home",
+                source: "Tanya AI",
+                wrong: "She go home.",
+                correct: "She goes home.",
+              }),
+            ],
+            reviewOn: true,
+            intro: { day: 0, n: 0 },
+          },
+        },
+        aiReply: "Hampir benar. **She goes home.** He/she/it pakai -s.",
+        aiCheck: {
+          original: "She go home.",
+          isCorrect: false,
+          corrected: "She goes home.",
+          explanationId: "He/she/it pakai -s.",
+          category: "aturan-dasar",
+        },
+      },
+    });
 
-    // The same sentence checked twice: one card, "terjadi 2 kali".
-    const panel = await openAiPanel(page);
-    for (let i = 0; i < 2; i++) {
+    test("chat Tanya AI tidak dicatat; kuis masuk; filter, arsip, aturan", async ({
+      page,
+      api,
+    }) => {
+      await openApp(page, "/errors?bagian=punyaku");
+      await expect(
+        page.getByText("1 kesalahan", { exact: true }),
+      ).toBeVisible();
+
+      // A wrong sentence typed in the chat is corrected but never recorded.
+      const panel = await openAiPanel(page);
       await panel
         .getByRole("textbox", { name: "Pertanyaan" })
-        .fill("She go home.");
+        .fill("He go home.");
       await panel.getByRole("button", { name: "Kirim" }).click();
-      await expect(panel.getByText(/Hampir benar/).nth(i)).toBeVisible();
-    }
-    // The hidden check never shows in the chat.
-    await expect(panel.getByText(/is_correct|<<<CEK/)).toHaveCount(0);
-    await page.keyboard.press("Escape");
-    await expect.poll(() => doc(api)?.items[0]?.count).toBe(2);
-    expect(doc(api)!.items[0]).toMatchObject({
-      source: "Tanya AI",
-      category: "aturan-dasar",
-      wrong: "She go home.",
+      await expect(panel.getByText(/Hampir benar/)).toBeVisible();
+      // The hidden check never shows in the chat.
+      await expect(panel.getByText(/is_correct|<<<CEK/)).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(
+        page.getByText("1 kesalahan", { exact: true }),
+      ).toBeVisible();
+      expect(doc(api)).toBeUndefined();
+
+      // Kuis Kesalahan umum: answer until one is wrong.
+      await page.getByRole("button", { name: /^Kuis/ }).click();
+      for (let k = 0; k < 12; k++) {
+        await page.getByTestId("error-option").first().click();
+        if (await page.getByText(/^✕ Yang benar:/).isVisible()) break;
+        await page.getByRole("button", { name: /Soal berikutnya/ }).click();
+      }
+      await expect
+        .poll(() => doc(api)?.items.map((m) => m.source))
+        .toContain("Kuis Kesalahan umum");
+
+      await page.getByRole("button", { name: /^Punyaku/ }).click();
+      await expect(page).toHaveURL(/bagian=punyaku/);
+      await expect(
+        page.getByText("2 kesalahan", { exact: true }),
+      ).toBeVisible();
+      await expect(page.getByText("KATEGORI TERBANYAK")).toBeVisible();
+      await axe(page, "punyaku");
+
+      await page.getByLabel("Sumber").selectOption("Tanya AI");
+      await expect(
+        page.getByText("1 kesalahan", { exact: true }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Arsipkan" }).click();
+      await expect(
+        page.getByText("0 kesalahan", { exact: true }),
+      ).toBeVisible();
+      await expect
+        .poll(
+          () => doc(api)?.items.find((m) => m.source === "Tanya AI")?.status,
+        )
+        .toBe("archived");
+      await page.getByLabel("Status").selectOption("archived");
+      await expect(page.getByText("She goes home.")).toBeVisible();
+
+      // Same sheet as Ulang; the full Cheat sheet is one more tap.
+      await page.getByRole("button", { name: "Pelajari aturannya" }).click();
+      const sheet = page.getByRole("dialog", { name: "Lima aturan dasar" });
+      await expect(sheet).toBeVisible();
+      await sheet
+        .getByRole("link", { name: "Buka Cheat sheet lengkap" })
+        .click();
+      await expect(page).toHaveURL(/\/cheatsheet#aturan-dasar$/);
+      await expect(page.locator("#aturan-dasar")).toBeInViewport();
     });
-    await expect(
-      page.getByText("terjadi 2 kali", { exact: false }),
-    ).toBeVisible();
-
-    // Kuis Kesalahan umum: answer until one is wrong.
-    await page.getByRole("button", { name: /^Kuis/ }).click();
-    for (let k = 0; k < 12; k++) {
-      await page.getByTestId("error-option").first().click();
-      if (await page.getByText(/^✕ Yang benar:/).isVisible()) break;
-      await page.getByRole("button", { name: /Soal berikutnya/ }).click();
-    }
-    await expect
-      .poll(() => doc(api)?.items.map((m) => m.source))
-      .toContain("Kuis Kesalahan umum");
-
-    await page.getByRole("button", { name: /^Punyaku/ }).click();
-    await expect(page).toHaveURL(/bagian=punyaku/);
-    await expect(page.getByText("2 kesalahan", { exact: true })).toBeVisible();
-    await expect(page.getByText("KATEGORI TERBANYAK")).toBeVisible();
-    await axe(page, "punyaku");
-
-    await page.getByLabel("Sumber").selectOption("Tanya AI");
-    await expect(page.getByText("1 kesalahan", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Arsipkan" }).click();
-    await expect(page.getByText("0 kesalahan", { exact: true })).toBeVisible();
-    await expect
-      .poll(() => doc(api)?.items.find((m) => m.source === "Tanya AI")?.status)
-      .toBe("archived");
-    await page.getByLabel("Status").selectOption("archived");
-    await expect(page.getByText("She goes home.")).toBeVisible();
-
-    // Same sheet as Ulang; the full Cheat sheet is one more tap.
-    await page.getByRole("button", { name: "Pelajari aturannya" }).click();
-    const sheet = page.getByRole("dialog", { name: "Lima aturan dasar" });
-    await expect(sheet).toBeVisible();
-    await sheet.getByRole("link", { name: "Buka Cheat sheet lengkap" }).click();
-    await expect(page).toHaveURL(/\/cheatsheet#aturan-dasar$/);
-    await expect(page.locator("#aturan-dasar")).toBeInViewport();
   });
 
   test("latihan grammar: jawaban salah tercatat dengan kategorinya", async ({
