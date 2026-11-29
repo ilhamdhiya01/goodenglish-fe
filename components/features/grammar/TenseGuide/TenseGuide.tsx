@@ -39,8 +39,12 @@ const TenseGuide = React.memo(() => {
     week,
     name: t.name,
     use: t.use,
-    form: t.form.map((f) => f[0] + "  " + f[1]).join("\n"),
-    exList: t.ex,
+    rule: t.rule,
+    // A week's tense has one example sentence per form row and no separate
+    // list: those rows are the speakable examples. Only the added present
+    // tenses (PRESENT_EXTRA) carry both.
+    form: t.ex ? t.form.map((f) => f[0] + "  " + f[1]).join("\n") : "",
+    exList: t.ex ?? t.form.map((f) => f[1]),
     exId,
   });
   const rows = Object.keys(data.V)
@@ -144,7 +148,9 @@ const TenseGuide = React.memo(() => {
                   </span>
                   <div className="flex flex-col gap-2 px-4 py-3.5">
                     {(() => {
-                      const f = formulaOf(t.name);
+                      // No symbolic formula for this name (inversion, cleft,
+                      // …): the card's own one-line rule.
+                      const f = formulaOf(t.name) ?? (t.rule ? [t.rule] : null);
                       const low = t.name.toLowerCase();
                       return f ? (
                         <div className="flex flex-col gap-1 rounded-md bg-accent-tint px-2.5 py-2">
@@ -168,9 +174,11 @@ const TenseGuide = React.memo(() => {
                         </div>
                       ) : null;
                     })()}
-                    <span className="text-[13px] leading-[19px] font-bold whitespace-pre-line text-ink-2">
-                      {t.form}
-                    </span>
+                    {!!t.form && (
+                      <span className="text-[13px] leading-[19px] font-bold whitespace-pre-line text-ink-2">
+                        {t.form}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-col gap-1.5 px-4 py-3.5">
                     {t.exList.map((e, i) => (

@@ -6,10 +6,17 @@ export type Item = [string, string, string, string, string, string, string?];
 export interface Tense {
   name: string;
   use: string;
+  /** Rumus satu baris. */
+  rule?: string;
+  /** [label, kalimat]: satu kalimat contoh per baris; artinya dari idOf(). */
   form: [string, string][];
-  markers: string;
-  ex: string[];
+  /** Penanda waktu, dipisah koma; kosong kalau tense-nya tidak punya. */
+  markers?: string;
+  /** Contoh tambahan (hanya entri PRESENT_EXTRA di Panduan grammar). */
+  ex?: string[];
   tip: string;
+  /** Jebakan khas: [salah, benar, alasan]. */
+  trap?: [string, string, string?];
 }
 
 export interface Week {

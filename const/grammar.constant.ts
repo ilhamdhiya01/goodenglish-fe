@@ -166,11 +166,11 @@ export const TENSE_FORMULA: [string, string[]][] = [
     ],
   ],
   [
-    "have / has got",
+    "have / has",
     [
-      "S + have/has got + O",
-      "S + haven't/hasn't got + O",
-      "Have/Has + S + got + O?",
+      "S + have/has + O",
+      "S + don't/doesn't + have + O",
+      "Do/Does + S + have + O?",
     ],
   ],
   [
