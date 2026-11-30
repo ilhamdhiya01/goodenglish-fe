@@ -60,6 +60,9 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
     null,
   );
   const [choosing, setChoosing] = useState(false);
+  // A level just passed: its score before the next level's 10 questions,
+  // so the test doesn't look like it restarted.
+  const [passed, setPassed] = useState(false);
   const level = allowed[step];
 
   // Questions for the level being tested.
@@ -221,6 +224,54 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
     );
   }
 
+  if (passed && level) {
+    const t = totalOf(perLevel[level]!);
+    const next = allowed[step + 1];
+    return (
+      <div className="flex flex-col gap-4">
+        <Card
+          tone="done"
+          pad="lg"
+          className="flex-row items-start gap-4"
+          role="status"
+        >
+          <Jalak mood="senang" className="shrink-0" />
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <SectionLabel tone="ok">
+              Level {levelName(level)} lolos
+            </SectionLabel>
+            <span className="text-2xl font-bold text-ink">
+              {t.right}/{t.total} benar ({pctOf(t)}%)
+            </span>
+            <span className="text-sm leading-5 text-ink-2">
+              Jawabanmu ≥ 70% benar. Lanjut ke 10 soal {levelName(next)} untuk
+              melihat apakah levelmu lebih tinggi, atau lihat hasilnya sekarang.
+            </span>
+          </div>
+        </Card>
+        <div className="flex flex-wrap gap-3">
+          <Button
+            variant="green"
+            onClick={() => {
+              setPassed(false);
+              setStep(step + 1);
+            }}
+          >
+            Lanjut ke {levelName(next)}
+          </Button>
+          <Button
+            onClick={() => {
+              setPassed(false);
+              finish(perLevel);
+            }}
+          >
+            Lihat hasil sekarang
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   const qs = batch?.step === step ? batch.qs : null;
   if (!gens || !qs || !level) {
     return (
@@ -241,7 +292,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
         const s = scoreSections(qs, answers, gens);
         const scores = { ...perLevel, [level]: s };
         setPerLevel(scores);
-        if (placementGoesUp(s) && step + 1 < allowed.length) setStep(step + 1);
+        if (placementGoesUp(s) && step + 1 < allowed.length) setPassed(true);
         else finish(scores);
       }}
     />

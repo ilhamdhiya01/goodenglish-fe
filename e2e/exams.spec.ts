@@ -82,6 +82,12 @@ test.describe("pelajar baru", () => {
     let played = false;
     for (let i = 0; i < 45; i++) {
       if (await page.getByText("Hasil tes penempatan").isVisible()) break;
+      // A level passed: its score, then on to the next level.
+      const onward = page.getByRole("button", { name: /^Lanjut ke / });
+      if (await onward.isVisible()) {
+        await onward.click();
+        continue;
+      }
       const put = runner(page).getByRole("button", { name: "Putar" });
       if (!played && (await put.isVisible())) {
         await put.click();
