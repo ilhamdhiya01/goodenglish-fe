@@ -33,23 +33,23 @@ const STATUS: Record<AccessTokenItem["status"], [string, string, string]> = {
 };
 
 const HEADS = [
-  "PEMILIK",
-  "AKSES",
-  "PERANGKAT",
-  "KEDALUWARSA",
-  "TERAKHIR DIPAKAI",
-  "STATUS",
+  "Pemilik",
+  "Akses",
+  "Perangkat",
+  "Kedaluwarsa",
+  "Terakhir dipakai",
+  "Status",
   "",
 ];
 
-// From 700px a table; below it each row is a card of "label  value" lines.
+// From 1100px a table; below it each row is a card of "label  value" lines.
 // Same markup either way, only the CSS changes.
 const TD =
-  "md:border-b-2 md:border-line md:px-3 md:py-2.5 max-md:flex max-md:items-baseline max-md:gap-3";
+  "lg:border-b-2 lg:border-line lg:px-3 lg:py-2.5 max-lg:flex max-lg:items-baseline max-lg:gap-3";
 
 // The column name in front of a value, phones only (the table has a header).
 const CellLabel = ({ children }: { children: React.ReactNode }) => (
-  <span className="w-[120px] shrink-0 text-[12.5px] leading-[18px] font-extrabold tracking-[0.07em] text-ink-3 uppercase md:hidden">
+  <span className="w-[120px] shrink-0 text-[13px] leading-5 font-semibold text-ink-3 lg:hidden">
     {children}
   </span>
 );
@@ -203,7 +203,7 @@ const TokenManager = React.memo(() => {
       {mode === "create" && (
         <Modal label="Token baru" size="lg" onClose={closeForm}>
           <TokenForm
-            title="TOKEN BARU"
+            title="Token baru"
             submitLabel="Buat token"
             isSubmitting={isCreating}
             onSubmit={(v) => void onCreate(v)}
@@ -220,7 +220,7 @@ const TokenManager = React.memo(() => {
         >
           <TokenForm
             key={editing.id}
-            title={`UBAH · ${editing.label.toUpperCase()}`}
+            title={`Ubah · ${editing.label}`}
             submitLabel="Simpan"
             isSubmitting={isUpdating}
             initialValues={{
@@ -259,29 +259,31 @@ const TokenManager = React.memo(() => {
       <Card
         tone="line"
         pad="sm"
-        className="max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none"
+        className="max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:shadow-none"
       >
         {isLoading ? (
-          <span className="p-2 text-[13px] font-bold text-ink-2">Memuat…</span>
+          <span className="p-2 text-[13px] font-semibold text-ink-2">
+            Memuat…
+          </span>
         ) : isError ? (
-          <span className="p-2 text-sm font-bold text-bad">
+          <span className="p-2 text-sm font-semibold text-bad">
             Gagal memuat daftar token.
           </span>
         ) : (
-          <table className="w-full border-collapse text-left text-sm max-md:block">
-            <thead className="max-md:hidden">
+          <table className="w-full border-collapse text-left text-sm max-lg:block">
+            <thead className="max-lg:hidden">
               <tr>
                 {HEADS.map((h) => (
                   <th
                     key={h}
-                    className="border-b-2 border-line px-3 py-2.5 text-[12.5px] leading-[18px] font-extrabold tracking-[0.07em] text-ink-3 uppercase"
+                    className="border-b-2 border-line px-3 py-2.5 text-[13px] leading-5 font-semibold text-ink-3"
                   >
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="max-md:flex max-md:flex-col max-md:gap-3">
+            <tbody className="max-lg:flex max-lg:flex-col max-lg:gap-3">
               {tokens.map((t) => {
                 const busy =
                   (isActing && actingOn?.id === t.id) ||
@@ -292,18 +294,18 @@ const TokenManager = React.memo(() => {
                     key={t.id}
                     aria-busy={busy || undefined}
                     className={classNames(
-                      "align-top md:h-11",
-                      "max-md:relative max-md:flex max-md:flex-col max-md:gap-2 max-md:rounded-xl max-md:border-2 max-md:border-line max-md:p-4 max-md:edge-card",
-                      busy ? "bg-sunken" : "max-md:bg-surface",
+                      "align-top lg:h-11",
+                      "max-lg:relative max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:rounded-xl max-lg:border-2 max-lg:border-line max-lg:p-4 max-lg:edge-card",
+                      busy ? "bg-sunken" : "max-lg:bg-surface",
                     )}
                   >
-                    <td className={classNames(TD, "max-md:pr-12")}>
+                    <td className={classNames(TD, "max-lg:pr-12")}>
                       <div className="flex flex-col gap-0.5">
-                        <span className="font-extrabold text-ink">
+                        <span className="font-semibold text-ink">
                           {t.label}
                           {t.role === "admin" && (
-                            <span className="ml-1.5 rounded-sm bg-accent-tint px-1.5 py-px align-[1px] text-[11.5px] font-extrabold text-accent-edge">
-                              ADMIN
+                            <span className="ml-1.5 rounded-sm bg-accent-tint px-1.5 py-px align-[1px] text-[12px] font-semibold text-accent-edge">
+                              Admin
                             </span>
                           )}
                         </span>
@@ -312,7 +314,7 @@ const TokenManager = React.memo(() => {
                         </span>
                       </div>
                     </td>
-                    <td className={classNames(TD, "md:max-w-[300px]")}>
+                    <td className={classNames(TD, "lg:max-w-[300px]")}>
                       <CellLabel>{HEADS[1]}</CellLabel>
                       <div className="flex min-w-0 flex-col gap-0.5">
                         <div className="text-ink">{menuLabels(t)}</div>
@@ -320,12 +322,12 @@ const TokenManager = React.memo(() => {
                           {levelLabels(t)}
                         </div>
                         {aiLabel(t) && (
-                          <div className="text-[13px] font-bold text-accent-edge">
+                          <div className="text-[13px] font-semibold text-accent-edge">
                             {aiLabel(t)}
                           </div>
                         )}
                         {roleplayLabel(t) && (
-                          <div className="text-[13px] font-bold text-accent-edge">
+                          <div className="text-[13px] font-semibold text-accent-edge">
                             {roleplayLabel(t)}
                           </div>
                         )}
@@ -351,7 +353,7 @@ const TokenManager = React.memo(() => {
                       <CellLabel>{HEADS[5]}</CellLabel>
                       <span
                         className={classNames(
-                          "inline-flex items-baseline gap-1.5 font-extrabold whitespace-nowrap",
+                          "inline-flex items-baseline gap-1.5 font-semibold whitespace-nowrap",
                           tone,
                         )}
                       >
@@ -359,7 +361,7 @@ const TokenManager = React.memo(() => {
                         <span>{word}</span>
                       </span>
                     </td>
-                    <td className="max-md:absolute max-md:top-3 max-md:right-3 md:border-b-2 md:border-line md:px-3 md:py-1">
+                    <td className="max-lg:absolute max-lg:top-3 max-lg:right-3 lg:border-b-2 lg:border-line lg:px-3 lg:py-1">
                       <div className="flex justify-end">
                         <TokenRowMenu
                           disabled={busy}

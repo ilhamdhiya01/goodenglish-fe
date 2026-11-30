@@ -107,11 +107,11 @@ const PronPage = React.memo(
               }) => (
                 <Card key={s.sym} className="gap-4">
                   <div className="flex flex-wrap items-start gap-x-4 gap-y-1">
-                    <span className="text-[38px] leading-[44px] font-black text-accent">
+                    <span className="text-[38px] leading-[44px] font-bold text-accent">
                       {s.sym}
                     </span>
                     <div className="flex min-w-[180px] flex-1 flex-col gap-1 pt-1">
-                      <span className="text-lg leading-6 font-black text-ink">
+                      <span className="text-lg leading-6 font-bold text-ink">
                         {s.name}
                       </span>
                       <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -188,7 +188,7 @@ const PronPage = React.memo(
                   className="grid gap-3 border-t-2 border-dashed border-line py-4 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[220px_minmax(0,1fr)] md:gap-5"
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="text-[28px] leading-9 font-black text-accent">
+                    <span className="text-[28px] leading-9 font-bold text-accent">
                       -ed = {e.rule}
                     </span>
                     <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -215,13 +215,11 @@ const PronPage = React.memo(
             </Card>
             <Card className="max-w-[760px] text-sm leading-[22px] text-ink-2">
               <p className="m-0">
-                <b className="font-extrabold text-ink">
-                  Kesalahan paling umum:
-                </b>{" "}
+                <b className="font-semibold text-ink">Kesalahan paling umum:</b>{" "}
                 membaca semua -ed sebagai &quot;-ed&quot; dua suku kata (
                 <i>work-ed</i>, <i>stop-ed</i>). Hanya setelah{" "}
-                <b className="font-extrabold text-ink">t</b> dan{" "}
-                <b className="font-extrabold text-ink">d</b> yang jadi /ɪd/.
+                <b className="font-semibold text-ink">t</b> dan{" "}
+                <b className="font-semibold text-ink">d</b> yang jadi /ɪd/.
                 Sisanya satu suku kata: <i>worked</i> = &quot;workt&quot;,{" "}
                 <i>played</i> = &quot;pleid&quot;.
               </p>
@@ -233,7 +231,7 @@ const PronPage = React.memo(
           <div className="flex max-w-[820px] flex-col gap-3">
             {D.stress.map((s: { rule: string; ex: string[] }) => (
               <Card key={s.rule} className="gap-3">
-                <span className="text-[15px] leading-[22px] font-extrabold text-ink">
+                <span className="text-[15px] leading-[22px] font-semibold text-ink">
                   {s.rule}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -258,7 +256,7 @@ const PronPage = React.memo(
               (s: { name: string; tip: string; ex: [string, string][] }) => (
                 <Card key={s.name} className="gap-2.5">
                   <div className="flex flex-col gap-1">
-                    <span className="text-base leading-[22px] font-black text-ink">
+                    <span className="text-base leading-[22px] font-bold text-ink">
                       {s.name}
                     </span>
                     <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -279,7 +277,7 @@ const PronPage = React.memo(
                               .replace(/^\w/, (c) => c.toUpperCase()),
                           )
                         }
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm bg-transparent p-0 text-left text-[15px] leading-[22px] font-bold text-ink focus-ring hover:text-accent-edge"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm bg-transparent p-0 text-left text-[15px] leading-[22px] font-semibold text-ink focus-ring hover:text-accent-edge"
                       >
                         {t}
                         <Speaker />
@@ -306,7 +304,7 @@ const PronPage = React.memo(
               (g: { name: string; tip: string; items: string[][] }) => (
                 <Card key={g.name}>
                   <div className="flex flex-col gap-1">
-                    <span className="text-lg leading-6 font-black text-ink">
+                    <span className="text-lg leading-6 font-bold text-ink">
                       {g.name}
                     </span>
                     <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -322,7 +320,7 @@ const PronPage = React.memo(
                         className="flex cursor-pointer flex-col gap-1 rounded-lg border-2 border-line bg-surface px-3 py-2.5 text-left focus-ring transition-colors hover:bg-sunken"
                       >
                         <div className="flex w-full flex-wrap items-center gap-2">
-                          <span className="text-[17px] leading-6 font-black text-accent-edge">
+                          <span className="text-[17px] leading-6 font-bold text-accent-edge">
                             {fast}
                           </span>
                           <span className="text-[13px] text-ink-2">{pron}</span>
@@ -335,7 +333,7 @@ const PronPage = React.memo(
                             = {full}
                           </span>
                         )}
-                        <span className="text-[15px] leading-[22px] font-bold text-ink">
+                        <span className="text-[15px] leading-[22px] font-semibold text-ink">
                           {ex}
                         </span>
                       </button>
@@ -351,7 +349,7 @@ const PronPage = React.memo(
           <>
             <span className="max-w-[760px] text-[15px] leading-[22px] text-ink-2">
               Fluent bukan berarti tidak pernah mentok, tapi{" "}
-              <b className="font-extrabold text-ink">
+              <b className="font-semibold text-ink">
                 tetap mengalir saat mentok
               </b>
               . Hafalkan satu frasa per kelompok, pakai otomatis.
@@ -361,7 +359,7 @@ const PronPage = React.memo(
                 (g: { name: string; tip: string; items: string[][] }) => (
                   <Card key={g.name} className="gap-2.5">
                     <div className="flex flex-col gap-1">
-                      <span className="text-lg leading-6 font-black text-ink">
+                      <span className="text-lg leading-6 font-bold text-ink">
                         {g.name}
                       </span>
                       <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -376,7 +374,7 @@ const PronPage = React.memo(
                         className="flex cursor-pointer flex-col gap-1 rounded-sm border-t-2 border-dashed border-line bg-transparent pt-2.5 text-left focus-ring"
                       >
                         <div className="flex w-full flex-wrap items-center gap-2">
-                          <span className="text-base leading-[22px] font-extrabold text-accent-edge">
+                          <span className="text-base leading-[22px] font-semibold text-accent-edge">
                             {en}
                           </span>
                           <span className="text-[13px] text-ink-2">{id}</span>
@@ -384,11 +382,11 @@ const PronPage = React.memo(
                             <Speaker />
                           </span>
                         </div>
-                        <span className="text-[15px] leading-[22px] font-bold text-ink">
+                        <span className="text-[15px] leading-[22px] font-semibold text-ink">
                           {ex}
                         </span>
                         {!!note && (
-                          <span className="text-[12.5px] font-bold text-ink-2">
+                          <span className="text-[13px] font-semibold text-ink-2">
                             {note}
                           </span>
                         )}

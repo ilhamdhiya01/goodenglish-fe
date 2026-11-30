@@ -25,15 +25,15 @@ const Glossary = React.memo(() => {
 
       <Card pad="lg" className="gap-4">
         <SectionLabel tone="green">
-          SATU KALIMAT, DIPOTONG PER BAGIAN
+          Satu kalimat, dipotong per bagian
         </SectionLabel>
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
           {ANATOMY.map(([w, tag]) => (
             <div key={w} className="flex flex-col items-center gap-1">
-              <span className="border-b-[3px] border-ink px-0.5 pb-0.5 text-xl font-extrabold text-ink">
+              <span className="border-b-[3px] border-ink px-0.5 pb-0.5 text-xl font-semibold text-ink">
                 {w}
               </span>
-              <span className="rounded-[7px] bg-chip px-1.5 py-px text-[12px] font-extrabold text-ink-2">
+              <span className="rounded-[7px] bg-chip px-1.5 py-px text-[12px] font-semibold text-ink-2">
                 {tag}
               </span>
             </div>
@@ -42,7 +42,7 @@ const Glossary = React.memo(() => {
         </div>
         <span className="text-sm leading-5 text-pretty text-ink-2">
           Rumusnya:{" "}
-          <b className="font-extrabold text-ink">
+          <b className="font-semibold text-ink">
             S + am/is/are + V-ing + O + keterangan
           </b>
           . Urutan dasar bahasa Inggris hampir selalu{" "}
@@ -57,17 +57,17 @@ const Glossary = React.memo(() => {
             className="flex flex-col gap-1.5 rounded-xl border-2 border-line bg-surface px-4 py-3.5"
           >
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <span className="text-[17px] font-black text-accent-edge">
+              <span className="text-[17px] font-bold text-accent-edge">
                 {k}
               </span>
-              <span className="text-sm font-extrabold text-ink">{en}</span>
+              <span className="text-sm font-semibold text-ink">{en}</span>
               <span className="text-[13px] text-ink-2">· {id}</span>
             </div>
-            <span className="text-[13.5px] leading-[19px] text-pretty text-ink-2">
+            <span className="text-[14px] leading-[19px] text-pretty text-ink-2">
               {b}
             </span>
             <div className="flex items-center gap-2 border-t-2 border-dashed border-line pt-2">
-              <span className="text-[15px] leading-[22px] font-bold text-ink">
+              <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 <Rich text={ex} />
               </span>
               <SpeakButton

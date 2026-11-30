@@ -47,13 +47,13 @@ const SetResult = ({
         />
         <div className="flex min-w-0 flex-col gap-1.5">
           <SectionLabel tone={rate >= PASS_RATE ? "ok" : "muted"}>
-            HASIL SET · TAHAP {stage}
+            Hasil set · tahap {stage}
           </SectionLabel>
-          <span className="text-2xl font-black text-ink tabular-nums">
+          <span className="text-2xl font-bold text-ink tabular-nums">
             Akurasi {pct}%
           </span>
           {detail && (
-            <span className="text-sm font-bold text-ink-2">{detail}</span>
+            <span className="text-sm font-semibold text-ink-2">{detail}</span>
           )}
           <span className="text-sm leading-5 text-ink-2">
             {unlocked

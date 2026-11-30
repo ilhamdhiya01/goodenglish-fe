@@ -40,8 +40,8 @@ const SECTIONS: readonly Section[] = GROUPS.flatMap(([, items]) => items);
 const Brand = () => (
   <span className="flex items-center gap-2">
     <Logo size="sm" />
-    <span className="text-[13px] leading-[18px] font-black tracking-[0.08em] text-ink-2">
-      · ADMIN
+    <span className="text-[13px] leading-[18px] font-semibold whitespace-nowrap text-ink-2">
+      · Admin
     </span>
   </span>
 );
@@ -79,8 +79,8 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
 
   if (!isAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-[12.5px] font-extrabold tracking-[0.07em] text-ink-2">
-        MEMUAT…
+      <div className="flex min-h-screen items-center justify-center text-[13px] font-semibold text-ink-2">
+        Memuat…
       </div>
     );
   }
@@ -102,7 +102,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
                 tone={items.some(([p]) => p === current[0]) ? "green" : "muted"}
                 className="px-3 pt-1.5"
               >
-                {group.toUpperCase()}
+                {group}
               </SectionLabel>
               {items.map(([path, label]) => (
                 <ListItem key={path} href={path} active={path === current[0]}>
@@ -135,7 +135,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
           <div className="flex items-center gap-4">
             <Link
               href={ROUTES.ROOT}
-              className="hit-44 rounded-sm text-sm font-extrabold text-accent-edge focus-ring"
+              className="hit-44 rounded-sm text-sm font-semibold text-accent-edge focus-ring"
             >
               ← App
             </Link>
@@ -158,7 +158,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
               href={path}
               aria-current={path === current[0] ? "page" : undefined}
               className={classNames(
-                "inline-flex min-h-10 shrink-0 items-center rounded-md border-2 px-3.5 text-sm font-extrabold whitespace-nowrap no-underline focus-ring transition-colors",
+                "inline-flex min-h-10 shrink-0 items-center rounded-md border-2 px-3.5 text-sm font-semibold whitespace-nowrap no-underline focus-ring transition-colors",
                 path === current[0]
                   ? "border-accent-line bg-accent-tint text-accent-edge"
                   : "border-transparent text-ink hover:bg-sunken",
@@ -170,7 +170,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
         </nav>
 
         <main className="flex flex-col gap-6">
-          <h1 className="m-0 text-2xl leading-[30px] font-black tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
+          <h1 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
             {current[2]}
           </h1>
           {children}

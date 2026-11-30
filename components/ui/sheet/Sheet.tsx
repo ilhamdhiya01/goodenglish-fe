@@ -39,7 +39,7 @@ const Sheet = ({ label, header, onClose, children }: SheetProps) => {
         <div className="flex flex-col items-center gap-3 px-4 pt-2.5 pb-2">
           <span aria-hidden className="h-1.5 w-10 rounded-full bg-line" />
           {header && <div className="self-start pt-1.5 pb-1">{header}</div>}
-          <span className="self-start text-base leading-[22px] font-extrabold text-ink">
+          <span className="self-start text-base leading-[22px] font-semibold text-ink">
             {label}
           </span>
         </div>

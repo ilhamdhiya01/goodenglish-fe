@@ -15,7 +15,7 @@ const TextButton = forwardRef<HTMLButtonElement, TextButtonProps>(
       ref={ref}
       type={type}
       className={classNames(
-        "cursor-pointer rounded-sm bg-transparent p-0 text-[13px] leading-snug font-extrabold underline decoration-2 underline-offset-[3px] focus-ring transition-colors disabled:cursor-not-allowed disabled:text-ink-3",
+        "cursor-pointer rounded-sm bg-transparent p-0 text-[13px] leading-snug font-semibold underline decoration-2 underline-offset-[3px] focus-ring transition-colors disabled:cursor-not-allowed disabled:text-ink-3",
         tone === "red"
           ? "text-bad decoration-bad-line hover:decoration-bad"
           : "text-accent-edge decoration-accent-line hover:decoration-accent-edge",

@@ -48,17 +48,17 @@ const CreatedTokenNotice = React.memo(
       >
         <Card tone="ink" pad="lg">
           <SectionLabel tone="green">
-            {variant === "regenerated" ? "TOKEN DIBUAT ULANG" : "TOKEN BARU"} ·{" "}
-            {label.toUpperCase()}
+            {variant === "regenerated" ? "Token dibuat ulang" : "Token baru"} ·{" "}
+            {label}
           </SectionLabel>
           <code className="rounded-lg border-2 border-accent-line bg-surface px-3 py-2.5 font-mono text-[15px] font-medium break-all text-ink">
             {token}
           </code>
-          <span className="text-[14px] leading-[21px] font-semibold text-ink">
+          <span className="text-[14px] leading-[21px] font-medium text-ink">
             {variant === "regenerated" && "Token lama sudah tidak berlaku. "}
             Salin dan kirim token ini ke pemiliknya sekarang. Token tidak
             disimpan dan{" "}
-            <b className="font-extrabold">tidak bisa ditampilkan lagi</b>.
+            <b className="font-semibold">tidak bisa ditampilkan lagi</b>.
           </span>
           <div className="flex flex-wrap items-center gap-5">
             <Button variant="green" onClick={copy}>

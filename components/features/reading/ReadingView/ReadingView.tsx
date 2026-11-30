@@ -66,7 +66,7 @@ const Sentence = ({
             onClick={() => onTap({ word: p.text, sentence, item: p.item })}
             className={classNames(
               WORD_BTN,
-              "font-extrabold underline decoration-accent decoration-2 underline-offset-4",
+              "font-semibold underline decoration-accent decoration-2 underline-offset-4",
             )}
           >
             {p.text}
@@ -106,7 +106,7 @@ const Paragraph = ({
   const sentences = useMemo(() => splitSentences(en), [en]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 text-[17px] leading-[30px] font-semibold text-ink md:text-lg md:leading-8">
+      <p className="m-0 text-[17px] leading-[30px] font-medium text-ink md:text-lg md:leading-8">
         {sentences.map((s, i) => (
           <Sentence key={i} sentence={s} items={items} onTap={onTap} />
         ))}
@@ -133,7 +133,7 @@ const Paragraph = ({
         </Button>
       </div>
       {tr && (
-        <p className="m-0 rounded-lg border-l-4 border-accent-line bg-accent-wash px-3 py-2 text-[15px] leading-[23px] font-semibold text-ink-2">
+        <p className="m-0 rounded-lg border-l-4 border-accent-line bg-accent-wash px-3 py-2 text-[15px] leading-[23px] font-medium text-ink-2">
           {id}
         </p>
       )}
@@ -164,13 +164,13 @@ const Result = ({
       <Jalak mood={passed ? "senang" : "biasa"} className="shrink-0" />
       <div className="flex min-w-0 flex-col gap-1.5">
         <SectionLabel tone={passed ? "ok" : "muted"}>
-          {passed ? "BACAAN SELESAI" : "BELUM SELESAI"}
+          {passed ? "Bacaan selesai" : "Belum selesai"}
         </SectionLabel>
-        <span className="text-2xl font-black text-ink tabular-nums">
+        <span className="text-2xl font-bold text-ink tabular-nums">
           Skor {result.score}/{result.total}
         </span>
         {!passed && (
-          <span className="text-sm font-bold text-ink">
+          <span className="text-sm font-semibold text-ink">
             Bacaan selesai bila benar minimal {PILOT.readingPass} dari{" "}
             {result.total}.
             {onRetry
@@ -178,7 +178,7 @@ const Result = ({
               : " Baca teksnya lagi, lalu jawab ulang."}
           </span>
         )}
-        <span className="text-sm font-bold text-ink-2">
+        <span className="text-sm font-semibold text-ink-2">
           {result.savedWords
             ? `${result.savedWords} kata disimpan ke Ulang. Kata-kata itu muncul di Ulang besok.`
             : "Belum ada kata yang disimpan. Ketuk kata di teks untuk menyimpannya."}
@@ -194,7 +194,7 @@ const Result = ({
           </Button>
           <Link
             href={ROUTES.READING}
-            className="inline-flex min-h-11 items-center px-1 text-sm font-extrabold text-accent-edge underline-offset-4 focus-ring hover:underline"
+            className="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-accent-edge underline-offset-4 focus-ring hover:underline"
           >
             Kembali ke daftar
           </Link>
@@ -253,27 +253,27 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
     <section className="flex max-w-[760px] flex-col gap-5">
       <Link
         href={ROUTES.READING}
-        className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-extrabold text-accent-edge focus-ring hover:underline"
+        className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent-edge focus-ring hover:underline"
       >
         <LuArrowLeft aria-hidden size={16} />
         Semua bacaan
       </Link>
       <div className="flex flex-col gap-1.5">
         <SectionLabel tone="green">
-          {String(levelName).toUpperCase()} ·{" "}
+          {String(levelName)} ·{" "}
           {text.day
-            ? `BACAAN HARIAN · ${dailyLabel(text.day).toUpperCase()}`
-            : `MINGGU ${text.week} · TEKS ${text.slot}`}
+            ? `bacaan harian · ${dailyLabel(text.day)}`
+            : `minggu ${text.week} · teks ${text.slot}`}
         </SectionLabel>
         <PageHeading>{text.title}</PageHeading>
-        <span className="text-sm font-bold text-ink-2">
+        <span className="text-sm font-semibold text-ink-2">
           {text.wordCount} kata · ± {readingMinutes(text.wordCount)} menit baca
           {doneAt && " · ✓ sudah selesai"}
         </span>
       </div>
 
       <Card className="gap-2">
-        <span className="text-[13.5px] leading-[19px] font-semibold text-ink-2">
+        <span className="text-[14px] leading-[19px] font-medium text-ink-2">
           Ketuk kata mana saja untuk melihat arti dan mendengarnya. Kata yang
           digaris bawah adalah kosakata minggu ini.
         </span>
@@ -388,14 +388,16 @@ const ReadingView = ({ id }: { id: string }) => {
   if (isLoading) {
     return (
       <Card tone="dashed" className="py-8 text-center">
-        <span className="text-[15px] font-bold text-ink-2">Memuat bacaan…</span>
+        <span className="text-[15px] font-semibold text-ink-2">
+          Memuat bacaan…
+        </span>
       </Card>
     );
   }
   if (isError) {
     return (
       <Card tone="redBg" className="items-start">
-        <span className="text-[15px] font-bold text-ink">
+        <span className="text-[15px] font-semibold text-ink">
           Bacaan belum bisa dimuat. Periksa koneksi internetmu.
         </span>
         <Button size="sm" onClick={() => void refetch()}>
@@ -408,13 +410,13 @@ const ReadingView = ({ id }: { id: string }) => {
     return (
       <Card tone="dashed" className="items-center py-8 text-center">
         <Jalak mood="berpikir" />
-        <span className="text-[15px] font-bold text-ink-2">
+        <span className="text-[15px] font-semibold text-ink-2">
           Bacaan ini tidak ada di level aktif. Mungkin sudah ditarik admin atau
           kamu baru ganti level.
         </span>
         <Link
           href={ROUTES.READING}
-          className="text-sm font-extrabold text-accent-edge focus-ring hover:underline"
+          className="text-sm font-semibold text-accent-edge focus-ring hover:underline"
         >
           Lihat semua bacaan
         </Link>

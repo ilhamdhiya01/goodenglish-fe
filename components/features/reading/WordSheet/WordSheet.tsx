@@ -119,31 +119,31 @@ const WordSheet = ({
     <Sheet label={`Arti kata "${tap.word}"`} onClose={onClose}>
       <div className="flex flex-col gap-3 px-1 pb-2">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[28px] leading-9 font-black wrap-anywhere text-ink">
+          <span className="text-[28px] leading-9 font-bold wrap-anywhere text-ink">
             {headword}
           </span>
           <SpeakButton text={headword} />
         </div>
         {headword.toLowerCase() !== tap.word.toLowerCase() && (
-          <span className="text-[13.5px] font-bold text-ink-2">
+          <span className="text-[14px] font-semibold text-ink-2">
             Di teks: &quot;{tap.word}&quot;
           </span>
         )}
         {!!pron && (
-          <span className="text-[15px] font-semibold text-ink-2">/{pron}/</span>
+          <span className="text-[15px] font-medium text-ink-2">/{pron}/</span>
         )}
 
         {meaning ? (
-          <span className="text-lg leading-6 font-extrabold text-ink">
+          <span className="text-lg leading-6 font-semibold text-ink">
             {meaning}
           </span>
         ) : lookup.isLoading ? (
-          <span role="status" className="text-[15px] font-bold text-ink-2">
+          <span role="status" className="text-[15px] font-semibold text-ink-2">
             Mencari arti…
           </span>
         ) : lookup.error ? (
           <div role="alert" className="flex flex-col items-start gap-2">
-            <span className="text-[15px] font-bold text-bad">
+            <span className="text-[15px] font-semibold text-bad">
               {lookup.error}
             </span>
             <Button size="sm" onClick={lookup.retry}>
@@ -153,19 +153,17 @@ const WordSheet = ({
           </div>
         ) : null}
         {!!source && (
-          <span className="text-[12.5px] font-extrabold tracking-[0.04em] text-ink-2">
-            {source}
-          </span>
+          <span className="text-[13px] font-semibold text-ink-2">{source}</span>
         )}
 
-        <p className="m-0 rounded-lg bg-sunken px-3 py-2 text-[14.5px] leading-[21px] font-semibold text-ink-2">
+        <p className="m-0 rounded-lg bg-sunken px-3 py-2 text-[15px] leading-[21px] font-medium text-ink-2">
           {tap.sentence}
         </p>
 
         {saved ? (
           <span
             role="status"
-            className="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-ok"
+            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ok"
           >
             <LuCircleCheck aria-hidden size={18} />
             {saved.status === "already"
@@ -175,7 +173,7 @@ const WordSheet = ({
                 : "Ditandai hafal. Muncul di Ulang besok."}
           </span>
         ) : knownBefore ? (
-          <span className="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-ok">
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ok">
             <LuCircleCheck aria-hidden size={18} />
             Sudah ada di Ulang.
           </span>

@@ -21,7 +21,10 @@ test("desktop: panel menggeser isi, halaman tetap bisa dipakai", async ({
   // A press on the page doesn't close it; the top-bar button does.
   await page.getByRole("heading", { level: 2 }).first().click();
   await expect(panel).toBeVisible();
-  await page.getByRole("button", { name: "Tanya AI", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Tanya AI", exact: true })
+    .first()
+    .click();
   await expect(panel).toHaveCount(0);
 });
 

@@ -27,7 +27,7 @@ const AuxGuide = React.memo(() => {
           <Card pad="lg" className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
-                SATU KATA KERJA, ENAM BENTUK · DI SINI DO / DOES / DID MUNCUL
+                Satu kata kerja, enam bentuk · di sini do / does / did muncul
               </SectionLabel>
               <span className="text-sm leading-5 text-pretty text-ink-2">
                 Dengan kata kerja biasa, <b>be</b> tidak dipakai. Kalimat
@@ -42,11 +42,11 @@ const AuxGuide = React.memo(() => {
                   key={i}
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-3 py-2.5 odd:bg-sunken"
                 >
-                  <span className="text-[17px] leading-6 font-bold wrap-anywhere text-ink">
+                  <span className="text-[17px] leading-6 font-semibold wrap-anywhere text-ink">
                     <Marked s={sent} />
                   </span>
                   <div className="flex flex-wrap items-center justify-end gap-2.5">
-                    <span className="text-right text-[12.5px] font-bold text-ink-2">
+                    <span className="text-right text-[13px] font-semibold text-ink-2">
                       {tense}
                     </span>
                     <SpeakButton

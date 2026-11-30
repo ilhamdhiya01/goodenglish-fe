@@ -208,7 +208,7 @@ const SharedWordForm = React.memo(
           </div>
 
           <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="mb-2 p-0 text-[13px] font-extrabold text-ink-2">
+            <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
               Jenis ·{" "}
               <span className="text-accent-edge">{TYPES[type]?.label}</span>
               {!values.type && " (tebakan otomatis, klik untuk ubah)"}
@@ -230,7 +230,7 @@ const SharedWordForm = React.memo(
 
           {elsewhere.length > 0 && (
             <Card pad="sm">
-              <span className="text-[13.5px] leading-5 font-bold text-ink-2">
+              <span className="text-[14px] leading-5 font-semibold text-ink-2">
                 &quot;{values.en.trim()}&quot; juga ada di{" "}
                 {elsewhere.join(", ")}. Boleh disimpan; di pencarian, kata
                 dengan arti yang sama tampil sebagai satu baris.
@@ -240,7 +240,7 @@ const SharedWordForm = React.memo(
 
           {movesKey && (
             <Card tone="redBg" pad="sm">
-              <span className="text-[13.5px] leading-5 font-bold text-bad">
+              <span className="text-[14px] leading-5 font-semibold text-bad">
                 Mengubah kata, level, minggu, atau jenis membuat progres hafal
                 pelajar untuk kata ini mulai dari nol.
               </span>
@@ -249,7 +249,7 @@ const SharedWordForm = React.memo(
 
           {err && (
             <Card tone="redBg" pad="sm">
-              <span className="text-[13.5px] leading-5 font-bold text-bad">
+              <span className="text-[14px] leading-5 font-semibold text-bad">
                 ✕ {err}
               </span>
             </Card>

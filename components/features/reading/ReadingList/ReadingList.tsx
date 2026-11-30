@@ -31,13 +31,11 @@ const TextCard = ({ t, label }: { t: ReadingText; label: string }) => {
         href={ROUTES.readingText(t.id)}
         className="flex h-full press flex-col gap-1.5 rounded-xl border-2 border-line bg-surface px-4 py-3.5 edge-card focus-ring hover:bg-sunken"
       >
-        <span className="text-[12.5px] font-extrabold tracking-[0.06em] text-ink-2">
-          {label}
-        </span>
-        <span className="text-[17px] leading-6 font-black text-ink">
+        <span className="text-[13px] font-semibold text-ink-2">{label}</span>
+        <span className="text-[17px] leading-6 font-bold text-ink">
           {t.title}
         </span>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-bold text-ink-2">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-ink-2">
           <span>± {readingMinutes(t.wordCount)} menit baca</span>
           {isDone ? (
             <span className="inline-flex items-center gap-1 text-ok">
@@ -81,7 +79,7 @@ const ReadingList = () => {
     <section className="flex flex-col gap-5">
       <div className="flex max-w-[760px] flex-col gap-1.5">
         <SectionLabel tone="green">
-          {String(levelName).toUpperCase()} · MINGGU {week}
+          {String(levelName)} · minggu {week}
         </SectionLabel>
         <PageHeading>Bacaan</PageHeading>
         <Lead>
@@ -93,13 +91,13 @@ const ReadingList = () => {
 
       {isLoading ? (
         <Card tone="dashed" className="py-8 text-center">
-          <span className="text-[15px] font-bold text-ink-2">
+          <span className="text-[15px] font-semibold text-ink-2">
             Memuat bacaan…
           </span>
         </Card>
       ) : isError ? (
         <Card tone="redBg" className="items-start">
-          <span className="text-[15px] font-bold text-ink">
+          <span className="text-[15px] font-semibold text-ink">
             Bacaan belum bisa dimuat. Periksa koneksi internetmu.
           </span>
           <Button size="sm" onClick={() => void refetch()}>
@@ -109,7 +107,7 @@ const ReadingList = () => {
       ) : !groups.length && !daily.length ? (
         <Card tone="dashed" className="items-center py-8 text-center">
           <Jalak mood="berpikir" />
-          <span className="text-[15px] font-bold text-ink-2">
+          <span className="text-[15px] font-semibold text-ink-2">
             Belum ada bacaan untuk level ini. Bacaan baru muncul setiap hari;
             coba lagi nanti, ya.
           </span>
@@ -118,9 +116,9 @@ const ReadingList = () => {
         <>
           {!!daily.length && (
             <div className="flex flex-col gap-2.5">
-              <h2 className="m-0 text-base font-black text-ink">
+              <h2 className="m-0 text-base font-bold text-ink">
                 Bacaan harian
-                <span className="ml-2 text-[13px] font-extrabold text-ink-2">
+                <span className="ml-2 text-[13px] font-semibold text-ink-2">
                   · teks baru setiap hari, tema bebas
                 </span>
               </h2>
@@ -129,7 +127,7 @@ const ReadingList = () => {
                   <TextCard
                     key={t.id}
                     t={t}
-                    label={`${dailyLabel(t.day!).toUpperCase()} · ${t.wordCount} KATA`}
+                    label={`${dailyLabel(t.day!)} · ${t.wordCount} kata`}
                   />
                 ))}
               </ul>
@@ -137,10 +135,10 @@ const ReadingList = () => {
           )}
           {groups.map((g) => (
             <div key={g.week} className="flex flex-col gap-2.5">
-              <h2 className="m-0 text-base font-black text-ink">
+              <h2 className="m-0 text-base font-bold text-ink">
                 Minggu {g.week}
                 {g.week === week && (
-                  <span className="ml-2 text-[13px] font-extrabold text-accent-edge">
+                  <span className="ml-2 text-[13px] font-semibold text-accent-edge">
                     · minggu ini
                   </span>
                 )}
@@ -152,7 +150,7 @@ const ReadingList = () => {
                     <TextCard
                       key={t.id}
                       t={t}
-                      label={`TEKS ${t.slot} · ${min}–${max} KATA`}
+                      label={`Teks ${t.slot} · ${min}–${max} kata`}
                     />
                   );
                 })}

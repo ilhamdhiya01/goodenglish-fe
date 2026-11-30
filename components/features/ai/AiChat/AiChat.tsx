@@ -55,7 +55,7 @@ const Bubble = React.memo(({ m, busy, live, question }: BubbleProps) => {
   if (m.role === "user")
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-xl rounded-br-sm bg-accent px-3.5 py-2.5 text-[15px] leading-[22px] font-bold wrap-anywhere whitespace-pre-wrap text-on-accent">
+        <div className="max-w-[85%] rounded-xl rounded-br-sm bg-accent px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-accent">
           {m.text}
         </div>
       </div>
@@ -85,7 +85,7 @@ const Bubble = React.memo(({ m, busy, live, question }: BubbleProps) => {
           )}
         </>
       ) : (
-        <span className="flex items-center gap-3 text-[13px] font-bold text-ink-2">
+        <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
           {live && <Jalak mood="berpikir" size={48} />}
           {busy ? "Sedang berpikir…" : "—"}
         </span>
@@ -106,12 +106,14 @@ const History = ({ currentId, onOpen, onDelete }: HistoryProps) => {
   const { data, isLoading, isError } = useAiConversations(true);
   if (isLoading)
     return (
-      <p className="m-0 text-[13px] font-bold text-ink-2">Memuat riwayat…</p>
+      <p className="m-0 text-[13px] font-semibold text-ink-2">
+        Memuat riwayat…
+      </p>
     );
   if (isError)
     return (
       <Card tone="redBg" pad="sm">
-        <span className="text-[13.5px] font-bold text-ink">
+        <span className="text-[14px] font-semibold text-ink">
           {accessErrorText("ai_failed")}
         </span>
       </Card>
@@ -143,13 +145,13 @@ const History = ({ currentId, onOpen, onDelete }: HistoryProps) => {
           >
             <span
               className={classNames(
-                "block w-full truncate text-[15px] font-extrabold",
+                "block w-full truncate text-[15px] font-semibold",
                 c.id === currentId ? "text-accent-edge" : "text-ink",
               )}
             >
               {c.title}
             </span>
-            <span className="mt-0.5 block w-full truncate text-[12.5px] font-bold text-ink-2">
+            <span className="mt-0.5 block w-full truncate text-[13px] font-semibold text-ink-2">
               {formatDateTime(c.updatedAt)} · {c.messageCount} pesan
             </span>
           </button>
@@ -186,10 +188,10 @@ const ContextCard = ({ text, card }: { text: string; card: boolean }) => {
         <Icon aria-hidden size={16} />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[11px] font-extrabold tracking-[0.06em] text-accent-edge uppercase">
+        <span className="text-xs font-semibold text-accent-edge">
           {card ? "Dari kartu Ulang" : "Kata"}
         </span>
-        <span className="text-[14px] leading-5 font-bold wrap-anywhere text-ink">
+        <span className="text-[14px] leading-5 font-semibold wrap-anywhere text-ink">
           {text}
         </span>
       </span>
@@ -338,12 +340,12 @@ const AiChat = React.memo(() => {
       {/* Same height as the page's top bar (--shell-top), so both bottom
           lines meet in one straight line. */}
       <header className="flex h-(--shell-top) shrink-0 items-center gap-2 border-b-2 border-line px-4 pt-[env(safe-area-inset-top)]">
-        <span className="flex-1 text-xl leading-[26px] font-black whitespace-nowrap text-ink">
+        <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink">
           {view === "history" ? "Riwayat" : "Tanya AI"}
         </span>
         <span
           title={quotaText}
-          className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-extrabold text-ink-2 sm:inline-flex"
+          className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 sm:inline-flex"
         >
           <span className="truncate">{quotaText}</span>
         </span>
@@ -382,7 +384,7 @@ const AiChat = React.memo(() => {
         </IconButton>
       </header>
       {/* The quota line moves under the header on narrow phones. */}
-      <span className="border-b-2 border-line px-4 py-1.5 text-[12.5px] font-bold text-ink-2 sm:hidden">
+      <span className="border-b-2 border-line px-4 py-1.5 text-[13px] font-semibold text-ink-2 sm:hidden">
         {quotaText}
       </span>
 
@@ -392,7 +394,7 @@ const AiChat = React.memo(() => {
       >
         {historyError && (
           <Card tone="redBg" pad="sm">
-            <span className="text-[13.5px] font-bold text-ink">
+            <span className="text-[14px] font-semibold text-ink">
               {historyError}
             </span>
           </Card>
@@ -418,7 +420,7 @@ const AiChat = React.memo(() => {
                   type="button"
                   key={q}
                   onClick={() => void ask(q)}
-                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-extrabold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken"
+                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken"
                 >
                   {q}
                 </button>
@@ -452,7 +454,7 @@ const AiChat = React.memo(() => {
         <footer className="flex flex-col gap-2 border-t-2 border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
           {word && (
             <div className="flex">
-              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-accent-line bg-accent-tint py-0.5 pr-1 pl-2.5 text-[13px] font-extrabold text-accent-edge">
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-accent-line bg-accent-tint py-0.5 pr-1 pl-2.5 text-[13px] font-semibold text-accent-edge">
                 <span className="truncate">
                   {word.mistake ? "Kalimat" : "Kata"}: {word.word}
                 </span>
@@ -472,8 +474,8 @@ const AiChat = React.memo(() => {
             <Card tone="redBg" pad="sm" className="flex-row items-center gap-3">
               <Jalak mood="sedih" size={48} />
               <span className="flex flex-col gap-1">
-                <SectionLabel tone="red">KUOTA HARI INI HABIS</SectionLabel>
-                <span className="text-[13.5px] leading-[19px] text-ink">
+                <SectionLabel tone="red">Kuota hari ini habis</SectionLabel>
+                <span className="text-[14px] leading-[19px] text-ink">
                   {accessErrorText("ai_quota_exceeded")}
                 </span>
               </span>

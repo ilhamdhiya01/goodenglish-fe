@@ -32,7 +32,7 @@ const ListeningPage = ({ tab }: { tab: ListeningTab }) => {
     <section className="flex flex-col gap-5">
       <div className="flex max-w-[760px] flex-col gap-1.5">
         <SectionLabel tone="green">
-          {String(levelName).toUpperCase()} · MINGGU {week}
+          {String(levelName)} · minggu {week}
         </SectionLabel>
         <PageHeading>Menyimak</PageHeading>
         <Lead>
@@ -51,7 +51,7 @@ const ListeningPage = ({ tab }: { tab: ListeningTab }) => {
             href={ROUTES.listeningTab(t.id)}
             aria-current={t.id === tab ? "page" : undefined}
             onClick={stopSpeaking}
-            className="hit-44 inline-flex min-h-[38px] shrink-0 items-center rounded-full border-2 border-control bg-surface px-4 text-sm font-extrabold whitespace-nowrap text-ink focus-ring hover:bg-sunken aria-[current=page]:border-accent-line aria-[current=page]:bg-accent-tint aria-[current=page]:text-accent-edge"
+            className="hit-44 inline-flex min-h-[38px] shrink-0 items-center rounded-full border-2 border-control bg-surface px-4 text-sm font-semibold whitespace-nowrap text-ink focus-ring hover:bg-sunken aria-[current=page]:border-accent-line aria-[current=page]:bg-accent-tint aria-[current=page]:text-accent-edge"
           >
             {t.label}
           </Link>

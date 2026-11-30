@@ -70,7 +70,7 @@ const AccessForm = React.memo(() => {
     <main className="mx-auto flex min-h-dvh w-full max-w-[392px] flex-col justify-center gap-6 px-4 py-12">
       <Logo variant="stacked" size="lg" className="self-center" />
       <div className="flex flex-col gap-2">
-        <SectionLabel tone="green">AKSES</SectionLabel>
+        <SectionLabel tone="green">Akses</SectionLabel>
         <PageHeading>Masukkan token akses</PageHeading>
         <Lead>
           Token diberikan oleh admin. Progres belajarmu tersimpan di token ini,
@@ -80,7 +80,7 @@ const AccessForm = React.memo(() => {
       {!online && (
         <Card tone="dashed" pad="sm" className="flex-row items-center gap-3">
           <Jalak mood="sedih" />
-          <span className="text-[13.5px] leading-[19px] font-bold text-ink-2">
+          <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
             {OFFLINE}
           </span>
         </Card>

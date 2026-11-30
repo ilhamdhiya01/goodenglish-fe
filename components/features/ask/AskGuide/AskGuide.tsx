@@ -32,12 +32,12 @@ const Pair = ({ a, b, size = 14 }: { a: string; b: string; size?: number }) => {
       className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)_auto] items-center gap-x-2 gap-y-0.5"
       style={{ fontSize: size }}
     >
-      <span className="font-semibold text-ink-2">{a}</span>
-      <span aria-hidden className="font-extrabold text-ink-3">
+      <span className="font-medium text-ink-2">{a}</span>
+      <span aria-hidden className="font-semibold text-ink-3">
         →
       </span>
       <span
-        className="leading-[22px] font-bold text-ink"
+        className="leading-[22px] font-semibold text-ink"
         style={{ fontSize: size + 1 }}
       >
         {b}
@@ -107,9 +107,9 @@ const AskGuide = React.memo(() => {
       <Card className="gap-3.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2.5">
           <SectionLabel tone="green">
-            CHEAT SHEET · SIMPAN DI KEPALA
+            Cheat sheet · simpan di kepala
           </SectionLabel>
-          <span className="text-[13px] font-semibold text-ink-2">
+          <span className="text-[13px] font-medium text-ink-2">
             S = subjek · V = kata kerja · klik baris untuk dibedah
           </span>
         </div>
@@ -126,17 +126,17 @@ const AskGuide = React.memo(() => {
                 onClick={() => pick("r" + n)}
                 className="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg py-3 pl-3.5 text-left focus-ring"
               >
-                <span className="w-[22px] text-xl font-black text-accent-edge tabular-nums">
+                <span className="w-[22px] text-xl font-bold text-accent-edge tabular-nums">
                   {n}
                 </span>
                 <div className="flex min-w-0 flex-col gap-1">
-                  <span className="text-[13px] font-extrabold text-ink-2">
+                  <span className="text-[13px] font-semibold text-ink-2">
                     {name}
                   </span>
-                  <span className="text-[13px] font-bold wrap-anywhere text-ink">
+                  <span className="text-[13px] font-semibold wrap-anywhere text-ink">
                     {f}
                   </span>
-                  <span className="text-[15px] leading-[22px] font-bold text-ink">
+                  <span className="text-[15px] leading-[22px] font-semibold text-ink">
                     {ex}
                   </span>
                   <span className="text-[13px] text-ink-2">{idOf(ex)}</span>
@@ -152,27 +152,29 @@ const AskGuide = React.memo(() => {
               key={fam}
               className="flex items-baseline gap-2.5 rounded-lg bg-sunken px-3 py-2 text-[13px]"
             >
-              <span className="w-12 flex-none font-black text-accent-edge">
+              <span className="w-12 flex-none font-bold text-accent-edge">
                 {fam}
               </span>
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-bold wrap-anywhere text-ink">{list}</span>
+                <span className="font-semibold wrap-anywhere text-ink">
+                  {list}
+                </span>
                 <span className="text-ink-2">{act}</span>
               </span>
             </div>
           ))}
         </div>
-        <span className="text-[13.5px] leading-5 font-semibold text-ink-2">
-          <b className="font-extrabold text-ink">Satu kalimat:</b> sudah ada
-          kata bantu (BE / HAVE / modal)? pindahkan ke depan. Belum ada?
-          tambahkan do/does/did dan kembalikan kata kerja ke bentuk dasar. Ada
-          kata tanya? taruh di paling depan. Yang ditanya subjeknya? tanpa kata
-          bantu. Ada pembuka sopan? urutan kembali normal.
+        <span className="text-[14px] leading-5 font-medium text-ink-2">
+          <b className="font-semibold text-ink">Satu kalimat:</b> sudah ada kata
+          bantu (BE / HAVE / modal)? pindahkan ke depan. Belum ada? tambahkan
+          do/does/did dan kembalikan kata kerja ke bentuk dasar. Ada kata tanya?
+          taruh di paling depan. Yang ditanya subjeknya? tanpa kata bantu. Ada
+          pembuka sopan? urutan kembali normal.
         </span>
       </Card>
 
       <div className="flex flex-col gap-2.5">
-        <SectionLabel>PILIH RUMUS UNTUK DIBEDAH PELAN-PELAN</SectionLabel>
+        <SectionLabel>Pilih rumus untuk dibedah pelan-pelan</SectionLabel>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-2.5">
           {rules.map((r) => {
             const on = r.id === cur;
@@ -192,25 +194,25 @@ const AskGuide = React.memo(() => {
                   <SectionLabel tone="green">{r.no}</SectionLabel>
                   <span
                     className={classNames(
-                      "text-xs font-bold",
+                      "text-xs font-semibold",
                       on ? "text-accent-edge" : "text-ink-2",
                     )}
                   >
                     {on ? "terbuka ↓" : "klik untuk buka"}
                   </span>
                 </div>
-                <span className="text-[17px] leading-[22px] font-extrabold">
+                <span className="text-[17px] leading-[22px] font-semibold">
                   {r.title}
                 </span>
                 <span
                   className={classNames(
-                    "rounded-md px-2.5 py-1.5 text-[13px] font-bold wrap-anywhere",
+                    "rounded-md px-2.5 py-1.5 text-[13px] font-semibold wrap-anywhere",
                     on ? "bg-surface" : "bg-sunken",
                   )}
                 >
                   {r.formula}
                 </span>
-                <span className="text-[13px] leading-[19px] font-semibold text-ink-2">
+                <span className="text-[13px] leading-[19px] font-medium text-ink-2">
                   {r.short}
                 </span>
               </button>
@@ -223,17 +225,17 @@ const AskGuide = React.memo(() => {
         <Card pad="lg" className="gap-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              <SectionLabel tone="green">{R.no} · DIBEDAH</SectionLabel>
-              <span className="text-[26px] leading-8 font-black tracking-[-0.01em] text-ink">
+              <SectionLabel tone="green">{R.no} · dibedah</SectionLabel>
+              <span className="text-[26px] leading-8 font-bold tracking-[-0.01em] text-ink">
                 {R.title}
               </span>
-              <span className="mt-1 self-start rounded-lg border-2 border-line bg-sunken px-3 py-2 text-[15px] font-bold wrap-anywhere text-ink">
+              <span className="mt-1 self-start rounded-lg border-2 border-line bg-sunken px-3 py-2 text-[15px] font-semibold wrap-anywhere text-ink">
                 {R.formula}
               </span>
             </div>
             <TextButton onClick={() => pick(null)}>Tutup</TextButton>
           </div>
-          <p className="m-0 max-w-[760px] text-[15px] leading-[22px] font-semibold text-pretty text-ink-2">
+          <p className="m-0 max-w-[760px] text-[15px] leading-[22px] font-medium text-pretty text-ink-2">
             {R.idea}
           </p>
 
@@ -243,14 +245,14 @@ const AskGuide = React.memo(() => {
                 key={i}
                 className="grid grid-cols-[auto_minmax(0,1fr)] gap-3.5 rounded-xl border-2 border-line px-4 py-3.5"
               >
-                <span className="inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-accent-tint text-[13px] font-black text-accent-edge">
+                <span className="inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-accent-tint text-[13px] font-bold text-accent-edge">
                   {i + 1}
                 </span>
                 <div className="flex min-w-0 flex-col gap-2">
-                  <span className="text-base leading-[22px] font-extrabold text-ink">
+                  <span className="text-base leading-[22px] font-semibold text-ink">
                     {s.t}
                   </span>
-                  <span className="text-sm leading-[22px] font-semibold text-pretty text-ink-2">
+                  <span className="text-sm leading-[22px] font-medium text-pretty text-ink-2">
                     {s.b}
                   </span>
                   <div className="flex flex-col gap-2 border-t-2 border-dashed border-line pt-2.5">
@@ -265,14 +267,14 @@ const AskGuide = React.memo(() => {
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
             <div className="flex flex-col gap-2.5 rounded-xl border-2 border-bad-line bg-bad-bg px-4 py-3.5">
-              <SectionLabel tone="red">JEBAKAN DI RUMUS INI</SectionLabel>
+              <SectionLabel tone="red">Jebakan di rumus ini</SectionLabel>
               {R.traps.map((e, i) => (
                 <Wrong key={i} e={e} dash="border-bad-line" />
               ))}
             </div>
             <div className="flex flex-col gap-2 self-start rounded-xl border-2 border-accent-line bg-accent-tint px-4 py-3.5">
-              <SectionLabel tone="green">RINGKASAN SATU KALIMAT</SectionLabel>
-              <span className="text-base leading-[22px] font-bold text-pretty text-ink">
+              <SectionLabel tone="green">Ringkasan satu kalimat</SectionLabel>
+              <span className="text-base leading-[22px] font-semibold text-pretty text-ink">
                 {R.summary}
               </span>
             </div>
@@ -281,7 +283,7 @@ const AskGuide = React.memo(() => {
           <div className="border-t-2 border-dashed border-line pt-4">
             <DrillGrid
               key={R.id}
-              label={`LATIHAN ${R.no} · UBAH, UCAPKAN, LALU BUKA`}
+              label={`Latihan ${R.no} · ubah, ucapkan, lalu buka`}
               rows={R.drill}
               showIds
             />
@@ -308,10 +310,10 @@ const AskGuide = React.memo(() => {
 
       <Card>
         <div className="flex flex-col gap-1">
-          <span className="text-[17px] leading-[22px] font-extrabold text-ink">
+          <span className="text-[17px] leading-[22px] font-semibold text-ink">
             Minta diulang atau diperjelas
           </span>
-          <span className="text-[13px] font-semibold text-ink-2">
+          <span className="text-[13px] font-medium text-ink-2">
             Kalau belum menangkap maksud lawan bicara, tanya balik dengan sopan
             (Rumus 4). Ini wajar dan lebih baik daripada menebak.
           </span>
@@ -322,7 +324,7 @@ const AskGuide = React.memo(() => {
             className="flex flex-col gap-0.5 border-t-2 border-dashed border-line pt-2.5"
           >
             <div className="flex items-center gap-2">
-              <span className="text-base leading-[22px] font-bold text-ink">
+              <span className="text-base leading-[22px] font-semibold text-ink">
                 {en}
               </span>
               <SpeakButton size={28} icon={13} text={en} />

@@ -14,7 +14,7 @@ export const NavBadge = ({
 }) => (
   <span
     className={classNames(
-      "inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-ink px-1.5 text-xs leading-none font-extrabold text-on-accent tabular-nums",
+      "inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-ink px-1.5 text-xs leading-none font-semibold text-on-accent tabular-nums",
       className,
     )}
   >

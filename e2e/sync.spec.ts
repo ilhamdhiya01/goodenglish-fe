@@ -42,7 +42,7 @@ test.describe("dua perangkat", () => {
     await page.route("**/api/v1/me/progress/known", (route) => route.abort());
     await markKnown(page.locator("article").first());
     await expect(
-      page.getByRole("button", { name: "✓ Hafal", exact: true }).first(),
+      page.getByRole("button", { name: "Hafal", exact: true }).first(),
     ).toBeVisible();
     await page.evaluate(() =>
       document.dispatchEvent(new Event("visibilitychange")),

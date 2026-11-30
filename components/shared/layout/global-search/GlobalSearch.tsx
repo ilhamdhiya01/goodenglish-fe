@@ -127,7 +127,7 @@ const GlobalSearch = React.memo(
               {s === "level" ? "Level ini" : "Semua level"}
             </Pill>
           ))}
-          <span className="ml-auto text-[13px] font-bold text-ink-2 tabular-nums">
+          <span className="ml-auto text-[13px] font-semibold text-ink-2 tabular-nums">
             {ql
               ? `${results.length} hasil`
               : `${pool.length} kata${scope === "all" ? ` · ${allowed.length} level` : ""}`}
@@ -161,12 +161,12 @@ const GlobalSearch = React.memo(
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-base leading-[22px] font-extrabold wrap-anywhere text-ink">
+                    <span className="text-base leading-[22px] font-semibold wrap-anywhere text-ink">
                       <Marked text={x.it[1]} q={viaForm ? "" : ql} />
                     </span>
                     <TypeBadge type={x.it[0]} />
                   </span>
-                  <span className="text-[13.5px] leading-[19px] font-semibold wrap-anywhere text-ink-2">
+                  <span className="text-[14px] leading-[19px] font-medium wrap-anywhere text-ink-2">
                     {x.it[3]}
                   </span>
                   {f && (
@@ -182,7 +182,7 @@ const GlobalSearch = React.memo(
                         pick(p);
                       }}
                       className={classNames(
-                        "rounded-md px-1.5 py-0.5 text-right text-[12.5px] leading-[18px] font-bold whitespace-nowrap text-ink-2",
+                        "rounded-md px-1.5 py-0.5 text-right text-[13px] leading-[18px] font-semibold whitespace-nowrap text-ink-2",
                         places.length > 1 &&
                           "underline decoration-line decoration-2 underline-offset-[3px] hover:text-accent-edge hover:decoration-accent-line",
                       )}
@@ -229,7 +229,7 @@ const GlobalSearch = React.memo(
             else if (e.key === "Escape" && variant === "bar") setOpen(false);
           }}
           placeholder="Cari kata di semua level…"
-          className="min-w-0 flex-1 border-none bg-transparent text-base font-bold text-ink outline-none"
+          className="min-w-0 flex-1 border-none bg-transparent text-base font-semibold text-ink outline-none"
         />
         {q && (
           <button
@@ -238,13 +238,13 @@ const GlobalSearch = React.memo(
               setQ("");
               if (variant === "bar") setOpen(false);
             }}
-            className="cursor-pointer rounded-sm text-[13px] font-extrabold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
+            className="cursor-pointer rounded-sm text-[13px] font-semibold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
           >
             hapus
           </button>
         )}
         {variant === "bar" && !q && (
-          <kbd className="hidden rounded-md border-2 border-line px-1.5 text-[11px] font-bold text-ink-2 lg:inline">
+          <kbd className="hidden rounded-md border-2 border-line px-1.5 text-[11px] font-semibold text-ink-2 lg:inline">
             Esc
           </kbd>
         )}
@@ -259,7 +259,7 @@ const GlobalSearch = React.memo(
             <div className="min-w-0 flex-1">{field}</div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
-          <p className="m-0 border-t-2 border-line px-4 py-3 text-[13px] font-semibold text-ink-2">
+          <p className="m-0 border-t-2 border-line px-4 py-3 text-[13px] font-medium text-ink-2">
             Ketuk hasil untuk melompat ke katanya.
           </p>
         </div>
@@ -309,14 +309,13 @@ const FormsLine = ({
 }) => {
   const parts = f.same ? [en] : [en, f.v2, f.v3];
   return (
-    <span className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-bold text-ink-2">
+    <span className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-ink-2">
       <span
         className={classNames(
-          "rounded-[6px] px-1.5 py-px text-[10.5px] font-extrabold tracking-[0.06em]",
-          f.irregular ? "bg-bad-bg text-bad" : "bg-chip text-ink-2",
+          "rounded-sm bg-chip px-2 text-xs leading-4 font-semibold text-ink-2",
         )}
       >
-        {f.irregular ? "IRREGULAR" : "REGULAR"}
+        {f.irregular ? "Irregular" : "Regular"}
       </span>
       <span className="wrap-anywhere text-ink-2">
         {parts.map((p, i) => (
@@ -327,7 +326,7 @@ const FormsLine = ({
                 i > 0 &&
                   hit &&
                   p.toLowerCase().includes(hit) &&
-                  "font-black text-ink",
+                  "font-bold text-ink",
               )}
             >
               {p}

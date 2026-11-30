@@ -1,8 +1,8 @@
 import classNames from "classnames";
 import React, { forwardRef } from "react";
 
-// Small uppercase section label ("RENCANA BELAJAR · PRE", ...). green = the
-// accent (blue); ok / red = right / wrong (e.g. "✓ RINGKASAN", "✕ JEBAKAN").
+// Small section label ("Rencana belajar · Pre", ...). green = the
+// accent (blue); ok / red = right / wrong (e.g. "✓ Ringkasan", "✕ Jebakan").
 interface SectionLabelProps {
   children: React.ReactNode;
   tone?: "muted" | "green" | "red" | "faint" | "ok";
@@ -23,7 +23,7 @@ const SectionLabel = forwardRef<HTMLSpanElement, SectionLabelProps>(
       <span
         ref={ref}
         className={classNames(
-          "text-[12.5px] leading-[18px] font-extrabold tracking-[0.07em] uppercase",
+          "text-[13px] leading-5 font-semibold",
           c,
           className,
         )}

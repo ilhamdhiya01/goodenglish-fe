@@ -57,7 +57,7 @@ const Logo = ({
       {mark}
       <span
         className={classNames(
-          "leading-none font-black tracking-[-0.02em] whitespace-nowrap",
+          "leading-none font-bold tracking-[-0.02em] whitespace-nowrap",
           s.text,
           onDark ? "text-on-accent" : "text-ink",
         )}

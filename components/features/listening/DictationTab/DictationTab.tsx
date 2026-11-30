@@ -202,13 +202,13 @@ const DictationTab = () => {
             >
               <span
                 className={classNames(
-                  "w-12 shrink-0 pt-0.5 text-sm font-black tabular-nums",
+                  "w-12 shrink-0 pt-0.5 text-sm font-bold tabular-nums",
                   d.check.score === 100 ? "text-ok" : "text-ink-2",
                 )}
               >
                 {d.check.score}%
               </span>
-              <span className="min-w-0 flex-1 text-[14.5px] leading-5 font-bold text-ink">
+              <span className="min-w-0 flex-1 text-[15px] leading-5 font-semibold text-ink">
                 {d.sentence.text}
               </span>
               <SpeakButton text={d.sentence.text} size={30} icon={14} />
@@ -224,7 +224,7 @@ const DictationTab = () => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SectionLabel tone="green">
-          TAHAP {stage} · KALIMAT {i + 1}/{set.length}
+          Tahap {stage} · kalimat {i + 1}/{set.length}
         </SectionLabel>
         <Button size="sm" onClick={() => setSet(null)}>
           Ganti tahap
@@ -269,13 +269,13 @@ const DictationTab = () => {
             <div className="flex items-baseline gap-2">
               <span
                 className={classNames(
-                  "text-xl font-black tabular-nums",
+                  "text-xl font-bold tabular-nums",
                   check.score === 100 ? "text-ok" : "text-ink",
                 )}
               >
                 {check.score}%
               </span>
-              <span className="text-[13px] font-bold text-ink-2">
+              <span className="text-[13px] font-semibold text-ink-2">
                 {check.correct} dari {check.total} kata benar
               </span>
             </div>
@@ -283,14 +283,14 @@ const DictationTab = () => {
                 are is shown, not the sentence. */}
             <WordMarks marks={check.marks} hideAnswer={hidden} />
             {hidden ? (
-              <span className="text-[13.5px] font-semibold text-ink-2">
+              <span className="text-[14px] font-medium text-ink-2">
                 Kata yang merah salah, ___ = ada yang terlewat. Dengar lagi lalu
                 coba sekali lagi.
               </span>
             ) : (
               <div className="flex items-start gap-2 rounded-lg bg-sunken px-3 py-2">
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="text-[15px] leading-[21px] font-extrabold text-ink">
+                  <span className="text-[15px] leading-[21px] font-semibold text-ink">
                     {cur.text}
                   </span>
                   {cur.meaning && (
@@ -329,7 +329,7 @@ const DictationTab = () => {
           </div>
         )}
       </Card>
-      <span className="text-[12.5px] font-semibold text-ink-3">
+      <span className="text-[13px] font-medium text-ink-3">
         Huruf besar, tanda baca, singkatan (I&apos;m = I am) dan angka (5 =
         five) tidak dihitung salah.
       </span>

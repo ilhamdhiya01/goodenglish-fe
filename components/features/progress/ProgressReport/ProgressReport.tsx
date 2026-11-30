@@ -19,10 +19,10 @@ import { SECTION_LABEL, type SectionId } from "@/lib/types/exam.types";
 
 const Stat = ({ value, label }: { value: React.ReactNode; label: string }) => (
   <div className="flex flex-col gap-0.5">
-    <span className="text-[26px] leading-8 font-black text-ink tabular-nums">
+    <span className="text-[26px] leading-8 font-bold text-ink tabular-nums">
       {value}
     </span>
-    <span className="text-[12.5px] leading-[17px] font-bold text-ink-2">
+    <span className="text-[13px] leading-[17px] font-semibold text-ink-2">
       {label}
     </span>
   </div>
@@ -42,7 +42,7 @@ const Section = ({
   children: React.ReactNode;
 }) => {
   const level = React.useContext(HeadingLevel);
-  const cls = "m-0 text-base font-black text-ink";
+  const cls = "m-0 text-base font-bold text-ink";
   return (
     <Card className="gap-3">
       <div className="flex flex-col gap-0.5">
@@ -52,7 +52,7 @@ const Section = ({
           <h3 className={cls}>{title}</h3>
         )}
         {sub && (
-          <span className="text-[12.5px] font-semibold text-ink-2">{sub}</span>
+          <span className="text-[13px] font-medium text-ink-2">{sub}</span>
         )}
       </div>
       {children}
@@ -61,7 +61,7 @@ const Section = ({
 };
 
 const CTA =
-  "inline-flex min-h-9 shrink-0 items-center rounded-lg border-2 border-control px-3 text-[13px] font-extrabold text-accent-edge focus-ring hover:bg-sunken";
+  "inline-flex min-h-9 shrink-0 items-center rounded-lg border-2 border-control px-3 text-[13px] font-semibold text-accent-edge focus-ring hover:bg-sunken";
 
 // "Progres": the report built by buildProgressReport, top to bottom.
 // Sections without data are left out. `readOnly` (admin) hides the
@@ -100,7 +100,7 @@ const ProgressReport = ({
             />
           </div>
           {sinceNote && (
-            <span className="text-[12.5px] font-semibold text-ink-2">
+            <span className="text-[13px] font-medium text-ink-2">
               {sinceNote}
             </span>
           )}
@@ -118,7 +118,7 @@ const ProgressReport = ({
                   className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sunken px-3 py-2.5"
                 >
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="text-[14.5px] font-extrabold text-ink">
+                    <span className="text-[15px] font-semibold text-ink">
                       {f.title}
                     </span>
                     <span className="text-[13px] leading-[18px] text-ink-2">
@@ -172,7 +172,7 @@ const ProgressReport = ({
                 }))}
                 title="Retensi Ulang per minggu"
                 detail={
-                  <span className="text-[12.5px] font-semibold text-ink-2">
+                  <span className="text-[13px] font-medium text-ink-2">
                     Jumlah review:{" "}
                     {r.retention
                       .filter((x) => x.reviews)
@@ -197,7 +197,7 @@ const ProgressReport = ({
                   key={g.topic}
                   className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-2.5 sm:grid-cols-[minmax(0,11rem)_1fr_auto_auto]"
                 >
-                  <span className="truncate text-[13.5px] font-bold text-ink">
+                  <span className="truncate text-[14px] font-semibold text-ink">
                     {g.label}
                   </span>
                   <span className="h-2.5 rounded-full bg-track" aria-hidden>
@@ -206,9 +206,9 @@ const ProgressReport = ({
                       style={{ width: `${Math.max(3, g.pct)}%` }}
                     />
                   </span>
-                  <span className="text-[13px] font-extrabold text-ink tabular-nums">
+                  <span className="text-[13px] font-semibold text-ink tabular-nums">
                     {g.pct}%{" "}
-                    <span className="font-semibold text-ink-2">
+                    <span className="font-medium text-ink-2">
                       ({g.seen} soal)
                     </span>
                   </span>
@@ -240,7 +240,7 @@ const ProgressReport = ({
                     key={s.id}
                     className="grid grid-cols-[6rem_1fr_auto] items-center gap-2.5"
                   >
-                    <span className="text-[13.5px] font-bold text-ink">
+                    <span className="text-[14px] font-semibold text-ink">
                       {s.label}
                     </span>
                     <span className="h-2.5 rounded-full bg-track" aria-hidden>
@@ -251,7 +251,7 @@ const ProgressReport = ({
                         }}
                       />
                     </span>
-                    <span className="text-[13px] font-extrabold text-ink tabular-nums">
+                    <span className="text-[13px] font-semibold text-ink tabular-nums">
                       {s.minutes} menit
                     </span>
                   </li>
@@ -259,7 +259,7 @@ const ProgressReport = ({
               })}
             </ul>
             {r.skillNotes.map((n) => (
-              <span key={n} className="text-[13px] font-semibold text-ink-2">
+              <span key={n} className="text-[13px] font-medium text-ink-2">
                 {n}
               </span>
             ))}
@@ -269,7 +269,7 @@ const ProgressReport = ({
         {(r.checkpoints.length > 0 || exams.length > 0 || r.placement) && (
           <Section title="Riwayat checkpoint dan ujian">
             {r.placement && (
-              <span className="text-[13.5px] font-semibold text-ink">
+              <span className="text-[14px] font-medium text-ink">
                 Tes penempatan {dayLong(dayOf(Date.parse(r.placement.date)))}:{" "}
                 {r.placement.status === "skipped" || !r.placement.recommended
                   ? "dilewati (pilih level sendiri)"
@@ -278,13 +278,10 @@ const ProgressReport = ({
             )}
             {exams.length > 0 && (
               <div className="flex flex-col gap-1">
-                <SectionLabel>UJIAN AKHIR LEVEL</SectionLabel>
+                <SectionLabel>Ujian akhir level</SectionLabel>
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {exams.map((a) => (
-                    <li
-                      key={a.id}
-                      className="text-[13.5px] font-semibold text-ink"
-                    >
+                    <li key={a.id} className="text-[14px] font-medium text-ink">
                       {dayLong(dayOf(Date.parse(a.date)))} ·{" "}
                       {levelName(a.level)} ·{" "}
                       <b className={a.passed ? "text-ok" : "text-bad"}>
@@ -307,12 +304,12 @@ const ProgressReport = ({
             )}
             {r.checkpoints.length > 0 && (
               <div className="flex flex-col gap-1">
-                <SectionLabel>CHECKPOINT MINGGUAN</SectionLabel>
+                <SectionLabel>Checkpoint mingguan</SectionLabel>
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {r.checkpoints.slice(0, 12).map((c) => (
                     <li
                       key={`${c.level}|${c.week}`}
-                      className="text-[13.5px] font-semibold text-ink"
+                      className="text-[14px] font-medium text-ink"
                     >
                       {levelName(c.level)} minggu {c.week} ·{" "}
                       <b className={c.passed ? "text-ok" : "text-ink-2"}>

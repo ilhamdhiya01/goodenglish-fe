@@ -41,7 +41,7 @@ const Heatmap = ({
               key={d}
               x={0}
               y={TOP + i * (CELL + GAP) + CELL - 3}
-              className="fill-ink-2 text-[9px] font-bold"
+              className="fill-ink-2 text-[9px] font-semibold"
             >
               {d}
             </text>
@@ -53,7 +53,7 @@ const Heatmap = ({
               key={c}
               x={LEFT + c * (CELL + GAP)}
               y={10}
-              className="fill-ink-2 text-[9px] font-bold"
+              className="fill-ink-2 text-[9px] font-semibold"
             >
               {dayShort(days[c * 7].day)}
             </text>
@@ -75,7 +75,7 @@ const Heatmap = ({
           </rect>
         ))}
       </svg>
-      <figcaption className="flex items-center gap-1.5 text-[12px] font-bold text-ink-2">
+      <figcaption className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-2">
         0 blok
         {FILL.map((f) => (
           <svg key={f} width={12} height={12} aria-hidden>

@@ -40,11 +40,11 @@ const ExamCard = ({ compact = false }: { compact?: boolean }) => {
   return (
     <Card tone={passed ? "done" : "line"} className="gap-2.5">
       <SectionLabel tone={passed ? "ok" : "green"}>
-        UJIAN AKHIR LEVEL · {levelName(level).toUpperCase()}
+        Ujian akhir level · {levelName(level)}
       </SectionLabel>
       {passed ? (
         <>
-          <span className="flex items-center gap-2 text-[15px] font-extrabold text-ink">
+          <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
             <LuAward aria-hidden size={18} className="text-ok" />
             Lulus {formatDate(passed.date)} · skor {passed.pct}%
           </span>

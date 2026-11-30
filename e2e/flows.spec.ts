@@ -48,7 +48,7 @@ test.describe("kosakata", () => {
     await openApp(page, "/vocab");
     await markKnown(page.locator("article").first());
     await expect(
-      page.getByRole("button", { name: "✓ Hafal", exact: true }).first(),
+      page.getByRole("button", { name: "Hafal", exact: true }).first(),
     ).toBeVisible();
     await expect
       .poll(() => Object.keys((api.lastPut("known") as object) ?? {}), {
@@ -73,10 +73,10 @@ test.describe("kosakata", () => {
   test("tes cepat: jawab satu soal lalu lanjut", async ({ page }) => {
     await openApp(page, "/vocab");
     await startQuickTest(page);
-    await expect(page.getByText(/SOAL 1 \/ 20/i)).toBeVisible();
+    await expect(page.getByText(/Soal 1 \/ 20/)).toBeVisible();
     await quizOptions(page).first().click();
     await page.getByRole("button", { name: "Soal berikutnya" }).click();
-    await expect(page.getByText(/SOAL 2 \/ 20/i)).toBeVisible();
+    await expect(page.getByText(/Soal 2 \/ 20/)).toBeVisible();
   });
 });
 
@@ -111,7 +111,7 @@ test.describe("grammar", () => {
     const feedback = page.getByText(/^(Benar\.|Kurang tepat\.)/).first();
 
     await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
-    await expect(page.getByText("SOAL 1 / 20").first()).toBeVisible();
+    await expect(page.getByText("Soal 1 / 20").first()).toBeVisible();
     await page.getByTestId("practice-option").first().click();
     await expect(feedback).toBeVisible();
 
@@ -159,7 +159,7 @@ test.describe("tanya AI", () => {
     test("kartu kuota habis, kolom dan Kirim nonaktif", async ({ page }) => {
       await openApp(page, "/plan");
       const panel = await openAiPanel(page);
-      await expect(panel.getByText("KUOTA HARI INI HABIS")).toBeVisible();
+      await expect(panel.getByText("Kuota hari ini habis")).toBeVisible();
       await expect(panel.getByText(/habis/i).first()).toBeVisible();
       await expect(
         panel.getByRole("textbox", { name: "Pertanyaan" }),

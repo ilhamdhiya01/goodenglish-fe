@@ -23,7 +23,7 @@ const PlayButtons = ({ onPlay, onSlow, plays, disabled }: PlayButtonsProps) => (
       Pelan
     </Button>
     {plays > 1 && (
-      <span className="text-[12.5px] font-bold text-ink-3 tabular-nums">
+      <span className="text-[13px] font-semibold text-ink-3 tabular-nums">
         diputar ulang {plays - 1}×
       </span>
     )}

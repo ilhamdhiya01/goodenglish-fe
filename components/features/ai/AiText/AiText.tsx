@@ -13,7 +13,7 @@ const inline = (text: string): React.ReactNode[] =>
     ) : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
       <i key={i}>{part.slice(1, -1)}</i>
     ) : part.startsWith("`") && part.endsWith("`") ? (
-      <code key={i} className="rounded-[6px] bg-chip px-1 font-bold">
+      <code key={i} className="rounded-[6px] bg-chip px-1 font-semibold">
         {part.slice(1, -1)}
       </code>
     ) : (
@@ -90,7 +90,7 @@ const EXAMPLE = /^\*[^*\s][^*]*\*$/;
 const example = (key: number, s: string) => (
   <span
     key={key}
-    className="block self-start rounded-sm bg-chip px-2.5 py-1.5 font-bold text-ink"
+    className="block self-start rounded-sm bg-chip px-2.5 py-1.5 font-semibold text-ink"
   >
     {s.slice(1, -1)}
   </span>
@@ -196,10 +196,10 @@ const AiText = React.memo(({ text, question }: AiTextProps) => {
           blocks.push(
             <p
               key={blocks.length}
-              className="m-0 self-start rounded-lg border-2 border-dashed border-control px-2.5 py-1 text-[13.5px]"
+              className="m-0 self-start rounded-lg border-2 border-dashed border-control px-2.5 py-1 text-[14px]"
             >
-              <span className="mr-1.5 text-[11.5px] font-extrabold tracking-[0.07em] text-ink-2">
-                SALAH KETIK
+              <span className="mr-1.5 text-xs font-semibold text-ink-2">
+                Salah ketik
               </span>
               {inline(typos)}
             </p>,

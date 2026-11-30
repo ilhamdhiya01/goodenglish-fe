@@ -33,14 +33,14 @@ const Row = ({
   return (
     <li className="flex flex-col gap-2 border-b-2 border-line py-3 last:border-b-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-[15px] font-extrabold text-ink">
+        <span className="text-[15px] font-semibold text-ink">
           {m.word}
           {m.lemma && m.lemma !== m.word && (
-            <span className="font-bold text-ink-2"> → {m.lemma}</span>
+            <span className="font-semibold text-ink-2"> → {m.lemma}</span>
           )}
-          <span className="font-bold text-ink"> = {m.meaningId}</span>
+          <span className="font-semibold text-ink"> = {m.meaningId}</span>
           {m.pron && (
-            <span className="font-semibold text-ink-2"> /{m.pron}/</span>
+            <span className="font-medium text-ink-2"> /{m.pron}/</span>
           )}
         </span>
         {!edit && (
@@ -116,7 +116,7 @@ const WordMeaningManager = () => {
   return (
     <Card pad="lg" className="gap-4">
       <div className="flex flex-col gap-1">
-        <SectionLabel tone="green">ARTI KATA DARI AI</SectionLabel>
+        <SectionLabel tone="green">Arti kata dari AI</SectionLabel>
         <span className="text-sm leading-5 text-ink-2">
           Arti kata yang dicari pelajar saat membaca, satu per kalimat. Ubah
           yang kurang tepat, atau hapus supaya dicari ulang.
@@ -137,13 +137,13 @@ const WordMeaningManager = () => {
         />
       </FieldLabel>
       {M.isLoading ? (
-        <span className="text-[13px] font-bold text-ink-2">Memuat…</span>
+        <span className="text-[13px] font-semibold text-ink-2">Memuat…</span>
       ) : M.isError ? (
-        <span className="text-sm font-bold text-bad">
+        <span className="text-sm font-semibold text-bad">
           Gagal memuat arti kata.
         </span>
       ) : list.length === 0 ? (
-        <span className="text-sm font-bold text-ink-2">
+        <span className="text-sm font-semibold text-ink-2">
           Belum ada arti kata tersimpan di level ini.
         </span>
       ) : (

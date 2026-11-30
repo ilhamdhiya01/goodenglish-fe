@@ -112,7 +112,7 @@ const WordForm = React.memo(
       <div className="flex flex-col gap-3 rounded-xl border-2 border-accent-line bg-accent-wash px-4.5 py-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2.5">
           <SectionLabel tone="green">
-            KATAKU ·{" "}
+            Kataku ·{" "}
             {form.editKey
               ? "Ubah kata"
               : "Tambah kata ke minggu " + (form.week || week)}
@@ -162,7 +162,7 @@ const WordForm = React.memo(
           />
         </FieldLabel>
         <div className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-extrabold text-ink-2">
+          <span className="text-[13px] font-semibold text-ink-2">
             Jenis ·{" "}
             <span className="text-accent-edge">
               {TYPES[fGuess] ? TYPES[fGuess].label : "Kata dasar"}
@@ -190,9 +190,11 @@ const WordForm = React.memo(
             Simpan
           </Button>
           {formErr && (
-            <span className="text-[13px] font-bold text-bad">{formErr}</span>
+            <span className="text-[13px] font-semibold text-bad">
+              {formErr}
+            </span>
           )}
-          <span className="text-[12.5px] text-ink-2">
+          <span className="text-[13px] text-ink-2">
             Tersimpan di akunmu; ikut Ekspor progres.
           </span>
         </div>

@@ -33,7 +33,7 @@ const Section = ({
   children: React.ReactNode;
 }) => (
   <section className="flex flex-col gap-3">
-    <h2 className="m-0 text-base leading-[22px] font-extrabold">{title}</h2>
+    <h2 className="m-0 text-base leading-[22px] font-semibold">{title}</h2>
     <div className="flex flex-wrap items-center gap-3">{children}</div>
   </section>
 );
@@ -64,8 +64,8 @@ const UiGallery = () => {
   return (
     <main className="mx-auto flex max-w-[960px] flex-col gap-8 px-4 py-8 md:px-8">
       <div className="flex flex-col gap-2">
-        <SectionLabel tone="green">DEV · PRIMITIVE</SectionLabel>
-        <h1 className="m-0 text-2xl leading-[30px] font-black tracking-[-0.02em] md:text-[30px] md:leading-9">
+        <SectionLabel tone="green">Dev · primitive</SectionLabel>
+        <h1 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] md:text-[30px] md:leading-9">
           Lompat · biru laut
         </h1>
         <PageHeading>PageHeading (h2)</PageHeading>
@@ -102,7 +102,7 @@ const UiGallery = () => {
         {(["line", "ink", "done", "greenBg", "redBg", "dashed"] as const).map(
           (tone) => (
             <Card key={tone} tone={tone} className="w-[260px]">
-              <span className="text-[12.5px] font-extrabold tracking-[0.07em] text-ink-2 uppercase">
+              <span className="text-[13px] font-semibold text-ink-2">
                 {tone}
               </span>
               <span className="text-[15px] leading-[22px]">
@@ -161,9 +161,9 @@ const UiGallery = () => {
         {Object.keys(TYPES).map((t) => (
           <TypeBadge key={t} type={t} />
         ))}
-        <SectionLabel>RUMUS AKTIF</SectionLabel>
-        <SectionLabel tone="green">YOU · GILIRANMU</SectionLabel>
-        <SectionLabel tone="red">✕ JEBAKAN</SectionLabel>
+        <SectionLabel>Rumus aktif</SectionLabel>
+        <SectionLabel tone="green">You · giliranmu</SectionLabel>
+        <SectionLabel tone="red">✕ Jebakan</SectionLabel>
       </Section>
 
       <Section title="Input · Select · FieldLabel">
@@ -259,7 +259,7 @@ const UiGallery = () => {
         <div className="flex w-full flex-col gap-3">
           <div className="flex min-h-[52px] flex-wrap items-center gap-2 border-b-[3px] border-ink pb-2">
             {built.map((i) => (
-              <span key={i} className="text-lg font-extrabold">
+              <span key={i} className="text-lg font-semibold">
                 {["Does", "she", "live", "in", "Bandung?"][i]}
               </span>
             ))}
@@ -355,8 +355,8 @@ const UiGallery = () => {
       {modal && (
         <Modal label="Contoh modal" onClose={() => setModal(false)}>
           <Card pad="lg">
-            <SectionLabel>MODAL</SectionLabel>
-            <span className="text-xl font-black">Soal 7 / 20</span>
+            <SectionLabel>Modal</SectionLabel>
+            <span className="text-xl font-bold">Soal 7 / 20</span>
             <Input placeholder="Ketik jawaban…" />
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setModal(false)}>
@@ -381,7 +381,7 @@ const UiGallery = () => {
               key={m}
               type="button"
               onClick={() => setSheet(false)}
-              className="flex min-h-11 items-center rounded-md px-3 text-left font-extrabold focus-ring hover:bg-sunken"
+              className="flex min-h-11 items-center rounded-md px-3 text-left font-semibold focus-ring hover:bg-sunken"
             >
               {m}
             </button>

@@ -52,7 +52,7 @@ export const topCategories = (items: MistakeRecord[], n: number) => {
 };
 
 const LEARN_CLASS =
-  "inline-flex min-h-11 items-center gap-1.5 text-sm font-extrabold text-accent-edge focus-ring hover:underline";
+  "inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-edge focus-ring hover:underline";
 
 const MistakeCard = ({ m }: { m: MistakeRecord }) => {
   const setStatus = useMistakeStore((s) => s.setStatus);
@@ -65,24 +65,24 @@ const MistakeCard = ({ m }: { m: MistakeRecord }) => {
   return (
     <Card className="gap-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-chip px-2.5 py-0.5 text-[12px] font-extrabold text-ink-2">
+        <span className="rounded-full bg-chip px-2.5 py-0.5 text-[12px] font-semibold text-ink-2">
           {cat.label}
         </span>
-        <span className="text-[12.5px] font-bold text-ink-2">
+        <span className="text-[13px] font-semibold text-ink-2">
           {m.source} · {formatDate(m.lastAt)}
           {m.count > 1 && ` · terjadi ${m.count} kali`}
         </span>
       </div>
       <div className="flex flex-col gap-1.5">
-        <span className="text-[15px] leading-[21px] font-semibold text-ink-2">
-          <span aria-hidden className="mr-1.5 font-black text-bad">
+        <span className="text-[15px] leading-[21px] font-medium text-ink-2">
+          <span aria-hidden className="mr-1.5 font-bold text-bad">
             ✕
           </span>
           <span className="sr-only">Jawabanku: </span>
           <s className="decoration-bad decoration-2">{m.wrong}</s>
         </span>
-        <span className="flex items-start gap-2 text-base leading-[22px] font-extrabold text-ink">
-          <span aria-hidden className="font-black text-ok">
+        <span className="flex items-start gap-2 text-base leading-[22px] font-semibold text-ink">
+          <span aria-hidden className="font-bold text-ok">
             ✓
           </span>
           <span className="sr-only">Yang benar: </span>
@@ -91,7 +91,7 @@ const MistakeCard = ({ m }: { m: MistakeRecord }) => {
         </span>
       </div>
       {!!m.explanation_id && (
-        <span className="text-[13.5px] leading-[19px] text-ink-2">
+        <span className="text-[14px] leading-[19px] text-ink-2">
           {m.explanation_id}
         </span>
       )}
@@ -178,7 +178,7 @@ const MyMistakes = () => {
         className="max-w-[760px] items-center py-8 text-center"
       >
         <Jalak mood="senang" />
-        <span className="text-[15px] font-extrabold text-ink">
+        <span className="text-[15px] font-semibold text-ink">
           Buku kesalahanmu masih kosong.
         </span>
         <span className="max-w-[520px] text-sm leading-5 text-ink-2">
@@ -194,24 +194,24 @@ const MyMistakes = () => {
     <div className="flex max-w-[760px] flex-col gap-4">
       <Card className="gap-3">
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-          <span className="text-2xl font-black text-ink tabular-nums">
+          <span className="text-2xl font-bold text-ink tabular-nums">
             {active}
-            <span className="ml-1.5 text-sm font-bold text-ink-2">
+            <span className="ml-1.5 text-sm font-semibold text-ink-2">
               kesalahan aktif
             </span>
           </span>
-          <span className="text-sm font-bold text-ink-2 tabular-nums">
+          <span className="text-sm font-semibold text-ink-2 tabular-nums">
             {mastered} sudah dikuasai
           </span>
         </div>
         {!!top.length && (
           <div className="flex flex-col gap-2">
-            <SectionLabel>KATEGORI TERBANYAK</SectionLabel>
+            <SectionLabel>Kategori terbanyak</SectionLabel>
             <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
               {top.map(([id, n]) => (
                 <li
                   key={id}
-                  className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-2.5 text-[13.5px] font-bold text-ink"
+                  className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-2.5 text-[14px] font-semibold text-ink"
                 >
                   <span className="truncate">{categoryOf(id).label}</span>
                   <span aria-hidden className="h-2.5 rounded-full bg-track">
@@ -263,7 +263,7 @@ const MyMistakes = () => {
         </FieldLabel>
       </div>
 
-      <span className="text-[13px] font-bold text-ink-2" aria-live="polite">
+      <span className="text-[13px] font-semibold text-ink-2" aria-live="polite">
         {list.length} kesalahan
       </span>
       {list.length ? (
@@ -276,7 +276,7 @@ const MyMistakes = () => {
         </ul>
       ) : (
         <Card tone="dashed" className="py-6 text-center">
-          <span className="text-sm font-bold text-ink-2">
+          <span className="text-sm font-semibold text-ink-2">
             Tidak ada kesalahan di filter ini.
           </span>
         </Card>

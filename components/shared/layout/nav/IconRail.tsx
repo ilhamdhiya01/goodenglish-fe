@@ -50,7 +50,7 @@ const IconRail = React.memo(({ className }: { className?: string }) => {
             )}
             <span
               aria-hidden
-              className="pointer-events-none absolute left-[calc(100%+10px)] z-40 hidden rounded-md bg-ink px-2.5 py-1.5 text-[13px] font-extrabold whitespace-nowrap text-on-accent group-hover:block group-focus-visible:block"
+              className="pointer-events-none absolute left-[calc(100%+10px)] z-40 hidden rounded-md bg-ink px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-on-accent group-hover:block group-focus-visible:block"
             >
               {label}
             </span>

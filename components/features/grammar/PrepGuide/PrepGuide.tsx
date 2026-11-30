@@ -28,7 +28,7 @@ const PrepGuide = React.memo(() => {
           <Card pad="lg" className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
-                TABEL RINGKAS · IN, ON, AT
+                Tabel ringkas · in, on, at
               </SectionLabel>
               <span className="text-sm leading-5 text-pretty text-ink-2">
                 Baca per baris. Dari kiri ke kanan, cakupannya makin sempit:
@@ -41,15 +41,15 @@ const PrepGuide = React.memo(() => {
                   key={i}
                   className="grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg px-3 py-2.5 odd:bg-sunken md:grid-cols-[120px_repeat(3,minmax(0,1fr))] md:gap-3"
                 >
-                  <span className="text-[13.5px] font-extrabold text-ink">
+                  <span className="text-[14px] font-semibold text-ink">
                     {cat}
                   </span>
                   {vals.map((v, j) => (
                     <div key={j} className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-[12px] font-black tracking-[0.07em] text-accent-edge">
+                      <span className="text-xs font-semibold text-accent-edge">
                         {COLS[j]}
                       </span>
-                      <span className="text-[15px] leading-[22px] font-bold text-pretty text-ink">
+                      <span className="text-[15px] leading-[22px] font-semibold text-pretty text-ink">
                         {v}
                       </span>
                     </div>
@@ -61,7 +61,7 @@ const PrepGuide = React.memo(() => {
         }
         pairs={
           <Card pad="lg" className="gap-4">
-            <SectionLabel tone="green">SERING TERTUKAR</SectionLabel>
+            <SectionLabel tone="green">Sering tertukar</SectionLabel>
             <div className="grid gap-3 md:grid-cols-2">
               {PREP_PAIRS.map(([a, ai, b, bi], i) => (
                 <div
@@ -74,7 +74,7 @@ const PrepGuide = React.memo(() => {
                   ].map(([en, id], k) => (
                     <div key={k} className="flex flex-col gap-px">
                       <div className="flex items-center gap-2">
-                        <span className="text-base leading-[22px] font-bold text-ink">
+                        <span className="text-base leading-[22px] font-semibold text-ink">
                           {en}
                         </span>
                         <SpeakButton

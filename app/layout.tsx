@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 };
 
 // Self-hosted by next/font. Nunito is a variable font, so one file per style
-// covers every weight the UI uses (600–900); --font-sans in globals.css reads
+// covers every weight the UI uses (500–700); --font-sans in globals.css reads
 // these variables.
 const nunito = Nunito({
   subsets: ["latin", "latin-ext"],

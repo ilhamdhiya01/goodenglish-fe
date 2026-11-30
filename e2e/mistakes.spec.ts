@@ -107,7 +107,7 @@ test.describe("Ulang", () => {
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))
       .toContain('"ulang":false');
-    const quiz = page.getByText(/KUIS PENGGANTI ULANG/);
+    const quiz = page.getByText(/Kuis pengganti ulang/);
     await expect(quiz).toBeVisible();
     for (let i = 0; i < 5; i++) {
       await page
@@ -323,7 +323,7 @@ test.describe("Punyaku", () => {
       await expect(
         page.getByText("2 kesalahan", { exact: true }),
       ).toBeVisible();
-      await expect(page.getByText("KATEGORI TERBANYAK")).toBeVisible();
+      await expect(page.getByText("Kategori terbanyak")).toBeVisible();
       await axe(page, "punyaku");
 
       await page.getByLabel("Sumber").selectOption("Tanya AI");

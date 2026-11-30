@@ -81,11 +81,11 @@ const TtsBootstrap = () => {
       >
         <div className="flex items-start gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-sm font-extrabold text-ink">
+            <span className="text-sm font-semibold text-ink">
               Mengunduh suara AI…{" "}
               <span className="tabular-nums">{progress}%</span>
             </span>
-            <span className="text-[12.5px] leading-[17px] font-semibold text-ink-2">
+            <span className="text-[13px] leading-[17px] font-medium text-ink-2">
               ±90 MB, sekali saja. Aplikasi tetap bisa dipakai.
             </span>
           </div>
@@ -105,7 +105,7 @@ const TtsBootstrap = () => {
     return (
       <div role="status" className={card}>
         <LuCircleCheck aria-hidden size={18} className="shrink-0 text-ok" />
-        <span className="text-sm font-extrabold text-ink">
+        <span className="text-sm font-semibold text-ink">
           Suara AI siap dipakai.
         </span>
       </div>
@@ -114,7 +114,7 @@ const TtsBootstrap = () => {
   if (status === "error" && autoLoad && !hidden) {
     return (
       <div role="alert" className={card}>
-        <span className="min-w-0 flex-1 text-sm leading-5 font-bold text-ink">
+        <span className="min-w-0 flex-1 text-sm leading-5 font-semibold text-ink">
           Suara AI gagal diunduh. Periksa koneksi internetmu.
         </span>
         <Button

@@ -30,7 +30,7 @@ const WordTile = forwardRef<HTMLButtonElement, WordTileProps>(
       ref={ref}
       type={type}
       className={classNames(
-        "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border-2 px-3.5 py-2 text-[15px] leading-5 font-extrabold focus-ring transition-colors",
+        "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border-2 px-3.5 py-2 text-[15px] leading-5 font-semibold focus-ring transition-colors",
         selected
           ? "border-accent bg-accent-tint text-accent-edge edge [--edge:var(--color-accent)]"
           : used || cross
@@ -41,7 +41,7 @@ const WordTile = forwardRef<HTMLButtonElement, WordTileProps>(
       {...rest}
     >
       {cross && (
-        <span aria-hidden className="font-black text-bad">
+        <span aria-hidden className="font-bold text-bad">
           ✕
         </span>
       )}

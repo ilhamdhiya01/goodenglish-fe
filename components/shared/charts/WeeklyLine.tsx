@@ -57,7 +57,7 @@ const WeeklyLine = ({
               x={LEFT - 6}
               y={yOf(g) + 3}
               textAnchor="end"
-              className="fill-ink-2 text-[11.5px] font-bold"
+              className="fill-ink-2 text-[12px] font-semibold"
             >
               {g}%
             </text>
@@ -94,7 +94,7 @@ const WeeklyLine = ({
                 x={xOf(i)}
                 y={yOf(p.pct) - 8}
                 textAnchor="middle"
-                className="fill-ink text-[12.5px] font-extrabold"
+                className="fill-ink text-[13px] font-semibold"
               >
                 {p.pct}%
               </text>
@@ -104,7 +104,7 @@ const WeeklyLine = ({
                 x={i === points.length - 1 ? W : xOf(i)}
                 y={H - 6}
                 textAnchor={i === points.length - 1 ? "end" : "middle"}
-                className="fill-ink-2 text-[11.5px] font-bold"
+                className="fill-ink-2 text-[12px] font-semibold"
               >
                 {dayShort(p.week)}
               </text>

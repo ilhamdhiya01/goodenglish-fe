@@ -81,7 +81,7 @@ test.describe("pelajar baru", () => {
     // Dictation questions play their sentence.
     let played = false;
     for (let i = 0; i < 45; i++) {
-      if (await page.getByText("HASIL TES PENEMPATAN").isVisible()) break;
+      if (await page.getByText("Hasil tes penempatan").isVisible()) break;
       const put = runner(page).getByRole("button", { name: "Putar" });
       if (!played && (await put.isVisible())) {
         await put.click();
@@ -90,7 +90,7 @@ test.describe("pelajar baru", () => {
       }
       await answerAny(page);
     }
-    await expect(page.getByText("HASIL TES PENEMPATAN")).toBeVisible();
+    await expect(page.getByText("Hasil tes penempatan")).toBeVisible();
     await expect(page.getByText(/Pemula · minggu 1/)).toBeVisible();
     expect(played).toBe(true);
     await axe(page, "hasil");
@@ -119,7 +119,7 @@ test.describe("pelajar lama", () => {
       page.getByRole("dialog", { name: "Selamat datang" }),
     ).toHaveCount(0);
     await expect(
-      page.getByText("UJIAN AKHIR LEVEL · PRE-INTERMEDIATE"),
+      page.getByText("Ujian akhir level · Pre-intermediate"),
     ).toBeVisible();
     await expect(page.getByText(/Terbuka saat 80% kata/)).toBeVisible();
   });
@@ -194,7 +194,7 @@ test.describe("ujian akhir level", () => {
     await expect(page.getByText(/Soal 1 dari 40/)).toBeVisible();
     for (let i = 0; i < 40; i++) await answerAny(page);
     await expect(page.getByText(/Belum lulus/).first()).toBeVisible();
-    await expect(page.getByText("LATIHAN YANG DISARANKAN")).toBeVisible();
+    await expect(page.getByText("Latihan yang disarankan")).toBeVisible();
     await axe(page, "hasil ujian");
     await expect
       .poll(
@@ -272,12 +272,12 @@ test.describe("wajib lulus ujian", () => {
     await openApp(page, "/vocab");
     await page.getByRole("button", { name: /pilih level$/ }).click();
     await expect(
-      page.getByText("🔒 Lulus ujian akhir level sebelumnya dulu").first(),
+      page.getByText("Lulus ujian akhir level sebelumnya dulu").first(),
     ).toBeVisible();
     // Two levels above pre: intermediate and upper.
     await expect(
       page
-        .getByText("🔒 Lulus ujian akhir level sebelumnya dulu")
+        .getByText("Lulus ujian akhir level sebelumnya dulu")
         .filter({ visible: true }),
     ).toHaveCount(2);
   });
@@ -314,7 +314,7 @@ test.describe("admin", () => {
     await expect(
       page.getByText(/Tes penempatan .*: Intermediate minggu 5/),
     ).toBeVisible();
-    await expect(page.getByText("UJIAN AKHIR LEVEL")).toBeVisible();
+    await expect(page.getByText("Ujian akhir level")).toBeVisible();
     await expect(page.getByText(/Lulus 82%/)).toBeVisible();
   });
 });

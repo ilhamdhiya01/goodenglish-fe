@@ -16,18 +16,18 @@ const RoleplayRecent = () => {
   return (
     <Card className="gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionLabel tone="green">RIWAYAT MAIN PERAN</SectionLabel>
+        <SectionLabel tone="green">Riwayat main peran</SectionLabel>
         {history.length > 0 && (
           <Link
             href={ROUTES.ROLEPLAY_HISTORY}
-            className="inline-flex min-h-11 items-center rounded-md text-[13px] font-extrabold text-accent-edge focus-ring"
+            className="inline-flex min-h-11 items-center rounded-md text-[13px] font-semibold text-accent-edge focus-ring"
           >
             Lihat semua ({history.length})
           </Link>
         )}
       </div>
       {history.length === 0 ? (
-        <span className="text-[13.5px] font-semibold text-ink-2">
+        <span className="text-[14px] font-medium text-ink-2">
           Belum ada sesi. Tekan &quot;Main peran&quot; di skenario mana pun
           untuk mulai.
         </span>

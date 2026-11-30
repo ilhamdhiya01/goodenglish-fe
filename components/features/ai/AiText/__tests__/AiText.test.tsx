@@ -32,7 +32,7 @@ describe("AiText", () => {
       />,
     );
     const notice = container.querySelector("p");
-    expect(notice?.textContent).toBe("SALAH KETIKsomtimes → sometimes");
+    expect(notice?.textContent).toBe("Salah ketiksomtimes → sometimes");
     expect(notice?.querySelector("i")?.textContent).toBe("somtimes");
     expect(notice?.querySelector("b")?.textContent).toBe("sometimes");
   });
@@ -76,7 +76,7 @@ describe("AiText", () => {
         question="I have to separate this line"
       />,
     );
-    expect(container.textContent).not.toContain("SALAH KETIK");
+    expect(container.textContent).not.toContain("Salah ketik");
     expect(container.textContent).toContain("Kalimatmu sudah benar!");
   });
 

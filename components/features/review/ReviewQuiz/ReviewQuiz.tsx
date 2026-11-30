@@ -48,7 +48,7 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
   if (done)
     return (
       <Card tone="greenBg" className="gap-1.5">
-        <span role="status" className="text-[15px] font-extrabold text-ink">
+        <span role="status" className="text-[15px] font-semibold text-ink">
           ✓ Kuis selesai: {right}/{qs.length} benar. Blok Ulang hari ini
           tercentang.
         </span>
@@ -95,9 +95,9 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
   return (
     <Card className="gap-3">
       <SectionLabel>
-        KUIS PENGGANTI ULANG · SOAL {i + 1} DARI {qs.length}
+        Kuis pengganti ulang · soal {i + 1} dari {qs.length}
       </SectionLabel>
-      <span className="text-[15px] leading-[22px] font-bold text-ink">
+      <span className="text-[15px] leading-[22px] font-semibold text-ink">
         Mana kalimat yang benar?
       </span>
       <div className="flex flex-col gap-2.5">
@@ -126,7 +126,7 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
           <span
             role="status"
             className={classNames(
-              "flex items-center gap-2 text-[15px] font-extrabold",
+              "flex items-center gap-2 text-[15px] font-semibold",
               picked === q.right ? "text-ok" : "text-bad",
             )}
           >

@@ -18,15 +18,15 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import SharedWordForm from "../SharedWordForm";
 import TokenRowMenu from "../TokenRowMenu";
 
-const HEADS = ["MINGGU", "KATA", "ARTI", "JENIS", "CONTOH", ""];
+const HEADS = ["Minggu", "Kata", "Arti", "Jenis", "Contoh", ""];
 
-// From 700px a table; below it each word is a card of "label  value" lines
+// From 1100px a table; below it each word is a card of "label  value" lines
 // (same markup, only the CSS changes — see TokenManager).
 const TD =
-  "md:border-b-2 md:border-line md:px-3 md:py-2.5 max-md:flex max-md:items-baseline max-md:gap-3";
+  "lg:border-b-2 lg:border-line lg:px-3 lg:py-2.5 max-lg:flex max-lg:items-baseline max-lg:gap-3";
 
 const CellLabel = ({ children }: { children: React.ReactNode }) => (
-  <span className="w-[88px] shrink-0 text-[12.5px] leading-[18px] font-extrabold tracking-[0.07em] text-ink-3 uppercase md:hidden">
+  <span className="w-[88px] shrink-0 text-[13px] leading-5 font-semibold text-ink-3 lg:hidden">
     {children}
   </span>
 );
@@ -107,7 +107,7 @@ const WordManager = React.memo(() => {
       {mode === "create" && (
         <Modal label="Kata baru" size="lg" onClose={() => setMode("none")}>
           <SharedWordForm
-            title="KATA BARU"
+            title="Kata baru"
             submitLabel="Tambah kata"
             defaultLevel={level}
             words={all}
@@ -125,7 +125,7 @@ const WordManager = React.memo(() => {
         >
           <SharedWordForm
             key={editing.id}
-            title={`UBAH · ${editing.en.toUpperCase()}`}
+            title={`Ubah · ${editing.en}`}
             submitLabel="Simpan"
             editing={editing}
             words={all}
@@ -145,7 +145,7 @@ const WordManager = React.memo(() => {
             onClick={() => setLevel(l.id)}
           >
             {l.label}
-            <span className="font-bold tabular-nums">
+            <span className="font-semibold tabular-nums">
               {all.filter((w) => w.level === l.id).length}
             </span>
           </Pill>
@@ -155,50 +155,52 @@ const WordManager = React.memo(() => {
       <Card
         tone="line"
         pad="sm"
-        className="max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none"
+        className="max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:shadow-none"
       >
         {!words && !isError ? (
-          <span className="p-2 text-[13px] font-bold text-ink-2">Memuat…</span>
+          <span className="p-2 text-[13px] font-semibold text-ink-2">
+            Memuat…
+          </span>
         ) : isError ? (
-          <span className="p-2 text-sm font-bold text-bad">
+          <span className="p-2 text-sm font-semibold text-bad">
             Gagal memuat kosakata bersama.
           </span>
         ) : !rows.length ? (
-          <span className="p-2 text-sm font-semibold text-ink-2">
+          <span className="p-2 text-sm font-medium text-ink-2">
             Belum ada kata tambahan di level ini.
           </span>
         ) : (
-          <table className="w-full border-collapse text-left text-sm max-md:block">
-            <thead className="max-md:hidden">
+          <table className="w-full border-collapse text-left text-sm max-lg:block">
+            <thead className="max-lg:hidden">
               <tr>
                 {HEADS.map((h) => (
                   <th
                     key={h}
-                    className="border-b-2 border-line px-3 py-2.5 text-[12.5px] leading-[18px] font-extrabold tracking-[0.07em] text-ink-3 uppercase"
+                    className="border-b-2 border-line px-3 py-2.5 text-[13px] leading-5 font-semibold text-ink-3"
                   >
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="max-md:flex max-md:flex-col max-md:gap-3">
+            <tbody className="max-lg:flex max-lg:flex-col max-lg:gap-3">
               {rows.map((w) => (
                 <tr
                   key={w.id}
-                  className="align-top max-md:relative max-md:flex max-md:flex-col max-md:gap-2 max-md:rounded-xl max-md:border-2 max-md:border-line max-md:bg-surface max-md:p-4 max-md:edge-card md:h-11"
+                  className="align-top max-lg:relative max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:rounded-xl max-lg:border-2 max-lg:border-line max-lg:bg-surface max-lg:p-4 max-lg:edge-card lg:h-11"
                 >
-                  <td className={classNames(TD, "tabular-nums max-md:pr-12")}>
+                  <td className={classNames(TD, "tabular-nums max-lg:pr-12")}>
                     <CellLabel>{HEADS[0]}</CellLabel>
-                    <span className="font-extrabold text-ink-2">
+                    <span className="font-semibold text-ink-2">
                       {String(w.week).padStart(2, "0")}
                     </span>
                   </td>
                   <td className={TD}>
                     <CellLabel>{HEADS[1]}</CellLabel>
                     <div className="flex flex-col gap-0.5">
-                      <span className="font-extrabold text-ink">{w.en}</span>
+                      <span className="font-semibold text-ink">{w.en}</span>
                       {w.pron && (
-                        <span className="text-[12.5px] font-semibold text-ink-2">
+                        <span className="text-[13px] font-medium text-ink-2">
                           {w.pron}
                         </span>
                       )}
@@ -212,11 +214,11 @@ const WordManager = React.memo(() => {
                     <CellLabel>{HEADS[3]}</CellLabel>
                     <TypeBadge type={w.type} />
                   </td>
-                  <td className={classNames(TD, "text-ink-2 md:max-w-[280px]")}>
+                  <td className={classNames(TD, "text-ink-2 lg:max-w-[280px]")}>
                     <CellLabel>{HEADS[4]}</CellLabel>
                     <span className="italic">{w.example || "—"}</span>
                   </td>
-                  <td className="max-md:absolute max-md:top-3 max-md:right-3 md:border-b-2 md:border-line md:px-3 md:py-1">
+                  <td className="max-lg:absolute max-lg:top-3 max-lg:right-3 lg:border-b-2 lg:border-line lg:px-3 lg:py-1">
                     <div className="flex justify-end">
                       <TokenRowMenu
                         groups={[

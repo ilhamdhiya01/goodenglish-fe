@@ -181,7 +181,7 @@ const MenuItem = ({
         onSelect();
       }}
       className={classNames(
-        "flex min-h-11 w-full cursor-pointer flex-col items-start justify-center rounded-md px-3 py-2 text-left text-sm font-extrabold outline-none focus:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-disabled:cursor-not-allowed aria-disabled:text-ink-3",
+        "flex min-h-11 w-full cursor-pointer flex-col items-start justify-center rounded-md px-3 py-2 text-left text-sm font-semibold outline-none focus:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-disabled:cursor-not-allowed aria-disabled:text-ink-3",
         tone === "bad" ? "text-bad" : "text-ink hover:bg-sunken",
         selected && "bg-accent-tint text-accent-edge",
       )}
@@ -195,7 +195,7 @@ const MenuItem = ({
         children
       )}
       {hint && (
-        <span className="text-[12.5px] leading-[18px] font-bold text-ink-2">
+        <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
           {hint}
         </span>
       )}

@@ -44,14 +44,14 @@ const Box = ({ req }: { req: Request }) => {
           <div className="flex min-w-0 flex-col gap-1.5 pt-1">
             <h2
               id="confirm-title"
-              className="m-0 text-lg leading-6 font-black text-pretty text-ink"
+              className="m-0 text-lg leading-6 font-bold text-pretty text-ink"
             >
               {req.title}
             </h2>
             {req.message && (
               <p
                 id="confirm-message"
-                className="m-0 text-[14.5px] leading-[21px] text-pretty text-ink-2"
+                className="m-0 text-[15px] leading-[21px] text-pretty text-ink-2"
               >
                 {req.message}
               </p>

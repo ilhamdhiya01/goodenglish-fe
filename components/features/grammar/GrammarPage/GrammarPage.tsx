@@ -45,9 +45,9 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
 
   return (
     <section className="flex flex-col gap-5">
-      <div className="grid items-start gap-5 md:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
         {/* Phone: one select; wider screens: the list of sections. */}
-        <FieldLabel label="Bagian" className="md:hidden">
+        <FieldLabel label="Bagian" className="lg:hidden">
           <Select
             value={sub}
             aria-label={`Bagian: ${current?.label ?? ""}`}
@@ -68,11 +68,11 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
         </FieldLabel>
         <nav
           aria-label="Bagian panduan grammar"
-          className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 md:sticky md:top-[calc(var(--shell-top)+24px)] md:flex"
+          className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
         >
           {GRAMMAR_GROUPS.map((g) => (
             <React.Fragment key={g}>
-              <span className="px-3 pt-2.5 pb-1 text-[11.5px] font-black tracking-[0.08em] text-ink-3 uppercase first:pt-1">
+              <span className="px-3 pt-3 pb-1 text-[13px] font-semibold text-ink-3 first:pt-1">
                 {g}
               </span>
               {GRAMMAR_SUBS.filter((x) => x.group === g).map(

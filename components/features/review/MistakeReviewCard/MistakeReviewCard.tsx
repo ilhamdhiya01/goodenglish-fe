@@ -138,7 +138,7 @@ const Yours = ({ marks }: { marks: WordMark[] }) => (
           {m.word}
         </span>
       ) : m.kind === "missing" ? (
-        <span key={i} className="font-extrabold text-ok">
+        <span key={i} className="font-semibold text-ok">
           <span className="sr-only">Terlewat: </span>
           {m.expected}
         </span>
@@ -294,18 +294,18 @@ const MistakeReviewCard = ({
 
   return (
     <Card pad="lg" className="gap-5">
-      <span className="text-[13px] font-semibold text-ink-3">
+      <span className="text-[13px] font-medium text-ink-3">
         Kesalahan{listen ? ` · ${cat.label}` : ""} · dari {m.source}
         {m.count > 1 ? `, ${m.count} kali` : ""}
       </span>
 
       {revealed ? (
         <>
-          <span className="text-[15px] font-bold text-ink-2">
+          <span className="text-[15px] font-semibold text-ink-2">
             {listen ? "Kalimat yang diputar" : <Marked parts={marked} />}
           </span>
           <div className="flex items-start gap-3">
-            <span className="min-w-0 flex-1 text-[28px] leading-9 font-black tracking-[-0.015em] wrap-anywhere text-ink">
+            <span className="min-w-0 flex-1 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
               {m.correct}
             </span>
             <SpeakButton text={m.correct} />
@@ -316,7 +316,7 @@ const MistakeReviewCard = ({
           <p
             role="status"
             className={classNames(
-              "m-0 text-[15px] font-bold",
+              "m-0 text-[15px] font-semibold",
               result === "bad"
                 ? "text-bad"
                 : result === "near"
@@ -343,12 +343,12 @@ const MistakeReviewCard = ({
           </p>
           {listen && result !== "ok" && <Yours marks={marks} />}
           {listen && (
-            <p className="m-0 text-[13.5px] text-ink-3">
+            <p className="m-0 text-[14px] text-ink-3">
               Dulu kamu menulis: <s className="decoration-2">{m.wrong}</s>
             </p>
           )}
           {!listen && !!m.explanation_id && (
-            <p className="m-0 text-[14.5px] leading-[22px] text-ink">
+            <p className="m-0 text-[15px] leading-[22px] text-ink">
               {m.explanation_id}
             </p>
           )}
@@ -369,7 +369,7 @@ const MistakeReviewCard = ({
             >
               Lanjut
             </Button>
-            <span className="text-center text-[13px] font-semibold text-ink-3">
+            <span className="text-center text-[13px] font-medium text-ink-3">
               {comesBack(how)}
             </span>
           </div>
@@ -378,7 +378,7 @@ const MistakeReviewCard = ({
         <>
           {listen ? (
             <div className="flex flex-col gap-2.5">
-              <span className="text-sm font-semibold text-ink-2">
+              <span className="text-sm font-medium text-ink-2">
                 Dengarkan, lalu tulis kalimatnya.
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -394,7 +394,7 @@ const MistakeReviewCard = ({
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <span className="text-[13px] font-bold text-bad">
+              <span className="text-[13px] font-semibold text-bad">
                 {shown !== m.wrong
                   ? anyMarked
                     ? "Jawabanmu terakhir masih salah di bagian yang ditandai"
@@ -403,15 +403,15 @@ const MistakeReviewCard = ({
                     ? "Kalimat ini salah di bagian yang ditandai"
                     : "Kalimat ini salah"}
               </span>
-              <p className="m-0 text-[28px] leading-9 font-black tracking-[-0.015em] wrap-anywhere text-ink">
+              <p className="m-0 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
                 <Marked parts={marked} />
               </p>
               {!!meaning && (
                 <span className="text-[15px] text-ink-2">{meaning}</span>
               )}
               {!!topic && (
-                <span className="text-sm font-semibold text-ink-2">
-                  Materi: <b className="font-extrabold text-ink">{topic}</b> ·{" "}
+                <span className="text-sm font-medium text-ink-2">
+                  Materi: <b className="font-semibold text-ink">{topic}</b> ·{" "}
                   {ruleLink}
                 </span>
               )}
@@ -493,7 +493,7 @@ const MistakeReviewCard = ({
             {arming && (
               <span
                 role="status"
-                className="text-[13px] font-semibold text-ink-2"
+                className="text-[13px] font-medium text-ink-2"
               >
                 Menyiapkan mikrofon… tunggu tanda merah.
               </span>
@@ -501,7 +501,7 @@ const MistakeReviewCard = ({
             {recording && (
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-bad"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-bad"
               >
                 <span
                   aria-hidden="true"
@@ -513,7 +513,10 @@ const MistakeReviewCard = ({
               </span>
             )}
             {micNote && (
-              <span role="status" className="text-[13px] font-bold text-ink-2">
+              <span
+                role="status"
+                className="text-[13px] font-semibold text-ink-2"
+              >
                 {micNote}
               </span>
             )}

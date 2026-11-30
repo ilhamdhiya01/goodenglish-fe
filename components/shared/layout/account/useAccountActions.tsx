@@ -133,7 +133,7 @@ export const useAccountActions = () => {
       {voiceOpen && (
         <Modal label="Suara pengucap" onClose={() => setVoiceOpen(false)}>
           <Card pad="lg">
-            <span className="text-xl leading-[26px] font-black">
+            <span className="text-xl leading-[26px] font-bold">
               Suara pengucap
             </span>
             <VoiceFields />

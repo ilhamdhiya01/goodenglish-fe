@@ -75,11 +75,11 @@ const TenseGuide = React.memo(() => {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
             {tips.map(([h, b]) => (
               <Card key={h} pad="lg" className="gap-2">
-                <span className="text-[15px] leading-[22px] font-extrabold text-accent-edge">
+                <span className="text-[15px] leading-[22px] font-semibold text-accent-edge">
                   {h}
                 </span>
                 <span className="text-[15px] leading-[22px] text-ink">
-                  <Rich text={b} boldClassName="font-extrabold" />
+                  <Rich text={b} boldClassName="font-semibold" />
                 </span>
               </Card>
             ))}
@@ -89,11 +89,11 @@ const TenseGuide = React.memo(() => {
 
       <Card tone="ink" className="gap-2">
         <SectionLabel tone="green">
-          {core.length} TENSE INI DULU · PALING SERING DIPAKAI SAAT NGOBROL
+          {core.length} tense ini dulu · paling sering dipakai saat ngobrol
         </SectionLabel>
         <span className="text-[15px] leading-[22px] text-pretty text-ink">
           Kuasai yang ditandai hijau di tabel sampai otomatis:{" "}
-          <b className="font-extrabold">
+          <b className="font-semibold">
             {rows
               .filter((r) => isCore(r.name))
               .map((r) => r.name)
@@ -108,15 +108,15 @@ const TenseGuide = React.memo(() => {
       <div className="overflow-x-auto rounded-xl border-2 border-line bg-surface">
         <div className="min-w-[720px]">
           <div
-            className="grid border-b-2 border-line text-[12.5px] font-extrabold tracking-[0.07em] text-ink-3 uppercase"
+            className="grid border-b-2 border-line text-[13px] font-semibold text-ink-3"
             style={{ gridTemplateColumns: COL }}
           >
             <span className="sticky left-0 z-[1] bg-surface px-4 py-2.5">
-              TENSE
+              Tense
             </span>
-            <span className="px-4 py-2.5">DIPAKAI UNTUK</span>
-            <span className="px-4 py-2.5">POLA</span>
-            <span className="px-4 py-2.5">CONTOH</span>
+            <span className="px-4 py-2.5">Dipakai untuk</span>
+            <span className="px-4 py-2.5">Pola</span>
+            <span className="px-4 py-2.5">Contoh</span>
           </div>
           {rows
             .filter((r) => showAll || isCore(r.name) || !r.week)
@@ -133,19 +133,19 @@ const TenseGuide = React.memo(() => {
                 >
                   <span
                     className={classNames(
-                      "sticky left-0 z-[1] border-l-4 px-4 py-3.5 font-extrabold text-ink",
+                      "sticky left-0 z-[1] border-l-4 px-4 py-3.5 font-semibold text-ink",
                       c
                         ? "border-ok bg-surface"
                         : "border-transparent bg-sunken",
                     )}
                   >
                     {t.name}
-                    <span className="mt-0.5 block text-xs font-bold tracking-[0.04em] text-ink-2">
-                      {t.week ? "MINGGU " + t.week : "TAMBAHAN"}
-                      {c ? " · INTI" : ""}
+                    <span className="mt-0.5 block text-xs font-semibold text-ink-2">
+                      {t.week ? "Minggu " + t.week : "Tambahan"}
+                      {c ? " · inti" : ""}
                     </span>
                   </span>
-                  <span className="px-4 py-3.5 font-semibold text-ink-2">
+                  <span className="px-4 py-3.5 font-medium text-ink-2">
                     {t.use}
                   </span>
                   <div className="flex flex-col gap-2 px-4 py-3.5">
@@ -159,9 +159,9 @@ const TenseGuide = React.memo(() => {
                           {f.map((x, k) => (
                             <span
                               key={k}
-                              className="text-[13px] leading-[18px] font-bold text-ink"
+                              className="text-[13px] leading-[18px] font-semibold text-ink"
                             >
-                              <span className="mr-1.5 font-extrabold text-accent-edge">
+                              <span className="mr-1.5 font-semibold text-accent-edge">
                                 {f.length > 1 &&
                                 f.length <= 3 &&
                                 !low.includes("conditional") &&
@@ -177,7 +177,7 @@ const TenseGuide = React.memo(() => {
                       ) : null;
                     })()}
                     {!!t.form && (
-                      <span className="text-[13px] leading-[19px] font-bold whitespace-pre-line text-ink-2">
+                      <span className="text-[13px] leading-[19px] font-semibold whitespace-pre-line text-ink-2">
                         {t.form}
                       </span>
                     )}
@@ -186,7 +186,7 @@ const TenseGuide = React.memo(() => {
                     {t.exList.map((e, i) => (
                       <div key={i} className="flex flex-col gap-px">
                         <div className="flex items-center gap-2">
-                          <span className="text-[15px] leading-[22px] font-bold text-ink">
+                          <span className="text-[15px] leading-[22px] font-semibold text-ink">
                             {e}
                           </span>
                           <SpeakButton
@@ -210,7 +210,7 @@ const TenseGuide = React.memo(() => {
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="min-h-11 w-full cursor-pointer border-none bg-transparent px-4 py-3 text-center text-[13.5px] font-extrabold text-accent-edge focus-ring transition-colors hover:bg-sunken"
+              className="min-h-11 w-full cursor-pointer border-none bg-transparent px-4 py-3 text-center text-[14px] font-semibold text-accent-edge focus-ring transition-colors hover:bg-sunken"
             >
               {showAll
                 ? "Sembunyikan tense lanjutan ↑"

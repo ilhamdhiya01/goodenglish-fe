@@ -180,12 +180,12 @@ const ErrorsPage = React.memo(
           <Card pad="lg" className="max-w-[760px] gap-4">
             <div className="flex flex-wrap justify-between gap-2.5">
               <SectionLabel>{q.cat}</SectionLabel>
-              <span className="text-[13px] font-bold text-ink-2">
+              <span className="text-[13px] font-semibold text-ink-2">
                 benar {score.ok}/{score.n} · soal {(i % order.length) + 1}/
                 {order.length}
               </span>
             </div>
-            <span className="text-[15px] font-semibold text-ink-2">
+            <span className="text-[15px] font-medium text-ink-2">
               Mana yang benar? Ucapkan dulu dalam hati, lalu pilih.
             </span>
             <div className="grid gap-2.5 md:grid-cols-2">
@@ -215,7 +215,7 @@ const ErrorsPage = React.memo(
                 <span
                   role="status"
                   className={classNames(
-                    "flex items-center gap-2 text-[15px] font-extrabold",
+                    "flex items-center gap-2 text-[15px] font-semibold",
                     picked === q.right ? "text-ok" : "text-bad",
                   )}
                 >
@@ -244,10 +244,10 @@ const ErrorsPage = React.memo(
                   className="scroll-mt-[calc(var(--shell-top,0px)+16px)] gap-3"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xl leading-[26px] font-black text-ink">
+                    <span className="text-xl leading-[26px] font-bold text-ink">
                       {g.cat}
                     </span>
-                    <span className="text-[13px] font-bold text-ink-2">
+                    <span className="text-[13px] font-semibold text-ink-2">
                       {g.items.length} butir · {LV_SHORT[g.lv] || "PRE"}
                     </span>
                   </div>

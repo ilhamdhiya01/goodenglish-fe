@@ -40,17 +40,17 @@ export const RoleplayHistoryRow = ({
   const body = (
     <span className="flex w-full min-w-0 items-center justify-between gap-3">
       <span className="block min-w-0 flex-1 overflow-hidden text-left">
-        <span className="block w-full truncate text-[15px] font-extrabold text-ink">
+        <span className="block w-full truncate text-[15px] font-semibold text-ink">
           {sc?.title ?? r.scenarioId}
         </span>
-        <span className="mt-0.5 block w-full truncate text-[12.5px] font-semibold text-ink-2">
+        <span className="mt-0.5 block w-full truncate text-[13px] font-medium text-ink-2">
           {formatSessionDate(r.startedAt)} · {formatDuration(r.durationSec)} ·{" "}
           {r.userTurns} giliran
         </span>
       </span>
       <span
         className={classNames(
-          "shrink-0 rounded-full border-2 px-2.5 py-0.5 text-[12px] font-extrabold",
+          "shrink-0 rounded-full border-2 px-2.5 py-0.5 text-[12px] font-semibold",
           r.missionComplete
             ? "border-ok-line bg-ok-bg text-ok"
             : "border-line bg-sunken text-ink-2",
@@ -93,7 +93,7 @@ const RoleplayHistory = () => {
       <div className="flex max-w-[760px] flex-col gap-1.5">
         <Link
           href={ROUTES.SCENARIO}
-          className="inline-flex min-h-11 items-center self-start rounded-md text-[13.5px] font-extrabold text-ink-2 focus-ring hover:text-ink"
+          className="inline-flex min-h-11 items-center self-start rounded-md text-[14px] font-semibold text-ink-2 focus-ring hover:text-ink"
         >
           ← Kembali ke Skenario
         </Link>
@@ -107,7 +107,7 @@ const RoleplayHistory = () => {
       {history.length === 0 ? (
         <Card tone="dashed" className="flex-row items-center gap-3">
           <Jalak mood="biasa" />
-          <span className="text-sm leading-5 font-bold text-ink-2">
+          <span className="text-sm leading-5 font-semibold text-ink-2">
             Belum ada sesi. Buka Skenario, pilih satu situasi, lalu tekan
             &quot;Main peran&quot;.
           </span>
@@ -135,7 +135,7 @@ const RoleplayHistory = () => {
                         sc?.roleplay ? (
                           <Link
                             href={ROUTES.roleplay(r.scenarioId)}
-                            className="inline-flex min-h-11 items-center rounded-lg border-2 border-control px-4 text-[13.5px] font-extrabold tracking-[0.06em] text-ink uppercase focus-ring"
+                            className="inline-flex min-h-11 items-center rounded-lg border-2 border-control px-4 text-[15px] font-semibold text-ink focus-ring"
                           >
                             Main lagi
                           </Link>

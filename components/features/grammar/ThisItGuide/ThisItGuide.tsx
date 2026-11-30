@@ -18,7 +18,8 @@ const Say = ({ en, className }: { en: string; className?: string }) => {
     <div className="flex min-w-0 items-center gap-2">
       <span
         className={
-          "text-[15px] leading-[22px] font-bold text-ink " + (className || "")
+          "text-[15px] leading-[22px] font-semibold text-ink " +
+          (className || "")
         }
       >
         {en}
@@ -40,17 +41,17 @@ const ThisItGuide = React.memo(() => {
         stepExtra={{
           1: (
             <div className="flex flex-col">
-              <div className="hidden grid-cols-[130px_repeat(2,minmax(0,1fr))] gap-3 border-b-2 border-line px-1 pb-2 text-[12.5px] font-extrabold tracking-[0.07em] text-ink-3 uppercase md:grid">
+              <div className="hidden grid-cols-[130px_repeat(2,minmax(0,1fr))] gap-3 border-b-2 border-line px-1 pb-2 text-[13px] font-semibold text-ink-3 md:grid">
                 <span />
-                <span>SATU</span>
-                <span>BANYAK</span>
+                <span>Satu</span>
+                <span>Banyak</span>
               </div>
               {THIT_TABLE.map(([label, one, many], i) => (
                 <div
                   key={i}
                   className="grid grid-cols-[minmax(0,1fr)] gap-2 border-b-2 border-line px-1 py-2.5 last:border-b-0 md:grid-cols-[130px_repeat(2,minmax(0,1fr))] md:items-center md:gap-3"
                 >
-                  <span className="text-[13px] font-bold text-ink-2">
+                  <span className="text-[13px] font-semibold text-ink-2">
                     {label}
                   </span>
                   <Say en={one} />
@@ -66,7 +67,7 @@ const ThisItGuide = React.memo(() => {
                   key={i}
                   className="grid grid-cols-[minmax(0,1fr)] gap-1 border-b-2 border-line px-1 py-2.5 last:border-b-0 md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-3"
                 >
-                  <span className="text-[13px] font-bold text-ink-2">
+                  <span className="text-[13px] font-semibold text-ink-2">
                     {label}
                   </span>
                   <Say en={en} />

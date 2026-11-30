@@ -80,7 +80,7 @@ test.describe("pelajar", () => {
         .click();
     }
 
-    await expect(page.getByText(/HASIL SET · TAHAP 1/)).toBeVisible();
+    await expect(page.getByText(/Hasil set · tahap 1/)).toBeVisible();
     await expect(page.getByText(/Tahap 2 sekarang terbuka/)).toBeVisible();
     await expect(page.getByText(/9 dari 10 kalimat sempurna/)).toBeVisible();
 
@@ -131,7 +131,7 @@ test.describe("pelajar", () => {
       await page.getByRole("button", { name: "Two" }).click();
       await page.getByRole("button", { name: "B", exact: true }).click();
       await page.getByRole("button", { name: "Periksa jawaban" }).click();
-      await expect(page.getByText(/TRANSKRIP/)).toBeVisible();
+      await expect(page.getByText(/Transkrip/)).toBeVisible();
       await expect(
         page.getByText(/Hello, the train leaves at ten/),
       ).toBeVisible();
@@ -157,7 +157,7 @@ test.describe("pelajar", () => {
     await openApp(page, "/listening/bunyi");
     await page.getByRole("button", { name: "Mulai tahap 1" }).click();
     for (let i = 0; i < 20; i++) {
-      await expect(page.getByText(`SOAL ${i + 1}/20`)).toBeVisible();
+      await expect(page.getByText(`soal ${i + 1}/20`)).toBeVisible();
       if (i === 0)
         await page.getByRole("button", { name: "Putar", exact: true }).click();
       const said = /^Say (\w+) again\.$/.exec(await lastSpoken(page))![1];
@@ -172,7 +172,7 @@ test.describe("pelajar", () => {
         .getByRole("button", { name: i < 19 ? "Lanjut" : "Lihat hasil" })
         .click();
     }
-    await expect(page.getByText("PER BUNYI")).toBeVisible();
+    await expect(page.getByText("Per bunyi")).toBeVisible();
     await expect(page.getByText("12 dari 20 benar")).toBeVisible();
     await page
       .getByRole("link", { name: /Perlu latihan/ })

@@ -148,7 +148,7 @@ const ExamFlow = ({
   if (error) {
     return (
       <Card tone="redBg" className="items-start">
-        <span className="text-[15px] font-bold text-ink">
+        <span className="text-[15px] font-semibold text-ink">
           Soal ujian belum bisa dimuat. Periksa koneksi, lalu coba lagi.
         </span>
         <Button onClick={onClose}>Tutup</Button>
@@ -182,11 +182,10 @@ const ExamFlow = ({
           />
           <div className="flex min-w-0 flex-col gap-1.5">
             <SectionLabel tone={attempt.passed ? "ok" : "muted"}>
-              UJIAN AKHIR LEVEL · {levelName(level).toUpperCase()}
+              Ujian akhir level · {levelName(level)}
             </SectionLabel>
-            <span className="text-2xl font-black text-ink">
-              {attempt.passed ? "Selamat, kamu lulus!" : "Belum lulus"} ·{" "}
-              {attempt.pct}%
+            <span className="text-2xl font-bold text-ink">
+              {attempt.passed ? "Lulus" : "Belum lulus"} · {attempt.pct}%
             </span>
             <span className="text-sm leading-5 text-ink-2">
               {attempt.passed
@@ -196,9 +195,9 @@ const ExamFlow = ({
           </div>
         </Card>
         <Card className="gap-2">
-          <SectionLabel>SKOR PER BAGIAN</SectionLabel>
+          <SectionLabel>Skor per bagian</SectionLabel>
           {(Object.keys(attempt.sections) as SectionId[]).map((k) => (
-            <span key={k} className="text-sm font-bold text-ink">
+            <span key={k} className="text-sm font-semibold text-ink">
               {SECTION_LABEL[k]}: {attempt.sections[k]!.right}/
               {attempt.sections[k]!.total} ({pctOf(attempt.sections[k]!)}%)
               {weak.includes(k) && (
@@ -229,14 +228,14 @@ const ExamFlow = ({
                   Pindah ke {levelName(up)}
                 </Button>
               ) : (
-                <span className="self-center text-sm font-bold text-ink-2">
+                <span className="self-center text-sm font-semibold text-ink-2">
                   Minta admin membuka level {levelName(up)}.
                 </span>
               ))}
           </div>
         ) : (
           <Card className="gap-2">
-            <SectionLabel>LATIHAN YANG DISARANKAN</SectionLabel>
+            <SectionLabel>Latihan yang disarankan</SectionLabel>
             {(weak.length
               ? weak
               : (Object.keys(attempt.sections) as SectionId[])
@@ -245,7 +244,7 @@ const ExamFlow = ({
                 key={k}
                 href={PRACTICE_LINK[k][0]}
                 onClick={onClose}
-                className="text-sm font-extrabold text-accent-edge focus-ring hover:underline"
+                className="text-sm font-semibold text-accent-edge focus-ring hover:underline"
               >
                 {PRACTICE_LINK[k][1]} →
               </Link>
@@ -264,7 +263,7 @@ const ExamFlow = ({
 
   if (!gens || !qs) {
     return (
-      <span role="status" className="text-[15px] font-bold text-ink-2">
+      <span role="status" className="text-[15px] font-semibold text-ink-2">
         Menyiapkan soal ujian…
       </span>
     );
@@ -272,7 +271,7 @@ const ExamFlow = ({
 
   return (
     <TestRunner
-      title={`UJIAN AKHIR LEVEL · ${levelName(level).toUpperCase()}`}
+      title={`Ujian akhir level · ${levelName(level)}`}
       questions={qs}
       gens={gens}
       quitMessage={(answered) =>

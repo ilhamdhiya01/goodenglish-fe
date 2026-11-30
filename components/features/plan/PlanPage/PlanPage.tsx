@@ -32,7 +32,7 @@ import PakaiKalimat from "../PakaiKalimat";
 
 // A read-only count shaped like a Pill ("Hari ini 2/4", "Streak 5 hari").
 const Stat = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full border-2 border-line bg-surface px-3.5 text-[13px] font-extrabold whitespace-nowrap text-ink-2">
+  <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full border-2 border-line bg-surface px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink-2">
     {children}
   </span>
 );
@@ -48,7 +48,7 @@ const StepNo = ({
   <span
     aria-hidden
     className={classNames(
-      "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-black",
+      "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-bold",
       state === "done"
         ? "bg-ok-bg text-ok"
         : state === "now"
@@ -94,11 +94,11 @@ const PlanPage = React.memo(() => {
           <SectionLabel>
             {NAMA_HARI[hari.hari]} · Minggu {minggu.minggu}
           </SectionLabel>
-          <h2 className="m-0 text-2xl leading-[30px] font-black tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
+          <h2 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
             {row?.[1] ?? `Minggu ${minggu.minggu}`}
           </h2>
           {row?.[2] && (
-            <span className="text-sm font-bold text-ink-2">{row[2]}</span>
+            <span className="text-sm font-semibold text-ink-2">{row[2]}</span>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -153,7 +153,7 @@ const PlanPage = React.memo(() => {
         </FieldLabel>
         {!hari.akhirPekan && (
           <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="mb-2 p-0 text-[13px] font-extrabold text-ink-2">
+            <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
               Berapa lama hari ini?
             </legend>
             <div className="flex flex-wrap gap-2">
@@ -170,7 +170,7 @@ const PlanPage = React.memo(() => {
       {!next ? (
         <Card tone="greenBg" className="flex-row items-center gap-4">
           <Jalak mood="bangga" />
-          <span className="text-[15px] leading-[22px] font-bold text-ink">
+          <span className="text-[15px] leading-[22px] font-semibold text-ink">
             Selesai untuk hari ini. Sampai besok.
           </span>
         </Card>
@@ -208,21 +208,21 @@ const PlanPage = React.memo(() => {
                     <div className="flex items-center gap-3.5">
                       <StepNo no={i + 1} state={state} />
                       <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="text-base leading-[22px] font-extrabold text-ink">
+                        <span className="text-base leading-[22px] font-semibold text-ink">
                           {l.judul}
                           {l.progres && !l.selesai && (
-                            <span className="font-bold text-ink-2 tabular-nums">
+                            <span className="font-semibold text-ink-2 tabular-nums">
                               {" "}
                               · {l.progres.n}/{l.progres.dari}
                             </span>
                           )}
                         </span>
-                        <span className="text-[13.5px] leading-[19px] text-ink-2">
+                        <span className="text-[14px] leading-[19px] text-ink-2">
                           {l.isi}
                         </span>
                       </div>
                       {l.selesai ? (
-                        <span className="shrink-0 text-sm font-extrabold text-ok">
+                        <span className="shrink-0 text-sm font-semibold text-ok">
                           Selesai
                         </span>
                       ) : (
@@ -241,7 +241,7 @@ const PlanPage = React.memo(() => {
                         {l.alternatif && (
                           <Link
                             href={l.alternatif.tautan}
-                            className="text-[13px] font-extrabold text-accent-edge focus-ring hover:underline"
+                            className="text-[13px] font-semibold text-accent-edge focus-ring hover:underline"
                           >
                             {l.alternatif.judul} →
                           </Link>

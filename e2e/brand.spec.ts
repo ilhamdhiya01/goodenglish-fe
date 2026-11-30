@@ -184,7 +184,7 @@ test.describe("logo", () => {
       await expect(
         header.getByText("GoodEnglish", { exact: true }),
       ).toBeVisible();
-      await expect(header.getByText("· ADMIN")).toBeVisible();
+      await expect(header.getByText("· Admin")).toBeVisible();
       await expect(jalak(page)).toHaveCount(0);
       await shot(header, info, "logo-admin");
     });
@@ -280,7 +280,7 @@ test.describe("kosakata", () => {
     // mark (a filtered locator would jump to another card mid-proof).
     for (let i = 0; i < 80 && (await unmarked.count()); i++)
       await markKnown(page.locator("article").first());
-    await expect(page.getByText(/^✓ Semua item di filter ini/)).toBeVisible();
+    await expect(page.getByText(/^Semua item di filter ini/)).toBeVisible();
     await expectMood(page.locator("main"), "senang");
     await shot(page, info, "kosakata-hafal");
   });
@@ -415,7 +415,7 @@ test.describe("tanya AI", () => {
     test("sedih di kartu kuota", async ({ page }, info) => {
       await openApp(page, "/plan");
       const panel = await openAiPanel(page);
-      const card = panel.getByText("KUOTA HARI INI HABIS").locator("../..");
+      const card = panel.getByText("Kuota hari ini habis").locator("../..");
       await expectMood(card, "sedih");
       await shot(panel, info, "ai-kuota");
     });

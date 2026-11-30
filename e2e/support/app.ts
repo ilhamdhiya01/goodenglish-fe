@@ -7,7 +7,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 /** Open a route and wait until the shell has loaded session + progress. */
 export const openApp = async (page: Page, path = "/plan") => {
   await page.goto(path);
-  await expect(page.getByText("MEMUAT…")).toHaveCount(0, { timeout: 15_000 });
+  await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
   await expect(page.locator("main, body").first()).toBeVisible();
 };
 
@@ -60,7 +60,11 @@ export const quizOptions = (page: Page): Locator =>
   page.getByTestId("quiz-option");
 
 export const openAiPanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Tanya AI", exact: true }).click();
+  // The top bar's button; word cards carry a "Tanya AI" link too.
+  await page
+    .getByRole("button", { name: "Tanya AI", exact: true })
+    .first()
+    .click();
   return page.getByRole("dialog", { name: "Tanya AI" });
 };
 
@@ -85,7 +89,7 @@ export const acceptConfirm = async (page: Page, label?: string) => {
  * the same card: not a locator filtered on its "Tandai hafal" button. */
 export const markKnown = async (card: Locator) => {
   const word = (
-    await card.locator("span.font-black").first().innerText()
+    await card.locator("span.font-bold").first().innerText()
   ).trim();
   await card.getByRole("button", { name: "Tandai hafal", exact: true }).click();
   const typeInstead = card.getByRole("button", { name: "Ketik saja" });

@@ -80,7 +80,7 @@ const ToastCard = ({
         />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-extrabold text-ink">{title}</p>
+        <p className="text-sm font-semibold text-ink">{title}</p>
         {description && (
           <p className="mt-1 text-[13px] text-ink-2">{description}</p>
         )}
@@ -92,7 +92,7 @@ const ToastCard = ({
               action.onClick();
               handleDismiss();
             }}
-            className="mt-2 rounded-sm text-[13px] font-extrabold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
+            className="mt-2 rounded-sm text-[13px] font-semibold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
           >
             {action.label}
           </button>

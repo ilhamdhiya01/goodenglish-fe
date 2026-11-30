@@ -30,7 +30,7 @@ const IrrGuide = React.memo(() => {
         pairs={
           <div className="flex flex-col gap-2.5">
             <SectionLabel>
-              KATA KERJA TIDAK BERATURAN PALING SERING
+              Kata kerja tidak beraturan paling sering
             </SectionLabel>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
               {irregular.map((v) => (
@@ -38,10 +38,10 @@ const IrrGuide = React.memo(() => {
                   key={v.base}
                   className="flex flex-col gap-0.5 rounded-lg border-2 border-line bg-surface px-3 py-2.5"
                 >
-                  <span className="text-[15px] font-extrabold text-ink">
+                  <span className="text-[15px] font-semibold text-ink">
                     {v.base}
                   </span>
-                  <span className="text-[13px] font-bold text-accent-edge">
+                  <span className="text-[13px] font-semibold text-accent-edge">
                     {v.past}
                   </span>
                   <span className="text-xs text-ink-2">{v.id}</span>

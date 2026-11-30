@@ -50,11 +50,11 @@ const StagePicker = ({
                 : "cursor-pointer border-line bg-surface text-ink hover:bg-sunken",
           )}
         >
-          <span className="flex items-center gap-1.5 text-[13.5px] font-black">
+          <span className="flex items-center gap-1.5 text-[14px] font-bold">
             {locked && <LuLock aria-hidden size={13} />}
             Tahap {s.n} · {s.label}
           </span>
-          <span className="text-[12.5px] leading-[17px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[17px] font-medium text-ink-2">
             {locked
               ? "Terbuka setelah akurasi ≥ 80% di tahap sebelumnya."
               : s.desc}

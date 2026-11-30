@@ -140,12 +140,14 @@ const ListenAnswerTab = () => {
   };
 
   if (isLoading) {
-    return <span className="text-sm font-bold text-ink-2">Memuat soal…</span>;
+    return (
+      <span className="text-sm font-semibold text-ink-2">Memuat soal…</span>
+    );
   }
   if (isError) {
     return (
       <Card tone="redBg" pad="sm" className="gap-2" role="alert">
-        <span className="text-sm font-bold text-ink">
+        <span className="text-sm font-semibold text-ink">
           Soal belum bisa dimuat. Periksa koneksi, lalu coba lagi.
         </span>
         <Button size="sm" className="self-start" onClick={() => void refetch()}>
@@ -158,7 +160,7 @@ const ListenAnswerTab = () => {
     return (
       <Card tone="dashed" className="flex-row items-center gap-3">
         <Jalak mood="biasa" />
-        <span className="text-sm leading-5 font-bold text-ink-2">
+        <span className="text-sm leading-5 font-semibold text-ink-2">
           Belum ada soal Dengar &amp; jawab untuk minggu 1–{week} di levelmu.
           Soal baru muncul setiap hari; coba lagi nanti, ya.
         </span>
@@ -213,8 +215,8 @@ const ListenAnswerTab = () => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SectionLabel tone="green">
-          TAHAP {stage} · SOAL {k + 1}/{set.length} ·{" "}
-          {cur.type === "dialog" ? "PERCAKAPAN" : "PENGUMUMAN / PESAN"}
+          Tahap {stage} · soal {k + 1}/{set.length} ·{" "}
+          {cur.type === "dialog" ? "percakapan" : "pengumuman / pesan"}
         </SectionLabel>
         <Button size="sm" onClick={() => setSet(null)}>
           Ganti tahap
@@ -228,7 +230,7 @@ const ListenAnswerTab = () => {
           onSlow={() => play(true)}
         />
         {stage === 3 && !checked && (
-          <span className="text-[12.5px] font-bold text-ink-2">
+          <span className="text-[13px] font-semibold text-ink-2">
             Sisa putar: {Math.max(0, MAX_PLAYS_STAGE3 - plays)}
           </span>
         )}
@@ -237,7 +239,7 @@ const ListenAnswerTab = () => {
       <ol className="m-0 flex list-none flex-col gap-4 p-0">
         {cur.questions.map((q, qi) => (
           <li key={qi} className="flex flex-col gap-2">
-            <span className="text-[15px] leading-[21px] font-extrabold text-ink">
+            <span className="text-[15px] leading-[21px] font-semibold text-ink">
               {qi + 1}. {q.question}
             </span>
             <div className="grid gap-2 md:grid-cols-2">
@@ -275,7 +277,7 @@ const ListenAnswerTab = () => {
               })}
             </div>
             {checked && (
-              <span className="text-[13.5px] leading-[19px] font-semibold text-ink-2">
+              <span className="text-[14px] leading-[19px] font-medium text-ink-2">
                 {answers[qi] === q.answerIndex
                   ? "✓ Benar. "
                   : "✕ Kurang tepat. "}
@@ -298,16 +300,16 @@ const ListenAnswerTab = () => {
       ) : (
         <>
           <Card className="gap-2">
-            <SectionLabel>TRANSKRIP · {cur.title}</SectionLabel>
+            <SectionLabel>Transkrip · {cur.title}</SectionLabel>
             <ol className="m-0 flex list-none flex-col gap-2 p-0">
               {cur.lines.map((l, li) => (
                 <li key={li} className="flex items-start gap-2">
                   {cur.type === "dialog" && (
-                    <span className="w-5 shrink-0 pt-0.5 text-[13px] font-black text-ink-3">
+                    <span className="w-5 shrink-0 pt-0.5 text-[13px] font-bold text-ink-3">
                       {l.speaker}
                     </span>
                   )}
-                  <span className="min-w-0 flex-1 text-[15px] leading-[21px] font-bold text-ink">
+                  <span className="min-w-0 flex-1 text-[15px] leading-[21px] font-semibold text-ink">
                     {l.text}
                   </span>
                   <SpeakButton

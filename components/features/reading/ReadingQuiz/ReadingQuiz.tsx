@@ -45,7 +45,7 @@ const ReadingQuiz = ({ questions, onChecked }: ReadingQuizProps) => {
   return (
     <div className="flex flex-col gap-4">
       <SectionLabel tone="green">
-        SOAL PEMAHAMAN · {questions.length} SOAL
+        Soal pemahaman · {questions.length} soal
       </SectionLabel>
       <ol className="m-0 flex list-none flex-col gap-5 p-0">
         {questions.map((q, qi) => {
@@ -53,7 +53,7 @@ const ReadingQuiz = ({ questions, onChecked }: ReadingQuizProps) => {
           const ok = checked && isCorrect(q, a);
           return (
             <li key={qi} className="flex flex-col gap-2">
-              <span className="text-[15px] leading-[21px] font-extrabold text-ink">
+              <span className="text-[15px] leading-[21px] font-semibold text-ink">
                 {qi + 1}.{" "}
                 {q.type === "mcq"
                   ? q.question
@@ -119,13 +119,13 @@ const ReadingQuiz = ({ questions, onChecked }: ReadingQuizProps) => {
               {checked && (
                 <span
                   className={
-                    "text-[13.5px] leading-[19px] font-semibold " +
+                    "text-[14px] leading-[19px] font-medium " +
                     (ok ? "text-ink-2" : "text-ink")
                   }
                 >
                   <span
                     className={
-                      ok ? "font-extrabold text-ok" : "font-extrabold text-bad"
+                      ok ? "font-semibold text-ok" : "font-semibold text-bad"
                     }
                   >
                     {ok ? "✓ Benar. " : "✕ Kurang tepat. "}

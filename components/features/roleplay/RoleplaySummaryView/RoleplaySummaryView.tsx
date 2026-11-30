@@ -27,7 +27,7 @@ interface RoleplaySummaryViewProps {
 }
 
 const Stat = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full border-2 border-line bg-surface px-3.5 text-[13px] font-extrabold whitespace-nowrap text-ink-2">
+  <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full border-2 border-line bg-surface px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink-2">
     {children}
   </span>
 );
@@ -54,9 +54,9 @@ const RoleplaySummaryView = ({
       />
       <div className="flex min-w-0 flex-col gap-2">
         <SectionLabel tone={summary.missionComplete ? "ok" : "muted"}>
-          {summary.missionComplete ? "✓ MISI TERCAPAI" : "MISI BELUM TERCAPAI"}
+          {summary.missionComplete ? "✓ Misi tercapai" : "Misi belum tercapai"}
         </SectionLabel>
-        <p className="m-0 text-base leading-[22px] font-bold text-ink">
+        <p className="m-0 text-base leading-[22px] font-semibold text-ink">
           {summary.summary}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -76,15 +76,15 @@ const RoleplaySummaryView = ({
 
     {steps && (
       <Card className="gap-3">
-        <SectionLabel>LANGKAH MISI</SectionLabel>
+        <SectionLabel>Langkah misi</SectionLabel>
         <MissionSteps steps={steps} done={summary.stepsDone} />
       </Card>
     )}
 
     <Card className="gap-3">
       <div className="flex flex-col gap-1">
-        <SectionLabel tone="green">KOREKSI</SectionLabel>
-        <span className="text-[13.5px] leading-[19px] text-ink-2">
+        <SectionLabel tone="green">Koreksi</SectionLabel>
+        <span className="text-[14px] leading-[19px] text-ink-2">
           Yang paling penting dulu. Dengarkan versi benarnya, lalu ucapkan
           ulang.
         </span>
@@ -102,14 +102,14 @@ const RoleplaySummaryView = ({
                 speak={c.corrected}
                 why={c.explanation}
               />
-              <span className="pl-6 text-[12px] font-extrabold tracking-[0.05em] text-ink-3 uppercase">
+              <span className="pl-6 text-xs font-semibold text-ink-3">
                 {categoryTitle(c.category)}
               </span>
             </li>
           ))}
         </ol>
       ) : (
-        <span className="text-sm font-bold text-ink-2">
+        <span className="text-sm font-semibold text-ink-2">
           Tidak ada kesalahan penting di percakapan ini. Mantap!
         </span>
       )}
@@ -117,14 +117,14 @@ const RoleplaySummaryView = ({
 
     <div className="grid gap-4 lg:grid-cols-2">
       <Card className="gap-3">
-        <SectionLabel>LEBIH NATURAL</SectionLabel>
+        <SectionLabel>Lebih natural</SectionLabel>
         {summary.moreNatural.length ? (
           summary.moreNatural.map((n, i) => (
             <div key={i} className="flex flex-col gap-1">
               <span className="text-[14px] leading-5 text-ink-2">
                 {n.original}
               </span>
-              <span className="flex items-center gap-2 text-[15px] leading-[22px] font-extrabold text-ink">
+              <span className="flex items-center gap-2 text-[15px] leading-[22px] font-semibold text-ink">
                 <span aria-hidden>→</span>
                 <span className="min-w-0">{n.natural}</span>
                 <SpeakButton text={n.natural} size={30} icon={14} />
@@ -132,13 +132,13 @@ const RoleplaySummaryView = ({
             </div>
           ))
         ) : (
-          <span className="text-[13.5px] font-semibold text-ink-2">
+          <span className="text-[14px] font-medium text-ink-2">
             Kalimatmu sudah terdengar wajar.
           </span>
         )}
       </Card>
       <Card className="gap-3">
-        <SectionLabel>FRASA KUNCI YANG KAMU PAKAI</SectionLabel>
+        <SectionLabel>Frasa kunci yang kamu pakai</SectionLabel>
         {summary.keyPhrasesUsed.length ? (
           <div className="flex flex-wrap gap-2">
             {summary.keyPhrasesUsed.map((p) => (
@@ -152,7 +152,7 @@ const RoleplaySummaryView = ({
             ))}
           </div>
         ) : (
-          <span className="text-[13.5px] font-semibold text-ink-2">
+          <span className="text-[14px] font-medium text-ink-2">
             Belum ada. Coba selipkan satu frasa kunci di sesi berikutnya.
           </span>
         )}
@@ -161,18 +161,18 @@ const RoleplaySummaryView = ({
 
     {transcript && transcript.length > 0 && (
       <details className="rounded-xl border-2 border-line bg-surface px-4 py-3">
-        <summary className="min-h-11 cursor-pointer content-center text-sm font-extrabold text-ink focus-ring">
+        <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-ink focus-ring">
           Lihat transkrip ({transcript.length} baris)
         </summary>
         <ol className="m-0 mt-2 flex list-none flex-col gap-2 p-0">
           {transcript.map((l, i) => (
             <li key={i} className="flex gap-2 text-[14px] leading-5">
-              <span className="w-12 shrink-0 text-[12px] font-extrabold text-ink-3 uppercase">
+              <span className="w-12 shrink-0 text-xs font-semibold text-ink-3">
                 {l.role === "ai" ? "AI" : "Kamu"}
               </span>
               <span
                 className={
-                  l.role === "ai" ? "text-ink-2" : "font-bold text-ink"
+                  l.role === "ai" ? "text-ink-2" : "font-semibold text-ink"
                 }
               >
                 {l.text}

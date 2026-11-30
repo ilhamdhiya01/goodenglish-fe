@@ -87,10 +87,10 @@ const ScenarioPage = React.memo(() => {
         </Lead>
       </div>
 
-      <div className="grid items-start gap-5 md:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
         {/* Phone: one select; wider screens: the list grouped by level,
             the learner's own level first. */}
-        <FieldLabel label="Skenario" className="md:hidden">
+        <FieldLabel label="Skenario" className="lg:hidden">
           <Select value={cur.id} onChange={(e) => pick(e.target.value)}>
             {byLevel.map((g, gi) => (
               <optgroup
@@ -108,7 +108,7 @@ const ScenarioPage = React.memo(() => {
         </FieldLabel>
         <nav
           aria-label="Daftar skenario"
-          className="hidden flex-col gap-3 rounded-xl border-2 border-line bg-surface p-2 md:sticky md:top-[calc(var(--shell-top)+24px)] md:flex"
+          className="hidden flex-col gap-3 rounded-xl border-2 border-line bg-surface p-2 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
         >
           {byLevel.map((g, gi) => (
             <div key={g.lv} className="flex flex-col gap-1">
@@ -116,8 +116,8 @@ const ScenarioPage = React.memo(() => {
                 tone={gi === 0 ? "green" : "muted"}
                 className="px-3 pt-1.5"
               >
-                {String(g.name).toUpperCase()}
-                {gi === 0 ? " · LEVELMU" : ""}
+                {String(g.name)}
+                {gi === 0 ? " · levelmu" : ""}
               </SectionLabel>
               {g.items.map((x) => (
                 <ListItem
@@ -136,10 +136,10 @@ const ScenarioPage = React.memo(() => {
           <Card pad="lg" className="gap-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex flex-col gap-0.5">
-                <span className="text-xl leading-[26px] font-black text-ink">
+                <span className="text-xl leading-[26px] font-bold text-ink">
                   {cur.title}
                 </span>
-                <span className="text-[13.5px] text-ink-2">{cur.where}</span>
+                <span className="text-[14px] text-ink-2">{cur.where}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -238,7 +238,7 @@ const ScenarioPage = React.memo(() => {
                   >
                     <div className="flex min-w-0 flex-col gap-1">
                       {!hidden && (
-                        <span className="text-base leading-[22px] font-bold text-ink">
+                        <span className="text-base leading-[22px] font-semibold text-ink">
                           {l[1]}
                         </span>
                       )}
@@ -248,7 +248,7 @@ const ScenarioPage = React.memo(() => {
                             <button
                               type="button"
                               onClick={() => speak(prev[1])}
-                              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-transparent px-1 text-[13.5px] font-bold text-ink focus-ring"
+                              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-transparent px-1 text-[14px] font-semibold text-ink focus-ring"
                             >
                               <SpeakButton
                                 nested
@@ -276,7 +276,7 @@ const ScenarioPage = React.memo(() => {
                         </div>
                       )}
                       {showId && (!hidden || !solo) && (
-                        <span className="text-[13.5px] leading-[19px] text-ink-2">
+                        <span className="text-[14px] leading-[19px] text-ink-2">
                           {l[2]}
                         </span>
                       )}
@@ -295,9 +295,9 @@ const ScenarioPage = React.memo(() => {
               <Card className="gap-3">
                 <div className="flex flex-col gap-1">
                   <SectionLabel tone="green">
-                    FRASA KUNCI · PAKAI ULANG DI SITUASI LAIN
+                    Frasa kunci · pakai ulang di situasi lain
                   </SectionLabel>
-                  <span className="text-[13.5px] leading-[19px] text-ink-2">
+                  <span className="text-[14px] leading-[19px] text-ink-2">
                     Hafalkan ini, bukan naskahnya. Polanya yang dibawa ke
                     percakapan nyata.
                   </span>
@@ -314,7 +314,7 @@ const ScenarioPage = React.memo(() => {
                       >
                         {en}
                       </WordTile>
-                      <span className="text-[13.5px] text-ink-2">{id2}</span>
+                      <span className="text-[14px] text-ink-2">{id2}</span>
                     </div>
                     <span className="text-[13px] leading-[18px] text-ink-2">
                       {note}
@@ -324,20 +324,20 @@ const ScenarioPage = React.memo(() => {
               </Card>
               <Card className="gap-3">
                 <div className="flex flex-col gap-1">
-                  <SectionLabel>KALAU DIA BILANG … KAMU JAWAB …</SectionLabel>
-                  <span className="text-[13.5px] leading-[19px] text-ink-2">
+                  <SectionLabel>Kalau dia bilang … kamu jawab …</SectionLabel>
+                  <span className="text-[14px] leading-[19px] text-ink-2">
                     Percakapan nyata tidak selalu sesuai naskah. Latih
                     variasinya.
                   </span>
                 </div>
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b-2 border-line text-[12.5px] font-extrabold tracking-[0.07em] text-ink-3 uppercase">
+                    <tr className="border-b-2 border-line text-[13px] font-semibold text-ink-3">
                       <th scope="col" className="w-1/2 py-2 pr-3">
-                        DIA
+                        Dia
                       </th>
                       <th scope="col" className="w-1/2 py-2">
-                        KAMU
+                        Kamu
                       </th>
                     </tr>
                   </thead>
@@ -345,13 +345,13 @@ const ScenarioPage = React.memo(() => {
                     {key.variants.map(([they, you], i) => (
                       <tr key={i} className="border-b-2 border-line align-top">
                         <td className="py-2.5 pr-3">
-                          <span className="flex items-start gap-2 text-[14.5px] leading-5 text-ink-2">
+                          <span className="flex items-start gap-2 text-[15px] leading-5 text-ink-2">
                             <span className="min-w-0 flex-1">{they}</span>
                             <SpeakButton size={28} icon={13} text={they} />
                           </span>
                         </td>
                         <td className="py-2.5">
-                          <span className="flex items-start gap-2 text-[15px] leading-5 font-bold text-ink">
+                          <span className="flex items-start gap-2 text-[15px] leading-5 font-semibold text-ink">
                             <span className="min-w-0 flex-1">{you}</span>
                             <SpeakButton size={28} icon={13} text={you} />
                           </span>

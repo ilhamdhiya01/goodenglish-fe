@@ -15,7 +15,7 @@ import { useLevelStore } from "@/stores/useLevelStore";
 const Ex = ({ en, id }: { en: string; id: string }) => (
   <div className="flex flex-col gap-0.5">
     <div className="flex items-center gap-2">
-      <span className="text-[15px] leading-[22px] font-bold text-ink">
+      <span className="text-[15px] leading-[22px] font-semibold text-ink">
         {en}
       </span>
       <SpeakButton size={28} icon={13} text={en} />
@@ -44,14 +44,14 @@ const Steps = ({
           aria-hidden
           className={
             from + i === 0
-              ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-black text-on-accent"
-              : "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-chip text-sm font-black text-ink-2"
+              ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-on-accent"
+              : "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-chip text-sm font-bold text-ink-2"
           }
         >
           {from + i + 1}
         </span>
         <div className="flex min-w-0 flex-col gap-2">
-          <span className="text-base leading-[22px] font-extrabold text-ink">
+          <span className="text-base leading-[22px] font-semibold text-ink">
             {s.t}
           </span>
           <span className="text-sm leading-5 text-pretty text-ink-2">
@@ -69,7 +69,7 @@ const Steps = ({
 
 const Traps = ({ traps }: { traps: Detail["traps"] }) => (
   <Card tone="redBg" className="gap-3">
-    <SectionLabel tone="red">✕ JEBAKAN</SectionLabel>
+    <SectionLabel tone="red">✕ Jebakan</SectionLabel>
     <div className="grid gap-3 md:grid-cols-2">
       {traps.map(([w, r, why], i) => (
         <Correction key={i} wrong={w} right={r} speak={r} why={why} />
@@ -101,10 +101,10 @@ const Fold = ({
       onClick={onToggle}
       className="flex cursor-pointer items-center justify-between gap-3 text-left focus-ring"
     >
-      <span className="text-base leading-[22px] font-extrabold text-ink">
+      <span className="text-base leading-[22px] font-semibold text-ink">
         {title}
       </span>
-      <span className="shrink-0 text-[13px] font-bold text-ink-3">
+      <span className="shrink-0 text-[13px] font-semibold text-ink-3">
         {note} {open ? "▴" : "▾"}
       </span>
     </button>
@@ -113,7 +113,7 @@ const Fold = ({
 );
 
 const JUMP =
-  "rounded-full border-2 border-line bg-surface px-3 py-1 text-[13.5px] font-extrabold text-accent-edge focus-ring hover:bg-sunken";
+  "rounded-full border-2 border-line bg-surface px-3 py-1 text-[14px] font-semibold text-accent-edge focus-ring hover:bg-sunken";
 
 interface Props {
   d: Detail;
@@ -150,8 +150,8 @@ const GrammarDetail = React.memo(
             <Lead>{d.idea}</Lead>
           </div>
           <Card tone="greenBg" className="gap-1 self-start">
-            <SectionLabel tone="ok">INTINYA</SectionLabel>
-            <span className="text-base leading-[22px] font-bold text-pretty text-ink">
+            <SectionLabel tone="ok">Intinya</SectionLabel>
+            <span className="text-base leading-[22px] font-semibold text-pretty text-ink">
               {d.summary}
             </span>
           </Card>
@@ -182,7 +182,7 @@ const GrammarDetail = React.memo(
         {reference}
 
         <Card id="penjelasan" pad="lg" className="scroll-mt-28 gap-4">
-          <SectionLabel>PENJELASAN · {d.steps.length} LANGKAH</SectionLabel>
+          <SectionLabel>Penjelasan · {d.steps.length} langkah</SectionLabel>
           <Steps steps={d.steps} extra={stepExtra} />
         </Card>
 

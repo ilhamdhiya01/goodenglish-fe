@@ -44,8 +44,8 @@ const DrillGrid = React.memo(({ rows, showIds = false, label }: Props) => {
                   : "border-control bg-surface [--edge:var(--color-control)] hover:bg-sunken",
               )}
             >
-              <span className="text-[15px] leading-[22px] font-semibold text-ink">
-                <span className="mr-1.5 text-[13px] font-extrabold text-ink-3 tabular-nums">
+              <span className="text-[15px] leading-[22px] font-medium text-ink">
+                <span className="mr-1.5 text-[13px] font-semibold text-ink-3 tabular-nums">
                   {i + 1}.
                 </span>
                 {q}
@@ -58,7 +58,7 @@ const DrillGrid = React.memo(({ rows, showIds = false, label }: Props) => {
               {o ? (
                 <span className="flex flex-col gap-1 border-t-2 border-dashed border-accent-line pt-2">
                   <span className="flex items-center gap-2">
-                    <span className="text-base leading-[22px] font-bold text-ink">
+                    <span className="text-base leading-[22px] font-semibold text-ink">
                       {a}
                     </span>
                     <SpeakButton nested size={28} icon={13} text={a} />
@@ -69,13 +69,13 @@ const DrillGrid = React.memo(({ rows, showIds = false, label }: Props) => {
                     </span>
                   )}
                   {!!why && (
-                    <span className="text-[13px] leading-[19px] font-semibold text-ink-2">
+                    <span className="text-[13px] leading-[19px] font-medium text-ink-2">
                       {why}
                     </span>
                   )}
                 </span>
               ) : (
-                <span className="text-[13px] font-bold text-accent-edge">
+                <span className="text-[13px] font-semibold text-accent-edge">
                   klik untuk lihat jawaban
                 </span>
               )}

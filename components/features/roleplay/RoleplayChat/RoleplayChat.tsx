@@ -51,10 +51,10 @@ const MIC_HELP: Record<Exclude<RecorderError, "denied">, string> = {
 // Shown when the browser refused the microphone: how to allow it again.
 const MicDenied = ({ onClose }: { onClose: () => void }) => (
   <Card tone="dashed" pad="sm" className="gap-2" role="status">
-    <span className="text-sm font-extrabold text-ink">
+    <span className="text-sm font-semibold text-ink">
       Izin mikrofon ditolak, jadi sekarang pakai mode ketik.
     </span>
-    <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+    <span className="text-[13px] leading-[18px] font-medium text-ink-2">
       Cara mengaktifkannya lagi:
     </span>
     <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-[13px] leading-[18px] text-ink-2">
@@ -91,7 +91,7 @@ const LANGUAGE_NAME: Record<SttLanguage, string> = {
 
 // Pill-shaped button that opens a menu (EN ▾, Bantuan ▾).
 const MENU_TRIGGER =
-  "hit-44 inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1 rounded-full border-2 border-control bg-surface px-3 text-[13px] font-extrabold text-ink focus-ring hover:bg-sunken aria-expanded:bg-sunken disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken disabled:text-ink-3";
+  "hit-44 inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1 rounded-full border-2 border-control bg-surface px-3 text-[13px] font-semibold text-ink focus-ring hover:bg-sunken aria-expanded:bg-sunken disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken disabled:text-ink-3";
 
 // The conversation: bubbles (AI left, learner right), the mission checklist,
 // then the answer box. The mic records the answer and the self-hosted
@@ -215,7 +215,7 @@ const RoleplayChat = ({
                 )}
               >
                 <SectionLabel tone={ai ? "muted" : "green"}>
-                  {ai ? "AI" : "KAMU"}
+                  {ai ? "AI" : "Kamu"}
                 </SectionLabel>
                 <div
                   className={classNames(
@@ -234,7 +234,7 @@ const RoleplayChat = ({
                       Dengarkan dulu, lalu klik untuk lihat teks
                     </TextButton>
                   ) : (
-                    <span className="min-w-0 text-base leading-[22px] font-bold text-ink">
+                    <span className="min-w-0 text-base leading-[22px] font-semibold text-ink">
                       {l.text}
                     </span>
                   )}
@@ -244,7 +244,7 @@ const RoleplayChat = ({
             );
           })}
           {s.pending === "turn" && (
-            <li className="flex items-center gap-2 text-sm font-bold text-ink-2">
+            <li className="flex items-center gap-2 text-sm font-semibold text-ink-2">
               <Jalak mood="berpikir" size={48} />
               AI sedang menjawab…
             </li>
@@ -255,7 +255,7 @@ const RoleplayChat = ({
           <Card tone="redBg" pad="sm" className="gap-2" role="alert">
             <div className="flex items-center gap-3">
               <Jalak mood="sedih" size={48} className="shrink-0" />
-              <span className="text-sm leading-5 font-bold text-ink">
+              <span className="text-sm leading-5 font-semibold text-ink">
                 {s.error.message}
               </span>
             </div>
@@ -280,7 +280,7 @@ const RoleplayChat = ({
         {s.suggestions.length > 0 && (
           <Card tone="ink" pad="sm" className="gap-2">
             <SectionLabel tone="green">
-              CONTOH JAWABAN · KLIK UNTUK PAKAI
+              Contoh jawaban · klik untuk pakai
             </SectionLabel>
             {s.suggestions.map((g) => (
               <div key={g.en} className="flex flex-wrap items-center gap-2">
@@ -294,14 +294,14 @@ const RoleplayChat = ({
                   {g.en}
                 </WordTile>
                 <SpeakButton text={g.en} size={30} icon={14} />
-                <span className="text-[13.5px] text-ink-2">{g.id}</span>
+                <span className="text-[14px] text-ink-2">{g.id}</span>
               </div>
             ))}
           </Card>
         )}
 
         {!rec.supported && (
-          <span className="text-[13.5px] font-bold text-ink-2" role="status">
+          <span className="text-[14px] font-semibold text-ink-2" role="status">
             {insecure
               ? "Mic hanya bisa dipakai kalau alamatnya diawali https:// (atau localhost). Buka aplikasi lewat alamat https, atau ketik jawabanmu."
               : "Browser ini belum bisa merekam suara. Ketik jawabanmu, atau buka lewat Chrome / Safari versi terbaru."}
@@ -309,7 +309,7 @@ const RoleplayChat = ({
         )}
         {micNote === "denied" && <MicDenied onClose={rec.clearError} />}
         {micNote && micNote !== "denied" && (
-          <span className="text-[13.5px] font-bold text-ink-2" role="status">
+          <span className="text-[14px] font-semibold text-ink-2" role="status">
             {MIC_HELP[micNote]}
             {micNote === "other" && rec.errorCode && (
               <span className="font-mono text-[12px] text-ink-3">
@@ -321,7 +321,7 @@ const RoleplayChat = ({
         )}
         {transcribeError && (
           <Card tone="redBg" pad="sm" className="gap-2" role="alert">
-            <span className="text-sm leading-5 font-bold text-ink">
+            <span className="text-sm leading-5 font-semibold text-ink">
               {transcribeError.message}
             </span>
             <div className="flex flex-wrap gap-2">
@@ -342,7 +342,7 @@ const RoleplayChat = ({
           </Card>
         )}
         {!online && (
-          <span className="text-[13.5px] font-bold text-bad" role="status">
+          <span className="text-[14px] font-semibold text-bad" role="status">
             Kamu sedang offline. Percakapanmu tetap tersimpan di layar; kirim
             lagi setelah tersambung.
           </span>
@@ -353,7 +353,7 @@ const RoleplayChat = ({
               (kept visible, not tucked into a menu). */}
           <div className="flex items-center justify-between gap-2">
             {/* The side panel shows it on wide screens. */}
-            <span className="text-[12.5px] font-extrabold text-ink-2 tabular-nums lg:invisible">
+            <span className="text-[13px] font-semibold text-ink-2 tabular-nums lg:invisible">
               Giliran {s.userTurns}/{s.maxTurns}
             </span>
             <TextButton
@@ -511,7 +511,7 @@ const RoleplayChat = ({
           </div>
           {listening && (
             <span
-              className="flex items-center gap-2 text-[12.5px] font-bold text-ink-2"
+              className="flex items-center gap-2 text-[13px] font-semibold text-ink-2"
               role="status"
             >
               <span
@@ -526,12 +526,15 @@ const RoleplayChat = ({
             </span>
           )}
           {transcribing && (
-            <span className="text-[12.5px] font-bold text-ink-2" role="status">
+            <span
+              className="text-[13px] font-semibold text-ink-2"
+              role="status"
+            >
               Menuliskan ucapanmu…
             </span>
           )}
           {!listening && !transcribing && draft && canMic && (
-            <span className="text-[12.5px] font-semibold text-ink-3">
+            <span className="text-[13px] font-medium text-ink-3">
               Periksa dulu teksnya. Kalau ada kata yang salah dengar, perbaiki
               sebelum dikirim.
             </span>
@@ -542,12 +545,12 @@ const RoleplayChat = ({
       <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--shell-top)+24px)]">
         <Card className="gap-3">
           <div className="flex items-center justify-between gap-2">
-            <SectionLabel tone="green">MISI</SectionLabel>
-            <span className="text-[12.5px] font-extrabold text-ink-2 tabular-nums">
+            <SectionLabel tone="green">Misi</SectionLabel>
+            <span className="text-[13px] font-semibold text-ink-2 tabular-nums">
               Giliran {s.userTurns}/{s.maxTurns}
             </span>
           </div>
-          <span className="text-[13.5px] leading-[19px] font-bold text-ink">
+          <span className="text-[14px] leading-[19px] font-semibold text-ink">
             {rp.missionId}
           </span>
           <MissionSteps steps={rp.steps} done={s.stepsDone} />
@@ -560,7 +563,7 @@ const RoleplayChat = ({
         >
           Tampilkan teks ucapan AI
         </Pill>
-        <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
           Peranmu: <b className="text-ink">{rp.roleUser}</b>. AI:{" "}
           <b className="text-ink">{rp.roleAi}</b>.
         </span>

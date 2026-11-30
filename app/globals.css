@@ -79,8 +79,8 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  /* Nunito tidak dipakai di bawah 600. */
-  font-weight: 600;
+  /* Nunito tidak dipakai di bawah 500. */
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
 

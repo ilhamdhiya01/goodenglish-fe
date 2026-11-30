@@ -284,7 +284,7 @@ const Example = ({
             <span
               aria-hidden={!!fill}
               aria-label={fill ? undefined : "kosong"}
-              className="inline-block min-w-[3.2em] border-b-2 border-dashed border-accent align-baseline font-extrabold text-accent-edge"
+              className="inline-block min-w-[3.2em] border-b-2 border-dashed border-accent align-baseline font-semibold text-accent-edge"
             >
               {fill || " "}
             </span>
@@ -320,12 +320,12 @@ const Layout = ({
       <div className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1">
         {head}
       </div>
-      <p className="m-0 text-[15px] leading-[22px] font-extrabold text-pretty text-ink">
+      <p className="m-0 text-[15px] leading-[22px] font-semibold text-pretty text-ink">
         {id}
       </p>
       <Example ex={ex} target={target} proved={proved} fill={fill} />
       {!!exId && proved && (
-        <span className="-mt-1 text-[13.5px] leading-[19px] text-pretty text-ink-2">
+        <span className="-mt-1 text-[14px] leading-[19px] text-pretty text-ink-2">
           {exId}
         </span>
       )}
@@ -340,7 +340,7 @@ const Layout = ({
 );
 
 const Covered = () => (
-  <span className="inline-flex h-9 items-center gap-2 rounded-md bg-chip px-3.5 text-sm font-extrabold text-ink-3">
+  <span className="inline-flex h-9 items-center gap-2 rounded-md bg-chip px-3.5 text-sm font-semibold text-ink-3">
     <span aria-hidden="true" className="tracking-[0.25em]">
       ●●●
     </span>
@@ -350,7 +350,7 @@ const Covered = () => (
 
 const Shown = ({ en }: { en: string }) => (
   <>
-    <span className="text-xl leading-[26px] font-black wrap-anywhere text-ink">
+    <span className="text-xl leading-[26px] font-bold wrap-anywhere text-ink">
       {en}
     </span>
     <SpeakButton text={en} />
@@ -433,29 +433,29 @@ const TypeProof = ({
         result === "bad" ? (
           <div className="flex flex-col gap-1">
             {phrase && <WordMarks marks={checkDictation(en, typed).marks} />}
-            <span className={classNames(msgClass, "font-bold text-bad")}>
-              Jawabannya <b className="font-extrabold">{bare(en)}</b>.{" "}
+            <span className={classNames(msgClass, "font-semibold text-bad")}>
+              Jawabannya <b className="font-semibold">{bare(en)}</b>.{" "}
               <TextButton tone="red" onClick={retry}>
                 Coba lagi
               </TextButton>
             </span>
           </div>
         ) : result === "near" ? (
-          <span className={classNames(msgClass, "font-bold text-ok")}>
-            ✓ Hampir, ejaannya <b className="font-extrabold">{bare(en)}</b>.
+          <span className={classNames(msgClass, "font-semibold text-ok")}>
+            ✓ Hampir, ejaannya <b className="font-semibold">{bare(en)}</b>.
           </span>
         ) : result === "ok" ? (
-          <span className={classNames(msgClass, "font-extrabold text-ok")}>
+          <span className={classNames(msgClass, "font-semibold text-ok")}>
             ✓ Tepat!
             {spacedOtherwise(en, typed) && (
-              <span className="font-bold">
+              <span className="font-semibold">
                 {" "}
-                Biasanya ditulis <b className="font-extrabold">{bare(en)}</b>.
+                Biasanya ditulis <b className="font-semibold">{bare(en)}</b>.
               </span>
             )}
           </span>
         ) : (
-          <span className={classNames(msgClass, "font-semibold text-ink-2")}>
+          <span className={classNames(msgClass, "font-medium text-ink-2")}>
             Diawali &ldquo;{first}&rdquo;.{" "}
             {hasDigits && "Angka boleh ditulis 10 atau ten. "}
             {switchLink}
@@ -617,14 +617,14 @@ const SayProof = (props: Props) => {
       proved={passed}
       message={
         arming ? (
-          <span className={classNames(msgClass, "font-semibold text-ink-2")}>
+          <span className={classNames(msgClass, "font-medium text-ink-2")}>
             Menyiapkan mikrofon… tunggu tanda merah.
           </span>
         ) : recording ? (
           <span
             className={classNames(
               msgClass,
-              "inline-flex items-center gap-1.5 font-bold text-bad",
+              "inline-flex items-center gap-1.5 font-semibold text-bad",
             )}
           >
             <span
@@ -636,26 +636,26 @@ const SayProof = (props: Props) => {
               : `Bicara sekarang · ${seconds} detik. Tekan Berhenti kalau sudah.`}
           </span>
         ) : busy ? (
-          <span className={classNames(msgClass, "font-semibold text-ink-2")}>
+          <span className={classNames(msgClass, "font-medium text-ink-2")}>
             Mencocokkan suaramu…
           </span>
         ) : passed ? (
-          <span className={classNames(msgClass, "font-extrabold text-ok")}>
+          <span className={classNames(msgClass, "font-semibold text-ok")}>
             ✓ Tepat! Terdengar &ldquo;{heard}&rdquo;
           </span>
         ) : micNote ? (
-          <span className={classNames(msgClass, "font-bold text-ink-2")}>
+          <span className={classNames(msgClass, "font-semibold text-ink-2")}>
             {micNote} {typeLink}
           </span>
         ) : failed ? (
           <div className="flex flex-col gap-1">
-            <span className={classNames(msgClass, "font-bold text-bad")}>
+            <span className={classNames(msgClass, "font-semibold text-bad")}>
               Belum cocok. Yang terdengar:
             </span>
             <WordMarks marks={checkDictation(en, heard ?? "").marks} />
           </div>
         ) : (
-          <span className={classNames(msgClass, "font-semibold text-ink-2")}>
+          <span className={classNames(msgClass, "font-medium text-ink-2")}>
             Tekan Rekam, tunggu tanda merah, lalu ucapkan ungkapannya. Dekatkan
             HP dan bicara biasa saja. {typeLink}
           </span>

@@ -111,7 +111,7 @@ const ItemEditor = ({
       </div>
 
       <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-        <legend className="mb-1 p-0 text-[13px] font-extrabold text-ink-2">
+        <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-2">
           Baris audio ·{" "}
           <span className={words < 40 || words > 120 ? "text-bad" : "text-ok"}>
             {words} kata
@@ -181,7 +181,7 @@ const ItemEditor = ({
           key={qi}
           className="m-0 flex min-w-0 flex-col gap-2 rounded-xl border-2 border-line p-3"
         >
-          <legend className="px-1 text-[13px] font-extrabold text-ink-2">
+          <legend className="px-1 text-[13px] font-semibold text-ink-2">
             Soal {qi + 1}
           </legend>
           <Input
@@ -200,7 +200,7 @@ const ItemEditor = ({
                 aria-label={`Pilihan ${LETTERS[oi]} jawaban benar`}
                 className="h-5 w-5 shrink-0 cursor-pointer accent-accent focus-ring"
               />
-              <span className="w-4 text-xs font-black text-ink-2">
+              <span className="w-4 text-xs font-bold text-ink-2">
                 {LETTERS[oi]}
               </span>
               <input
@@ -337,14 +337,14 @@ const ListeningManager = () => {
           )}
         </div>
         {week === 0 ? (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Server membuat satu dialog dan satu monolog bertema bebas untuk
             setiap level setiap hari (WIB) dan langsung menerbitkannya. Pelajar
             mendapatkan soal 7 hari terakhir. Di sini kamu bisa menyembunyikan,
             mengedit, atau menghapusnya.
           </span>
         ) : (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Gemini memakai {words.length} kata minggu ini
             {tense ? ` dan fokus "${tense.name}"` : ""}. Draf tidak terlihat
             pelajar sampai diterbitkan.
@@ -360,7 +360,7 @@ const ListeningManager = () => {
               {L.isGenerating ? "Membuat draf…" : `Generate ${count} draf`}
             </Button>
           )}
-          <span className="text-sm font-bold text-ink-2" aria-live="polite">
+          <span className="text-sm font-semibold text-ink-2" aria-live="polite">
             {week === 0 ? "Harian" : `Minggu ${week}`}: {published} terbit ·{" "}
             {items.length - published} draf
           </span>
@@ -368,14 +368,14 @@ const ListeningManager = () => {
       </Card>
 
       {L.isLoading ? (
-        <span className="text-sm font-bold text-ink-2">Memuat…</span>
+        <span className="text-sm font-semibold text-ink-2">Memuat…</span>
       ) : L.isError ? (
-        <span className="text-sm font-bold text-bad" role="alert">
+        <span className="text-sm font-semibold text-bad" role="alert">
           Daftar soal gagal dimuat.
         </span>
       ) : !items.length ? (
         <Card tone="dashed">
-          <span className="text-sm font-bold text-ink-2">
+          <span className="text-sm font-semibold text-ink-2">
             {week === 0
               ? "Belum ada soal harian. Server membuatnya otomatis, paling lambat satu jam lagi."
               : "Belum ada soal untuk minggu ini. Tekan Generate untuk membuat draf."}
@@ -388,10 +388,10 @@ const ListeningManager = () => {
               <Card className="gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-[15px] font-black text-ink">
+                    <span className="text-[15px] font-bold text-ink">
                       {it.title}
                     </span>
-                    <span className="text-[12.5px] font-semibold text-ink-2">
+                    <span className="text-[13px] font-medium text-ink-2">
                       {it.day ? `${it.day} · ` : ""}
                       {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
                       {it.wordCount} kata · {it.createdBy ?? "—"}
@@ -399,7 +399,7 @@ const ListeningManager = () => {
                   </div>
                   <span
                     className={classNames(
-                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-extrabold",
+                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-semibold",
                       it.status === "published"
                         ? "border-ok-line bg-ok-bg text-ok"
                         : "border-line bg-sunken text-ink-2",
@@ -417,7 +417,7 @@ const ListeningManager = () => {
                   >
                     <Card pad="lg" className="gap-4">
                       <SectionLabel tone="green">
-                        UBAH · {it.title.toUpperCase()}
+                        Ubah · {it.title}
                       </SectionLabel>
                       <ItemEditor
                         item={it}
@@ -441,7 +441,7 @@ const ListeningManager = () => {
                     >
                       <Card pad="lg" className="gap-3">
                         <SectionLabel tone="green">
-                          ISI · {it.title.toUpperCase()}
+                          Isi · {it.title}
                         </SectionLabel>
                         <div className="flex flex-col gap-3">
                           <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
@@ -450,7 +450,7 @@ const ListeningManager = () => {
                                 key={i}
                                 className="flex gap-2 text-[14px] leading-5"
                               >
-                                <span className="w-5 shrink-0 font-black text-ink-3">
+                                <span className="w-5 shrink-0 font-bold text-ink-3">
                                   {l.speaker}
                                 </span>
                                 <span className="text-ink">{l.text}</span>
@@ -459,16 +459,16 @@ const ListeningManager = () => {
                           </ol>
                           {it.questions.map((q, qi) => (
                             <div key={qi} className="flex flex-col gap-1">
-                              <span className="text-[14px] font-extrabold text-ink">
+                              <span className="text-[14px] font-semibold text-ink">
                                 {qi + 1}. {q.question}
                               </span>
                               {q.options.map((o, oi) => (
                                 <span
                                   key={oi}
                                   className={classNames(
-                                    "pl-4 text-[13.5px]",
+                                    "pl-4 text-[14px]",
                                     oi === q.answerIndex
-                                      ? "font-extrabold text-ok"
+                                      ? "font-semibold text-ok"
                                       : "text-ink-2",
                                   )}
                                 >
@@ -476,7 +476,7 @@ const ListeningManager = () => {
                                   {oi === q.answerIndex && " ✓"}
                                 </span>
                               ))}
-                              <span className="pl-4 text-[12.5px] text-ink-3">
+                              <span className="pl-4 text-[13px] text-ink-3">
                                 {q.explanationId}
                               </span>
                             </div>

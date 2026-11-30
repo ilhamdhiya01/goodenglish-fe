@@ -45,10 +45,11 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
         <div className="max-w-[560px] min-w-[200px] flex-1">
           <GlobalSearch />
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          <LevelPicker variant="bar" className="lg:hidden" />
-          <AccountMenu actions={actions} />
-          {hasAi && <AskAiButton />}
+        <div className="ml-auto flex min-w-0 items-center gap-3">
+          {/* At 700px only the level name gives way (it truncates). */}
+          <LevelPicker variant="bar" className="min-w-0 lg:hidden" />
+          <AccountMenu actions={actions} className="shrink-0" />
+          {hasAi && <AskAiButton className="shrink-0" />}
         </div>
       </div>
     </>

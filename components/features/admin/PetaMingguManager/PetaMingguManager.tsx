@@ -70,9 +70,11 @@ const PetaMingguManager = () => {
       </div>
       <Card className="gap-0 p-0">
         {list.isLoading ? (
-          <span className="p-4 text-[13px] font-bold text-ink-2">Memuat…</span>
+          <span className="p-4 text-[13px] font-semibold text-ink-2">
+            Memuat…
+          </span>
         ) : list.isError ? (
-          <span className="p-4 text-sm font-bold text-bad">
+          <span className="p-4 text-sm font-semibold text-bad">
             Gagal memuat peta minggu.
           </span>
         ) : (
@@ -85,8 +87,10 @@ const PetaMingguManager = () => {
                   className="grid items-center gap-2 border-b-2 border-line px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_220px_220px]"
                 >
                   <span className="flex flex-col">
-                    <SectionLabel>MINGGU {w}</SectionLabel>
-                    <span className="text-sm font-bold text-ink">{title}</span>
+                    <SectionLabel>Minggu {w}</SectionLabel>
+                    <span className="text-sm font-semibold text-ink">
+                      {title}
+                    </span>
                   </span>
                   <Select
                     aria-label={`Topik grammar minggu ${w}`}

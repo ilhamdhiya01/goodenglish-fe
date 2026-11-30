@@ -104,7 +104,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
   if (error) {
     return (
       <Card tone="redBg" className="items-start">
-        <span className="text-[15px] font-bold text-ink">
+        <span className="text-[15px] font-semibold text-ink">
           Soal tes belum bisa dimuat. Periksa koneksi, lalu coba lagi.
         </span>
         <Button onClick={onClose}>Tutup</Button>
@@ -153,8 +153,8 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
         >
           <Jalak mood="senang" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-1.5">
-            <SectionLabel tone="ok">HASIL TES PENEMPATAN</SectionLabel>
-            <span className="text-2xl font-black text-ink">
+            <SectionLabel tone="ok">Hasil tes penempatan</SectionLabel>
+            <span className="text-2xl font-bold text-ink">
               {levelName(result.level)} · minggu {result.week}
             </span>
             <span className="text-sm leading-5 text-ink-2">
@@ -167,11 +167,11 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
           </div>
         </Card>
         <Card className="gap-2">
-          <SectionLabel>PER LEVEL</SectionLabel>
+          <SectionLabel>Per level</SectionLabel>
           {(Object.keys(perLevel) as LevelId[]).map((l) => {
             const t = totalOf(perLevel[l]!);
             return (
-              <span key={l} className="text-sm font-bold text-ink">
+              <span key={l} className="text-sm font-semibold text-ink">
                 {levelName(l)}: {t.right}/{t.total} benar ({pctOf(t)}%)
               </span>
             );
@@ -187,7 +187,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
         </Card>
         {choosing ? (
           <Card className="gap-2">
-            <SectionLabel>PILIH LEVEL</SectionLabel>
+            <SectionLabel>Pilih level</SectionLabel>
             <div
               className="flex flex-wrap gap-2"
               role="group"
@@ -224,7 +224,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
   const qs = batch?.step === step ? batch.qs : null;
   if (!gens || !qs || !level) {
     return (
-      <span role="status" className="text-[15px] font-bold text-ink-2">
+      <span role="status" className="text-[15px] font-semibold text-ink-2">
         Menyiapkan soal…
       </span>
     );
@@ -233,7 +233,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
   return (
     <TestRunner
       key={level}
-      title={`TES PENEMPATAN · ${levelName(level).toUpperCase()}`}
+      title={`Tes penempatan · ${levelName(level)}`}
       questions={qs}
       gens={gens}
       onQuit={onClose}

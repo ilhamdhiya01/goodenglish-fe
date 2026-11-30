@@ -113,7 +113,7 @@ const TextEditor = ({
       </FieldLabel>
 
       <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-        <legend className="mb-1 p-0 text-[13px] font-extrabold text-ink-2">
+        <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-2">
           Paragraf ·{" "}
           {text.day ? (
             // Bacaan harian has no length rule.
@@ -135,7 +135,7 @@ const TextEditor = ({
             className="flex flex-col gap-2 rounded-xl border-2 border-line p-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-extrabold text-ink-2">
+              <span className="text-[13px] font-semibold text-ink-2">
                 Paragraf {i + 1}
               </span>
               <Button
@@ -191,7 +191,7 @@ const TextEditor = ({
       </FieldLabel>
 
       <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-        <legend className="mb-1 p-0 text-[13px] font-extrabold text-ink-2">
+        <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-2">
           Glosarium (kata sulit di luar kosakata minggu ini)
         </legend>
         {d.glossary.map((g, i) => (
@@ -243,7 +243,7 @@ const TextEditor = ({
           key={qi}
           className="m-0 flex min-w-0 flex-col gap-2 rounded-xl border-2 border-line p-3"
         >
-          <legend className="px-1 text-[13px] font-extrabold text-ink-2">
+          <legend className="px-1 text-[13px] font-semibold text-ink-2">
             Soal {qi + 1} · {TYPE_LABEL[q.type]}
           </legend>
           {q.type === "mcq" && (
@@ -264,7 +264,7 @@ const TextEditor = ({
                     aria-label={`Pilihan ${LETTERS[oi]} jawaban benar`}
                     className="h-5 w-5 shrink-0 cursor-pointer accent-accent focus-ring"
                   />
-                  <span className="w-4 text-xs font-black text-ink-2">
+                  <span className="w-4 text-xs font-bold text-ink-2">
                     {LETTERS[oi]}
                   </span>
                   <input
@@ -300,7 +300,7 @@ const TextEditor = ({
                 {[true, false].map((v) => (
                   <label
                     key={String(v)}
-                    className="flex min-h-11 items-center gap-2 text-sm font-bold text-ink"
+                    className="flex min-h-11 items-center gap-2 text-sm font-semibold text-ink"
                   >
                     <input
                       type="radio"
@@ -357,22 +357,22 @@ const Preview = ({ text }: { text: ReadingText }) => (
   <div className="flex flex-col gap-3">
     {text.paragraphs.map((p, i) => (
       <div key={i} className="flex flex-col gap-1">
-        <p className="m-0 text-[14.5px] leading-[22px] text-ink">{p.en}</p>
+        <p className="m-0 text-[15px] leading-[22px] text-ink">{p.en}</p>
         <p className="m-0 text-[13px] leading-[19px] text-ink-2">{p.id}</p>
       </div>
     ))}
-    <span className="text-[13px] font-bold text-ink-2">
+    <span className="text-[13px] font-semibold text-ink-2">
       Kata target: {text.targetWordsUsed.join(", ") || "—"}
     </span>
     {!!text.glossary.length && (
-      <span className="text-[13px] font-bold text-ink-2">
+      <span className="text-[13px] font-semibold text-ink-2">
         Glosarium:{" "}
         {text.glossary.map((g) => `${g.word} (${g.meaningId})`).join(", ")}
       </span>
     )}
     {text.questions.map((q, qi) => (
       <div key={qi} className="flex flex-col gap-1">
-        <span className="text-[14px] font-extrabold text-ink">
+        <span className="text-[14px] font-semibold text-ink">
           {qi + 1}.{" "}
           {q.type === "mcq"
             ? q.question
@@ -385,8 +385,8 @@ const Preview = ({ text }: { text: ReadingText }) => (
             <span
               key={oi}
               className={classNames(
-                "pl-4 text-[13.5px]",
-                oi === q.answerIndex ? "font-extrabold text-ok" : "text-ink-2",
+                "pl-4 text-[14px]",
+                oi === q.answerIndex ? "font-semibold text-ok" : "text-ink-2",
               )}
             >
               {LETTERS[oi]}. {o}
@@ -394,18 +394,16 @@ const Preview = ({ text }: { text: ReadingText }) => (
             </span>
           ))}
         {q.type === "true_false" && (
-          <span className="pl-4 text-[13.5px] font-extrabold text-ok">
+          <span className="pl-4 text-[14px] font-semibold text-ok">
             Kunci: {q.answer ? "Benar" : "Salah"}
           </span>
         )}
         {q.type === "find_word" ? (
-          <span className="pl-4 text-[13.5px] font-extrabold text-ok">
+          <span className="pl-4 text-[14px] font-semibold text-ok">
             Jawaban: {q.answer}
           </span>
         ) : (
-          <span className="pl-4 text-[12.5px] text-ink-3">
-            {q.explanationId}
-          </span>
+          <span className="pl-4 text-[13px] text-ink-3">{q.explanationId}</span>
         )}
       </div>
     ))}
@@ -544,14 +542,14 @@ const ReadingManager = () => {
           )}
         </div>
         {week === 0 ? (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Server membuat satu bacaan bertema bebas untuk setiap level setiap
             hari (WIB) dan langsung menerbitkannya. Pelajar melihat 7 hari
             terakhir. Di sini kamu bisa menyembunyikan, mengedit, atau
             menghapusnya.
           </span>
         ) : (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Gemini memakai {words.length} kata minggu ini
             {tense ? ` dan fokus "${tense.name}"` : ""}, minimal 8 kata harus
             muncul. Draf tidak terlihat pelajar sampai diterbitkan.
@@ -567,7 +565,7 @@ const ReadingManager = () => {
               {R.isGenerating ? "Membuat draf…" : `Buat draf Teks ${slot}`}
             </Button>
           )}
-          <span className="text-sm font-bold text-ink-2" aria-live="polite">
+          <span className="text-sm font-semibold text-ink-2" aria-live="polite">
             {week === 0 ? "Harian" : `Minggu ${week}`}: {published} terbit ·{" "}
             {texts.length - published} draf
           </span>
@@ -575,14 +573,14 @@ const ReadingManager = () => {
       </Card>
 
       {R.isLoading ? (
-        <span className="text-sm font-bold text-ink-2">Memuat…</span>
+        <span className="text-sm font-semibold text-ink-2">Memuat…</span>
       ) : R.isError ? (
-        <span className="text-sm font-bold text-bad" role="alert">
+        <span className="text-sm font-semibold text-bad" role="alert">
           Daftar bacaan gagal dimuat.
         </span>
       ) : !texts.length ? (
         <Card tone="dashed">
-          <span className="text-sm font-bold text-ink-2">
+          <span className="text-sm font-semibold text-ink-2">
             {week === 0
               ? "Belum ada bacaan harian. Server membuatnya otomatis, paling lambat satu jam lagi."
               : "Belum ada bacaan untuk minggu ini. Pilih Teks A atau B, lalu tekan Buat draf."}
@@ -595,10 +593,10 @@ const ReadingManager = () => {
               <Card className="gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-[15px] font-black text-ink">
+                    <span className="text-[15px] font-bold text-ink">
                       {t.title}
                     </span>
-                    <span className="text-[12.5px] font-semibold text-ink-2">
+                    <span className="text-[13px] font-medium text-ink-2">
                       {t.day
                         ? `${t.day} · ${t.wordCount} kata`
                         : `Teks ${t.slot} · ${t.wordCount} kata · ${t.targetWordsUsed.length} kata target`}{" "}
@@ -607,7 +605,7 @@ const ReadingManager = () => {
                   </div>
                   <span
                     className={classNames(
-                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-extrabold",
+                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-semibold",
                       t.status === "published"
                         ? "border-ok-line bg-ok-bg text-ok"
                         : "border-line bg-sunken text-ink-2",
@@ -627,7 +625,7 @@ const ReadingManager = () => {
                       size={18}
                       className="mt-0.5 shrink-0 text-bad"
                     />
-                    <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px] leading-[18px] font-bold text-ink">
+                    <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px] leading-[18px] font-semibold text-ink">
                       {t.warnings.map((w, i) => (
                         <li key={i}>{warningText(w)}</li>
                       ))}
@@ -642,9 +640,7 @@ const ReadingManager = () => {
                     onClose={() => setEditing(null)}
                   >
                     <Card pad="lg" className="gap-4">
-                      <SectionLabel tone="green">
-                        UBAH · {t.title.toUpperCase()}
-                      </SectionLabel>
+                      <SectionLabel tone="green">Ubah · {t.title}</SectionLabel>
                       <TextEditor
                         text={t}
                         saving={R.isSaving}
@@ -683,9 +679,7 @@ const ReadingManager = () => {
                     }}
                   >
                     <Card pad="lg" className="gap-3">
-                      <SectionLabel tone="green">
-                        ISI · {t.title.toUpperCase()}
-                      </SectionLabel>
+                      <SectionLabel tone="green">Isi · {t.title}</SectionLabel>
                       <Preview text={t} />
                       <Button
                         size="sm"

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { LuChevronDown } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import TenseIntro from "@/components/features/vocab/TenseIntro/TenseIntro";
@@ -87,17 +88,16 @@ const VocabPage = React.memo(() => {
         {/* Below 1100px the tense focus folds into one row under the cover. */}
         {d && !searching && (
           <details className="group rounded-xl border-2 border-line bg-surface @min-[56rem]:hidden">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-[18px] py-3 text-sm font-extrabold text-ink focus-ring">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-ink focus-ring">
               <span>
                 <span className="text-ink-2">Fokus tense · </span>
                 {d.tense?.name}
               </span>
-              <span
+              <LuChevronDown
                 aria-hidden
-                className="text-ink-2 transition-transform group-open:rotate-180"
-              >
-                ▾
-              </span>
+                size={18}
+                className="shrink-0 text-ink-2 transition-transform group-open:rotate-180"
+              />
             </summary>
             <div className="flex flex-col gap-3 px-3 pb-3">
               <TenseIntro d={d} />
@@ -114,7 +114,7 @@ const VocabPage = React.memo(() => {
               plan={plan}
               data={data}
             />
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-3">
               {list.slice(0, limit).map((x) => {
                 const ik = itemKey(level, x.w, x.it[0], x.it[1]);
                 return (
@@ -130,8 +130,8 @@ const VocabPage = React.memo(() => {
                 (!searching && hideKnown ? (
                   <Card tone="greenBg" className="flex-row items-center gap-4">
                     <Jalak mood="senang" />
-                    <span className="text-[15px] font-bold text-ink">
-                      ✓ Semua item di filter ini sudah hafal. Lanjut ke minggu
+                    <span className="text-[15px] font-semibold text-ink">
+                      Semua item di filter ini sudah hafal. Lanjut ke minggu
                       berikutnya.
                     </span>
                   </Card>
@@ -139,7 +139,7 @@ const VocabPage = React.memo(() => {
                   <Card tone="dashed" className="items-center py-8 text-center">
                     {/* Search or a type filter came up empty. */}
                     {(searching || type !== "all") && <Jalak mood="berpikir" />}
-                    <span className="text-[15px] font-bold text-ink-2">
+                    <span className="text-[15px] font-semibold text-ink-2">
                       {searching
                         ? "Tidak ada kata yang cocok."
                         : type === MINE_TYPE

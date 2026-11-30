@@ -64,8 +64,8 @@ const RoleplaySetup = ({
   return (
     <div className="flex flex-col gap-4">
       <Card tone="ink" pad="lg" className="gap-3">
-        <SectionLabel tone="green">MISIMU</SectionLabel>
-        <p className="m-0 text-lg leading-6 font-black text-ink">
+        <SectionLabel tone="green">Misimu</SectionLabel>
+        <p className="m-0 text-lg leading-6 font-bold text-ink">
           {rp.missionId}
         </p>
         <MissionSteps steps={rp.steps} done={[]} />
@@ -78,14 +78,14 @@ const RoleplaySetup = ({
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="gap-1.5">
-          <SectionLabel>AI BERPERAN SEBAGAI</SectionLabel>
-          <span className="text-[15px] leading-[21px] font-bold text-ink">
+          <SectionLabel>AI berperan sebagai</SectionLabel>
+          <span className="text-[15px] leading-[21px] font-semibold text-ink">
             {rp.roleAi}
           </span>
         </Card>
         <Card className="gap-1.5">
-          <SectionLabel tone="green">KAMU BERPERAN SEBAGAI</SectionLabel>
-          <span className="text-[15px] leading-[21px] font-bold text-ink">
+          <SectionLabel tone="green">Kamu berperan sebagai</SectionLabel>
+          <span className="text-[15px] leading-[21px] font-semibold text-ink">
             {rp.roleUser}
           </span>
         </Card>
@@ -93,14 +93,14 @@ const RoleplaySetup = ({
 
       {phrases.length > 0 && (
         <Card className="gap-3">
-          <SectionLabel tone="green">FRASA KUNCI · COBA PAKAI</SectionLabel>
+          <SectionLabel tone="green">Frasa kunci · coba pakai</SectionLabel>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {phrases.map(([en, id]) => (
               <li key={en} className="flex flex-wrap items-center gap-2.5">
                 <WordTile title={`Dengarkan "${en}"`} onClick={() => speak(en)}>
                   {en}
                 </WordTile>
-                <span className="text-[13.5px] text-ink-2">{id}</span>
+                <span className="text-[14px] text-ink-2">{id}</span>
               </li>
             ))}
           </ul>
@@ -108,9 +108,9 @@ const RoleplaySetup = ({
       )}
 
       <Card className="gap-3">
-        <SectionLabel>PENGATURAN</SectionLabel>
+        <SectionLabel>Pengaturan</SectionLabel>
         <fieldset className="m-0 min-w-0 border-0 p-0">
-          <legend className="mb-2 p-0 text-[13px] font-extrabold text-ink-2">
+          <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
             Panjang sesi
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ const RoleplaySetup = ({
           </Pill>
         </div>
         <fieldset className="m-0 min-w-0 border-0 p-0">
-          <legend className="mb-2 p-0 text-[13px] font-extrabold text-ink-2">
+          <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
             Kecepatan suara AI (sama dengan Pilih suara)
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -158,20 +158,20 @@ const RoleplaySetup = ({
           </div>
         </fieldset>
         {canRecord ? (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Jawab dengan suara: tekan mikrofon, bicara, lalu tekan lagi. Pilih
             EN kalau menjawab dalam bahasa Inggris, ID kalau bahasa Indonesia.
             Ucapanmu dituliskan apa adanya (kesalahannya tidak dibetulkan) dan
             bisa kamu perbaiki sebelum dikirim.
           </span>
         ) : insecure ? (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Mic tidak tersedia karena halaman ini dibuka lewat http://. Browser
             hanya mengizinkan mikrofon di alamat https:// (atau localhost).
             Tetap bisa main peran dengan mengetik.
           </span>
         ) : (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Browser ini belum bisa merekam suara. Tidak apa-apa: kamu tetap bisa
             main peran dengan mengetik jawaban. Untuk bicara langsung, buka
             lewat Chrome atau Safari versi terbaru.
@@ -182,7 +182,7 @@ const RoleplaySetup = ({
       {!online && (
         <Card tone="dashed" pad="sm" className="flex-row items-center gap-3">
           <Jalak mood="sedih" />
-          <span className="text-[13.5px] leading-[19px] font-bold text-ink-2">
+          <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
             Kamu sedang offline. Main peran butuh internet untuk bicara dengan
             AI.
           </span>
@@ -198,7 +198,10 @@ const RoleplaySetup = ({
         >
           {starting ? "Menyiapkan…" : "Mulai main peran"}
         </Button>
-        <span className="text-[13.5px] font-bold text-ink-2" aria-live="polite">
+        <span
+          className="text-[14px] font-semibold text-ink-2"
+          aria-live="polite"
+        >
           {quotaOut
             ? "Jatah sesi hari ini sudah habis. Coba lagi besok, ya."
             : quotaText(usage)}

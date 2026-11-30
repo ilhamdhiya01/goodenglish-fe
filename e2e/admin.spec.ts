@@ -29,7 +29,9 @@ test("tab admin dan status bertanda", async ({ page }) => {
   );
   await expect(page.getByRole("link", { name: "Kosakata" })).toBeVisible();
   for (const s of ["Aktif", "Nonaktif", "Kedaluwarsa"])
-    await expect(page.getByText(s, { exact: true }).first()).toBeVisible();
+    await expect(
+      page.getByText(s, { exact: true }).filter({ visible: true }).first(),
+    ).toBeVisible();
 });
 
 test("buat token: tampil sekali dan bisa disalin", async ({
@@ -149,7 +151,7 @@ test("kosakata bersama: form tambah kata muncul di popup", async ({ page }) => {
   await page.goto("/admin/words");
   await page.getByRole("button", { name: "+ Tambah kata" }).click();
   const form = page.getByRole("dialog", { name: "Kata baru" });
-  await expect(form.getByText("KATA BARU")).toBeVisible();
+  await expect(form.getByText("Kata baru")).toBeVisible();
   await form.getByRole("button", { name: "Batal" }).click();
   await expect(form).toHaveCount(0);
   await expect(

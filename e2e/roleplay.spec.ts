@@ -48,7 +48,7 @@ test.describe("dengan izin Main peran", () => {
     await openApp(page, "/scenario");
     await page.getByRole("button", { name: "Main peran", exact: true }).click();
     await expect(page).toHaveURL(/\/scenario\/roleplay\/intro$/);
-    await expect(page.getByText("MISIMU")).toBeVisible();
+    await expect(page.getByText("Misimu")).toBeVisible();
     await expect(
       page.getByRole("list", { name: "Langkah misi" }),
     ).toBeVisible();
@@ -87,7 +87,7 @@ test.describe("dengan izin Main peran", () => {
     ).toBeVisible();
     await answerBox(page).fill("How much is it?");
     await answerBox(page).press("Enter");
-    await expect(page.getByText("✓ MISI TERCAPAI")).toBeVisible();
+    await expect(page.getByText("✓ Misi tercapai")).toBeVisible();
     await expect
       .poll(() => api.laporan.find((l) => l.jenis === "main_peran_selesai"))
       .toMatchObject({
@@ -131,11 +131,11 @@ test.describe("dengan izin Main peran", () => {
     await answerBox(page).press("Enter");
 
     // The mission is complete: straight to the summary.
-    await expect(page.getByText("✓ MISI TERCAPAI")).toBeVisible();
+    await expect(page.getByText("✓ Misi tercapai")).toBeVisible();
     await expect(
       page.getByText("I want two lattes", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("LEBIH NATURAL")).toBeVisible();
+    await expect(page.getByText("Lebih natural")).toBeVisible();
     await expect(page.getByText(/\d+ giliran bicara/)).toBeVisible();
 
     const finish = api.roleplay.find((c) => c.path.endsWith("/finish"));
@@ -198,7 +198,7 @@ test.describe("dengan izin Main peran", () => {
     await withoutMic(page);
     await start(page);
     await page.getByRole("button", { name: "Selesai" }).click();
-    await expect(page.getByText("MISIMU")).toBeVisible();
+    await expect(page.getByText("Misimu")).toBeVisible();
     expect(api.roleplay.some((c) => c.path.endsWith("/finish"))).toBe(false);
   });
 });
@@ -347,7 +347,7 @@ test.describe("aksesibilitas", () => {
     await page.getByRole("button", { name: "Kirim" }).click();
     await expect(page.getByText("Sure. Anything else?")).toBeVisible();
     await page.getByRole("button", { name: "Selesai" }).click();
-    await expect(page.getByText(/MISI/).first()).toBeVisible();
+    await expect(page.getByText(/Misi/).first()).toBeVisible();
     await check("rangkuman");
   });
 });

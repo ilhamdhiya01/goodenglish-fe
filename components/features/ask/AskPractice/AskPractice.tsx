@@ -104,7 +104,7 @@ export const RetryCard = ({ x }: { x: RetryItem }) => (
         x.given
           ? markWrong(x.given, x.ans).map((p, i) =>
               p.bad ? (
-                <b key={i} className="font-extrabold text-bad">
+                <b key={i} className="font-semibold text-bad">
                   {p.t}
                 </b>
               ) : (
@@ -310,14 +310,14 @@ const AskPractice = React.memo(
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <SectionLabel tone="green">
-              LATIHAN TANPA BATAS · {ruleNo}
+              Latihan tanpa batas · {ruleNo}
             </SectionLabel>
-            <span className="text-base leading-[22px] font-extrabold text-ink">
+            <span className="text-base leading-[22px] font-semibold text-ink">
               {title}
             </span>
           </div>
           {R.seen > 0 && (
-            <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-[13px] font-bold text-ink-2">
+            <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-[13px] font-semibold text-ink-2">
               <span>
                 dijawab <b className="text-ink">{R.seen}</b>
               </span>
@@ -365,7 +365,7 @@ const AskPractice = React.memo(
             </Pill>
           ))}
         </div>
-        <span className="text-[13.5px] leading-[19px] text-ink-2">{hint}</span>
+        <span className="text-[14px] leading-[19px] text-ink-2">{hint}</span>
 
         {!P && (
           <Button
@@ -379,21 +379,21 @@ const AskPractice = React.memo(
 
         {P && !P.finished && q && (
           <div className="flex flex-col gap-4 rounded-xl border-2 border-line bg-sunken px-5 py-4.5">
-            <div className="flex flex-wrap justify-between gap-2.5 text-[13px] font-extrabold text-ink-2">
+            <div className="flex flex-wrap justify-between gap-2.5 text-[13px] font-semibold text-ink-2">
               <span>
                 Soal {P.i + 1} / {P.qs.length}
               </span>
               <span>benar {P.score}</span>
             </div>
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13.5px] font-bold text-ink-2">
+              <span className="text-[14px] font-semibold text-ink-2">
                 {q.hint}
               </span>
-              <span className="text-[22px] leading-[30px] font-extrabold text-ink">
+              <span className="text-[22px] leading-[30px] font-semibold text-ink">
                 {shown?.main}
               </span>
               {!!shown?.sub && (
-                <span className="text-[13.5px] text-ink-2">{shown.sub}</span>
+                <span className="text-[14px] text-ink-2">{shown.sub}</span>
               )}
             </div>
 
@@ -420,7 +420,7 @@ const AskPractice = React.memo(
                 {/* Kata di garis jawaban diklik → ditandai; kartu di bawah lalu menggantikannya di posisi yang sama.
                   Klik kata lain (di garis atau kartu yang sudah dipakai) saat ada yang ditandai → keduanya bertukar posisi. */}
                 <div className="flex min-h-[52px] flex-wrap items-end justify-between gap-2.5 border-b-[3px] border-ink pb-2">
-                  <span className="flex min-h-7 flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[19px] font-extrabold text-ink">
+                  <span className="flex min-h-7 flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[19px] font-semibold text-ink">
                     {P.built.map((b) =>
                       answered ? (
                         <span key={b.i}>{b.t}</span>
@@ -443,7 +443,7 @@ const AskPractice = React.memo(
                     )}
                   </span>
                   {P.built.length > 0 && !answered && (
-                    <span className="shrink-0 text-xs font-bold text-ink-2">
+                    <span className="shrink-0 text-xs font-semibold text-ink-2">
                       {selOn
                         ? "pilih kata pengganti di bawah · klik lagi untuk batal"
                         : "klik kata untuk menggantinya"}
@@ -502,7 +502,7 @@ const AskPractice = React.memo(
                       </TextButton>
                     )}
                     {P.built.length < q.tokens.length && (
-                      <span className="text-[13px] font-bold text-ink-2">
+                      <span className="text-[13px] font-semibold text-ink-2">
                         Pakai semua kata dulu ({P.built.length}/
                         {q.tokens.length})
                       </span>
@@ -541,7 +541,7 @@ const AskPractice = React.memo(
                 <span
                   role="status"
                   className={classNames(
-                    "text-[15px] font-extrabold",
+                    "text-[15px] font-semibold",
                     P.ok ? "text-ok" : "text-bad",
                   )}
                 >
@@ -550,21 +550,21 @@ const AskPractice = React.memo(
                     : "Kurang tepat. Soal ini akan muncul lagi di set berikutnya."}
                 </span>
                 {!P.ok && P.stage !== "mc" && (
-                  <span className="rounded-lg bg-bad-bg px-3 py-2.5 text-[13.5px] leading-[19px] text-ink">
-                    <b className="font-extrabold">Jawabanmu:</b> {P.picked} —{" "}
+                  <span className="rounded-lg bg-bad-bg px-3 py-2.5 text-[14px] leading-[19px] text-ink">
+                    <b className="font-semibold">Jawabanmu:</b> {P.picked} —{" "}
                     {G.explain(q, P.picked || "", P.stage)}
                   </span>
                 )}
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xl leading-[26px] font-extrabold text-ink">
+                  <span className="text-xl leading-[26px] font-semibold text-ink">
                     {q.ans}
                   </span>
                   {!!q.ansId && (
-                    <span className="text-[13.5px] text-ink-2">{q.ansId}</span>
+                    <span className="text-[14px] text-ink-2">{q.ansId}</span>
                   )}
                   <SpeakButton text={q.ans} />
                 </div>
-                <span className="text-[13.5px] leading-[19px] text-ink-2">
+                <span className="text-[14px] leading-[19px] text-ink-2">
                   {q.why}
                 </span>
                 <Button variant="green" className="self-end" onClick={next}>
@@ -581,9 +581,9 @@ const AskPractice = React.memo(
               mood={P.score / P.qs.length >= 0.8 ? "senang" : "biasa"}
               size={96}
             />
-            <span className="text-[44px] leading-12 font-black tracking-[-0.02em] text-ink">
+            <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {P.score} / {P.qs.length}{" "}
-              <span className="text-base font-bold text-ink-2">
+              <span className="text-base font-semibold text-ink-2">
                 · {Math.round((P.score / P.qs.length) * 100)}%
               </span>
             </span>
@@ -606,7 +606,7 @@ const AskPractice = React.memo(
         {!!R.retry?.length && (
           <div className="flex flex-col gap-2">
             <SectionLabel tone="red">
-              TERAKHIR SALAH · AKAN MUNCUL LAGI
+              Terakhir salah · akan muncul lagi
             </SectionLabel>
             <div className="grid gap-2 md:grid-cols-2">
               {R.retry

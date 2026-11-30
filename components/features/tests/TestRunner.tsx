@@ -92,9 +92,9 @@ const TestRunner = ({
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel tone="green">
-              {title} · {SECTION_LABEL[q.section].toUpperCase()}
+              {title} · {SECTION_LABEL[q.section]}
             </SectionLabel>
-            <span className="text-[13px] font-bold text-ink-2 tabular-nums">
+            <span className="text-[13px] font-semibold text-ink-2 tabular-nums">
               Soal {n} dari {count}
             </span>
           </div>

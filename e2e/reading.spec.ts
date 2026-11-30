@@ -194,7 +194,7 @@ test.describe("pelajar", () => {
       .click();
     // The card renders its badges in two layouts; one is visible.
     await expect(
-      page.getByText("PRIBADI", { exact: true }).filter({ visible: true }),
+      page.getByText("Pribadi", { exact: true }).filter({ visible: true }),
     ).toHaveCount(1);
     await expect(
       page.getByText("Bacaan: A rainy morning").filter({ visible: true }),
@@ -268,18 +268,18 @@ test.describe("bacaan harian", () => {
     await openApp(page, "/reading");
     const daily = page.getByRole("heading", { name: /Bacaan harian/ });
     await expect(daily).toBeVisible();
-    const links = page.getByRole("link", { name: /HARI INI|KEMARIN|TEKS A/ });
-    await expect(links.nth(0)).toContainText("HARI INI");
+    const links = page.getByRole("link", { name: /Hari ini|Kemarin|Teks A/ });
+    await expect(links.nth(0)).toContainText("Hari ini");
     await expect(links.nth(0)).toContainText("Today's whales");
-    await expect(links.nth(1)).toContainText("KEMARIN");
-    await expect(links.nth(2)).toContainText("TEKS A");
+    await expect(links.nth(1)).toContainText("Kemarin");
+    await expect(links.nth(2)).toContainText("Teks A");
     const { violations } = await new AxeBuilder({ page })
       .include("main")
       .analyze();
     expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 
     await links.nth(0).click();
-    await expect(page.getByText(/BACAAN HARIAN · HARI INI/)).toBeVisible();
+    await expect(page.getByText(/bacaan harian · Hari ini/)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Today's whales", level: 2 }),
     ).toBeVisible();

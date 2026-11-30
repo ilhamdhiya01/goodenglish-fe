@@ -45,7 +45,7 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
       ref={ref}
       type={type}
       className={classNames(
-        "flex w-full cursor-pointer flex-col gap-1.5 rounded-lg border-2 px-3.5 py-3 text-left text-[15px] leading-[22px] font-bold edge focus-ring transition-colors disabled:cursor-default",
+        "flex w-full cursor-pointer flex-col gap-1.5 rounded-lg border-2 px-3.5 py-3 text-left text-[15px] leading-[22px] font-semibold edge focus-ring transition-colors disabled:cursor-default",
         state === "idle" && "press",
         TONE[state],
         className,
@@ -55,24 +55,24 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
       <span className="flex w-full items-center gap-3">
         <span
           aria-hidden
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-xs font-black text-ink-2"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-xs font-bold text-ink-2"
         >
           {letter}
         </span>
         <span className="min-w-0 flex-1">{children}</span>
         {state === "correct" && (
-          <span className="shrink-0 text-[13px] font-extrabold text-ok">
+          <span className="shrink-0 text-[13px] font-semibold text-ok">
             ✓ Benar
           </span>
         )}
         {state === "wrong" && (
-          <span className="shrink-0 text-[13px] font-extrabold text-bad">
+          <span className="shrink-0 text-[13px] font-semibold text-bad">
             ✕ Pilihanmu
           </span>
         )}
       </span>
       {note != null && state !== "idle" && (
-        <span className="pl-10 text-[13px] leading-[19px] font-semibold text-ink-2">
+        <span className="pl-10 text-[13px] leading-[19px] font-medium text-ink-2">
           {note}
         </span>
       )}

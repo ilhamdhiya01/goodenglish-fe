@@ -251,7 +251,7 @@ const ReviewPage = React.memo(() => {
           className="min-h-[52px] flex-col gap-0 px-2 leading-5"
         >
           {a.title}
-          <span className="text-[11.5px] font-bold tracking-normal normal-case">
+          <span className="text-[12px] font-semibold tracking-normal normal-case">
             {a.sub}
           </span>
         </Button>
@@ -279,7 +279,7 @@ const ReviewPage = React.memo(() => {
       >
         Lanjut
       </Button>
-      <span className="text-center text-[13px] font-semibold text-ink-3">
+      <span className="text-center text-[13px] font-medium text-ink-3">
         {comesBack(typedHow)}
       </span>
     </div>
@@ -292,19 +292,19 @@ const ReviewPage = React.memo(() => {
   // The English side of the card: the word, its speaker and /pron/.
   const english = item && (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-[34px] leading-10 font-black tracking-[-0.015em] wrap-anywhere text-ink">
+      <span className="text-[34px] leading-10 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
         {item.it[1]}
       </span>
       <SpeakButton text={item.it[1]} />
       {!!item.it[2] && (
-        <span className="text-[15px] font-semibold text-ink-2">
+        <span className="text-[15px] font-medium text-ink-2">
           /{item.it[2]}/
         </span>
       )}
     </div>
   );
   const meaning = item && (
-    <span className="text-[34px] leading-10 font-black tracking-[-0.015em] wrap-anywhere text-ink">
+    <span className="text-[34px] leading-10 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
       {item.it[3]}
     </span>
   );
@@ -315,7 +315,7 @@ const ReviewPage = React.memo(() => {
         <div className="flex items-baseline justify-between gap-3">
           <PageHeading>Ulang hari ini</PageHeading>
           {left > 0 && (
-            <span className="text-sm font-bold text-ink-2 tabular-nums">
+            <span className="text-sm font-semibold text-ink-2 tabular-nums">
               {left} lagi
             </span>
           )}
@@ -339,12 +339,12 @@ const ReviewPage = React.memo(() => {
 
       {item && (
         <Card pad="lg" className="gap-5">
-          <span className="text-[13px] font-semibold text-ink-3">
+          <span className="text-[13px] font-medium text-ink-3">
             {lvName} · minggu {item.w}
           </span>
           {revealed ? (
             <>
-              <span className="text-[15px] font-bold text-ink-2">
+              <span className="text-[15px] font-semibold text-ink-2">
                 {flip ? item.it[3] : item.it[1]}
               </span>
               {flip ? english : meaning}
@@ -352,7 +352,7 @@ const ReviewPage = React.memo(() => {
                 <p
                   role="status"
                   className={classNames(
-                    "m-0 text-[15px] font-bold",
+                    "m-0 text-[15px] font-semibold",
                     result === "bad"
                       ? "text-bad"
                       : result === "near"
@@ -516,7 +516,7 @@ const ReviewPage = React.memo(() => {
           ) : (
             <>
               {english}
-              <span className="text-sm font-semibold text-ink-2">
+              <span className="text-sm font-medium text-ink-2">
                 Ucapkan artinya dan satu kalimat, lalu buka.
               </span>
               <Button
@@ -545,7 +545,7 @@ const ReviewPage = React.memo(() => {
       )}
 
       {(item || mistake) && !!upNext && (
-        <span className="text-[13.5px] font-semibold text-ink-3">
+        <span className="text-[14px] font-medium text-ink-3">
           Berikutnya: {upNext}
         </span>
       )}
@@ -565,7 +565,7 @@ const ReviewPage = React.memo(() => {
           )}
           {doneToday > 0 ? (
             <>
-              <span className="text-xl font-black text-ink">
+              <span className="text-xl font-bold text-ink">
                 Selesai untuk hari ini
               </span>
               <span className="text-[15px] leading-[22px] text-ink-2">
@@ -576,7 +576,7 @@ const ReviewPage = React.memo(() => {
               </span>
             </>
           ) : (
-            <span className="text-[15px] leading-[22px] font-semibold text-ink-2">
+            <span className="text-[15px] leading-[22px] font-medium text-ink-2">
               {scheduled > 0
                 ? "Tidak ada yang jatuh tempo hari ini. Lanjut belajar kata baru."
                 : "Belum ada kata terjadwal. Tandai 5 kata sebagai hafal hari ini, dan kata itu akan muncul di sini besok."}
@@ -597,10 +597,10 @@ const ReviewPage = React.memo(() => {
         className="flex w-full items-center justify-between gap-4 rounded-xl border-t border-line pt-4 text-left focus-ring"
       >
         <span className="flex flex-col gap-0.5">
-          <span className="text-[15px] font-bold text-ink">
+          <span className="text-[15px] font-semibold text-ink">
             Sertakan kartu kesalahan
           </span>
-          <span className="text-[13px] font-semibold text-ink-3">
+          <span className="text-[13px] font-medium text-ink-3">
             Kalimat yang pernah kamu salah ikut diulang di sini.
           </span>
         </span>

@@ -68,7 +68,7 @@ const QuizPanel = React.memo(() => {
                 ? "Minggu " + String(week).padStart(2, "0")
                 : "Semua minggu"}
             </SectionLabel>
-            <span className="text-base font-extrabold text-ink">
+            <span className="text-base font-semibold text-ink">
               Soal {n} / {qz.qs.length}
             </span>
           </div>
@@ -84,10 +84,10 @@ const QuizPanel = React.memo(() => {
         {!qz.done && cur && (
           <>
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13.5px] font-bold text-ink-2">
+              <span className="text-[14px] font-semibold text-ink-2">
                 {cur.prompt}
               </span>
-              <span className="text-[34px] leading-10 font-black tracking-[-0.01em] text-ink md:text-[44px] md:leading-12">
+              <span className="text-[34px] leading-10 font-bold tracking-[-0.01em] text-ink md:text-[44px] md:leading-12">
                 {cur.word}
               </span>
               <span className="text-[15px] leading-[22px] text-ink-2 italic">
@@ -123,12 +123,12 @@ const QuizPanel = React.memo(() => {
                   role="status"
                   className={
                     qz.picked === cur.ans
-                      ? "text-sm font-extrabold text-ok"
-                      : "text-sm font-extrabold text-bad"
+                      ? "text-sm font-semibold text-ok"
+                      : "text-sm font-semibold text-bad"
                   }
                 >
                   {qz.picked === cur.ans
-                    ? "✓ Benar!"
+                    ? "✓ Benar"
                     : "✕ Kurang tepat. Jawabannya: " + cur.ans}
                 </span>
                 <Button variant="green" onClick={next} autoFocus>
@@ -142,7 +142,7 @@ const QuizPanel = React.memo(() => {
         {qz.done && (
           <div className="flex flex-col gap-4">
             <Jalak mood={passed ? "senang" : "biasa"} size={96} />
-            <span className="text-[44px] leading-12 font-black tracking-[-0.02em] text-ink">
+            <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {qz.score} / {qz.qs.length}
             </span>
             {!(passed && up) && (
@@ -170,7 +170,7 @@ const QuizPanel = React.memo(() => {
             )}
             {passed && up ? (
               <Card tone="greenBg" className="gap-3">
-                <span className="text-[15px] leading-[22px] font-bold text-ink">
+                <span className="text-[15px] leading-[22px] font-semibold text-ink">
                   ✓ {MSG_GOOD}
                 </span>
                 <div className="flex flex-wrap gap-2.5">

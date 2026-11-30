@@ -89,8 +89,8 @@ const Typed = ({
 
 const Prompt = ({ ask, main }: { ask: string; main: React.ReactNode }) => (
   <div className="flex flex-col gap-1.5">
-    <span className="text-sm font-bold text-ink-2">{ask}</span>
-    <div className="text-2xl leading-8 font-black wrap-anywhere text-ink md:text-[28px] md:leading-9">
+    <span className="text-sm font-semibold text-ink-2">{ask}</span>
+    <div className="text-2xl leading-8 font-bold wrap-anywhere text-ink md:text-[28px] md:leading-9">
       {main}
     </div>
   </div>
@@ -158,13 +158,13 @@ export const Order = ({
             </WordTile>
           ))
         ) : (
-          <span className="text-sm font-semibold text-ink-3">
+          <span className="text-sm font-medium text-ink-3">
             Ketuk kata di bawah sesuai urutan.
           </span>
         )}
       </div>
       {built.length > 0 && (
-        <span className="-mt-1 text-xs font-bold text-ink-2">
+        <span className="-mt-1 text-xs font-semibold text-ink-2">
           {selOn
             ? "pilih kata pengganti di bawah, atau kata lain di susunan untuk bertukar · klik lagi untuk batal"
             : "klik kata di susunan untuk mengganti atau memindahnya"}

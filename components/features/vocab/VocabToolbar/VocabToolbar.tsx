@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import React, { useState } from "react";
-import { LuSearch } from "react-icons/lu";
+import { LuCheck, LuSearch } from "react-icons/lu";
 
 import WordForm from "@/components/features/vocab/WordForm/WordForm";
 import Button from "@/components/ui/button";
@@ -38,7 +38,7 @@ const ModeRow = ({
     aria-pressed={on}
     onClick={onClick}
     className={classNames(
-      "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-lg border-2 px-3.5 py-2.5 text-left focus-ring",
+      "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 text-left focus-ring",
       on
         ? "border-accent-line bg-accent-tint"
         : "border-line bg-surface hover:bg-sunken",
@@ -47,25 +47,25 @@ const ModeRow = ({
     <span
       aria-hidden
       className={classNames(
-        "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 text-sm font-black",
+        "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2",
         on
           ? "border-accent-edge bg-accent text-on-accent"
           : "border-control bg-surface",
       )}
     >
-      {on ? "✓" : ""}
+      {on && <LuCheck size={16} />}
     </span>
     <span className="flex min-w-0 flex-col">
       <span
         className={classNames(
-          "text-[15px] font-extrabold",
+          "text-[15px] font-semibold",
           on ? "text-accent-edge" : "text-ink",
         )}
       >
         {title}
       </span>
       {hint && (
-        <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
           {hint}
         </span>
       )}
@@ -106,7 +106,7 @@ const VocabToolbar = React.memo(
       <>
         <div
           data-vocab-toolbar
-          className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex flex-col gap-2 border-b-2 border-line bg-paper px-4 py-2.5 md:mx-0 md:px-0"
+          className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex flex-col gap-2 border-b-2 border-line bg-paper px-4 py-3 md:mx-0 md:px-0"
         >
           <div className="flex items-center gap-2">
             <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border-2 border-control bg-sunken px-3 transition-colors focus-within:border-accent focus-within:bg-surface">
@@ -115,8 +115,8 @@ const VocabToolbar = React.memo(
                 value={q}
                 onChange={(e) => ui().setQ(e.target.value)}
                 aria-label="Cari kata atau arti di minggu ini"
-                placeholder="Cari kata atau arti di minggu ini…"
-                className="min-w-0 flex-1 border-none bg-transparent text-base font-bold text-ink outline-none"
+                placeholder="Cari di minggu ini"
+                className="min-w-0 flex-1 border-none bg-transparent text-base font-semibold text-ink outline-none"
               />
             </div>
             <Button
@@ -139,7 +139,7 @@ const VocabToolbar = React.memo(
             </Button>
           </div>
           {(active.length > 0 || searching) && (
-            <span className="text-[13px] leading-[18px] font-bold text-ink-2">
+            <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
               {searching && (
                 <>
                   {resultCount} hasil untuk &quot;{q}&quot; di minggu ini
@@ -194,7 +194,7 @@ const VocabToolbar = React.memo(
                     }}
                   >
                     {label}
-                    <span className="text-xs font-bold tabular-nums">
+                    <span className="text-xs font-semibold tabular-nums">
                       {counts[k] || 0}
                     </span>
                   </Pill>

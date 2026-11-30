@@ -28,7 +28,7 @@ const ListItem = ({
   children,
 }: ListItemProps) => {
   const cls = classNames(
-    "flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-md border-2 px-3 py-2 text-left text-sm leading-5 font-extrabold no-underline focus-ring transition-colors",
+    "flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-md border-2 px-3 py-2 text-left text-sm leading-5 font-semibold no-underline focus-ring transition-colors",
     active
       ? "border-accent-line bg-accent-tint text-accent-edge"
       : classNames(
@@ -43,7 +43,7 @@ const ListItem = ({
       {trailing != null && (
         <span
           className={classNames(
-            "shrink-0 text-xs font-bold tabular-nums",
+            "shrink-0 text-xs font-semibold tabular-nums",
             active ? "text-accent-edge" : "text-ink-3",
           )}
         >

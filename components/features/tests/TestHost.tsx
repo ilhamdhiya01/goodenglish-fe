@@ -23,7 +23,7 @@ const Welcome = () => {
     <div className="flex flex-col items-start gap-5">
       <Jalak mood="senang" size={96} />
       <div className="flex flex-col gap-2">
-        <PageHeading>Selamat datang di GoodEnglish!</PageHeading>
+        <PageHeading>Mulai dari level yang pas</PageHeading>
         <Lead>
           Supaya kamu mulai di level dan minggu yang pas, ikuti tes penempatan
           singkat: 10 soal per level (kosakata, grammar, dan menyimak), ±3 menit

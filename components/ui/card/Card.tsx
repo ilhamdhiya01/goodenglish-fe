@@ -18,8 +18,8 @@ const card = tv({
     },
     pad: {
       sm: "p-3",
-      md: "px-[18px] py-4",
-      lg: "px-6 py-5 max-md:px-[18px] max-md:py-4",
+      md: "px-5 py-4",
+      lg: "px-6 py-5 max-md:px-4 max-md:py-4",
     },
   },
   defaultVariants: { tone: "line", pad: "md" },

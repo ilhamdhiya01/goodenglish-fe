@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { LuCheck } from "react-icons/lu";
 
 import ListItem from "@/components/shared/patterns/list-item";
 import SectionLabel from "@/components/ui/section-label";
@@ -49,7 +50,15 @@ const WeekSidebar = React.memo(({ data, onPicked, bare }: Props) => {
             key={n}
             active={week === n}
             muted={!ready}
-            trailing={!ready ? "segera" : kn === tot ? "✓" : `${kn}/${tot}`}
+            trailing={
+              !ready ? (
+                "segera"
+              ) : kn === tot ? (
+                <LuCheck aria-label="Semua hafal" size={16} />
+              ) : (
+                `${kn}/${tot}`
+              )
+            }
             onClick={() => {
               setWeek(n);
               resetBrowse();
@@ -60,7 +69,7 @@ const WeekSidebar = React.memo(({ data, onPicked, bare }: Props) => {
               <span>
                 {n} · {title}
               </span>
-              <span className="text-xs leading-4 font-semibold">{tense}</span>
+              <span className="text-xs leading-4 font-medium">{tense}</span>
             </span>
           </ListItem>
         );

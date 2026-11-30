@@ -7,7 +7,7 @@ interface RichProps {
 
 // Renders a string containing <b>…</b> markers without innerHTML.
 const Rich = React.memo(
-  ({ text, boldClassName = "font-extrabold text-accent-edge" }: RichProps) => (
+  ({ text, boldClassName = "font-semibold text-accent-edge" }: RichProps) => (
     <>
       {text.split(/(<b>.*?<\/b>)/g).map((p, i) =>
         p.startsWith("<b>") ? (

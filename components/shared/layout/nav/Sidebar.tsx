@@ -40,7 +40,7 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
             href={path}
             aria-current={active ? "page" : undefined}
             className={classNames(
-              "flex min-h-12 items-center gap-3 rounded-lg border-2 px-3 text-[13.5px] font-extrabold tracking-[0.05em] uppercase no-underline focus-ring transition-colors",
+              "flex min-h-12 items-center gap-3 rounded-lg border-2 px-3 text-[15px] font-semibold no-underline focus-ring transition-colors",
               active
                 ? "border-line bg-sunken text-ink"
                 : "border-transparent text-ink-2 hover:bg-sunken hover:text-ink",

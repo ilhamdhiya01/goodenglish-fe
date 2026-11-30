@@ -74,7 +74,7 @@ const Timeline = ({
           <div className="flex min-w-0 flex-col gap-0.5">
             <span
               className={
-                "text-sm font-black " + (now ? "text-accent-edge" : "text-ink")
+                "text-sm font-bold " + (now ? "text-accent-edge" : "text-ink")
               }
             >
               {form}
@@ -86,7 +86,7 @@ const Timeline = ({
           <div className="flex min-w-0 flex-col gap-1">
             <Track from={from} to={to} now={now} past={past} />
             <div className="flex items-center gap-2">
-              <span className="text-[15px] leading-[22px] font-bold text-ink">
+              <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 {ex}
               </span>
               <SpeakButton size={28} icon={13} onClick={() => speak(ex)} />
@@ -97,17 +97,17 @@ const Timeline = ({
     </div>
     <div className="grid grid-cols-[minmax(0,1fr)] px-3 md:grid-cols-[190px_minmax(0,1fr)] md:gap-4">
       <span className="hidden md:block" />
-      <div className="relative h-5 text-[12px] font-extrabold tracking-[0.06em] text-ink-2">
-        <span className="absolute left-0">DULU</span>
+      <div className="relative h-5 text-xs font-semibold text-ink-2">
+        <span className="absolute left-0">Dulu</span>
         {past && (
           <span
             className="absolute -translate-x-1/2"
             style={{ left: WHB_PAST + "%" }}
           >
-            TITIK LAMPAU
+            Titik lampau
           </span>
         )}
-        <span className="absolute right-0">SEKARANG</span>
+        <span className="absolute right-0">Sekarang</span>
       </div>
     </div>
   </>
@@ -118,21 +118,21 @@ const HaveTable = () => (
   <div className="flex flex-col gap-1.5">
     <div className="hidden grid-cols-[110px_repeat(2,minmax(0,1fr))] gap-3 px-3 md:grid">
       <span />
-      <SectionLabel>HAVE = PUNYA</SectionLabel>
-      <SectionLabel>HAVE + V3 = SUDAH</SectionLabel>
+      <SectionLabel>Have = punya</SectionLabel>
+      <SectionLabel>Have + V3 = sudah</SectionLabel>
     </div>
     {WHB_HAVE.map(([own, aux, note], i) => (
       <div
         key={i}
         className="grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg px-3 py-2.5 odd:bg-sunken md:grid-cols-[110px_repeat(2,minmax(0,1fr))] md:gap-3"
       >
-        <span className="text-[13.5px] font-extrabold text-ink">{note}</span>
+        <span className="text-[14px] font-semibold text-ink">{note}</span>
         {[own, aux].map((s, j) => (
           <div key={j} className="flex min-w-0 items-center gap-2">
-            <span className="text-[11.5px] font-extrabold tracking-[0.06em] text-ink-2 md:hidden">
-              {j ? "SUDAH" : "PUNYA"}
+            <span className="text-xs font-semibold text-ink-2 md:hidden">
+              {j ? "Sudah" : "Punya"}
             </span>
-            <span className="text-[15px] leading-[22px] font-bold text-ink">
+            <span className="text-[15px] leading-[22px] font-semibold text-ink">
               {s}
             </span>
             <SpeakButton size={28} icon={13} onClick={() => speak(s)} />
@@ -156,7 +156,7 @@ const Pairs = ({ rows }: { rows: typeof WHB_PAIRS }) => (
         ].map(([en, id], k) => (
           <div key={k} className="flex flex-col gap-px">
             <div className="flex items-center gap-2">
-              <span className="text-base leading-[22px] font-bold text-ink">
+              <span className="text-base leading-[22px] font-semibold text-ink">
                 {en}
               </span>
               <SpeakButton size={28} icon={13} onClick={() => speak(en)} />
@@ -181,7 +181,7 @@ const BeenGuide = React.memo(() => {
           <Card pad="lg" className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
-                GARIS WAKTU · DARI KIRI (DULU) KE KANAN (SEKARANG)
+                Garis waktu · dari kiri (dulu) ke kanan (sekarang)
               </SectionLabel>
               <span className="text-sm leading-5 text-pretty text-ink-2">
                 Garis tegas di kanan adalah <b>sekarang</b>. Batang yang
@@ -195,7 +195,7 @@ const BeenGuide = React.memo(() => {
         pairs={
           <Card pad="lg" className="gap-4">
             <SectionLabel tone="green">
-              SERING TERTUKAR · BEDA SATU KATA, BEDA ARTI
+              Sering tertukar · beda satu kata, beda arti
             </SectionLabel>
             <Pairs rows={WHB_PAIRS} />
           </Card>

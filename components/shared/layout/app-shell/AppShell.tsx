@@ -292,8 +292,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
 
   if (!ready || !menuAllowed) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-[12.5px] font-extrabold tracking-[0.07em] text-ink-2">
-        MEMUAT…
+      <div className="flex min-h-screen items-center justify-center text-[13px] font-semibold text-ink-2">
+        Memuat…
       </div>
     );
   }

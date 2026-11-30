@@ -11,7 +11,7 @@ const WordMarks = ({
   marks: WordMark[];
   hideAnswer?: boolean;
 }) => (
-  <p className="m-0 flex flex-wrap gap-x-1.5 gap-y-1 text-[17px] leading-7 font-bold">
+  <p className="m-0 flex flex-wrap gap-x-1.5 gap-y-1 text-[17px] leading-7 font-semibold">
     {marks.map((m, i) =>
       m.kind === "correct" ? (
         <span key={i} className="text-ink">
@@ -22,7 +22,7 @@ const WordMarks = ({
           <span className="sr-only">Salah: </span>
           {m.word}
           {!hideAnswer && (
-            <span className="text-[13px] font-extrabold text-ok">
+            <span className="text-[13px] font-semibold text-ok">
               {" "}
               (<span className="sr-only">yang benar </span>
               {m.expected})

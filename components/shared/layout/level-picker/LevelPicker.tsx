@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import React, { useMemo, useState } from "react";
-import { LuChevronDown } from "react-icons/lu";
+import { LuChevronDown, LuLock } from "react-icons/lu";
 
 import Menu from "@/components/ui/menu";
 import ProgressBar from "@/components/ui/progress-bar";
@@ -58,17 +58,18 @@ const pick = (id: string) => {
 const LevelBody = ({ s, locked }: { s: LevelStat; locked?: boolean }) => (
   <span className="flex w-full flex-col gap-1.5">
     {locked && (
-      <span className="text-[12px] font-extrabold text-ink-2">
-        🔒 Lulus ujian akhir level sebelumnya dulu
+      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-2">
+        <LuLock aria-hidden size={13} />
+        Lulus ujian akhir level sebelumnya dulu
       </span>
     )}
     <span className="flex items-baseline justify-between gap-3">
       <span>{s.name}</span>
-      <span className="text-xs font-bold text-ink-2 tabular-nums">
+      <span className="text-xs font-semibold text-ink-2 tabular-nums">
         {s.tot ? `${s.kn}/${s.tot}` : "segera"}
       </span>
     </span>
-    <span className="text-[12.5px] leading-[18px] font-semibold text-ink-2">
+    <span className="text-[13px] leading-[18px] font-medium text-ink-2">
       {s.desc}
     </span>
     {s.tot > 0 && (
@@ -104,7 +105,7 @@ const LevelPicker = React.memo(
         ? `${levelName(level)} · M${week}`
         : `${levelName(level)} · Minggu ${week}`;
     const triggerCls = classNames(
-      "inline-flex min-h-11 min-w-0 press cursor-pointer items-center justify-between gap-2 rounded-lg border-2 border-control bg-surface px-3.5 text-sm font-extrabold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
+      "inline-flex min-h-11 max-w-full min-w-0 press cursor-pointer items-center justify-between gap-2 rounded-lg border-2 border-control bg-surface px-3.5 text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
       variant === "sidebar" && "w-full",
     );
     const body = (
@@ -113,7 +114,7 @@ const LevelPicker = React.memo(
           // Two lines: long level names don't fit the 250px sidebar.
           <span className="flex min-w-0 flex-col py-1.5 text-left leading-5">
             <span>{levelName(level)}</span>
-            <span className="text-[12.5px] font-bold text-ink-2">
+            <span className="text-[13px] font-semibold text-ink-2">
               Minggu {week}
               <span className="sr-only">, pilih level</span>
             </span>
@@ -153,7 +154,7 @@ const LevelPicker = React.memo(
                     setSheet(false);
                   }}
                   className={classNames(
-                    "flex cursor-pointer rounded-lg border-2 px-3.5 py-3 text-left text-[15px] font-extrabold focus-ring",
+                    "flex cursor-pointer rounded-lg border-2 px-3.5 py-3 text-left text-[15px] font-semibold focus-ring",
                     s.id === level
                       ? "border-accent-line bg-accent-tint text-accent-edge"
                       : "border-line text-ink hover:bg-sunken",

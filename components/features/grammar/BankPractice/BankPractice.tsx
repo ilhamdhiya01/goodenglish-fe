@@ -64,7 +64,7 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
     <Card id="latihan-soal" pad="lg" className="scroll-mt-28 gap-4">
       <div className="flex flex-col gap-1">
         <SectionLabel tone="green">
-          LATIHAN SOAL · {sets.length} SET
+          Latihan soal · {sets.length} set
         </SectionLabel>
         <span className="text-sm leading-5 text-pretty text-ink-2">
           {intro}
@@ -91,7 +91,7 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
             >
               <span
                 className={classNames(
-                  "text-sm font-extrabold",
+                  "text-sm font-semibold",
                   on ? "text-accent-edge" : "text-ink",
                 )}
               >
@@ -109,8 +109,8 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
           );
         })}
       </div>
-      <span className="text-[13.5px] leading-[19px] text-ink-2">
-        <b className="font-extrabold text-ink">{meta[2]}.</b> {meta[3]}
+      <span className="text-[14px] leading-[19px] text-ink-2">
+        <b className="font-semibold text-ink">{meta[2]}.</b> {meta[3]}
       </span>
       {gen ? (
         <Ask.AskPractice
@@ -124,7 +124,9 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
           placeholder="Ketik isian bagian kosong, lalu Enter…"
         />
       ) : (
-        <span className="text-[13px] font-bold text-ink-2">Memuat soal…</span>
+        <span className="text-[13px] font-semibold text-ink-2">
+          Memuat soal…
+        </span>
       )}
     </Card>
   );

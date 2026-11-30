@@ -27,27 +27,27 @@ const Correction = ({
   <div className={classNames("flex flex-col gap-1", className)}>
     {wrong != null && (
       <div className="flex items-baseline gap-2 text-[15px] leading-[22px]">
-        <span aria-hidden className="w-4 shrink-0 font-black text-bad">
+        <span aria-hidden className="w-4 shrink-0 font-bold text-bad">
           ✕
         </span>
-        <s className="font-semibold text-ink-2 decoration-bad decoration-2">
+        <s className="font-medium text-ink-2 decoration-bad decoration-2">
           <span className="sr-only">Salah: </span>
           {wrong}
         </s>
       </div>
     )}
     <div className="flex items-center gap-2 text-[15px] leading-[22px]">
-      <span aria-hidden className="w-4 shrink-0 font-black text-ok">
+      <span aria-hidden className="w-4 shrink-0 font-bold text-ok">
         ✓
       </span>
-      <span className="font-extrabold text-ink">
+      <span className="font-semibold text-ink">
         <span className="sr-only">Benar: </span>
         {right}
       </span>
       {speak && <SpeakButton text={speak} size={30} icon={14} />}
     </div>
     {why != null && (
-      <span className="pl-6 text-[13.5px] leading-[19px] font-semibold text-ink-2">
+      <span className="pl-6 text-[14px] leading-[19px] font-medium text-ink-2">
         {why}
       </span>
     )}

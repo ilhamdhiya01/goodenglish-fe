@@ -24,11 +24,11 @@ import { useShellData } from "@/lib/hooks/useShellData";
 import type { Item } from "@/lib/types/vocab.types";
 
 const It = ({ t }: { t: string }) => (
-  <span className="text-[15px] font-bold text-ink">{t}</span>
+  <span className="text-[15px] font-semibold text-ink">{t}</span>
 );
 
 // The "✗" after a wrong pattern: same glyph, in the "wrong" red.
-const X = () => <span className="font-black text-bad">✗</span>;
+const X = () => <span className="font-bold text-bad">✗</span>;
 
 // Typed as "cj" in the vocabulary, but they don't join two ideas (tags,
 // adverbs of time or opinion, fixed openers), so they stay out of this tab.
@@ -120,9 +120,9 @@ const ConjGuide = React.memo(() => {
         <Card pad="lg" className="gap-3">
           <div className="flex flex-col gap-1">
             <SectionLabel tone="green">
-              ARTI SAMA, POLA BEDA · DIIKUTI APA?
+              Arti sama, pola beda · diikuti apa?
             </SectionLabel>
-            <span className="text-sm leading-[22px] font-semibold text-pretty text-ink-2">
+            <span className="text-sm leading-[22px] font-medium text-pretty text-ink-2">
               Pasangan ini artinya mirip, tapi yang kiri diikuti{" "}
               <b>kalimat lengkap</b> (ada subjek + kata kerja), yang kanan
               diikuti <b>kata benda / -ing</b>. Ini sumber salah paling sering
@@ -140,14 +140,14 @@ const ConjGuide = React.memo(() => {
                   [b, pb, eb],
                 ].map(([w, p, x]) => (
                   <div key={w} className="flex min-w-0 flex-col gap-1">
-                    <span className="text-[15px] font-extrabold text-ink">
+                    <span className="text-[15px] font-semibold text-ink">
                       {w}
                     </span>
-                    <span className="text-[13px] font-bold text-accent-edge">
+                    <span className="text-[13px] font-semibold text-accent-edge">
                       {p}
                     </span>
                     <div className="flex items-start gap-1.5">
-                      <span className="text-[15px] leading-[22px] font-bold text-ink">
+                      <span className="text-[15px] leading-[22px] font-semibold text-ink">
                         {x}
                       </span>
                       <SpeakButton size={28} icon={13} text={x} />
@@ -164,23 +164,23 @@ const ConjGuide = React.memo(() => {
         {groups.map((g) => (
           <Card key={g.name}>
             <div className="flex flex-col gap-0.5">
-              <span className="text-lg leading-6 font-extrabold text-ink">
+              <span className="text-lg leading-6 font-semibold text-ink">
                 {g.name}
               </span>
-              <span className="text-[13px] font-semibold text-ink-2">
+              <span className="text-[13px] font-medium text-ink-2">
                 {g.desc}
               </span>
             </div>
             {!!CONJ_JOIN[g.name] && (
               <div className="flex flex-col gap-1.5 rounded-lg border-2 border-line bg-sunken px-3.5 py-3">
-                <SectionLabel tone="green">DUA KALIMAT → SATU</SectionLabel>
-                <span className="text-[13.5px] font-semibold text-ink-2">
+                <SectionLabel tone="green">Dua kalimat → satu</SectionLabel>
+                <span className="text-[14px] font-medium text-ink-2">
                   {CONJ_JOIN[g.name][0]}{" "}
-                  <span className="font-extrabold text-ink-3">+</span>{" "}
+                  <span className="font-semibold text-ink-3">+</span>{" "}
                   {CONJ_JOIN[g.name][1]}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-[15px] leading-[22px] font-bold text-ink">
+                  <span className="text-[15px] leading-[22px] font-semibold text-ink">
                     {CONJ_JOIN[g.name][2]}
                   </span>
                   <SpeakButton
@@ -202,7 +202,7 @@ const ConjGuide = React.memo(() => {
                 <div className="flex flex-wrap items-baseline gap-2">
                   <span
                     className={classNames(
-                      "text-base font-extrabold",
+                      "text-base font-semibold",
                       c.core ? "text-accent-edge" : "text-ink",
                     )}
                   >
@@ -210,12 +210,12 @@ const ConjGuide = React.memo(() => {
                   </span>
                   <span className="text-[13px] text-ink-2">{c.id}</span>
                   {c.core && (
-                    <span className="rounded-[7px] bg-accent-tint px-1.5 py-px text-[11px] font-extrabold tracking-[0.06em] text-accent-edge">
-                      KUASAI DULU
+                    <span className="rounded-sm bg-accent-tint px-2 text-xs leading-4 font-semibold text-accent-edge">
+                      Kuasai dulu
                     </span>
                   )}
                 </div>
-                <span className="text-[15px] leading-[22px] font-bold text-ink">
+                <span className="text-[15px] leading-[22px] font-semibold text-ink">
                   {c.ex}
                 </span>
               </div>
@@ -236,7 +236,7 @@ const ConjGuide = React.memo(() => {
       </div>
 
       <Card className="max-w-[760px] gap-2">
-        <SectionLabel>KESALAHAN YANG SERING TERJADI</SectionLabel>
+        <SectionLabel>Kesalahan yang sering terjadi</SectionLabel>
         <span className="text-sm leading-[22px] text-ink">
           <b>Although … but</b> <X /> → pakai salah satu saja:{" "}
           <It t="Although it's late, I'll come." />
@@ -266,7 +266,7 @@ const ConjGuide = React.memo(() => {
 
       <Card pad="lg" className="gap-3">
         <DrillGrid
-          label="LATIHAN · GABUNGKAN DUA KALIMAT, UCAPKAN, LALU BUKA"
+          label="Latihan · gabungkan dua kalimat, ucapkan, lalu buka"
           rows={level === "beginner" ? CONJ_DRILL.slice(0, 2) : CONJ_DRILL}
         />
       </Card>

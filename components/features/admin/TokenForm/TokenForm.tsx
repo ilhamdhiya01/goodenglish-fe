@@ -46,8 +46,8 @@ const AI_LIMIT_MAX = 10000;
 const ROLEPLAY_LIMIT_MAX = 100;
 
 // Label above a row of choices, same look as FieldLabel.
-const GROUP_LABEL = "mb-2 p-0 text-[13px] font-extrabold text-ink-2";
-const HINT = "text-[12.5px] leading-[18px] font-semibold text-ink-2";
+const GROUP_LABEL = "mb-2 p-0 text-[13px] font-semibold text-ink-2";
+const HINT = "text-[13px] leading-[18px] font-medium text-ink-2";
 
 // A per-day limit: a number, or "Tanpa batas" (null). Unticking it brings
 // back the last number typed.
@@ -91,7 +91,7 @@ const LimitField = ({
             }}
           />
         </div>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-extrabold text-ink">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-semibold text-ink">
           <input
             type="checkbox"
             checked={unlimited}
@@ -227,7 +227,7 @@ const TokenForm = React.memo(
           </div>
 
           {isAdmin ? (
-            <span className="text-sm font-semibold text-ink-2">
+            <span className="text-sm font-medium text-ink-2">
               Admin otomatis bisa membuka semua menu, semua level, dan dashboard
               ini.
             </span>
@@ -311,7 +311,7 @@ const TokenForm = React.memo(
           {!isAdmin && (
             <fieldset className="m-0 min-w-0 border-0 p-0">
               <legend className={GROUP_LABEL}>Naik level</legend>
-              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-extrabold text-ink">
+              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-semibold text-ink">
                 <input
                   type="checkbox"
                   checked={values.requireExam}

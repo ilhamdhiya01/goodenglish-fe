@@ -37,7 +37,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           />
         </div>
         {label != null && (
-          <span className="shrink-0 text-[13.5px] font-bold text-ink-2 tabular-nums">
+          <span className="shrink-0 text-[14px] font-semibold text-ink-2 tabular-nums">
             {label}
           </span>
         )}

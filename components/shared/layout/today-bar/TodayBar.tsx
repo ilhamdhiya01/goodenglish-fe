@@ -36,9 +36,9 @@ const TodayBar = React.memo(() => {
     : next?.tautan;
 
   return (
-    <div className="flex min-h-11 items-center gap-3 rounded-lg border-2 border-line bg-sunken py-1 pr-1 pl-3.5 text-sm font-bold text-ink-2">
+    <div className="flex min-h-11 items-center gap-3 rounded-lg border-2 border-line bg-sunken py-1 pr-1 pl-3.5 text-sm font-semibold text-ink-2">
       <span className="min-w-0 flex-1">
-        <span className="font-extrabold text-ink">
+        <span className="font-semibold text-ink">
           Hari ini {hari.selesai}/{hari.jumlah}
         </span>
         {" · "}
@@ -49,7 +49,7 @@ const TodayBar = React.memo(() => {
             berikutnya:{" "}
             <Link
               href={href!}
-              className="rounded-sm font-extrabold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
+              className="rounded-sm font-semibold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
             >
               {next.judul} →
             </Link>

@@ -39,7 +39,7 @@ export const VoiceFields = () => {
       </FieldLabel>
 
       <div className="flex flex-col gap-1.5">
-        <span id="tts-speed" className="text-[13px] font-extrabold text-ink-2">
+        <span id="tts-speed" className="text-[13px] font-semibold text-ink-2">
           Kecepatan bicara
         </span>
         <div
@@ -64,23 +64,23 @@ export const VoiceFields = () => {
       </div>
 
       {status === "loading" && (
-        <span className="text-[13.5px] font-bold text-ink-2">
+        <span className="text-[14px] font-semibold text-ink-2">
           Suara AI sedang disiapkan…
         </span>
       )}
       {status === "ready" && (
-        <span className="text-[13.5px] font-bold text-ok">
+        <span className="text-[14px] font-semibold text-ok">
           ✓ Siap · dibuat di perangkat ini (
           {device === "webgpu" ? "GPU" : "CPU"})
         </span>
       )}
       {status === "error" && (
-        <span className="text-[13.5px] font-bold text-bad">
+        <span className="text-[14px] font-semibold text-bad">
           Suara gagal dimuat. Periksa koneksi, lalu putar contoh lagi.
         </span>
       )}
 
-      <span className="text-[13.5px] leading-[19px] text-ink-2">
+      <span className="text-[14px] leading-[19px] text-ink-2">
         Suara AI yang mirip manusia, dibuat langsung di perangkatmu. Diunduh
         sekali (±90 MB) lalu tersimpan di browser. Memilih suara atau kecepatan
         akan memutar contoh.

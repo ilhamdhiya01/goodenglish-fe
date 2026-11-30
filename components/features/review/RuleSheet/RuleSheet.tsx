@@ -41,10 +41,8 @@ const RuleSheet = ({ m, onClose }: Props) => {
       <Sheet label={practice.subLabel} onClose={onClose}>
         <div className="flex flex-col gap-4 pb-1">
           <div className="flex flex-col gap-1.5">
-            <SectionLabel tone="green">
-              LATIHAN · {practice.no.toUpperCase()}
-            </SectionLabel>
-            <span className="text-lg leading-6 font-extrabold text-ink">
+            <SectionLabel tone="green">Latihan · {practice.no}</SectionLabel>
+            <span className="text-lg leading-6 font-semibold text-ink">
               {practice.title}
             </span>
             <p className="m-0 text-[15px] leading-[22px] text-ink-2">
@@ -58,7 +56,7 @@ const RuleSheet = ({ m, onClose }: Props) => {
                 .getState()
                 .setTopicSet(practice.topic, practice.setId)
             }
-            className="self-start text-sm font-bold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
+            className="self-start text-sm font-semibold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
           >
             Buka latihannya di Panduan grammar
           </Link>
@@ -94,7 +92,7 @@ const RuleSheet = ({ m, onClose }: Props) => {
         )}
         <Link
           href={href}
-          className="self-start text-sm font-bold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
+          className="self-start text-sm font-semibold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
         >
           Buka Cheat sheet lengkap
         </Link>

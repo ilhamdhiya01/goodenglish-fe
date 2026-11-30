@@ -148,7 +148,7 @@ const MinimalPairsTab = () => {
         onNext={outcome.unlocked ? () => start(stage + 1) : undefined}
       >
         <Card className="gap-2">
-          <SectionLabel>PER BUNYI</SectionLabel>
+          <SectionLabel>Per bunyi</SectionLabel>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {bySound.map((s) => (
               <li
@@ -156,17 +156,17 @@ const MinimalPairsTab = () => {
                 className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-line pt-2 first:border-t-0 first:pt-0"
               >
                 <span className="flex min-w-0 flex-col">
-                  <span className="text-[15px] font-black text-ink">
+                  <span className="text-[15px] font-bold text-ink">
                     {s.sym}
                   </span>
-                  <span className="text-[12.5px] font-semibold text-ink-2">
+                  <span className="text-[13px] font-medium text-ink-2">
                     {s.sound}
                   </span>
                 </span>
                 <span className="flex items-center gap-3">
                   <span
                     className={classNames(
-                      "text-sm font-black tabular-nums",
+                      "text-sm font-bold tabular-nums",
                       s.needsWork ? "text-bad" : "text-ok",
                     )}
                   >
@@ -175,7 +175,7 @@ const MinimalPairsTab = () => {
                   {s.needsWork && (
                     <Link
                       href="/pronunciation?bagian=sounds"
-                      className="inline-flex min-h-11 items-center rounded-md text-[13px] font-extrabold text-accent-edge underline focus-ring"
+                      className="inline-flex min-h-11 items-center rounded-md text-[13px] font-semibold text-accent-edge underline focus-ring"
                     >
                       Perlu latihan → Pelafalan
                     </Link>
@@ -194,7 +194,7 @@ const MinimalPairsTab = () => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SectionLabel tone="green">
-          TAHAP {stage} · SOAL {i + 1}/{qs.length}
+          Tahap {stage} · soal {i + 1}/{qs.length}
         </SectionLabel>
         <Button size="sm" onClick={() => setQs(null)}>
           Ganti tahap
@@ -206,7 +206,7 @@ const MinimalPairsTab = () => {
           onPlay={() => play(false)}
           onSlow={() => play(true)}
         />
-        <span className="text-sm font-bold text-ink-2">
+        <span className="text-sm font-semibold text-ink-2">
           Kata mana yang kamu dengar?
         </span>
         <div className="grid grid-cols-2 gap-3">
@@ -232,7 +232,9 @@ const MinimalPairsTab = () => {
         </div>
         {picked && (
           <div className="flex flex-wrap items-center gap-2" role="status">
-            <span className="text-sm font-bold text-ink-2">Bandingkan:</span>
+            <span className="text-sm font-semibold text-ink-2">
+              Bandingkan:
+            </span>
             {[cur.pair.a, cur.pair.b].map((w) => (
               <Button
                 key={w}

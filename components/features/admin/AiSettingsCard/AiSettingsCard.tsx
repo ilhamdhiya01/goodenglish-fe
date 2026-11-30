@@ -19,21 +19,21 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 
 type Hook = ReturnType<typeof useAiSettings>;
 
-const HINT = "text-[12.5px] leading-[18px] font-semibold text-ink-2";
+const HINT = "text-[13px] leading-[18px] font-medium text-ink-2";
 // Names from the server setup, in the body font (mono is for access tokens).
-const CODE = "rounded-sm bg-surface px-1 font-sans font-extrabold";
+const CODE = "rounded-sm bg-surface px-1 font-sans font-semibold";
 
 const KeyStatus = ({ s }: { s: AiSettings }) =>
   !s.hasKey ? (
-    <span className="text-sm font-bold text-bad">
+    <span className="text-sm font-semibold text-bad">
       Belum ada API key — Tanya AI nonaktif untuk semua pengguna.
     </span>
   ) : s.keyReadable ? (
-    <span className="text-sm font-bold text-ok">
+    <span className="text-sm font-semibold text-ok">
       Key tersimpan · …{s.last4} — Tanya AI aktif.
     </span>
   ) : (
-    <span className="text-sm font-bold text-bad">
+    <span className="text-sm font-semibold text-bad">
       Key tersimpan (…{s.last4}) tapi tidak bisa dibaca server, kemungkinan
       ENCRYPTION_KEY berubah. Masukkan key lagi.
     </span>
@@ -77,13 +77,13 @@ const Form = ({ s, hook }: { s: AiSettings; hook: Hook }) => {
 
   return (
     <Card tone="line" pad="lg" className="gap-4">
-      <SectionLabel tone="green">GOOGLE GEMINI · TANYA AI</SectionLabel>
+      <SectionLabel tone="green">Google Gemini · Tanya AI</SectionLabel>
       <KeyStatus s={s} />
 
       {!s.encryptionReady && (
         <Card tone="redBg" pad="sm">
-          <span className="text-[13.5px] leading-5 font-semibold text-bad-edge">
-            <b className="font-extrabold">ENCRYPTION_KEY</b> belum di-set di{" "}
+          <span className="text-[14px] leading-5 font-medium text-bad-edge">
+            <b className="font-semibold">ENCRYPTION_KEY</b> belum di-set di{" "}
             <code className={CODE}>.env</code> server, jadi API key belum bisa
             disimpan. Isi dengan hasil{" "}
             <code className={CODE}>openssl rand -hex 32</code>, lalu restart
@@ -192,10 +192,12 @@ const Form = ({ s, hook }: { s: AiSettings; hook: Hook }) => {
 const AiSettingsCard = React.memo(() => {
   const hook = useAiSettings();
   if (hook.isLoading)
-    return <span className="text-[13px] font-bold text-ink-2">Memuat…</span>;
+    return (
+      <span className="text-[13px] font-semibold text-ink-2">Memuat…</span>
+    );
   if (hook.isError || !hook.settings)
     return (
-      <span className="text-sm font-bold text-bad">
+      <span className="text-sm font-semibold text-bad">
         Gagal memuat pengaturan Tanya AI.
       </span>
     );

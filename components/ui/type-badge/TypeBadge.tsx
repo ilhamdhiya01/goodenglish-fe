@@ -17,7 +17,7 @@ const TypeBadge = forwardRef<HTMLSpanElement, TypeBadgeProps>(
       <span
         ref={ref}
         className={classNames(
-          "rounded-[7px] px-2 py-0.5 text-[11.5px] leading-4 font-extrabold whitespace-nowrap",
+          "rounded-sm px-2 py-0.5 text-xs leading-4 font-semibold whitespace-nowrap",
           t.chip,
           className,
         )}

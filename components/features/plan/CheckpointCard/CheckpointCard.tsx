@@ -36,19 +36,19 @@ const CheckpointCard = ({
   return (
     <Card tone={cp.lulus ? "done" : "line"} className="gap-3">
       <SectionLabel tone={cp.lulus ? "ok" : "green"}>
-        CHECKPOINT MINGGU INI · MINGGU {minggu}
+        Checkpoint minggu ini · minggu {minggu}
       </SectionLabel>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {cp.syarat.map((s) => (
           <li key={s.id} className="flex items-start gap-2.5">
             <span
               aria-hidden
-              className={`mt-0.5 w-5 shrink-0 text-center font-black ${s.ok ? "text-ok" : "text-ink-3"}`}
+              className={`mt-0.5 w-5 shrink-0 text-center font-bold ${s.ok ? "text-ok" : "text-ink-3"}`}
             >
               {s.ok ? "✓" : "–"}
             </span>
             <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-sm font-extrabold text-ink">
+              <span className="text-sm font-semibold text-ink">
                 {s.judul}
                 {s.wajib ? " (wajib)" : ""}
                 <span className="sr-only">
@@ -61,7 +61,7 @@ const CheckpointCard = ({
               {!s.ok && (
                 <Link
                   href={s.tautan}
-                  className="self-start text-[13px] font-extrabold text-accent-edge focus-ring hover:underline"
+                  className="self-start text-[13px] font-semibold text-accent-edge focus-ring hover:underline"
                 >
                   Kerjakan →
                 </Link>
@@ -75,7 +75,7 @@ const CheckpointCard = ({
         <div className="flex flex-col gap-2 border-t-2 border-line pt-3">
           <label
             htmlFor="ringkasan-tugas"
-            className="text-sm font-extrabold text-ink"
+            className="text-sm font-semibold text-ink"
           >
             Ringkasan tugas nyata ({RENCANA.ringkasanMin}–{RENCANA.ringkasanMax}{" "}
             kata, bahasa Inggris)
@@ -89,7 +89,7 @@ const CheckpointCard = ({
             className={`${FIELD_CLASS} resize-y`}
           />
           <span
-            className={`text-[13px] font-bold ${pas ? "text-ok" : "text-ink-2"}`}
+            className={`text-[13px] font-semibold ${pas ? "text-ok" : "text-ink-2"}`}
             aria-live="polite"
           >
             {kata} kata
@@ -113,7 +113,7 @@ const CheckpointCard = ({
       {cp.lulus ? (
         <div className="flex flex-wrap items-center gap-3 border-t-2 border-line pt-3">
           <Jalak mood="bangga" size={48} />
-          <span className="text-[15px] font-bold text-ink">
+          <span className="text-[15px] font-semibold text-ink">
             Lulus. Kamu siap ke minggu berikutnya.
           </span>
           {adaBerikutnya && (
@@ -123,7 +123,7 @@ const CheckpointCard = ({
           )}
         </div>
       ) : (
-        <span className="text-[13.5px] leading-[19px] font-bold text-ink-2">
+        <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
           Belum lulus: {cp.kurang.join(", ")}. Boleh diulang besok, atau tetap
           lanjut.
         </span>

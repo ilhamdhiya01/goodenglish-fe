@@ -100,7 +100,7 @@ test.describe("hari kerja", () => {
     await expect(
       page.locator("#pakai").getByText("I went to the office."),
     ).toBeVisible();
-    await expect(page.locator("#pakai")).toContainText("3/3 KALIMAT");
+    await expect(page.locator("#pakai")).toContainText("3/3 kalimat");
   });
 
   test("Kata: hitungan naik saat menandai, turun saat dibatalkan", async ({
@@ -123,7 +123,7 @@ test.describe("hari kerja", () => {
     await page
       .locator("article")
       .first()
-      .getByRole("button", { name: "✓ Hafal", exact: true })
+      .getByRole("button", { name: "Hafal", exact: true })
       .click();
     await acceptConfirm(page, "Batalkan hafal");
     await page
@@ -212,7 +212,7 @@ test.describe("checkpoint", () => {
     }) => {
       await at(page, SATURDAY);
       await expect(langkah(page)).toHaveCount(1);
-      await expect(page.getByText(/CHECKPOINT MINGGU INI/)).toBeVisible();
+      await expect(page.getByText(/Checkpoint minggu ini/)).toBeVisible();
       await expect(
         page.getByText(
           "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",

@@ -53,12 +53,12 @@ test("cari di minggu ini menampilkan jumlah hasil", async ({ page }) => {
 test("kalimatku tersimpan ke progres", async ({ page, api }) => {
   await openApp(page, "/vocab");
   const card = page.locator("article").first();
-  await card.getByRole("button", { name: "+ kalimatku" }).click();
+  await card.getByRole("button", { name: "Kalimatku" }).click();
   const input = card.getByRole("textbox", { name: "Kalimatku" });
   await input.fill("I am happy today.");
   await input.press("Enter");
   await expect(
-    card.getByText("✓ tersimpan · dipakai saat ulangan"),
+    card.getByText("Tersimpan · dipakai saat ulangan"),
   ).toBeVisible();
   await expect
     .poll(() => Object.values((api.lastPut("own") as object) ?? {}))

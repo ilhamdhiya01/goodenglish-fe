@@ -27,7 +27,7 @@ const ImportPrompt = React.memo(
     onSkip,
   }: ImportPromptProps) => (
     <div className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center gap-5 px-[clamp(14px,3vw,28px)] py-12">
-      <SectionLabel tone="green">PROGRES DI PERANGKAT INI</SectionLabel>
+      <SectionLabel tone="green">Progres di perangkat ini</SectionLabel>
       <PageHeading>Impor progres lama?</PageHeading>
       <Lead>
         Browser ini masih menyimpan progres dari versi sebelumnya:{" "}

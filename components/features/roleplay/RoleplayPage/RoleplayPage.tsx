@@ -34,7 +34,7 @@ const PHRASES = 5;
 const BackLink = () => (
   <Link
     href={ROUTES.SCENARIO}
-    className="inline-flex min-h-11 items-center self-start rounded-md text-[13.5px] font-extrabold text-ink-2 focus-ring hover:text-ink"
+    className="inline-flex min-h-11 items-center self-start rounded-md text-[14px] font-semibold text-ink-2 focus-ring hover:text-ink"
   >
     ← Kembali ke Skenario
   </Link>
@@ -103,7 +103,7 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
         <BackLink />
         <Card tone="dashed" className="flex-row items-center gap-3">
           <Jalak mood="sedih" />
-          <span className="text-sm leading-5 font-bold text-ink-2">
+          <span className="text-sm leading-5 font-semibold text-ink-2">
             Token ini belum bisa memakai Main peran. Hubungi admin untuk
             membukanya.
           </span>
@@ -116,7 +116,7 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
     <section className="flex flex-col gap-5">
       <div className="flex max-w-[760px] flex-col gap-1.5">
         {rp.phase === "setup" && <BackLink />}
-        <SectionLabel tone="green">MAIN PERAN · {scenario.where}</SectionLabel>
+        <SectionLabel tone="green">Main peran · {scenario.where}</SectionLabel>
         <PageHeading>{scenario.title}</PageHeading>
         {rp.phase === "setup" && (
           <Lead>
@@ -130,7 +130,7 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
         <>
           {rp.error && (
             <Card tone="redBg" pad="sm" className="gap-2" role="alert">
-              <span className="text-sm font-bold text-ink">
+              <span className="text-sm font-semibold text-ink">
                 {rp.error.message}
               </span>
               {rp.error.retry && (

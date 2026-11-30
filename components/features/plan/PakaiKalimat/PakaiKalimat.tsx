@@ -82,9 +82,9 @@ const PakaiKalimat = ({
   return (
     <Card id="pakai" className="scroll-mt-24 gap-3">
       <SectionLabel tone="green">
-        PAKAI · {Math.min(sudah, n)}/{n} KALIMAT HARI INI
+        Pakai · {Math.min(sudah, n)}/{n} kalimat hari ini
       </SectionLabel>
-      <span className="text-[13.5px] leading-[19px] text-ink-2">
+      <span className="text-[14px] leading-[19px] text-ink-2">
         Tulis kalimatmu sendiri dalam bahasa Inggris, bebas tentang apa saja
         (pakai kata minggu ini kalau bisa). Ketiganya dicek sekaligus.
       </span>
@@ -111,13 +111,13 @@ const PakaiKalimat = ({
         {busy ? "Mengecek…" : "Cek dengan AI"}
       </Button>
       {error && (
-        <span role="alert" className="text-sm font-bold text-bad">
+        <span role="alert" className="text-sm font-semibold text-bad">
           {error}
         </span>
       )}
       {hasil.length > 0 && (
         <div className="flex flex-col gap-2" role="status">
-          <SectionLabel>SUDAH DICEK HARI INI</SectionLabel>
+          <SectionLabel>Sudah dicek hari ini</SectionLabel>
           {hasil.map((c) =>
             c.benar ? (
               <Correction key={c.id} right={c.kalimat} why="Sudah benar." />

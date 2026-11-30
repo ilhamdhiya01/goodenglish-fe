@@ -13,10 +13,10 @@ import { NavBadge } from "./NavParts";
 import { useNavItems } from "./useNavItems";
 
 const SLOT =
-  "focus-ring relative flex min-h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11.5px] leading-none font-extrabold no-underline transition-colors";
+  "focus-ring relative flex min-h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-[12px] leading-none font-semibold no-underline transition-colors";
 
 const sheetRow =
-  "focus-ring flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-md px-3 text-left text-[15px] font-extrabold no-underline hover:bg-sunken";
+  "focus-ring flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-md px-3 text-left text-[15px] font-semibold no-underline hover:bg-sunken";
 
 // Below 700px: up to five slots at the bottom — the first four menus, then
 // "Lainnya" with the other menus and the account actions. With four menus

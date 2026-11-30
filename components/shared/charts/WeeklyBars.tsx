@@ -64,7 +64,7 @@ const WeeklyBars = ({
                   x={x + bw / 2}
                   y={y - 4}
                   textAnchor="middle"
-                  className="fill-ink text-[12.5px] font-extrabold"
+                  className="fill-ink text-[13px] font-semibold"
                 >
                   {p.value}
                 </text>
@@ -74,7 +74,7 @@ const WeeklyBars = ({
                   x={i === points.length - 1 ? W : i * slot + slot / 2}
                   y={H - 6}
                   textAnchor={i === points.length - 1 ? "end" : "middle"}
-                  className="fill-ink-2 text-[11.5px] font-bold"
+                  className="fill-ink-2 text-[12px] font-semibold"
                 >
                   {dayShort(p.week)}
                 </text>

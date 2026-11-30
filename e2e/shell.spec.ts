@@ -99,7 +99,7 @@ test("baris Hari ini: tidak di Rencana, bisa disembunyikan untuk hari ini", asyn
     .click();
   await expect(line).toHaveCount(0);
   await page.reload();
-  await expect(page.getByText("MEMUAT…")).toHaveCount(0, { timeout: 15_000 });
+  await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
   await expect(hide).toHaveCount(0);
 });
 
