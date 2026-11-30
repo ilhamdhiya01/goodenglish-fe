@@ -293,13 +293,21 @@ const AiChat = React.memo(() => {
     // outside it in the DOM: pressing its buttons or Escape answers the
     // dialog and must not close the panel too.
     const asking = () => !!useConfirmStore.getState().request;
+    // Escape during a guide tour closes only the tour.
+    const touring = () => !!document.querySelector(".driver-popover");
     const onKey = (e: KeyboardEvent) =>
-      e.key === "Escape" && !asking() && setOpen(false);
+      e.key === "Escape" && !asking() && !touring() && setOpen(false);
     const onPointer = (e: PointerEvent) => {
       const t = e.target as Element;
       // The top bar's "Tanya AI" button toggles the panel itself, and beside
       // the page (push mode) the page stays usable while it's open.
-      if (push || asking() || t.closest?.("[data-ai-trigger]")) return;
+      // So do the guide tour's popover and overlay (they sit outside it).
+      if (
+        push ||
+        asking() ||
+        t.closest?.("[data-ai-trigger], .driver-popover, .driver-overlay")
+      )
+        return;
       if (!panelRef.current?.contains(t)) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
@@ -374,6 +382,7 @@ const AiChat = React.memo(() => {
         </span>
         <span
           title={quotaText}
+          data-guide="ai-kuota"
           className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 sm:inline-flex"
         >
           <span className="truncate">{quotaText}</span>
@@ -394,6 +403,7 @@ const AiChat = React.memo(() => {
               <IconButton
                 aria-label="Menu Tanya AI"
                 title="Menu Tanya AI"
+                data-guide="ai-menu"
                 disabled={busy}
                 {...p}
               >
@@ -428,7 +438,10 @@ const AiChat = React.memo(() => {
         </IconButton>
       </header>
       {/* The quota line moves under the header on narrow phones. */}
-      <span className="border-b-2 border-line px-4 py-1.5 text-[13px] font-semibold text-ink-2 sm:hidden">
+      <span
+        data-guide="ai-kuota"
+        className="border-b-2 border-line px-4 py-1.5 text-[13px] font-semibold text-ink-2 sm:hidden"
+      >
         {quotaText}
       </span>
 
@@ -458,7 +471,7 @@ const AiChat = React.memo(() => {
               Tanya apa saja soal bahasa Inggris dan materi GoodEnglish, atau
               tulis kalimat bahasa Inggrismu untuk dicek apakah sudah benar.
             </p>
-            <div className="flex flex-col gap-2">
+            <div data-guide="ai-saran" className="flex flex-col gap-2">
               {ideas.map((q) => (
                 <button
                   type="button"
@@ -550,6 +563,7 @@ const AiChat = React.memo(() => {
                 }
               }}
               aria-label="Pertanyaan"
+              data-guide="ai-input"
               disabled={quotaOut}
               placeholder="Tanya apa saja, atau tulis kalimatmu untuk dicek…"
               className={classNames(FIELD_CLASS, "max-h-40 flex-1 resize-none")}

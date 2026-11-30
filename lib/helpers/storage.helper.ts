@@ -32,6 +32,7 @@ const DOC_KEYS: Record<string, ProgressKey> = {
   [STORAGE_KEYS.reading]: "reading",
   [STORAGE_KEYS.exam]: "exam",
   [STORAGE_KEYS.activity]: "activity",
+  [STORAGE_KEYS.guide]: "guide",
 };
 
 let snapshot: ProgressMap = {};
@@ -173,6 +174,11 @@ export const readLegacyProgress = (): ProgressMap => {
   if (Object.keys(weeks).length) out.weeks = weeks;
   return out;
 };
+
+// Any progress besides the guide tours seen: a learner with only `guide`
+// is still brand new (welcome screen, placement test, import offer).
+export const hasLearnerProgress = (map: ProgressMap) =>
+  Object.keys(map).some((k) => k !== "guide");
 
 // Only real learning data counts as "has something worth importing".
 export const hasLegacyProgress = (map: ProgressMap) =>

@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import AiChat from "@/components/features/ai/AiChat";
 import { Tests } from "@/components/features/tests";
 import ActivityTracker from "@/components/providers/ActivityTracker";
+import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
 import TtsBootstrap from "@/components/providers/TtsBootstrap";
 import ConnectionError from "@/components/shared/connection-error";
@@ -24,6 +25,7 @@ import {
   refreshProgress,
 } from "@/lib/helpers/progress-sync.helper";
 import {
+  hasLearnerProgress,
   hasLegacyProgress,
   readLegacyProgress,
   setTimeZone,
@@ -107,7 +109,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const [ready, setReady] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const legacy = useMemo<ProgressMap | null>(() => {
-    if (!progress || Object.keys(progress).length > 0) return null;
+    if (!progress || hasLearnerProgress(progress)) return null;
     try {
       if (localStorage.getItem(IMPORT_DECIDED_KEY)) return null;
     } catch {
@@ -138,7 +140,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       if (session.requireExam) {
         // "Wajib lulus ujian": remember where this learner started, and
         // never sit on a level the exams haven't opened yet.
-        if (!exam.base && Object.keys(map).length > 0)
+        if (!exam.base && hasLearnerProgress(map))
           exam.setBase(useLevelStore.getState().level as LevelId);
         const open = unlockedLevels({
           allowed: session.levels,
@@ -153,7 +155,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
           useLevelStore.getState().setLevel(open[open.length - 1]);
       }
       // A brand-new learner (no progress at all): offer the placement test.
-      if (Object.keys(map).length === 0 && !exam.placement) {
+      if (!hasLearnerProgress(map) && !exam.placement) {
         useTestRunStore.getState().open({ kind: "welcome" });
       }
       // Rencana's activity log: this token's reports a closed tab left
@@ -311,6 +313,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <TtsBootstrap />
       <RencanaWriter />
       <ActivityTracker />
+      <GuideHost />
       <Sidebar className="hidden lg:flex" />
       <IconRail className="hidden md:flex lg:hidden" />
       {/* notebook-page: ruled paper, spiral and margin in Buku tulis only. */}

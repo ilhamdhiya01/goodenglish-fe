@@ -523,6 +523,7 @@ const ReviewPage = React.memo(() => {
                 variant="green"
                 size="lg"
                 aria-keyshortcuts="Space"
+                data-guide="buka-jawaban"
                 className="md:w-full"
                 onClick={() => setRevealed(true)}
               >
@@ -593,6 +594,7 @@ const ReviewPage = React.memo(() => {
         type="button"
         role="switch"
         aria-checked={reviewOn}
+        data-guide="kartu-kesalahan"
         onClick={() => setReviewOn(!reviewOn)}
         className="flex w-full items-center justify-between gap-4 rounded-xl border-t border-line pt-4 text-left focus-ring"
       >

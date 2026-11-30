@@ -168,7 +168,11 @@ const ErrorsPage = React.memo(
             <Pill on={mode === "quiz"} onClick={start}>
               Kuis · {pool.length} soal
             </Pill>
-            <Pill on={mode === "mine"} onClick={() => setMode("mine")}>
+            <Pill
+              on={mode === "mine"}
+              data-guide="punyaku"
+              onClick={() => setMode("mine")}
+            >
               Punyaku · {mineCount}
             </Pill>
           </div>

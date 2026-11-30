@@ -123,6 +123,7 @@ const VocabToolbar = React.memo(
               size="sm"
               variant="outline"
               aria-haspopup="dialog"
+              data-guide="mode-belajar"
               onClick={() => setSheet("mode")}
               className="min-h-11 shrink-0"
             >

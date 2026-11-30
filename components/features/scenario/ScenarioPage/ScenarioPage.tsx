@@ -162,6 +162,7 @@ const ScenarioPage = React.memo(() => {
                   <Button
                     variant="green"
                     size="sm"
+                    data-guide="main-peran"
                     onClick={() => router.push(ROUTES.roleplay(cur.id))}
                   >
                     Main peran
@@ -169,7 +170,7 @@ const ScenarioPage = React.memo(() => {
                 )}
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div data-guide="cara-berlatih" className="flex flex-wrap gap-2">
               <Pill
                 size="sm"
                 check

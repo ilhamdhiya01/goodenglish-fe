@@ -33,6 +33,7 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
       {/* Only the menu list scrolls on short screens, so the level menu
           (which opens above the picker, wider than the sidebar) isn't clipped. */}
       <nav
+        data-guide="menu-utama"
         aria-label="Menu utama"
         className="-mx-1 flex min-h-0 flex-col gap-3 overflow-y-auto px-1 py-0.5"
       >

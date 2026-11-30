@@ -153,7 +153,7 @@ const PlanPage = React.memo(() => {
           </Select>
         </FieldLabel>
         {!hari.akhirPekan && (
-          <fieldset className="m-0 min-w-0 border-0 p-0">
+          <fieldset data-guide="durasi" className="m-0 min-w-0 border-0 p-0">
             <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
               Berapa lama hari ini?
             </legend>
@@ -189,6 +189,7 @@ const PlanPage = React.memo(() => {
       <div className="grid items-start gap-5 @min-[56rem]:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-4">
           <ol
+            data-guide="langkah-hari-ini"
             aria-label="Langkah hari ini"
             className="m-0 flex list-none flex-col gap-3 p-0"
           >

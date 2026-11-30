@@ -17,9 +17,15 @@ const AskAiButton = ({ className }: { className?: string }) => {
       variant="outline"
       size="sm"
       data-ai-trigger
+      data-guide="tanya-ai"
       aria-expanded={open}
       onClick={() => setOpen(!open)}
-      className={classNames("text-accent-edge", className)}
+      // Never squeezed onto two lines on a narrow phone: the level picker
+      // beside it shortens instead.
+      className={classNames(
+        "shrink-0 whitespace-nowrap text-accent-edge",
+        className,
+      )}
     >
       <LuSparkles aria-hidden size={15} className="shrink-0" />
       Tanya AI

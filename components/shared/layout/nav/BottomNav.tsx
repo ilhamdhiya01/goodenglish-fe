@@ -37,6 +37,7 @@ const BottomNav = React.memo(
     return (
       <>
         <nav
+          data-guide="menu-utama"
           aria-label="Menu utama"
           className={classNames(
             "fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t-2 border-line bg-surface px-2 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))]",
@@ -65,6 +66,7 @@ const BottomNav = React.memo(
           {!fitsBottom && (
             <button
               type="button"
+              data-guide="menu-akun"
               aria-haspopup="dialog"
               onClick={() => setOpen(true)}
               className={classNames(

@@ -273,6 +273,7 @@ export const mergeProgressDoc = (
     case "known":
     case "own":
     case "weeks":
+    case "guide":
       return merge3Map(obj(base), obj(mine), obj(theirs));
     case "srs":
       // Answered on both devices: the later schedule.

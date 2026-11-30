@@ -120,7 +120,7 @@ const WeekCover = React.memo(({ data }: Props) => {
         </Lead>
       )}
       <div className="flex flex-wrap items-center gap-2 pt-1">
-        <Button variant="green" onClick={start}>
+        <Button variant="green" data-guide="tes-cepat" onClick={start}>
           Tes cepat · 20 soal
         </Button>
         <Pill

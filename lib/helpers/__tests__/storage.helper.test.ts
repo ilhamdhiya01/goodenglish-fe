@@ -4,6 +4,7 @@ const queueProgress = vi.fn();
 vi.mock("@/lib/helpers/progress-sync.helper", () => ({ queueProgress }));
 
 const {
+  hasLearnerProgress,
   hasLegacyProgress,
   load,
   loadStr,
@@ -71,5 +72,11 @@ describe("storage.helper", () => {
     });
     expect(hasLegacyProgress(legacy)).toBe(true);
     expect(hasLegacyProgress({ level: "pre" })).toBe(false);
+  });
+
+  it("a learner with only guide tours seen is still brand new", () => {
+    expect(hasLearnerProgress({})).toBe(false);
+    expect(hasLearnerProgress({ guide: { awal: 1 } })).toBe(false);
+    expect(hasLearnerProgress({ guide: { awal: 1 }, level: "pre" })).toBe(true);
   });
 });

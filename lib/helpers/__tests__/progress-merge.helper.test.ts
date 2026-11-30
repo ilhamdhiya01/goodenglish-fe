@@ -66,6 +66,18 @@ describe("addCount", () => {
 });
 
 describe("mergeProgressDoc", () => {
+  it("guide: tours seen on two devices are all kept", () => {
+    expect(
+      mergeProgressDoc(
+        "guide",
+        { awal: 1 },
+        { awal: 1, vocab: 1 },
+        { awal: 1, ai: 1 },
+        T,
+      ),
+    ).toEqual({ awal: 1, vocab: 1, ai: 1 });
+  });
+
   it("known: words memorised on two devices are all kept", () => {
     expect(
       mergeProgressDoc("known", { x: 1 }, { x: 1, a: 1 }, { x: 1, b: 1 }, T),

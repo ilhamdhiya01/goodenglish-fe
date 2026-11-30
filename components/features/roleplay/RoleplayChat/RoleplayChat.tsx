@@ -436,6 +436,7 @@ const RoleplayChat = ({
                     {...p}
                     disabled={listening || transcribing}
                     aria-label={`Bahasa jawaban: ${LANGUAGE_NAME[language]}`}
+                    data-guide="bahasa-jawaban"
                     title="Bahasa yang kamu ucapkan ke mikrofon"
                     className={MENU_TRIGGER}
                   >
@@ -466,7 +467,12 @@ const RoleplayChat = ({
               // Opens leftwards so it stays on screen on narrow phones.
               align="end"
               button={(p) => (
-                <button type="button" {...p} className={MENU_TRIGGER}>
+                <button
+                  type="button"
+                  {...p}
+                  data-guide="bantuan"
+                  className={MENU_TRIGGER}
+                >
                   {s.pending === "help" ? "Mencari…" : "Bantuan"}
                   <LuChevronDown aria-hidden size={14} />
                 </button>

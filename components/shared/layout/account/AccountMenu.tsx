@@ -21,7 +21,12 @@ const AccountMenu = React.memo(
       label="Menu akun"
       className={className}
       button={(p) => (
-        <IconButton aria-label="Menu akun" title="Menu akun" {...p}>
+        <IconButton
+          data-guide="menu-akun"
+          aria-label="Menu akun"
+          title="Menu akun"
+          {...p}
+        >
           <LuEllipsis aria-hidden size={18} />
         </IconButton>
       )}

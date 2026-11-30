@@ -17,7 +17,8 @@ export type ProgressKey =
   | "listening"
   | "reading"
   | "exam"
-  | "activity";
+  | "activity"
+  | "guide";
 
 export type ProgressMap = Partial<Record<ProgressKey, unknown>>;
 

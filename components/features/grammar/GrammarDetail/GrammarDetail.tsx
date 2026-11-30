@@ -172,7 +172,11 @@ const GrammarDetail = React.memo(
               </a>
             )}
             {practice && (
-              <a href="#latihan-soal" className={JUMP}>
+              <a
+                href="#latihan-soal"
+                data-guide="latihan-soal"
+                className={JUMP}
+              >
                 Latihan soal ↓
               </a>
             )}

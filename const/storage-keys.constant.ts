@@ -28,4 +28,6 @@ export const STORAGE_KEYS = {
   exam: "vocab-exam-v1",
   // "Progres": minutes per day and menu, reviews, words learned, sessions.
   activity: "vocab-activity-v1",
+  // Panduan (guide tours): { [tour id]: version seen }.
+  guide: "ge-guide-v1",
 } as const;

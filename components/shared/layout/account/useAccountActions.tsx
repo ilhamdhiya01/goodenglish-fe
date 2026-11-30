@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { useId, useState } from "react";
 import type { IconType } from "react-icons";
 import {
+  LuCircleHelp,
   LuDownload,
   LuGraduationCap,
   LuKeyRound,
@@ -27,6 +28,7 @@ import { toast } from "@/lib/toast";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
+import { useGuideStore } from "@/stores/useGuideStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 import { ThemeDialog } from "./ThemeFields";
@@ -91,6 +93,12 @@ export const useAccountActions = () => {
         label: "Tema",
         icon: LuPalette,
         onSelect: () => setThemeOpen(true),
+      },
+      {
+        id: "guide",
+        label: "Lihat panduan",
+        icon: LuCircleHelp,
+        onSelect: () => useGuideStore.getState().setReplay(true),
       },
       isAdmin && {
         id: "admin",

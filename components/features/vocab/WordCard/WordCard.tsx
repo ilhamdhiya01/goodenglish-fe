@@ -390,6 +390,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 </TextButton>
               )}
               <TextButton
+                data-guide="kalimatku"
                 // Keeps the field focused, so its blur doesn't undo this click.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
@@ -618,6 +619,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               variant={kn ? "green" : "outline"}
               aria-pressed={kn}
               title="Tandai hafal"
+              data-guide="tandai-hafal"
               onClick={async () => {
                 // Taking a word out of Ulang asks first (one tap is easy to miss).
                 if (

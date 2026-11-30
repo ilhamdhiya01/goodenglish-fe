@@ -26,6 +26,7 @@ const IconRail = React.memo(({ className }: { className?: string }) => {
         <Logo variant="mark" size="md" />
       </Link>
       <nav
+        data-guide="menu-utama"
         aria-label="Menu utama"
         className="flex flex-col items-center gap-1.5"
       >

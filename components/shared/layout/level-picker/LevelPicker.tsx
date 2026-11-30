@@ -105,7 +105,12 @@ const LevelPicker = React.memo(
         ? `${levelName(level)} · M${week}`
         : `${levelName(level)} · Minggu ${week}`;
     const triggerCls = classNames(
-      "inline-flex min-h-11 max-w-full min-w-0 press cursor-pointer items-center justify-between gap-2 rounded-lg border-2 border-control bg-surface px-3.5 text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
+      "inline-flex max-w-full min-w-0 press cursor-pointer items-center justify-between border-2 border-control bg-surface text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
+      // Phone: as small as the search and Tanya AI buttons beside it, with
+      // a 44px touch area.
+      variant === "phone"
+        ? "hit-44 min-h-9 gap-1.5 rounded-md px-3"
+        : "min-h-11 gap-2 rounded-lg px-3.5",
       variant === "sidebar" && "w-full",
     );
     const body = (

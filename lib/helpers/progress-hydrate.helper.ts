@@ -50,6 +50,7 @@ const HYDRATE: Record<ProgressKey, (() => void) | null> = {
   reading: () => useReadingStore.getState().hydrate(),
   exam: () => useExamStore.getState().hydrate(),
   activity: () => useActivityStore.getState().hydrate(),
+  guide: null,
 };
 
 configureProgressSync({
