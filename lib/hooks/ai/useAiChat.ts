@@ -9,6 +9,7 @@ import { useNotes } from "@/lib/hooks/useNotes";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type {
   AiContext,
+  AiConversation,
   AiMessage,
   AiRole,
   AiWord,
@@ -233,6 +234,15 @@ export const useAiConversations = (enabled: boolean) =>
     enabled,
   });
 
+const fromServer = (messages: AiConversation["messages"]): AiMessage[] =>
+  messages.map(({ id, role, text, word, card }) => ({
+    id,
+    role,
+    text,
+    word,
+    card,
+  }));
+
 // Opening and deleting saved threads. Both throw the backend's error code
 // (e.g. "ai_conversation_not_found") for the caller to show.
 export const useAiConversationActions = () => {
@@ -242,16 +252,9 @@ export const useAiConversationActions = () => {
     async (id: string) => {
       try {
         const { data } = await getAiConversation(id);
-        useAiChatStore.getState().load(
-          data.id,
-          data.messages.map(({ id: mid, role, text, word, card }) => ({
-            id: mid,
-            role,
-            text,
-            word,
-            card,
-          })),
-        );
+        useAiChatStore
+          .getState()
+          .load(data.id, fromServer(data.messages), data.hasMore);
       } catch (err) {
         // Deleted on another device: forget it here too.
         if ((err as AxiosError).response?.status === 404) {
@@ -283,5 +286,21 @@ export const useAiConversationActions = () => {
     [queryClient],
   );
 
-  return { open, remove };
+  /** Loads the page before the oldest message on screen. */
+  const older = useCallback(async () => {
+    const { conversationId, messages } = useAiChatStore.getState();
+    if (!conversationId || !messages[0]) return;
+    try {
+      const { data } = await getAiConversation(conversationId, messages[0].id);
+      // Another thread was opened meanwhile: this page isn't its.
+      if (useAiChatStore.getState().conversationId !== data.id) return;
+      useAiChatStore
+        .getState()
+        .prepend(fromServer(data.messages), data.hasMore);
+    } catch (err) {
+      throw new Error(errorCode(err));
+    }
+  }, []);
+
+  return { open, remove, older };
 };

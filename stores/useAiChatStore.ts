@@ -28,6 +28,8 @@ interface AiChatState {
   /** The saved thread on screen; null until the server saves a new one. */
   conversationId: string | null;
   messages: AiMessage[];
+  /** The saved thread has older messages than the ones loaded. */
+  hasMore: boolean;
   /** The word card the conversation is currently about, if any. */
   word: AiWord | null;
   pending: AiPending | null;
@@ -43,7 +45,9 @@ interface AiChatState {
   setBusy: (busy: boolean) => void;
   setConversationId: (id: string) => void;
   /** Shows a saved thread loaded from the server. */
-  load: (id: string, messages: AiMessage[]) => void;
+  load: (id: string, messages: AiMessage[], hasMore: boolean) => void;
+  /** Puts an older page of the thread above the loaded messages. */
+  prepend: (messages: AiMessage[], hasMore: boolean) => void;
   append: (m: AiMessage) => void;
   update: (id: string, patch: Partial<AiMessage>) => void;
   reset: () => void;
@@ -63,6 +67,7 @@ export const useAiChatStore = create<AiChatState>((set, get) => ({
   view: "chat",
   conversationId: null,
   messages: [],
+  hasMore: false,
   word: null,
   pending: null,
   busy: false,
@@ -90,10 +95,12 @@ export const useAiChatStore = create<AiChatState>((set, get) => ({
     remember(id);
     set({ conversationId: id });
   },
-  load: (id, messages) => {
+  load: (id, messages, hasMore) => {
     remember(id);
-    set({ conversationId: id, messages, word: null, view: "chat" });
+    set({ conversationId: id, messages, hasMore, word: null, view: "chat" });
   },
+  prepend: (messages, hasMore) =>
+    set((s) => ({ messages: [...messages, ...s.messages], hasMore })),
   append: (m) => set((s) => ({ messages: [...s.messages, m] })),
   update: (id, patch) =>
     set((s) => ({
@@ -104,6 +111,7 @@ export const useAiChatStore = create<AiChatState>((set, get) => ({
     set({
       conversationId: null,
       messages: [],
+      hasMore: false,
       word: null,
       pending: null,
       view: "chat",

@@ -107,7 +107,7 @@ export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
   { id: "review", label: "Ulang hari ini" },
   { id: "scenario", label: "Skenario" },
   { id: "errors", label: "Kesalahan umum" },
-  { id: "grammar", label: "Panduan grammar" },
+  { id: "grammar", label: "Grammar" },
   { id: "pronunciation", label: "Pelafalan" },
   { id: "listening", label: "Menyimak" },
   { id: "reading", label: "Bacaan" },

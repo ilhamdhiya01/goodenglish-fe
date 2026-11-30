@@ -3,11 +3,12 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect } from "react";
-import { LuArrowLeft, LuLogOut } from "react-icons/lu";
+import React, { useEffect, useState } from "react";
+import { LuArrowLeft, LuLogOut, LuPalette } from "react-icons/lu";
 
 import Logo from "@/components/brand/Logo";
 import ConnectionError from "@/components/shared/connection-error";
+import { ThemeDialog } from "@/components/shared/layout/account/ThemeFields";
 import ListItem from "@/components/shared/patterns/list-item";
 import SectionLabel from "@/components/ui/section-label";
 import TextButton from "@/components/ui/text-button";
@@ -64,6 +65,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
     SECTIONS.find(([path]) => pathname.startsWith(path)) ?? SECTIONS[0];
   const { handleLogout, isLoggingOut } = useLogout();
   const isAdmin = session?.role === "admin";
+  const [themeOpen, setThemeOpen] = useState(false);
 
   useEffect(() => {
     if (isUnauthorized) router.replace(ROUTES.ACCESS);
@@ -119,6 +121,12 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
               Kembali ke app
             </span>
           </ListItem>
+          <ListItem onClick={() => setThemeOpen(true)}>
+            <span className="flex items-center gap-2">
+              <LuPalette aria-hidden size={16} />
+              Tema
+            </span>
+          </ListItem>
           <ListItem onClick={() => handleLogout()} muted>
             <span className="flex items-center gap-2">
               <LuLogOut aria-hidden size={16} />
@@ -139,6 +147,9 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
             >
               ← App
             </Link>
+            <TextButton className="hit-44" onClick={() => setThemeOpen(true)}>
+              Tema
+            </TextButton>
             <TextButton
               className="hit-44"
               disabled={isLoggingOut}
@@ -170,12 +181,13 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
         </nav>
 
         <main className="flex flex-col gap-6">
-          <h1 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
+          <h1 className="m-0 font-display text-2xl leading-[30px] [font-weight:var(--display-weight)] tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
             {current[2]}
           </h1>
           {children}
         </main>
       </div>
+      {themeOpen && <ThemeDialog onClose={() => setThemeOpen(false)} />}
     </div>
   );
 });

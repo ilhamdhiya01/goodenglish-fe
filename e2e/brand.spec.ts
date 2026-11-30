@@ -76,7 +76,10 @@ test.describe("logo", () => {
     // Tablet: the face alone, named by its alt text.
     await page.setViewportSize({ width: 820, height: 1000 });
     await expect(home).toBeVisible();
-    await expect(home.locator("img")).toHaveAttribute("alt", "GoodEnglish");
+    await expect(home.locator("img:visible")).toHaveAttribute(
+      "alt",
+      "GoodEnglish",
+    );
     await shot(page, info, "logo-rel-820");
   });
 

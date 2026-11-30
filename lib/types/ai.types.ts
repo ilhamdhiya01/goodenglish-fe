@@ -41,12 +41,15 @@ export interface AiConversationSummary {
   messageCount: number;
 }
 
-// GET /ai/conversations/:id
+// GET /ai/conversations/:id?before=<message id>: the newest page of
+// messages (oldest first), or the page before that message.
 export interface AiConversation {
   id: string;
   title: string;
   updatedAt: string;
   messages: (AiMessage & { createdAt: string })[];
+  /** Older messages are left to load. */
+  hasMore: boolean;
 }
 
 export interface AiMessage {

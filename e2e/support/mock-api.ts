@@ -546,6 +546,7 @@ export const installMockApi = async (
       if (method === "DELETE") return json(route, null);
       return json(route, {
         ...CONVERSATIONS[0],
+        hasMore: false,
         messages: [
           {
             id: "m1",

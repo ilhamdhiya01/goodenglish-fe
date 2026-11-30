@@ -23,7 +23,7 @@ const SectionLabel = forwardRef<HTMLSpanElement, SectionLabelProps>(
       <span
         ref={ref}
         className={classNames(
-          "text-[13px] leading-5 font-semibold",
+          "font-label text-[13px] leading-5 [font-weight:var(--label-weight)] tracking-(--label-tracking) [text-transform:var(--label-case)]",
           c,
           className,
         )}

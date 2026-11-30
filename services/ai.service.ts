@@ -121,8 +121,11 @@ export const listAiConversations = async (): Promise<
 
 export const getAiConversation = async (
   id: string,
+  before?: string,
 ): Promise<ApiResponse<AiConversation>> => {
-  const res = await axiosInstance.get(API_AI_CONVERSATION(id));
+  const res = await axiosInstance.get(API_AI_CONVERSATION(id), {
+    params: { before },
+  });
   return res.data;
 };
 

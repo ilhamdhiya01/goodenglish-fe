@@ -30,7 +30,7 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-[calc(58px+env(safe-area-inset-top))] items-center gap-2 border-b-2 border-line bg-surface px-4 pt-[env(safe-area-inset-top)] md:hidden">
+      <header className="sticky top-(--stripe-h) z-30 flex h-(--bar-h) items-center gap-2 border-b-2 border-line bg-surface px-4 pt-[env(safe-area-inset-top)] notebook-lines md:hidden">
         <LevelPicker variant="phone" className="min-w-0 shrink" />
         <span className="flex-1" />
         <IconButton aria-label="Cari kata" onClick={() => setSearch(true)}>
@@ -41,7 +41,7 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
       </header>
       {search && <SearchScreen onClose={() => setSearch(false)} />}
 
-      <div className="sticky top-0 z-30 hidden h-(--shell-top) items-center gap-3 border-b-2 border-line bg-paper px-8 md:flex">
+      <div className="sticky top-(--stripe-h) z-30 hidden h-(--bar-h) items-center gap-3 border-b-2 border-line bg-paper px-8 notebook-lines md:flex">
         <div className="max-w-[560px] min-w-[200px] flex-1">
           <GlobalSearch />
         </div>

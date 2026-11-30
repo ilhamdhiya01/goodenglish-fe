@@ -201,7 +201,7 @@ const GlobalSearch = React.memo(
     const field = (
       <div
         className={classNames(
-          "flex min-h-11 items-center gap-2.5 rounded-lg border-2 bg-sunken px-3.5 transition-colors focus-within:bg-surface",
+          "flex min-h-11 items-center gap-2.5 rounded-lg border-2 bg-field px-3.5 transition-colors focus-within:bg-surface",
           open ? "border-accent" : "border-control",
         )}
       >

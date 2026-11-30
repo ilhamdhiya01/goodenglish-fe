@@ -88,7 +88,7 @@ const WeekCover = React.memo(({ data }: Props) => {
             Minggu {week} · {levelName(level)}
             {d ? ` · ${items.length} item` : " · segera"}
           </SectionLabel>
-          <h2 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
+          <h2 className="m-0 font-display text-2xl leading-[30px] [font-weight:var(--display-weight)] tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
             {d?.title || pl[1]}
           </h2>
         </div>

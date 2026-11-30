@@ -24,7 +24,8 @@ interface SpeakButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
 // touch area is at least 44px even when the visible circle is smaller.
 const BASE =
   "hit-44 focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors";
-const IDLE = "bg-accent-tint text-accent hover:bg-accent-mark";
+const IDLE =
+  "bg-speak text-on-speak hover:bg-speak-hover [border:var(--speak-border)_solid_var(--color-ink)]";
 const PLAYING = "bg-accent text-on-accent";
 
 const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(

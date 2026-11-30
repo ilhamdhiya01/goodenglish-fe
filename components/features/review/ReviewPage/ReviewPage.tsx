@@ -292,7 +292,7 @@ const ReviewPage = React.memo(() => {
   // The English side of the card: the word, its speaker and /pron/.
   const english = item && (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-[34px] leading-10 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
+      <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink">
         {item.it[1]}
       </span>
       <SpeakButton text={item.it[1]} />
@@ -304,7 +304,7 @@ const ReviewPage = React.memo(() => {
     </div>
   );
   const meaning = item && (
-    <span className="text-[34px] leading-10 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
+    <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink">
       {item.it[3]}
     </span>
   );

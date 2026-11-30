@@ -2,26 +2,33 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // The panel's own behaviour only: the data hooks are stubbed.
-const { ask, openSaved, removeSaved, conversations } = vi.hoisted(() => ({
-  ask: vi.fn(),
-  openSaved: vi.fn(() => Promise.resolve()),
-  removeSaved: vi.fn(() => Promise.resolve()),
-  conversations: [
-    {
-      id: "c1",
-      title: "Apa itu lesson?",
-      updatedAt: "2026-11-14T06:00:00.000Z",
-      messageCount: 2,
-    },
-  ],
-}));
+const { ask, openSaved, removeSaved, older, conversations } = vi.hoisted(
+  () => ({
+    ask: vi.fn(),
+    older: vi.fn(() => Promise.resolve()),
+    openSaved: vi.fn(() => Promise.resolve()),
+    removeSaved: vi.fn(() => Promise.resolve()),
+    conversations: [
+      {
+        id: "c1",
+        title: "Apa itu lesson?",
+        updatedAt: "2026-11-14T06:00:00.000Z",
+        messageCount: 2,
+      },
+    ],
+  }),
+);
 vi.mock("@/lib/hooks/ai/useAiChat", () => ({
   MAX_QUESTION: 1000,
   stopAiAnswer: vi.fn(),
   useAiChat: () => ({ ask }),
   useAiUsage: () => undefined,
   // Stable functions, like the real useCallback ones.
-  useAiConversationActions: () => ({ open: openSaved, remove: removeSaved }),
+  useAiConversationActions: () => ({
+    open: openSaved,
+    remove: removeSaved,
+    older,
+  }),
   useAiConversations: () => ({
     data: conversations,
     isLoading: false,
@@ -51,14 +58,38 @@ describe("AiChat panel", () => {
     ask.mockClear();
     openSaved.mockClear();
     removeSaved.mockClear();
+    older.mockClear();
     localStorage.clear();
     useAiChatStore.setState({
       open: false,
       view: "chat",
       conversationId: null,
       messages: [],
+      hasMore: false,
       pending: null,
     });
+  });
+
+  it("offers older messages only when the saved thread has them", () => {
+    openPanel();
+    act(() =>
+      useAiChatStore
+        .getState()
+        .load("c1", [{ id: "m9", role: "user", text: "Halo" }], false),
+    );
+    expect(
+      screen.queryByRole("button", { name: "Tampilkan pesan sebelumnya" }),
+    ).toBeNull();
+
+    act(() =>
+      useAiChatStore
+        .getState()
+        .load("c1", [{ id: "m9", role: "user", text: "Halo" }], true),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Tampilkan pesan sebelumnya" }),
+    );
+    expect(older).toHaveBeenCalledTimes(1);
   });
 
   it("closes when pressing anywhere outside it", () => {
@@ -150,7 +181,8 @@ describe("AiChat panel", () => {
 
   it("lists saved threads under Riwayat and opens or deletes one", async () => {
     openPanel();
-    fireEvent.click(screen.getByRole("button", { name: "Riwayat" }));
+    fireEvent.click(screen.getByRole("button", { name: "Menu Tanya AI" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Riwayat" }));
     expect(screen.queryByPlaceholderText(/Tanya apa saja/)).toBeNull();
 
     fireEvent.click(screen.getByText("Apa itu lesson?"));
@@ -173,9 +205,10 @@ describe("AiChat panel", () => {
     act(() =>
       useAiChatStore
         .getState()
-        .load("c1", [{ id: "m1", role: "user", text: "Halo" }]),
+        .load("c1", [{ id: "m1", role: "user", text: "Halo" }], false),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Percakapan baru" }));
+    fireEvent.click(screen.getByRole("button", { name: "Menu Tanya AI" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Percakapan baru" }));
     expect(useAiChatStore.getState().conversationId).toBeNull();
     expect(useAiChatStore.getState().messages).toEqual([]);
     expect(removeSaved).not.toHaveBeenCalled();

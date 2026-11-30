@@ -26,12 +26,12 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label={name ?? (typeof label === "string" ? label : "Progres")}
-          className="h-3.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track"
+          className="h-3.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track [border:var(--progress-border)_solid_var(--color-ink)]"
         >
           <div
             className={classNames(
               "h-full rounded-full transition-[width] duration-300",
-              tone === "green" ? "bg-accent" : "bg-accent-line",
+              tone === "green" ? "bg-progress" : "bg-accent-line",
             )}
             style={{ width: `${value}%` }}
           />

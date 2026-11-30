@@ -30,7 +30,7 @@ const ListItem = ({
   const cls = classNames(
     "flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-md border-2 px-3 py-2 text-left text-sm leading-5 font-semibold no-underline focus-ring transition-colors",
     active
-      ? "border-accent-line bg-accent-tint text-accent-edge"
+      ? "border-active-line bg-active text-on-active"
       : classNames(
           "border-transparent hover:bg-sunken",
           muted ? "text-ink-3" : "text-ink",
@@ -44,7 +44,7 @@ const ListItem = ({
         <span
           className={classNames(
             "shrink-0 text-xs font-semibold tabular-nums",
-            active ? "text-accent-edge" : "text-ink-3",
+            active ? "text-on-active" : "text-ink-3",
           )}
         >
           {trailing}

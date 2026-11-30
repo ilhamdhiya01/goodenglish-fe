@@ -106,10 +106,10 @@ const VocabToolbar = React.memo(
       <>
         <div
           data-vocab-toolbar
-          className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex flex-col gap-2 border-b-2 border-line bg-paper px-4 py-3 md:mx-0 md:px-0"
+          className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex flex-col gap-2 border-b-2 border-line bg-paper px-4 py-3 notebook-lines md:-mx-2 md:px-2"
         >
           <div className="flex items-center gap-2">
-            <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border-2 border-control bg-sunken px-3 transition-colors focus-within:border-accent focus-within:bg-surface">
+            <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border-2 border-control bg-field px-3 transition-colors focus-within:border-accent focus-within:bg-surface">
               <LuSearch aria-hidden size={18} className="shrink-0 text-ink-2" />
               <input
                 value={q}

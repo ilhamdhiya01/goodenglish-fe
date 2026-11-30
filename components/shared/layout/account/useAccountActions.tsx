@@ -8,6 +8,7 @@ import {
   LuGraduationCap,
   LuKeyRound,
   LuLogOut,
+  LuPalette,
   LuSmartphone,
   LuUpload,
   LuVolume2,
@@ -28,6 +29,7 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
+import { ThemeDialog } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 
 export interface AccountAction {
@@ -40,9 +42,9 @@ export interface AccountAction {
 }
 
 // The device/account actions that used to be icons in the header: install,
-// export, import, voice, admin dashboard, sign out. Shown in the ⋯ menu on
+// export, import, voice, theme, admin dashboard, sign out. Shown in the ⋯ menu on
 // a computer and in the "Lainnya" sheet on a phone. `extras` (the hidden
-// file input and the voice dialog) must be rendered once by the caller.
+// file input and the voice and theme dialogs) must be rendered once by the caller.
 export const useAccountActions = () => {
   const router = useRouter();
   const isAdmin = useAccessStore((s) => s.session?.role === "admin");
@@ -50,6 +52,7 @@ export const useAccountActions = () => {
   const { canInstall, install } = useInstallPrompt();
   const fileId = useId();
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
 
   const actions = (
     [
@@ -82,6 +85,12 @@ export const useAccountActions = () => {
         label: "Pilih suara",
         icon: LuVolume2,
         onSelect: () => setVoiceOpen(true),
+      },
+      {
+        id: "theme",
+        label: "Tema",
+        icon: LuPalette,
+        onSelect: () => setThemeOpen(true),
       },
       isAdmin && {
         id: "admin",
@@ -147,6 +156,7 @@ export const useAccountActions = () => {
           </Card>
         </Modal>
       )}
+      {themeOpen && <ThemeDialog onClose={() => setThemeOpen(false)} />}
     </>
   );
 

@@ -7,6 +7,9 @@
   --font-sans: var(--font-nunito), "Nunito", system-ui, sans-serif;
   /* Hanya untuk token akses ge_… */
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* Judul halaman + logo, dan label kecil: sama dengan sans kecuali di Retro. */
+  --font-display: var(--font-sans);
+  --font-label: var(--font-sans);
 
   /* Permukaan */
   --color-paper: #ffffff; /* latar halaman */
@@ -44,6 +47,40 @@
   --color-bad-line: #eba59c;
   --color-warn: #9a5a00; /* teks "Hampir" (nyaris benar); 5.5:1 di putih, 5.1:1 di sunken */
 
+  /* Peran komponen (tema Gelap/Retro mengubahnya; di Terang = nilai di atas) */
+  --color-link: var(--color-accent-edge); /* tautan dan TextButton */
+  --color-link-line: var(--color-accent-line); /* garis bawah tautan */
+  --color-nav-active: var(--color-sunken); /* menu aktif di sidebar */
+  --color-nav-active-line: var(--color-line);
+  --color-nav-icon: var(--color-accent); /* ikon menu aktif */
+  --color-active: var(--color-accent-tint); /* baris daftar aktif (ListItem) */
+  --color-active-line: var(--color-accent-line);
+  --color-on-active: var(--color-accent-edge);
+  --color-pill-on: var(--color-accent-tint); /* Pill yang dipilih */
+  --color-pill-on-line: var(--color-accent-line);
+  --color-on-pill-on: var(--color-accent-edge);
+  --color-speak: var(--color-accent-tint); /* tombol speaker diam */
+  --color-speak-hover: var(--color-accent-mark);
+  --color-on-speak: var(--color-accent);
+  --color-hi: transparent; /* stabilo di arti kata (kartu Kosakata) */
+  --color-note: var(--color-surface); /* kartu Fokus tense */
+  --color-note-line: var(--color-line);
+  --color-rumus: var(--color-accent-tint); /* kotak Rumus di Fokus tense */
+  --color-progress: var(--color-accent); /* isi ProgressBar */
+  --color-brand: var(--color-accent); /* "English" di logo */
+  --color-bubble-me: var(--color-accent); /* pesan pelajar di Tanya AI */
+  --color-field: var(--color-sunken); /* isi kolom ketik dan cari */
+  --color-turn: var(
+    --color-accent-wash
+  ); /* kartu yang sedang giliran (Card ink) */
+  --color-turn-line: var(--color-accent-line);
+  --color-step: var(
+    --color-accent
+  ); /* bulatan nomor langkah yang sedang dikerjakan */
+  --color-on-step: var(--color-on-accent);
+  --color-on-bubble-me: var(--color-on-accent);
+  --color-badge: var(--color-chip); /* chip jenis kata (TypeBadge) */
+
   /* Bentuk */
   --radius-sm: 8px; /* chip, kotak contoh */
   --radius-md: 12px; /* tombol kecil, ubin kata, item daftar */
@@ -61,16 +98,293 @@
   --breakpoint-lg: 68.75rem;
 }
 
-/* Tinggi bar atas yang menempel: 58px di HP, 76px mulai 700px. Bagian
-   sticky di halaman (toolbar, daftar isi) memakai ini supaya tidak
-   tertutup. Ditaruh di :root agar ikut terbaca di portal dan dialog. */
+/* Tinggi bar atas yang menempel (--bar-h): 58px di HP, 76px mulai 700px.
+   Di Retro strip cetak (--stripe-h) menempel di atasnya. Bagian sticky di
+   halaman (toolbar, daftar isi) memakai --shell-top, jumlah keduanya,
+   supaya tidak tertutup. Ditaruh di :root agar ikut terbaca di portal dan
+   dialog. */
 :root {
-  --shell-top: calc(58px + env(safe-area-inset-top));
+  --bar-h: calc(58px + env(safe-area-inset-top));
+  --stripe-h: 0px;
+  --shell-top: calc(var(--bar-h) + var(--stripe-h));
+  /* Bentuk tepi bawah kontrol dan kartu (lihat @utility edge). Warnanya
+     dibaca di elemen lewat --edge, kecuali tema memaksa --edge-color. */
+  --edge-offset: inset 0 -2px 0;
+  --edge-card-offset: inset 0 -3px 0;
+  --card-border: 2px; /* tebal garis Card */
+  --speak-border: 0px; /* garis tombol speaker */
+  --progress-border: 0px; /* garis rel ProgressBar */
+  --mark-height: 8px; /* garis bawah kata target */
+  --hi-pad: 0px; /* jarak kiri-kanan stabilo arti kata */
+  --rumus-border: 0px;
+  --badge-border: 0px;
+  --display-weight: 700; /* judul halaman, logo, kata utama di kartu */
+  --label-weight: 600; /* SectionLabel */
+  --label-case: none;
+  --label-tracking: normal;
 }
 @media (min-width: 43.75rem) {
   :root {
-    --shell-top: 76px;
+    --bar-h: 76px;
   }
+}
+
+/* Tema pilihan pelajar (Menu akun › Tema), dipasang sebagai data-theme di
+   <html> oleh lib/theme/theme.ts sebelum halaman tampil. Tanpa atribut =
+   Terang, nilai di atas. Nilainya mengikuti mock di kanvas desain
+   (GoodEnglish — Mock tema), termasuk warna tombol utama: hijau di Gelap,
+   bata di Retro. Kontrasnya dicek di lib/theme/__tests__. */
+:root[data-theme="gelap"] {
+  color-scheme: dark;
+  --color-paper: #13161b;
+  --color-surface: #1e232b;
+  --color-sunken: #262c35;
+  --color-chip: #262c35;
+  --color-ink: #e7eaf0;
+  --color-ink-2: #a9b2bf;
+  --color-ink-3: #98a2af;
+  --color-line: #343b47;
+  --color-control: #e7eaf0;
+  --color-track: #1e232b;
+  --color-accent: #5ccb8f;
+  --color-accent-edge: #5ccb8f;
+  --color-accent-tint: #1f2c47;
+  --color-accent-line: #4c6ab0;
+  --color-accent-mark: #8fb0ff;
+  --color-accent-wash: #1f2c47;
+  --color-on-accent: #0e1116;
+  --color-accent-on-dark: #8fb0ff;
+  --color-ok: #5ccb8f;
+  --color-ok-bg: #18352a;
+  --color-ok-line: #5ccb8f;
+  --color-bad: #ff8a80;
+  --color-bad-edge: #e0645a;
+  --color-bad-bg: #3a2222;
+  --color-bad-line: #7a4040;
+  --color-warn: #f0b45a;
+  --color-link: #e7eaf0;
+  --color-link-line: #e7eaf0;
+  --color-nav-active: #4a4320;
+  --color-nav-active-line: #6b5f2a;
+  --color-nav-icon: #e7eaf0;
+  --color-active: #4a4320;
+  --color-active-line: #6b5f2a;
+  --color-on-active: #e7eaf0;
+  --color-pill-on: #e7eaf0;
+  --color-pill-on-line: #e7eaf0;
+  --color-on-pill-on: #1e232b;
+  --color-speak: #4a4320;
+  --color-speak-hover: #6b5f2a;
+  --color-on-speak: #e7eaf0;
+  --color-hi: #4a4320;
+  --color-note: #262c35;
+  --color-note-line: #343b47;
+  --color-rumus: #1e232b;
+  --color-progress: #8fb0ff;
+  --color-bubble-me: #8fb0ff;
+  --color-field: #1e232b;
+  --color-turn: #1e232b;
+  --color-turn-line: #e7eaf0;
+  --color-step: #4a4320;
+  --color-on-step: #e7eaf0;
+  --color-on-bubble-me: #0e1116;
+  --color-brand: #2f6fed;
+  --color-badge: transparent;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 14px;
+  --shadow-overlay: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --edge-offset: 2px 3px 0;
+  --edge-card-offset: 0 0 0;
+  --edge-color: #0d0f13;
+  --card-border: 1px;
+  --speak-border: 2px;
+  --progress-border: 2px;
+  --mark-height: 3px;
+  --hi-pad: 4px;
+  --rumus-border: 2px;
+  --badge-border: 1px;
+  --display-weight: 900;
+  --label-weight: 800;
+  --label-case: uppercase;
+  --label-tracking: 0.06em;
+}
+
+/* gelap:… — for the few things that swap rather than recolour (the logo). */
+@custom-variant gelap (&:where([data-theme="gelap"], [data-theme="gelap"] *));
+@custom-variant retro (&:where([data-theme="retro"], [data-theme="retro"] *));
+
+/* Buku tulis: kertas bergaris, tinta, stabilo kuning, tulisan tangan.
+   Dekorasinya (garis kertas, spiral, selotip, pin) ada di utility
+   notebook-page, notebook-lines, paper-card, paper-note dan stamp. */
+:root[data-theme="buku"] {
+  --color-paper: #fffef8;
+  --color-surface: #fffef8;
+  --color-sunken: #f1ebda;
+  --color-chip: #f1ebda;
+  --color-ink: #26303c;
+  --color-ink-2: #4f5966;
+  --color-ink-3: #4f5966;
+  --color-line: #c9bfa8;
+  --color-control: #26303c;
+  --color-track: #fffef8;
+  --color-accent: #1f6b43;
+  --color-accent-edge: #1f6b43;
+  --color-accent-tint: #e6eefb;
+  --color-accent-line: #9db4e6;
+  --color-accent-mark: #2f4e9e;
+  --color-accent-wash: #e6eefb;
+  --color-on-accent: #ffffff;
+  --color-accent-on-dark: #9db4e6;
+  --color-ok: #1f6b43;
+  --color-ok-bg: #e4f3e8;
+  --color-ok-line: #2e7d4f;
+  --color-bad: #a93226;
+  --color-bad-edge: #6e1f16;
+  --color-bad-bg: #fcefec;
+  --color-bad-line: #d9a6a0;
+  --color-warn: #8a5a00;
+  --color-link: #26303c;
+  --color-link-line: #26303c;
+  --color-nav-active: #fff08a;
+  --color-nav-active-line: #d9c76a;
+  --color-nav-icon: #26303c;
+  --color-active: #fff08a;
+  --color-active-line: #d9c76a;
+  --color-on-active: #26303c;
+  --color-pill-on: #26303c;
+  --color-pill-on-line: #26303c;
+  --color-on-pill-on: #fffef8;
+  --color-speak: #fff08a;
+  --color-speak-hover: #f5e26a;
+  --color-on-speak: #26303c;
+  --color-hi: #fff08a;
+  --color-note: #fff7b8;
+  --color-note-line: #d9c76a;
+  --color-rumus: #fffef8;
+  --color-progress: #2f4e9e;
+  --color-brand: #2f6fed;
+  --color-badge: transparent;
+  --color-bubble-me: #2f4e9e;
+  --color-field: #fffef8;
+  --color-turn: #fffef8;
+  --color-turn-line: #26303c;
+  --color-step: #fff08a;
+  --color-on-step: #26303c;
+  --color-on-bubble-me: #ffffff;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 4px;
+  --shadow-overlay: 4px 6px 0 #d8cfb8;
+  --edge-offset: 2px 3px 0;
+  --edge-card-offset: 3px 4px 0;
+  --edge-color: #d8cfb8;
+  --card-border: 1px;
+  --speak-border: 2px;
+  --progress-border: 2px;
+  --mark-height: 3px;
+  --hi-pad: 4px;
+  --rumus-border: 2px;
+  --badge-border: 1px;
+  --display-weight: 700;
+  --label-weight: 400;
+  --label-case: uppercase;
+  --label-tracking: 0.08em;
+  --font-sans: var(--font-patrick-hand), "Patrick Hand", cursive;
+  --font-display: var(--font-caveat), "Caveat", cursive;
+  --font-label: var(--font-patrick-hand), "Patrick Hand", cursive;
+  /* Tulisan tangan tampil kecil di ukuran yang sama; samakan tinggi
+     huruf kecilnya supaya setara dengan mock (judul ±1.5×, teks ±1.15×). */
+  font-size-adjust: 0.54;
+}
+
+/* Retro: poster cetak 70-an. Krem, tinta cokelat, garis tebal, bayangan
+   keras, strip bata–mustard–teal di atas halaman. */
+:root[data-theme="retro"] {
+  /* Shrikhand jauh lebih lebar dari Nunito: mock memakai 19px di samping
+     ikon 40px, bukan 26px. */
+  --logo-scale: 0.73;
+  --color-paper: #f3e9d2;
+  --color-surface: #fbf5e6;
+  --color-sunken: #eaddbf;
+  --color-chip: #eaddbf;
+  --color-ink: #2b1d14;
+  --color-ink-2: #5a4636;
+  --color-ink-3: #5a4636;
+  --color-line: #2b1d14;
+  --color-control: #2b1d14;
+  --color-track: #fbf5e6;
+  --color-accent: #b03e1a;
+  --color-accent-edge: #9a3416;
+  --color-accent-tint: #d7e8e4;
+  --color-accent-line: #1f6f6b;
+  --color-accent-mark: #1f6f6b;
+  --color-accent-wash: #d7e8e4;
+  --color-on-accent: #ffffff;
+  --color-accent-on-dark: #f2cf6b;
+  --color-ok: #2f6b3a;
+  --color-ok-bg: #dde8c9;
+  --color-ok-line: #2f6b3a;
+  --color-bad: #9e2f12;
+  --color-bad-edge: #7c2714;
+  --color-bad-bg: #f6dccf;
+  --color-bad-line: #9e2f12;
+  --color-warn: #7a4f00;
+  --color-link: #2b1d14;
+  --color-link-line: #2b1d14;
+  --color-nav-active: #f2cf6b;
+  --color-nav-active-line: #2b1d14;
+  --color-nav-icon: #2b1d14;
+  --color-active: #f2cf6b;
+  --color-active-line: #2b1d14;
+  --color-on-active: #2b1d14;
+  --color-pill-on: #2b1d14;
+  --color-pill-on-line: #2b1d14;
+  --color-on-pill-on: #fbf5e6;
+  --color-speak: #f2cf6b;
+  --color-speak-hover: #e0a526;
+  --color-on-speak: #2b1d14;
+  --color-hi: #f2cf6b;
+  --color-note: #f2cf6b;
+  --color-note-line: #2b1d14;
+  --color-rumus: #fbf5e6;
+  --color-progress: #1f6f6b;
+  --color-bubble-me: #1f6f6b;
+  --color-field: #fbf5e6;
+  --color-turn: #fbf5e6;
+  --color-turn-line: #2b1d14;
+  --color-step: #f2cf6b;
+  --color-on-step: #2b1d14;
+  --color-on-bubble-me: #ffffff;
+  --color-brand: #2f6fed;
+  --color-badge: transparent;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 16px;
+  --shadow-overlay: 6px 6px 0 #2b1d14;
+  --edge-offset: 2px 3px 0;
+  --edge-card-offset: 5px 5px 0;
+  --edge-color: #2b1d14;
+  --card-border: 3px;
+  --speak-border: 2px;
+  --progress-border: 2px;
+  --mark-height: 3px;
+  --hi-pad: 4px;
+  --rumus-border: 2px;
+  --badge-border: 1px;
+  --display-weight: 400;
+  --label-weight: 700;
+  --label-case: uppercase;
+  --label-tracking: 0.06em;
+  --stripe-h: 10px;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-display: var(--font-shrikhand), "Shrikhand", serif;
+  --font-label: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
+  /* Shrikhand hanya satu ketebalan: jangan ditebalkan palsu. */
+  font-synthesis: none;
 }
 
 html,
@@ -89,7 +403,7 @@ body {
    semua utility Tailwind v4. */
 @layer base {
   a {
-    color: var(--color-accent-edge);
+    color: var(--color-link);
   }
   a:hover {
     color: var(--color-ink);
@@ -134,10 +448,12 @@ input::placeholder {
    inset di atas garis 2px, jadi menekan tombol (tepi menipis, turun 2px)
    tidak menggeser tata letak. Warna tepi lewat --edge (default control). */
 @utility edge {
-  box-shadow: inset 0 -2px 0 var(--edge, var(--color-control));
+  box-shadow: var(--edge-offset)
+    var(--edge-color, var(--edge, var(--color-control)));
 }
 @utility edge-card {
-  box-shadow: inset 0 -3px 0 var(--edge, var(--color-line));
+  box-shadow: var(--edge-card-offset)
+    var(--edge-color, var(--edge, var(--color-line)));
 }
 @utility press {
   transition:
@@ -160,6 +476,173 @@ input::placeholder {
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
+  }
+}
+/* Buku tulis: halaman isi bergaris dengan lajur spiral dan garis margin
+   merah di kiri (di HP hanya garis margin). Garisnya menempel ke layar
+   (fixed) supaya bar atas (notebook-lines) menyambung dengan halaman.
+   Lajur kiri digambar sebagai ubin kecil yang diulang ke bawah: satu
+   gradien setinggi halaman (Kosakata ±30.000px) tidak digambar Chrome. */
+@utility notebook-page {
+  &:where([data-theme="buku"] *) {
+    background:
+      linear-gradient(
+          90deg,
+          transparent 8px,
+          #e08a8a 8px 9px,
+          transparent 9px 11px,
+          #e08a8a 11px 12px,
+          transparent 12px
+        )
+        0 0 / 12px 44px repeat-y,
+      repeating-linear-gradient(var(--color-paper) 0 31px, #cfddf0 31px 32px)
+        fixed;
+    @media (min-width: 43.75rem) {
+      padding-left: 44px;
+      background:
+        radial-gradient(
+            circle at 20px 22px,
+            #d9cfb6 0 8px,
+            #b9ae92 8px 9px,
+            transparent 10px
+          )
+          0 0 / 40px 44px repeat-y,
+        linear-gradient(
+            90deg,
+            var(--color-paper) 0 40px,
+            #e08a8a 40px 41px,
+            var(--color-paper) 41px 43px,
+            #e08a8a 43px 44px
+          )
+          0 0 / 44px 44px repeat-y,
+        repeating-linear-gradient(var(--color-paper) 0 31px, #cfddf0 31px 32px)
+          fixed;
+    }
+  }
+}
+@utility notebook-lines {
+  [data-theme="buku"] & {
+    background: repeating-linear-gradient(
+        var(--color-paper) 0 31px,
+        #cfddf0 31px 32px
+      )
+      fixed;
+  }
+}
+/* Kartu kertas: selotip kuning di atas dan sedikit miring (bergantian).
+   Di dalam dialog dan lembar tetap lurus tanpa selotip. */
+@utility paper-card {
+  &:where([data-theme="buku"] *):not(:where([role="dialog"] *)) {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 28px;
+      width: 84px;
+      height: 22px;
+      background: rgba(255, 214, 102, 0.8);
+      border-inline: 2px dotted rgba(0, 0, 0, 0.15);
+      rotate: -3deg;
+      pointer-events: none;
+    }
+    &:nth-child(4n + 1) {
+      rotate: -0.35deg;
+    }
+    &:nth-child(4n + 2) {
+      rotate: 0.3deg;
+    }
+    &:nth-child(4n + 3) {
+      rotate: -0.2deg;
+    }
+    &:nth-child(4n) {
+      rotate: 0.4deg;
+    }
+  }
+}
+/* Kartu kertas yang bertumpuk ke bawah (daftar kata, langkah Rencana)
+   diberi jarak lebih, supaya selotipnya tidak menempel ke kartu di
+   atasnya. Hanya tumpukan vertikal: kartu berjajar tetap sejajar. */
+[data-theme="buku"]
+  :is(.flex-col, ol, ul)
+  > :is(.paper-card, :has(> .paper-card))
+  + :is(.paper-card, :has(> .paper-card)) {
+  margin-top: 12px;
+}
+/* Kertas tempel (Fokus tense): pin merah, bukan selotip. */
+@utility paper-note {
+  &:where([data-theme="buku"] *):not(:where([role="dialog"] *))::before {
+    top: -8px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border: 2px solid #7b241c;
+    border-radius: 50%;
+    background: #c0392b;
+    box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.25);
+    rotate: none;
+  }
+}
+/* Area scroll berisi kartu kertas (kolom samping Kosakata): area scroll
+   memotong isi di tepinya, jadi beri ruang untuk pin, kemiringan dan
+   bayangan; margin negatif menjaga posisi isinya. */
+@utility paper-scroll {
+  [data-theme="buku"] & {
+    margin-top: -14px;
+    margin-inline: -8px;
+    padding-top: 14px;
+    padding-inline: 8px;
+  }
+}
+/* Header Tanya AI di Gelap, Retro dan Buku tulis (seperti mock): tombol
+   ikon tanpa bingkai dan pill kuota bergaris tipis. Terang tidak punya
+   data-theme, jadi tetap berbingkai. */
+@utility ai-head {
+  [data-theme] & button {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    &:hover:not(:disabled) {
+      background: var(--color-sunken);
+    }
+  }
+  [data-theme] & > span[title] {
+    border-width: 1px;
+  }
+}
+/* Tombol "Hafal" di kartu kata: stempel hijau yang miring. */
+@utility stamp {
+  [data-theme="buku"] & {
+    rotate: -3deg;
+    border-color: var(--color-ok-line);
+    background: var(--color-ok-bg);
+    color: var(--color-ok);
+    /* Hover tombol hijau menggelapkan latar: tulisan hijau jadi hilang. */
+    &:hover {
+      background: var(--color-ok-bg);
+      filter: brightness(0.95);
+    }
+  }
+}
+/* Retro: strip cetak bata–mustard–teal di atas bar halaman dan di atas
+   panel Tanya AI, supaya kedua header tetap sejajar. Tersembunyi di tema
+   lain. */
+@utility retro-stripe {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--stripe-h);
+  flex: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-accent) 0 64px,
+    var(--color-speak-hover) 64px 128px,
+    var(--color-accent-mark) 128px 192px
+  );
+  &:where([data-theme="retro"] *) {
+    display: block;
   }
 }
 /* Cincin fokus keyboard yang sama untuk semua kontrol. */

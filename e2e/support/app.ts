@@ -89,7 +89,7 @@ export const acceptConfirm = async (page: Page, label?: string) => {
  * the same card: not a locator filtered on its "Tandai hafal" button. */
 export const markKnown = async (card: Locator) => {
   const word = (
-    await card.locator("span.font-bold").first().innerText()
+    await card.locator("span.font-display").first().innerText()
   ).trim();
   await card.getByRole("button", { name: "Tandai hafal", exact: true }).click();
   const typeInstead = card.getByRole("button", { name: "Ketik saja" });

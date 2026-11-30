@@ -299,7 +299,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   }
 
   return (
-    // --shell-top (height of the sticky top bar) lives in globals.css.
+    // --bar-h / --shell-top (the sticky top bar, plus Retro's stripe) live in
+    // globals.css.
     <div
       className={classNames(
         "min-h-dvh md:grid md:grid-cols-[88px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)]",
@@ -312,7 +313,10 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <ActivityTracker />
       <Sidebar className="hidden lg:flex" />
       <IconRail className="hidden md:flex lg:hidden" />
-      <div className="flex min-w-0 flex-col">
+      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only. */}
+      <div className="flex min-w-0 flex-col notebook-page">
+        {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
+        <div aria-hidden className="retro-stripe" />
         <TopBar actions={actions} hasAi={hasAi} />
         <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
           {/* One h1 per page for screen readers; the visible titles are h2.

@@ -1,12 +1,21 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Nunito } from "next/font/google";
+import {
+  Caveat,
+  DM_Sans,
+  IBM_Plex_Mono,
+  Nunito,
+  Patrick_Hand,
+  Shrikhand,
+  Space_Mono,
+} from "next/font/google";
 import { Toaster } from "react-hot-toast";
 
 import QueryProvider from "@/components/providers/QueryProvider";
 import ServiceWorkerRegister from "@/components/providers/ServiceWorkerRegister";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
+import { THEME_SCRIPT } from "@/lib/theme/theme";
 
 export const metadata: Metadata = {
   title: "GoodEnglish",
@@ -47,6 +56,47 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Retro theme only (--font-sans / --font-display / --font-label in
+// globals.css). Not preloaded: the browser fetches them only when the Retro
+// theme uses them.
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-dm-sans",
+  display: "swap",
+  preload: false,
+});
+const shrikhand = Shrikhand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-shrikhand",
+  display: "swap",
+  preload: false,
+});
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
+  display: "swap",
+  preload: false,
+});
+
+// Buku tulis theme only: handwriting for headings (Caveat) and text (Patrick
+// Hand). Not preloaded, like the Retro fonts.
+const caveat = Caveat({
+  subsets: ["latin", "latin-ext"],
+  weight: "700",
+  variable: "--font-caveat",
+  display: "swap",
+  preload: false,
+});
+const patrickHand = Patrick_Hand({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-patrick-hand",
+  display: "swap",
+  preload: false,
+});
+
 const RootLayout = ({
   children,
 }: Readonly<{
@@ -55,8 +105,13 @@ const RootLayout = ({
   <html
     lang="id"
     translate="no"
-    className={`notranslate ${nunito.variable} ${plexMono.variable}`}
+    className={`notranslate ${nunito.variable} ${plexMono.variable} ${shrikhand.variable} ${spaceMono.variable} ${dmSans.variable} ${caveat.variable} ${patrickHand.variable}`}
+    // THEME_SCRIPT sets data-theme before React hydrates.
+    suppressHydrationWarning
   >
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+    </head>
     <body>
       <QueryProvider>{children}</QueryProvider>
       <Toaster position="top-right" />

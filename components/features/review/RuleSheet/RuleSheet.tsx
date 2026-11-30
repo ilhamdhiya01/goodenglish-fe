@@ -58,7 +58,7 @@ const RuleSheet = ({ m, onClose }: Props) => {
             }
             className="self-start text-sm font-semibold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
           >
-            Buka latihannya di Panduan grammar
+            Buka latihannya di Grammar
           </Link>
           <Button
             variant="green"

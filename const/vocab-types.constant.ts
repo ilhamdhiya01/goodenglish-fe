@@ -5,7 +5,8 @@ export interface WordTypeDef {
   chip: string;
 }
 
-const CHIP = "bg-chip text-ink-2";
+const CHIP =
+  "bg-badge text-ink-2 [border:var(--badge-border)_solid_var(--color-ink-2)]";
 
 export const TYPES: Record<string, WordTypeDef> = {
   w: { label: "Kata dasar", chip: CHIP },

@@ -6,11 +6,12 @@ import React, { useState } from "react";
 import { LuMenu } from "react-icons/lu";
 
 import Logo from "@/components/brand/Logo";
+import SectionLabel from "@/components/ui/section-label";
 import Sheet from "@/components/ui/sheet";
 
 import type { AccountAction } from "../account/useAccountActions";
 import { NavBadge } from "./NavParts";
-import { useNavItems } from "./useNavItems";
+import { byGroup, useNavItems } from "./useNavItems";
 
 const SLOT =
   "focus-ring relative flex min-h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-[12px] leading-none font-semibold no-underline transition-colors";
@@ -83,20 +84,33 @@ const BottomNav = React.memo(
             header={<Logo size="sm" />}
             onClose={() => setOpen(false)}
           >
-            {more.map(({ id, path, label, icon: Icon, active }) => (
-              <Link
-                key={id}
-                href={path}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={classNames(
-                  sheetRow,
-                  active ? "bg-accent-tint text-accent-edge" : "text-ink",
+            {byGroup(more).map(({ group, label: heading, items: list }, gi) => (
+              <React.Fragment key={group}>
+                {heading ? (
+                  <SectionLabel className="px-3 pt-2 pb-1">
+                    {heading}
+                  </SectionLabel>
+                ) : (
+                  gi > 0 && (
+                    <div role="separator" className="my-1.5 h-0.5 bg-line" />
+                  )
                 )}
-              >
-                <Icon aria-hidden size={22} className="text-ink-2" />
-                {label}
-              </Link>
+                {list.map(({ id, path, label, icon: Icon, active }) => (
+                  <Link
+                    key={id}
+                    href={path}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={classNames(
+                      sheetRow,
+                      active ? "bg-accent-tint text-accent-edge" : "text-ink",
+                    )}
+                  >
+                    <Icon aria-hidden size={22} className="text-ink-2" />
+                    {label}
+                  </Link>
+                ))}
+              </React.Fragment>
             ))}
             <div role="separator" className="my-1.5 h-0.5 bg-line" />
             {actions.map(

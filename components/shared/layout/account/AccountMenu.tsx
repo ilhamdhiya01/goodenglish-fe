@@ -26,14 +26,16 @@ const AccountMenu = React.memo(
         </IconButton>
       )}
     >
-      {actions.map(({ id, label, icon: Icon, onSelect, tone, disabled }) => (
+      {actions.map(({ id, label, icon, onSelect, tone, disabled }) => (
         <React.Fragment key={id}>
           {tone === "bad" && <Menu.Separator />}
-          <Menu.Item onSelect={onSelect} tone={tone} disabled={disabled}>
-            <span className="flex items-center gap-2.5">
-              <Icon aria-hidden size={18} />
-              {label}
-            </span>
+          <Menu.Item
+            icon={icon}
+            onSelect={onSelect}
+            tone={tone}
+            disabled={disabled}
+          >
+            {label}
           </Menu.Item>
         </React.Fragment>
       ))}

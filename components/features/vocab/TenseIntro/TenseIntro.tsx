@@ -16,14 +16,14 @@ const TenseIntro = React.memo(({ d }: { d: Week }) => {
   const trap = d.tense?.trap;
   return (
     <>
-      <Card className="gap-3">
+      <Card tone="note" className="gap-3">
         <SectionLabel>Fokus tense</SectionLabel>
-        <span className="text-base leading-[22px] font-semibold text-ink">
+        <span className="font-display text-base leading-[22px] font-semibold text-ink">
           {d.tense?.name}
         </span>
         <span className="text-sm leading-5 text-ink-2">{d.tense?.use}</span>
         {!!d.tense?.rule && (
-          <div className="rounded-md bg-accent-tint px-3 py-2 text-sm leading-5 font-semibold text-ink">
+          <div className="rounded-md bg-rumus px-3 py-2 text-sm leading-5 font-semibold text-ink [border:var(--rumus-border)_solid_var(--color-ink)]">
             <span className="block text-xs font-semibold text-accent-edge">
               Rumus
             </span>

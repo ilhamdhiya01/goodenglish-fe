@@ -18,7 +18,7 @@ const TargetMark = ({
 }: TargetMarkProps) => (
   <span
     className={classNames(
-      "bg-[linear-gradient(var(--color-accent-mark),var(--color-accent-mark))] [box-decoration-break:clone] bg-[length:100%_8px] bg-bottom-left bg-no-repeat font-semibold",
+      "bg-[linear-gradient(var(--color-accent-mark),var(--color-accent-mark))] [box-decoration-break:clone] bg-[length:100%_var(--mark-height)] bg-bottom-left bg-no-repeat font-semibold",
       sweep && "animate-[mark-sweep_220ms_var(--ease-lompat)]",
       className,
     )}

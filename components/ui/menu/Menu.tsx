@@ -10,6 +10,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import type { IconType } from "react-icons";
 
 // Popover menu (the ⋯ account menu, token row actions, level picker on
 // desktop). Arrow keys move between items, Home/End jump, Escape closes and
@@ -154,6 +155,8 @@ interface MenuItemProps {
   selected?: boolean;
   tone?: "default" | "bad";
   disabled?: boolean;
+  /** 18px icon before the label (account menu, Tanya AI menu). */
+  icon?: IconType;
   /** Small second line under the label. */
   hint?: React.ReactNode;
   children: React.ReactNode;
@@ -164,6 +167,7 @@ const MenuItem = ({
   selected,
   tone = "default",
   disabled,
+  icon: Icon,
   hint,
   children,
 }: MenuItemProps) => {
@@ -189,6 +193,11 @@ const MenuItem = ({
       {selected ? (
         <span className="flex w-full items-center gap-2">
           <span aria-hidden>✓</span>
+          {children}
+        </span>
+      ) : Icon ? (
+        <span className="flex items-center gap-2.5">
+          <Icon aria-hidden size={18} />
           {children}
         </span>
       ) : (

@@ -39,7 +39,8 @@ test("HP: panel layar penuh", async ({ page }) => {
 test("riwayat: buka, hapus dengan konfirmasi", async ({ page }) => {
   await openApp(page, "/plan");
   const panel = await openAiPanel(page);
-  await panel.getByRole("button", { name: "Riwayat" }).click();
+  await panel.getByRole("button", { name: "Menu Tanya AI" }).click();
+  await panel.getByRole("menuitem", { name: "Riwayat" }).click();
   await expect(panel.getByText("run out of vs run out")).toBeVisible();
 
   const del = page.waitForRequest(
@@ -65,7 +66,8 @@ test("percakapan baru mengosongkan obrolan", async ({ page }) => {
   await expect(
     panel.getByText("Run out of dipakai dengan benda."),
   ).toBeVisible();
-  await panel.getByRole("button", { name: "Percakapan baru" }).click();
+  await panel.getByRole("button", { name: "Menu Tanya AI" }).click();
+  await panel.getByRole("menuitem", { name: "Percakapan baru" }).click();
   await expect(panel.getByText("Run out of dipakai dengan benda.")).toHaveCount(
     0,
   );
@@ -105,7 +107,8 @@ test("riwayat: judul panjang terpotong, tidak meluber keluar panel", async ({
   );
   await openApp(page, "/plan");
   const panel = await openAiPanel(page);
-  await panel.getByRole("button", { name: "Riwayat" }).click();
+  await panel.getByRole("button", { name: "Menu Tanya AI" }).click();
+  await panel.getByRole("menuitem", { name: "Riwayat" }).click();
   const row = panel.getByRole("button", { name: new RegExp("^Buatkan 3") });
   await expect(row).toBeVisible();
   const fits = await row.evaluate((btn) => {

@@ -1,6 +1,12 @@
 import { usePathname } from "next/navigation";
 
-import { BOTTOM_NAV_SLOTS, isActivePath, NAV } from "@/const/nav.constant";
+import {
+  BOTTOM_NAV_SLOTS,
+  isActivePath,
+  NAV,
+  NAV_GROUP_LABEL,
+  type NavGroup,
+} from "@/const/nav.constant";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { useAccessStore } from "@/stores/useAccessStore";
 
@@ -26,3 +32,21 @@ export const useNavItems = () => {
 };
 
 export type NavEntry = ReturnType<typeof useNavItems>["items"][number];
+
+/** Runs of menus in the same group, in order. A group whose menus this
+ * token can't open simply doesn't appear. */
+export const byGroup = <T extends { group: NavGroup }>(items: T[]) =>
+  items.reduce<{ group: NavGroup; label: string | null; items: T[] }[]>(
+    (runs, it) => {
+      const last = runs[runs.length - 1];
+      if (last?.group === it.group) last.items.push(it);
+      else
+        runs.push({
+          group: it.group,
+          label: NAV_GROUP_LABEL[it.group],
+          items: [it],
+        });
+      return runs;
+    },
+    [],
+  );

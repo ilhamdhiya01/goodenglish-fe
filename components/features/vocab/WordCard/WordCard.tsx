@@ -266,7 +266,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
     <article
       ref={ref}
       className={classNames(
-        "grid gap-3 rounded-xl border-2 p-4 edge-card transition-colors duration-300 md:grid-cols-[minmax(0,1fr)_auto] md:px-5",
+        "paper-card grid gap-3 rounded-xl [border-width:var(--card-border)] p-4 edge-card transition-colors duration-300 md:grid-cols-[minmax(0,1fr)_auto] md:px-5",
         focused || proving
           ? "border-accent bg-surface [--edge:var(--color-accent)]"
           : kn
@@ -296,7 +296,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <span
                     className={classNames(
-                      "text-xl leading-[26px] font-bold wrap-anywhere",
+                      "font-display text-xl leading-[26px] [font-weight:var(--display-weight)] wrap-anywhere",
                       kn ? "text-ink-3" : "text-ink",
                     )}
                   >
@@ -318,7 +318,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                     flip
                       ? "text-[17px] leading-6 font-semibold text-accent-edge"
                       : classNames(
-                          "text-xl leading-[26px] font-bold",
+                          "font-display text-xl leading-[26px] [font-weight:var(--display-weight)]",
                           kn ? "text-ink-3" : "text-ink",
                         ),
                   )}
@@ -360,7 +360,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               <p className="m-0 text-[15px] leading-[22px] text-pretty text-ink">
                 {!flip && !hidden && (
                   <>
-                    <b className="font-semibold">{id}</b>
+                    <b className="bg-hi px-(--hi-pad) font-semibold">{id}</b>
                     {ex && " · "}
                   </>
                 )}
@@ -636,7 +636,10 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 }
                 toggleKnown(k);
               }}
-              className="w-full whitespace-nowrap md:w-auto"
+              className={classNames(
+                "w-full whitespace-nowrap md:w-auto",
+                kn && "stamp",
+              )}
             >
               {kn && <LuCheck aria-hidden size={16} />}
               {kn ? "Hafal" : "Tandai hafal"}

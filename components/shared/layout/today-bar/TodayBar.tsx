@@ -49,7 +49,7 @@ const TodayBar = React.memo(() => {
             berikutnya:{" "}
             <Link
               href={href!}
-              className="rounded-sm font-semibold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
+              className="rounded-sm font-semibold text-link underline decoration-2 underline-offset-[3px] focus-ring"
             >
               {next.judul} →
             </Link>

@@ -11,7 +11,7 @@ const MENUS = [
   "Ulang",
   "Skenario",
   "Kesalahan umum",
-  "Panduan grammar",
+  "Grammar",
   "Pelafalan",
   "Cheat sheet",
 ];

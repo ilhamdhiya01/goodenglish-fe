@@ -189,7 +189,7 @@ const ProgressReport = ({
         {r.grammar.length > 0 && (
           <Section
             title="Akurasi per topik grammar"
-            sub="Semua jawaban latihan Panduan grammar · dari yang terendah"
+            sub="Semua jawaban latihan Grammar · dari yang terendah"
           >
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
               {r.grammar.map((g) => (

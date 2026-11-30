@@ -1,10 +1,11 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   LuBookOpen,
   LuChevronLeft,
+  LuEllipsis,
   LuHistory,
   LuPlus,
   LuRotateCcw,
@@ -20,6 +21,7 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
 import { FIELD_CLASS } from "@/components/ui/input/Input";
+import Menu from "@/components/ui/menu";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import { accessErrorText } from "@/const/access.constant";
@@ -55,7 +57,7 @@ const Bubble = React.memo(({ m, busy, live, question }: BubbleProps) => {
   if (m.role === "user")
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-xl rounded-br-sm bg-accent px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-accent">
+        <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me">
           {m.text}
         </div>
       </div>
@@ -217,10 +219,18 @@ const AiChat = React.memo(() => {
   const pending = useAiChatStore((s) => s.pending);
   const view = useAiChatStore((s) => s.view);
   const conversationId = useAiChatStore((s) => s.conversationId);
+  const hasMore = useAiChatStore((s) => s.hasMore);
   const { setOpen, setView, clearWord, reset, hydrate, takePending } =
     useAiChatStore.getState();
   const { ask } = useAiChat();
-  const { open: openSaved, remove: removeSaved } = useAiConversationActions();
+  const {
+    open: openSaved,
+    remove: removeSaved,
+    older,
+  } = useAiConversationActions();
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  // Distance from the bottom to restore once an older page is put in above.
+  const keepFromBottom = useRef<number | null>(null);
   const [historyError, setHistoryError] = useState("");
   const usage = useAiUsage(open);
   // From the page in view and the words this learner keeps forgetting.
@@ -243,6 +253,18 @@ const AiChat = React.memo(() => {
     openSaved(id).catch((e: Error) =>
       setHistoryError(accessErrorText(e.message)),
     );
+  };
+  const showOlder = () => {
+    const el = listRef.current;
+    if (el) keepFromBottom.current = el.scrollHeight - el.scrollTop;
+    setHistoryError("");
+    setLoadingOlder(true);
+    older()
+      .catch((e: Error) => {
+        keepFromBottom.current = null;
+        setHistoryError(accessErrorText(e.message));
+      })
+      .finally(() => setLoadingOlder(false));
   };
   const deleteConversation = (id: string) => {
     setHistoryError("");
@@ -288,10 +310,15 @@ const AiChat = React.memo(() => {
     };
   }, [open, setOpen, push]);
 
-  // Keep the newest message (and the streaming answer) in view.
-  useEffect(() => {
+  // Keep the newest message (and the streaming answer) in view. An older
+  // page put in above keeps the learner where they were reading instead.
+  useLayoutEffect(() => {
     const el = listRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    if (keepFromBottom.current !== null) {
+      el.scrollTop = el.scrollHeight - keepFromBottom.current;
+      keepFromBottom.current = null;
+    } else el.scrollTop = el.scrollHeight;
   }, [messages, open]);
 
   const send = (text = draft) => {
@@ -337,9 +364,11 @@ const AiChat = React.memo(() => {
         push && "z-30",
       )}
     >
-      {/* Same height as the page's top bar (--shell-top), so both bottom
-          lines meet in one straight line. */}
-      <header className="flex h-(--shell-top) shrink-0 items-center gap-2 border-b-2 border-line px-4 pt-[env(safe-area-inset-top)]">
+      {/* Retro only: same stripe as above the page bar. Below it, the same
+          height as the page's top bar (--bar-h), so both bottom lines meet
+          in one straight line. */}
+      <div aria-hidden className="retro-stripe" />
+      <header className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)]">
         <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink">
           {view === "history" ? "Riwayat" : "Tanya AI"}
         </span>
@@ -349,32 +378,47 @@ const AiChat = React.memo(() => {
         >
           <span className="truncate">{quotaText}</span>
         </span>
-        {view === "chat" && messages.length > 0 && (
+        {view === "history" ? (
           <IconButton
-            aria-label="Percakapan baru"
-            title="Percakapan baru"
-            onClick={reset}
+            aria-label="Kembali"
+            title="Kembali"
+            onClick={() => setView("chat")}
             disabled={busy}
           >
-            <LuPlus aria-hidden size={18} />
-          </IconButton>
-        )}
-        <IconButton
-          aria-label={view === "history" ? "Kembali" : "Riwayat"}
-          title={view === "history" ? "Kembali" : "Riwayat"}
-          active={view === "history"}
-          onClick={() => {
-            setHistoryError("");
-            setView(view === "history" ? "chat" : "history");
-          }}
-          disabled={busy}
-        >
-          {view === "history" ? (
             <LuChevronLeft aria-hidden size={18} />
-          ) : (
-            <LuHistory aria-hidden size={18} />
-          )}
-        </IconButton>
+          </IconButton>
+        ) : (
+          <Menu
+            label="Menu Tanya AI"
+            button={(p) => (
+              <IconButton
+                aria-label="Menu Tanya AI"
+                title="Menu Tanya AI"
+                disabled={busy}
+                {...p}
+              >
+                <LuEllipsis aria-hidden size={18} />
+              </IconButton>
+            )}
+          >
+            <Menu.Item
+              icon={LuPlus}
+              onSelect={reset}
+              disabled={messages.length === 0}
+            >
+              Percakapan baru
+            </Menu.Item>
+            <Menu.Item
+              icon={LuHistory}
+              onSelect={() => {
+                setHistoryError("");
+                setView("history");
+              }}
+            >
+              Riwayat
+            </Menu.Item>
+          </Menu>
+        )}
         <IconButton
           aria-label="Tutup"
           title="Tutup"
@@ -427,6 +471,17 @@ const AiChat = React.memo(() => {
               ))}
             </div>
           </div>
+        )}
+        {view === "chat" && hasMore && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="self-center"
+            disabled={loadingOlder || busy}
+            onClick={showOlder}
+          >
+            {loadingOlder ? "Memuat…" : "Tampilkan pesan sebelumnya"}
+          </Button>
         )}
         {view === "chat" &&
           messages.map((m, i) => (

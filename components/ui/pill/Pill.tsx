@@ -40,7 +40,7 @@ const Pill = forwardRef<HTMLButtonElement, PillProps>(
           ? "min-h-[34px] px-3 text-[13px]"
           : "min-h-[38px] px-4 text-sm",
         on
-          ? "border-accent-line bg-accent-tint text-accent-edge"
+          ? "border-pill-on-line bg-pill-on text-on-pill-on"
           : "border-control bg-surface text-ink hover:bg-sunken",
         className,
       )}

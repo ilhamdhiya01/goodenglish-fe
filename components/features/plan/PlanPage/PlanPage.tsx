@@ -52,7 +52,8 @@ const StepNo = ({
       state === "done"
         ? "bg-ok-bg text-ok"
         : state === "now"
-          ? "bg-accent text-on-accent"
+          ? // Ringed like the speaker buttons (no ring in Terang).
+            "bg-step text-on-step [border:var(--speak-border)_solid_var(--color-ink)]"
           : "bg-chip text-ink-2",
     )}
   >
@@ -94,7 +95,7 @@ const PlanPage = React.memo(() => {
           <SectionLabel>
             {NAMA_HARI[hari.hari]} · Minggu {minggu.minggu}
           </SectionLabel>
-          <h2 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
+          <h2 className="m-0 font-display text-2xl leading-[30px] [font-weight:var(--display-weight)] tracking-[-0.02em] text-ink md:text-[30px] md:leading-9">
             {row?.[1] ?? `Minggu ${minggu.minggu}`}
           </h2>
           {row?.[2] && (

@@ -38,7 +38,10 @@ const ExamCard = ({ compact = false }: { compact?: boolean }) => {
   if (compact && !isOpen && !passed) return null;
 
   return (
-    <Card tone={passed ? "done" : "line"} className="gap-2.5">
+    <Card
+      tone={passed ? "done" : compact ? "line" : "note"}
+      className="gap-2.5"
+    >
       <SectionLabel tone={passed ? "ok" : "green"}>
         Ujian akhir level · {levelName(level)}
       </SectionLabel>

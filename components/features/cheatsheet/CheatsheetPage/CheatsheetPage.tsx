@@ -254,7 +254,7 @@ const CheatsheetPage = React.memo(() => {
     // Flex on phones so the sticky select is bounded by the whole page, not a grid row.
     <section className="flex flex-col gap-5 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start">
       {/* Phone: a sticky "Isi" select under the top bar; wider screens: the list of parts. */}
-      <label className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex items-center gap-2.5 border-b-2 border-line bg-paper px-4 py-2.5 text-[13px] font-semibold text-ink-2 md:-mx-8 md:px-8 lg:hidden">
+      <label className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex items-center gap-2.5 border-b-2 border-line bg-paper px-4 py-2.5 text-[13px] font-semibold text-ink-2 notebook-lines md:-mx-8 md:px-8 lg:hidden">
         Isi
         <Select value={active} onChange={(e) => scrollTo(e.target.value)}>
           {CHEAT_SECTIONS.map((s, i) => (

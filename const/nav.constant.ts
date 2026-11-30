@@ -15,66 +15,105 @@ import {
 
 import type { MenuId } from "@/lib/types/session.types";
 
+export type NavGroup = "harian" | "latihan" | "rujukan" | "laporan";
+
 export interface NavItem {
   id: Exclude<MenuId, "ai">;
   path: string;
   label: string;
   icon: IconType;
+  group: NavGroup;
 }
 
-// The eight menus, in order. One source for the sidebar, the icon rail, the
-// phone bottom nav and its "Lainnya" sheet. The path equals the MenuId.
+/** Group headings; an unlabelled group after the first is set off by a line. */
+export const NAV_GROUP_LABEL: Record<NavGroup, string | null> = {
+  harian: null,
+  latihan: "Latihan",
+  rujukan: "Rujukan",
+  laporan: null,
+};
+
+// The menus, in order and grouped. One source for the sidebar, the icon
+// rail, the phone bottom nav and its "Lainnya" sheet. The path equals the
+// MenuId. Latihan follows a Rencana day (Kata → Masuk → Bentuk → Pakai); the
+// phone's bottom nav takes the first BOTTOM_NAV_SLOTS of them.
 export const NAV: NavItem[] = [
-  { id: "plan", path: "/plan", label: "Rencana", icon: LuClipboardList },
-  { id: "vocab", path: "/vocab", label: "Kosakata", icon: LuBookOpen },
-  { id: "review", path: "/review", label: "Ulang", icon: LuRotateCcw },
   {
-    id: "scenario",
-    path: "/scenario",
-    label: "Skenario",
-    icon: LuMessageSquare,
+    id: "plan",
+    path: "/plan",
+    label: "Rencana",
+    icon: LuClipboardList,
+    group: "harian",
   },
   {
-    id: "errors",
-    path: "/errors",
-    label: "Kesalahan umum",
-    icon: LuTriangleAlert,
+    id: "review",
+    path: "/review",
+    label: "Ulang",
+    icon: LuRotateCcw,
+    group: "harian",
   },
   {
-    id: "grammar",
-    path: "/grammar",
-    label: "Panduan grammar",
-    icon: LuAlignLeft,
-  },
-  {
-    id: "pronunciation",
-    path: "/pronunciation",
-    label: "Pelafalan",
-    icon: LuAudioLines,
-  },
-  {
-    id: "listening",
-    path: "/listening",
-    label: "Menyimak",
-    icon: LuHeadphones,
+    id: "vocab",
+    path: "/vocab",
+    label: "Kosakata",
+    icon: LuBookOpen,
+    group: "latihan",
   },
   {
     id: "reading",
     path: "/reading",
     label: "Bacaan",
     icon: LuBookOpenText,
+    group: "latihan",
   },
   {
-    id: "progress",
-    path: "/progress",
-    label: "Progres",
-    icon: LuChartLine,
+    id: "listening",
+    path: "/listening",
+    label: "Menyimak",
+    icon: LuHeadphones,
+    group: "latihan",
+  },
+  {
+    id: "grammar",
+    path: "/grammar",
+    label: "Grammar",
+    icon: LuAlignLeft,
+    group: "latihan",
+  },
+  {
+    id: "scenario",
+    path: "/scenario",
+    label: "Skenario",
+    icon: LuMessageSquare,
+    group: "latihan",
+  },
+  {
+    id: "pronunciation",
+    path: "/pronunciation",
+    label: "Pelafalan",
+    icon: LuAudioLines,
+    group: "rujukan",
+  },
+  {
+    id: "errors",
+    path: "/errors",
+    label: "Kesalahan umum",
+    icon: LuTriangleAlert,
+    group: "rujukan",
   },
   {
     id: "cheatsheet",
     path: "/cheatsheet",
     label: "Cheat sheet",
     icon: LuFileText,
+    group: "rujukan",
+  },
+  {
+    id: "progress",
+    path: "/progress",
+    label: "Progres",
+    icon: LuChartLine,
+    group: "laporan",
   },
 ];
 
