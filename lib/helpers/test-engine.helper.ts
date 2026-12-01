@@ -11,6 +11,7 @@ import {
 import { checkDictation } from "@/lib/helpers/dictation.helper";
 import { flatten, type LevelData } from "@/lib/helpers/level-data.helper";
 import { pickListeningQuestions } from "@/lib/helpers/listening.helper";
+import { judgeTyped } from "@/lib/helpers/typed-answer.helper";
 import type { PracticeStage } from "@/lib/types/ask-practice.types";
 import type {
   SectionId,
@@ -39,21 +40,6 @@ export const DICTATION_PASS = 80;
 export type VocabKind = "vocab-mc" | "vocab-rev" | "vocab-type";
 
 const low = (s: string) => s.trim().toLowerCase();
-
-/** "look after (sb)" → "look after"; "a / b" → both. */
-export const typedAnswers = (en: string): string[] =>
-  en
-    .split(/\s+\/\s+/)
-    .map((x) => normWord(x.replace(/\([^)]*\)/g, " ")))
-    .filter(Boolean);
-
-export const normWord = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[‘’`]/g, "'")
-    .replace(/[^a-z0-9' -]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 
 // Words that make a fair question: a short meaning that doesn't give the
 // answer away, and no "sb/sth/…" placeholders.
@@ -230,7 +216,8 @@ export const isRight = (
     case "vocab-rev":
       return a === q.answer;
     case "vocab-type":
-      return typedAnswers(q.answer).includes(normWord(String(a)));
+      // Same judge as Ulang (spacing, I'm, "a / b"), but a slip doesn't pass.
+      return judgeTyped(q.answer, String(a), q.meaning) === "ok";
     case "grammar": {
       const g = gens[q.topic];
       if (q.stage === "mc") return a === q.q.ans;

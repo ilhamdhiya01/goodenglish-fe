@@ -214,7 +214,7 @@ const MyMistakes = () => {
                   className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-2.5 text-[14px] font-semibold text-ink"
                 >
                   <span className="truncate">{categoryOf(id).label}</span>
-                  <span aria-hidden className="h-2.5 rounded-full bg-track">
+                  <span aria-hidden className="h-2.5 rounded-full bg-empty">
                     <span
                       className="block h-full rounded-full bg-accent"
                       style={{ width: `${Math.max(6, (n / max) * 100)}%` }}

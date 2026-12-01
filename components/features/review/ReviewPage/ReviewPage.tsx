@@ -5,11 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
-import {
-  judgeTyped,
-  spacedOtherwise,
-  type TypedResult,
-} from "@/components/features/vocab/KnownProof";
 import TargetMark from "@/components/shared/patterns/target-mark";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -28,6 +23,14 @@ import { nextSrs, type SrsAnswer } from "@/lib/helpers/srs.helper";
 import { today } from "@/lib/helpers/storage.helper";
 import { dayToDate } from "@/lib/helpers/streak.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
+import {
+  casualOnly,
+  formalWord,
+  judgeTyped,
+  spacedOtherwise,
+  type TypedResult,
+  viaAlternative,
+} from "@/lib/helpers/typed-answer.helper";
 import { formsOf } from "@/lib/helpers/verb-forms.helper";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
@@ -177,11 +180,14 @@ const ReviewPage = React.memo(() => {
   // rating follows from the result instead of being picked: right → Ingat,
   // a slip → Ragu, wrong → Lupa. Other cards keep Buka jawaban + 1/2/3.
   const typing = flip && !!item;
+  // Typed the casual word of a formal / casual pair: say so, not a spelling.
+  const casual =
+    !!item && result === "near" && casualOnly(item.it[1], typed, item.it[3]);
   const typedHow =
     result === "ok" ? "good" : result === "near" ? "hard" : "forgot";
   const check = () => {
     if (!item || !typed.trim()) return;
-    setResult(judgeTyped(item.it[1], typed));
+    setResult(judgeTyped(item.it[1], typed, item.it[3]));
     setRevealed(true);
   };
   // Nothing to type when the word is simply not known: same as wrong (Lupa).
@@ -327,7 +333,7 @@ const ReviewPage = React.memo(() => {
             aria-valuemin={0}
             aria-valuemax={sessionTotal}
             aria-valuenow={doneToday}
-            className="h-1 overflow-hidden rounded-full bg-track"
+            className="h-1 overflow-hidden rounded-full bg-empty"
           >
             <div
               className="h-full rounded-full bg-accent transition-[width] duration-300"
@@ -364,16 +370,26 @@ const ReviewPage = React.memo(() => {
                     ? "Tepat."
                     : !typed
                       ? "Belum tahu. Ini jawabannya."
-                      : result === "near"
-                        ? "Hampir. Kamu menulis "
-                        : "Belum tepat. Kamu menulis "}
+                      : casual
+                        ? "Hampir, itu versi santainya. Yang formal "
+                        : result === "near"
+                          ? "Hampir. Kamu menulis "
+                          : "Belum tepat. Kamu menulis "}
+                  {casual && <b>{formalWord(item.it[1], item.it[3])}.</b>}
+                  {result === "ok" &&
+                    viaAlternative(item.it[1], typed, item.it[3]) && (
+                      <>
+                        {" "}
+                        Kata kartu ini <b>{item.it[1]}</b>.
+                      </>
+                    )}
                   {result === "ok" && spacedOtherwise(item.it[1], typed) && (
                     <>
                       {" "}
                       Biasanya ditulis <b>{item.it[1]}</b>.
                     </>
                   )}
-                  {result === "near" && !!typed && (
+                  {result === "near" && !!typed && !casual && (
                     <>
                       {/* The letters to fix: wrong or extra, "_" = missing. */}
                       {markLetters(item.it[1], typed).map((p, i) =>

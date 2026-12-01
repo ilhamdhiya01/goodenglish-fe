@@ -61,6 +61,13 @@ const VocabPage = React.memo(() => {
       : src.filter((x) => type === "all" || x.it[0] === type);
   if (hideKnown)
     list = list.filter((x) => !known[itemKey(level, x.w, x.it[0], x.it[1])]);
+  // "X vs Y" cards: read after the week's cards, not memorised or counted.
+  const compare: Flat[] =
+    d?.compare && (type === "all" || type === "w")
+      ? d.compare
+          .map((it) => ({ w: week, it }))
+          .filter((x) => !searching || match(x))
+      : [];
 
   // A week can hold 350 cards: show the first ones at once and add the rest
   // in chunks over the next frames, so the page is usable sooner. Restarts
@@ -126,7 +133,26 @@ const VocabPage = React.memo(() => {
                   />
                 );
               })}
+              {limit >= list.length && compare.length > 0 && (
+                <>
+                  <h3 className="m-0 mt-2 text-sm font-semibold text-ink-2">
+                    Bandingkan · bacaan, tidak perlu dihafal
+                  </h3>
+                  {compare.map((x) => {
+                    const ik = itemKey(level, x.w, x.it[0], x.it[1]);
+                    return (
+                      <WordCard
+                        key={ik}
+                        k={ik}
+                        it={x.it}
+                        focused={focusKey === ik}
+                      />
+                    );
+                  })}
+                </>
+              )}
               {list.length === 0 &&
+                compare.length === 0 &&
                 (!searching && hideKnown ? (
                   <Card tone="greenBg" className="flex-row items-center gap-4">
                     <Jalak mood="senang" />

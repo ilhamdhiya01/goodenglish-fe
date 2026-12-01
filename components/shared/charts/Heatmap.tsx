@@ -2,13 +2,8 @@ import React from "react";
 
 import { dayLong, dayShort } from "./chart-utils";
 
-// Sequential, one hue: 0 = track, 1–3 = light → dark blue.
-const FILL = [
-  "fill-track",
-  "fill-accent-line",
-  "fill-accent",
-  "fill-accent-edge",
-];
+// Sequential, one hue: 0 = empty, 1–3 = light → dark (per theme).
+const FILL = ["fill-empty", "fill-heat-1", "fill-heat-2", "fill-heat-3"];
 const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const CELL = 14;
 const GAP = 3;

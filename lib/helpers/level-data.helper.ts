@@ -95,6 +95,23 @@ export const dedupe = (V: Record<string, Week>): Record<string, Week> => {
   return out;
 };
 
+/** A "X vs Y" card compares words already learned: reading, not a card to
+ * memorise. */
+export const isCompare = (it: Item) => / vs /.test(it[1]);
+
+// "X vs Y" cards move out of `items` (every count, Ulang, quiz and exam reads
+// `items`) into `compare`, shown in Kosakata as reading.
+const withCompare = (V: Record<string, Week>): Record<string, Week> => {
+  const out: Record<string, Week> = {};
+  Object.entries(V).forEach(([w, d]) => {
+    const compare = d.items.filter(isCompare);
+    out[w] = compare.length
+      ? { ...d, items: d.items.filter((it) => !isCompare(it)), compare }
+      : d;
+  });
+  return out;
+};
+
 // Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X (dedupe per kata), level lain dari VOCAB_L.
 export const levelData = (id: string, custom: CustomWord[]): LevelData => {
   let out: LevelData;
@@ -117,6 +134,7 @@ export const levelData = (id: string, custom: CustomWord[]): LevelData => {
       ? { plan: L.plan || [], V: dedupe({ ...(L.weeks || {}) }) }
       : { plan: [], V: {} };
   }
+  out = { ...out, V: withCompare(out.V) };
   // Kata bersama (admin) lalu Kataku: [type,en,pron,id,ex,syn] + key di index 6.
   // Yang sudah ada di level ini dengan arti sama (dari data bawaan atau kata
   // tambahan sebelumnya) tidak ditampilkan lagi. Kedua form menolak duplikat

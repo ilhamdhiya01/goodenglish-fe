@@ -1,4 +1,5 @@
 import { LEVELS } from "@/const/levels.constant";
+import { RENAMED_KEYS } from "@/lib/content/renamed-keys";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
@@ -61,7 +62,10 @@ export const migrateProgress = <T>(
   allLevels: Record<string, LevelData>,
 ): Record<string, T> => {
   const out: Record<string, T> = {};
-  Object.entries(m).forEach(([k, v]) => {
+  Object.entries(m).forEach(([old, v]) => {
+    // A renamed card: its old progress moves, unless the new card has its own.
+    const to = RENAMED_KEYS[old];
+    const k = to && !(to in m) ? to : old;
     const r = resolveItemKey(allLevels, k);
     out[r ? itemKey(r.lid, r.w, r.it[0], r.it[1]) : k] = v;
   });

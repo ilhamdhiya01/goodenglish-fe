@@ -2,9 +2,10 @@
 
 import classNames from "classnames";
 import React, { useId } from "react";
+import { LuX } from "react-icons/lu";
 
-import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import IconButton from "@/components/ui/icon-button";
 import Modal from "@/components/ui/modal";
 import { THEME_OPTIONS, THEME_PREFS } from "@/lib/theme/theme";
 import { useThemeStore } from "@/stores/useThemeStore";
@@ -67,14 +68,18 @@ export const ThemeFields = () => {
 };
 
 // The dialog, from Menu akun (learners) and the admin sidebar.
+// A choice applies at once, so there is nothing to confirm: only a close
+// button (Escape and a press outside close it too).
 export const ThemeDialog = ({ onClose }: { onClose: () => void }) => (
   <Modal label="Tema" onClose={onClose}>
     <Card pad="lg">
-      <span className="text-xl leading-[26px] font-bold">Tema</span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xl leading-[26px] font-bold">Tema</span>
+        <IconButton aria-label="Tutup" title="Tutup" onClick={onClose}>
+          <LuX aria-hidden size={18} />
+        </IconButton>
+      </div>
       <ThemeFields />
-      <Button variant="outline" className="self-end" onClick={onClose}>
-        Selesai
-      </Button>
     </Card>
   </Modal>
 );

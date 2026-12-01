@@ -200,7 +200,7 @@ const ProgressReport = ({
                   <span className="truncate text-[14px] font-semibold text-ink">
                     {g.label}
                   </span>
-                  <span className="h-2.5 rounded-full bg-track" aria-hidden>
+                  <span className="h-2.5 rounded-full bg-empty" aria-hidden>
                     <span
                       className="block h-full rounded-full bg-accent"
                       style={{ width: `${Math.max(3, g.pct)}%` }}
@@ -243,7 +243,7 @@ const ProgressReport = ({
                     <span className="text-[14px] font-semibold text-ink">
                       {s.label}
                     </span>
-                    <span className="h-2.5 rounded-full bg-track" aria-hidden>
+                    <span className="h-2.5 rounded-full bg-empty" aria-hidden>
                       <span
                         className="block h-full rounded-full bg-accent"
                         style={{

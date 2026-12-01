@@ -27,6 +27,13 @@
   --color-line: #e3e8ee; /* garis kartu dan pemisah (dekoratif) */
   --color-control: #8592a1; /* garis input, tombol outline, pill, kotak centang (≥3:1) */
   --color-track: #e9edf1; /* rel ProgressBar */
+  /* Bagian kosong yang tetap harus terlihat di atas kartu (kotak 0 blok,
+     sisa rel akurasi). Di Gelap/Retro/Buku tulis track = warna kartu. */
+  --color-empty: var(--color-track);
+  /* Kalender aktivitas (Progres): 1–3 blok, satu rona terang → gelap. */
+  --color-heat-1: var(--color-accent-line);
+  --color-heat-2: var(--color-accent);
+  --color-heat-3: var(--color-accent-edge);
 
   /* Aksen */
   --color-accent: #2f6fed; /* isi tombol utama, progres, minggu aktif; teks putih 4.5:1 */
@@ -147,6 +154,10 @@
   --color-line: #343b47;
   --color-control: #e7eaf0;
   --color-track: #1e232b;
+  --color-empty: #2c333e;
+  --color-heat-1: #2f5e48;
+  --color-heat-2: #3f9a6b;
+  --color-heat-3: #5ccb8f;
   --color-accent: #5ccb8f;
   --color-accent-edge: #5ccb8f;
   --color-accent-tint: #1f2c47;
@@ -230,6 +241,10 @@
   --color-line: #c9bfa8;
   --color-control: #26303c;
   --color-track: #fffef8;
+  --color-empty: #ece4cf;
+  --color-heat-1: #a9cdb6;
+  --color-heat-2: #4f9670;
+  --color-heat-3: #1f6b43;
   --color-accent: #1f6b43;
   --color-accent-edge: #1f6b43;
   --color-accent-tint: #e6eefb;
@@ -317,6 +332,10 @@
   --color-line: #2b1d14;
   --color-control: #2b1d14;
   --color-track: #fbf5e6;
+  --color-empty: #eaddbf;
+  --color-heat-1: #e8b49a;
+  --color-heat-2: #c8653f;
+  --color-heat-3: #9a3416;
   --color-accent: #b03e1a;
   --color-accent-edge: #9a3416;
   --color-accent-tint: #d7e8e4;

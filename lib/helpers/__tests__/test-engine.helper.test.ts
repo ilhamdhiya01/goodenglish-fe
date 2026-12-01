@@ -30,7 +30,6 @@ import {
   recommendPlacement,
   scoreSections,
   sectionsBelow,
-  typedAnswers,
   vocabQuestions,
 } from "../test-engine.helper";
 
@@ -161,11 +160,33 @@ describe("vocab questions", () => {
           );
   });
 
-  it("accepts typed answers in any listed form", () => {
-    expect(typedAnswers("look after (sb) / take care of")).toEqual([
-      "look after",
-      "take care of",
-    ]);
+  it("grades a typed word like Ulang does, but a slip doesn't pass", () => {
+    const q = (answer: string) =>
+      ({
+        id: "t",
+        kind: "vocab-type",
+        section: "vocab",
+        prompt: "",
+        answer,
+        word: answer,
+        meaning: "",
+      }) as TestQuestion;
+    const right = (answer: string, typed: string) =>
+      isRight(q(answer), typed, {});
+    expect(right("look after (sb) / take care of", "take care of")).toBe(true);
+    expect(right("look after (sb) / take care of", "look after")).toBe(true);
+    expect(right("commence / start", "start")).toBe(true);
+    expect(right("workspace", "work space")).toBe(true);
+    expect(right("I'm fine", "i am fine")).toBe(true);
+    expect(right("maybe", "may be")).toBe(false);
+    expect(right("lesson", "leson")).toBe(false);
+    // A formal / casual pair asks for the formal word.
+    const formal = {
+      ...q("commence / start"),
+      meaning: "memulai (formal / santai)",
+    };
+    expect(isRight(formal, "commence", {})).toBe(true);
+    expect(isRight(formal, "start", {})).toBe(false);
   });
 });
 

@@ -132,10 +132,18 @@ export const ASK_GEN: {
 // Bentuk V2 / V3 per kartu kata kerja: kunci "type|en|arti" → [V2, V3, 1 = tak beraturan].
 import verbCards from "./verb-forms.json";
 
-export const VERB_CARDS = verbCards as unknown as Record<
-  string,
-  [string, string, number]
->;
+export const VERB_CARDS: Record<string, [string, string, number]> = {
+  ...(verbCards as unknown as Record<string, [string, string, number]>),
+};
+// The json is keyed by the meaning as written in raw/*.js; a card whose
+// meaning got its context (withContext above) is looked up by the new one.
+for (const [k, shown] of Object.entries(MEANING_CONTEXT)) {
+  const en = k.slice(0, k.indexOf("|"));
+  for (const t of ["w", "pv", "col", "st", "ex", "cj"]) {
+    const forms = VERB_CARDS[`${t}|${k}`];
+    if (forms) VERB_CARDS[`${t}|${en}|${shown}`] ??= forms;
+  }
+}
 
 export const VOCAB_ID: { get: (en: string) => string } = W.VOCAB_ID || {
   get: () => "",

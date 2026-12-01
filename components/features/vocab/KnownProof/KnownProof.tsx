@@ -12,12 +12,18 @@ import Input from "@/components/ui/input";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
-import {
-  checkDictation,
-  normalizeTokens,
-  same,
-} from "@/lib/helpers/dictation.helper";
+import { checkDictation } from "@/lib/helpers/dictation.helper";
 import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
+import {
+  casualOnly,
+  editDistance,
+  flat,
+  formalWord,
+  judgeTyped,
+  spacedOtherwise,
+  type TypedResult,
+  viaAlternative,
+} from "@/lib/helpers/typed-answer.helper";
 import {
   extensionOf,
   type RecordedClip,
@@ -41,144 +47,6 @@ export const proofMode = (type: string, en: string): ProofMode =>
 
 /** The answer with its final full stop etc. dropped, for "Jawabannya X." */
 const bare = (en: string) => en.replace(/[.!?…]+$/, "");
-
-// Letters and digits only: "I'll be there." → "illbethere".
-const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
-
-const editDistance = (a: string, b: string) => {
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j++)
-      row[j] = Math.min(
-        prev[j] + 1,
-        row[j - 1] + 1,
-        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-      );
-    prev = row;
-  }
-  return prev[b.length];
-};
-
-// Phone keyboards make apostrophes a chore: a typed "ill" / "dont" / "im"
-// counts as the answer's "I'll" / "don't" / "I'm".
-const withApostrophes = (en: string, typed: string) => {
-  const short = new Map(
-    en
-      .toLowerCase()
-      .replace(/[‘’`]/g, "'")
-      .split(/\s+/)
-      .map((w) => w.replace(/[^a-z0-9']/g, ""))
-      .filter((w) => w.includes("'"))
-      .map((w) => [w.replace(/'/g, ""), w] as const),
-  );
-  return typed
-    .split(/\s+/)
-    .map((w) => short.get(w.toLowerCase().replace(/[^a-z0-9]/g, "")) ?? w)
-    .join(" ");
-};
-
-// The blank of a pattern card ("What does … mean?", "My name is …").
-const SLOT = /…|\.{3}/;
-
-// Typed words = the pattern's words around each blank, in order, with any
-// words (or none) in the blanks.
-const fillsSlots = (en: string, typed: string) => {
-  const parts = en.split(SLOT).map(normalizeTokens);
-  const words = normalizeTokens(typed);
-  const fits = (k: number, from: number): boolean => {
-    const part = parts[k];
-    const last = k === parts.length - 1;
-    for (let at = from; at + part.length <= words.length; at++) {
-      if (part.every((t, n) => same(t, words[at + n])))
-        if (
-          last
-            ? at + part.length === words.length
-            : fits(k + 1, at + part.length)
-        )
-          return true;
-      if (k === 0) return false;
-    }
-    return false;
-  };
-  return fits(0, 0);
-};
-
-const spaced = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[‘’`]/g, "'")
-    .replace(/[^a-z0-9' -]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-const joined = (s: string) => spaced(s).replace(/[ -]/g, "");
-
-/** The same letters, only spaces or hyphens differ: "work space" for
- * workspace. */
-export const spacedOtherwise = (en: string, typed: string) =>
-  joined(en) === joined(typed) && spaced(en) !== spaced(typed);
-
-// Where the split form is another word or another word class ("may be" for
-// maybe, the verb "check in" for the noun check-in), the spacing changes the
-// meaning: wrong.
-const SPACING_MATTERS = new Set([
-  "maybe",
-  "everyday",
-  "already",
-  "altogether",
-  "anyone",
-  "anyway",
-  "everyone",
-  "nobody",
-  "sometime",
-  "sometimes",
-  "awhile",
-  "into",
-  "onto",
-  "checkin",
-  "checkout",
-  "carryon",
-  "takeout",
-  "takeaway",
-  "pushback",
-  "setup",
-  "login",
-  "logout",
-  "signup",
-  "workout",
-  "breakdown",
-  "backup",
-  "takeoff",
-  "pickup",
-  "makeup",
-  "shutdown",
-]);
-
-export type TypedResult = "ok" | "near" | "bad";
-
-/**
- * ok: every word right, ignoring case and punctuation (checkDictation also
- * takes I'm = I am and 10 = ten); a "…" may be filled with any words or left
- * out; spaces and hyphens may differ ("work space"), unless that makes
- * another word (SPACING_MATTERS: bad). near: a slip, one letter per 12
- * ("leson"), none under 5 letters. bad: anything else.
- */
-export const judgeTyped = (en: string, typed: string): TypedResult => {
-  if (SLOT.test(en)) {
-    if (fillsSlots(en, withApostrophes(en, typed))) return "ok";
-    // shortcut: a slip next to a filled blank ("what dose it mean") is bad,
-    // not near; align the words first if learners hit that.
-    en = en.split(SLOT).join(" ");
-  }
-  // Before checkDictation, which already reads a hyphen as a space.
-  if (spacedOtherwise(en, typed))
-    return SPACING_MATTERS.has(joined(en)) ? "bad" : "ok";
-  const { marks } = checkDictation(en, withApostrophes(en, typed));
-  if (marks.length && marks.every((m) => m.kind === "correct")) return "ok";
-  const want = flat(en);
-  const slips = want.length >= 5 ? Math.ceil(want.length / 12) : 0;
-  return editDistance(want, flat(typed)) <= slips ? "near" : "bad";
-};
 
 // Words Whisper writes one way for the same sound: not the learner's fault.
 const HOMOPHONES = [
@@ -380,12 +248,15 @@ const TypeProof = ({
 
   const check = () => {
     if (!typed.trim() || result) return;
-    const r = judgeTyped(en, typed);
+    const r = judgeTyped(en, typed, id);
     setResult(r);
     if (r === "bad") return;
     speak(en);
     // Longer when there is a spelling to read.
-    const note = r === "near" || spacedOtherwise(en, typed);
+    const note =
+      r === "near" ||
+      spacedOtherwise(en, typed) ||
+      viaAlternative(en, typed, id);
     doneTimer.current = window.setTimeout(onDone, note ? 1600 : 900);
   };
   const retry = () => {
@@ -440,6 +311,11 @@ const TypeProof = ({
               </TextButton>
             </span>
           </div>
+        ) : result === "near" && casualOnly(en, typed, id) ? (
+          <span className={classNames(msgClass, "font-semibold text-ok")}>
+            ✓ Hampir, itu versi santainya. Yang formal{" "}
+            <b className="font-semibold">{formalWord(en, id)}</b>.
+          </span>
         ) : result === "near" ? (
           <span className={classNames(msgClass, "font-semibold text-ok")}>
             ✓ Hampir, ejaannya <b className="font-semibold">{bare(en)}</b>.
@@ -447,6 +323,12 @@ const TypeProof = ({
         ) : result === "ok" ? (
           <span className={classNames(msgClass, "font-semibold text-ok")}>
             ✓ Tepat!
+            {viaAlternative(en, typed, id) && (
+              <span className="font-semibold">
+                {" "}
+                Kata kartu ini <b className="font-semibold">{bare(en)}</b>.
+              </span>
+            )}
             {spacedOtherwise(en, typed) && (
               <span className="font-semibold">
                 {" "}

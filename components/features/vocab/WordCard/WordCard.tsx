@@ -21,6 +21,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
 import { hasNote, idOf, noteOf } from "@/lib/content";
+import { isCompare } from "@/lib/helpers/level-data.helper";
 import { speak } from "@/lib/helpers/speech.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
@@ -613,40 +614,43 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
             )}
           </div>
 
-          <div className="md:col-start-2 md:row-start-1">
-            <Button
-              size="sm"
-              variant={kn ? "green" : "outline"}
-              aria-pressed={kn}
-              title="Tandai hafal"
-              data-guide="tandai-hafal"
-              onClick={async () => {
-                // Taking a word out of Ulang asks first (one tap is easy to miss).
-                if (
-                  kn &&
-                  !(await confirmDialog({
-                    title: "Batalkan hafal?",
-                    message: `"${it[1]}" keluar dari Ulang. Riwayat ulangnya tetap disimpan dan dipakai lagi bila kamu menandainya hafal lagi.`,
-                    confirmLabel: "Batalkan hafal",
-                  }))
-                )
-                  return;
-                // Marking known asks for the word first (KnownProof).
-                if (!kn) {
-                  setProving(true);
-                  return;
-                }
-                toggleKnown(k);
-              }}
-              className={classNames(
-                "w-full whitespace-nowrap md:w-auto",
-                kn && "stamp",
-              )}
-            >
-              {kn && <LuCheck aria-hidden size={16} />}
-              {kn ? "Hafal" : "Tandai hafal"}
-            </Button>
-          </div>
+          {/* "X vs Y" is reading: nothing to memorise. */}
+          {!isCompare(it) && (
+            <div className="md:col-start-2 md:row-start-1">
+              <Button
+                size="sm"
+                variant={kn ? "green" : "outline"}
+                aria-pressed={kn}
+                title="Tandai hafal"
+                data-guide="tandai-hafal"
+                onClick={async () => {
+                  // Taking a word out of Ulang asks first (one tap is easy to miss).
+                  if (
+                    kn &&
+                    !(await confirmDialog({
+                      title: "Batalkan hafal?",
+                      message: `"${it[1]}" keluar dari Ulang. Riwayat ulangnya tetap disimpan dan dipakai lagi bila kamu menandainya hafal lagi.`,
+                      confirmLabel: "Batalkan hafal",
+                    }))
+                  )
+                    return;
+                  // Marking known asks for the word first (KnownProof).
+                  if (!kn) {
+                    setProving(true);
+                    return;
+                  }
+                  toggleKnown(k);
+                }}
+                className={classNames(
+                  "w-full whitespace-nowrap md:w-auto",
+                  kn && "stamp",
+                )}
+              >
+                {kn && <LuCheck aria-hidden size={16} />}
+                {kn ? "Hafal" : "Tandai hafal"}
+              </Button>
+            </div>
+          )}
         </>
       )}
     </article>

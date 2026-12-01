@@ -8,11 +8,11 @@ vi.mock("@/lib/helpers/speech.helper", async (importOriginal) => ({
 
 const {
   default: KnownProof,
-  judgeTyped,
   looseTarget,
   proofMode,
-  spacedOtherwise,
 } = await import("../KnownProof");
+const { answerForms, casualOnly, judgeTyped, spacedOtherwise, viaAlternative } =
+  await import("@/lib/helpers/typed-answer.helper");
 
 const lesson = {
   en: "lesson",
@@ -47,6 +47,50 @@ describe("proofMode", () => {
 });
 
 describe("judgeTyped", () => {
+  it('takes any form a card lists: "a / b", "work/school", "(my)"', () => {
+    // Either alternative, or both as written.
+    expect(judgeTyped("commence / start", "start")).toBe("ok");
+    expect(judgeTyped("commence / start", "commence")).toBe("ok");
+    expect(judgeTyped("commence / start", "commence / start")).toBe("ok");
+    expect(judgeTyped("Hello. / Hi.", "hi")).toBe("ok");
+    // One choice in its place.
+    expect(judgeTyped("drive to work/school", "drive to work")).toBe("ok");
+    expect(judgeTyped("drive to work/school", "drive to school")).toBe("ok");
+    // An optional word.
+    expect(judgeTyped("make up (my) mind", "make up my mind")).toBe("ok");
+    expect(judgeTyped("PE (Physical Education)", "PE")).toBe("ok");
+    // A slip in one alternative is still only near; another word is wrong.
+    expect(judgeTyped("commence / start", "comence")).toBe("near");
+    expect(judgeTyped("commence / start", "open")).toBe("bad");
+    // Taught as formal / casual: the formal word (or both) is right, the
+    // casual one alone is close (Ragu).
+    const pair = "memulai (formal / santai)";
+    expect(judgeTyped("commence / start", "commence", pair)).toBe("ok");
+    expect(judgeTyped("commence / start", "commence / start", pair)).toBe("ok");
+    expect(judgeTyped("commence / start", "start", pair)).toBe("near");
+    expect(judgeTyped("commence / start", "open", pair)).toBe("bad");
+    expect(casualOnly("commence / start", "start", pair)).toBe(true);
+    expect(
+      judgeTyped("utilize / use", "use", "memakai (alat: formal / santai)"),
+    ).toBe("near");
+    expect(casualOnly("commence / start", "comence", pair)).toBe(false);
+    // Just as right (ALTERNATIVES), but only for that meaning of the word.
+    expect(judgeTyped("courageous", "brave", "berani")).toBe("ok");
+    expect(viaAlternative("courageous", "brave", "berani")).toBe(true);
+    expect(judgeTyped("sick", "ill", "sakit")).toBe("ok");
+    expect(judgeTyped("sick", "ill", "keren (slang)")).toBe("bad");
+    // Accents may be left out.
+    expect(judgeTyped("café", "cafe")).toBe("ok");
+    expect(judgeTyped("fiancé", "fiance")).toBe("ok");
+    // A formal pair's casual alternative is still only near.
+    expect(judgeTyped("commence / start", "begin", pair)).toBe("near");
+    expect(answerForms("drive to work/school")).toEqual([
+      "drive to work/school",
+      "drive to work",
+      "drive to school",
+    ]);
+  });
+
   it("ignores case, punctuation and how contractions or numbers are written", () => {
     expect(judgeTyped("lesson", "Lesson")).toBe("ok");
     expect(judgeTyped("Thanks a lot.", "thanks a lot")).toBe("ok");

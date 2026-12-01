@@ -103,4 +103,19 @@ describe("theme contrast", () => {
     );
     expect(weak).toEqual([]);
   });
+
+  // Kalender aktivitas and the accuracy rails: an empty day must still show
+  // on the card, and each level must differ from the next (Terang: 1.18 and
+  // ≥ 1.36). Gelap/Retro/Buku tulis once drew empty days in the card colour.
+  it.each(Object.keys(THEMES))("%s shows empty days and every level", (n) => {
+    const t = THEMES[n];
+    const r = (a: string, b: string) => ratio(hexOf(t, a), hexOf(t, b));
+    expect(r("empty", "surface")).toBeGreaterThanOrEqual(1.15);
+    const steps = ["empty", "heat-1", "heat-2", "heat-3"];
+    for (let i = 1; i < steps.length; i++)
+      expect(
+        r(steps[i - 1], steps[i]),
+        `${steps[i - 1]} → ${steps[i]}`,
+      ).toBeGreaterThanOrEqual(1.3);
+  });
 });

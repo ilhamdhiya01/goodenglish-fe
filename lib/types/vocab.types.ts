@@ -26,6 +26,8 @@ export interface Week {
   tense: Tense | null;
   conj?: string[];
   items: Item[];
+  /** "X vs Y" cards: read in Kosakata, never memorised, counted or asked. */
+  compare?: Item[];
 }
 
 /** [minggu, judul, fokus tense, kata sambung] — baris rencana per level. */

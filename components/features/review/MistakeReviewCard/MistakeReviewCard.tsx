@@ -11,7 +11,6 @@ import {
   LuSquare,
 } from "react-icons/lu";
 
-import { judgeTyped } from "@/components/features/vocab/KnownProof";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
@@ -26,6 +25,7 @@ import { dictationMeaning } from "@/lib/helpers/listening.helper";
 import { practiceOf } from "@/lib/helpers/practice-ref.helper";
 import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
 import type { SrsAnswer } from "@/lib/helpers/srs.helper";
+import { judgeTyped } from "@/lib/helpers/typed-answer.helper";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import {
   extensionOf,

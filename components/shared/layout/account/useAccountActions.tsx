@@ -13,10 +13,11 @@ import {
   LuSmartphone,
   LuUpload,
   LuVolume2,
+  LuX,
 } from "react-icons/lu";
 
-import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import IconButton from "@/components/ui/icon-button";
 import Modal from "@/components/ui/modal";
 import {
   exportProgress,
@@ -150,17 +151,20 @@ export const useAccountActions = () => {
       {voiceOpen && (
         <Modal label="Suara pengucap" onClose={() => setVoiceOpen(false)}>
           <Card pad="lg">
-            <span className="text-xl leading-[26px] font-bold">
-              Suara pengucap
-            </span>
+            {/* Applies at once, like Tema: a close button, no "Selesai". */}
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xl leading-[26px] font-bold">
+                Suara pengucap
+              </span>
+              <IconButton
+                aria-label="Tutup"
+                title="Tutup"
+                onClick={() => setVoiceOpen(false)}
+              >
+                <LuX aria-hidden size={18} />
+              </IconButton>
+            </div>
             <VoiceFields />
-            <Button
-              variant="outline"
-              className="self-end"
-              onClick={() => setVoiceOpen(false)}
-            >
-              Selesai
-            </Button>
           </Card>
         </Modal>
       )}
