@@ -50,6 +50,7 @@ interface AiChatState {
   prepend: (messages: AiMessage[], hasMore: boolean) => void;
   append: (m: AiMessage) => void;
   update: (id: string, patch: Partial<AiMessage>) => void;
+  remove: (ids: string[]) => void;
   reset: () => void;
 }
 
@@ -106,6 +107,8 @@ export const useAiChatStore = create<AiChatState>((set, get) => ({
     set((s) => ({
       messages: s.messages.map((m) => (m.id === id ? { ...m, ...patch } : m)),
     })),
+  remove: (ids) =>
+    set((s) => ({ messages: s.messages.filter((m) => !ids.includes(m.id)) })),
   reset: () => {
     remember(null);
     set({

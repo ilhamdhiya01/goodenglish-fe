@@ -118,6 +118,16 @@ let streaming: AbortController | null = null;
 /** Stops the answer that is streaming in; what arrived so far is kept. */
 export const stopAiAnswer = () => streaming?.abort();
 
+// A failed check from Kalimatku keeps where it came from, so "Coba lagi" can
+// still put a wrong sentence in Buku kesalahanku. Keyed by the failed reply.
+const failedFrom = new Map<string, AiPending["mistake"]>();
+
+// Worth a second try: the model failed or the connection broke. Not a used-up
+// quota, an ended session or a token without Tanya AI.
+const retryable = (err: unknown) =>
+  !(err instanceof AiError) ||
+  (err.message === "ai_failed" && err.status !== 401);
+
 // Sends a message (a question, or a sentence to check: the model tells them
 // apart), writing both sides of the exchange into useAiChatStore (the answer
 // grows as it streams in).
@@ -200,16 +210,23 @@ export const useAiChat = () => {
           },
           controller.signal,
         );
-        if (!answer)
+        if (!answer) {
           store.update(replyId, {
             text: accessErrorText("ai_failed"),
             error: true,
+            retry: true,
           });
+          if (from) failedFrom.set(replyId, from);
+        }
       } catch (err) {
         // Stopped by the learner: keep what arrived (or a dash if nothing did).
         if (controller.signal.aborted)
           store.update(replyId, { text: answer || "—" });
-        else store.update(replyId, { text: errorText(err), error: true });
+        else {
+          const retry = retryable(err);
+          store.update(replyId, { text: errorText(err), error: true, retry });
+          if (retry && from) failedFrom.set(replyId, from);
+        }
       } finally {
         if (streaming === controller) streaming = null;
         store.setBusy(false);
@@ -222,7 +239,23 @@ export const useAiChat = () => {
     [context, queryClient, level],
   );
 
-  return { ask };
+  // "Coba lagi" on a failed reply: the question and the failure leave the
+  // chat, then the question goes again (so the model doesn't get it twice).
+  const retry = useCallback(
+    (replyId: string) => {
+      const store = useAiChatStore.getState();
+      const i = store.messages.findIndex((m) => m.id === replyId);
+      const question = store.messages[i - 1];
+      if (store.busy || i < 1 || question.role !== "user") return;
+      const from = failedFrom.get(replyId);
+      failedFrom.delete(replyId);
+      store.remove([question.id, replyId]);
+      void ask(question.text, from);
+    },
+    [ask],
+  );
+
+  return { ask, retry };
 };
 
 /** The saved threads of this token, newest first (the "Riwayat" list). */

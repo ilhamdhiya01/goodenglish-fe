@@ -3,12 +3,11 @@ import { create } from "zustand";
 import { loadStr, saveStr, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
 import type { FormState } from "@/lib/types/vocab.types";
 
-// State UI halaman Kosakata: pencarian, filter jenis, mode tes, arah kartu
+// State UI halaman Kosakata: filter jenis, mode tes, arah kartu
 // (Inggris→Indo atau sebaliknya), kartu yang dibuka, sorotan hasil "lompat ke kata",
 // dan form Kataku. `flip` dipersist — juga dipakai halaman Ulangan.
 
 interface VocabUiState {
-  q: string;
   type: string;
   hideKnown: boolean;
   quiz: boolean;
@@ -18,7 +17,6 @@ interface VocabUiState {
   form: FormState | null;
   formErr: string;
 
-  setQ: (s: string) => void;
   setType: (t: string) => void;
   setHideKnown: (b: boolean) => void;
   setQuiz: (b: boolean) => void;
@@ -43,7 +41,6 @@ export const MINE_TYPE = "mine";
 let focusTimer: ReturnType<typeof setTimeout> | undefined;
 
 export const useVocabUiStore = create<VocabUiState>((set) => ({
-  q: "",
   type: "all",
   hideKnown: false,
   quiz: false,
@@ -54,7 +51,6 @@ export const useVocabUiStore = create<VocabUiState>((set) => ({
   form: null,
   formErr: "",
 
-  setQ: (q) => set({ q }),
   setType: (type) => set({ type }),
   setHideKnown: (hideKnown) => set({ hideKnown }),
   // Kartu yang sudah dibuka direset tiap mode tes dinyalakan/dimatikan, supaya semua tertutup lagi.
@@ -79,5 +75,5 @@ export const useVocabUiStore = create<VocabUiState>((set) => ({
   setFormErr: (formErr) => set({ formErr }),
 
   resetBrowse: () =>
-    set({ q: "", type: "all", hideKnown: false, revealed: {}, focusKey: "" }),
+    set({ type: "all", hideKnown: false, revealed: {}, focusKey: "" }),
 }));

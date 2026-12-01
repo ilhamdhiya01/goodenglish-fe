@@ -62,4 +62,6 @@ export interface AiMessage {
   card?: string;
   /** The reply failed; `text` holds the error to show. */
   error?: boolean;
+  /** The failure may pass on a second try ("Coba lagi"). */
+  retry?: boolean;
 }

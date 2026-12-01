@@ -39,17 +39,6 @@ test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
   ).toBeVisible();
 });
 
-test("cari di minggu ini menampilkan jumlah hasil", async ({ page }) => {
-  await openApp(page, "/vocab");
-  await page
-    .getByRole("textbox", { name: "Cari kata atau arti di minggu ini" })
-    .fill("pergi");
-  await expect(
-    page.getByText(/\d+ hasil untuk "pergi" di minggu ini/),
-  ).toBeVisible();
-  await expect(page.locator("article").first()).toContainText("go");
-});
-
 test("kalimatku tersimpan ke progres", async ({ page, api }) => {
   await openApp(page, "/vocab");
   const card = page.locator("article").first();

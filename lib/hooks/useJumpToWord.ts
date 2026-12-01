@@ -6,6 +6,7 @@ import { allLevelData } from "@/lib/helpers/derived.helper";
 import { flatten } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
 import { unlockedLevelsNow } from "@/lib/hooks/useUnlockedLevels";
+import { toast } from "@/lib/toast";
 import type { Item } from "@/lib/types/vocab.types";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useQuizStore } from "@/stores/useQuizStore";
@@ -51,13 +52,10 @@ export const useJumpToWord = () => {
         );
         if (h) return jumpTo(id, h.w, h.it);
       }
-      // Tidak ketemu: buka Kosakata dengan kata itu sebagai kueri pencarian.
-      const ui = useVocabUiStore.getState();
-      ui.resetBrowse();
-      ui.setQ(en);
-      router.push("/vocab");
+      // Tidak ketemu di level yang terbuka: beri tahu saja.
+      toast.info(`"${en}" belum ada di materi yang bisa kamu buka.`);
     },
-    [jumpTo, router],
+    [jumpTo],
   );
 
   return { jumpTo, jumpToWord };

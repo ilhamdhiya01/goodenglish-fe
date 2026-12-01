@@ -65,10 +65,6 @@ export const formsLine = (en: string, f: VerbForms) =>
 export const formVariants = (f: VerbForms | null): string[] =>
   f ? [...variants(f.v2), ...variants(f.v3)] : [];
 
-/** Teks V2/V3 untuk pencocokan "mengandung", mis. "rode ridden". */
-export const formsSearchText = (f: VerbForms | null) =>
-  formVariants(f).join(" ");
-
 export interface SearchRow {
   x: Flat;
   en: string;

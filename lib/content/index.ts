@@ -8,6 +8,7 @@ import exId from "./raw/ex-id.js";
 import extras from "./raw/extras.js";
 import extras2 from "./raw/extras2.js";
 import extras3 from "./raw/extras3.js";
+import extras4 from "./raw/extras4.js";
 import forms from "./raw/forms.js";
 import idmap from "./raw/id.js";
 import inter from "./raw/inter.js";
@@ -75,6 +76,7 @@ const W: Record<string, any> = {};
   exId,
   // Last: appends to VOCAB_L / VOCAB_X / VERB_FORMS / VOCAB_ID set up above.
   extras3,
+  extras4,
 ].forEach((f) => f(W));
 
 // Meanings shared by several English words get their context (see

@@ -151,4 +151,13 @@ export const ALTERNATIVES: Record<string, string[]> = {
   pickaxe: ["pickax"],
   afterwards: ["afterward"],
   "take a rest": ["take a break"],
+  everybody: ["everyone"],
+  anybody: ["anyone"],
+  nobody: ["no one"],
+  "Watch out!": ["Look out!"],
+  "Look here.": ["Look over here."],
+  "though|walaupun": ["although"],
+  "I like it.": ["I like this."],
+  "I need it.": ["I need this."],
+  "I want it.": ["I want this."],
 };

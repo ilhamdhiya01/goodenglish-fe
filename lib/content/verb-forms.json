@@ -1094,4 +1094,10 @@
 "w|leave|pergi / meninggalkan":["left","left",1],
 "w|spend|menghabiskan (uang / waktu)":["spent","spent",1],
 "w|hold|memegang":["held","held",1],
-"w|wear|memakai (baju)":["wore","worn",1]}
+"w|wear|memakai (baju)":["wore","worn",1],
+"pv|stand up|berdiri (dari duduk)":["stood up","stood up",1],
+"pv|put down|meletakkan / menaruh":["put down","put down",1],
+"pv|put back|mengembalikan ke tempat semula":["put back","put back",1],
+"w|unplug|mencabut (colokan)":["unplugged","unplugged",0],
+"pv|fess up|ngaku aja (santai)":["fessed up","fessed up",0]
+}

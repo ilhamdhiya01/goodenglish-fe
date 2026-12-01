@@ -237,13 +237,22 @@ test("rencana belum selesai: tanpa Jalak", async ({ page }) => {
   await expect(jalak(page)).toHaveCount(0);
 });
 
+// An empty card list: Jenis › Kataku (pribadi), with no personal cards yet.
+const emptyVocab = async (page: Page) => {
+  await page.getByRole("button", { name: "Jenis", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Jenis kata" })
+    .getByRole("button", { name: /^Kataku \(pribadi\)/ })
+    .click();
+};
+
 test.describe("kosakata", () => {
-  test("pencarian tanpa hasil: berpikir", async ({ page }, info) => {
+  test("daftar kosong: berpikir", async ({ page }, info) => {
     await openApp(page, "/vocab");
     await expect(page.locator("article").first()).toBeVisible();
     await expect(jalak(page)).toHaveCount(0);
-    await page.getByLabel("Cari kata atau arti di minggu ini").fill("zzqx");
-    await expect(page.getByText("Tidak ada kata yang cocok.")).toBeVisible();
+    await emptyVocab(page);
+    await expect(page.getByText(/Belum ada kartu pribadi/)).toBeVisible();
     await expectMood(page.locator("main"), "berpikir");
     await shot(page, info, "kosakata-kosong");
   });
@@ -251,7 +260,7 @@ test.describe("kosakata", () => {
   test("prefers-reduced-motion: Jalak tidak bergerak", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openApp(page, "/vocab");
-    await page.getByLabel("Cari kata atau arti di minggu ini").fill("zzqx");
+    await emptyVocab(page);
     const duration = await jalak(page).evaluate(
       (img) => getComputedStyle(img).animationDuration,
     );
@@ -261,8 +270,8 @@ test.describe("kosakata", () => {
   test("gambar gagal dimuat: pesannya tetap lengkap", async ({ page }) => {
     await page.route("**/brand/**", (route) => route.abort());
     await openApp(page, "/vocab");
-    await page.getByLabel("Cari kata atau arti di minggu ini").fill("zzqx");
-    await expect(page.getByText("Tidak ada kata yang cocok.")).toBeVisible();
+    await emptyVocab(page);
+    await expect(page.getByText(/Belum ada kartu pribadi/)).toBeVisible();
     // A broken image with alt="" draws no icon or alt text in its place.
     await expect(jalak(page)).toHaveAttribute("alt", "");
   });

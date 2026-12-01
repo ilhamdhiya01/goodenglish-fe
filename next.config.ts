@@ -16,6 +16,12 @@ const devApiProxy = process.env.DEV_API_PROXY?.replace(/\/+$/, "");
 const nextConfig: NextConfig = {
   output: "standalone",
   allowedDevOrigins: devAllowedOrigins,
+  experimental: {
+    // The dev proxy (DEV_API_PROXY) gives up after 30 s without a response.
+    // Tanya AI on a local Ollama model can take longer than that to start
+    // answering, which showed up as "AI sedang tidak bisa menjawab".
+    proxyTimeout: 300_000,
+  },
   rewrites: async () =>
     devApiProxy
       ? [

@@ -24,6 +24,7 @@ import { FIELD_CLASS } from "@/components/ui/input/Input";
 import Menu from "@/components/ui/menu";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
+import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
 import { formatDateTime } from "@/lib/helpers/date.helper";
 import {
@@ -51,50 +52,61 @@ interface BubbleProps {
   live?: boolean;
   /** For a reply: the learner's message it answers. */
   question?: string;
+  /** "Coba lagi" on a failed reply (the last one only). */
+  onRetry?: () => void;
 }
 
-const Bubble = React.memo(({ m, busy, live, question }: BubbleProps) => {
-  if (m.role === "user")
-    return (
-      <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me">
-          {m.text}
+const Bubble = React.memo(
+  ({ m, busy, live, question, onRetry }: BubbleProps) => {
+    if (m.role === "user")
+      return (
+        <div className="flex justify-end">
+          <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me">
+            {m.text}
+          </div>
         </div>
+      );
+    return (
+      <div
+        className={classNames(
+          "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px] wrap-anywhere",
+          m.error
+            ? "border-bad-line bg-bad-bg text-ink"
+            : "border-line bg-surface text-ink",
+        )}
+      >
+        {m.error ? (
+          <div className="flex items-center gap-3">
+            <Jalak mood="sedih" size={48} />
+            <div className="flex flex-col items-start gap-1.5">
+              <AiText text={m.text} question={question} />
+              {onRetry && (
+                <TextButton onClick={onRetry} disabled={busy}>
+                  Coba lagi
+                </TextButton>
+              )}
+            </div>
+          </div>
+        ) : m.text ? (
+          <>
+            <AiText text={m.text} question={question} />
+            {live && (
+              <span
+                aria-hidden
+                className="ml-0.5 inline-block h-4 w-2 animate-pulse rounded-[2px] bg-accent align-[-2px]"
+              />
+            )}
+          </>
+        ) : (
+          <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
+            {live && <Jalak mood="berpikir" size={48} />}
+            {busy ? "Sedang berpikir…" : "—"}
+          </span>
+        )}
       </div>
     );
-  return (
-    <div
-      className={classNames(
-        "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px] wrap-anywhere",
-        m.error
-          ? "border-bad-line bg-bad-bg text-ink"
-          : "border-line bg-surface text-ink",
-      )}
-    >
-      {m.error ? (
-        <div className="flex items-center gap-3">
-          <Jalak mood="sedih" size={48} />
-          <AiText text={m.text} question={question} />
-        </div>
-      ) : m.text ? (
-        <>
-          <AiText text={m.text} question={question} />
-          {live && (
-            <span
-              aria-hidden
-              className="ml-0.5 inline-block h-4 w-2 animate-pulse rounded-[2px] bg-accent align-[-2px]"
-            />
-          )}
-        </>
-      ) : (
-        <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
-          {live && <Jalak mood="berpikir" size={48} />}
-          {busy ? "Sedang berpikir…" : "—"}
-        </span>
-      )}
-    </div>
-  );
-});
+  },
+);
 Bubble.displayName = "Bubble";
 
 interface HistoryProps {
@@ -222,7 +234,7 @@ const AiChat = React.memo(() => {
   const hasMore = useAiChatStore((s) => s.hasMore);
   const { setOpen, setView, clearWord, reset, hydrate, takePending } =
     useAiChatStore.getState();
-  const { ask } = useAiChat();
+  const { ask, retry } = useAiChat();
   const {
     open: openSaved,
     remove: removeSaved,
@@ -512,6 +524,9 @@ const AiChat = React.memo(() => {
                   m.role === "model" && messages[i - 1]?.role === "user"
                     ? messages[i - 1].text
                     : undefined
+                }
+                onRetry={
+                  m.retry && m.id === lastId ? () => retry(m.id) : undefined
                 }
               />
             </React.Fragment>
