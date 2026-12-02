@@ -1,0 +1,186 @@
+import type { Detail, LookupTable } from "@/lib/types/grammar.types";
+
+// Sub-tab "Pasif (di-)": be + V3.
+export const PASIF_TABLE: LookupTable = {
+  title: "Tabel ringkas · aktif ke pasif",
+  note: "Yang berubah mengikuti waktu hanya be. Kata kerjanya selalu V3.",
+  cols: ["Aktif", "Pasif"],
+  rows: [
+    ["Kebiasaan / fakta", "They make it.", "It is made."],
+    ["Lampau", "They made it.", "It was made."],
+    ["Nanti", "They will make it.", "It will be made."],
+    ["Sudah", "They have made it.", "It has been made."],
+    ["Sedang", "They are making it.", "It is being made."],
+    ["Setelah modal", "They must make it.", "It must be made."],
+  ],
+};
+
+export const PASIF_DETAIL: Detail = {
+  label: "PASIF",
+  title: "Di- → be + V3",
+  idea: 'Awalan "di-" sangat sering dipakai dalam bahasa Indonesia. Dalam bahasa Inggris, padanannya selalu dua bagian: be (yang mengikuti waktu dan subjek) dan V3. Kalau salah satunya hilang, kalimatnya bukan pasif lagi.',
+  steps: [
+    {
+      t: "Rumusnya: be + V3",
+      b: "Subjek kalimat pasif adalah yang dikenai tindakan. Be-nya (am / is / are) mengikuti subjek, dan kata kerjanya selalu V3, baik beraturan (-ed) maupun tak beraturan (made, written, spoken).",
+      ex: [
+        ["This car is made in Japan.", "Mobil ini dibuat di Jepang."],
+        ["English is spoken here.", "Bahasa Inggris dipakai di sini."],
+        [
+          "The rooms are cleaned every day.",
+          "Kamar-kamarnya dibersihkan setiap hari.",
+        ],
+      ],
+    },
+    {
+      t: "Lampau: was / were + V3",
+      b: "Untuk kejadian yang sudah lewat, hanya be-nya yang berubah jadi was / were. V3-nya tetap sama.",
+      ex: [
+        ["This house was built in 1990.", "Rumah ini dibangun tahun 1990."],
+        ["The emails were sent yesterday.", "Email-emailnya dikirim kemarin."],
+        ["I was born in Surabaya.", "Aku lahir di Surabaya."],
+      ],
+    },
+    {
+      t: "Pelakunya disebut dengan by",
+      b: "Pasif dipakai ketika pelakunya tidak diketahui, tidak penting, atau sudah jelas. Kalau pelakunya perlu disebut, taruh di akhir dengan by.",
+      ex: [
+        ["My wallet was stolen.", "Dompetku dicuri."],
+        [
+          "This song was written by a student.",
+          "Lagu ini ditulis oleh seorang mahasiswa.",
+        ],
+      ],
+    },
+    {
+      t: "Negatif dan tanya: be yang bekerja",
+      b: "Karena sudah ada be, negatifnya cukup be + not dan pertanyaannya cukup memindahkan be ke depan. Do / does / did tidak dipakai.",
+      ex: [
+        ["Breakfast isn't included.", "Sarapan tidak termasuk."],
+        ["When was it built?", "Kapan itu dibangun?"],
+        ["Is this seat taken?", "Kursi ini sudah ada yang menempati?"],
+      ],
+    },
+    {
+      t: 'Tidak semua "di-" atau "ter-" jadi pasif',
+      b: "Kalau subjeknya yang melakukan, pakai bentuk aktif. Beberapa kata kerja memang tidak punya bentuk pasif karena tidak punya objek: happen, arrive, come, go, die, rise.",
+      ex: [
+        [
+          "The accident happened last night.",
+          "Kecelakaannya terjadi tadi malam.",
+        ],
+        ["The package arrived this morning.", "Paketnya tiba tadi pagi."],
+        ["Prices rose last year.", "Harga-harga naik tahun lalu."],
+      ],
+    },
+  ],
+  traps: [
+    [
+      "This house built in 1990.",
+      "This house was built in 1990.",
+      "be tidak boleh hilang",
+    ],
+    [
+      "It was build in 1990.",
+      "It was built in 1990.",
+      "setelah be → V3 (built)",
+    ],
+    ["It was builded.", "It was built.", "build tak beraturan, bukan -ed"],
+    [
+      "English is speak here.",
+      "English is spoken here.",
+      "setelah be → V3 (spoken)",
+    ],
+    [
+      "The accident was happened.",
+      "The accident happened.",
+      "happen tidak punya bentuk pasif",
+    ],
+    ["I born in 1995.", "I was born in 1995.", "lahir → was born"],
+    [
+      "The house is built in 1990.",
+      "The house was built in 1990.",
+      "tahun yang sudah lewat → was",
+    ],
+  ],
+  summary:
+    "Di- → be + V3. Be mengikuti waktu dan subjek (is / are, was / were), V3 tetap. Pelaku pakai by. Kalau subjeknya yang melakukan, atau kata kerjanya happen / arrive, pakai bentuk aktif.",
+  drill: [
+    [
+      "Kopi ini ditanam di Aceh.",
+      "This coffee is grown in Aceh.",
+      "fakta → is + V3",
+    ],
+    [
+      "Jembatan itu dibangun tahun 2010.",
+      "The bridge was built in 2010.",
+      "lampau → was + V3",
+    ],
+    [
+      "Motorku dicuri tadi malam.",
+      "My motorcycle was stolen last night.",
+      "lampau → was + V3",
+    ],
+    [
+      "Buku ini ditulis oleh seorang dokter.",
+      "This book was written by a doctor.",
+      "pelaku → by",
+    ],
+    [
+      "Kapan gedung ini dibangun?",
+      "When was this building built?",
+      "tanya → was pindah ke depan",
+    ],
+    ["Apa yang terjadi kemarin?", "What happened yesterday?", "happen → aktif"],
+    ["Aku lahir di Medan.", "I was born in Medan.", "lahir → was born"],
+  ],
+  advanced: {
+    title: "pasif di tense lain",
+    steps: [
+      {
+        t: "Akan di- → will be + V3. Harus di- → must be + V3",
+        b: "Setelah will dan modal (can, must, should), be-nya tetap bentuk dasar: be. Lalu V3.",
+        ex: [
+          [
+            "The results will be announced tomorrow.",
+            "Hasilnya akan diumumkan besok.",
+          ],
+          ["This form must be signed.", "Formulir ini harus ditandatangani."],
+        ],
+      },
+      {
+        t: "Sudah di- → has / have been + V3",
+        b: "Untuk hasil yang terasa sekarang, pakai has / have + been + V3. Been tidak boleh hilang; tanpa been artinya jadi aktif.",
+        ex: [
+          ["The report has been sent.", "Laporannya sudah dikirim."],
+          ["All the tickets have been sold.", "Semua tiketnya sudah terjual."],
+        ],
+      },
+      {
+        t: "Sedang di- → is / are being + V3",
+        b: "Untuk sesuatu yang sedang dikerjakan saat ini, sisipkan being di antara be dan V3.",
+        ex: [
+          ["The road is being repaired.", "Jalannya sedang diperbaiki."],
+          ["Your order is being prepared.", "Pesananmu sedang disiapkan."],
+        ],
+      },
+    ],
+    traps: [
+      [
+        "The email will sent tomorrow.",
+        "The email will be sent tomorrow.",
+        "akan di- → will be + V3",
+      ],
+      [
+        "The report has sent.",
+        "The report has been sent.",
+        "sudah di- → has been + V3",
+      ],
+      [
+        "The road is been repaired.",
+        "The road is being repaired.",
+        "sedang di- → is being",
+      ],
+    ],
+  },
+};

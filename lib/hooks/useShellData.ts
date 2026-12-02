@@ -9,14 +9,13 @@ import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
 import { useProgressStore } from "@/stores/useProgressStore";
-import { useExtraWords } from "@/stores/useSharedWordsStore";
 
 // Data turunan yang dipakai banyak komponen shell & halaman: level aktif,
 // data level, semua item, progres, dan kunci jatuh tempo.
 export const useShellData = () => {
   const level = useLevelStore((s) => s.level);
   const week = useLevelStore((s) => s.week);
-  const custom = useExtraWords();
+  const custom = useProgressStore((s) => s.custom);
   const known = useProgressStore((s) => s.known);
   const srs = useProgressStore((s) => s.srs);
   const own = useProgressStore((s) => s.own);

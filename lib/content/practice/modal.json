@@ -1,0 +1,3792 @@
+[
+ {
+  "set": "modal1",
+  "promptId": "Dia (pr) bisa berenang dengan sangat baik.",
+  "prompt": "She ___ (can) swim very well.",
+  "hint": "kemampuan; subjeknya she",
+  "ans": "She can swim very well.",
+  "why": "Can sama untuk semua subjek: she can + V1 (swim).",
+  "wrong": [
+   [
+    "She cans swim very well.",
+    "Can tidak pernah mendapat -s, walaupun subjeknya she."
+   ],
+   [
+    "She can to swim very well.",
+    "Setelah can langsung V1 (swim), tanpa to."
+   ],
+   [
+    "She is can swim very well.",
+    "Can tidak memakai be (is) di depannya."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Saya bisa memasak nasi goreng.",
+  "prompt": "I can ___ (cook) fried rice.",
+  "hint": "bentuk kata kerja setelah can",
+  "ans": "I can cook fried rice.",
+  "why": "Setelah can selalu V1: can cook.",
+  "wrong": [
+   [
+    "I can to cook fried rice.",
+    "Setelah can langsung V1 (cook), tanpa to."
+   ],
+   [
+    "I can cooking fried rice.",
+    "Setelah can dipakai V1 (cook), bukan bentuk -ing."
+   ],
+   [
+    "I can cooked fried rice.",
+    "Setelah can dipakai V1 (cook), bukan V2 (cooked)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Ayah saya bisa menyetir truk.",
+  "prompt": "My father ___ (can / drive) a truck.",
+  "hint": "kemampuan; subjek tunggal",
+  "ans": "My father can drive a truck.",
+  "why": "Can + V1: can drive. Tidak ada -s walaupun subjeknya tunggal.",
+  "wrong": [
+   [
+    "My father can drives a truck.",
+    "Setelah can kata kerja tetap V1: drive, bukan drives."
+   ],
+   [
+    "My father cans drive a truck.",
+    "Can tidak pernah mendapat -s, apa pun subjeknya."
+   ],
+   [
+    "My father can to drive a truck.",
+    "Setelah can langsung V1 (drive), tanpa to."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Mereka bisa berbicara bahasa Mandarin.",
+  "prompt": "They ___ (can) speak Mandarin.",
+  "hint": "kemampuan",
+  "ans": "They can speak Mandarin.",
+  "why": "Can langsung diikuti V1 (speak), tanpa be dan tanpa to.",
+  "wrong": [
+   [
+    "They are can speak Mandarin.",
+    "Can tidak memakai be (are) di depannya."
+   ],
+   [
+    "They can to speak Mandarin.",
+    "Setelah can langsung V1 (speak), tanpa to."
+   ],
+   [
+    "They can be speak Mandarin.",
+    "Setelah can langsung kata kerjanya (speak); be tidak diperlukan di sini."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Rina bisa bermain gitar.",
+  "prompt": "Rina can ___ (play) the guitar.",
+  "hint": "bentuk kata kerja setelah can",
+  "ans": "Rina can play the guitar.",
+  "why": "Setelah can selalu V1: can play, walaupun subjeknya Rina.",
+  "wrong": [
+   [
+    "Rina can plays the guitar.",
+    "Setelah can kata kerja tetap V1: play, bukan plays."
+   ],
+   [
+    "Rina can to play the guitar.",
+    "Setelah can langsung V1 (play), tanpa to."
+   ],
+   [
+    "Rina can playing the guitar.",
+    "Setelah can dipakai V1 (play), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kucing bisa melihat dalam gelap.",
+  "prompt": "Cats ___ (can / see) in the dark.",
+  "hint": "kemampuan",
+  "ans": "Cats can see in the dark.",
+  "why": "Can + V1: can see.",
+  "wrong": [
+   [
+    "Cats can to see in the dark.",
+    "Setelah can langsung V1 (see), tanpa to."
+   ],
+   [
+    "Cats are can see in the dark.",
+    "Can tidak memakai be (are) di depannya."
+   ],
+   [
+    "Cats can seeing in the dark.",
+    "Setelah can dipakai V1 (see), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kamu boleh memakai ponsel saya.",
+  "prompt": "You ___ (can) use my phone.",
+  "hint": "memberi izin",
+  "ans": "You can use my phone.",
+  "why": "Can juga dipakai untuk memberi izin (boleh): you can use.",
+  "wrong": [
+   [
+    "You can to use my phone.",
+    "Setelah can langsung V1 (use), tanpa to."
+   ],
+   [
+    "You are can use my phone.",
+    "Can tidak memakai be (are) di depannya."
+   ],
+   [
+    "You cans use my phone.",
+    "Can tidak pernah mendapat -s, apa pun subjeknya."
+   ]
+  ],
+  "alt": [
+   "You may use my phone."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Saya tidak bisa menemukan kunci saya.",
+  "prompt": "I ___ (can / not) find my keys.",
+  "hint": "tidak bisa",
+  "ans": "I can't find my keys.",
+  "why": "Negatif dari can adalah can't (cannot), tanpa don't.",
+  "wrong": [
+   [
+    "I don't can find my keys.",
+    "Can tidak memakai don't; yang benar can't."
+   ],
+   [
+    "I am not can find my keys.",
+    "Can tidak memakai be (am); negatifnya langsung can't."
+   ],
+   [
+    "I can't to find my keys.",
+    "Setelah can't langsung V1 (find), tanpa to."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Dia (lk) tidak bisa datang hari ini.",
+  "prompt": "He ___ (can / not) come today.",
+  "hint": "tidak bisa",
+  "ans": "He can't come today.",
+  "why": "Negatif dari can adalah can't, untuk semua subjek.",
+  "wrong": [
+   [
+    "He doesn't can come today.",
+    "Can tidak memakai doesn't; yang benar can't."
+   ],
+   [
+    "He not can come today.",
+    "Not diletakkan setelah can, bukan sebelumnya: cannot / can't."
+   ],
+   [
+    "He can't to come today.",
+    "Setelah can't langsung V1 (come), tanpa to."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Today he can't come."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Nenek saya tidak bisa memakai komputer.",
+  "prompt": "My grandmother can't ___ (use) a computer.",
+  "hint": "bentuk kata kerja setelah can't",
+  "ans": "My grandmother can't use a computer.",
+  "why": "Setelah can't selalu V1: can't use.",
+  "wrong": [
+   [
+    "My grandmother can't uses a computer.",
+    "Setelah can't kata kerja tetap V1: use, bukan uses."
+   ],
+   [
+    "My grandmother can't to use a computer.",
+    "Setelah can't langsung V1 (use), tanpa to."
+   ],
+   [
+    "My grandmother can't using a computer.",
+    "Setelah can't dipakai V1 (use), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kami tidak bisa mendengarmu.",
+  "prompt": "We ___ (can / not / hear) you.",
+  "hint": "tidak bisa",
+  "ans": "We can't hear you.",
+  "why": "Can't + V1: can't hear.",
+  "wrong": [
+   [
+    "We don't can hear you.",
+    "Can tidak memakai don't; yang benar can't hear."
+   ],
+   [
+    "We can't to hear you.",
+    "Setelah can't langsung V1 (hear), tanpa to."
+   ],
+   [
+    "We can't hearing you.",
+    "Setelah can't dipakai V1 (hear), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Bayi itu belum bisa berjalan.",
+  "prompt": "The baby ___ (can / not) walk yet.",
+  "hint": "belum bisa",
+  "ans": "The baby can't walk yet.",
+  "why": "Belum bisa = can't ... yet. Negatif can tidak memakai doesn't.",
+  "wrong": [
+   [
+    "The baby doesn't can walk yet.",
+    "Can tidak memakai doesn't; yang benar can't."
+   ],
+   [
+    "The baby isn't can walk yet.",
+    "Can tidak memakai be (is); negatifnya langsung can't."
+   ],
+   [
+    "The baby can't to walk yet.",
+    "Setelah can't langsung V1 (walk), tanpa to."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Maaf, saya tidak bisa berbicara bahasa Jepang.",
+  "prompt": "Sorry, I can't ___ (speak) Japanese.",
+  "hint": "bentuk kata kerja setelah can't",
+  "ans": "Sorry, I can't speak Japanese.",
+  "why": "Setelah can't selalu V1: can't speak.",
+  "wrong": [
+   [
+    "Sorry, I can't to speak Japanese.",
+    "Setelah can't langsung V1 (speak), tanpa to."
+   ],
+   [
+    "Sorry, I can't speaking Japanese.",
+    "Setelah can't dipakai V1 (speak), bukan bentuk -ing."
+   ],
+   [
+    "Sorry, I can't spoke Japanese.",
+    "Setelah can't dipakai V1 (speak), bukan V2 (spoke)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Apakah kamu bisa datang besok?",
+  "prompt": "___ (can / you) come tomorrow?",
+  "hint": "tanya: can pindah ke depan",
+  "ans": "Can you come tomorrow?",
+  "why": "Kalimat tanya dibuat dengan memindah can ke depan subjek: Can you ...?",
+  "wrong": [
+   [
+    "Do you can come tomorrow?",
+    "Can tidak memakai do untuk bertanya; can sendiri yang pindah ke depan."
+   ],
+   [
+    "Are you can come tomorrow?",
+    "Can tidak memakai be (are) untuk bertanya."
+   ],
+   [
+    "Can you to come tomorrow?",
+    "Setelah can langsung V1 (come), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Could you come tomorrow?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Apakah dia (pr) bisa memasak rendang?",
+  "prompt": "___ (can / she) cook rendang?",
+  "hint": "tanya: can pindah ke depan",
+  "ans": "Can she cook rendang?",
+  "why": "Can pindah ke depan subjek: Can she ...? Tanpa does dan tanpa -s.",
+  "wrong": [
+   [
+    "Does she can cook rendang?",
+    "Can tidak memakai does untuk bertanya; can sendiri yang pindah ke depan."
+   ],
+   [
+    "Is she can cook rendang?",
+    "Can tidak memakai be (is) untuk bertanya."
+   ],
+   [
+    "Cans she cook rendang?",
+    "Can tidak pernah mendapat -s, walaupun subjeknya she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Apakah Dimas bisa mengendarai sepeda motor?",
+  "prompt": "Can Dimas ___ (ride) a motorcycle?",
+  "hint": "bentuk kata kerja setelah can",
+  "ans": "Can Dimas ride a motorcycle?",
+  "why": "Dalam kalimat tanya pun kata kerja setelah can tetap V1: ride.",
+  "wrong": [
+   [
+    "Can Dimas rides a motorcycle?",
+    "Kata kerja setelah can tetap V1: ride, bukan rides, walaupun subjeknya Dimas."
+   ],
+   [
+    "Can Dimas to ride a motorcycle?",
+    "Setelah can + subjek langsung V1 (ride), tanpa to."
+   ],
+   [
+    "Can Dimas riding a motorcycle?",
+    "Setelah can dipakai V1 (ride), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kamu bisa memasak apa?",
+  "prompt": "What ___ (can / you) cook?",
+  "hint": "kata tanya + can + subjek",
+  "ans": "What can you cook?",
+  "why": "Setelah kata tanya, can tetap di depan subjek: What can you ...?",
+  "wrong": [
+   [
+    "What do you can cook?",
+    "Can tidak memakai do untuk bertanya: What can you cook?"
+   ],
+   [
+    "What you can cook?",
+    "Dalam kalimat tanya, can harus di depan subjek: can you, bukan you can."
+   ],
+   [
+    "What can you to cook?",
+    "Setelah can langsung V1 (cook), tanpa to."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Boleh saya duduk di sini?",
+  "prompt": "___ (can / I) sit here?",
+  "hint": "minta izin",
+  "ans": "Can I sit here?",
+  "why": "Minta izin: Can I + V1 ...?",
+  "wrong": [
+   [
+    "Do I can sit here?",
+    "Can tidak memakai do untuk bertanya; can sendiri yang pindah ke depan."
+   ],
+   [
+    "Am I can sit here?",
+    "Can tidak memakai be (am) untuk bertanya."
+   ],
+   [
+    "Can I to sit here?",
+    "Setelah can langsung V1 (sit), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Could I sit here?",
+   "May I sit here?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Boleh saya meminjam pulpenmu?",
+  "prompt": "Can I ___ (borrow) your pen?",
+  "hint": "bentuk kata kerja setelah can",
+  "ans": "Can I borrow your pen?",
+  "why": "Setelah Can I selalu V1: borrow.",
+  "wrong": [
+   [
+    "Can I to borrow your pen?",
+    "Setelah Can I langsung V1 (borrow), tanpa to."
+   ],
+   [
+    "Can I borrowing your pen?",
+    "Setelah can dipakai V1 (borrow), bukan bentuk -ing."
+   ],
+   [
+    "Can I borrows your pen?",
+    "Kata kerja setelah can tetap V1: borrow, tanpa -s."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kamu tidak boleh parkir di sini.",
+  "prompt": "You ___ (can / not) park here.",
+  "hint": "tidak boleh (tidak diizinkan)",
+  "ans": "You can't park here.",
+  "why": "Can't juga berarti tidak boleh / tidak diizinkan.",
+  "wrong": [
+   [
+    "You don't can park here.",
+    "Can tidak memakai don't; yang benar can't."
+   ],
+   [
+    "You can't to park here.",
+    "Setelah can't langsung V1 (park), tanpa to."
+   ],
+   [
+    "You aren't can park here.",
+    "Can tidak memakai be (are); negatifnya langsung can't."
+   ]
+  ],
+  "alt": [
+   "You mustn't park here.",
+   "You may not park here."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Boleh kami masuk?",
+  "prompt": "___ (can / we) come in?",
+  "hint": "minta izin",
+  "ans": "Can we come in?",
+  "why": "Minta izin: Can we + V1 ...?",
+  "wrong": [
+   [
+    "Do we can come in?",
+    "Can tidak memakai do untuk bertanya; can sendiri yang pindah ke depan."
+   ],
+   [
+    "Are we can come in?",
+    "Can tidak memakai be (are) untuk bertanya."
+   ],
+   [
+    "Can we to come in?",
+    "Setelah can langsung V1 (come), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Could we come in?",
+   "May we come in?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Bisakah Anda membuka jendelanya?",
+  "prompt": "___ (could / you) open the window, please?",
+  "hint": "permintaan sopan",
+  "ans": "Could you open the window, please?",
+  "why": "Could you + V1 ...? adalah cara sopan untuk meminta tolong.",
+  "wrong": [
+   [
+    "Could you to open the window, please?",
+    "Setelah could langsung V1 (open), tanpa to."
+   ],
+   [
+    "Are you could open the window, please?",
+    "Could tidak memakai be (are) untuk bertanya."
+   ],
+   [
+    "Do you could open the window, please?",
+    "Could tidak memakai do untuk bertanya; could sendiri yang pindah ke depan."
+   ]
+  ],
+  "alt": [
+   "Can you open the window, please?",
+   "Would you open the window, please?",
+   "Will you open the window, please?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Bisakah Anda membantu saya?",
+  "prompt": "Could you ___ (help) me, please?",
+  "hint": "bentuk kata kerja setelah could",
+  "ans": "Could you help me, please?",
+  "why": "Setelah Could you selalu V1: help.",
+  "wrong": [
+   [
+    "Could you to help me, please?",
+    "Setelah Could you langsung V1 (help), tanpa to."
+   ],
+   [
+    "Could you helping me, please?",
+    "Setelah could dipakai V1 (help), bukan bentuk -ing."
+   ],
+   [
+    "Could you helps me, please?",
+    "Kata kerja setelah could tetap V1: help, tanpa -s."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal1",
+  "promptId": "Bisakah Anda berbicara lebih pelan?",
+  "prompt": "___ (could / you) speak more slowly, please?",
+  "hint": "permintaan sopan",
+  "ans": "Could you speak more slowly, please?",
+  "why": "Could you + V1 (speak) ...? untuk permintaan sopan.",
+  "wrong": [
+   [
+    "Could you to speak more slowly, please?",
+    "Setelah could langsung V1 (speak), tanpa to."
+   ],
+   [
+    "Do you could speak more slowly, please?",
+    "Could tidak memakai do untuk bertanya; could sendiri yang pindah ke depan."
+   ],
+   [
+    "Could you be speak more slowly, please?",
+    "Setelah Could you langsung kata kerjanya (speak); be tidak diperlukan."
+   ]
+  ],
+  "alt": [
+   "Can you speak more slowly, please?",
+   "Would you speak more slowly, please?",
+   "Will you speak more slowly, please?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Bisakah kamu menutup pintunya?",
+  "prompt": "___ (can / you) close the door, please?",
+  "hint": "permintaan kepada teman",
+  "ans": "Can you close the door, please?",
+  "why": "Can you + V1 ...? dipakai untuk meminta tolong secara santai.",
+  "wrong": [
+   [
+    "Do you can close the door, please?",
+    "Can tidak memakai do untuk bertanya; can sendiri yang pindah ke depan."
+   ],
+   [
+    "Are you can close the door, please?",
+    "Can tidak memakai be (are) untuk bertanya."
+   ],
+   [
+    "Can you to close the door, please?",
+    "Setelah can langsung V1 (close), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Could you close the door, please?",
+   "Would you close the door, please?",
+   "Will you close the door, please?"
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Saya bisa memanjat pohon waktu masih kecil.",
+  "prompt": "I ___ (can) climb trees when I was young.",
+  "hint": "kemampuan di masa lampau",
+  "ans": "I could climb trees when I was young.",
+  "why": "When I was young = masa lampau, jadi can berubah menjadi could.",
+  "wrong": [
+   [
+    "I can climb trees when I was young.",
+    "When I was young menunjukkan masa lampau; can harus menjadi could."
+   ],
+   [
+    "I could to climb trees when I was young.",
+    "Setelah could langsung V1 (climb), tanpa to."
+   ],
+   [
+    "I was can climb trees when I was young.",
+    "Lampau dari can adalah could, bukan was can."
+   ]
+  ],
+  "alt": [
+   "I was able to climb trees when I was young."
+  ],
+  "orders": [
+   "When I was young, I could climb trees."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Saya tidak bisa tidur tadi malam.",
+  "prompt": "I ___ (can / not) sleep last night.",
+  "hint": "tidak bisa, lampau",
+  "ans": "I couldn't sleep last night.",
+  "why": "Last night = masa lampau, jadi can't menjadi couldn't.",
+  "wrong": [
+   [
+    "I can't sleep last night.",
+    "Last night menunjukkan masa lampau; can't harus menjadi couldn't."
+   ],
+   [
+    "I didn't can sleep last night.",
+    "Can tidak memakai didn't; lampau negatifnya couldn't."
+   ],
+   [
+    "I couldn't to sleep last night.",
+    "Setelah couldn't langsung V1 (sleep), tanpa to."
+   ]
+  ],
+  "alt": [
+   "I wasn't able to sleep last night."
+  ],
+  "orders": [
+   "Last night I couldn't sleep."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Kemarin dia (pr) tidak bisa datang ke kantor.",
+  "prompt": "She ___ (can / not) come to the office yesterday.",
+  "hint": "tidak bisa, lampau",
+  "ans": "She couldn't come to the office yesterday.",
+  "why": "Yesterday = masa lampau, jadi dipakai couldn't.",
+  "wrong": [
+   [
+    "She can't come to the office yesterday.",
+    "Yesterday menunjukkan masa lampau; can't harus menjadi couldn't."
+   ],
+   [
+    "She didn't could come to the office yesterday.",
+    "Could tidak memakai didn't; negatifnya langsung couldn't."
+   ],
+   [
+    "She wasn't can come to the office yesterday.",
+    "Lampau negatif dari can adalah couldn't, bukan wasn't can."
+   ]
+  ],
+  "alt": [
+   "She wasn't able to come to the office yesterday."
+  ],
+  "orders": [
+   "Yesterday she couldn't come to the office."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Nenek saya bisa berbicara bahasa Belanda waktu masih muda.",
+  "prompt": "My grandmother ___ (can) speak Dutch when she was young.",
+  "hint": "kemampuan di masa lampau",
+  "ans": "My grandmother could speak Dutch when she was young.",
+  "why": "When she was young = masa lampau, jadi dipakai could + V1.",
+  "wrong": [
+   [
+    "My grandmother can speak Dutch when she was young.",
+    "When she was young menunjukkan masa lampau; can harus menjadi could."
+   ],
+   [
+    "My grandmother coulds speak Dutch when she was young.",
+    "Could tidak pernah mendapat -s, apa pun subjeknya."
+   ],
+   [
+    "My grandmother could to speak Dutch when she was young.",
+    "Setelah could langsung V1 (speak), tanpa to."
+   ]
+  ],
+  "alt": [
+   "My grandmother was able to speak Dutch when she was young."
+  ],
+  "orders": [
+   "When she was young, my grandmother could speak Dutch."
+  ]
+ },
+ {
+  "set": "modal1",
+  "promptId": "Apakah kamu sudah bisa membaca waktu berumur lima tahun?",
+  "prompt": "___ (can / you) read when you were five?",
+  "hint": "tanya kemampuan, lampau",
+  "ans": "Could you read when you were five?",
+  "why": "When you were five = masa lampau, jadi pertanyaannya memakai Could you ...?",
+  "wrong": [
+   [
+    "Can you read when you were five?",
+    "When you were five menunjukkan masa lampau; can harus menjadi could."
+   ],
+   [
+    "Did you can read when you were five?",
+    "Can tidak memakai did untuk bertanya; lampaunya Could you ...?"
+   ],
+   [
+    "Were you can read when you were five?",
+    "Lampau dari can adalah could, bukan were ... can."
+   ]
+  ],
+  "alt": [
+   "Were you able to read when you were five?"
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kamu harus memakai helm saat naik motor.",
+  "prompt": "You ___ (must) wear a helmet on a motorcycle.",
+  "hint": "kewajiban",
+  "ans": "You must wear a helmet on a motorcycle.",
+  "why": "Must + V1 (wear) untuk kewajiban; tanpa to dan tanpa be.",
+  "wrong": [
+   [
+    "You must to wear a helmet on a motorcycle.",
+    "Setelah must langsung V1 (wear), tanpa to."
+   ],
+   [
+    "You are must wear a helmet on a motorcycle.",
+    "Must tidak memakai be (are) di depannya."
+   ],
+   [
+    "You musts wear a helmet on a motorcycle.",
+    "Must tidak pernah mendapat -s, apa pun subjeknya."
+   ]
+  ],
+  "alt": [
+   "You have to wear a helmet on a motorcycle.",
+   "You need to wear a helmet on a motorcycle."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Saya harus membayar tagihan listrik hari ini.",
+  "prompt": "I must ___ (pay) the electricity bill today.",
+  "hint": "bentuk kata kerja setelah must",
+  "ans": "I must pay the electricity bill today.",
+  "why": "Setelah must selalu V1: must pay.",
+  "wrong": [
+   [
+    "I must to pay the electricity bill today.",
+    "Setelah must langsung V1 (pay), tanpa to."
+   ],
+   [
+    "I must paying the electricity bill today.",
+    "Setelah must dipakai V1 (pay), bukan bentuk -ing."
+   ],
+   [
+    "I must paid the electricity bill today.",
+    "Setelah must dipakai V1 (pay), bukan V2 (paid)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Today I must pay the electricity bill."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Semua karyawan harus datang tepat waktu.",
+  "prompt": "All employees ___ (must) arrive on time.",
+  "hint": "kewajiban",
+  "ans": "All employees must arrive on time.",
+  "why": "Must + V1 (arrive) untuk kewajiban.",
+  "wrong": [
+   [
+    "All employees must to arrive on time.",
+    "Setelah must langsung V1 (arrive), tanpa to."
+   ],
+   [
+    "All employees are must arrive on time.",
+    "Must tidak memakai be (are) di depannya."
+   ],
+   [
+    "All employees must be arrive on time.",
+    "Setelah must langsung kata kerjanya (arrive); be tidak diperlukan di sini."
+   ]
+  ],
+  "alt": [
+   "All employees have to arrive on time.",
+   "All employees need to arrive on time."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Dia (pr) harus minum obat ini dua kali sehari.",
+  "prompt": "She ___ (must) take this medicine twice a day.",
+  "hint": "kewajiban; subjeknya she",
+  "ans": "She must take this medicine twice a day.",
+  "why": "Must sama untuk semua subjek: she must + V1 (take).",
+  "wrong": [
+   [
+    "She musts take this medicine twice a day.",
+    "Must tidak pernah mendapat -s, walaupun subjeknya she."
+   ],
+   [
+    "She must to take this medicine twice a day.",
+    "Setelah must langsung V1 (take), tanpa to."
+   ],
+   [
+    "She is must take this medicine twice a day.",
+    "Must tidak memakai be (is) di depannya."
+   ]
+  ],
+  "alt": [
+   "She has to take this medicine twice a day.",
+   "She needs to take this medicine twice a day."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kita harus berhati-hati di jalan ini.",
+  "prompt": "We must ___ (be) careful on this road.",
+  "hint": "must + kata sifat",
+  "ans": "We must be careful on this road.",
+  "why": "Careful adalah kata sifat, jadi setelah must perlu be: must be careful.",
+  "wrong": [
+   [
+    "We must careful on this road.",
+    "Careful adalah kata sifat; setelah must harus ada be: must be careful."
+   ],
+   [
+    "We must to be careful on this road.",
+    "Setelah must langsung be, tanpa to."
+   ],
+   [
+    "We must are careful on this road.",
+    "Setelah must dipakai bentuk dasar be, bukan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal2",
+  "promptId": "Saya harus bangun jam lima setiap hari.",
+  "prompt": "I ___ (have to) get up at five every day.",
+  "hint": "kewajiban, dua kata",
+  "ans": "I have to get up at five every day.",
+  "why": "Have to + V1 (get up) untuk kewajiban; subjek I memakai have.",
+  "wrong": [
+   [
+    "I have get up at five every day.",
+    "Tanpa to kalimatnya salah: harus have to get up."
+   ],
+   [
+    "I must to get up at five every day.",
+    "Must tidak diikuti to: must get up, atau have to get up."
+   ],
+   [
+    "I am have to get up at five every day.",
+    "Have to tidak memakai be (am) di depannya."
+   ]
+  ],
+  "alt": [
+   "I must get up at five every day.",
+   "I need to get up at five every day."
+  ],
+  "orders": [
+   "Every day I have to get up at five."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kami harus bekerja pada hari Sabtu.",
+  "prompt": "We ___ (have to) work on Saturdays.",
+  "hint": "kewajiban, dua kata",
+  "ans": "We have to work on Saturdays.",
+  "why": "Subjek we memakai have to + V1 (work).",
+  "wrong": [
+   [
+    "We has to work on Saturdays.",
+    "Has to hanya untuk he / she / it; subjek we memakai have to."
+   ],
+   [
+    "We must to work on Saturdays.",
+    "Must tidak diikuti to: must work, atau have to work."
+   ],
+   [
+    "We are have to work on Saturdays.",
+    "Have to tidak memakai be (are) di depannya."
+   ]
+  ],
+  "alt": [
+   "We must work on Saturdays.",
+   "We need to work on Saturdays."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kamu harus menunjukkan paspormu di sini.",
+  "prompt": "You have to ___ (show) your passport here.",
+  "hint": "bentuk kata kerja setelah have to",
+  "ans": "You have to show your passport here.",
+  "why": "Setelah have to selalu V1: have to show.",
+  "wrong": [
+   [
+    "You have to shows your passport here.",
+    "Setelah have to kata kerja tetap V1: show, bukan shows."
+   ],
+   [
+    "You have to showing your passport here.",
+    "Setelah have to dipakai V1 (show), bukan bentuk -ing."
+   ],
+   [
+    "You have to showed your passport here.",
+    "Setelah have to dipakai V1 (show), bukan V2 (showed)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal2",
+  "promptId": "Dimas harus bekerja lembur malam ini.",
+  "prompt": "Dimas ___ (have to) work overtime tonight.",
+  "hint": "kewajiban; subjek tunggal",
+  "ans": "Dimas has to work overtime tonight.",
+  "why": "Subjek Dimas (tunggal) memakai has to + V1.",
+  "wrong": [
+   [
+    "Dimas have to work overtime tonight.",
+    "Dimas adalah orang ketiga tunggal, jadi has to, bukan have to."
+   ],
+   [
+    "Dimas must to work overtime tonight.",
+    "Must tidak diikuti to: must work, atau has to work."
+   ],
+   [
+    "Dimas has work overtime tonight.",
+    "Tanpa to kalimatnya salah: harus has to work."
+   ]
+  ],
+  "alt": [
+   "Dimas must work overtime tonight.",
+   "Dimas needs to work overtime tonight."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Ibu saya harus pergi ke dokter besok.",
+  "prompt": "My mother has to ___ (go) to the doctor tomorrow.",
+  "hint": "bentuk kata kerja setelah has to",
+  "ans": "My mother has to go to the doctor tomorrow.",
+  "why": "Setelah has to tetap V1: has to go. Yang berubah hanya have menjadi has.",
+  "wrong": [
+   [
+    "My mother has to goes to the doctor tomorrow.",
+    "Yang mendapat -s adalah has; kata kerja setelah has to tetap V1: go."
+   ],
+   [
+    "My mother has to going to the doctor tomorrow.",
+    "Setelah has to dipakai V1 (go), bukan bentuk -ing."
+   ],
+   [
+    "My mother has to went to the doctor tomorrow.",
+    "Setelah has to dipakai V1 (go), bukan V2 (went)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Tomorrow my mother has to go to the doctor."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Putri harus menjemput anak laki-lakinya jam tiga.",
+  "prompt": "Putri ___ (have to) pick up her son at three.",
+  "hint": "kewajiban; subjek tunggal",
+  "ans": "Putri has to pick up her son at three.",
+  "why": "Subjek Putri (tunggal) memakai has to + V1 (pick up).",
+  "wrong": [
+   [
+    "Putri have to pick up her son at three.",
+    "Putri adalah orang ketiga tunggal, jadi has to, bukan have to."
+   ],
+   [
+    "Putri is have to pick up her son at three.",
+    "Have to tidak memakai be (is); untuk Putri bentuknya has to."
+   ],
+   [
+    "Putri has to be pick up her son at three.",
+    "Setelah has to langsung kata kerjanya (pick up); be tidak diperlukan."
+   ]
+  ],
+  "alt": [
+   "Putri must pick up her son at three.",
+   "Putri needs to pick up her son at three."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Setiap pengunjung harus mengisi formulir ini.",
+  "prompt": "Every visitor ___ (have to) fill out this form.",
+  "hint": "every + tunggal",
+  "ans": "Every visitor has to fill out this form.",
+  "why": "Every visitor dihitung tunggal, jadi has to + V1.",
+  "wrong": [
+   [
+    "Every visitor have to fill out this form.",
+    "Every visitor dihitung tunggal, jadi has to, bukan have to."
+   ],
+   [
+    "Every visitor has fill out this form.",
+    "Tanpa to kalimatnya salah: harus has to fill out."
+   ],
+   [
+    "Every visitor must to fill out this form.",
+    "Must tidak diikuti to: must fill out, atau has to fill out."
+   ]
+  ],
+  "alt": [
+   "Every visitor must fill out this form.",
+   "Every visitor needs to fill out this form."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kamu tidak boleh merokok di dalam gedung ini.",
+  "prompt": "You ___ (must / not) smoke inside this building.",
+  "hint": "larangan",
+  "ans": "You mustn't smoke inside this building.",
+  "why": "Tidak boleh (larangan) = mustn't + V1.",
+  "wrong": [
+   [
+    "You don't have to smoke inside this building.",
+    "Don't have to berarti tidak perlu, bukan tidak boleh."
+   ],
+   [
+    "You don't must smoke inside this building.",
+    "Must tidak memakai don't; yang benar mustn't."
+   ],
+   [
+    "You mustn't to smoke inside this building.",
+    "Setelah mustn't langsung V1 (smoke), tanpa to."
+   ]
+  ],
+  "alt": [
+   "You can't smoke inside this building.",
+   "You may not smoke inside this building."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kita tidak boleh terlambat untuk rapat itu.",
+  "prompt": "We ___ (must / not) be late for the meeting.",
+  "hint": "larangan",
+  "ans": "We mustn't be late for the meeting.",
+  "why": "Tidak boleh = mustn't; late kata sifat, jadi mustn't be late.",
+  "wrong": [
+   [
+    "We don't have to be late for the meeting.",
+    "Don't have to berarti tidak perlu, bukan tidak boleh."
+   ],
+   [
+    "We don't must be late for the meeting.",
+    "Must tidak memakai don't; yang benar mustn't."
+   ],
+   [
+    "We haven't to be late for the meeting.",
+    "Bentuk haven't to tidak dipakai; larangan memakai mustn't."
+   ]
+  ],
+  "alt": [
+   "We can't be late for the meeting."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Anak-anak tidak boleh menyentuh kompor yang panas.",
+  "prompt": "Children mustn't ___ (touch) a hot stove.",
+  "hint": "bentuk kata kerja setelah mustn't",
+  "ans": "Children mustn't touch a hot stove.",
+  "why": "Setelah mustn't selalu V1: mustn't touch.",
+  "wrong": [
+   [
+    "Children mustn't to touch a hot stove.",
+    "Setelah mustn't langsung V1 (touch), tanpa to."
+   ],
+   [
+    "Children mustn't touching a hot stove.",
+    "Setelah mustn't dipakai V1 (touch), bukan bentuk -ing."
+   ],
+   [
+    "Children mustn't touches a hot stove.",
+    "Setelah mustn't kata kerja tetap V1: touch, bukan touches."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kamu tidak boleh memberi tahu siapa pun. Ini rahasia.",
+  "prompt": "You ___ (must / not) tell anyone. It is a secret.",
+  "hint": "larangan",
+  "ans": "You mustn't tell anyone. It is a secret.",
+  "why": "Rahasia tidak boleh dibocorkan: larangan memakai mustn't.",
+  "wrong": [
+   [
+    "You don't have to tell anyone. It is a secret.",
+    "Don't have to berarti tidak perlu; untuk rahasia maksudnya tidak boleh."
+   ],
+   [
+    "You not must tell anyone. It is a secret.",
+    "Not diletakkan setelah must, bukan sebelumnya: must not / mustn't."
+   ],
+   [
+    "You mustn't to tell anyone. It is a secret.",
+    "Setelah mustn't langsung V1 (tell), tanpa to."
+   ]
+  ],
+  "alt": [
+   "You can't tell anyone. It is a secret."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kamu tidak perlu membayar. Ini gratis.",
+  "prompt": "You ___ (not / have to) pay. It is free.",
+  "hint": "tidak perlu",
+  "ans": "You don't have to pay. It is free.",
+  "why": "Tidak perlu = don't have to. Gratis berarti tidak ada kewajiban membayar.",
+  "wrong": [
+   [
+    "You mustn't pay. It is free.",
+    "Mustn't berarti tidak boleh (dilarang), bukan tidak perlu."
+   ],
+   [
+    "You haven't to pay. It is free.",
+    "Negatif have to dibuat dengan don't: don't have to, bukan haven't to."
+   ],
+   [
+    "You don't must pay. It is free.",
+    "Must tidak memakai don't; tidak perlu = don't have to."
+   ]
+  ],
+  "alt": [
+   "You don't need to pay. It is free.",
+   "You needn't pay. It is free."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Besok hari libur, jadi saya tidak perlu bekerja.",
+  "prompt": "Tomorrow is a holiday, so I ___ (not / have to) work.",
+  "hint": "tidak perlu",
+  "ans": "Tomorrow is a holiday, so I don't have to work.",
+  "why": "Hari libur berarti tidak ada kewajiban bekerja: don't have to.",
+  "wrong": [
+   [
+    "Tomorrow is a holiday, so I mustn't work.",
+    "Mustn't berarti tidak boleh bekerja, bukan tidak perlu."
+   ],
+   [
+    "Tomorrow is a holiday, so I haven't to work.",
+    "Negatif have to dibuat dengan don't: don't have to, bukan haven't to."
+   ],
+   [
+    "Tomorrow is a holiday, so I am not have to work.",
+    "Have to tidak memakai be (am); negatifnya don't have to."
+   ]
+  ],
+  "alt": [
+   "Tomorrow is a holiday, so I don't need to work.",
+   "Tomorrow is a holiday, so I needn't work.",
+   "Tomorrow is a holiday, so I won't have to work.",
+   "Tomorrow is a holiday, so I won't need to work."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kita tidak perlu terburu-buru. Kita punya banyak waktu.",
+  "prompt": "We ___ (not / have to) hurry. We have plenty of time.",
+  "hint": "tidak perlu",
+  "ans": "We don't have to hurry. We have plenty of time.",
+  "why": "Banyak waktu berarti tidak perlu terburu-buru: don't have to.",
+  "wrong": [
+   [
+    "We mustn't hurry. We have plenty of time.",
+    "Mustn't berarti tidak boleh terburu-buru, bukan tidak perlu."
+   ],
+   [
+    "We doesn't have to hurry. We have plenty of time.",
+    "Doesn't hanya untuk he / she / it; subjek we memakai don't have to."
+   ],
+   [
+    "We don't have hurry. We have plenty of time.",
+    "Tanpa to kalimatnya salah: harus don't have to hurry."
+   ]
+  ],
+  "alt": [
+   "We don't need to hurry. We have plenty of time.",
+   "We needn't hurry. We have plenty of time."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Rina tidak perlu memasak malam ini.",
+  "prompt": "Rina ___ (not / have to) cook tonight.",
+  "hint": "tidak perlu; subjek tunggal",
+  "ans": "Rina doesn't have to cook tonight.",
+  "why": "Subjek Rina (tunggal): tidak perlu = doesn't have to.",
+  "wrong": [
+   [
+    "Rina don't have to cook tonight.",
+    "Rina adalah orang ketiga tunggal, jadi doesn't, bukan don't."
+   ],
+   [
+    "Rina hasn't to cook tonight.",
+    "Negatif has to dibuat dengan doesn't: doesn't have to, bukan hasn't to."
+   ],
+   [
+    "Rina mustn't cook tonight.",
+    "Mustn't berarti tidak boleh memasak, bukan tidak perlu."
+   ]
+  ],
+  "alt": [
+   "Rina doesn't need to cook tonight.",
+   "Rina needn't cook tonight.",
+   "Rina won't have to cook tonight.",
+   "Rina won't need to cook tonight."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Dia (lk) tidak perlu datang ke kantor pada hari Sabtu.",
+  "prompt": "He ___ (not / have to) come to the office on Saturdays.",
+  "hint": "tidak perlu; subjeknya he",
+  "ans": "He doesn't have to come to the office on Saturdays.",
+  "why": "Subjek he: doesn't have to. Setelah doesn't kembali ke have.",
+  "wrong": [
+   [
+    "He doesn't has to come to the office on Saturdays.",
+    "Setelah doesn't dipakai have, bukan has: doesn't have to."
+   ],
+   [
+    "He don't have to come to the office on Saturdays.",
+    "Subjek he memakai doesn't, bukan don't."
+   ],
+   [
+    "He isn't have to come to the office on Saturdays.",
+    "Have to tidak memakai be (is); negatifnya doesn't have to."
+   ]
+  ],
+  "alt": [
+   "He doesn't need to come to the office on Saturdays.",
+   "He needn't come to the office on Saturdays."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Bu Sari tidak perlu menunggu lama.",
+  "prompt": "Bu Sari doesn't ___ (have to) wait long.",
+  "hint": "setelah doesn't",
+  "ans": "Bu Sari doesn't have to wait long.",
+  "why": "Setelah doesn't dipakai bentuk dasar: doesn't have to wait.",
+  "wrong": [
+   [
+    "Bu Sari doesn't has to wait long.",
+    "Setelah doesn't dipakai have, bukan has: doesn't have to."
+   ],
+   [
+    "Bu Sari doesn't must wait long.",
+    "Must tidak bisa dipakai setelah doesn't; tidak perlu = doesn't have to."
+   ],
+   [
+    "Bu Sari doesn't have wait long.",
+    "Tanpa to kalimatnya salah: harus doesn't have to wait."
+   ]
+  ],
+  "alt": [
+   "Bu Sari doesn't need to wait long."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Kemarin saya harus bekerja sampai jam sembilan malam.",
+  "prompt": "Yesterday I ___ (must) work until nine p.m.",
+  "hint": "kewajiban di masa lampau",
+  "ans": "Yesterday I had to work until nine p.m.",
+  "why": "Must tidak punya bentuk lampau; kewajiban di masa lampau memakai had to.",
+  "wrong": [
+   [
+    "Yesterday I must work until nine p.m.",
+    "Yesterday menunjukkan masa lampau; must tidak bisa dipakai, gantinya had to."
+   ],
+   [
+    "Yesterday I musted work until nine p.m.",
+    "Bentuk musted tidak ada; lampau dari must / have to adalah had to."
+   ],
+   [
+    "Yesterday I have to work until nine p.m.",
+    "Yesterday menunjukkan masa lampau, jadi have to menjadi had to."
+   ]
+  ],
+  "alt": [
+   "Yesterday I needed to work until nine p.m."
+  ],
+  "orders": [
+   "I had to work until nine p.m. yesterday."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Tadi malam kami harus naik taksi pulang.",
+  "prompt": "Last night we ___ (have to) take a taxi home.",
+  "hint": "kewajiban di masa lampau",
+  "ans": "Last night we had to take a taxi home.",
+  "why": "Last night = masa lampau, jadi have to menjadi had to.",
+  "wrong": [
+   [
+    "Last night we have to take a taxi home.",
+    "Last night menunjukkan masa lampau, jadi have to menjadi had to."
+   ],
+   [
+    "Last night we must take a taxi home.",
+    "Must tidak dipakai untuk masa lampau; gantinya had to."
+   ],
+   [
+    "Last night we had take a taxi home.",
+    "Tanpa to kalimatnya salah: harus had to take."
+   ]
+  ],
+  "alt": [
+   "Last night we needed to take a taxi home."
+  ],
+  "orders": [
+   "We had to take a taxi home last night."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Dia (pr) harus menunggu satu jam di bank kemarin.",
+  "prompt": "She had to ___ (wait) an hour at the bank yesterday.",
+  "hint": "bentuk kata kerja setelah had to",
+  "ans": "She had to wait an hour at the bank yesterday.",
+  "why": "Setelah had to tetap V1: had to wait. Lampaunya sudah ditunjukkan oleh had.",
+  "wrong": [
+   [
+    "She had to waited an hour at the bank yesterday.",
+    "Lampaunya sudah ada di had; kata kerja setelah had to tetap V1: wait."
+   ],
+   [
+    "She had to waiting an hour at the bank yesterday.",
+    "Setelah had to dipakai V1 (wait), bukan bentuk -ing."
+   ],
+   [
+    "She had to waits an hour at the bank yesterday.",
+    "Setelah had to kata kerja tetap V1: wait, bukan waits."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Yesterday she had to wait an hour at the bank."
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Apakah kamu harus bekerja kemarin?",
+  "prompt": "___ (you / have to) work yesterday?",
+  "hint": "tanya, lampau",
+  "ans": "Did you have to work yesterday?",
+  "why": "Tanya lampau dari have to: Did + subjek + have to ...?",
+  "wrong": [
+   [
+    "Did you had to work yesterday?",
+    "Setelah did dipakai have, bukan had: Did you have to ...?"
+   ],
+   [
+    "Had you to work yesterday?",
+    "Have to bertanya dengan did, bukan dengan memindah had ke depan."
+   ],
+   [
+    "Do you have to work yesterday?",
+    "Yesterday menunjukkan masa lampau, jadi do menjadi did."
+   ]
+  ],
+  "alt": [
+   "Did you need to work yesterday?"
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Apakah saya harus membayar sekarang?",
+  "prompt": "___ (I / have to) pay now?",
+  "hint": "tanya dengan do",
+  "ans": "Do I have to pay now?",
+  "why": "Have to bertanya dengan do: Do I have to ...?",
+  "wrong": [
+   [
+    "Have I to pay now?",
+    "Have to bertanya dengan do, bukan dengan memindah have ke depan."
+   ],
+   [
+    "Do I must pay now?",
+    "Must tidak memakai do; pilih Do I have to ...? atau Must I ...?"
+   ],
+   [
+    "Am I have to pay now?",
+    "Have to tidak memakai be (am) untuk bertanya."
+   ]
+  ],
+  "alt": [
+   "Must I pay now?",
+   "Do I need to pay now?"
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Apakah dia (pr) harus bekerja pada hari Minggu?",
+  "prompt": "___ (she / have to) work on Sundays?",
+  "hint": "tanya dengan does",
+  "ans": "Does she have to work on Sundays?",
+  "why": "Subjek she: Does she have to ...? Setelah does kembali ke have.",
+  "wrong": [
+   [
+    "Does she has to work on Sundays?",
+    "Setelah does dipakai have, bukan has: Does she have to ...?"
+   ],
+   [
+    "Do she have to work on Sundays?",
+    "Subjek she memakai does, bukan do."
+   ],
+   [
+    "Has she to work on Sundays?",
+    "Have to bertanya dengan does, bukan dengan memindah has ke depan."
+   ]
+  ],
+  "alt": [
+   "Must she work on Sundays?",
+   "Does she need to work on Sundays?"
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Apakah kita harus memakai sepatu resmi?",
+  "prompt": "Do we ___ (have to) wear formal shoes?",
+  "hint": "setelah Do we",
+  "ans": "Do we have to wear formal shoes?",
+  "why": "Tanya dengan do + subjek + have to + V1.",
+  "wrong": [
+   [
+    "Do we must wear formal shoes?",
+    "Must tidak dipakai bersama do; pertanyaannya Do we have to ...?"
+   ],
+   [
+    "Do we has to wear formal shoes?",
+    "Setelah do dipakai have, bukan has; lagi pula subjeknya we."
+   ],
+   [
+    "Do we have wear formal shoes?",
+    "Tanpa to kalimatnya salah: harus have to wear."
+   ]
+  ],
+  "alt": [
+   "Do we need to wear formal shoes?"
+  ]
+ },
+ {
+  "set": "modal2",
+  "promptId": "Jam berapa kamu harus berangkat besok?",
+  "prompt": "What time ___ (you / have to) leave tomorrow?",
+  "hint": "kata tanya + do + subjek",
+  "ans": "What time do you have to leave tomorrow?",
+  "why": "Setelah kata tanya: do + subjek + have to + V1.",
+  "wrong": [
+   [
+    "What time you have to leave tomorrow?",
+    "Dalam kalimat tanya perlu do di depan subjek: What time do you have to ...?"
+   ],
+   [
+    "What time do you must leave tomorrow?",
+    "Must tidak dipakai bersama do; yang benar do you have to."
+   ],
+   [
+    "What time have you to leave tomorrow?",
+    "Have to bertanya dengan do, bukan dengan memindah have ke depan."
+   ]
+  ],
+  "alt": [
+   "What time must you leave tomorrow?",
+   "What time do you need to leave tomorrow?",
+   "What time will you have to leave tomorrow?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kamu sebaiknya beristirahat. Kamu kelihatan lelah.",
+  "prompt": "You ___ (should) rest. You look tired.",
+  "hint": "memberi saran",
+  "ans": "You should rest. You look tired.",
+  "why": "Saran (sebaiknya) = should + V1 (rest).",
+  "wrong": [
+   [
+    "You should to rest. You look tired.",
+    "Setelah should langsung V1 (rest), tanpa to."
+   ],
+   [
+    "You are should rest. You look tired.",
+    "Should tidak memakai be (are) di depannya."
+   ],
+   [
+    "You should be rest. You look tired.",
+    "Rest di sini kata kerja, jadi setelah should langsung rest, tanpa be."
+   ]
+  ],
+  "alt": [
+   "You ought to rest. You look tired.",
+   "You had better rest. You look tired."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Dia (lk) sebaiknya periksa ke dokter.",
+  "prompt": "He ___ (should) see a doctor.",
+  "hint": "memberi saran; subjeknya he",
+  "ans": "He should see a doctor.",
+  "why": "Should sama untuk semua subjek: he should + V1 (see).",
+  "wrong": [
+   [
+    "He shoulds see a doctor.",
+    "Should tidak pernah mendapat -s, walaupun subjeknya he."
+   ],
+   [
+    "He should to see a doctor.",
+    "Setelah should langsung V1 (see), tanpa to."
+   ],
+   [
+    "He is should see a doctor.",
+    "Should tidak memakai be (is) di depannya."
+   ]
+  ],
+  "alt": [
+   "He ought to see a doctor.",
+   "He had better see a doctor."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kamu sebaiknya minum lebih banyak air.",
+  "prompt": "You should ___ (drink) more water.",
+  "hint": "bentuk kata kerja setelah should",
+  "ans": "You should drink more water.",
+  "why": "Setelah should selalu V1: should drink.",
+  "wrong": [
+   [
+    "You should to drink more water.",
+    "Setelah should langsung V1 (drink), tanpa to."
+   ],
+   [
+    "You should drinking more water.",
+    "Setelah should dipakai V1 (drink), bukan bentuk -ing."
+   ],
+   [
+    "You should drank more water.",
+    "Setelah should dipakai V1 (drink), bukan V2 (drank)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal3",
+  "promptId": "Rina sebaiknya belajar lebih giat untuk ujiannya.",
+  "prompt": "Rina ___ (should / study) harder for her exam.",
+  "hint": "memberi saran",
+  "ans": "Rina should study harder for her exam.",
+  "why": "Should + V1: should study, walaupun subjeknya Rina.",
+  "wrong": [
+   [
+    "Rina should studies harder for her exam.",
+    "Setelah should kata kerja tetap V1: study, bukan studies."
+   ],
+   [
+    "Rina shoulds study harder for her exam.",
+    "Should tidak pernah mendapat -s, apa pun subjeknya."
+   ],
+   [
+    "Rina should to study harder for her exam.",
+    "Setelah should langsung V1 (study), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Rina ought to study harder for her exam.",
+   "Rina had better study harder for her exam."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Menurut saya, kamu sebaiknya menerima pekerjaan itu.",
+  "prompt": "I think you ___ (should) take the job.",
+  "hint": "memberi saran",
+  "ans": "I think you should take the job.",
+  "why": "I think you should + V1 adalah cara umum memberi saran.",
+  "wrong": [
+   [
+    "I think you should to take the job.",
+    "Setelah should langsung V1 (take), tanpa to."
+   ],
+   [
+    "I think you must to take the job.",
+    "Must tidak diikuti to; lagi pula must berarti harus, bukan sebaiknya."
+   ],
+   [
+    "I think you are should take the job.",
+    "Should tidak memakai be (are) di depannya."
+   ]
+  ],
+  "alt": [
+   "I think you ought to take the job.",
+   "I think you had better take the job."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kamu sebaiknya tidak makan terlalu banyak gula.",
+  "prompt": "You ___ (should / not) eat too much sugar.",
+  "hint": "saran negatif",
+  "ans": "You shouldn't eat too much sugar.",
+  "why": "Sebaiknya tidak = shouldn't + V1.",
+  "wrong": [
+   [
+    "You don't should eat too much sugar.",
+    "Should tidak memakai don't; yang benar shouldn't."
+   ],
+   [
+    "You shouldn't to eat too much sugar.",
+    "Setelah shouldn't langsung V1 (eat), tanpa to."
+   ],
+   [
+    "You aren't should eat too much sugar.",
+    "Should tidak memakai be (are); negatifnya langsung shouldn't."
+   ]
+  ],
+  "alt": [
+   "You had better not eat too much sugar.",
+   "You ought not to eat too much sugar."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Anak-anak sebaiknya tidak menonton TV sampai larut malam.",
+  "prompt": "Children ___ (should / not) watch TV late at night.",
+  "hint": "saran negatif",
+  "ans": "Children shouldn't watch TV late at night.",
+  "why": "Sebaiknya tidak = shouldn't + V1 (watch).",
+  "wrong": [
+   [
+    "Children don't should watch TV late at night.",
+    "Should tidak memakai don't; yang benar shouldn't."
+   ],
+   [
+    "Children shouldn't to watch TV late at night.",
+    "Setelah shouldn't langsung V1 (watch), tanpa to."
+   ],
+   [
+    "Children not should watch TV late at night.",
+    "Not diletakkan setelah should, bukan sebelumnya: should not / shouldn't."
+   ]
+  ],
+  "alt": [
+   "Children had better not watch TV late at night.",
+   "Children ought not to watch TV late at night."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Dia (pr) sebaiknya tidak menyetir saat mengantuk.",
+  "prompt": "She shouldn't ___ (drive) when she is sleepy.",
+  "hint": "bentuk kata kerja setelah shouldn't",
+  "ans": "She shouldn't drive when she is sleepy.",
+  "why": "Setelah shouldn't selalu V1: shouldn't drive.",
+  "wrong": [
+   [
+    "She shouldn't drives when she is sleepy.",
+    "Setelah shouldn't kata kerja tetap V1: drive, bukan drives."
+   ],
+   [
+    "She shouldn't to drive when she is sleepy.",
+    "Setelah shouldn't langsung V1 (drive), tanpa to."
+   ],
+   [
+    "She shouldn't driving when she is sleepy.",
+    "Setelah shouldn't dipakai V1 (drive), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kamu sebaiknya tidak terlambat untuk wawancara itu.",
+  "prompt": "You shouldn't ___ (be) late for the interview.",
+  "hint": "shouldn't + kata sifat",
+  "ans": "You shouldn't be late for the interview.",
+  "why": "Late adalah kata sifat, jadi setelah shouldn't perlu be: shouldn't be late.",
+  "wrong": [
+   [
+    "You shouldn't late for the interview.",
+    "Late adalah kata sifat; setelah shouldn't harus ada be: shouldn't be late."
+   ],
+   [
+    "You shouldn't to be late for the interview.",
+    "Setelah shouldn't langsung be, tanpa to."
+   ],
+   [
+    "You shouldn't being late for the interview.",
+    "Setelah shouldn't dipakai bentuk dasar be, bukan being."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal3",
+  "promptId": "Apakah sebaiknya saya menelepon dia (lk) sekarang?",
+  "prompt": "___ (I / should) call him now?",
+  "hint": "minta saran",
+  "ans": "Should I call him now?",
+  "why": "Minta saran: should pindah ke depan subjek, Should I + V1 ...?",
+  "wrong": [
+   [
+    "Do I should call him now?",
+    "Should tidak memakai do untuk bertanya; should sendiri yang pindah ke depan."
+   ],
+   [
+    "Am I should call him now?",
+    "Should tidak memakai be (am) untuk bertanya."
+   ],
+   [
+    "Should I to call him now?",
+    "Setelah should langsung V1 (call), tanpa to."
+   ]
+  ],
+  "alt": [
+   "Shall I call him now?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Apa yang sebaiknya saya pakai ke pesta itu?",
+  "prompt": "What ___ (I / should) wear to the party?",
+  "hint": "kata tanya + should + subjek",
+  "ans": "What should I wear to the party?",
+  "why": "Setelah kata tanya, should tetap di depan subjek: What should I ...?",
+  "wrong": [
+   [
+    "What I should wear to the party?",
+    "Dalam kalimat tanya, should harus di depan subjek: should I, bukan I should."
+   ],
+   [
+    "What do I should wear to the party?",
+    "Should tidak memakai do untuk bertanya: What should I wear?"
+   ],
+   [
+    "What should I to wear to the party?",
+    "Setelah should langsung V1 (wear), tanpa to."
+   ]
+  ],
+  "alt": [
+   "What shall I wear to the party?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Apakah sebaiknya kita menunggu Pak Joko?",
+  "prompt": "___ (we / should) wait for Pak Joko?",
+  "hint": "minta saran",
+  "ans": "Should we wait for Pak Joko?",
+  "why": "Minta saran: Should we + V1 ...?",
+  "wrong": [
+   [
+    "Do we should wait for Pak Joko?",
+    "Should tidak memakai do untuk bertanya; should sendiri yang pindah ke depan."
+   ],
+   [
+    "Should we to wait for Pak Joko?",
+    "Setelah should langsung V1 (wait), tanpa to."
+   ],
+   [
+    "Are we should wait for Pak Joko?",
+    "Should tidak memakai be (are) untuk bertanya."
+   ]
+  ],
+  "alt": [
+   "Shall we wait for Pak Joko?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Mungkin nanti sore hujan.",
+  "prompt": "It ___ (might) rain this afternoon.",
+  "hint": "kemungkinan",
+  "ans": "It might rain this afternoon.",
+  "why": "Kemungkinan = might + V1 (rain).",
+  "wrong": [
+   [
+    "It maybe rain this afternoon.",
+    "Maybe bukan kata bantu, jadi tidak bisa diletakkan di antara subjek dan V1; pakai might."
+   ],
+   [
+    "It might to rain this afternoon.",
+    "Setelah might langsung V1 (rain), tanpa to."
+   ],
+   [
+    "It mights rain this afternoon.",
+    "Might tidak pernah mendapat -s, apa pun subjeknya."
+   ]
+  ],
+  "alt": [
+   "It may rain this afternoon.",
+   "It could rain this afternoon."
+  ],
+  "orders": [
+   "This afternoon it might rain."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Saya mungkin pulang terlambat malam ini.",
+  "prompt": "I ___ (might) come home late tonight.",
+  "hint": "kemungkinan",
+  "ans": "I might come home late tonight.",
+  "why": "Kemungkinan = might + V1 (come).",
+  "wrong": [
+   [
+    "I maybe come home late tonight.",
+    "Maybe bukan kata bantu, jadi tidak bisa menggantikan might di depan kata kerja."
+   ],
+   [
+    "I might to come home late tonight.",
+    "Setelah might langsung V1 (come), tanpa to."
+   ],
+   [
+    "I am might come home late tonight.",
+    "Might tidak memakai be (am) di depannya."
+   ]
+  ],
+  "alt": [
+   "I may come home late tonight.",
+   "I could come home late tonight."
+  ],
+  "orders": [
+   "Tonight I might come home late."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Dia (pr) mungkin datang ke pesta besok.",
+  "prompt": "She might ___ (come) to the party tomorrow.",
+  "hint": "bentuk kata kerja setelah might",
+  "ans": "She might come to the party tomorrow.",
+  "why": "Setelah might selalu V1: might come, walaupun subjeknya she.",
+  "wrong": [
+   [
+    "She might comes to the party tomorrow.",
+    "Setelah might kata kerja tetap V1: come, bukan comes."
+   ],
+   [
+    "She might to come to the party tomorrow.",
+    "Setelah might langsung V1 (come), tanpa to."
+   ],
+   [
+    "She might coming to the party tomorrow.",
+    "Setelah might dipakai V1 (come), bukan bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "She might go to the party tomorrow."
+  ],
+  "orders": [
+   "Tomorrow she might come to the party."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kami mungkin pindah ke Bandung tahun depan.",
+  "prompt": "We ___ (might / move) to Bandung next year.",
+  "hint": "kemungkinan",
+  "ans": "We might move to Bandung next year.",
+  "why": "Might + V1: might move.",
+  "wrong": [
+   [
+    "We might to move to Bandung next year.",
+    "Setelah might langsung V1 (move), tanpa to."
+   ],
+   [
+    "We might moves to Bandung next year.",
+    "Setelah might kata kerja tetap V1: move, bukan moves."
+   ],
+   [
+    "We might be move to Bandung next year.",
+    "Move adalah kata kerja, jadi setelah might langsung move, tanpa be."
+   ]
+  ],
+  "alt": [
+   "We may move to Bandung next year.",
+   "We could move to Bandung next year."
+  ],
+  "orders": [
+   "Next year we might move to Bandung."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Saya mungkin tidak datang ke rapat besok.",
+  "prompt": "I ___ (might / not) come to the meeting tomorrow.",
+  "hint": "mungkin tidak",
+  "ans": "I might not come to the meeting tomorrow.",
+  "why": "Mungkin tidak = might not + V1.",
+  "wrong": [
+   [
+    "I don't might come to the meeting tomorrow.",
+    "Might tidak memakai don't; yang benar might not."
+   ],
+   [
+    "I might not to come to the meeting tomorrow.",
+    "Setelah might not langsung V1 (come), tanpa to."
+   ],
+   [
+    "I maybe not come to the meeting tomorrow.",
+    "Maybe bukan kata bantu; di depan kata kerja pakai might not."
+   ]
+  ],
+  "alt": [
+   "I may not come to the meeting tomorrow."
+  ],
+  "orders": [
+   "Tomorrow I might not come to the meeting."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Dia (lk) mungkin tidak tahu alamat kita.",
+  "prompt": "He ___ (might / not) know our address.",
+  "hint": "mungkin tidak",
+  "ans": "He might not know our address.",
+  "why": "Mungkin tidak = might not + V1 (know).",
+  "wrong": [
+   [
+    "He doesn't might know our address.",
+    "Might tidak memakai doesn't; yang benar might not."
+   ],
+   [
+    "He might not to know our address.",
+    "Setelah might not langsung V1 (know), tanpa to."
+   ],
+   [
+    "He mights not know our address.",
+    "Might tidak pernah mendapat -s, walaupun subjeknya he."
+   ]
+  ],
+  "alt": [
+   "He may not know our address."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Jalanan macet. Dia (lk) mungkin terlambat.",
+  "prompt": "The traffic is bad. He ___ (might / be) late.",
+  "hint": "mungkin + kata sifat",
+  "ans": "The traffic is bad. He might be late.",
+  "why": "Late adalah kata sifat, jadi might + be + late.",
+  "wrong": [
+   [
+    "The traffic is bad. He maybe late.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar might be."
+   ],
+   [
+    "The traffic is bad. He might late.",
+    "Late adalah kata sifat; setelah might harus ada be."
+   ],
+   [
+    "The traffic is bad. He might to be late.",
+    "Setelah might langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "The traffic is bad. He may be late.",
+   "The traffic is bad. He could be late."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kunci-kunci itu mungkin ada di dalam tasmu.",
+  "prompt": "The keys ___ (may / be) in your bag.",
+  "hint": "mungkin ada di ...",
+  "ans": "The keys may be in your bag.",
+  "why": "May be (dua kata) = mungkin ada / mungkin berada.",
+  "wrong": [
+   [
+    "The keys maybe in your bag.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar may be (dua kata)."
+   ],
+   [
+    "The keys may in your bag.",
+    "Setelah may perlu be sebelum keterangan tempat: may be in your bag."
+   ],
+   [
+    "The keys may to be in your bag.",
+    "Setelah may langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "The keys might be in your bag.",
+   "The keys could be in your bag."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Dia (pr) mungkin sibuk sekarang.",
+  "prompt": "She ___ (might / be) busy right now.",
+  "hint": "mungkin + kata sifat",
+  "ans": "She might be busy right now.",
+  "why": "Busy adalah kata sifat, jadi might + be + busy.",
+  "wrong": [
+   [
+    "She maybe busy right now.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar might be."
+   ],
+   [
+    "She might is busy right now.",
+    "Setelah might dipakai bentuk dasar be, bukan is."
+   ],
+   [
+    "She mights be busy right now.",
+    "Might tidak pernah mendapat -s, walaupun subjeknya she."
+   ]
+  ],
+  "alt": [
+   "She may be busy right now.",
+   "She could be busy right now."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Toko itu mungkin tutup hari ini.",
+  "prompt": "The shop ___ (may / be) closed today.",
+  "hint": "mungkin + kata sifat",
+  "ans": "The shop may be closed today.",
+  "why": "Closed di sini kata sifat (keadaan tutup), jadi may + be + closed.",
+  "wrong": [
+   [
+    "The shop maybe closed today.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar may be (dua kata)."
+   ],
+   [
+    "The shop may closed today.",
+    "Closed di sini kata sifat; setelah may harus ada be."
+   ],
+   [
+    "The shop is may closed today.",
+    "May tidak memakai be (is) di depannya."
+   ]
+  ],
+  "alt": [
+   "The shop might be closed today.",
+   "The shop could be closed today."
+  ],
+  "orders": [
+   "Today the shop may be closed."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Ini mungkin benar, tapi saya tidak yakin.",
+  "prompt": "This might ___ (be) true, but I am not sure.",
+  "hint": "might + kata sifat",
+  "ans": "This might be true, but I am not sure.",
+  "why": "True adalah kata sifat, jadi setelah might perlu be: might be true.",
+  "wrong": [
+   [
+    "This might true, but I am not sure.",
+    "True adalah kata sifat; setelah might harus ada be: might be true."
+   ],
+   [
+    "This might is true, but I am not sure.",
+    "Setelah might dipakai bentuk dasar be, bukan is."
+   ],
+   [
+    "This might to be true, but I am not sure.",
+    "Setelah might langsung be, tanpa to."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal3",
+  "promptId": "Harga tiket mungkin naik bulan depan.",
+  "prompt": "Ticket prices ___ (may) go up next month.",
+  "hint": "kemungkinan",
+  "ans": "Ticket prices may go up next month.",
+  "why": "Kemungkinan = may + V1 (go up).",
+  "wrong": [
+   [
+    "Ticket prices maybe go up next month.",
+    "Maybe bukan kata bantu, jadi tidak bisa menggantikan may di depan kata kerja."
+   ],
+   [
+    "Ticket prices may to go up next month.",
+    "Setelah may langsung V1 (go up), tanpa to."
+   ],
+   [
+    "Ticket prices mays go up next month.",
+    "May tidak pernah mendapat -s, apa pun subjeknya."
+   ]
+  ],
+  "alt": [
+   "Ticket prices might go up next month.",
+   "Ticket prices could go up next month."
+  ],
+  "orders": [
+   "Next month ticket prices may go up."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Rapatnya mungkin selesai lebih awal hari ini.",
+  "prompt": "The meeting may ___ (finish) early today.",
+  "hint": "bentuk kata kerja setelah may",
+  "ans": "The meeting may finish early today.",
+  "why": "Setelah may selalu V1: may finish.",
+  "wrong": [
+   [
+    "The meeting may finishes early today.",
+    "Setelah may kata kerja tetap V1: finish, bukan finishes."
+   ],
+   [
+    "The meeting may to finish early today.",
+    "Setelah may langsung V1 (finish), tanpa to."
+   ],
+   [
+    "The meeting may finished early today.",
+    "Setelah may dipakai V1 (finish), bukan bentuk -ed."
+   ]
+  ],
+  "alt": [
+   "The meeting may end early today."
+  ],
+  "orders": [
+   "Today the meeting may finish early."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Bolehkah saya masuk, Pak?",
+  "prompt": "___ (may / I) come in, sir?",
+  "hint": "minta izin dengan sopan",
+  "ans": "May I come in, sir?",
+  "why": "May I + V1 ...? adalah cara sopan untuk minta izin.",
+  "wrong": [
+   [
+    "Do I may come in, sir?",
+    "May tidak memakai do untuk bertanya; may sendiri yang pindah ke depan."
+   ],
+   [
+    "May I to come in, sir?",
+    "Setelah may langsung V1 (come), tanpa to."
+   ],
+   [
+    "Am I may come in, sir?",
+    "May tidak memakai be (am) untuk bertanya."
+   ]
+  ],
+  "alt": [
+   "Can I come in, sir?",
+   "Could I come in, sir?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Bolehkah saya mengajukan satu pertanyaan?",
+  "prompt": "May I ___ (ask) a question?",
+  "hint": "bentuk kata kerja setelah May I",
+  "ans": "May I ask a question?",
+  "why": "Setelah May I selalu V1: ask.",
+  "wrong": [
+   [
+    "May I to ask a question?",
+    "Setelah May I langsung V1 (ask), tanpa to."
+   ],
+   [
+    "May I asking a question?",
+    "Setelah may dipakai V1 (ask), bukan bentuk -ing."
+   ],
+   [
+    "May I asks a question?",
+    "Kata kerja setelah may tetap V1: ask, tanpa -s."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal3",
+  "promptId": "Bolehkah saya melihat tiket Anda?",
+  "prompt": "___ (may / I) see your ticket, please?",
+  "hint": "minta izin dengan sopan",
+  "ans": "May I see your ticket, please?",
+  "why": "May I + V1 (see) ...? untuk minta izin dengan sopan.",
+  "wrong": [
+   [
+    "May I to see your ticket, please?",
+    "Setelah may langsung V1 (see), tanpa to."
+   ],
+   [
+    "Do I may see your ticket, please?",
+    "May tidak memakai do untuk bertanya; may sendiri yang pindah ke depan."
+   ],
+   [
+    "May me see your ticket, please?",
+    "Subjek kalimat harus I, bukan me: May I ...?"
+   ]
+  ],
+  "alt": [
+   "Can I see your ticket, please?",
+   "Could I see your ticket, please?"
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Kamu sebaiknya minta maaf kepada Rina.",
+  "prompt": "You should ___ (apologize) to Rina.",
+  "hint": "bentuk kata kerja setelah should",
+  "ans": "You should apologize to Rina.",
+  "why": "Setelah should selalu V1: should apologize.",
+  "wrong": [
+   [
+    "You should to apologize to Rina.",
+    "Setelah should langsung V1 (apologize), tanpa to."
+   ],
+   [
+    "You should apologizing to Rina.",
+    "Setelah should dipakai V1 (apologize), bukan bentuk -ing."
+   ],
+   [
+    "You should apologized to Rina.",
+    "Setelah should dipakai V1 (apologize), bukan bentuk -ed."
+   ]
+  ],
+  "alt": [
+   "You should apologise to Rina.",
+   "You should say sorry to Rina."
+  ]
+ },
+ {
+  "set": "modal3",
+  "promptId": "Pak Joko sebaiknya berhenti merokok.",
+  "prompt": "Pak Joko ___ (should) stop smoking.",
+  "hint": "memberi saran",
+  "ans": "Pak Joko should stop smoking.",
+  "why": "Saran = should + V1 (stop), untuk semua subjek.",
+  "wrong": [
+   [
+    "Pak Joko shoulds stop smoking.",
+    "Should tidak pernah mendapat -s, walaupun subjeknya Pak Joko."
+   ],
+   [
+    "Pak Joko should be stop smoking.",
+    "Stop adalah kata kerja, jadi setelah should langsung stop, tanpa be."
+   ],
+   [
+    "Pak Joko does should stop smoking.",
+    "Should tidak memakai does; langsung should + V1."
+   ]
+  ],
+  "alt": [
+   "Pak Joko ought to stop smoking.",
+   "Pak Joko had better stop smoking."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Dia (lk) sudah bekerja seharian. Dia pasti lelah.",
+  "prompt": "He has been working all day. He ___ (must / be) tired.",
+  "hint": "menebak: yakin sekali",
+  "ans": "He has been working all day. He must be tired.",
+  "why": "Bekerja seharian membuat kita yakin dia lelah: must be (pasti).",
+  "wrong": [
+   [
+    "He has been working all day. He must tired.",
+    "Tired adalah kata sifat; setelah must harus ada be."
+   ],
+   [
+    "He has been working all day. He can't be tired.",
+    "Can't be berarti tidak mungkin lelah, padahal dia bekerja seharian."
+   ],
+   [
+    "He has been working all day. He must to be tired.",
+    "Setelah must langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "He has been working all day. He has to be tired."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Semua lampunya mati. Mereka pasti sedang keluar.",
+  "prompt": "All the lights are off. They ___ (must / be) out.",
+  "hint": "menebak: yakin sekali",
+  "ans": "All the lights are off. They must be out.",
+  "why": "Lampu mati semua membuat kita yakin mereka tidak di rumah: must be out.",
+  "wrong": [
+   [
+    "All the lights are off. They must out.",
+    "Out di sini keterangan keadaan; setelah must harus ada be."
+   ],
+   [
+    "All the lights are off. They can't be out.",
+    "Can't be berarti tidak mungkin keluar, padahal semua lampunya mati."
+   ],
+   [
+    "All the lights are off. They are must out.",
+    "Must tidak memakai be (are) di depannya; urutannya must be."
+   ]
+  ],
+  "alt": [
+   "All the lights are off. They have to be out."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Kamu belum makan sejak pagi. Kamu pasti lapar.",
+  "prompt": "You haven't eaten since morning. You ___ (must / be) hungry.",
+  "hint": "menebak: yakin sekali",
+  "ans": "You haven't eaten since morning. You must be hungry.",
+  "why": "Belum makan sejak pagi membuat kita yakin: must be hungry (pasti lapar).",
+  "wrong": [
+   [
+    "You haven't eaten since morning. You must hungry.",
+    "Hungry adalah kata sifat; setelah must harus ada be."
+   ],
+   [
+    "You haven't eaten since morning. You are must be hungry.",
+    "Must tidak memakai be (are) di depannya; cukup must be."
+   ],
+   [
+    "You haven't eaten since morning. You can't be hungry.",
+    "Can't be berarti tidak mungkin lapar, padahal belum makan sejak pagi."
+   ]
+  ],
+  "alt": [
+   "You haven't eaten since morning. You have to be hungry."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Dia (pr) tinggal di Paris selama sepuluh tahun. Bahasa Prancisnya pasti bagus.",
+  "prompt": "She lived in Paris for ten years. Her French ___ (must / be) good.",
+  "hint": "menebak: yakin sekali",
+  "ans": "She lived in Paris for ten years. Her French must be good.",
+  "why": "Sepuluh tahun di Paris membuat kita yakin: must be good (pasti bagus).",
+  "wrong": [
+   [
+    "She lived in Paris for ten years. Her French must good.",
+    "Good adalah kata sifat; setelah must harus ada be."
+   ],
+   [
+    "She lived in Paris for ten years. Her French can't be good.",
+    "Can't be berarti tidak mungkin bagus, padahal dia sepuluh tahun di Paris."
+   ],
+   [
+    "She lived in Paris for ten years. Her French must to be good.",
+    "Setelah must langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "She lived in Paris for ten years. Her French has to be good."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Dia (lk) baru saja makan siang. Tidak mungkin dia lapar.",
+  "prompt": "He has just had lunch. He ___ (can / not / be) hungry.",
+  "hint": "menebak: tidak mungkin",
+  "ans": "He has just had lunch. He can't be hungry.",
+  "why": "Baru saja makan, jadi kita yakin itu tidak mungkin: can't be hungry.",
+  "wrong": [
+   [
+    "He has just had lunch. He must be hungry.",
+    "Must be berarti pasti lapar, padahal dia baru saja makan siang."
+   ],
+   [
+    "He has just had lunch. He can't hungry.",
+    "Hungry adalah kata sifat; setelah can't harus ada be."
+   ],
+   [
+    "He has just had lunch. He doesn't can be hungry.",
+    "Can tidak memakai doesn't; negatifnya can't be."
+   ]
+  ],
+  "alt": [
+   "He has just had lunch. He couldn't be hungry."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Jam tangan ini murah sekali. Tidak mungkin ini asli.",
+  "prompt": "This watch is so cheap. It ___ (can / not / be) real.",
+  "hint": "menebak: tidak mungkin",
+  "ans": "This watch is so cheap. It can't be real.",
+  "why": "Harganya terlalu murah, jadi kita yakin itu tidak mungkin: can't be real.",
+  "wrong": [
+   [
+    "This watch is so cheap. It must be real.",
+    "Must be berarti pasti asli, padahal harganya murah sekali."
+   ],
+   [
+    "This watch is so cheap. It can't real.",
+    "Real adalah kata sifat; setelah can't harus ada be."
+   ],
+   [
+    "This watch is so cheap. It isn't can be real.",
+    "Can tidak memakai be (is) di depannya; negatifnya can't be."
+   ]
+  ],
+  "alt": [
+   "This watch is so cheap. It couldn't be real."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Itu tidak mungkin Rina. Dia sedang di Surabaya minggu ini.",
+  "prompt": "That ___ (can / not / be) Rina. She is in Surabaya this week.",
+  "hint": "menebak: tidak mungkin",
+  "ans": "That can't be Rina. She is in Surabaya this week.",
+  "why": "Rina sedang di Surabaya, jadi kita yakin itu bukan dia: can't be.",
+  "wrong": [
+   [
+    "That must be Rina. She is in Surabaya this week.",
+    "Must be berarti pasti Rina, padahal Rina sedang di Surabaya."
+   ],
+   [
+    "That can't Rina. She is in Surabaya this week.",
+    "Sebelum nama (Rina) harus ada be: can't be Rina."
+   ],
+   [
+    "That doesn't can be Rina. She is in Surabaya this week.",
+    "Can tidak memakai doesn't; negatifnya can't be."
+   ]
+  ],
+  "alt": [
+   "That couldn't be Rina. She is in Surabaya this week."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Kamu tidur sepuluh jam. Tidak mungkin kamu mengantuk!",
+  "prompt": "You slept for ten hours. You ___ (can / not / be) sleepy!",
+  "hint": "menebak: tidak mungkin",
+  "ans": "You slept for ten hours. You can't be sleepy!",
+  "why": "Sudah tidur sepuluh jam, jadi tidak mungkin mengantuk: can't be sleepy.",
+  "wrong": [
+   [
+    "You slept for ten hours. You must be sleepy!",
+    "Must be berarti pasti mengantuk, padahal sudah tidur sepuluh jam."
+   ],
+   [
+    "You slept for ten hours. You can't sleepy!",
+    "Sleepy adalah kata sifat; setelah can't harus ada be."
+   ],
+   [
+    "You slept for ten hours. You can't to be sleepy!",
+    "Setelah can't langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "You slept for ten hours. You couldn't be sleepy!"
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Saya tidak tahu di mana Andi. Mungkin dia di kantin.",
+  "prompt": "I don't know where Andi is. He ___ (might / be) in the cafeteria.",
+  "hint": "menebak: tidak yakin",
+  "ans": "I don't know where Andi is. He might be in the cafeteria.",
+  "why": "Pembicara tidak tahu pasti, jadi hanya kemungkinan: might be.",
+  "wrong": [
+   [
+    "I don't know where Andi is. He maybe in the cafeteria.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar might be."
+   ],
+   [
+    "I don't know where Andi is. He might in the cafeteria.",
+    "Setelah might perlu be sebelum keterangan tempat: might be in the cafeteria."
+   ],
+   [
+    "I don't know where Andi is. He might to be in the cafeteria.",
+    "Setelah might langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "I don't know where Andi is. He may be in the cafeteria.",
+   "I don't know where Andi is. He could be in the cafeteria."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Bawalah payung. Nanti mungkin hujan.",
+  "prompt": "Take an umbrella. It ___ (might) rain later.",
+  "hint": "kemungkinan",
+  "ans": "Take an umbrella. It might rain later.",
+  "why": "Belum pasti hujan, hanya kemungkinan: might + V1 (rain).",
+  "wrong": [
+   [
+    "Take an umbrella. It maybe rain later.",
+    "Maybe bukan kata bantu, jadi tidak bisa diletakkan di antara subjek dan V1; pakai might."
+   ],
+   [
+    "Take an umbrella. It might to rain later.",
+    "Setelah might langsung V1 (rain), tanpa to."
+   ],
+   [
+    "Take an umbrella. It mights rain later.",
+    "Might tidak pernah mendapat -s, apa pun subjeknya."
+   ]
+  ],
+  "alt": [
+   "Take an umbrella. It may rain later.",
+   "Take an umbrella. It could rain later."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Jangan sentuh kabel itu. Mungkin berbahaya.",
+  "prompt": "Don't touch that wire. It ___ (might / be) dangerous.",
+  "hint": "menebak: tidak yakin",
+  "ans": "Don't touch that wire. It might be dangerous.",
+  "why": "Belum pasti, tapi ada kemungkinan berbahaya: might be dangerous.",
+  "wrong": [
+   [
+    "Don't touch that wire. It maybe dangerous.",
+    "Maybe (satu kata) bukan kata kerja; kalimatnya jadi tanpa kata kerja. Yang benar might be."
+   ],
+   [
+    "Don't touch that wire. It might dangerous.",
+    "Dangerous adalah kata sifat; setelah might harus ada be."
+   ],
+   [
+    "Don't touch that wire. It can't be dangerous.",
+    "Can't be berarti tidak mungkin berbahaya; itu bertentangan dengan peringatannya."
+   ]
+  ],
+  "alt": [
+   "Don't touch that wire. It may be dangerous.",
+   "Don't touch that wire. It could be dangerous.",
+   "Don't touch that wire. It can be dangerous."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Tanya saja Sari. Dia mungkin tahu jawabannya.",
+  "prompt": "Ask Sari. She ___ (might) know the answer.",
+  "hint": "kemungkinan",
+  "ans": "Ask Sari. She might know the answer.",
+  "why": "Belum pasti Sari tahu, hanya kemungkinan: might + V1 (know).",
+  "wrong": [
+   [
+    "Ask Sari. She maybe know the answer.",
+    "Maybe bukan kata bantu, jadi tidak bisa menggantikan might di depan kata kerja."
+   ],
+   [
+    "Ask Sari. She might to know the answer.",
+    "Setelah might langsung V1 (know), tanpa to."
+   ],
+   [
+    "Ask Sari. She might be know the answer.",
+    "Know adalah kata kerja, jadi setelah might langsung know, tanpa be."
+   ]
+  ],
+  "alt": [
+   "Ask Sari. She may know the answer.",
+   "Ask Sari. She could know the answer."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Saya ingin memesan meja untuk dua orang.",
+  "prompt": "I would like ___ (book) a table for two.",
+  "hint": "would like + kata kerja",
+  "ans": "I would like to book a table for two.",
+  "why": "Would like diikuti to + V1: would like to book.",
+  "wrong": [
+   [
+    "I would like book a table for two.",
+    "Setelah would like, kata kerja memakai to: would like to book."
+   ],
+   [
+    "I would like booking a table for two.",
+    "Would like diikuti to + V1, bukan bentuk -ing."
+   ],
+   [
+    "I would like booked a table for two.",
+    "Would like diikuti to + V1, bukan bentuk -ed."
+   ]
+  ],
+  "alt": [
+   "I would like to reserve a table for two."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Anda ingin teh atau kopi?",
+  "prompt": "___ (you / would like) tea or coffee?",
+  "hint": "menawarkan dengan sopan",
+  "ans": "Would you like tea or coffee?",
+  "why": "Menawarkan dengan sopan: Would you like ...?",
+  "wrong": [
+   [
+    "Do you would like tea or coffee?",
+    "Would tidak memakai do untuk bertanya; would sendiri yang pindah ke depan."
+   ],
+   [
+    "Would you liked tea or coffee?",
+    "Setelah would dipakai V1: like, bukan liked."
+   ],
+   [
+    "Are you like tea or coffee?",
+    "Like adalah kata kerja; pertanyaannya tidak memakai be (are)."
+   ]
+  ],
+  "alt": [
+   "Do you want tea or coffee?"
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Kami ingin berbicara dengan manajernya.",
+  "prompt": "We would like ___ (speak) to the manager.",
+  "hint": "would like + kata kerja",
+  "ans": "We would like to speak to the manager.",
+  "why": "Would like diikuti to + V1: would like to speak.",
+  "wrong": [
+   [
+    "We would like speak to the manager.",
+    "Setelah would like, kata kerja memakai to: would like to speak."
+   ],
+   [
+    "We would like speaking to the manager.",
+    "Would like diikuti to + V1, bukan bentuk -ing."
+   ],
+   [
+    "We would like to speaking to the manager.",
+    "Setelah to dipakai V1 (speak), bukan bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "We would like to talk to the manager."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Dia (pr) ingin segelas air putih.",
+  "prompt": "She ___ (would like) a glass of water.",
+  "hint": "ingin (sopan) + kata benda",
+  "ans": "She would like a glass of water.",
+  "why": "Would like + kata benda (a glass of water) = ingin, lebih sopan daripada want.",
+  "wrong": [
+   [
+    "She would likes a glass of water.",
+    "Setelah would dipakai V1: like, tanpa -s, walaupun subjeknya she."
+   ],
+   [
+    "She woulds like a glass of water.",
+    "Would tidak pernah mendapat -s, apa pun subjeknya."
+   ],
+   [
+    "She would like to a glass of water.",
+    "A glass of water adalah kata benda, jadi tidak perlu to setelah would like."
+   ]
+  ],
+  "alt": [
+   "She wants a glass of water."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Dia (lk) bisa berbicara tiga bahasa dengan lancar.",
+  "prompt": "He ___ (can) speak three languages fluently.",
+  "hint": "kemampuan",
+  "ans": "He can speak three languages fluently.",
+  "why": "Kemampuan = can + V1 (speak), untuk semua subjek.",
+  "wrong": [
+   [
+    "He cans speak three languages fluently.",
+    "Can tidak pernah mendapat -s, walaupun subjeknya he."
+   ],
+   [
+    "He can to speak three languages fluently.",
+    "Setelah can langsung V1 (speak), tanpa to."
+   ],
+   [
+    "He mustn't speak three languages fluently.",
+    "Mustn't berarti tidak boleh; maksud kalimatnya dia bisa (mampu)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal4",
+  "promptId": "Musiknya terlalu keras, jadi saya tidak bisa mendengarmu.",
+  "prompt": "The music was too loud, so I ___ (can / not) hear you.",
+  "hint": "tidak bisa, lampau",
+  "ans": "The music was too loud, so I couldn't hear you.",
+  "why": "Was menunjukkan masa lampau, jadi tidak bisa = couldn't.",
+  "wrong": [
+   [
+    "The music was too loud, so I can't hear you.",
+    "Kalimat pertama lampau (was), jadi can't harus menjadi couldn't."
+   ],
+   [
+    "The music was too loud, so I mustn't hear you.",
+    "Mustn't berarti tidak boleh; maksudnya tidak bisa (tidak mampu) mendengar."
+   ],
+   [
+    "The music was too loud, so I didn't can hear you.",
+    "Can tidak memakai didn't; lampau negatifnya couldn't."
+   ]
+  ],
+  "alt": [
+   "The music was too loud, so I wasn't able to hear you."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Kamu boleh pulang lebih awal hari ini kalau pekerjaanmu selesai.",
+  "prompt": "You ___ (can) go home early today if your work is done.",
+  "hint": "memberi izin",
+  "ans": "You can go home early today if your work is done.",
+  "why": "Memberi izin (boleh) = can + V1.",
+  "wrong": [
+   [
+    "You can to go home early today if your work is done.",
+    "Setelah can langsung V1 (go), tanpa to."
+   ],
+   [
+    "You mustn't go home early today if your work is done.",
+    "Mustn't berarti tidak boleh, kebalikan dari maksud kalimat."
+   ],
+   [
+    "You are can go home early today if your work is done.",
+    "Can tidak memakai be (are) di depannya."
+   ]
+  ],
+  "alt": [
+   "You may go home early today if your work is done."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Ini rumah sakit. Kamu tidak boleh berisik di sini.",
+  "prompt": "This is a hospital. You ___ (must / not) be noisy here.",
+  "hint": "larangan",
+  "ans": "This is a hospital. You mustn't be noisy here.",
+  "why": "Di rumah sakit berisik itu dilarang: tidak boleh = mustn't.",
+  "wrong": [
+   [
+    "This is a hospital. You don't have to be noisy here.",
+    "Don't have to berarti tidak perlu, bukan tidak boleh."
+   ],
+   [
+    "This is a hospital. You don't must be noisy here.",
+    "Must tidak memakai don't; yang benar mustn't."
+   ],
+   [
+    "This is a hospital. You mustn't to be noisy here.",
+    "Setelah mustn't langsung be, tanpa to."
+   ]
+  ],
+  "alt": [
+   "This is a hospital. You can't be noisy here.",
+   "This is a hospital. You may not be noisy here."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Besok hari Minggu, jadi kamu tidak perlu bangun pagi.",
+  "prompt": "Tomorrow is Sunday, so you ___ (not / have to) get up early.",
+  "hint": "tidak perlu",
+  "ans": "Tomorrow is Sunday, so you don't have to get up early.",
+  "why": "Hari Minggu tidak ada kewajiban bangun pagi: tidak perlu = don't have to.",
+  "wrong": [
+   [
+    "Tomorrow is Sunday, so you mustn't get up early.",
+    "Mustn't berarti tidak boleh bangun pagi, bukan tidak perlu."
+   ],
+   [
+    "Tomorrow is Sunday, so you haven't to get up early.",
+    "Negatif have to dibuat dengan don't: don't have to, bukan haven't to."
+   ],
+   [
+    "Tomorrow is Sunday, so you don't must get up early.",
+    "Must tidak memakai don't; tidak perlu = don't have to."
+   ]
+  ],
+  "alt": [
+   "Tomorrow is Sunday, so you don't need to get up early.",
+   "Tomorrow is Sunday, so you needn't get up early.",
+   "Tomorrow is Sunday, so you won't have to get up early.",
+   "Tomorrow is Sunday, so you won't need to get up early."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Rina tinggal di dekat sini, jadi dia tidak perlu naik bus.",
+  "prompt": "Rina lives nearby, so she ___ (not / have to) take the bus.",
+  "hint": "tidak perlu; subjeknya she",
+  "ans": "Rina lives nearby, so she doesn't have to take the bus.",
+  "why": "Tinggal dekat berarti tidak ada keharusan naik bus: doesn't have to.",
+  "wrong": [
+   [
+    "Rina lives nearby, so she mustn't take the bus.",
+    "Mustn't berarti tidak boleh naik bus, bukan tidak perlu."
+   ],
+   [
+    "Rina lives nearby, so she don't have to take the bus.",
+    "Subjek she memakai doesn't, bukan don't."
+   ],
+   [
+    "Rina lives nearby, so she hasn't to take the bus.",
+    "Negatif has to dibuat dengan doesn't: doesn't have to, bukan hasn't to."
+   ]
+  ],
+  "alt": [
+   "Rina lives nearby, so she doesn't need to take the bus.",
+   "Rina lives nearby, so she needn't take the bus."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Paspormu habis bulan depan. Kamu harus segera memperpanjangnya.",
+  "prompt": "Your passport expires next month. You ___ (must) renew it soon.",
+  "hint": "kewajiban",
+  "ans": "Your passport expires next month. You must renew it soon.",
+  "why": "Paspor hampir habis, jadi ada keharusan: must + V1 (renew).",
+  "wrong": [
+   [
+    "Your passport expires next month. You must to renew it soon.",
+    "Setelah must langsung V1 (renew), tanpa to."
+   ],
+   [
+    "Your passport expires next month. You don't have to renew it soon.",
+    "Don't have to berarti tidak perlu, kebalikan dari maksud kalimat."
+   ],
+   [
+    "Your passport expires next month. You can't renew it soon.",
+    "Can't berarti tidak bisa / tidak boleh; maksud kalimatnya harus."
+   ]
+  ],
+  "alt": [
+   "Your passport expires next month. You have to renew it soon.",
+   "Your passport expires next month. You need to renew it soon."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Liftnya rusak kemarin, jadi kami harus naik tangga.",
+  "prompt": "The elevator was broken yesterday, so we ___ (must) use the stairs.",
+  "hint": "kewajiban di masa lampau",
+  "ans": "The elevator was broken yesterday, so we had to use the stairs.",
+  "why": "Kejadiannya kemarin; kewajiban di masa lampau memakai had to.",
+  "wrong": [
+   [
+    "The elevator was broken yesterday, so we must use the stairs.",
+    "Must tidak dipakai untuk masa lampau (yesterday); gantinya had to."
+   ],
+   [
+    "The elevator was broken yesterday, so we musted use the stairs.",
+    "Bentuk musted tidak ada; lampau dari must / have to adalah had to."
+   ],
+   [
+    "The elevator was broken yesterday, so we have to use the stairs.",
+    "Kejadiannya kemarin, jadi have to menjadi had to."
+   ]
+  ],
+  "alt": [
+   "The elevator was broken yesterday, so we needed to use the stairs."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Batukmu makin parah. Kamu sebaiknya periksa ke dokter.",
+  "prompt": "Your cough is getting worse. You ___ (should) see a doctor.",
+  "hint": "memberi saran",
+  "ans": "Your cough is getting worse. You should see a doctor.",
+  "why": "Memberi saran (sebaiknya) = should + V1 (see).",
+  "wrong": [
+   [
+    "Your cough is getting worse. You should to see a doctor.",
+    "Setelah should langsung V1 (see), tanpa to."
+   ],
+   [
+    "Your cough is getting worse. You shouldn't see a doctor.",
+    "Shouldn't berarti sebaiknya tidak, kebalikan dari saran yang dimaksud."
+   ],
+   [
+    "Your cough is getting worse. You are should see a doctor.",
+    "Should tidak memakai be (are) di depannya."
+   ]
+  ],
+  "alt": [
+   "Your cough is getting worse. You ought to see a doctor.",
+   "Your cough is getting worse. You had better see a doctor."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Kamu sebaiknya tidak minum kopi sebelum tidur.",
+  "prompt": "You ___ (should / not) drink coffee before bed.",
+  "hint": "saran negatif",
+  "ans": "You shouldn't drink coffee before bed.",
+  "why": "Sebaiknya tidak = shouldn't + V1 (drink).",
+  "wrong": [
+   [
+    "You don't should drink coffee before bed.",
+    "Should tidak memakai don't; yang benar shouldn't."
+   ],
+   [
+    "You shouldn't to drink coffee before bed.",
+    "Setelah shouldn't langsung V1 (drink), tanpa to."
+   ],
+   [
+    "You don't have to drink coffee before bed.",
+    "Don't have to berarti tidak perlu, bukan sebaiknya tidak."
+   ]
+  ],
+  "alt": [
+   "You had better not drink coffee before bed.",
+   "You ought not to drink coffee before bed."
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Bisakah Anda mengirimkan filenya kepada saya lewat email?",
+  "prompt": "___ (could / you) send me the file by email, please?",
+  "hint": "permintaan sopan",
+  "ans": "Could you send me the file by email, please?",
+  "why": "Permintaan sopan: Could you + V1 ...?",
+  "wrong": [
+   [
+    "Could you to send me the file by email, please?",
+    "Setelah could langsung V1 (send), tanpa to."
+   ],
+   [
+    "Do you could send me the file by email, please?",
+    "Could tidak memakai do untuk bertanya; could sendiri yang pindah ke depan."
+   ],
+   [
+    "May you send me the file by email, please?",
+    "May tidak dipakai untuk meminta tolong kepada you; pakai Could you ...?"
+   ]
+  ],
+  "alt": [
+   "Can you send me the file by email, please?",
+   "Would you send me the file by email, please?",
+   "Will you send me the file by email, please?"
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Bolehkah saya meninggalkan rapat lebih awal hari ini?",
+  "prompt": "___ (may / I) leave the meeting early today?",
+  "hint": "minta izin dengan sopan",
+  "ans": "May I leave the meeting early today?",
+  "why": "Minta izin dengan sopan: May I + V1 ...?",
+  "wrong": [
+   [
+    "Do I may leave the meeting early today?",
+    "May tidak memakai do untuk bertanya; may sendiri yang pindah ke depan."
+   ],
+   [
+    "May I to leave the meeting early today?",
+    "Setelah may langsung V1 (leave), tanpa to."
+   ],
+   [
+    "Am I may leave the meeting early today?",
+    "May tidak memakai be (am) untuk bertanya."
+   ]
+  ],
+  "alt": [
+   "Can I leave the meeting early today?",
+   "Could I leave the meeting early today?"
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Apakah kita harus menghadiri pelatihan besok?",
+  "prompt": "___ (we / have to) attend the training tomorrow?",
+  "hint": "tanya kewajiban",
+  "ans": "Do we have to attend the training tomorrow?",
+  "why": "Have to bertanya dengan do: Do we have to + V1 ...?",
+  "wrong": [
+   [
+    "Have we to attend the training tomorrow?",
+    "Have to bertanya dengan do, bukan dengan memindah have ke depan."
+   ],
+   [
+    "Do we must attend the training tomorrow?",
+    "Must tidak memakai do; pilih Do we have to ...? atau Must we ...?"
+   ],
+   [
+    "Are we have to attend the training tomorrow?",
+    "Have to tidak memakai be (are) untuk bertanya."
+   ]
+  ],
+  "alt": [
+   "Must we attend the training tomorrow?",
+   "Do we need to attend the training tomorrow?",
+   "Will we have to attend the training tomorrow?"
+  ]
+ },
+ {
+  "set": "modal4",
+  "promptId": "Jalanan macet sekali. Kita mungkin tidak tiba tepat waktu.",
+  "prompt": "The traffic is terrible. We ___ (might / not) arrive on time.",
+  "hint": "mungkin tidak",
+  "ans": "The traffic is terrible. We might not arrive on time.",
+  "why": "Belum pasti, tapi ada kemungkinan terlambat: might not + V1.",
+  "wrong": [
+   [
+    "The traffic is terrible. We don't might arrive on time.",
+    "Might tidak memakai don't; yang benar might not."
+   ],
+   [
+    "The traffic is terrible. We maybe not arrive on time.",
+    "Maybe bukan kata bantu; di depan kata kerja pakai might not."
+   ],
+   [
+    "The traffic is terrible. We might not to arrive on time.",
+    "Setelah might not langsung V1 (arrive), tanpa to."
+   ]
+  ],
+  "alt": [
+   "The traffic is terrible. We may not arrive on time."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya saya berangkat lebih awal. Saya ketinggalan kereta.",
+  "prompt": "I ___ (should) left earlier. I missed the train.",
+  "hint": "penyesalan masa lampau",
+  "ans": "I should have left earlier. I missed the train.",
+  "why": "Penyesalan tentang masa lampau: should have + V3 (left).",
+  "wrong": [
+   [
+    "I should left earlier. I missed the train.",
+    "Should tidak bisa langsung diikuti left; untuk masa lampau perlu have: should have left."
+   ],
+   [
+    "I should had left earlier. I missed the train.",
+    "Setelah modal selalu have, bukan had: should have left."
+   ],
+   [
+    "I should of left earlier. I missed the train.",
+    "\"Should of\" adalah salah tulis dari should've; yang benar should have."
+   ]
+  ],
+  "alt": [
+   "I ought to have left earlier. I missed the train."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya kita lewat jalan tol. Jalan ini macet sekali.",
+  "prompt": "We should have ___ (take) the toll road. This road is jammed.",
+  "hint": "should have + bentuk ke-?",
+  "ans": "We should have taken the toll road. This road is jammed.",
+  "why": "Setelah should have dipakai V3: taken.",
+  "wrong": [
+   [
+    "We should have took the toll road. This road is jammed.",
+    "Took adalah V2; setelah should have harus V3: taken."
+   ],
+   [
+    "We should have take the toll road. This road is jammed.",
+    "Setelah should have dipakai V3 (taken), bukan V1."
+   ],
+   [
+    "We should have taking the toll road. This road is jammed.",
+    "Setelah should have dipakai V3 (taken), bukan bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "We should have used the toll road. This road is jammed."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya kamu memberi tahu saya lebih awal. Sekarang sudah terlambat.",
+  "prompt": "You ___ (should) told me earlier. Now it is too late.",
+  "hint": "kritik tentang masa lampau",
+  "ans": "You should have told me earlier. Now it is too late.",
+  "why": "Hal yang seharusnya dilakukan tapi tidak dilakukan: should have + V3 (told).",
+  "wrong": [
+   [
+    "You should told me earlier. Now it is too late.",
+    "Should tidak bisa langsung diikuti told; untuk masa lampau perlu have: should have told."
+   ],
+   [
+    "You should had told me earlier. Now it is too late.",
+    "Setelah modal selalu have, bukan had: should have told."
+   ],
+   [
+    "You must told me earlier. Now it is too late.",
+    "Must tidak bisa langsung diikuti told; lagi pula maksudnya seharusnya: should have told."
+   ]
+  ],
+  "alt": [
+   "You ought to have told me earlier. Now it is too late."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya saya mendengarkan nasihatmu. Kamu benar.",
+  "prompt": "I ___ (should / listen) to your advice. You were right.",
+  "hint": "penyesalan masa lampau",
+  "ans": "I should have listened to your advice. You were right.",
+  "why": "Penyesalan tentang masa lampau: should have + V3 (listened).",
+  "wrong": [
+   [
+    "I should listened to your advice. You were right.",
+    "Di antara should dan V3 harus ada have: should have listened."
+   ],
+   [
+    "I should have listen to your advice. You were right.",
+    "Setelah should have dipakai V3 (listened), bukan V1."
+   ],
+   [
+    "I should had listened to your advice. You were right.",
+    "Setelah modal selalu have, bukan had: should have listened."
+   ]
+  ],
+  "alt": [
+   "I ought to have listened to your advice. You were right."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya kamu memilih hotel yang lebih dekat ke kantor.",
+  "prompt": "You should have ___ (choose) a hotel closer to the office.",
+  "hint": "should have + bentuk ke-?",
+  "ans": "You should have chosen a hotel closer to the office.",
+  "why": "Setelah should have dipakai V3: chosen.",
+  "wrong": [
+   [
+    "You should have chose a hotel closer to the office.",
+    "Chose adalah V2; setelah should have harus V3: chosen."
+   ],
+   [
+    "You should have choose a hotel closer to the office.",
+    "Setelah should have dipakai V3 (chosen), bukan V1."
+   ],
+   [
+    "You should have choosed a hotel closer to the office.",
+    "Choose kata kerja tidak beraturan; V3-nya chosen, bukan choosed."
+   ]
+  ],
+  "alt": [
+   "You should have picked a hotel closer to the office."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya saya tidak makan sebanyak itu. Sekarang perut saya sakit.",
+  "prompt": "I ___ (should / not) eaten so much. Now my stomach hurts.",
+  "hint": "menyesali yang sudah dilakukan",
+  "ans": "I shouldn't have eaten so much. Now my stomach hurts.",
+  "why": "Menyesali sesuatu yang sudah dilakukan: shouldn't have + V3 (eaten).",
+  "wrong": [
+   [
+    "I shouldn't eaten so much. Now my stomach hurts.",
+    "Shouldn't tidak bisa langsung diikuti eaten; perlu have: shouldn't have eaten."
+   ],
+   [
+    "I shouldn't had eaten so much. Now my stomach hurts.",
+    "Setelah modal selalu have, bukan had: shouldn't have eaten."
+   ],
+   [
+    "I don't should have eaten so much. Now my stomach hurts.",
+    "Should tidak memakai don't; negatifnya shouldn't have."
+   ]
+  ],
+  "alt": [
+   "I ought not to have eaten so much. Now my stomach hurts."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya kamu tidak mengatakan itu di depan klien.",
+  "prompt": "You shouldn't have ___ (say) that in front of the client.",
+  "hint": "shouldn't have + bentuk ke-?",
+  "ans": "You shouldn't have said that in front of the client.",
+  "why": "Setelah shouldn't have dipakai V3: said.",
+  "wrong": [
+   [
+    "You shouldn't have say that in front of the client.",
+    "Setelah shouldn't have dipakai V3 (said), bukan V1."
+   ],
+   [
+    "You shouldn't have saying that in front of the client.",
+    "Setelah shouldn't have dipakai V3 (said), bukan bentuk -ing."
+   ],
+   [
+    "You shouldn't have sayed that in front of the client.",
+    "Say kata kerja tidak beraturan; V3-nya said, bukan sayed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Dia (pr) seharusnya tidak membagikan kata sandinya. Akunnya diretas.",
+  "prompt": "She ___ (should / not / share) her password. Her account was hacked.",
+  "hint": "kritik tentang masa lampau",
+  "ans": "She shouldn't have shared her password. Her account was hacked.",
+  "why": "Mengkritik tindakan di masa lampau: shouldn't have + V3 (shared).",
+  "wrong": [
+   [
+    "She shouldn't shared her password. Her account was hacked.",
+    "Di antara shouldn't dan V3 harus ada have: shouldn't have shared."
+   ],
+   [
+    "She shouldn't have share her password. Her account was hacked.",
+    "Setelah shouldn't have dipakai V3 (shared), bukan V1."
+   ],
+   [
+    "She shouldn't had shared her password. Her account was hacked.",
+    "Setelah modal selalu have, bukan had: shouldn't have shared."
+   ]
+  ],
+  "alt": [
+   "She ought not to have shared her password. Her account was hacked."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Seharusnya saya tidak menyetir tadi malam. Saya terlalu lelah.",
+  "prompt": "I shouldn't have ___ (drive) last night. I was too tired.",
+  "hint": "shouldn't have + bentuk ke-?",
+  "ans": "I shouldn't have driven last night. I was too tired.",
+  "why": "Setelah shouldn't have dipakai V3: driven.",
+  "wrong": [
+   [
+    "I shouldn't have drove last night. I was too tired.",
+    "Drove adalah V2; setelah shouldn't have harus V3: driven."
+   ],
+   [
+    "I shouldn't have drive last night. I was too tired.",
+    "Setelah shouldn't have dipakai V3 (driven), bukan V1."
+   ],
+   [
+    "I shouldn't have drived last night. I was too tired.",
+    "Drive kata kerja tidak beraturan; V3-nya driven, bukan drived."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Kamu sebenarnya bisa meminta bantuan saya. Kenapa tidak?",
+  "prompt": "You ___ (could / ask) me for help. Why didn't you?",
+  "hint": "sebenarnya bisa, tapi tidak terjadi",
+  "ans": "You could have asked me for help. Why didn't you?",
+  "why": "Sebenarnya bisa tapi tidak dilakukan: could have + V3 (asked).",
+  "wrong": [
+   [
+    "You could asked me for help. Why didn't you?",
+    "Di antara could dan V3 harus ada have: could have asked."
+   ],
+   [
+    "You could have ask me for help. Why didn't you?",
+    "Setelah could have dipakai V3 (asked), bukan V1."
+   ],
+   [
+    "You can have asked me for help. Why didn't you?",
+    "Can tidak dipakai dengan have + V3 untuk arti ini; pakai could have asked."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Kami sebenarnya bisa memenangkan pertandingan itu, tapi kami membuat terlalu banyak kesalahan.",
+  "prompt": "We ___ (could) won the match, but we made too many mistakes.",
+  "hint": "sebenarnya bisa, tapi tidak terjadi",
+  "ans": "We could have won the match, but we made too many mistakes.",
+  "why": "Kesempatan yang tidak terwujud di masa lampau: could have + V3 (won).",
+  "wrong": [
+   [
+    "We could won the match, but we made too many mistakes.",
+    "Could tidak bisa langsung diikuti won; perlu have: could have won."
+   ],
+   [
+    "We can won the match, but we made too many mistakes.",
+    "Can tidak bisa diikuti won; kesempatan yang tidak terwujud memakai could have won."
+   ],
+   [
+    "We could had won the match, but we made too many mistakes.",
+    "Setelah modal selalu have, bukan had: could have won."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Kamu beruntung. Kamu bisa saja jatuh dari tangga itu.",
+  "prompt": "You were lucky. You could have ___ (fall) off that ladder.",
+  "hint": "could have + bentuk ke-?",
+  "ans": "You were lucky. You could have fallen off that ladder.",
+  "why": "Setelah could have dipakai V3: fallen.",
+  "wrong": [
+   [
+    "You were lucky. You could have fell off that ladder.",
+    "Fell adalah V2; setelah could have harus V3: fallen."
+   ],
+   [
+    "You were lucky. You could have fall off that ladder.",
+    "Setelah could have dipakai V3 (fallen), bukan V1."
+   ],
+   [
+    "You were lucky. You could have falled off that ladder.",
+    "Fall kata kerja tidak beraturan; V3-nya fallen, bukan falled."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Dia (lk) sebenarnya bisa naik taksi, tapi dia memilih berjalan kaki.",
+  "prompt": "He ___ (could / take) a taxi, but he chose to walk.",
+  "hint": "sebenarnya bisa, tapi tidak terjadi",
+  "ans": "He could have taken a taxi, but he chose to walk.",
+  "why": "Pilihan yang ada tapi tidak diambil: could have + V3 (taken).",
+  "wrong": [
+   [
+    "He could took a taxi, but he chose to walk.",
+    "Could tidak bisa diikuti V2; bentuk lampaunya could have taken."
+   ],
+   [
+    "He could have took a taxi, but he chose to walk.",
+    "Took adalah V2; setelah could have harus V3: taken."
+   ],
+   [
+    "He could had taken a taxi, but he chose to walk.",
+    "Setelah modal selalu have, bukan had: could have taken."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Kenapa kamu tidak menelepon? Saya sebenarnya bisa menjemputmu di bandara.",
+  "prompt": "Why didn't you call? I ___ (could) picked you up at the airport.",
+  "hint": "sebenarnya bisa, tapi tidak terjadi",
+  "ans": "Why didn't you call? I could have picked you up at the airport.",
+  "why": "Sebenarnya bisa tapi tidak terjadi: could have + V3 (picked).",
+  "wrong": [
+   [
+    "Why didn't you call? I could picked you up at the airport.",
+    "Could tidak bisa langsung diikuti picked; perlu have: could have picked."
+   ],
+   [
+    "Why didn't you call? I could of picked you up at the airport.",
+    "\"Could of\" adalah salah tulis dari could've; yang benar could have."
+   ],
+   [
+    "Why didn't you call? I can have picked you up at the airport.",
+    "Can tidak dipakai dengan have + V3 untuk arti ini; pakai could have."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Rina belum datang. Mungkin dia ketinggalan bus.",
+  "prompt": "Rina isn't here yet. She ___ (might / miss) the bus.",
+  "hint": "kemungkinan di masa lampau",
+  "ans": "Rina isn't here yet. She might have missed the bus.",
+  "why": "Menduga apa yang mungkin sudah terjadi: might have + V3 (missed).",
+  "wrong": [
+   [
+    "Rina isn't here yet. She might missed the bus.",
+    "Di antara might dan V3 harus ada have: might have missed."
+   ],
+   [
+    "Rina isn't here yet. She might have miss the bus.",
+    "Setelah might have dipakai V3 (missed), bukan V1."
+   ],
+   [
+    "Rina isn't here yet. She might had missed the bus.",
+    "Setelah modal selalu have, bukan had: might have missed."
+   ]
+  ],
+  "alt": [
+   "Rina isn't here yet. She may have missed the bus.",
+   "Rina isn't here yet. She could have missed the bus."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Saya tidak bisa menemukan ponsel saya. Mungkin saya meninggalkannya di kantor.",
+  "prompt": "I can't find my phone. I ___ (might) left it at the office.",
+  "hint": "kemungkinan di masa lampau",
+  "ans": "I can't find my phone. I might have left it at the office.",
+  "why": "Menduga apa yang mungkin sudah terjadi: might have + V3 (left).",
+  "wrong": [
+   [
+    "I can't find my phone. I might left it at the office.",
+    "Might tidak bisa langsung diikuti left; perlu have: might have left."
+   ],
+   [
+    "I can't find my phone. I might had left it at the office.",
+    "Setelah modal selalu have, bukan had: might have left."
+   ],
+   [
+    "I can't find my phone. I might of left it at the office.",
+    "\"Might of\" adalah salah tulis dari might've; yang benar might have."
+   ]
+  ],
+  "alt": [
+   "I can't find my phone. I may have left it at the office.",
+   "I can't find my phone. I could have left it at the office."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Dia (lk) tidak ada di mejanya. Mungkin dia sudah pulang.",
+  "prompt": "He isn't at his desk. He may have ___ (go) home.",
+  "hint": "may have + bentuk ke-?",
+  "ans": "He isn't at his desk. He may have gone home.",
+  "why": "Setelah may have dipakai V3: gone.",
+  "wrong": [
+   [
+    "He isn't at his desk. He may have went home.",
+    "Went adalah V2; setelah may have harus V3: gone."
+   ],
+   [
+    "He isn't at his desk. He may have go home.",
+    "Setelah may have dipakai V3 (gone), bukan V1."
+   ],
+   [
+    "He isn't at his desk. He may have going home.",
+    "Setelah may have dipakai V3 (gone), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Saya tidak yakin, tapi mungkin saya menulis tanggal yang salah.",
+  "prompt": "I'm not sure, but I may have ___ (write) the wrong date.",
+  "hint": "may have + bentuk ke-?",
+  "ans": "I'm not sure, but I may have written the wrong date.",
+  "why": "Setelah may have dipakai V3: written.",
+  "wrong": [
+   [
+    "I'm not sure, but I may have wrote the wrong date.",
+    "Wrote adalah V2; setelah may have harus V3: written."
+   ],
+   [
+    "I'm not sure, but I may have write the wrong date.",
+    "Setelah may have dipakai V3 (written), bukan V1."
+   ],
+   [
+    "I'm not sure, but I may have writed the wrong date.",
+    "Write kata kerja tidak beraturan; V3-nya written, bukan writed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Bu Sari tidak mengangkat telepon. Mungkin dia sudah tidur.",
+  "prompt": "Bu Sari isn't answering. She ___ (might) gone to bed already.",
+  "hint": "kemungkinan di masa lampau",
+  "ans": "Bu Sari isn't answering. She might have gone to bed already.",
+  "why": "Menduga apa yang mungkin sudah terjadi: might have + V3 (gone).",
+  "wrong": [
+   [
+    "Bu Sari isn't answering. She might gone to bed already.",
+    "Might tidak bisa langsung diikuti gone; perlu have: might have gone."
+   ],
+   [
+    "Bu Sari isn't answering. She might had gone to bed already.",
+    "Setelah modal selalu have, bukan had: might have gone."
+   ],
+   [
+    "Bu Sari isn't answering. She maybe have gone to bed already.",
+    "Maybe bukan kata bantu, jadi tidak bisa menggantikan might di depan have gone."
+   ]
+  ],
+  "alt": [
+   "Bu Sari isn't answering. She may have gone to bed already.",
+   "Bu Sari isn't answering. She could have gone to bed already."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Jalanan basah. Pasti tadi malam hujan.",
+  "prompt": "The streets are wet. It ___ (must / rain) last night.",
+  "hint": "yakin tentang masa lampau",
+  "ans": "The streets are wet. It must have rained last night.",
+  "why": "Jalanan basah membuat kita yakin tentang masa lampau: must have + V3 (rained).",
+  "wrong": [
+   [
+    "The streets are wet. It must rain last night.",
+    "Must + V1 berarti harus (sekarang / nanti); untuk menebak masa lampau pakai must have rained."
+   ],
+   [
+    "The streets are wet. It must rained last night.",
+    "Di antara must dan V3 harus ada have: must have rained."
+   ],
+   [
+    "The streets are wet. It must have rain last night.",
+    "Setelah must have dipakai V3 (rained), bukan V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Dompet saya hilang. Pasti saya menjatuhkannya di bus.",
+  "prompt": "My wallet is gone. I ___ (must) dropped it on the bus.",
+  "hint": "yakin tentang masa lampau",
+  "ans": "My wallet is gone. I must have dropped it on the bus.",
+  "why": "Yakin tentang sesuatu yang sudah terjadi: must have + V3 (dropped).",
+  "wrong": [
+   [
+    "My wallet is gone. I must dropped it on the bus.",
+    "Must tidak bisa langsung diikuti dropped; perlu have: must have dropped."
+   ],
+   [
+    "My wallet is gone. I must had dropped it on the bus.",
+    "Setelah modal selalu have, bukan had: must have dropped."
+   ],
+   [
+    "My wallet is gone. I must of dropped it on the bus.",
+    "\"Must of\" adalah salah tulis dari must've; yang benar must have."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Dia (pr) mendapat nilai sempurna. Pasti dia belajar sangat giat.",
+  "prompt": "She got a perfect score. She must have ___ (study) very hard.",
+  "hint": "must have + bentuk ke-?",
+  "ans": "She got a perfect score. She must have studied very hard.",
+  "why": "Setelah must have dipakai V3: studied.",
+  "wrong": [
+   [
+    "She got a perfect score. She must have study very hard.",
+    "Setelah must have dipakai V3 (studied), bukan V1."
+   ],
+   [
+    "She got a perfect score. She must have studying very hard.",
+    "Setelah must have dipakai V3 (studied), bukan bentuk -ing."
+   ],
+   [
+    "She got a perfect score. She must have studies very hard.",
+    "Setelah must have dipakai V3 (studied), bukan bentuk dengan -s."
+   ]
+  ],
+  "alt": [
+   "She got a perfect score. She must have worked very hard."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Tidak ada yang mengangkat telepon. Mereka pasti sudah pulang.",
+  "prompt": "Nobody is answering. They ___ (must / go) home.",
+  "hint": "yakin tentang masa lampau",
+  "ans": "Nobody is answering. They must have gone home.",
+  "why": "Yakin bahwa sesuatu sudah terjadi: must have + V3 (gone).",
+  "wrong": [
+   [
+    "Nobody is answering. They must went home.",
+    "Must tidak bisa diikuti V2; untuk masa lampau pakai must have gone."
+   ],
+   [
+    "Nobody is answering. They must have went home.",
+    "Went adalah V2; setelah must have harus V3: gone."
+   ],
+   [
+    "Nobody is answering. They must go home.",
+    "Must go berarti harus pulang; untuk menebak yang sudah terjadi pakai must have gone."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Kamu pasti sangat lelah waktu sampai di rumah tadi malam.",
+  "prompt": "You ___ (must / be) very tired when you got home last night.",
+  "hint": "yakin tentang masa lampau",
+  "ans": "You must have been very tired when you got home last night.",
+  "why": "Menebak keadaan di masa lampau (last night): must have been.",
+  "wrong": [
+   [
+    "You must be very tired when you got home last night.",
+    "Must be untuk menebak keadaan sekarang; last night butuh must have been."
+   ],
+   [
+    "You must was very tired when you got home last night.",
+    "Setelah must tidak bisa was; bentuk lampaunya must have been."
+   ],
+   [
+    "You must have be very tired when you got home last night.",
+    "Setelah must have dipakai V3 dari be: been."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Tidak mungkin dia (lk) sudah menyelesaikan laporan itu. Dia baru mulai sejam lalu.",
+  "prompt": "He ___ (can / not / finish) the report already. He started an hour ago.",
+  "hint": "tidak mungkin sudah terjadi",
+  "ans": "He can't have finished the report already. He started an hour ago.",
+  "why": "Yakin bahwa sesuatu tidak mungkin sudah terjadi: can't have + V3 (finished).",
+  "wrong": [
+   [
+    "He can't finished the report already. He started an hour ago.",
+    "Di antara can't dan V3 harus ada have: can't have finished."
+   ],
+   [
+    "He can't have finish the report already. He started an hour ago.",
+    "Setelah can't have dipakai V3 (finished), bukan V1."
+   ],
+   [
+    "He can't had finished the report already. He started an hour ago.",
+    "Setelah modal selalu have, bukan had: can't have finished."
+   ]
+  ],
+  "alt": [
+   "He couldn't have finished the report already. He started an hour ago."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Tidak mungkin Putri melihat kita. Tadi terlalu gelap.",
+  "prompt": "Putri can't have ___ (see) us. It was too dark.",
+  "hint": "can't have + bentuk ke-?",
+  "ans": "Putri can't have seen us. It was too dark.",
+  "why": "Setelah can't have dipakai V3: seen.",
+  "wrong": [
+   [
+    "Putri can't have saw us. It was too dark.",
+    "Saw adalah V2; setelah can't have harus V3: seen."
+   ],
+   [
+    "Putri can't have see us. It was too dark.",
+    "Setelah can't have dipakai V3 (seen), bukan V1."
+   ],
+   [
+    "Putri can't have seeing us. It was too dark.",
+    "Setelah can't have dipakai V3 (seen), bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "modal5",
+  "promptId": "Tidak mungkin mereka lupa. Saya sudah mengingatkan mereka dua kali.",
+  "prompt": "They ___ (can / not) forgotten. I reminded them twice.",
+  "hint": "tidak mungkin sudah terjadi",
+  "ans": "They can't have forgotten. I reminded them twice.",
+  "why": "Yakin bahwa sesuatu tidak mungkin terjadi di masa lampau: can't have + V3 (forgotten).",
+  "wrong": [
+   [
+    "They can't forgotten. I reminded them twice.",
+    "Can't tidak bisa langsung diikuti forgotten; perlu have: can't have forgotten."
+   ],
+   [
+    "They can't had forgotten. I reminded them twice.",
+    "Setelah modal selalu have, bukan had: can't have forgotten."
+   ],
+   [
+    "They don't can have forgotten. I reminded them twice.",
+    "Can tidak memakai don't; negatifnya can't have."
+   ]
+  ],
+  "alt": [
+   "They couldn't have forgotten. I reminded them twice."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Tidak mungkin kamu membaca seluruh buku itu dalam satu malam!",
+  "prompt": "You ___ (can / not / read) the whole book in one night!",
+  "hint": "tidak mungkin sudah terjadi",
+  "ans": "You can't have read the whole book in one night!",
+  "why": "Tidak percaya sesuatu sudah terjadi: can't have + V3 (read).",
+  "wrong": [
+   [
+    "You can't have readed the whole book in one night!",
+    "Read kata kerja tidak beraturan; V3-nya read, bukan readed."
+   ],
+   [
+    "You can't had read the whole book in one night!",
+    "Setelah modal selalu have, bukan had: can't have read."
+   ],
+   [
+    "You can't has read the whole book in one night!",
+    "Setelah modal selalu have, bukan has: can't have read."
+   ]
+  ],
+  "alt": [
+   "You couldn't have read the whole book in one night!"
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Maaf saya terlambat. Seharusnya saya menelepon Anda dulu.",
+  "prompt": "Sorry I'm late. I ___ (should / call) you first.",
+  "hint": "penyesalan masa lampau",
+  "ans": "Sorry I'm late. I should have called you first.",
+  "why": "Menyesali hal yang tidak dilakukan: should have + V3 (called).",
+  "wrong": [
+   [
+    "Sorry I'm late. I should called you first.",
+    "Di antara should dan V3 harus ada have: should have called."
+   ],
+   [
+    "Sorry I'm late. I should have call you first.",
+    "Setelah should have dipakai V3 (called), bukan V1."
+   ],
+   [
+    "Sorry I'm late. I should of called you first.",
+    "\"Should of\" adalah salah tulis dari should've; yang benar should have."
+   ]
+  ],
+  "alt": [
+   "Sorry I'm late. I ought to have called you first.",
+   "Sorry I'm late. I should have phoned you first."
+  ]
+ },
+ {
+  "set": "modal5",
+  "promptId": "Filmnya bagus sekali. Seharusnya kamu ikut bersama kami.",
+  "prompt": "The movie was great. You should have ___ (come) with us.",
+  "hint": "should have + bentuk ke-?",
+  "ans": "The movie was great. You should have come with us.",
+  "why": "Setelah should have dipakai V3; V3 dari come adalah come.",
+  "wrong": [
+   [
+    "The movie was great. You should have came with us.",
+    "Came adalah V2; setelah should have harus V3: come."
+   ],
+   [
+    "The movie was great. You should have coming with us.",
+    "Setelah should have dipakai V3 (come), bukan bentuk -ing."
+   ],
+   [
+    "The movie was great. You should have comes with us.",
+    "Setelah should have dipakai V3 (come), bukan bentuk dengan -s."
+   ]
+  ],
+  "alt": []
+ }
+]

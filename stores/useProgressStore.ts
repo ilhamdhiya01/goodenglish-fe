@@ -19,7 +19,6 @@ import type { SrsEntry } from "@/lib/types/progress.types";
 import type { CustomWord } from "@/lib/types/vocab.types";
 import { useActivityStore } from "@/stores/useActivityStore";
 import { usePlanStore } from "@/stores/usePlanStore";
-import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 
 // Semua progres pengguna: kata hafal, jadwal SRS, "Kalimatku", kata tambahan (Kataku),
 // dan hitungan ulangan hari ini. Persist manual ke localStorage (kunci & bentuk lama).
@@ -93,11 +92,8 @@ const initialState = () => {
   };
 };
 
-// Same word in other levels (bundled + shared + Kataku), see word-twins.
-const twinsNow = (custom: CustomWord[]) =>
-  twinIndex(
-    allLevelsCached([...useSharedWordsStore.getState().words, ...custom]),
-  );
+// Same word in other levels (bundled + Kataku), see word-twins.
+const twinsNow = (custom: CustomWord[]) => twinIndex(allLevelsCached(custom));
 
 // allLevelData builds every level: reuse it while the word lists are the same.
 let lastWords: CustomWord[] | null = null;
@@ -120,10 +116,7 @@ const allLevelsCached = (words: CustomWord[]) => {
  */
 const laporKata = (jenis: "kata_ditandai" | "kata_batal", key: string) => {
   const { known, custom } = useProgressStore.getState();
-  const all = allLevelsCached([
-    ...useSharedWordsStore.getState().words,
-    ...custom,
-  ]);
+  const all = allLevelsCached(custom);
   const hit = resolveItemKey(all, key);
   const week = hit ? Number(hit.w) : null;
   const sisa = hit

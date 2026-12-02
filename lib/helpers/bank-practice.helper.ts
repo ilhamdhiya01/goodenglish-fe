@@ -72,6 +72,8 @@ export const normAnswer = (s: string): string => {
       .replace(/[?.!]+$/, "")
       .replace(/\bwon't\b/g, "will not")
       .replace(/\bcan't\b/g, "cannot")
+      // Learners often write it as two words.
+      .replace(/\bcan not\b/g, "cannot")
       .replace(/\b(\w+)n't\b/g, "$1 not")
       .replace(/\bi'm\b/g, "i am")
       .replace(/\b(\w+)'re\b/g, "$1 are")

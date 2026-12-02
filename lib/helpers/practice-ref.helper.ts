@@ -28,6 +28,13 @@ const TOPIC_SUB: Record<PracticeTopic, GrammarSub> = {
   tense: "tense",
   conj: "conj",
   thit: "thit",
+  pron: "pron",
+  art: "art",
+  modal: "modal",
+  comp: "comp",
+  pasif: "pasif",
+  ving: "ving",
+  cond: "cond",
 };
 
 const labelOf = (sub: GrammarSub) =>

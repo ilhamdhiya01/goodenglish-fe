@@ -9,8 +9,8 @@ import { unlockedLevelsNow } from "@/lib/hooks/useUnlockedLevels";
 import { toast } from "@/lib/toast";
 import type { Item } from "@/lib/types/vocab.types";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { useProgressStore } from "@/stores/useProgressStore";
 import { useQuizStore } from "@/stores/useQuizStore";
-import { extraWords } from "@/stores/useSharedWordsStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
 
 // Lompat ke satu kata: pindah level & minggu bila perlu, buka halaman Kosakata,
@@ -37,7 +37,7 @@ export const useJumpToWord = () => {
     (en: string) => {
       const low = en.toLowerCase();
       const lvl = useLevelStore.getState().level;
-      const allLevels = allLevelData(extraWords());
+      const allLevels = allLevelData(useProgressStore.getState().custom);
       const hit = flatten(allLevels[lvl].V).find(
         (x) => x.it[1].toLowerCase() === low,
       );

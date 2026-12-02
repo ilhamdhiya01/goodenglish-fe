@@ -1,0 +1,2969 @@
+[
+ {
+  "set": "pasif1",
+  "promptId": "Padi ditanam di banyak daerah di Jawa.",
+  "prompt": "Rice ___ (grow) in many parts of Java.",
+  "hint": "fakta: be + V3, tak terhitung",
+  "ans": "Rice is grown in many parts of Java.",
+  "why": "Padi tidak menanam sendiri (ditanam) → pasif; rice tak terhitung, jadi is + V3: is grown.",
+  "wrong": [
+   [
+    "Rice grown in many parts of Java.",
+    "Kata is hilang. Kalimat pasif butuh be + V3: is grown."
+   ],
+   [
+    "Rice is grew in many parts of Java.",
+    "Grew adalah V2; kalimat pasif memakai V3: grown."
+   ],
+   [
+    "Rice are grown in many parts of Java.",
+    "Rice kata benda tak terhitung (dianggap tunggal), jadi is, bukan are."
+   ]
+  ],
+  "alt": [
+   "Rice is planted in many parts of Java."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Saya diundang ke rumah mereka setiap Lebaran.",
+  "prompt": "I ___ (invite) to their house every Lebaran.",
+  "hint": "subjek I → be yang mana?",
+  "ans": "I am invited to their house every Lebaran.",
+  "why": "Saya yang diundang → pasif; subjek I memakai am: am invited.",
+  "wrong": [
+   [
+    "I invited to their house every Lebaran.",
+    "Kata am hilang. Kalimat pasif butuh be + V3: am invited. Tanpa am, artinya saya yang mengundang."
+   ],
+   [
+    "I am invite to their house every Lebaran.",
+    "Setelah am pada kalimat pasif harus V3 (invited), bukan bentuk dasar invite."
+   ],
+   [
+    "I is invited to their house every Lebaran.",
+    "Subjek I memakai am, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every Lebaran I am invited to their house."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Matematika diajarkan oleh Bu Sari di sekolah ini.",
+  "prompt": "Math ___ (teach) by Bu Sari at this school.",
+  "hint": "fakta: be + V3 (tak beraturan)",
+  "ans": "Math is taught by Bu Sari at this school.",
+  "why": "Matematika diajarkan oleh Bu Sari → pasif: is + V3 dari teach, yaitu taught.",
+  "wrong": [
+   [
+    "Math is teached by Bu Sari at this school.",
+    "Teach tidak beraturan; V3-nya taught, bukan teached."
+   ],
+   [
+    "Math is teach by Bu Sari at this school.",
+    "Setelah is pada kalimat pasif harus V3 (taught), bukan bentuk dasar teach."
+   ],
+   [
+    "Math teaches by Bu Sari at this school.",
+    "Teaches (aktif) berarti matematika yang mengajar. Matematika diajarkan oleh Bu Sari → is taught."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Pesanan kami tidak diantar pada hari Minggu.",
+  "prompt": "Our orders ___ (not / deliver) on Sundays.",
+  "hint": "pasif negatif, subjek jamak",
+  "ans": "Our orders are not delivered on Sundays.",
+  "why": "Pesanan diantar orang → pasif; negatif dan jamak: are not delivered.",
+  "wrong": [
+   [
+    "Our orders do not delivered on Sundays.",
+    "Pasif negatif memakai are not + V3, bukan do not."
+   ],
+   [
+    "Our orders are not deliver on Sundays.",
+    "Setelah are not pada kalimat pasif harus V3 (delivered), bukan bentuk dasar deliver."
+   ],
+   [
+    "Our orders is not delivered on Sundays.",
+    "Our orders jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "On Sundays our orders are not delivered."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Di mana kunci cadangan disimpan?",
+  "prompt": "Where ___ (the spare key / keep)?",
+  "hint": "pasif tanya (tak beraturan)",
+  "ans": "Where is the spare key kept?",
+  "why": "Kunci disimpan orang → pasif; pertanyaan: Where + is + subjek + V3 dari keep (kept).",
+  "wrong": [
+   [
+    "Where does the spare key kept?",
+    "Pertanyaan pasif memakai is, bukan does."
+   ],
+   [
+    "Where is the spare key keep?",
+    "Setelah is pada kalimat pasif harus V3 (kept), bukan bentuk dasar keep."
+   ],
+   [
+    "Where is the spare key keeped?",
+    "Keep tidak beraturan; V3-nya kept, bukan keeped."
+   ]
+  ],
+  "alt": [
+   "Where is the spare key stored?"
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Produk kami dijual di lebih dari sepuluh kota.",
+  "prompt": "Our products ___ (sell) in more than ten cities.",
+  "hint": "fakta: be + V3, subjek jamak",
+  "ans": "Our products are sold in more than ten cities.",
+  "why": "Produk dijual orang → pasif; our products jamak, jadi are + V3: are sold.",
+  "wrong": [
+   [
+    "Our products are sell in more than ten cities.",
+    "Setelah are pada kalimat pasif harus V3 (sold), bukan bentuk dasar sell."
+   ],
+   [
+    "Our products are selled in more than ten cities.",
+    "Sell tidak beraturan; V3-nya sold, bukan selled."
+   ],
+   [
+    "Our products is sold in more than ten cities.",
+    "Our products jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Makan siang disajikan dari jam dua belas sampai jam dua.",
+  "prompt": "Lunch ___ (serve) from twelve to two.",
+  "hint": "kebiasaan: be + V3, subjek tunggal",
+  "ans": "Lunch is served from twelve to two.",
+  "why": "Makan siang disajikan orang → pasif; lunch tunggal, jadi is served.",
+  "wrong": [
+   [
+    "Lunch is serve from twelve to two.",
+    "Setelah is pada kalimat pasif harus V3 (served), bukan bentuk dasar serve."
+   ],
+   [
+    "Lunch are served from twelve to two.",
+    "Lunch tunggal, jadi is, bukan are."
+   ],
+   [
+    "Lunch serves from twelve to two.",
+    "Serves (aktif) berarti makan siang yang menyajikan sesuatu. Makan siang disajikan → is served."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Laporan-laporan ini tidak dicetak lagi.",
+  "prompt": "These reports ___ (not / print) anymore.",
+  "hint": "pasif negatif, subjek jamak",
+  "ans": "These reports are not printed anymore.",
+  "why": "Laporan dicetak orang → pasif; negatif dan jamak: are not printed.",
+  "wrong": [
+   [
+    "These reports do not printed anymore.",
+    "Pasif negatif memakai are not + V3, bukan do not."
+   ],
+   [
+    "These reports are not print anymore.",
+    "Setelah are not pada kalimat pasif harus V3 (printed), bukan bentuk dasar print."
+   ],
+   [
+    "These reports is not printed anymore.",
+    "These reports jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Apakah tiket dijual di stasiun?",
+  "prompt": "___ (tickets / sell) at the station?",
+  "hint": "pasif tanya, subjek jamak",
+  "ans": "Are tickets sold at the station?",
+  "why": "Tiket dijual orang → pasif; pertanyaan: Are + subjek jamak + V3 (sold).",
+  "wrong": [
+   [
+    "Do tickets sold at the station?",
+    "Pertanyaan pasif memakai are, bukan do."
+   ],
+   [
+    "Are tickets sell at the station?",
+    "Setelah are pada kalimat pasif harus V3 (sold), bukan bentuk dasar sell."
+   ],
+   [
+    "Is tickets sold at the station?",
+    "Tickets jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Ruang-ruang kelas dibersihkan setiap pagi.",
+  "prompt": "The classrooms ___ (clean) every morning.",
+  "hint": "kebiasaan: be + V3, subjek jamak",
+  "ans": "The classrooms are cleaned every morning.",
+  "why": "Ruang kelas dibersihkan orang → pasif; the classrooms jamak, jadi are cleaned.",
+  "wrong": [
+   [
+    "The classrooms cleaned every morning.",
+    "Kata are hilang. Kalimat pasif butuh be + V3: are cleaned. Tanpa are, artinya ruang kelas yang membersihkan."
+   ],
+   [
+    "The classrooms is cleaned every morning.",
+    "The classrooms jamak, jadi are, bukan is."
+   ],
+   [
+    "The classrooms are cleaning every morning.",
+    "Are cleaning berarti ruang kelas sedang membersihkan sesuatu. Pasif memakai are + V3: are cleaned."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every morning the classrooms are cleaned."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Masakan ini disebut rendang.",
+  "prompt": "This dish ___ (call) rendang.",
+  "hint": "fakta: be + V3, subjek tunggal",
+  "ans": "This dish is called rendang.",
+  "why": "Masakan itu disebut (oleh orang) rendang → pasif: is called.",
+  "wrong": [
+   [
+    "This dish called rendang.",
+    "Kata is hilang. Kalimat pasif butuh be + V3: is called."
+   ],
+   [
+    "This dish is call rendang.",
+    "Setelah is pada kalimat pasif harus V3 (called), bukan bentuk dasar call."
+   ],
+   [
+    "This dish calls rendang.",
+    "Calls (aktif) berarti masakan itu yang memanggil. Masakan disebut orang → is called."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Hewan peliharaan tidak diperbolehkan di hotel ini.",
+  "prompt": "Pets ___ (not / allow) in this hotel.",
+  "hint": "pasif negatif, subjek jamak",
+  "ans": "Pets are not allowed in this hotel.",
+  "why": "Hewan peliharaan tidak diperbolehkan (oleh hotel) → pasif negatif; pets jamak: are not allowed.",
+  "wrong": [
+   [
+    "Pets do not allowed in this hotel.",
+    "Pasif negatif memakai are not + V3, bukan do not."
+   ],
+   [
+    "Pets are not allow in this hotel.",
+    "Setelah are not pada kalimat pasif harus V3 (allowed), bukan bentuk dasar allow."
+   ],
+   [
+    "Pets is not allowed in this hotel.",
+    "Pets jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [
+   "Pets are not permitted in this hotel."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Bagaimana kata ini diucapkan?",
+  "prompt": "How ___ (this word / pronounce)?",
+  "hint": "pasif tanya: be di depan subjek",
+  "ans": "How is this word pronounced?",
+  "why": "Kata diucapkan orang → pasif; pertanyaan: How + is + subjek + V3 (pronounced).",
+  "wrong": [
+   [
+    "How does this word pronounced?",
+    "Pertanyaan pasif memakai is, bukan does."
+   ],
+   [
+    "How this word pronounced?",
+    "Kata is hilang. Pertanyaan pasif butuh be sebelum subjek: How is this word pronounced?"
+   ],
+   [
+    "How is this word pronounce?",
+    "Setelah is pada kalimat pasif harus V3 (pronounced), bukan bentuk dasar pronounce."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Sepatu ini dibuat di Bandung.",
+  "prompt": "These shoes ___ (make) in Bandung.",
+  "hint": "fakta: be + V3, subjek jamak",
+  "ans": "These shoes are made in Bandung.",
+  "why": "Sepatu dibuat orang → pasif; these shoes jamak, jadi are + V3: are made.",
+  "wrong": [
+   [
+    "These shoes make in Bandung.",
+    "Tanpa are, artinya sepatu itu yang membuat sesuatu. Sepatu dibuat orang → are made."
+   ],
+   [
+    "These shoes are make in Bandung.",
+    "Setelah are pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
+   ],
+   [
+    "These shoes is made in Bandung.",
+    "These shoes jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Dokumen-dokumen penting disimpan di lemari ini.",
+  "prompt": "Important documents ___ (keep) in this cabinet.",
+  "hint": "fakta: be + V3, subjek jamak",
+  "ans": "Important documents are kept in this cabinet.",
+  "why": "Dokumen disimpan orang → pasif; documents jamak, jadi are + V3: are kept.",
+  "wrong": [
+   [
+    "Important documents are keep in this cabinet.",
+    "Setelah are pada kalimat pasif harus V3 (kept), bukan bentuk dasar keep."
+   ],
+   [
+    "Important documents are keeped in this cabinet.",
+    "Keep tidak beraturan; V3-nya kept, bukan keeped."
+   ],
+   [
+    "Important documents is kept in this cabinet.",
+    "Important documents jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [
+   "Important documents are stored in this cabinet."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Banyak rumah baru dibangun di sini setiap tahun.",
+  "prompt": "Many new houses ___ (build) here every year.",
+  "hint": "kebiasaan: be + V3, subjek jamak",
+  "ans": "Many new houses are built here every year.",
+  "why": "Rumah dibangun orang → pasif; houses jamak, jadi are + V3: are built.",
+  "wrong": [
+   [
+    "Many new houses are build here every year.",
+    "Setelah are pada kalimat pasif harus V3 (built), bukan bentuk dasar build."
+   ],
+   [
+    "Many new houses are builded here every year.",
+    "Build tidak beraturan; V3-nya built, bukan builded."
+   ],
+   [
+    "Many new houses is built here every year.",
+    "Many new houses jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every year many new houses are built here."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Apakah bahasa Inggris dituturkan di kantor ini?",
+  "prompt": "___ (English / speak) in this office?",
+  "hint": "pasif tanya: be di depan subjek",
+  "ans": "Is English spoken in this office?",
+  "why": "Pertanyaan pasif: be + subjek + V3 → Is English spoken…?",
+  "wrong": [
+   [
+    "Does English spoken in this office?",
+    "Pertanyaan pasif memakai is, bukan does: Is English spoken…?"
+   ],
+   [
+    "Is English speak in this office?",
+    "Setelah is pada kalimat pasif harus V3 (spoken), bukan bentuk dasar speak."
+   ],
+   [
+    "Is English spoke in this office?",
+    "Spoke adalah V2; kalimat pasif memakai V3: spoken."
+   ]
+  ],
+  "alt": [
+   "Is English used in this office?"
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Apakah kamu digaji setiap minggu atau setiap bulan?",
+  "prompt": "___ (you / pay) every week or every month?",
+  "hint": "pasif tanya, subjek you",
+  "ans": "Are you paid every week or every month?",
+  "why": "Kamu yang digaji → pasif; pertanyaan dengan you: Are you + V3 (paid).",
+  "wrong": [
+   [
+    "Do you paid every week or every month?",
+    "Pertanyaan pasif memakai are, bukan do."
+   ],
+   [
+    "Are you pay every week or every month?",
+    "Setelah are pada kalimat pasif harus V3 (paid), bukan bentuk dasar pay."
+   ],
+   [
+    "Is you paid every week or every month?",
+    "Subjek you memakai are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Tagihan dikirim ke pelanggan setiap hari Senin.",
+  "prompt": "Invoices ___ (send) to customers every Monday.",
+  "hint": "kebiasaan: be + V3, subjek jamak",
+  "ans": "Invoices are sent to customers every Monday.",
+  "why": "Tagihan dikirim orang → pasif; invoices jamak, jadi are + V3: are sent.",
+  "wrong": [
+   [
+    "Invoices are send to customers every Monday.",
+    "Setelah are pada kalimat pasif harus V3 (sent), bukan bentuk dasar send."
+   ],
+   [
+    "Invoices are sended to customers every Monday.",
+    "Send tidak beraturan; V3-nya sent, bukan sended."
+   ],
+   [
+    "Invoices is sent to customers every Monday.",
+    "Invoices jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every Monday invoices are sent to customers."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Semua komputer kami diperiksa sebulan sekali.",
+  "prompt": "All our computers ___ (check) once a month.",
+  "hint": "kebiasaan: be + V3, subjek jamak",
+  "ans": "All our computers are checked once a month.",
+  "why": "Komputer diperiksa orang → pasif; computers jamak, jadi are checked.",
+  "wrong": [
+   [
+    "All our computers checked once a month.",
+    "Kata are hilang. Kalimat pasif butuh be + V3: are checked. Tanpa are, artinya komputer yang memeriksa."
+   ],
+   [
+    "All our computers are check once a month.",
+    "Setelah are pada kalimat pasif harus V3 (checked), bukan bentuk dasar check."
+   ],
+   [
+    "All our computers is checked once a month.",
+    "All our computers jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Once a month all our computers are checked."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Sarapan tidak termasuk dalam harga kamar.",
+  "prompt": "Breakfast ___ (not / include) in the room price.",
+  "hint": "termasuk = be + V3",
+  "ans": "Breakfast is not included in the room price.",
+  "why": "\"Termasuk\" = is included (pasif); negatifnya is not included.",
+  "wrong": [
+   [
+    "Breakfast does not included in the room price.",
+    "Pasif negatif memakai is not + V3, bukan does not."
+   ],
+   [
+    "Breakfast is not include in the room price.",
+    "Setelah is not pada kalimat pasif harus V3 (included), bukan bentuk dasar include."
+   ],
+   [
+    "Breakfast not included in the room price.",
+    "Kata is hilang. Pasif negatif: is not + V3 (is not included)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Buah ini disebut apa dalam bahasa Inggris?",
+  "prompt": "What ___ (this fruit / call) in English?",
+  "hint": "pasif tanya: be di depan subjek",
+  "ans": "What is this fruit called in English?",
+  "why": "Buah itu disebut (oleh orang) → pasif; pertanyaan: What + is + subjek + V3 (called).",
+  "wrong": [
+   [
+    "What does this fruit called in English?",
+    "Pertanyaan pasif memakai is, bukan does."
+   ],
+   [
+    "What this fruit called in English?",
+    "Kata is hilang. Pertanyaan pasif butuh be sebelum subjek: What is this fruit called?"
+   ],
+   [
+    "What is this fruit call in English?",
+    "Setelah is pada kalimat pasif harus V3 (called), bukan bentuk dasar call."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Koran ini ditulis dalam bahasa Inggris yang sederhana.",
+  "prompt": "This newspaper ___ (write) in simple English.",
+  "hint": "fakta: be + V3 (tak beraturan)",
+  "ans": "This newspaper is written in simple English.",
+  "why": "Koran ditulis orang → pasif: is + V3 dari write, yaitu written.",
+  "wrong": [
+   [
+    "This newspaper is wrote in simple English.",
+    "Wrote adalah V2; kalimat pasif memakai V3: written."
+   ],
+   [
+    "This newspaper is write in simple English.",
+    "Setelah is pada kalimat pasif harus V3 (written), bukan bentuk dasar write."
+   ],
+   [
+    "This newspaper written in simple English.",
+    "Kata is hilang. Kalimat pasif butuh be + V3: is written."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Kemeja batik dipakai di banyak kantor setiap hari Jumat.",
+  "prompt": "Batik shirts ___ (wear) at many offices on Fridays.",
+  "hint": "kebiasaan: be + V3 (tak beraturan)",
+  "ans": "Batik shirts are worn at many offices on Fridays.",
+  "why": "Kemeja dipakai orang → pasif; batik shirts jamak, jadi are + V3 dari wear: are worn.",
+  "wrong": [
+   [
+    "Batik shirts are wore at many offices on Fridays.",
+    "Wore adalah V2; kalimat pasif memakai V3: worn."
+   ],
+   [
+    "Batik shirts are wear at many offices on Fridays.",
+    "Setelah are pada kalimat pasif harus V3 (worn), bukan bentuk dasar wear."
+   ],
+   [
+    "Batik shirts is worn at many offices on Fridays.",
+    "Batik shirts jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "On Fridays batik shirts are worn at many offices."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Saya tidak dibayar untuk lembur.",
+  "prompt": "I ___ (not / pay) for overtime.",
+  "hint": "pasif negatif, subjek I",
+  "ans": "I am not paid for overtime.",
+  "why": "Saya yang (tidak) dibayar → pasif negatif; subjek I memakai am: am not paid.",
+  "wrong": [
+   [
+    "I do not paid for overtime.",
+    "Pasif negatif memakai am not + V3, bukan do not."
+   ],
+   [
+    "I am not pay for overtime.",
+    "Setelah am not pada kalimat pasif harus V3 (paid), bukan bentuk dasar pay."
+   ],
+   [
+    "I not paid for overtime.",
+    "Kata am hilang. Pasif negatif: am not + V3 (am not paid)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Apakah situs webnya diperbarui setiap hari?",
+  "prompt": "___ (the website / update) every day?",
+  "hint": "pasif tanya, subjek tunggal",
+  "ans": "Is the website updated every day?",
+  "why": "Situs web diperbarui orang → pasif; pertanyaan: Is + subjek + V3 (updated).",
+  "wrong": [
+   [
+    "Does the website updated every day?",
+    "Pertanyaan pasif memakai is, bukan does."
+   ],
+   [
+    "Is the website update every day?",
+    "Setelah is pada kalimat pasif harus V3 (updated), bukan bentuk dasar update."
+   ],
+   [
+    "Are the website updated every day?",
+    "The website tunggal, jadi is, bukan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Bahasa Sunda dituturkan di Jawa Barat.",
+  "prompt": "Sundanese ___ (speak) in West Java.",
+  "hint": "fakta: be + V3 (tak beraturan)",
+  "ans": "Sundanese is spoken in West Java.",
+  "why": "Bahasa dituturkan orang → pasif: is + V3 dari speak, yaitu spoken.",
+  "wrong": [
+   [
+    "Sundanese is spoke in West Java.",
+    "Spoke adalah V2; kalimat pasif memakai V3: spoken."
+   ],
+   [
+    "Sundanese speaks in West Java.",
+    "Speaks (aktif) berarti bahasa Sunda yang berbicara. Bahasa dituturkan orang → is spoken."
+   ],
+   [
+    "Sundanese is speak in West Java.",
+    "Setelah is pada kalimat pasif harus V3 (spoken), bukan bentuk dasar speak."
+   ]
+  ],
+  "alt": [
+   "Sundanese is used in West Java."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Aplikasi ini digunakan oleh jutaan orang.",
+  "prompt": "This app ___ (use) by millions of people.",
+  "hint": "fakta: be + V3, subjek tunggal",
+  "ans": "This app is used by millions of people.",
+  "why": "Aplikasi digunakan orang (by millions of people) → pasif: is used.",
+  "wrong": [
+   [
+    "This app used by millions of people.",
+    "Kata is hilang. Kalimat pasif butuh be + V3: is used."
+   ],
+   [
+    "This app is use by millions of people.",
+    "Setelah is pada kalimat pasif harus V3 (used), bukan bentuk dasar use."
+   ],
+   [
+    "This app uses by millions of people.",
+    "Uses (aktif) berarti aplikasi itu yang menggunakan. Di sini aplikasi digunakan orang → is used."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Pintu belakang tidak dikunci pada malam hari.",
+  "prompt": "The back door ___ (not / lock) at night.",
+  "hint": "pasif negatif: be + not + V3",
+  "ans": "The back door is not locked at night.",
+  "why": "Pintu dikunci orang → pasif; negatifnya is not + V3: is not locked.",
+  "wrong": [
+   [
+    "The back door does not locked at night.",
+    "Pasif negatif memakai is not + V3, bukan does not."
+   ],
+   [
+    "The back door is not lock at night.",
+    "Setelah is not pada kalimat pasif harus V3 (locked), bukan bentuk dasar lock."
+   ],
+   [
+    "The back door not locked at night.",
+    "Kata is hilang. Pasif negatif: is not + V3 (is not locked)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At night the back door is not locked."
+  ]
+ },
+ {
+  "set": "pasif1",
+  "promptId": "Di mana tas-tas ini dibuat?",
+  "prompt": "Where ___ (these bags / make)?",
+  "hint": "pasif tanya: be di depan subjek",
+  "ans": "Where are these bags made?",
+  "why": "Tas dibuat orang → pasif; pertanyaan: Where + are + subjek jamak + V3 (made).",
+  "wrong": [
+   [
+    "Where these bags made?",
+    "Kata are hilang. Pertanyaan pasif butuh be sebelum subjek: Where are these bags made?"
+   ],
+   [
+    "Where do these bags made?",
+    "Pertanyaan pasif memakai are, bukan do."
+   ],
+   [
+    "Where are these bags make?",
+    "Setelah are pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Rumah ini dibangun pada tahun 1990.",
+  "prompt": "This house ___ (build) in 1990.",
+  "hint": "lampau: in 1990",
+  "ans": "This house was built in 1990.",
+  "why": "In 1990 = lampau dan rumah dibangun orang → pasif lampau: was + V3 (built).",
+  "wrong": [
+   [
+    "This house is built in 1990.",
+    "In 1990 sudah lampau, jadi was, bukan is."
+   ],
+   [
+    "This house was build in 1990.",
+    "Setelah was pada kalimat pasif harus V3 (built), bukan bentuk dasar build."
+   ],
+   [
+    "This house was builded in 1990.",
+    "Build tidak beraturan; V3-nya built, bukan builded."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Rapat itu dibatalkan pada menit terakhir kemarin.",
+  "prompt": "The meeting ___ (cancel) at the last minute yesterday.",
+  "hint": "kemarin, subjek tunggal",
+  "ans": "The meeting was canceled at the last minute yesterday.",
+  "why": "Yesterday = lampau; rapat dibatalkan orang → was + V3: was canceled.",
+  "wrong": [
+   [
+    "The meeting is canceled at the last minute yesterday.",
+    "Yesterday sudah lampau, jadi was, bukan is."
+   ],
+   [
+    "The meeting was cancel at the last minute yesterday.",
+    "Setelah was pada kalimat pasif harus V3 (canceled), bukan bentuk dasar cancel."
+   ],
+   [
+    "The meeting were canceled at the last minute yesterday.",
+    "The meeting tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "The meeting was cancelled at the last minute yesterday."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Kue ini dibuat oleh nenek saya tadi pagi.",
+  "prompt": "This cake ___ (make) by my grandmother this morning.",
+  "hint": "lampau + by (pelaku)",
+  "ans": "This cake was made by my grandmother this morning.",
+  "why": "Kue dibuat oleh nenek dan kejadiannya tadi pagi → was + V3: was made.",
+  "wrong": [
+   [
+    "This cake was make by my grandmother this morning.",
+    "Setelah was pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
+   ],
+   [
+    "This cake did made by my grandmother this morning.",
+    "Did tidak dipakai untuk pasif. Pasif lampau: was + V3 (was made)."
+   ],
+   [
+    "This cake were made by my grandmother this morning.",
+    "This cake tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Laporan itu tidak diselesaikan tepat waktu minggu lalu.",
+  "prompt": "The report ___ (not / finish) on time last week.",
+  "hint": "lampau negatif, subjek tunggal",
+  "ans": "The report was not finished on time last week.",
+  "why": "Last week = lampau; laporan diselesaikan orang → pasif negatif: was not finished.",
+  "wrong": [
+   [
+    "The report did not finished on time last week.",
+    "Pasif lampau negatif memakai was not + V3, bukan did not."
+   ],
+   [
+    "The report was not finish on time last week.",
+    "Setelah was not pada kalimat pasif harus V3 (finished), bukan bentuk dasar finish."
+   ],
+   [
+    "The report is not finished on time last week.",
+    "Last week sudah lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": [
+   "The report was not completed on time last week."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Apakah kamu diundang ke rapat Senin lalu?",
+  "prompt": "___ (you / invite) to the meeting last Monday?",
+  "hint": "tanya lampau, subjek you",
+  "ans": "Were you invited to the meeting last Monday?",
+  "why": "Last Monday = lampau; kamu yang diundang → Were you + V3 (invited).",
+  "wrong": [
+   [
+    "Did you invited to the meeting last Monday?",
+    "Pertanyaan pasif lampau memakai were, bukan did."
+   ],
+   [
+    "Was you invited to the meeting last Monday?",
+    "Subjek you memakai were, bukan was."
+   ],
+   [
+    "Were you invite to the meeting last Monday?",
+    "Setelah were pada kalimat pasif harus V3 (invited), bukan bentuk dasar invite."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Kami diundang ke pernikahan Rina bulan lalu.",
+  "prompt": "We ___ (invite) to Rina's wedding last month.",
+  "hint": "bulan lalu, subjek we",
+  "ans": "We were invited to Rina's wedding last month.",
+  "why": "Last month = lampau; kami yang diundang → pasif dengan we: were invited.",
+  "wrong": [
+   [
+    "We invited to Rina's wedding last month.",
+    "Kata were hilang. Kalimat pasif butuh be + V3: were invited. Tanpa were, artinya kami yang mengundang."
+   ],
+   [
+    "We was invited to Rina's wedding last month.",
+    "Subjek we memakai were, bukan was."
+   ],
+   [
+    "We were invite to Rina's wedding last month.",
+    "Setelah were pada kalimat pasif harus V3 (invited), bukan bentuk dasar invite."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last month we were invited to Rina's wedding."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Undangan-undangannya terkirim ke alamat yang salah kemarin.",
+  "prompt": "The invitations ___ (send) to the wrong address yesterday.",
+  "hint": "terkirim kemarin, subjek jamak",
+  "ans": "The invitations were sent to the wrong address yesterday.",
+  "why": "Yesterday = lampau; the invitations jamak dan dikirim (terkirim) → were + V3 dari send: were sent.",
+  "wrong": [
+   [
+    "The invitations were send to the wrong address yesterday.",
+    "Setelah were pada kalimat pasif harus V3 (sent), bukan bentuk dasar send."
+   ],
+   [
+    "The invitations were sended to the wrong address yesterday.",
+    "Send tidak beraturan; V3-nya sent, bukan sended."
+   ],
+   [
+    "The invitations are sent to the wrong address yesterday.",
+    "Yesterday sudah lampau, jadi were, bukan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Ibu saya dibawa ke rumah sakit tadi malam.",
+  "prompt": "My mother ___ (take) to the hospital last night.",
+  "hint": "tadi malam (tak beraturan)",
+  "ans": "My mother was taken to the hospital last night.",
+  "why": "Last night = lampau; ibu yang dibawa → was + V3 dari take: was taken.",
+  "wrong": [
+   [
+    "My mother was took to the hospital last night.",
+    "Took adalah V2; kalimat pasif memakai V3: taken."
+   ],
+   [
+    "My mother was take to the hospital last night.",
+    "Setelah was pada kalimat pasif harus V3 (taken), bukan bentuk dasar take."
+   ],
+   [
+    "My mother is taken to the hospital last night.",
+    "Last night sudah lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": [
+   "My mother was brought to the hospital last night."
+  ],
+  "orders": [
+   "Last night my mother was taken to the hospital."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Di mana tasmu ditemukan kemarin?",
+  "prompt": "Where ___ (your bag / find) yesterday?",
+  "hint": "tanya lampau (tak beraturan)",
+  "ans": "Where was your bag found yesterday?",
+  "why": "Yesterday = lampau; tas ditemukan orang → Where + was + subjek + V3 (found).",
+  "wrong": [
+   [
+    "Where did your bag found yesterday?",
+    "Pertanyaan pasif lampau memakai was, bukan did."
+   ],
+   [
+    "Where was your bag find yesterday?",
+    "Setelah was pada kalimat pasif harus V3 (found), bukan bentuk dasar find."
+   ],
+   [
+    "Where were your bag found yesterday?",
+    "Your bag tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Lagu ini ditulis oleh paman saya pada tahun 1998.",
+  "prompt": "This song ___ (write) by my uncle in 1998.",
+  "hint": "lampau + by (pelaku)",
+  "ans": "This song was written by my uncle in 1998.",
+  "why": "In 1998 = lampau; lagu ditulis oleh paman → was + V3 dari write: was written.",
+  "wrong": [
+   [
+    "This song was wrote by my uncle in 1998.",
+    "Wrote adalah V2; kalimat pasif memakai V3: written."
+   ],
+   [
+    "This song was writed by my uncle in 1998.",
+    "Write tidak beraturan; V3-nya written, bukan writed."
+   ],
+   [
+    "This song is written by my uncle in 1998.",
+    "In 1998 sudah lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Kedua printer itu diperbaiki minggu lalu.",
+  "prompt": "Both printers ___ (repair) last week.",
+  "hint": "minggu lalu, subjek jamak",
+  "ans": "Both printers were repaired last week.",
+  "why": "Last week = lampau; both printers jamak dan diperbaiki orang → were repaired.",
+  "wrong": [
+   [
+    "Both printers are repaired last week.",
+    "Last week sudah lampau, jadi were, bukan are."
+   ],
+   [
+    "Both printers were repair last week.",
+    "Setelah were pada kalimat pasif harus V3 (repaired), bukan bentuk dasar repair."
+   ],
+   [
+    "Both printers did repaired last week.",
+    "Did tidak dipakai untuk pasif. Pasif lampau: were + V3 (were repaired)."
+   ]
+  ],
+  "alt": [
+   "Both printers were fixed last week."
+  ],
+  "orders": [
+   "Last week both printers were repaired."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Para pemenang dipilih oleh juri tadi malam.",
+  "prompt": "The winners ___ (choose) by the judges last night.",
+  "hint": "lampau, jamak + by (pelaku)",
+  "ans": "The winners were chosen by the judges last night.",
+  "why": "Last night = lampau; the winners jamak dan dipilih juri → were + V3: were chosen.",
+  "wrong": [
+   [
+    "The winners were chose by the judges last night.",
+    "Chose adalah V2; kalimat pasif memakai V3: chosen."
+   ],
+   [
+    "The winners were choosed by the judges last night.",
+    "Choose tidak beraturan; V3-nya chosen, bukan choosed."
+   ],
+   [
+    "The winners was chosen by the judges last night.",
+    "The winners jamak, jadi were, bukan was."
+   ]
+  ],
+  "alt": [
+   "The winners were selected by the judges last night.",
+   "The winners were picked by the judges last night."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Para siswa tidak diizinkan pulang lebih awal kemarin.",
+  "prompt": "The students ___ (not / allow) to go home early yesterday.",
+  "hint": "lampau negatif, subjek jamak",
+  "ans": "The students were not allowed to go home early yesterday.",
+  "why": "Yesterday = lampau; para siswa yang (tidak) diizinkan → were not allowed.",
+  "wrong": [
+   [
+    "The students did not allowed to go home early yesterday.",
+    "Pasif lampau negatif memakai were not + V3, bukan did not."
+   ],
+   [
+    "The students was not allowed to go home early yesterday.",
+    "The students jamak, jadi were, bukan was."
+   ],
+   [
+    "The students were not allow to go home early yesterday.",
+    "Setelah were not pada kalimat pasif harus V3 (allowed), bukan bentuk dasar allow."
+   ]
+  ],
+  "alt": [
+   "The students were not permitted to go home early yesterday."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Dompet saya dicuri di bus kemarin.",
+  "prompt": "My wallet ___ (steal) on the bus yesterday.",
+  "hint": "kemarin, subjek tunggal",
+  "ans": "My wallet was stolen on the bus yesterday.",
+  "why": "Yesterday = lampau dan dompet dicuri orang → was + V3 dari steal: was stolen.",
+  "wrong": [
+   [
+    "My wallet was stole on the bus yesterday.",
+    "Stole adalah V2; kalimat pasif memakai V3: stolen."
+   ],
+   [
+    "My wallet was steal on the bus yesterday.",
+    "Setelah was pada kalimat pasif harus V3 (stolen), bukan bentuk dasar steal."
+   ],
+   [
+    "My wallet is stolen on the bus yesterday.",
+    "Yesterday sudah lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": [
+   "My wallet got stolen on the bus yesterday."
+  ],
+  "orders": [
+   "Yesterday my wallet was stolen on the bus."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Pencuri itu ditangkap polisi tadi malam.",
+  "prompt": "The thief ___ (catch) by the police last night.",
+  "hint": "lampau + by (pelaku)",
+  "ans": "The thief was caught by the police last night.",
+  "why": "Last night = lampau; pencuri ditangkap polisi → was + V3 dari catch: was caught.",
+  "wrong": [
+   [
+    "The thief was catched by the police last night.",
+    "Catch tidak beraturan; V3-nya caught, bukan catched."
+   ],
+   [
+    "The thief was catch by the police last night.",
+    "Setelah was pada kalimat pasif harus V3 (caught), bukan bentuk dasar catch."
+   ],
+   [
+    "The thief were caught by the police last night.",
+    "The thief tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "The thief was arrested by the police last night."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Anak yang hilang itu ditemukan di dekat pasar tadi malam.",
+  "prompt": "The lost child ___ (find) near the market last night.",
+  "hint": "tadi malam (tak beraturan)",
+  "ans": "The lost child was found near the market last night.",
+  "why": "Last night = lampau; anak itu ditemukan orang → was + V3 dari find: was found.",
+  "wrong": [
+   [
+    "The lost child was find near the market last night.",
+    "Setelah was pada kalimat pasif harus V3 (found), bukan bentuk dasar find."
+   ],
+   [
+    "The lost child was finded near the market last night.",
+    "Find tidak beraturan; V3-nya found, bukan finded."
+   ],
+   [
+    "The lost child was founded near the market last night.",
+    "Founded berasal dari kata kerja found (mendirikan). V3 dari find (menemukan) adalah found."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Pintu-pintu itu tidak dikunci tadi malam.",
+  "prompt": "The doors ___ (not / lock) last night.",
+  "hint": "lampau negatif, subjek jamak",
+  "ans": "The doors were not locked last night.",
+  "why": "Last night = lampau; the doors jamak dan dikunci orang → were not locked.",
+  "wrong": [
+   [
+    "The doors did not locked last night.",
+    "Pasif lampau negatif memakai were not + V3, bukan did not."
+   ],
+   [
+    "The doors was not locked last night.",
+    "The doors jamak, jadi were, bukan was."
+   ],
+   [
+    "The doors were not lock last night.",
+    "Setelah were not pada kalimat pasif harus V3 (locked), bukan bentuk dasar lock."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last night the doors were not locked."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Apakah kue-kue kering ini dibuat tadi pagi?",
+  "prompt": "___ (these cookies / make) this morning?",
+  "hint": "tanya lampau, subjek jamak",
+  "ans": "Were these cookies made this morning?",
+  "why": "Kejadiannya tadi pagi; these cookies jamak dan dibuat orang → Were + subjek + V3 (made).",
+  "wrong": [
+   [
+    "Did these cookies made this morning?",
+    "Pertanyaan pasif lampau memakai were, bukan did."
+   ],
+   [
+    "Was these cookies made this morning?",
+    "These cookies jamak, jadi were, bukan was."
+   ],
+   [
+    "Were these cookies make this morning?",
+    "Setelah were pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Anting-anting ini diberikan kepada saya pada tahun 2020.",
+  "prompt": "These earrings ___ (give) to me in 2020.",
+  "hint": "lampau: in 2020, subjek jamak",
+  "ans": "These earrings were given to me in 2020.",
+  "why": "In 2020 = lampau; these earrings jamak dan diberikan orang → were + V3 dari give: were given.",
+  "wrong": [
+   [
+    "These earrings were gave to me in 2020.",
+    "Gave adalah V2; kalimat pasif memakai V3: given."
+   ],
+   [
+    "These earrings were give to me in 2020.",
+    "Setelah were pada kalimat pasif harus V3 (given), bukan bentuk dasar give."
+   ],
+   [
+    "These earrings was given to me in 2020.",
+    "These earrings jamak, jadi were, bukan was."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Semua tiket terjual dalam satu jam kemarin.",
+  "prompt": "All the tickets ___ (sell) in one hour yesterday.",
+  "hint": "terjual kemarin, subjek jamak",
+  "ans": "All the tickets were sold in one hour yesterday.",
+  "why": "Yesterday = lampau; tickets jamak dan dijual (terjual) → were + V3: were sold.",
+  "wrong": [
+   [
+    "All the tickets were selled in one hour yesterday.",
+    "Sell tidak beraturan; V3-nya sold, bukan selled."
+   ],
+   [
+    "All the tickets was sold in one hour yesterday.",
+    "All the tickets jamak, jadi were, bukan was."
+   ],
+   [
+    "All the tickets were sell in one hour yesterday.",
+    "Setelah were pada kalimat pasif harus V3 (sold), bukan bentuk dasar sell."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Saya tidak dibayar untuk proyek itu tahun lalu.",
+  "prompt": "I ___ (not / pay) for that project last year.",
+  "hint": "lampau negatif, subjek I",
+  "ans": "I was not paid for that project last year.",
+  "why": "Last year = lampau; saya yang (tidak) dibayar → pasif negatif: was not paid.",
+  "wrong": [
+   [
+    "I did not paid for that project last year.",
+    "Pasif lampau negatif memakai was not + V3, bukan did not."
+   ],
+   [
+    "I was not pay for that project last year.",
+    "Setelah was not pada kalimat pasif harus V3 (paid), bukan bentuk dasar pay."
+   ],
+   [
+    "I were not paid for that project last year.",
+    "Subjek I memakai was, bukan were."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Apakah paketnya diantar kemarin?",
+  "prompt": "___ (the package / deliver) yesterday?",
+  "hint": "tanya lampau, subjek tunggal",
+  "ans": "Was the package delivered yesterday?",
+  "why": "Yesterday = lampau; paket diantar orang → Was + subjek + V3 (delivered).",
+  "wrong": [
+   [
+    "Did the package delivered yesterday?",
+    "Pertanyaan pasif lampau memakai was, bukan did."
+   ],
+   [
+    "Was the package deliver yesterday?",
+    "Setelah was pada kalimat pasif harus V3 (delivered), bukan bentuk dasar deliver."
+   ],
+   [
+    "Is the package delivered yesterday?",
+    "Yesterday sudah lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Beberapa rumah dirusak oleh banjir minggu lalu.",
+  "prompt": "Several houses ___ (damage) by the flood last week.",
+  "hint": "lampau, jamak + by (pelaku)",
+  "ans": "Several houses were damaged by the flood last week.",
+  "why": "Last week = lampau; several houses jamak dan dirusak banjir → were damaged.",
+  "wrong": [
+   [
+    "Several houses were damage by the flood last week.",
+    "Setelah were pada kalimat pasif harus V3 (damaged), bukan bentuk dasar damage."
+   ],
+   [
+    "Several houses was damaged by the flood last week.",
+    "Several houses jamak, jadi were, bukan was."
+   ],
+   [
+    "Several houses did damaged by the flood last week.",
+    "Did tidak dipakai untuk pasif. Pasif lampau: were + V3 (were damaged)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Hasil ujian diumumkan dua hari yang lalu.",
+  "prompt": "The exam results ___ (announce) two days ago.",
+  "hint": "ago, subjek jamak",
+  "ans": "The exam results were announced two days ago.",
+  "why": "Two days ago = lampau; the exam results jamak dan diumumkan orang → were announced.",
+  "wrong": [
+   [
+    "The exam results are announced two days ago.",
+    "Two days ago sudah lampau, jadi were, bukan are."
+   ],
+   [
+    "The exam results was announced two days ago.",
+    "The exam results jamak, jadi were, bukan was."
+   ],
+   [
+    "The exam results were announce two days ago.",
+    "Setelah were pada kalimat pasif harus V3 (announced), bukan bentuk dasar announce."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Two days ago the exam results were announced."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Saya diberi tahu tentang perubahan itu kemarin.",
+  "prompt": "I ___ (tell) about the change yesterday.",
+  "hint": "kemarin, subjek I",
+  "ans": "I was told about the change yesterday.",
+  "why": "Yesterday = lampau; saya yang diberi tahu → pasif dengan I: was + V3 (told).",
+  "wrong": [
+   [
+    "I told about the change yesterday.",
+    "Kata was hilang. Kalimat pasif butuh be + V3: was told. Tanpa was, artinya saya yang memberi tahu."
+   ],
+   [
+    "I was tell about the change yesterday.",
+    "Setelah was pada kalimat pasif harus V3 (told), bukan bentuk dasar tell."
+   ],
+   [
+    "I was telled about the change yesterday.",
+    "Tell tidak beraturan; V3-nya told, bukan telled."
+   ]
+  ],
+  "alt": [
+   "I was informed about the change yesterday."
+  ],
+  "orders": [
+   "Yesterday I was told about the change."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Kapan masjid ini dibangun?",
+  "prompt": "When ___ (this mosque / build)?",
+  "hint": "tanya lampau: be di depan subjek",
+  "ans": "When was this mosque built?",
+  "why": "Masjidnya sudah berdiri (lampau) dan dibangun orang → When + was + subjek + V3 (built).",
+  "wrong": [
+   [
+    "When did this mosque built?",
+    "Pertanyaan pasif lampau memakai was, bukan did."
+   ],
+   [
+    "When was this mosque build?",
+    "Setelah was pada kalimat pasif harus V3 (built), bukan bentuk dasar build."
+   ],
+   [
+    "When this mosque built?",
+    "Kata was hilang. Pertanyaan pasif butuh be sebelum subjek: When was this mosque built?"
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Foto-foto ini diambil di Bali tahun lalu.",
+  "prompt": "These photos ___ (take) in Bali last year.",
+  "hint": "tahun lalu, subjek jamak",
+  "ans": "These photos were taken in Bali last year.",
+  "why": "Last year = lampau; these photos jamak dan diambil orang → were + V3: were taken.",
+  "wrong": [
+   [
+    "These photos were took in Bali last year.",
+    "Took adalah V2; kalimat pasif memakai V3: taken."
+   ],
+   [
+    "These photos was taken in Bali last year.",
+    "These photos jamak, jadi were, bukan was."
+   ],
+   [
+    "These photos are taken in Bali last year.",
+    "Last year sudah lampau, jadi were, bukan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Dua orang terluka dalam kecelakaan tadi pagi.",
+  "prompt": "Two people ___ (injure) in the accident this morning.",
+  "hint": "terluka = be + V3; lampau, jamak",
+  "ans": "Two people were injured in the accident this morning.",
+  "why": "\"Terluka\" = be injured; kejadiannya tadi pagi dan two people jamak → were injured.",
+  "wrong": [
+   [
+    "Two people was injured in the accident this morning.",
+    "Two people jamak, jadi were, bukan was."
+   ],
+   [
+    "Two people were injure in the accident this morning.",
+    "Setelah were pada kalimat pasif harus V3 (injured), bukan bentuk dasar injure."
+   ],
+   [
+    "Two people did injured in the accident this morning.",
+    "Did tidak dipakai untuk pasif. Pasif lampau: were + V3 (were injured)."
+   ]
+  ],
+  "alt": [
+   "Two people were hurt in the accident this morning.",
+   "Two people got injured in the accident this morning.",
+   "Two people got hurt in the accident this morning."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Motor saya ditabrak mobil minggu lalu.",
+  "prompt": "My motorcycle ___ (hit) by a car last week.",
+  "hint": "lampau + by (pelaku)",
+  "ans": "My motorcycle was hit by a car last week.",
+  "why": "Last week = lampau; motor ditabrak mobil → was + V3; V3 dari hit tetap hit.",
+  "wrong": [
+   [
+    "My motorcycle was hitted by a car last week.",
+    "Hit tidak beraturan; V3-nya hit, bukan hitted."
+   ],
+   [
+    "My motorcycle is hit by a car last week.",
+    "Last week sudah lampau, jadi was, bukan is."
+   ],
+   [
+    "My motorcycle were hit by a car last week.",
+    "My motorcycle tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "My motorcycle got hit by a car last week."
+  ]
+ },
+ {
+  "set": "pasif2",
+  "promptId": "Sampah tidak diangkut kemarin.",
+  "prompt": "The trash ___ (not / collect) yesterday.",
+  "hint": "lampau negatif, tak terhitung",
+  "ans": "The trash was not collected yesterday.",
+  "why": "Yesterday = lampau; sampah diangkut orang dan trash tak terhitung → was not collected.",
+  "wrong": [
+   [
+    "The trash did not collected yesterday.",
+    "Pasif lampau negatif memakai was not + V3, bukan did not."
+   ],
+   [
+    "The trash was not collect yesterday.",
+    "Setelah was not pada kalimat pasif harus V3 (collected), bukan bentuk dasar collect."
+   ],
+   [
+    "The trash were not collected yesterday.",
+    "Trash kata benda tak terhitung (dianggap tunggal), jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "The trash was not picked up yesterday."
+  ],
+  "orders": [
+   "Yesterday the trash was not collected."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Sup ini dimasak ibu saya tadi pagi.",
+  "prompt": "My mother ___ (cook) this soup this morning.",
+  "hint": "ibu: pelaku atau dikenai?",
+  "ans": "My mother cooked this soup this morning.",
+  "why": "My mother pelakunya (yang memasak), jadi aktif; kejadiannya tadi pagi → V2: cooked.",
+  "wrong": [
+   [
+    "My mother was cooked this soup this morning.",
+    "Was cooked berarti ibu yang dimasak. Ibu pelakunya, jadi aktif: cooked."
+   ],
+   [
+    "My mother was cook this soup this morning.",
+    "Was + V1 bukan bentuk yang benar. Subjeknya pelaku, jadi cukup V2: cooked."
+   ],
+   [
+    "My mother is cooked this soup this morning.",
+    "Is cooked pasif (ibu yang dimasak) dan bukan lampau. Ibu pelakunya → cooked."
+   ]
+  ],
+  "alt": [
+   "My mother made this soup this morning."
+  ],
+  "orders": [
+   "This morning my mother cooked this soup."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Tamu-tamu kami tiba di hotel terlambat dua jam kemarin.",
+  "prompt": "Our guests ___ (arrive) at the hotel two hours late yesterday.",
+  "hint": "arrive: bisa dipasifkan?",
+  "ans": "Our guests arrived at the hotel two hours late yesterday.",
+  "why": "Arrive tidak punya objek, jadi selalu aktif; yesterday → V2: arrived.",
+  "wrong": [
+   [
+    "Our guests were arrived at the hotel two hours late yesterday.",
+    "Arrive tidak punya objek, jadi tidak bisa dipasifkan; cukup arrived."
+   ],
+   [
+    "Our guests was arrived at the hotel two hours late yesterday.",
+    "Arrive tidak bisa pasif (dan our guests pun jamak). Yang benar: arrived."
+   ],
+   [
+    "Our guests were arrive at the hotel two hours late yesterday.",
+    "Were + V1 bukan bentuk yang benar. Arrive selalu aktif: arrived."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Orang tua saya pergi ke Surabaya naik kereta minggu lalu.",
+  "prompt": "My parents ___ (go) to Surabaya by train last week.",
+  "hint": "go: bisa dipasifkan?",
+  "ans": "My parents went to Surabaya by train last week.",
+  "why": "Go tidak punya objek, jadi selalu aktif; last week → V2: went.",
+  "wrong": [
+   [
+    "My parents were went to Surabaya by train last week.",
+    "Go tidak punya objek, jadi tidak bisa dipasifkan; cukup went."
+   ],
+   [
+    "My parents were go to Surabaya by train last week.",
+    "Were + V1 bukan bentuk yang benar. Go selalu aktif: went."
+   ],
+   [
+    "My parents gone to Surabaya by train last week.",
+    "Gone adalah V3 dan tidak bisa berdiri sendiri. Kalimat aktif lampau memakai V2: went."
+   ]
+  ],
+  "alt": [
+   "My parents traveled to Surabaya by train last week.",
+   "My parents travelled to Surabaya by train last week."
+  ],
+  "orders": [
+   "Last week my parents went to Surabaya by train."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Dia (pr) dipilih menjadi ketua tim tahun lalu.",
+  "prompt": "She ___ (choose) as team leader last year.",
+  "hint": "dia: memilih atau dipilih?",
+  "ans": "She was chosen as team leader last year.",
+  "why": "Dia yang dipilih (oleh orang lain) → pasif; last year → was + V3 dari choose: was chosen.",
+  "wrong": [
+   [
+    "She chose as team leader last year.",
+    "Chose (aktif) berarti dia yang memilih. Dia dipilih → was chosen."
+   ],
+   [
+    "She was chose as team leader last year.",
+    "Chose adalah V2; kalimat pasif memakai V3: chosen."
+   ],
+   [
+    "She was choosed as team leader last year.",
+    "Choose tidak beraturan; V3-nya chosen, bukan choosed."
+   ]
+  ],
+  "alt": [
+   "She was selected as team leader last year.",
+   "She was elected as team leader last year.",
+   "She was picked as team leader last year."
+  ],
+  "orders": [
+   "Last year she was chosen as team leader."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Merokok tidak diperbolehkan di mana pun di gedung ini.",
+  "prompt": "Smoking ___ (not / allow) anywhere in this building.",
+  "hint": "merokok: pelaku atau dikenai?",
+  "ans": "Smoking is not allowed anywhere in this building.",
+  "why": "Merokok tidak diperbolehkan (oleh pengelola) → pasif negatif: is not allowed.",
+  "wrong": [
+   [
+    "Smoking does not allow anywhere in this building.",
+    "Does not allow (aktif) berarti merokok yang tidak mengizinkan. Merokok tidak diperbolehkan → is not allowed."
+   ],
+   [
+    "Smoking is not allow anywhere in this building.",
+    "Setelah is not pada kalimat pasif harus V3 (allowed), bukan bentuk dasar allow."
+   ],
+   [
+    "Smoking does not allowed anywhere in this building.",
+    "Pasif negatif memakai is not + V3, bukan does not."
+   ]
+  ],
+  "alt": [
+   "Smoking is not permitted anywhere in this building."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Apa yang terjadi di kantor kemarin?",
+  "prompt": "What ___ (happen) at the office yesterday?",
+  "hint": "happen: bisa dipasifkan?",
+  "ans": "What happened at the office yesterday?",
+  "why": "Happen tidak punya objek, jadi tidak bisa pasif; yesterday → V2: happened.",
+  "wrong": [
+   [
+    "What was happened at the office yesterday?",
+    "Happen tidak punya objek, jadi tidak bisa dipasifkan; cukup happened."
+   ],
+   [
+    "What did happened at the office yesterday?",
+    "Kalau what menjadi subjek, did tidak dipakai (dan setelah did harus V1). Yang benar: What happened."
+   ],
+   [
+    "What was happen at the office yesterday?",
+    "Was + V1 bukan bentuk yang benar. Happen selalu aktif: happened."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Dimas tampak sangat lelah setelah rapat kemarin.",
+  "prompt": "Dimas ___ (seem) very tired after the meeting yesterday.",
+  "hint": "seem: bisa dipasifkan?",
+  "ans": "Dimas seemed very tired after the meeting yesterday.",
+  "why": "Seem selalu aktif (tidak punya objek); yesterday → V2: seemed.",
+  "wrong": [
+   [
+    "Dimas was seemed very tired after the meeting yesterday.",
+    "Seem tidak bisa dipasifkan; cukup seemed."
+   ],
+   [
+    "Dimas was seem very tired after the meeting yesterday.",
+    "Seem sudah kata kerja, jadi tidak perlu was: seemed."
+   ],
+   [
+    "Dimas is seemed very tired after the meeting yesterday.",
+    "Seem tidak bisa pasif, dan yesterday butuh bentuk lampau: seemed."
+   ]
+  ],
+  "alt": [
+   "Dimas looked very tired after the meeting yesterday.",
+   "Dimas appeared very tired after the meeting yesterday."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Ribuan pesanan dikemas di gudang ini setiap hari.",
+  "prompt": "Thousands of orders ___ (pack) at this warehouse every day.",
+  "hint": "pesanan: pelaku atau dikenai?",
+  "ans": "Thousands of orders are packed at this warehouse every day.",
+  "why": "Pesanan dikenai tindakan (dikemas orang) → pasif; jamak dan kebiasaan: are packed.",
+  "wrong": [
+   [
+    "Thousands of orders pack at this warehouse every day.",
+    "Pack (aktif) berarti pesanan yang mengemas sesuatu. Pesanan dikemas → are packed."
+   ],
+   [
+    "Thousands of orders are pack at this warehouse every day.",
+    "Setelah are pada kalimat pasif harus V3 (packed), bukan bentuk dasar pack."
+   ],
+   [
+    "Thousands of orders are packing at this warehouse every day.",
+    "Are packing berarti pesanan sedang mengemas sesuatu. Pesanan dikemas → are packed."
+   ]
+  ],
+  "alt": [
+   "Thousands of orders are packaged at this warehouse every day."
+  ],
+  "orders": [
+   "Every day thousands of orders are packed at this warehouse."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Bagaimana tempe dibuat dari kedelai?",
+  "prompt": "How ___ (tempeh / make) from soybeans?",
+  "hint": "tempe: pelaku atau dikenai?",
+  "ans": "How is tempeh made from soybeans?",
+  "why": "Tempe dikenai tindakan (dibuat orang) → pertanyaan pasif: How + is + subjek + V3 (made).",
+  "wrong": [
+   [
+    "How does tempeh make from soybeans?",
+    "Does … make (aktif) berarti tempe yang membuat sesuatu. Tempe dibuat → is tempeh made."
+   ],
+   [
+    "How does tempeh made from soybeans?",
+    "Pertanyaan pasif memakai is, bukan does."
+   ],
+   [
+    "How is tempeh make from soybeans?",
+    "Setelah is pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Ponsel saya dicuri orang di stasiun kemarin.",
+  "prompt": "Someone ___ (steal) my phone at the station yesterday.",
+  "hint": "someone: pelaku atau dikenai?",
+  "ans": "Someone stole my phone at the station yesterday.",
+  "why": "Someone pelakunya (yang mencuri), jadi aktif; yesterday → V2: stole.",
+  "wrong": [
+   [
+    "Someone was stolen my phone at the station yesterday.",
+    "Was stolen berarti orang itu yang dicuri. Someone pelakunya, jadi aktif: stole."
+   ],
+   [
+    "Someone was stole my phone at the station yesterday.",
+    "Subjeknya pelaku, jadi tidak perlu was; cukup V2: stole."
+   ],
+   [
+    "Someone stolen my phone at the station yesterday.",
+    "Stolen adalah V3 dan tidak bisa berdiri sendiri. Kalimat aktif lampau memakai V2: stole."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Yesterday someone stole my phone at the station."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Laptop ini milik perusahaan, bukan milik saya.",
+  "prompt": "This laptop ___ (belong) to the company, not to me.",
+  "hint": "belong: bisa dipasifkan?",
+  "ans": "This laptop belongs to the company, not to me.",
+  "why": "Belong (to) selalu aktif dan tidak memakai be; subjek tunggal → belongs.",
+  "wrong": [
+   [
+    "This laptop is belong to the company, not to me.",
+    "Belong sudah kata kerja, jadi tidak perlu is: belongs to."
+   ],
+   [
+    "This laptop is belonged to the company, not to me.",
+    "Belong tidak bisa dipasifkan; cukup belongs."
+   ],
+   [
+    "This laptop belong to the company, not to me.",
+    "This laptop tunggal, jadi kata kerjanya diberi -s: belongs."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Jembatan ini dibangun oleh perusahaan Jepang pada tahun 2005.",
+  "prompt": "This bridge ___ (build) by a Japanese company in 2005.",
+  "hint": "jembatan: pelaku atau dikenai?",
+  "ans": "This bridge was built by a Japanese company in 2005.",
+  "why": "Jembatan dikenai tindakan (dibangun oleh perusahaan) → pasif; in 2005 → was built.",
+  "wrong": [
+   [
+    "This bridge built by a Japanese company in 2005.",
+    "Tanpa was, artinya jembatan itu yang membangun. Jembatan dibangun → was built."
+   ],
+   [
+    "This bridge was build by a Japanese company in 2005.",
+    "Setelah was pada kalimat pasif harus V3 (built), bukan bentuk dasar build."
+   ],
+   [
+    "This bridge was building by a Japanese company in 2005.",
+    "Was building berarti jembatan itu sedang membangun sesuatu. Jembatan dibangun → was built."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Sebagian besar kopi kami diekspor ke Eropa dan Jepang.",
+  "prompt": "Most of our coffee ___ (export) to Europe and Japan.",
+  "hint": "kopi: pelaku atau dikenai?",
+  "ans": "Most of our coffee is exported to Europe and Japan.",
+  "why": "Kopi dikenai tindakan (diekspor orang) → pasif; coffee tak terhitung: is exported.",
+  "wrong": [
+   [
+    "Most of our coffee export to Europe and Japan.",
+    "Export (aktif) berarti kopi itu yang mengekspor. Kopi diekspor → is exported."
+   ],
+   [
+    "Most of our coffee is export to Europe and Japan.",
+    "Setelah is pada kalimat pasif harus V3 (exported), bukan bentuk dasar export."
+   ],
+   [
+    "Most of our coffee are exported to Europe and Japan.",
+    "Coffee kata benda tak terhitung (dianggap tunggal), jadi is, bukan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Laporan ini ditulis Dimas tadi malam.",
+  "prompt": "Dimas ___ (write) this report last night.",
+  "hint": "Dimas: pelaku atau dikenai?",
+  "ans": "Dimas wrote this report last night.",
+  "why": "Dimas pelakunya (yang menulis), jadi aktif; last night → V2: wrote.",
+  "wrong": [
+   [
+    "Dimas was written this report last night.",
+    "Was written berarti Dimas yang ditulis. Dimas pelakunya, jadi aktif: wrote."
+   ],
+   [
+    "Dimas was wrote this report last night.",
+    "Subjeknya pelaku, jadi tidak perlu was; cukup V2: wrote."
+   ],
+   [
+    "Dimas written this report last night.",
+    "Written adalah V3 dan tidak bisa berdiri sendiri. Kalimat aktif lampau memakai V2: wrote."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last night Dimas wrote this report."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Kakek Budi meninggal karena serangan jantung pada tahun 2015.",
+  "prompt": "Budi's grandfather ___ (die) of a heart attack in 2015.",
+  "hint": "die: bisa dipasifkan?",
+  "ans": "Budi's grandfather died of a heart attack in 2015.",
+  "why": "Die tidak punya objek, jadi selalu aktif; in 2015 → V2: died.",
+  "wrong": [
+   [
+    "Budi's grandfather was died of a heart attack in 2015.",
+    "Die tidak punya objek, jadi tidak bisa dipasifkan; cukup died."
+   ],
+   [
+    "Budi's grandfather is died of a heart attack in 2015.",
+    "Die tidak bisa pasif, dan in 2015 butuh bentuk lampau: died."
+   ],
+   [
+    "Budi's grandfather was die of a heart attack in 2015.",
+    "Was + V1 bukan bentuk yang benar. Die selalu aktif: died."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Saya lahir di Medan pada tahun 1995.",
+  "prompt": "I ___ (be born) in Medan in 1995.",
+  "hint": "lahir: be + born",
+  "ans": "I was born in Medan in 1995.",
+  "why": "\"Lahir\" selalu be + born; lahirnya sudah lewat (1995), jadi was born.",
+  "wrong": [
+   [
+    "I born in Medan in 1995.",
+    "Kata was hilang. \"Lahir\" selalu be + born: I was born."
+   ],
+   [
+    "I was borned in Medan in 1995.",
+    "Born sudah bentuk V3; tidak ditambah -ed."
+   ],
+   [
+    "I am born in Medan in 1995.",
+    "Lahirnya sudah lewat (in 1995), jadi was born, bukan am born."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Kami disuruh menunggu di luar ruangan tadi pagi.",
+  "prompt": "We ___ (tell) to wait outside the room this morning.",
+  "hint": "kami: menyuruh atau disuruh?",
+  "ans": "We were told to wait outside the room this morning.",
+  "why": "Kami yang disuruh → pasif; kejadiannya tadi pagi dan subjek we: were told.",
+  "wrong": [
+   [
+    "We told to wait outside the room this morning.",
+    "Tanpa were, artinya kami yang menyuruh. Kami disuruh → were told."
+   ],
+   [
+    "We were tell to wait outside the room this morning.",
+    "Setelah were pada kalimat pasif harus V3 (told), bukan bentuk dasar tell."
+   ],
+   [
+    "We was told to wait outside the room this morning.",
+    "Subjek we memakai were, bukan was."
+   ]
+  ],
+  "alt": [
+   "We were asked to wait outside the room this morning."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Apakah dokumen-dokumen itu dikirim ke klien kemarin?",
+  "prompt": "___ (the documents / send) to the client yesterday?",
+  "hint": "dokumen: pelaku atau dikenai?",
+  "ans": "Were the documents sent to the client yesterday?",
+  "why": "Dokumen dikenai tindakan (dikirim orang) → pertanyaan pasif lampau: Were + subjek + V3 (sent).",
+  "wrong": [
+   [
+    "Did the documents send to the client yesterday?",
+    "Did … send (aktif) berarti dokumen yang mengirim. Dokumen dikirim → Were the documents sent."
+   ],
+   [
+    "Did the documents sent to the client yesterday?",
+    "Pertanyaan pasif lampau memakai were, bukan did."
+   ],
+   [
+    "Was the documents sent to the client yesterday?",
+    "The documents jamak, jadi were, bukan was."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Kecelakaan itu terjadi di depan rumah saya tadi malam.",
+  "prompt": "The accident ___ (happen) in front of my house last night.",
+  "hint": "terjadi: bisa dipasifkan?",
+  "ans": "The accident happened in front of my house last night.",
+  "why": "\"Terjadi\" = happen, kata kerja tanpa objek yang selalu aktif; last night → happened.",
+  "wrong": [
+   [
+    "The accident was happened in front of my house last night.",
+    "Happen tidak punya objek, jadi tidak bisa dipasifkan; cukup happened."
+   ],
+   [
+    "The accident was happen in front of my house last night.",
+    "Was + V1 bukan bentuk yang benar. Happen selalu aktif: happened."
+   ],
+   [
+    "The accident is happened in front of my house last night.",
+    "Happen tidak bisa pasif, dan last night butuh bentuk lampau: happened."
+   ]
+  ],
+  "alt": [
+   "The accident occurred in front of my house last night.",
+   "The accident took place in front of my house last night."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Paket itu datang terlambat dua hari minggu lalu.",
+  "prompt": "The package ___ (come) two days late last week.",
+  "hint": "come: bisa dipasifkan?",
+  "ans": "The package came two days late last week.",
+  "why": "Come tidak punya objek, jadi selalu aktif; last week → V2: came.",
+  "wrong": [
+   [
+    "The package was came two days late last week.",
+    "Come tidak punya objek, jadi tidak bisa dipasifkan; cukup came."
+   ],
+   [
+    "The package was come two days late last week.",
+    "Come tidak bisa pasif; kalimat lampau aktif memakai V2: came."
+   ],
+   [
+    "The package comed two days late last week.",
+    "Come tidak beraturan; V2-nya came, bukan comed."
+   ]
+  ],
+  "alt": [
+   "The package arrived two days late last week."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Rapat itu diadakan di aula utama setiap hari Jumat.",
+  "prompt": "The meeting ___ (hold) in the main hall every Friday.",
+  "hint": "rapat: pelaku atau dikenai?",
+  "ans": "The meeting is held in the main hall every Friday.",
+  "why": "Rapat dikenai tindakan (diadakan orang) → pasif; kebiasaan dan tunggal: is held.",
+  "wrong": [
+   [
+    "The meeting holds in the main hall every Friday.",
+    "Holds (aktif) berarti rapat itu yang mengadakan sesuatu. Rapat diadakan → is held."
+   ],
+   [
+    "The meeting is hold in the main hall every Friday.",
+    "Setelah is pada kalimat pasif harus V3 (held), bukan bentuk dasar hold."
+   ],
+   [
+    "The meeting is holded in the main hall every Friday.",
+    "Hold tidak beraturan; V3-nya held, bukan holded."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every Friday the meeting is held in the main hall."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Pagar kami dicat oleh ayah saya bulan lalu.",
+  "prompt": "Our fence ___ (paint) by my father last month.",
+  "hint": "pagar: pelaku atau dikenai?",
+  "ans": "Our fence was painted by my father last month.",
+  "why": "Pagar dikenai tindakan (dicat oleh ayah) → pasif; last month → was painted.",
+  "wrong": [
+   [
+    "Our fence painted by my father last month.",
+    "Tanpa was, artinya pagar itu yang mengecat. Pagar dicat → was painted."
+   ],
+   [
+    "Our fence was paint by my father last month.",
+    "Setelah was pada kalimat pasif harus V3 (painted), bukan bentuk dasar paint."
+   ],
+   [
+    "Our fence was painting by my father last month.",
+    "Was painting berarti pagar itu sedang mengecat sesuatu. Pagar dicat → was painted."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Borobudur dikunjungi ribuan wisatawan setiap tahun.",
+  "prompt": "Thousands of tourists ___ (visit) Borobudur every year.",
+  "hint": "wisatawan: pelaku atau dikenai?",
+  "ans": "Thousands of tourists visit Borobudur every year.",
+  "why": "Subjeknya thousands of tourists (yang mengunjungi) → aktif; jamak dan kebiasaan: visit.",
+  "wrong": [
+   [
+    "Thousands of tourists are visited Borobudur every year.",
+    "Are visited berarti para wisatawan yang dikunjungi. Mereka pelakunya, jadi aktif: visit."
+   ],
+   [
+    "Thousands of tourists are visit Borobudur every year.",
+    "Are + V1 bukan bentuk yang benar. Subjeknya pelaku, jadi cukup visit."
+   ],
+   [
+    "Thousands of tourists visits Borobudur every year.",
+    "Thousands of tourists jamak, jadi kata kerjanya tanpa -s: visit."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every year thousands of tourists visit Borobudur."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Masalah seperti ini ada di setiap kota besar.",
+  "prompt": "Problems like this ___ (exist) in every big city.",
+  "hint": "exist: bisa dipasifkan?",
+  "ans": "Problems like this exist in every big city.",
+  "why": "Exist tidak punya objek, jadi selalu aktif; problems jamak → exist.",
+  "wrong": [
+   [
+    "Problems like this are existed in every big city.",
+    "Exist tidak punya objek, jadi tidak bisa dipasifkan; cukup exist."
+   ],
+   [
+    "Problems like this are exist in every big city.",
+    "Exist sudah kata kerja, jadi tidak perlu are: problems exist."
+   ],
+   [
+    "Problems like this exists in every big city.",
+    "Subjeknya problems (jamak), jadi kata kerjanya tanpa -s: exist."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Motor saya dicuri dari tempat parkir tadi malam.",
+  "prompt": "My motorcycle ___ (steal) from the parking lot last night.",
+  "hint": "motor: pelaku atau dikenai?",
+  "ans": "My motorcycle was stolen from the parking lot last night.",
+  "why": "Motor dikenai tindakan (dicuri orang) → pasif; last night → was stolen.",
+  "wrong": [
+   [
+    "My motorcycle stole from the parking lot last night.",
+    "Stole (aktif) berarti motor itu yang mencuri. Motor dicuri orang → was stolen."
+   ],
+   [
+    "My motorcycle was stole from the parking lot last night.",
+    "Stole adalah V2; kalimat pasif memakai V3: stolen."
+   ],
+   [
+    "My motorcycle was steal from the parking lot last night.",
+    "Setelah was pada kalimat pasif harus V3 (stolen), bukan bentuk dasar steal."
+   ]
+  ],
+  "alt": [
+   "My motorcycle got stolen from the parking lot last night."
+  ],
+  "orders": [
+   "Last night my motorcycle was stolen from the parking lot."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Dimas tidak diundang ke rapat kemarin.",
+  "prompt": "Dimas ___ (not / invite) to the meeting yesterday.",
+  "hint": "Dimas: mengundang atau diundang?",
+  "ans": "Dimas was not invited to the meeting yesterday.",
+  "why": "Dimas yang (tidak) diundang → pasif negatif; yesterday → was not invited.",
+  "wrong": [
+   [
+    "Dimas did not invite to the meeting yesterday.",
+    "Did not invite (aktif) berarti Dimas yang tidak mengundang. Dimas tidak diundang → was not invited."
+   ],
+   [
+    "Dimas did not invited to the meeting yesterday.",
+    "Pasif memakai be, bukan did: was not invited."
+   ],
+   [
+    "Dimas was not invite to the meeting yesterday.",
+    "Setelah was not pada kalimat pasif harus V3 (invited), bukan bentuk dasar invite."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Perusahaan kami membuat suku cadang motor.",
+  "prompt": "Our company ___ (make) spare parts for motorcycles.",
+  "hint": "perusahaan: pelaku atau dikenai?",
+  "ans": "Our company makes spare parts for motorcycles.",
+  "why": "Our company pelakunya (yang membuat) dan ini fakta → aktif present simple: makes.",
+  "wrong": [
+   [
+    "Our company is made spare parts for motorcycles.",
+    "Is made berarti perusahaan yang dibuat. Perusahaan pelakunya, jadi aktif: makes."
+   ],
+   [
+    "Our company is make spare parts for motorcycles.",
+    "Is + V1 bukan bentuk yang benar. Subjeknya pelaku, jadi cukup makes."
+   ],
+   [
+    "Our company making spare parts for motorcycles.",
+    "Making tanpa be bukan kata kerja lengkap. Untuk fakta pakai present simple: makes."
+   ]
+  ],
+  "alt": [
+   "Our company produces spare parts for motorcycles.",
+   "Our company manufactures spare parts for motorcycles."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Harga beras naik setiap tahun menjelang Lebaran.",
+  "prompt": "The price of rice ___ (rise) every year before Lebaran.",
+  "hint": "rise (naik): bisa dipasifkan?",
+  "ans": "The price of rice rises every year before Lebaran.",
+  "why": "Rise (naik) tidak punya objek, jadi selalu aktif; subjek tunggal dan kebiasaan → rises.",
+  "wrong": [
+   [
+    "The price of rice is risen every year before Lebaran.",
+    "Rise tidak punya objek, jadi tidak bisa dipasifkan; cukup rises."
+   ],
+   [
+    "The price of rice is rise every year before Lebaran.",
+    "Is + V1 bukan bentuk yang benar. Rise selalu aktif: rises."
+   ],
+   [
+    "The price of rice rise every year before Lebaran.",
+    "Subjeknya the price (tunggal), jadi kata kerjanya diberi -s: rises."
+   ]
+  ],
+  "alt": [
+   "The price of rice goes up every year before Lebaran.",
+   "The price of rice increases every year before Lebaran."
+  ],
+  "orders": [
+   "Every year the price of rice rises before Lebaran."
+  ]
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Di mana kedua anakmu lahir?",
+  "prompt": "Where ___ (your two children / be born)?",
+  "hint": "lahir: be + born, tanya",
+  "ans": "Where were your two children born?",
+  "why": "\"Lahir\" = be born; lahirnya sudah lewat dan children jamak → Where were … born?",
+  "wrong": [
+   [
+    "Where did your two children born?",
+    "Born dipakai dengan be, bukan did: Where were your two children born?"
+   ],
+   [
+    "Where was your two children born?",
+    "Your two children jamak, jadi were, bukan was."
+   ],
+   [
+    "Where your two children born?",
+    "Kata were hilang. \"Lahir\" selalu be + born: Where were … born?"
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif3",
+  "promptId": "Pemenangnya diumumkan di akhir acara tadi malam.",
+  "prompt": "The winner ___ (announce) at the end of the event last night.",
+  "hint": "pemenang: pelaku atau dikenai?",
+  "ans": "The winner was announced at the end of the event last night.",
+  "why": "Pemenang dikenai tindakan (diumumkan panitia) → pasif; last night → was announced.",
+  "wrong": [
+   [
+    "The winner announced at the end of the event last night.",
+    "Tanpa was, artinya pemenang itu yang mengumumkan sesuatu. Pemenang diumumkan → was announced."
+   ],
+   [
+    "The winner was announce at the end of the event last night.",
+    "Setelah was pada kalimat pasif harus V3 (announced), bukan bentuk dasar announce."
+   ],
+   [
+    "The winner was announcing at the end of the event last night.",
+    "Was announcing berarti pemenang sedang mengumumkan sesuatu. Pemenang diumumkan → was announced."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Hasilnya akan diumumkan besok pagi.",
+  "prompt": "The results ___ (will / announce) tomorrow morning.",
+  "hint": "akan di- (besok)",
+  "ans": "The results will be announced tomorrow morning.",
+  "why": "Tomorrow = masa depan; hasil diumumkan orang → will be + V3: will be announced.",
+  "wrong": [
+   [
+    "The results will announced tomorrow morning.",
+    "Be hilang. Pasif masa depan: will be + V3 (will be announced)."
+   ],
+   [
+    "The results will be announce tomorrow morning.",
+    "Setelah will be pada kalimat pasif harus V3 (announced), bukan bentuk dasar announce."
+   ],
+   [
+    "The results will being announced tomorrow morning.",
+    "Setelah will dipakai be, bukan being: will be announced."
+   ]
+  ],
+  "alt": [
+   "The results are going to be announced tomorrow morning."
+  ],
+  "orders": [
+   "Tomorrow morning the results will be announced."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Lebih dari lima puluh keluhan sudah diterima sejak hari Senin.",
+  "prompt": "Over fifty complaints ___ (receive) since Monday.",
+  "hint": "sejak … sampai sekarang, jamak",
+  "ans": "Over fifty complaints have been received since Monday.",
+  "why": "Since Monday → present perfect; complaints jamak dan diterima orang → have been received.",
+  "wrong": [
+   [
+    "Over fifty complaints have received since Monday.",
+    "Been hilang; have received berarti keluhan itu yang menerima. Pasif: have been received."
+   ],
+   [
+    "Over fifty complaints have being received since Monday.",
+    "Setelah have dipakai been, bukan being: have been received."
+   ],
+   [
+    "Over fifty complaints has been received since Monday.",
+    "Complaints jamak, jadi have, bukan has."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Kamar-kamarnya sedang dibersihkan sekarang. Silakan tunggu di lobi.",
+  "prompt": "The rooms ___ (clean) right now. Please wait in the lobby.",
+  "hint": "sedang di- (right now), jamak",
+  "ans": "The rooms are being cleaned right now. Please wait in the lobby.",
+  "why": "Right now = sedang berlangsung; the rooms jamak dan dibersihkan orang → are being cleaned.",
+  "wrong": [
+   [
+    "The rooms are cleaning right now. Please wait in the lobby.",
+    "Are cleaning berarti kamar-kamar itu yang sedang membersihkan. \"Sedang dibersihkan\" = are being cleaned."
+   ],
+   [
+    "The rooms are been cleaned right now. Please wait in the lobby.",
+    "Setelah are dipakai being, bukan been: are being cleaned."
+   ],
+   [
+    "The rooms is being cleaned right now. Please wait in the lobby.",
+    "The rooms jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Helm harus dipakai setiap saat di lokasi proyek.",
+  "prompt": "Helmets must ___ (wear) at all times on the construction site.",
+  "hint": "modal + be + V3",
+  "ans": "Helmets must be worn at all times on the construction site.",
+  "why": "Helm dipakai orang → pasif; setelah must: be + V3 dari wear (be worn).",
+  "wrong": [
+   [
+    "Helmets must worn at all times on the construction site.",
+    "Be hilang. Setelah must pada kalimat pasif: be + V3 (must be worn)."
+   ],
+   [
+    "Helmets must be wore at all times on the construction site.",
+    "Wore adalah V2; kalimat pasif memakai V3: worn."
+   ],
+   [
+    "Helmets must be wear at all times on the construction site.",
+    "Setelah be pada kalimat pasif harus V3 (worn), bukan bentuk dasar wear."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Apakah rapat besok akan direkam?",
+  "prompt": "___ (be going to / tomorrow's meeting / record)?",
+  "hint": "rencana, tanya: going to + be + V3",
+  "ans": "Is tomorrow's meeting going to be recorded?",
+  "why": "Rapat direkam orang → pasif; pertanyaan rencana: Is + subjek + going to be + V3 (recorded).",
+  "wrong": [
+   [
+    "Is tomorrow's meeting going to recorded?",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be recorded)."
+   ],
+   [
+    "Is tomorrow's meeting going to be record?",
+    "Setelah be pada kalimat pasif harus V3 (recorded), bukan bentuk dasar record."
+   ],
+   [
+    "Does tomorrow's meeting going to be recorded?",
+    "Going to memakai be (is), bukan does."
+   ]
+  ],
+  "alt": [
+   "Will tomorrow's meeting be recorded?"
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Makan malam akan disajikan jam tujuh malam ini.",
+  "prompt": "Dinner ___ (will / serve) at seven tonight.",
+  "hint": "akan di- (malam ini)",
+  "ans": "Dinner will be served at seven tonight.",
+  "why": "Tonight = masa depan; makan malam disajikan orang → will be served.",
+  "wrong": [
+   [
+    "Dinner will served at seven tonight.",
+    "Be hilang. Pasif masa depan: will be + V3 (will be served)."
+   ],
+   [
+    "Dinner will be serve at seven tonight.",
+    "Setelah will be pada kalimat pasif harus V3 (served), bukan bentuk dasar serve."
+   ],
+   [
+    "Dinner will being served at seven tonight.",
+    "Setelah will dipakai be, bukan being: will be served."
+   ]
+  ],
+  "alt": [
+   "Dinner is going to be served at seven tonight."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Mobil saya sedang diperbaiki sekarang, jadi tadi saya naik taksi.",
+  "prompt": "My car ___ (repair) right now, so I took a taxi.",
+  "hint": "sedang di- (right now)",
+  "ans": "My car is being repaired right now, so I took a taxi.",
+  "why": "Right now = sedang berlangsung; mobil diperbaiki orang → is being + V3: is being repaired.",
+  "wrong": [
+   [
+    "My car is repairing right now, so I took a taxi.",
+    "Is repairing berarti mobil itu yang sedang memperbaiki. \"Sedang diperbaiki\" = is being repaired."
+   ],
+   [
+    "My car is been repaired right now, so I took a taxi.",
+    "Setelah is dipakai being, bukan been: is being repaired."
+   ],
+   [
+    "My car is being repair right now, so I took a taxi.",
+    "Setelah is being pada kalimat pasif harus V3 (repaired), bukan bentuk dasar repair."
+   ]
+  ],
+  "alt": [
+   "My car is being fixed right now, so I took a taxi."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Tiket bisa dibeli secara online atau di stasiun.",
+  "prompt": "Tickets can ___ (buy) online or at the station.",
+  "hint": "modal + be + V3",
+  "ans": "Tickets can be bought online or at the station.",
+  "why": "Tiket dibeli orang → pasif; setelah can: be + V3 dari buy (be bought).",
+  "wrong": [
+   [
+    "Tickets can buy online or at the station.",
+    "Can buy (aktif) berarti tiket yang membeli. \"Bisa dibeli\" = can be bought."
+   ],
+   [
+    "Tickets can bought online or at the station.",
+    "Be hilang. Setelah can pada kalimat pasif: be + V3 (can be bought)."
+   ],
+   [
+    "Tickets can be buy online or at the station.",
+    "Setelah be pada kalimat pasif harus V3 (bought), bukan bentuk dasar buy."
+   ]
+  ],
+  "alt": [
+   "Tickets can be purchased online or at the station."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Acara itu akan diadakan di Yogyakarta tahun depan.",
+  "prompt": "The event ___ (be going to / hold) in Yogyakarta next year.",
+  "hint": "rencana: going to + be + V3",
+  "ans": "The event is going to be held in Yogyakarta next year.",
+  "why": "Rencana tahun depan; acara diadakan orang → is going to be + V3 dari hold: held.",
+  "wrong": [
+   [
+    "The event is going to held in Yogyakarta next year.",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be held)."
+   ],
+   [
+    "The event is going to be hold in Yogyakarta next year.",
+    "Setelah be pada kalimat pasif harus V3 (held), bukan bentuk dasar hold."
+   ],
+   [
+    "The event going to be held in Yogyakarta next year.",
+    "Kata is hilang: is going to be held."
+   ]
+  ],
+  "alt": [
+   "The event will be held in Yogyakarta next year.",
+   "The event is being held in Yogyakarta next year."
+  ],
+  "orders": [
+   "Next year the event is going to be held in Yogyakarta."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Kapan jadwal baru akan dibagikan kepada tim?",
+  "prompt": "When ___ (will / the new schedule / share) with the team?",
+  "hint": "akan di-, kalimat tanya",
+  "ans": "When will the new schedule be shared with the team?",
+  "why": "Pertanyaan pasif masa depan: will + subjek + be + V3 → will the new schedule be shared.",
+  "wrong": [
+   [
+    "When will the new schedule shared with the team?",
+    "Be hilang. Setelah subjek harus be + V3: be shared."
+   ],
+   [
+    "When will the new schedule be share with the team?",
+    "Setelah be pada kalimat pasif harus V3 (shared), bukan bentuk dasar share."
+   ],
+   [
+    "When will be the new schedule shared with the team?",
+    "Urutannya salah: be diletakkan setelah subjek (will the new schedule be shared)."
+   ]
+  ],
+  "alt": [
+   "When is the new schedule going to be shared with the team?"
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Gedung ini sudah dipakai sebagai sekolah sejak tahun 1950.",
+  "prompt": "This building ___ (use) as a school since 1950.",
+  "hint": "sejak 1950 sampai sekarang, di-",
+  "ans": "This building has been used as a school since 1950.",
+  "why": "Since 1950 (sampai sekarang) → present perfect; gedung dipakai orang → has been used.",
+  "wrong": [
+   [
+    "This building has used as a school since 1950.",
+    "Been hilang; has used berarti gedung itu yang memakai. Pasif: has been used."
+   ],
+   [
+    "This building is used as a school since 1950.",
+    "Since 1950 (dari dulu sampai sekarang) butuh has been + V3, bukan is + V3."
+   ],
+   [
+    "This building has been use as a school since 1950.",
+    "Setelah has been pada kalimat pasif harus V3 (used), bukan bentuk dasar use."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Dokumen Anda sedang diperiksa oleh petugas sekarang.",
+  "prompt": "Your documents ___ (check) by the officer right now.",
+  "hint": "sedang di- + by (pelaku)",
+  "ans": "Your documents are being checked by the officer right now.",
+  "why": "Right now = sedang berlangsung; dokumen diperiksa oleh petugas → are being checked.",
+  "wrong": [
+   [
+    "Your documents are checking by the officer right now.",
+    "Are checking berarti dokumen itu yang sedang memeriksa. \"Sedang diperiksa\" = are being checked."
+   ],
+   [
+    "Your documents are been checked by the officer right now.",
+    "Setelah are dipakai being, bukan been: are being checked."
+   ],
+   [
+    "Your documents are being check by the officer right now.",
+    "Setelah are being pada kalimat pasif harus V3 (checked), bukan bentuk dasar check."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Pasar lama itu akan dibangun kembali tahun depan.",
+  "prompt": "The old market ___ (be going to / rebuild) next year.",
+  "hint": "rencana: going to + be + V3",
+  "ans": "The old market is going to be rebuilt next year.",
+  "why": "Rencana tahun depan; pasar dibangun kembali (oleh orang) → is going to be + V3: rebuilt.",
+  "wrong": [
+   [
+    "The old market is going to rebuilt next year.",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be rebuilt)."
+   ],
+   [
+    "The old market is going to be rebuild next year.",
+    "Setelah be pada kalimat pasif harus V3 (rebuilt), bukan bentuk dasar rebuild."
+   ],
+   [
+    "The old market is going be rebuilt next year.",
+    "To hilang: is going to be rebuilt."
+   ]
+  ],
+  "alt": [
+   "The old market will be rebuilt next year."
+  ],
+  "orders": [
+   "Next year the old market is going to be rebuilt."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Pesanan Anda akan diantar dalam tiga hari.",
+  "prompt": "Your order ___ (will / deliver) within three days.",
+  "hint": "akan di- (masa depan)",
+  "ans": "Your order will be delivered within three days.",
+  "why": "Dalam tiga hari = masa depan; pesanan diantar orang → will be delivered.",
+  "wrong": [
+   [
+    "Your order will delivered within three days.",
+    "Be hilang. Pasif masa depan: will be + V3 (will be delivered)."
+   ],
+   [
+    "Your order will be deliver within three days.",
+    "Setelah will be pada kalimat pasif harus V3 (delivered), bukan bentuk dasar deliver."
+   ],
+   [
+    "Your order will been delivered within three days.",
+    "Setelah will dipakai be, bukan been: will be delivered."
+   ]
+  ],
+  "alt": [
+   "Your order is going to be delivered within three days."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "AC itu belum dibersihkan sejak tahun lalu.",
+  "prompt": "The air conditioner ___ (not / clean) since last year.",
+  "hint": "belum di- sejak …",
+  "ans": "The air conditioner has not been cleaned since last year.",
+  "why": "Since last year (sampai sekarang) → present perfect; AC dibersihkan orang → has not been cleaned.",
+  "wrong": [
+   [
+    "The air conditioner has not cleaned since last year.",
+    "Been hilang; has not cleaned berarti AC itu yang belum membersihkan. Pasif: has not been cleaned."
+   ],
+   [
+    "The air conditioner has not being cleaned since last year.",
+    "Setelah has not dipakai been, bukan being."
+   ],
+   [
+    "The air conditioner have not been cleaned since last year.",
+    "The air conditioner tunggal, jadi has, bukan have."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Sebuah mal baru sedang dibangun di dekat rumah kami sekarang.",
+  "prompt": "A new mall ___ (build) near our house right now.",
+  "hint": "sedang di- (right now)",
+  "ans": "A new mall is being built near our house right now.",
+  "why": "Right now = sedang berlangsung; mal dibangun orang → is being + V3: is being built.",
+  "wrong": [
+   [
+    "A new mall is building near our house right now.",
+    "Is building berarti mal itu yang sedang membangun. \"Sedang dibangun\" = is being built."
+   ],
+   [
+    "A new mall is been built near our house right now.",
+    "Setelah is dipakai being, bukan been: is being built."
+   ],
+   [
+    "A new mall is being build near our house right now.",
+    "Setelah is being pada kalimat pasif harus V3 (built), bukan bentuk dasar build."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Pintu ini sebaiknya tidak dikunci selama jam kerja.",
+  "prompt": "This door should not ___ (lock) during office hours.",
+  "hint": "modal + not + be + V3",
+  "ans": "This door should not be locked during office hours.",
+  "why": "Pintu dikunci orang → pasif; setelah should not: be + V3 (be locked).",
+  "wrong": [
+   [
+    "This door should not locked during office hours.",
+    "Be hilang. Setelah should not pada kalimat pasif: be + V3 (should not be locked)."
+   ],
+   [
+    "This door should not be lock during office hours.",
+    "Setelah be pada kalimat pasif harus V3 (locked), bukan bentuk dasar lock."
+   ],
+   [
+    "This door should not being locked during office hours.",
+    "Setelah should not dipakai be, bukan being."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Saya akan dipindahkan ke kantor Medan bulan depan.",
+  "prompt": "I ___ (be going to / transfer) to the Medan office next month.",
+  "hint": "rencana: going to + be + V3",
+  "ans": "I am going to be transferred to the Medan office next month.",
+  "why": "Saya yang dipindahkan (oleh perusahaan) → pasif; rencana bulan depan: am going to be transferred.",
+  "wrong": [
+   [
+    "I am going to transferred to the Medan office next month.",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be transferred)."
+   ],
+   [
+    "I am going to be transfer to the Medan office next month.",
+    "Setelah be pada kalimat pasif harus V3 (transferred), bukan bentuk dasar transfer."
+   ],
+   [
+    "I going to be transferred to the Medan office next month.",
+    "Kata am hilang: I am going to be transferred."
+   ]
+  ],
+  "alt": [
+   "I will be transferred to the Medan office next month.",
+   "I am being transferred to the Medan office next month.",
+   "I am going to be moved to the Medan office next month.",
+   "I will be moved to the Medan office next month."
+  ],
+  "orders": [
+   "Next month I am going to be transferred to the Medan office."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Jalan ini sudah diperbaiki tiga kali sejak Januari.",
+  "prompt": "This road ___ (repair) three times since January.",
+  "hint": "sejak … sampai sekarang, di-",
+  "ans": "This road has been repaired three times since January.",
+  "why": "Since January (sampai sekarang) → present perfect; jalan diperbaiki orang → has been repaired.",
+  "wrong": [
+   [
+    "This road has repaired three times since January.",
+    "Been hilang; has repaired berarti jalan itu yang memperbaiki. Pasif: has been repaired."
+   ],
+   [
+    "This road has being repaired three times since January.",
+    "Setelah has dipakai been, bukan being: has been repaired."
+   ],
+   [
+    "This road has been repair three times since January.",
+    "Setelah has been pada kalimat pasif harus V3 (repaired), bukan bentuk dasar repair."
+   ]
+  ],
+  "alt": [
+   "This road has been fixed three times since January."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Ruang rapat sedang tidak dipakai saat ini.",
+  "prompt": "The meeting room ___ (not / use) at the moment.",
+  "hint": "sedang tidak di- (at the moment)",
+  "ans": "The meeting room is not being used at the moment.",
+  "why": "At the moment = sedang berlangsung; ruang rapat (tidak) dipakai → is not being used.",
+  "wrong": [
+   [
+    "The meeting room is not using at the moment.",
+    "Is not using berarti ruang rapat yang tidak memakai sesuatu. Pasif: is not being used."
+   ],
+   [
+    "The meeting room is not been used at the moment.",
+    "Setelah is not dipakai being, bukan been."
+   ],
+   [
+    "The meeting room is not being use at the moment.",
+    "Setelah being pada kalimat pasif harus V3 (used), bukan bentuk dasar use."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At the moment the meeting room is not being used."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Obat ini sebaiknya diminum setelah makan.",
+  "prompt": "This medicine should ___ (take) after meals.",
+  "hint": "modal + be + V3",
+  "ans": "This medicine should be taken after meals.",
+  "why": "Obat diminum orang → pasif; setelah should: be + V3 dari take (be taken).",
+  "wrong": [
+   [
+    "This medicine should taken after meals.",
+    "Be hilang. Setelah should pada kalimat pasif: be + V3 (should be taken)."
+   ],
+   [
+    "This medicine should be took after meals.",
+    "Took adalah V2; kalimat pasif memakai V3: taken."
+   ],
+   [
+    "This medicine should be take after meals.",
+    "Setelah be pada kalimat pasif harus V3 (taken), bukan bentuk dasar take."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Gaji kami tidak akan dinaikkan tahun ini.",
+  "prompt": "Our salaries ___ (be going to / not / raise) this year.",
+  "hint": "rencana negatif: going to + be + V3",
+  "ans": "Our salaries are not going to be raised this year.",
+  "why": "Gaji dinaikkan (oleh perusahaan) → pasif; rencana negatif: are not going to be raised.",
+  "wrong": [
+   [
+    "Our salaries are not going to raised this year.",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be raised)."
+   ],
+   [
+    "Our salaries are not going to be raise this year.",
+    "Setelah be pada kalimat pasif harus V3 (raised), bukan bentuk dasar raise."
+   ],
+   [
+    "Our salaries is not going to be raised this year.",
+    "Our salaries jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [
+   "Our salaries will not be raised this year.",
+   "Our salaries are not going to be increased this year.",
+   "Our salaries will not be increased this year."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Anda akan dibayar pada akhir bulan.",
+  "prompt": "You ___ (will / pay) at the end of the month.",
+  "hint": "akan di- (masa depan)",
+  "ans": "You will be paid at the end of the month.",
+  "why": "Anda yang akan dibayar → pasif masa depan: will be + V3 (paid).",
+  "wrong": [
+   [
+    "You will paid at the end of the month.",
+    "Be hilang. Pasif masa depan: will be + V3 (will be paid)."
+   ],
+   [
+    "You will be pay at the end of the month.",
+    "Setelah will be pada kalimat pasif harus V3 (paid), bukan bentuk dasar pay."
+   ],
+   [
+    "You will been paid at the end of the month.",
+    "Setelah will dipakai be, bukan been: will be paid."
+   ]
+  ],
+  "alt": [
+   "You are going to be paid at the end of the month."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Rina baru saja dipromosikan menjadi ketua tim.",
+  "prompt": "Rina ___ (just / promote) to team leader.",
+  "hint": "baru saja di- (just)",
+  "ans": "Rina has just been promoted to team leader.",
+  "why": "\"Baru saja\" (just) → present perfect; Rina yang dipromosikan → has just been promoted.",
+  "wrong": [
+   [
+    "Rina has just promoted to team leader.",
+    "Been hilang; tanpa been artinya Rina yang mempromosikan orang lain. Pasif: has just been promoted."
+   ],
+   [
+    "Rina has just being promoted to team leader.",
+    "Setelah has dipakai been, bukan being."
+   ],
+   [
+    "Rina has just been promote to team leader.",
+    "Setelah been pada kalimat pasif harus V3 (promoted), bukan bentuk dasar promote."
+   ]
+  ],
+  "alt": [
+   "Rina was just promoted to team leader."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Laporan ini harus diselesaikan sebelum jam lima hari ini.",
+  "prompt": "This report must ___ (finish) before five today.",
+  "hint": "modal + be + V3",
+  "ans": "This report must be finished before five today.",
+  "why": "Laporan diselesaikan orang → pasif; setelah must: be + V3 (be finished).",
+  "wrong": [
+   [
+    "This report must finished before five today.",
+    "Be hilang. Setelah must pada kalimat pasif: be + V3 (must be finished)."
+   ],
+   [
+    "This report must be finish before five today.",
+    "Setelah be pada kalimat pasif harus V3 (finished), bukan bentuk dasar finish."
+   ],
+   [
+    "This report must been finished before five today.",
+    "Setelah must dipakai be, bukan been."
+   ]
+  ],
+  "alt": [
+   "This report must be completed before five today.",
+   "This report must be done before five today."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Dua manajer baru akan direkrut bulan depan.",
+  "prompt": "Two new managers ___ (be going to / hire) next month.",
+  "hint": "rencana: going to + be + V3",
+  "ans": "Two new managers are going to be hired next month.",
+  "why": "Rencana bulan depan; manajer direkrut perusahaan → are going to be + V3: hired.",
+  "wrong": [
+   [
+    "Two new managers are going to hired next month.",
+    "Be hilang. Setelah going to pada kalimat pasif: be + V3 (to be hired)."
+   ],
+   [
+    "Two new managers are going to be hire next month.",
+    "Setelah be pada kalimat pasif harus V3 (hired), bukan bentuk dasar hire."
+   ],
+   [
+    "Two new managers is going to be hired next month.",
+    "Two new managers jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [
+   "Two new managers will be hired next month."
+  ],
+  "orders": [
+   "Next month two new managers are going to be hired."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Kartu lama tidak akan diterima mulai bulan depan.",
+  "prompt": "Old cards ___ (will / not / accept) starting next month.",
+  "hint": "tidak akan di- (masa depan)",
+  "ans": "Old cards will not be accepted starting next month.",
+  "why": "Next month = masa depan; kartu (tidak) diterima → will not be + V3: will not be accepted.",
+  "wrong": [
+   [
+    "Old cards will not accepted starting next month.",
+    "Be hilang. Pasif masa depan negatif: will not be + V3."
+   ],
+   [
+    "Old cards will not be accept starting next month.",
+    "Setelah will not be pada kalimat pasif harus V3 (accepted), bukan bentuk dasar accept."
+   ],
+   [
+    "Old cards will not been accepted starting next month.",
+    "Setelah will not dipakai be, bukan been."
+   ]
+  ],
+  "alt": [
+   "Old cards are not going to be accepted starting next month."
+  ]
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Sejauh ini sudah berapa orang yang diundang?",
+  "prompt": "How many people ___ (invite) so far?",
+  "hint": "sejauh ini (so far), di-",
+  "ans": "How many people have been invited so far?",
+  "why": "So far (sampai sekarang) → present perfect; orang-orang itu diundang → have been invited.",
+  "wrong": [
+   [
+    "How many people have invited so far?",
+    "Been hilang; have invited berarti orang-orang itu yang mengundang. Pasif: have been invited."
+   ],
+   [
+    "How many people have being invited so far?",
+    "Setelah have dipakai been, bukan being."
+   ],
+   [
+    "How many people has been invited so far?",
+    "People jamak, jadi have, bukan has."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Apakah para tamu sedang dilayani sekarang?",
+  "prompt": "___ (the guests / serve) right now?",
+  "hint": "sedang di-? (right now)",
+  "ans": "Are the guests being served right now?",
+  "why": "Pertanyaan \"sedang di-\": Are + subjek + being + V3 → Are the guests being served.",
+  "wrong": [
+   [
+    "Are the guests been served right now?",
+    "Setelah are dipakai being, bukan been."
+   ],
+   [
+    "Are the guests being serve right now?",
+    "Setelah being pada kalimat pasif harus V3 (served), bukan bentuk dasar serve."
+   ],
+   [
+    "Do the guests being served right now?",
+    "Pasif continuous memakai are, bukan do: Are the guests being served."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif4",
+  "promptId": "Apakah tiket ini bisa dipakai lebih dari sekali?",
+  "prompt": "Can this ticket ___ (use) more than once?",
+  "hint": "modal + subjek + be + V3",
+  "ans": "Can this ticket be used more than once?",
+  "why": "Tiket dipakai orang → pasif; pertanyaan dengan can: Can + subjek + be + V3 (be used).",
+  "wrong": [
+   [
+    "Can this ticket used more than once?",
+    "Be hilang. Pasif dengan can: Can this ticket be used…?"
+   ],
+   [
+    "Can this ticket be use more than once?",
+    "Setelah be pada kalimat pasif harus V3 (used), bukan bentuk dasar use."
+   ],
+   [
+    "Can this ticket use more than once?",
+    "Can … use (aktif) berarti tiket yang memakai sesuatu. \"Bisa dipakai\" = can be used."
+   ]
+  ],
+  "alt": []
+ }
+]

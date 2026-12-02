@@ -10,7 +10,14 @@ export type GrammarSub =
   | "prep"
   | "conj"
   | "irr"
-  | "num";
+  | "num"
+  | "pron"
+  | "art"
+  | "modal"
+  | "comp"
+  | "pasif"
+  | "ving"
+  | "cond";
 
 /** Where a section sits in the list: what to start with, what comes next,
  * and what is only looked up. */
@@ -27,14 +34,22 @@ export const GRAMMAR_SUBS: {
   group: (typeof GRAMMAR_GROUPS)[number];
 }[] = [
   { id: "bedo", label: "Kata bantu", group: "Mulai dari sini" },
+  { id: "pron", label: "Kata ganti", group: "Mulai dari sini" },
   { id: "thit", label: "This / It", group: "Mulai dari sini" },
   { id: "tense", label: "Memilih tense", group: "Mulai dari sini" },
   { id: "ask", label: "Bertanya", group: "Mulai dari sini" },
-  { id: "been", label: "Was / Have / Been", group: "Lanjut" },
+  { id: "art", label: "A / An / The & jamak", group: "Lanjut" },
   { id: "prep", label: "In / On / At", group: "Lanjut" },
-  { id: "conj", label: "Kata sambung", group: "Lanjut" },
+  // Before Was / Have / Been: have been / have gone need V3.
   { id: "irr", label: "Kata kerja tak beraturan", group: "Lanjut" },
-  { id: "num", label: "Angka", group: "Lanjut" },
+  { id: "been", label: "Was / Have / Been", group: "Lanjut" },
+  { id: "modal", label: "Modal", group: "Lanjut" },
+  { id: "comp", label: "Perbandingan", group: "Lanjut" },
+  { id: "conj", label: "Kata sambung", group: "Lanjut" },
+  { id: "pasif", label: "Pasif (di-)", group: "Lanjut" },
+  { id: "ving", label: "To + V1 / V-ing", group: "Lanjut" },
+  { id: "cond", label: "Pengandaian (if)", group: "Lanjut" },
+  { id: "num", label: "Angka", group: "Referensi" },
   { id: "istilah", label: "Istilah (S, V1…)", group: "Referensi" },
 ];
 
@@ -59,4 +74,14 @@ export interface Detail {
     steps: DetailStep[];
     traps: [string, string, string][];
   };
+}
+
+/** A small table to look things up in, above a topic's steps. */
+export interface LookupTable {
+  title: string;
+  note: string;
+  /** Column names, without the first (row name) column. */
+  cols: string[];
+  /** [row name, ...one cell per column] */
+  rows: string[][];
 }

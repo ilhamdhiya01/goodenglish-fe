@@ -2854,5 +2854,730 @@
    ]
   ],
   "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada seekor kucing di bawah meja.",
+  "prompt": "___ (there is / there are / have) a cat under the table.",
+  "hint": "keberadaan, satu benda",
+  "ans": "There is a cat under the table.",
+  "why": "Menyatakan ada sesuatu di suatu tempat memakai there; a cat tunggal → There is.",
+  "wrong": [
+   [
+    "There are a cat under the table.",
+    "A cat tunggal, jadi pakai There is, bukan There are."
+   ],
+   [
+    "There have a cat under the table.",
+    "There tidak digabung dengan have; untuk keberadaan pakai There is."
+   ],
+   [
+    "Have a cat under the table.",
+    "Have butuh subjek pemilik; untuk \"ada … di …\" pakai There is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Saya punya dua saudara laki-laki dan satu saudara perempuan.",
+  "prompt": "I ___ (have) two brothers and one sister.",
+  "hint": "kepemilikan, subjek I",
+  "ans": "I have two brothers and one sister.",
+  "why": "Ada pemiliknya (I), jadi pakai have; subjek I → have.",
+  "wrong": [
+   [
+    "I has two brothers and one sister.",
+    "Subjek I memakai have, bukan has."
+   ],
+   [
+    "I am have two brothers and one sister.",
+    "Have sudah kata kerja, jadi tidak didahului am."
+   ],
+   [
+    "I there are two brothers and one sister.",
+    "There are untuk keberadaan dan tidak dipakai setelah subjek pemilik; pakai I have."
+   ]
+  ],
+  "alt": [
+   "I have got two brothers and one sister."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada dua kursi di dapur.",
+  "prompt": "___ (there is / there are / have) two chairs in the kitchen.",
+  "hint": "keberadaan, jamak",
+  "ans": "There are two chairs in the kitchen.",
+  "why": "Menyatakan ada sesuatu di suatu tempat memakai there; two chairs jamak → There are.",
+  "wrong": [
+   [
+    "There is two chairs in the kitchen.",
+    "Two chairs jamak, jadi pakai There are, bukan There is."
+   ],
+   [
+    "There have two chairs in the kitchen.",
+    "There tidak digabung dengan have; untuk keberadaan pakai There are."
+   ],
+   [
+    "Have two chairs in the kitchen.",
+    "Have butuh subjek pemilik; untuk \"ada … di …\" pakai There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Rumah saya punya tiga kamar tidur.",
+  "prompt": "___ (my house / in my house) three bedrooms.",
+  "hint": "rumah sebagai pemilik",
+  "ans": "My house has three bedrooms.",
+  "why": "Rumah menjadi subjek pemilik, jadi My house has…; tanpa in dan tanpa there.",
+  "wrong": [
+   [
+    "In my house have three bedrooms.",
+    "Have butuh subjek; in my house bukan subjek. Pakai My house has… atau There are … in my house."
+   ],
+   [
+    "My house have three bedrooms.",
+    "My house tunggal, jadi pakai has, bukan have."
+   ],
+   [
+    "My house there are three bedrooms.",
+    "Subjek my house tidak langsung diikuti there are; pakai My house has."
+   ]
+  ],
+  "alt": [
+   "My house has got three bedrooms."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada toko buku di dekat sini.",
+  "prompt": "___ (there is / it is / it has) a bookstore near here.",
+  "hint": "ada … di …, bukan it",
+  "ans": "There is a bookstore near here.",
+  "why": "Untuk menyatakan ada sesuatu di suatu tempat pakai There is, bukan It.",
+  "wrong": [
+   [
+    "It is a bookstore near here.",
+    "It is berarti \"itu adalah\"; untuk menyatakan keberadaan pakai There is."
+   ],
+   [
+    "It has a bookstore near here.",
+    "It has berarti \"itu punya\", padahal tidak ada pemiliknya; pakai There is."
+   ],
+   [
+    "There are a bookstore near here.",
+    "A bookstore tunggal, jadi pakai There is, bukan There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Tidak ada bank di dekat sini.",
+  "prompt": "___ (there / not) a bank near here.",
+  "hint": "tidak ada, satu benda",
+  "ans": "There is not a bank near here.",
+  "why": "\"Tidak ada\" untuk benda tunggal di suatu tempat → There is not a…",
+  "wrong": [
+   [
+    "There are not a bank near here.",
+    "A bank tunggal, jadi pakai There is not, bukan There are not."
+   ],
+   [
+    "There does not have a bank near here.",
+    "There tidak digabung dengan does not have; yang benar There is not."
+   ],
+   [
+    "There not a bank near here.",
+    "Setelah there perlu be; yang benar There is not."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Rina punya ponsel baru.",
+  "prompt": "Rina ___ (have) a new phone.",
+  "hint": "kepemilikan, subjek tunggal",
+  "ans": "Rina has a new phone.",
+  "why": "Ada pemiliknya (Rina), jadi pakai have/has; Rina tunggal → has.",
+  "wrong": [
+   [
+    "Rina have a new phone.",
+    "Rina (dia) tunggal, jadi pakai has, bukan have."
+   ],
+   [
+    "Rina is have a new phone.",
+    "Have sudah kata kerja, jadi tidak didahului is."
+   ],
+   [
+    "Rina there is a new phone.",
+    "There is untuk keberadaan; pemiliknya Rina, jadi pakai Rina has."
+   ]
+  ],
+  "alt": [
+   "Rina has got a new phone."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada toilet di lantai ini?",
+  "prompt": "___ (there is / there are) a toilet on this floor?",
+  "hint": "tanya keberadaan, tunggal",
+  "ans": "Is there a toilet on this floor?",
+  "why": "Pertanyaan keberadaan: is pindah ke depan there → Is there a…?",
+  "wrong": [
+   [
+    "Are there a toilet on this floor?",
+    "A toilet tunggal, jadi pakai Is there, bukan Are there."
+   ],
+   [
+    "Is have a toilet on this floor?",
+    "Is tidak digabung dengan have; untuk menanyakan keberadaan pakai Is there."
+   ],
+   [
+    "Does there a toilet on this floor?",
+    "Pertanyaan dengan there memakai be (Is there), bukan does."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada banyak orang di pasar hari ini.",
+  "prompt": "___ (there is / there are / it has) many people at the market today.",
+  "hint": "keberadaan, banyak orang",
+  "ans": "There are many people at the market today.",
+  "why": "People jamak, jadi keberadaannya dinyatakan dengan There are.",
+  "wrong": [
+   [
+    "There is many people at the market today.",
+    "People jamak (banyak orang), jadi pakai There are, bukan There is."
+   ],
+   [
+    "There has many people at the market today.",
+    "There tidak digabung dengan has; untuk keberadaan pakai There are."
+   ],
+   [
+    "It has many people at the market today.",
+    "It has berarti \"itu punya\"; untuk \"ada … di …\" pakai There are."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Today there are many people at the market."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Kami punya taman kecil di belakang rumah kami.",
+  "prompt": "We ___ (have) a small garden behind our house.",
+  "hint": "kepemilikan, subjek we",
+  "ans": "We have a small garden behind our house.",
+  "why": "Ada pemiliknya (we), jadi pakai have; subjek we → have.",
+  "wrong": [
+   [
+    "We has a small garden behind our house.",
+    "Subjek we memakai have, bukan has."
+   ],
+   [
+    "We are have a small garden behind our house.",
+    "Have sudah kata kerja, jadi tidak didahului are."
+   ],
+   [
+    "We there is a small garden behind our house.",
+    "There is tidak dipakai setelah subjek pemilik; pakai We have."
+   ]
+  ],
+  "alt": [
+   "We have got a small garden behind our house."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada susu di kulkas.",
+  "prompt": "___ (there is / there are / it has) some milk in the fridge.",
+  "hint": "milk tidak bisa dihitung",
+  "ans": "There is some milk in the fridge.",
+  "why": "Milk tidak bisa dihitung, jadi dianggap tunggal → There is.",
+  "wrong": [
+   [
+    "There are some milk in the fridge.",
+    "Milk tidak bisa dihitung, jadi pakai There is, bukan There are."
+   ],
+   [
+    "There have some milk in the fridge.",
+    "There tidak digabung dengan have; untuk keberadaan pakai There is."
+   ],
+   [
+    "It has some milk in the fridge.",
+    "It has berarti \"itu punya\"; untuk \"ada … di …\" pakai There is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada toko di dekat kantormu?",
+  "prompt": "___ (there is / there are) any shops near your office?",
+  "hint": "tanya keberadaan, jamak",
+  "ans": "Are there any shops near your office?",
+  "why": "Shops jamak, jadi pertanyaannya Are there any…?",
+  "wrong": [
+   [
+    "Is there any shops near your office?",
+    "Shops jamak, jadi pakai Are there, bukan Is there."
+   ],
+   [
+    "Are there have any shops near your office?",
+    "Setelah Are there tidak perlu have; cukup Are there any shops."
+   ],
+   [
+    "Do there any shops near your office?",
+    "Pertanyaan dengan there memakai be (Are there), bukan do."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Saya tidak punya payung.",
+  "prompt": "I ___ (not / have) an umbrella.",
+  "hint": "tidak punya, subjek I",
+  "ans": "I do not have an umbrella.",
+  "why": "Have (punya) kata kerja biasa, jadi negatifnya do not have.",
+  "wrong": [
+   [
+    "I no have an umbrella.",
+    "\"Tidak punya\" bukan no have; negatifnya memakai kata bantu: do not have."
+   ],
+   [
+    "I am not have an umbrella.",
+    "Am not tidak dipakai sebelum have; pakai do not."
+   ],
+   [
+    "I does not have an umbrella.",
+    "Subjek I memakai do, bukan does."
+   ]
+  ],
+  "alt": [
+   "I have not got an umbrella."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada lima orang di keluarga saya.",
+  "prompt": "___ (there is / there are / have) five people in my family.",
+  "hint": "keberadaan, lima orang",
+  "ans": "There are five people in my family.",
+  "why": "Five people jamak, jadi keberadaannya dinyatakan dengan There are.",
+  "wrong": [
+   [
+    "There is five people in my family.",
+    "Five people jamak, jadi pakai There are, bukan There is."
+   ],
+   [
+    "There have five people in my family.",
+    "There tidak digabung dengan have; untuk keberadaan pakai There are."
+   ],
+   [
+    "Have five people in my family.",
+    "Have butuh subjek pemilik; untuk \"ada … di …\" pakai There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Hotel itu punya kolam renang yang besar.",
+  "prompt": "The hotel ___ (have / there is) a big swimming pool.",
+  "hint": "hotel sebagai pemilik",
+  "ans": "The hotel has a big swimming pool.",
+  "why": "The hotel menjadi subjek pemilik dan tunggal → has.",
+  "wrong": [
+   [
+    "The hotel there is a big swimming pool.",
+    "Setelah subjek pemilik (the hotel) pakai has, bukan there is."
+   ],
+   [
+    "The hotel have a big swimming pool.",
+    "The hotel tunggal, jadi pakai has, bukan have."
+   ],
+   [
+    "The hotel is a big swimming pool.",
+    "Is berarti \"adalah\"; hotelnya punya kolam renang, jadi pakai has."
+   ]
+  ],
+  "alt": [
+   "The hotel has got a big swimming pool."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada ATM di dekat sini? Ya, ada.",
+  "prompt": "Is there an ATM near here? Yes, ___ (there / it).",
+  "hint": "jawaban pendek, ikuti Is there",
+  "ans": "Is there an ATM near here? Yes, there is.",
+  "why": "Pertanyaan Is there…? dijawab pendek dengan Yes, there is.",
+  "wrong": [
+   [
+    "Is there an ATM near here? Yes, it is.",
+    "Pertanyaannya memakai there, jadi jawabannya there is, bukan it is."
+   ],
+   [
+    "Is there an ATM near here? Yes, there are.",
+    "An ATM tunggal dan pertanyaannya Is there, jadi jawabannya there is."
+   ],
+   [
+    "Is there an ATM near here? Yes, have.",
+    "\"Ya, ada\" bukan Yes, have; jawaban pendeknya Yes, there is."
+   ]
+  ],
+  "alt": [
+   "Is there an ATM near here? Yes, there is one."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Tidak ada gula di dalam kopi ini.",
+  "prompt": "___ (there / not) any sugar in this coffee.",
+  "hint": "tidak ada, tak terhitung",
+  "ans": "There is not any sugar in this coffee.",
+  "why": "Sugar tidak bisa dihitung, jadi \"tidak ada\" → There is not any…",
+  "wrong": [
+   [
+    "There are not any sugar in this coffee.",
+    "Sugar tidak bisa dihitung, jadi pakai There is not, bukan There are not."
+   ],
+   [
+    "Not have any sugar in this coffee.",
+    "\"Tidak ada\" di sini bukan not have; tidak ada pemiliknya, jadi pakai There is not."
+   ],
+   [
+    "There have not any sugar in this coffee.",
+    "There tidak digabung dengan have; yang benar There is not."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Dia (pr) tidak punya laptop.",
+  "prompt": "She ___ (not / have) a laptop.",
+  "hint": "tidak punya, subjek she",
+  "ans": "She does not have a laptop.",
+  "why": "Have (punya) kata kerja biasa; subjek she → does not have.",
+  "wrong": [
+   [
+    "She do not have a laptop.",
+    "Subjek she memakai does, bukan do."
+   ],
+   [
+    "She does not has a laptop.",
+    "Setelah does not kata kerjanya bentuk dasar: have."
+   ],
+   [
+    "She is not have a laptop.",
+    "Is not tidak dipakai sebelum have; pakai does not."
+   ]
+  ],
+  "alt": [
+   "She has not got a laptop."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada pohon besar di belakang sekolah itu.",
+  "prompt": "___ (there is / there are / has) a big tree behind the school.",
+  "hint": "keberadaan, satu pohon",
+  "ans": "There is a big tree behind the school.",
+  "why": "A big tree tunggal, jadi keberadaannya dinyatakan dengan There is.",
+  "wrong": [
+   [
+    "There has a big tree behind the school.",
+    "There tidak digabung dengan has; untuk keberadaan pakai There is."
+   ],
+   [
+    "Have a big tree behind the school.",
+    "Have butuh subjek pemilik; untuk \"ada … di …\" pakai There is."
+   ],
+   [
+    "There are a big tree behind the school.",
+    "A big tree tunggal, jadi pakai There is, bukan There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Kantor kami punya dapur kecil.",
+  "prompt": "___ (our office / in our office) a small kitchen.",
+  "hint": "kantor sebagai pemilik",
+  "ans": "Our office has a small kitchen.",
+  "why": "Our office menjadi subjek pemilik dan tunggal → Our office has…, tanpa in.",
+  "wrong": [
+   [
+    "In our office have a small kitchen.",
+    "Have butuh subjek; in our office bukan subjek. Pakai Our office has…"
+   ],
+   [
+    "In our office has a small kitchen.",
+    "Has butuh subjek; buang in supaya our office menjadi subjeknya."
+   ],
+   [
+    "Our office there is a small kitchen.",
+    "Subjek our office tidak langsung diikuti there is; pakai Our office has."
+   ]
+  ],
+  "alt": [
+   "Our office has got a small kitchen."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada air di dalam botol itu?",
+  "prompt": "___ (there is / there are) any water in the bottle?",
+  "hint": "tanya, water tak terhitung",
+  "ans": "Is there any water in the bottle?",
+  "why": "Water tidak bisa dihitung, jadi pertanyaannya Is there any…?",
+  "wrong": [
+   [
+    "Are there any water in the bottle?",
+    "Water tidak bisa dihitung, jadi pakai Is there, bukan Are there."
+   ],
+   [
+    "Is it any water in the bottle?",
+    "It menunjuk benda tertentu; untuk menanyakan keberadaan pakai Is there."
+   ],
+   [
+    "Does have any water in the bottle?",
+    "Does have butuh subjek pemilik; untuk menanyakan keberadaan pakai Is there."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada beberapa pisang di atas meja.",
+  "prompt": "___ (there is / there are / they are) some bananas on the table.",
+  "hint": "keberadaan, beberapa buah",
+  "ans": "There are some bananas on the table.",
+  "why": "Bananas jamak, jadi keberadaannya dinyatakan dengan There are.",
+  "wrong": [
+   [
+    "There is some bananas on the table.",
+    "Bananas jamak, jadi pakai There are, bukan There is."
+   ],
+   [
+    "They are some bananas on the table.",
+    "They are berarti \"mereka/itu adalah\"; untuk menyatakan keberadaan pakai There are."
+   ],
+   [
+    "There have some bananas on the table.",
+    "There tidak digabung dengan have; untuk keberadaan pakai There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Mereka punya tiga anak.",
+  "prompt": "They ___ (have) three children.",
+  "hint": "kepemilikan, subjek they",
+  "ans": "They have three children.",
+  "why": "Ada pemiliknya (they), jadi pakai have; subjek they → have.",
+  "wrong": [
+   [
+    "They has three children.",
+    "Subjek they memakai have, bukan has."
+   ],
+   [
+    "They are have three children.",
+    "Have sudah kata kerja, jadi tidak didahului are."
+   ],
+   [
+    "They there are three children.",
+    "There are untuk keberadaan; pemiliknya they, jadi pakai They have."
+   ]
+  ],
+  "alt": [
+   "They have got three children."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Tidak ada bus setelah pukul sepuluh.",
+  "prompt": "___ (there / not) any buses after ten o'clock.",
+  "hint": "tidak ada, jamak",
+  "ans": "There are not any buses after ten o'clock.",
+  "why": "Buses jamak, jadi \"tidak ada\" → There are not any…",
+  "wrong": [
+   [
+    "There is not any buses after ten o'clock.",
+    "Buses jamak, jadi pakai There are not, bukan There is not."
+   ],
+   [
+    "There do not have any buses after ten o'clock.",
+    "There tidak digabung dengan do not have; yang benar There are not."
+   ],
+   [
+    "No have any buses after ten o'clock.",
+    "\"Tidak ada\" bukan no have; untuk keberadaan pakai There are not."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Kami tidak punya PR hari ini.",
+  "prompt": "We ___ (not / have) any homework today.",
+  "hint": "tidak punya, subjek we",
+  "ans": "We do not have any homework today.",
+  "why": "Ada subjek pemilik (we), jadi negatifnya do not have, bukan there is not.",
+  "wrong": [
+   [
+    "We are not have any homework today.",
+    "Are not tidak dipakai sebelum have; pakai do not."
+   ],
+   [
+    "We not have any homework today.",
+    "Not butuh kata bantu; di sini do not have."
+   ],
+   [
+    "We there is not any homework today.",
+    "There is not tidak dipakai setelah subjek pemilik; pakai We do not have."
+   ]
+  ],
+  "alt": [
+   "We have not got any homework today."
+  ],
+  "orders": [
+   "Today we do not have any homework."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ada surat untukmu di meja kerja.",
+  "prompt": "___ (there is / it has / there have) a letter for you on the desk.",
+  "hint": "keberadaan, satu surat",
+  "ans": "There is a letter for you on the desk.",
+  "why": "A letter tunggal dan tidak ada pemiliknya, jadi pakai There is.",
+  "wrong": [
+   [
+    "It has a letter for you on the desk.",
+    "It has berarti \"itu punya\"; untuk menyatakan ada surat di meja pakai There is."
+   ],
+   [
+    "There have a letter for you on the desk.",
+    "There tidak digabung dengan have; yang benar There is."
+   ],
+   [
+    "There are a letter for you on the desk.",
+    "A letter tunggal, jadi pakai There is, bukan There are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada banyak siswa di kelasmu?",
+  "prompt": "___ (there is / there are) many students in your class?",
+  "hint": "tanya keberadaan, banyak",
+  "ans": "Are there many students in your class?",
+  "why": "Students jamak, jadi pertanyaannya Are there many…?",
+  "wrong": [
+   [
+    "Is there many students in your class?",
+    "Students jamak, jadi pakai Are there, bukan Is there."
+   ],
+   [
+    "Are they many students in your class?",
+    "They berarti \"mereka\"; untuk menanyakan keberadaan pakai Are there."
+   ],
+   [
+    "Does have many students in your class?",
+    "Does have butuh subjek pemilik; untuk menanyakan keberadaan pakai Are there."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Orang tua saya punya sebuah toko kecil.",
+  "prompt": "My parents ___ (have) a small shop.",
+  "hint": "kepemilikan, subjek jamak",
+  "ans": "My parents have a small shop.",
+  "why": "Ada pemiliknya (my parents), jadi pakai have; subjek jamak → have.",
+  "wrong": [
+   [
+    "My parents has a small shop.",
+    "My parents jamak, jadi pakai have, bukan has."
+   ],
+   [
+    "My parents there is a small shop.",
+    "There is untuk keberadaan; pemiliknya my parents, jadi pakai have."
+   ],
+   [
+    "My parents are a small shop.",
+    "Are berarti \"adalah\"; orang tua saya punya toko, jadi pakai have."
+   ]
+  ],
+  "alt": [
+   "My parents have got a small shop."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Apakah ada telur? Tidak, tidak ada.",
+  "prompt": "Are there any eggs? No, ___ (there / not).",
+  "hint": "jawaban pendek, ikuti Are there",
+  "ans": "Are there any eggs? No, there are not.",
+  "why": "Pertanyaan Are there…? dijawab pendek dengan No, there are not.",
+  "wrong": [
+   [
+    "Are there any eggs? No, there is not.",
+    "Pertanyaannya Are there (eggs jamak), jadi jawabannya there are not."
+   ],
+   [
+    "Are there any eggs? No, they are not.",
+    "Pertanyaannya memakai there, jadi jawabannya there are not, bukan they are not."
+   ],
+   [
+    "Are there any eggs? No, not have.",
+    "\"Tidak ada\" bukan not have; jawaban pendeknya No, there are not."
+   ]
+  ],
+  "alt": [
+   "Are there any eggs? No, there are none.",
+   "Are there any eggs? No, there are not any."
+  ]
+ },
+ {
+  "set": "bedo5",
+  "promptId": "Ayah saya tidak punya sepeda motor.",
+  "prompt": "My father ___ (not / have) a motorcycle.",
+  "hint": "tidak punya, subjek tunggal",
+  "ans": "My father does not have a motorcycle.",
+  "why": "Have (punya) kata kerja biasa; my father tunggal → does not have.",
+  "wrong": [
+   [
+    "My father do not have a motorcycle.",
+    "My father tunggal, jadi pakai does not, bukan do not."
+   ],
+   [
+    "My father not have a motorcycle.",
+    "Not butuh kata bantu; di sini does not have."
+   ],
+   [
+    "My father does not has a motorcycle.",
+    "Setelah does not kata kerjanya bentuk dasar: have."
+   ]
+  ],
+  "alt": [
+   "My father has not got a motorcycle."
+  ]
  }
 ]

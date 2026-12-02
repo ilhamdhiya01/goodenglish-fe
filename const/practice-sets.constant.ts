@@ -3,7 +3,20 @@
 // jadi jangan diganti setelah dirilis.
 
 export type PracticeTopic =
-  "whb" | "irr" | "prep" | "bedo" | "tense" | "conj" | "thit";
+  | "whb"
+  | "irr"
+  | "prep"
+  | "bedo"
+  | "tense"
+  | "conj"
+  | "thit"
+  | "pron"
+  | "art"
+  | "modal"
+  | "comp"
+  | "pasif"
+  | "ving"
+  | "cond";
 
 /** [id set, nomor, judul, keterangan] */
 export type PracticeSet = [string, string, string, string];
@@ -151,6 +164,12 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Sedang vs kebiasaan",
         "Be + -ing untuk yang sedang terjadi, tanpa be untuk kebiasaan, dan campuran.",
       ],
+      [
+        "bedo5",
+        "SET 5",
+        "There is / there are vs have",
+        '"Ada" untuk keberadaan (there is / are) vs punya (have / has).',
+      ],
     ],
   },
   tense: {
@@ -175,9 +194,16 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Will vs going to",
         "Keputusan spontan (will) vs rencana / bukti yang terlihat (going to).",
       ],
+      // Shown before the mixed set; ids stay as released.
+      [
+        "tense5",
+        "SET 4",
+        "Sedang (lampau) vs lampau",
+        "Past continuous (was / were + -ing) vs past simple: I was cooking when he called.",
+      ],
       [
         "tense4",
-        "SET 4",
+        "SET 5",
         "Campuran",
         "Semua tense inti dicampur. Tentukan dari penanda waktunya.",
       ],
@@ -243,6 +269,218 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
       ],
     ],
   },
+  pron: {
+    intro:
+      "Pilih kata ganti yang tepat. Lihat dulu posisinya: subjek (he), objek (him), sebelum kata benda (his), atau berdiri sendiri (his / mine).",
+    sets: [
+      [
+        "pron1",
+        "SET 1",
+        "He / she / it / they",
+        "Kata ganti subjek: he vs she, it untuk benda, they untuk jamak.",
+      ],
+      [
+        "pron2",
+        "SET 2",
+        "Me / him / her / them",
+        "Kata ganti objek, setelah kata kerja dan preposisi: call me, for her.",
+      ],
+      [
+        "pron3",
+        "SET 3",
+        "My / your / his / her / their",
+        "Kata milik sebelum kata benda: my name, her bag, their house.",
+      ],
+      [
+        "pron4",
+        "SET 4",
+        "Mine / yours & campuran",
+        "Milik tanpa kata benda (It's mine), lalu semua bentuk dicampur.",
+      ],
+    ],
+  },
+  art: {
+    intro:
+      "Pilih a, an, the, atau tanpa artikel (—), dan bentuk jamak yang tepat. Tanya dulu: satu atau banyak, bisa dihitung atau tidak, sudah jelas yang mana atau belum.",
+    sets: [
+      [
+        "art1",
+        "SET 1",
+        "A atau an",
+        "Satu benda yang bisa dihitung wajib a / an: a nurse, an hour. Bunyi awal yang menentukan.",
+      ],
+      [
+        "art2",
+        "SET 2",
+        "A / an atau the",
+        "Pertama disebut → a / an. Sudah jelas yang mana, atau hanya satu → the.",
+      ],
+      // art4 was written as the plural set and is shown third.
+      [
+        "art4",
+        "SET 3",
+        "Jamak & tak terhitung",
+        "two children, many people, some information (tanpa -s), much vs many.",
+      ],
+      [
+        "art3",
+        "SET 4",
+        "Tanpa artikel",
+        "Hal umum tanpa the: I like music. Juga have breakfast, by bus, at home.",
+      ],
+    ],
+  },
+  modal: {
+    intro:
+      "Pilih modal yang cocok dengan artinya, lalu ingat bentuknya: modal + kata kerja dasar, tanpa to dan tanpa -s.",
+    sets: [
+      [
+        "modal1",
+        "SET 1",
+        "Can / could",
+        "Bisa, boleh, dan minta tolong: She can swim. Can I …? Could you …?",
+      ],
+      [
+        "modal2",
+        "SET 2",
+        "Must / have to",
+        "Harus, tidak boleh (mustn't), tidak perlu (don't have to), dan lampau (had to).",
+      ],
+      [
+        "modal3",
+        "SET 3",
+        "Should / might / may",
+        "Sebaiknya (should) dan mungkin (might / may): He might be late, bukan He maybe late.",
+      ],
+      [
+        "modal4",
+        "SET 4",
+        "Campuran & menebak",
+        "Semua modal dicampur, ditambah must be (pasti) dan can't be (tidak mungkin).",
+      ],
+      [
+        "modal5",
+        "SET 5",
+        "Should have / could have / must have",
+        "Modal + have + V3 untuk masa lampau: I should have called you.",
+      ],
+    ],
+  },
+  comp: {
+    intro:
+      "Isi bagian kosong dengan bentuk perbandingan yang tepat. Kata pendek → -er / -est, kata panjang → more / most, dan jangan pakai keduanya sekaligus.",
+    sets: [
+      [
+        "comp1",
+        "SET 1",
+        "-er / more … than",
+        "Lebih … daripada: cheaper than, more expensive than. Bukan more cheap, bukan from.",
+      ],
+      [
+        "comp2",
+        "SET 2",
+        "The -est / the most",
+        "Paling: the cheapest, the most expensive. Selalu pakai the.",
+      ],
+      [
+        "comp3",
+        "SET 3",
+        "Tak beraturan & as … as",
+        "better, worse, the best, the worst, dan as tall as (sama tingginya).",
+      ],
+      [
+        "comp4",
+        "SET 4",
+        "Campuran",
+        "Semua bentuk dicampur, ditambah much cheaper, the same as, one of the best.",
+      ],
+    ],
+  },
+  pasif: {
+    intro:
+      "Isi bagian kosong dengan bentuk pasif (be + V3) atau aktif. Tanya dulu: subjeknya melakukan, atau dikenai tindakan?",
+    sets: [
+      [
+        "pasif1",
+        "SET 1",
+        "Is / are + V3",
+        "Pasif untuk fakta dan kebiasaan: Rice is grown here. English is spoken.",
+      ],
+      [
+        "pasif2",
+        "SET 2",
+        "Was / were + V3",
+        "Pasif lampau: It was built in 1990. Bukan was build, bukan builded.",
+      ],
+      [
+        "pasif3",
+        "SET 3",
+        "Aktif atau pasif?",
+        'Tidak semua "di-" jadi pasif: It happened, bukan It was happened.',
+      ],
+      [
+        "pasif4",
+        "SET 4",
+        "Tense lain & campuran",
+        "will be sent, has been fixed, is being repaired, must be finished.",
+      ],
+    ],
+  },
+  ving: {
+    intro:
+      "Isi bagian kosong dengan to + kata kerja dasar, bentuk -ing, atau kata kerja dasar saja. Kata sebelum bagian kosong yang menentukan.",
+    sets: [
+      [
+        "ving1",
+        "SET 1",
+        "To + V1",
+        "want to go, decide to stay, happy to help, dan to untuk tujuan (to buy milk).",
+      ],
+      [
+        "ving2",
+        "SET 2",
+        "V-ing",
+        "enjoy swimming, finish working, dan setelah preposisi: before leaving, good at cooking.",
+      ],
+      [
+        "ving3",
+        "SET 3",
+        "Jebakan",
+        "look forward to meeting, used to vs be used to, let / make tanpa to, stop to vs stop -ing.",
+      ],
+      ["ving4", "SET 4", "Campuran", "Semua pola dicampur, konteks kerja."],
+    ],
+  },
+  cond: {
+    intro:
+      "Isi bagian kosong dengan bentuk kata kerja yang tepat. Tanya dulu: mungkin terjadi, hanya khayalan sekarang, atau sudah lewat?",
+    sets: [
+      [
+        "cond1",
+        "SET 1",
+        "If + present, will",
+        "Mungkin terjadi: If it rains, I will stay home. Tanpa will setelah if.",
+      ],
+      [
+        "cond2",
+        "SET 2",
+        "If + V2, would",
+        "Khayalan sekarang: If I had more time, I would learn Japanese. If I were you …",
+      ],
+      [
+        "cond3",
+        "SET 3",
+        "If + had V3, would have",
+        "Andai dulu: If I had known, I would have come.",
+      ],
+      [
+        "cond4",
+        "SET 4",
+        "Wish & campuran",
+        "I wish I had a car, I wish I had studied, lalu semua tipe dicampur.",
+      ],
+    ],
+  },
 };
 
 /**
@@ -263,6 +501,12 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     prep2: "beginner",
     tense1: "beginner",
     irr1: "beginner",
+    bedo5: "beginner",
+    pron1: "beginner",
+    pron2: "beginner",
+    pron3: "beginner",
+    art1: "beginner",
+    modal1: "beginner",
     bedo4: "pre",
     thit4: "pre",
     whb3: "pre",
@@ -272,6 +516,18 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     tense3: "pre",
     irr2: "pre",
     conj1: "pre",
+    tense5: "pre",
+    pron4: "pre",
+    art2: "pre",
+    art4: "pre",
+    modal2: "pre",
+    modal3: "pre",
+    comp1: "pre",
+    comp2: "pre",
+    pasif1: "pre",
+    pasif2: "pre",
+    ving1: "pre",
+    cond1: "pre",
     whb5: "inter",
     prep4: "inter",
     tense4: "inter",
@@ -279,10 +535,23 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     irr4: "inter",
     conj2: "inter",
     conj3: "inter",
+    art3: "inter",
+    modal4: "inter",
+    comp3: "inter",
+    comp4: "inter",
+    pasif3: "inter",
+    pasif4: "inter",
+    ving2: "inter",
+    ving3: "inter",
+    cond2: "inter",
     whb6: "upper",
     whb7: "upper",
     irr5: "upper",
     conj4: "upper",
+    modal5: "upper",
+    ving4: "upper",
+    cond3: "upper",
+    cond4: "upper",
   };
 
 /** [topic, set id] of every practice set tagged with this level. */
@@ -306,4 +575,11 @@ const BANK_LOAD: Record<PracticeTopic, () => Promise<{ default: unknown }>> = {
   tense: () => import("@/lib/content/practice/tense.json"),
   conj: () => import("@/lib/content/practice/conj.json"),
   thit: () => import("@/lib/content/practice/thit.json"),
+  pron: () => import("@/lib/content/practice/pron.json"),
+  art: () => import("@/lib/content/practice/art.json"),
+  modal: () => import("@/lib/content/practice/modal.json"),
+  comp: () => import("@/lib/content/practice/comp.json"),
+  pasif: () => import("@/lib/content/practice/pasif.json"),
+  ving: () => import("@/lib/content/practice/ving.json"),
+  cond: () => import("@/lib/content/practice/cond.json"),
 };

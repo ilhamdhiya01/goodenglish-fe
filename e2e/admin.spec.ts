@@ -27,7 +27,6 @@ test("tab admin dan status bertanda", async ({ page }) => {
     "aria-current",
     "page",
   );
-  await expect(page.getByRole("link", { name: "Kosakata" })).toBeVisible();
   for (const s of ["Aktif", "Nonaktif", "Kedaluwarsa"])
     await expect(
       page.getByText(s, { exact: true }).filter({ visible: true }).first(),
@@ -145,16 +144,4 @@ test("form token: batas sesi main peran terpisah dari Tanya AI", async ({
   expect(body.roleplayDailyLimit).toBe(5);
   expect(body.menus).toContain("roleplay");
   await expect.poll(() => api.admin).toContain("PATCH /admin/tokens/t0");
-});
-
-test("kosakata bersama: form tambah kata muncul di popup", async ({ page }) => {
-  await page.goto("/admin/words");
-  await page.getByRole("button", { name: "+ Tambah kata" }).click();
-  const form = page.getByRole("dialog", { name: "Kata baru" });
-  await expect(form.getByText("Kata baru")).toBeVisible();
-  await form.getByRole("button", { name: "Batal" }).click();
-  await expect(form).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "+ Tambah kata" }),
-  ).toBeVisible();
 });

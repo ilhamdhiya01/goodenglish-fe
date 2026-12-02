@@ -6,12 +6,19 @@ import {
   SET_LEVEL,
   setsForLevel,
 } from "@/const/practice-sets.constant";
+import art from "@/lib/content/practice/art.json";
 import bedo from "@/lib/content/practice/bedo.json";
+import comp from "@/lib/content/practice/comp.json";
+import cond from "@/lib/content/practice/cond.json";
 import conj from "@/lib/content/practice/conj.json";
 import irr from "@/lib/content/practice/irr.json";
+import modal from "@/lib/content/practice/modal.json";
+import pasif from "@/lib/content/practice/pasif.json";
 import prep from "@/lib/content/practice/prep.json";
+import pron from "@/lib/content/practice/pron.json";
 import tense from "@/lib/content/practice/tense.json";
 import thit from "@/lib/content/practice/thit.json";
+import ving from "@/lib/content/practice/ving.json";
 import whb from "@/lib/content/practice/whb.json";
 import { bankGen, type BankItem } from "@/lib/helpers/bank-practice.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
@@ -41,6 +48,13 @@ const BANKS: Record<PracticeTopic, unknown> = {
   tense,
   conj,
   thit,
+  pron,
+  art,
+  modal,
+  comp,
+  pasif,
+  ving,
+  cond,
 };
 const gens = Object.fromEntries(
   (Object.keys(BANKS) as PracticeTopic[]).map((t) => [

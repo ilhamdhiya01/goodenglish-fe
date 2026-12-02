@@ -1,0 +1,2794 @@
+[
+ {
+  "set": "pron1",
+  "promptId": "Ayah saya guru. Dia bekerja di Bogor.",
+  "prompt": "My father is a teacher. ___ (He / She / Him) works in Bogor.",
+  "hint": "pengganti ayah, sebagai subjek",
+  "ans": "My father is a teacher. He works in Bogor.",
+  "why": "Father (ayah) laki-laki dan menjadi subjek works → he.",
+  "wrong": [
+   [
+    "My father is a teacher. She works in Bogor.",
+    "Father (ayah) laki-laki, jadi he, bukan she."
+   ],
+   [
+    "My father is a teacher. Him works in Bogor.",
+    "Him bentuk objek; sebagai subjek di depan kata kerja pakai he."
+   ],
+   [
+    "My father is a teacher. His works in Bogor.",
+    "His kata milik dan harus diikuti kata benda; sebagai subjek pakai he."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Ini kakak laki-laki saya. Dia tinggal di Surabaya.",
+  "prompt": "This is my older brother. ___ (He / She / Him) lives in Surabaya.",
+  "hint": "subjek, satu laki-laki",
+  "ans": "This is my older brother. He lives in Surabaya.",
+  "why": "Brother (kakak laki-laki) satu orang laki-laki dan menjadi subjek lives → he.",
+  "wrong": [
+   [
+    "This is my older brother. She lives in Surabaya.",
+    "Brother (kakak laki-laki) laki-laki, jadi he, bukan she."
+   ],
+   [
+    "This is my older brother. Him lives in Surabaya.",
+    "Him bentuk objek; sebagai subjek di depan kata kerja pakai he."
+   ],
+   [
+    "This is my older brother. They lives in Surabaya.",
+    "They untuk lebih dari satu orang dan tidak cocok dengan lives; kakak saya satu orang → he."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Pak Joko adalah bos saya. Dia sangat ramah.",
+  "prompt": "Pak Joko is my boss. ___ (He / She / It) is very friendly.",
+  "hint": "subjek, laki-laki",
+  "ans": "Pak Joko is my boss. He is very friendly.",
+  "why": "Pak Joko laki-laki dan menjadi subjek is → he.",
+  "wrong": [
+   [
+    "Pak Joko is my boss. She is very friendly.",
+    "Pak Joko laki-laki, jadi he, bukan she."
+   ],
+   [
+    "Pak Joko is my boss. It is very friendly.",
+    "It untuk benda atau hewan, bukan untuk orang; Pak Joko → he."
+   ],
+   [
+    "Pak Joko is my boss. Him is very friendly.",
+    "Him bentuk objek; sebagai subjek di depan is pakai he."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Dimas tidak ada di sini. Dia sedang sakit.",
+  "prompt": "Dimas is not here. ___ (He / She / His) is sick.",
+  "hint": "subjek, laki-laki",
+  "ans": "Dimas is not here. He is sick.",
+  "why": "Dimas laki-laki dan menjadi subjek is → he.",
+  "wrong": [
+   [
+    "Dimas is not here. She is sick.",
+    "Dimas laki-laki, jadi he, bukan she."
+   ],
+   [
+    "Dimas is not here. His is sick.",
+    "His kata milik dan harus diikuti kata benda; sebagai subjek pakai he."
+   ],
+   [
+    "Dimas is not here. They is sick.",
+    "They untuk lebih dari satu orang dan berpasangan dengan are, bukan is; Dimas satu orang → he."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Di mana Budi? Apakah dia di rumah?",
+  "prompt": "Where is Budi? Is ___ (he / she / him) at home?",
+  "hint": "subjek kalimat tanya, laki-laki",
+  "ans": "Where is Budi? Is he at home?",
+  "why": "Budi laki-laki dan menjadi subjek kalimat tanya: Is he…?",
+  "wrong": [
+   [
+    "Where is Budi? Is she at home?",
+    "Budi laki-laki, jadi he, bukan she."
+   ],
+   [
+    "Where is Budi? Is him at home?",
+    "Him bentuk objek; subjek kalimat tanya tetap he: Is he…?"
+   ],
+   [
+    "Where is Budi? Is his at home?",
+    "His kata milik dan harus diikuti kata benda; subjek kalimat tanya ini he."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Ibu saya perawat. Dia bekerja di rumah sakit.",
+  "prompt": "My mother is a nurse. ___ (She / He / Her) works at a hospital.",
+  "hint": "pengganti ibu, sebagai subjek",
+  "ans": "My mother is a nurse. She works at a hospital.",
+  "why": "Mother (ibu) perempuan dan menjadi subjek works → she.",
+  "wrong": [
+   [
+    "My mother is a nurse. He works at a hospital.",
+    "Mother (ibu) perempuan, jadi she, bukan he."
+   ],
+   [
+    "My mother is a nurse. Her works at a hospital.",
+    "Her bentuk objek atau kata milik; sebagai subjek di depan kata kerja pakai she."
+   ],
+   [
+    "My mother is a nurse. They works at a hospital.",
+    "They untuk lebih dari satu orang dan tidak cocok dengan works; ibu saya satu orang → she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Ini Rina. Dia teman baik saya.",
+  "prompt": "This is Rina. ___ (She / He / Her) is my best friend.",
+  "hint": "subjek, perempuan",
+  "ans": "This is Rina. She is my best friend.",
+  "why": "Rina perempuan dan menjadi subjek is → she.",
+  "wrong": [
+   [
+    "This is Rina. He is my best friend.",
+    "Rina perempuan, jadi she, bukan he."
+   ],
+   [
+    "This is Rina. Her is my best friend.",
+    "Her bentuk objek atau kata milik; sebagai subjek di depan is pakai she."
+   ],
+   [
+    "This is Rina. It is my best friend.",
+    "It untuk benda atau hewan, bukan untuk orang; Rina → she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Adik perempuan saya berumur sepuluh tahun. Dia suka menggambar.",
+  "prompt": "My little sister is ten. ___ (She / He / Her) likes drawing.",
+  "hint": "subjek, satu perempuan",
+  "ans": "My little sister is ten. She likes drawing.",
+  "why": "Sister (adik perempuan) satu orang perempuan dan menjadi subjek likes → she.",
+  "wrong": [
+   [
+    "My little sister is ten. He likes drawing.",
+    "Sister (adik perempuan) perempuan, jadi she, bukan he."
+   ],
+   [
+    "My little sister is ten. Her likes drawing.",
+    "Her bentuk objek atau kata milik; sebagai subjek di depan kata kerja pakai she."
+   ],
+   [
+    "My little sister is ten. They likes drawing.",
+    "They untuk lebih dari satu orang dan tidak cocok dengan likes; adik saya satu orang → she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Bu Sari sedang sibuk. Dia sedang rapat.",
+  "prompt": "Bu Sari is busy. ___ (She / He / Her) is in a meeting.",
+  "hint": "subjek, perempuan",
+  "ans": "Bu Sari is busy. She is in a meeting.",
+  "why": "Bu Sari perempuan dan menjadi subjek is → she.",
+  "wrong": [
+   [
+    "Bu Sari is busy. He is in a meeting.",
+    "Bu Sari perempuan, jadi she, bukan he."
+   ],
+   [
+    "Bu Sari is busy. Her is in a meeting.",
+    "Her bentuk objek atau kata milik; sebagai subjek di depan is pakai she."
+   ],
+   [
+    "Bu Sari is busy. Hers is in a meeting.",
+    "Hers berarti \"miliknya\" (pengganti kata benda), bukan orangnya; untuk Bu Sari sebagai subjek pakai she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Apakah Putri teman sekelasmu? Apakah dia tinggal di dekat sini?",
+  "prompt": "Is Putri your classmate? Does ___ (she / he / her) live near here?",
+  "hint": "subjek kalimat tanya, perempuan",
+  "ans": "Is Putri your classmate? Does she live near here?",
+  "why": "Putri perempuan dan menjadi subjek kalimat tanya: Does she…?",
+  "wrong": [
+   [
+    "Is Putri your classmate? Does he live near here?",
+    "Putri perempuan, jadi she, bukan he."
+   ],
+   [
+    "Is Putri your classmate? Does her live near here?",
+    "Her bentuk objek atau kata milik; subjek kalimat tanya tetap she: Does she…?"
+   ],
+   [
+    "Is Putri your classmate? Does they live near here?",
+    "They untuk lebih dari satu orang dan berpasangan dengan do, bukan does; Putri satu orang → she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya punya mobil baru. Warnanya merah.",
+  "prompt": "I have a new car. ___ (It / He / They) is red.",
+  "hint": "subjek, satu benda",
+  "ans": "I have a new car. It is red.",
+  "why": "Car satu benda → it.",
+  "wrong": [
+   [
+    "I have a new car. He is red.",
+    "Mobil adalah benda, jadi it; he hanya untuk orang laki-laki."
+   ],
+   [
+    "I have a new car. They is red.",
+    "They untuk benda jamak dan berpasangan dengan are; mobilnya satu → it is."
+   ],
+   [
+    "I have a new car. Its is red.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai subjek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Ada ular di kebun. Ular itu sangat panjang.",
+  "prompt": "There is a snake in the garden. ___ (It / They / Its) is very long.",
+  "hint": "subjek, satu hewan",
+  "ans": "There is a snake in the garden. It is very long.",
+  "why": "Seekor hewan (a snake) → it.",
+  "wrong": [
+   [
+    "There is a snake in the garden. They is very long.",
+    "Ularnya satu (a snake) → it; they untuk jamak dan berpasangan dengan are, bukan is."
+   ],
+   [
+    "There is a snake in the garden. Its is very long.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai subjek pakai it."
+   ],
+   [
+    "There is a snake in the garden. It's is very long.",
+    "It's = it is, jadi is-nya dobel (it is is); cukup It is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Nasi goreng ini enak, tetapi pedas.",
+  "prompt": "This fried rice is good, but ___ (it / he / they) is spicy.",
+  "hint": "subjek, satu makanan",
+  "ans": "This fried rice is good, but it is spicy.",
+  "why": "Fried rice adalah benda (makanan) → it.",
+  "wrong": [
+   [
+    "This fried rice is good, but he is spicy.",
+    "Nasi goreng adalah benda, jadi it; he hanya untuk orang laki-laki."
+   ],
+   [
+    "This fried rice is good, but they is spicy.",
+    "Fried rice tidak jamak → it; they berpasangan dengan are, bukan is."
+   ],
+   [
+    "This fried rice is good, but its is spicy.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai subjek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Lihat burung itu. Ia sangat kecil.",
+  "prompt": "Look at that bird. ___ (It / They / Them) is very small.",
+  "hint": "subjek, satu hewan",
+  "ans": "Look at that bird. It is very small.",
+  "why": "Seekor hewan (that bird) → it.",
+  "wrong": [
+   [
+    "Look at that bird. They is very small.",
+    "Burungnya satu (that bird) → it; they untuk jamak dan berpasangan dengan are, bukan is."
+   ],
+   [
+    "Look at that bird. Them is very small.",
+    "Them bentuk objek dan jamak; burungnya satu dan menjadi subjek → it."
+   ],
+   [
+    "Look at that bird. Its is very small.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai subjek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Di mana ponsel saya? Apakah ada di atas meja?",
+  "prompt": "Where is my phone? Is ___ (it / he / they) on the table?",
+  "hint": "subjek kalimat tanya, satu benda",
+  "ans": "Where is my phone? Is it on the table?",
+  "why": "Phone satu benda → it: Is it…?",
+  "wrong": [
+   [
+    "Where is my phone? Is he on the table?",
+    "Ponsel adalah benda, jadi it; he hanya untuk orang laki-laki."
+   ],
+   [
+    "Where is my phone? Is they on the table?",
+    "Ponselnya satu → it; they berpasangan dengan are, bukan is."
+   ],
+   [
+    "Where is my phone? Is its on the table?",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; subjek kalimat tanya ini it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya tidak suka film ini. Film ini terlalu panjang.",
+  "prompt": "I do not like this movie. ___ (It / She / They) is too long.",
+  "hint": "subjek, satu benda",
+  "ans": "I do not like this movie. It is too long.",
+  "why": "This movie satu benda → it.",
+  "wrong": [
+   [
+    "I do not like this movie. She is too long.",
+    "Film adalah benda, jadi it; she hanya untuk orang perempuan."
+   ],
+   [
+    "I do not like this movie. They is too long.",
+    "Filmnya satu (this movie) → it; they berpasangan dengan are, bukan is."
+   ],
+   [
+    "I do not like this movie. Its is too long.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai subjek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Sepatu ini bagus, tetapi terlalu kecil.",
+  "prompt": "These shoes are nice, but ___ (they / it / them) are too small.",
+  "hint": "subjek, benda jamak",
+  "ans": "These shoes are nice, but they are too small.",
+  "why": "Shoes benda jamak → they (they juga dipakai untuk benda, bukan hanya orang).",
+  "wrong": [
+   [
+    "These shoes are nice, but it are too small.",
+    "Shoes jamak → they; it hanya untuk satu benda dan tidak cocok dengan are."
+   ],
+   [
+    "These shoes are nice, but them are too small.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "These shoes are nice, but their are too small.",
+    "Their kata milik dan harus diikuti kata benda; sebagai subjek pakai they."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Orang tua saya tinggal di Malang. Mereka petani.",
+  "prompt": "My parents live in Malang. ___ (They / Them / Their) are farmers.",
+  "hint": "subjek, dua orang",
+  "ans": "My parents live in Malang. They are farmers.",
+  "why": "Parents (orang tua) dua orang → they.",
+  "wrong": [
+   [
+    "My parents live in Malang. Them are farmers.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "My parents live in Malang. Their are farmers.",
+    "Their kata milik dan harus diikuti kata benda; sebagai subjek pakai they."
+   ],
+   [
+    "My parents live in Malang. He are farmers.",
+    "Parents dua orang → they; he hanya untuk satu laki-laki dan tidak cocok dengan are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Di mana kunci-kunci saya? Apakah ada di dalam tas?",
+  "prompt": "Where are my keys? Are ___ (they / it / them) in the bag?",
+  "hint": "subjek kalimat tanya, benda jamak",
+  "ans": "Where are my keys? Are they in the bag?",
+  "why": "Keys benda jamak → they: Are they…?",
+  "wrong": [
+   [
+    "Where are my keys? Are it in the bag?",
+    "Keys jamak → they; it hanya untuk satu benda dan berpasangan dengan is, bukan are."
+   ],
+   [
+    "Where are my keys? Are them in the bag?",
+    "Them bentuk objek; subjek kalimat tanya tetap they: Are they…?"
+   ],
+   [
+    "Where are my keys? Are their in the bag?",
+    "Their kata milik dan harus diikuti kata benda; subjek kalimat tanya ini they."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Rina dan Sari kakak beradik. Mereka tinggal bersama.",
+  "prompt": "Rina and Sari are sisters. ___ (They / She / Them) live together.",
+  "hint": "subjek, dua orang",
+  "ans": "Rina and Sari are sisters. They live together.",
+  "why": "Rina dan Sari dua orang → they.",
+  "wrong": [
+   [
+    "Rina and Sari are sisters. She live together.",
+    "Rina dan Sari dua orang → they; she hanya untuk satu perempuan dan perlu lives."
+   ],
+   [
+    "Rina and Sari are sisters. Them live together.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "Rina and Sari are sisters. Their live together.",
+    "Their kata milik dan harus diikuti kata benda; sebagai subjek pakai they."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya punya dua kucing. Mereka sangat lucu.",
+  "prompt": "I have two cats. ___ (They / It / Them) are very cute.",
+  "hint": "subjek, hewan jamak",
+  "ans": "I have two cats. They are very cute.",
+  "why": "Two cats lebih dari satu hewan → they.",
+  "wrong": [
+   [
+    "I have two cats. It are very cute.",
+    "Kucingnya dua → they; it hanya untuk satu hewan dan tidak cocok dengan are."
+   ],
+   [
+    "I have two cats. Them are very cute.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "I have two cats. Their are very cute.",
+    "Their kata milik dan harus diikuti kata benda; sebagai subjek pakai they."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Jangan beli pisang-pisang itu. Pisangnya tidak segar.",
+  "prompt": "Do not buy those bananas. ___ (They / It / Them) are not fresh.",
+  "hint": "subjek, benda jamak",
+  "ans": "Do not buy those bananas. They are not fresh.",
+  "why": "Those bananas benda jamak → they.",
+  "wrong": [
+   [
+    "Do not buy those bananas. It are not fresh.",
+    "Bananas jamak → they; it hanya untuk satu benda dan tidak cocok dengan are."
+   ],
+   [
+    "Do not buy those bananas. Them are not fresh.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "Do not buy those bananas. They're are not fresh.",
+    "They're = they are, jadi are-nya dobel (they are are); cukup They are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya dan Andi berteman. Kami bekerja di kantor yang sama.",
+  "prompt": "Andi and I are friends. ___ (We / They / Us) work in the same office.",
+  "hint": "subjek, saya + orang lain",
+  "ans": "Andi and I are friends. We work in the same office.",
+  "why": "Andi + saya = kami → we.",
+  "wrong": [
+   [
+    "Andi and I are friends. They work in the same office.",
+    "They berarti mereka (tanpa saya); Andi + saya = kami → we."
+   ],
+   [
+    "Andi and I are friends. Us work in the same office.",
+    "Us bentuk objek; sebagai subjek di depan kata kerja pakai we."
+   ],
+   [
+    "Andi and I are friends. Our work in the same office.",
+    "Our kata milik dan harus diikuti kata benda; sebagai subjek pakai we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya dan istri saya tinggal di Solo. Kami punya dua anak.",
+  "prompt": "My wife and I live in Solo. ___ (We / She / Us) have two children.",
+  "hint": "subjek, saya + orang lain",
+  "ans": "My wife and I live in Solo. We have two children.",
+  "why": "Istri saya + saya = kami → we.",
+  "wrong": [
+   [
+    "My wife and I live in Solo. She have two children.",
+    "She hanya istri saya saja dan perlu has; istri + saya = kami → we."
+   ],
+   [
+    "My wife and I live in Solo. Us have two children.",
+    "Us bentuk objek; sebagai subjek di depan kata kerja pakai we."
+   ],
+   [
+    "My wife and I live in Solo. Our have two children.",
+    "Our kata milik dan harus diikuti kata benda; sebagai subjek pakai we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya dan teman-teman saya lapar. Kami mau makan bakso.",
+  "prompt": "My friends and I are hungry. ___ (We / They / Us) want to eat bakso.",
+  "hint": "subjek, saya + orang lain",
+  "ans": "My friends and I are hungry. We want to eat bakso.",
+  "why": "Teman-teman saya + saya = kami → we.",
+  "wrong": [
+   [
+    "My friends and I are hungry. They want to eat bakso.",
+    "They berarti mereka (tanpa saya); teman-teman + saya = kami → we."
+   ],
+   [
+    "My friends and I are hungry. Us want to eat bakso.",
+    "Us bentuk objek; sebagai subjek di depan kata kerja pakai we."
+   ],
+   [
+    "My friends and I are hungry. Our want to eat bakso.",
+    "Our kata milik dan harus diikuti kata benda; sebagai subjek pakai we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Ayo, Dimas. Kita terlambat.",
+  "prompt": "Come on, Dimas. ___ (We / Us / Our) are late.",
+  "hint": "subjek, saya + kamu",
+  "ans": "Come on, Dimas. We are late.",
+  "why": "\"Kita\" (saya + kamu) sebagai subjek → we.",
+  "wrong": [
+   [
+    "Come on, Dimas. Us are late.",
+    "Us bentuk objek; sebagai subjek di depan are pakai we."
+   ],
+   [
+    "Come on, Dimas. Our are late.",
+    "Our kata milik dan harus diikuti kata benda; sebagai subjek pakai we."
+   ],
+   [
+    "Come on, Dimas. I are late.",
+    "I berarti hanya saya dan berpasangan dengan am, bukan are; \"kita\" → we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Saya dan Rina ada di luar. Bolehkah kami masuk?",
+  "prompt": "Rina and I are outside. Can ___ (we / us / our) come in?",
+  "hint": "subjek kalimat tanya, saya + Rina",
+  "ans": "Rina and I are outside. Can we come in?",
+  "why": "Rina + saya = kami, dan menjadi subjek kalimat tanya: Can we…?",
+  "wrong": [
+   [
+    "Rina and I are outside. Can us come in?",
+    "Us bentuk objek; subjek kalimat tanya tetap we: Can we…?"
+   ],
+   [
+    "Rina and I are outside. Can our come in?",
+    "Our kata milik dan harus diikuti kata benda; subjek kalimat tanya ini we."
+   ],
+   [
+    "Rina and I are outside. Can they come in?",
+    "They berarti mereka (tanpa saya); Rina + saya = kami → we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Dimas, kamu terlambat lagi.",
+  "prompt": "Dimas, ___ (you / your / he) are late again.",
+  "hint": "subjek, lawan bicara",
+  "ans": "Dimas, you are late again.",
+  "why": "Berbicara langsung kepada Dimas (kamu) → you.",
+  "wrong": [
+   [
+    "Dimas, your are late again.",
+    "Your kata milik dan harus diikuti kata benda; sebagai subjek pakai you."
+   ],
+   [
+    "Dimas, he are late again.",
+    "Berbicara langsung kepada Dimas → you; he juga berpasangan dengan is, bukan are."
+   ],
+   [
+    "Dimas, you're are late again.",
+    "You're = you are, jadi are-nya dobel (you are are); cukup you are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Terima kasih, Bu Sari. Anda baik sekali.",
+  "prompt": "Thank you, Bu Sari. ___ (You / Your / She) are very kind.",
+  "hint": "subjek, lawan bicara (Anda)",
+  "ans": "Thank you, Bu Sari. You are very kind.",
+  "why": "Berbicara langsung kepada Bu Sari (Anda) → you.",
+  "wrong": [
+   [
+    "Thank you, Bu Sari. Your are very kind.",
+    "Your kata milik dan harus diikuti kata benda; sebagai subjek pakai you."
+   ],
+   [
+    "Thank you, Bu Sari. She are very kind.",
+    "Berbicara langsung kepada Bu Sari (Anda) → you; she juga berpasangan dengan is, bukan are."
+   ],
+   [
+    "Thank you, Bu Sari. You're are very kind.",
+    "You're = you are, jadi are-nya dobel (you are are); cukup You are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron1",
+  "promptId": "Nama saya Sari. Saya berasal dari Medan.",
+  "prompt": "My name is Sari. ___ (I / Me / My) am from Medan.",
+  "hint": "subjek, diri sendiri",
+  "ans": "My name is Sari. I am from Medan.",
+  "why": "\"Saya\" sebagai subjek am → I.",
+  "wrong": [
+   [
+    "My name is Sari. Me am from Medan.",
+    "Me bentuk objek; sebagai subjek di depan am pakai I."
+   ],
+   [
+    "My name is Sari. My am from Medan.",
+    "My kata milik dan harus diikuti kata benda (my name); sebagai subjek pakai I."
+   ],
+   [
+    "My name is Sari. She am from Medan.",
+    "Sari sedang berbicara tentang dirinya sendiri → I; she juga berpasangan dengan is, bukan am."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Tolong telepon saya malam ini.",
+  "prompt": "Please call ___ (I / me / my) tonight.",
+  "hint": "objek setelah kata kerja",
+  "ans": "Please call me tonight.",
+  "why": "\"Saya\" sebagai objek setelah kata kerja call → me.",
+  "wrong": [
+   [
+    "Please call I tonight.",
+    "I bentuk subjek; setelah kata kerja call pakai bentuk objek me."
+   ],
+   [
+    "Please call my tonight.",
+    "My kata milik dan harus diikuti kata benda; sebagai objek pakai me."
+   ],
+   [
+    "Please call mine tonight.",
+    "Mine berarti \"milik saya\" (pengganti kata benda), bukan \"saya\"; objek call di sini me."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Call me tonight, please."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Apakah hadiah ini untuk saya?",
+  "prompt": "Is this gift for ___ (I / me / my)?",
+  "hint": "setelah preposisi for",
+  "ans": "Is this gift for me?",
+  "why": "Setelah preposisi (for) dipakai bentuk objek → me.",
+  "wrong": [
+   [
+    "Is this gift for I?",
+    "I bentuk subjek; setelah preposisi for pakai bentuk objek me."
+   ],
+   [
+    "Is this gift for my?",
+    "My kata milik dan harus diikuti kata benda; setelah for pakai me."
+   ],
+   [
+    "Is this gift for we?",
+    "We bentuk subjek dan berarti kami; \"untuk saya\" = for me."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Bisakah kamu mengirimi saya alamatnya?",
+  "prompt": "Can you send ___ (I / me / my) the address?",
+  "hint": "objek setelah kata kerja",
+  "ans": "Can you send me the address?",
+  "why": "\"Saya\" sebagai objek setelah kata kerja send → me.",
+  "wrong": [
+   [
+    "Can you send I the address?",
+    "I bentuk subjek; setelah kata kerja send pakai bentuk objek me."
+   ],
+   [
+    "Can you send my the address?",
+    "\"Send my the address\" salah: my harus langsung diikuti kata benda; yang dikirimi adalah saya → me."
+   ],
+   [
+    "Can you send mine the address?",
+    "Mine berarti \"milik saya\" (pengganti kata benda), bukan \"saya\"; objek send di sini me."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ibu saya menelepon saya setiap hari.",
+  "prompt": "My mother calls ___ (I / me / my) every day.",
+  "hint": "objek setelah kata kerja",
+  "ans": "My mother calls me every day.",
+  "why": "\"Saya\" sebagai objek setelah kata kerja calls → me.",
+  "wrong": [
+   [
+    "My mother calls I every day.",
+    "I bentuk subjek; setelah kata kerja calls pakai bentuk objek me."
+   ],
+   [
+    "My mother calls my every day.",
+    "My kata milik dan harus diikuti kata benda; sebagai objek pakai me."
+   ],
+   [
+    "My mother calls mine every day.",
+    "Mine berarti \"milik saya\" (pengganti kata benda), bukan \"saya\"; objek calls di sini me."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every day my mother calls me."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ikutlah dengan saya ke pasar.",
+  "prompt": "Come with ___ (I / me / my) to the market.",
+  "hint": "setelah preposisi with",
+  "ans": "Come with me to the market.",
+  "why": "Setelah preposisi (with) dipakai bentuk objek → me.",
+  "wrong": [
+   [
+    "Come with I to the market.",
+    "I bentuk subjek; setelah preposisi with pakai bentuk objek me."
+   ],
+   [
+    "Come with my to the market.",
+    "My kata milik dan harus diikuti kata benda; setelah with pakai me."
+   ],
+   [
+    "Come with mine to the market.",
+    "Mine berarti \"milik saya\" (pengganti kata benda), bukan \"saya\"; \"dengan saya\" = with me."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Rina, saya punya kabar baik untukmu.",
+  "prompt": "Rina, I have good news for ___ (you / your / her).",
+  "hint": "setelah preposisi, lawan bicara",
+  "ans": "Rina, I have good news for you.",
+  "why": "Berbicara langsung kepada Rina, setelah for → you.",
+  "wrong": [
+   [
+    "Rina, I have good news for your.",
+    "Your kata milik dan harus diikuti kata benda (your news); setelah for pakai you."
+   ],
+   [
+    "Rina, I have good news for you're.",
+    "You're = you are; setelah for hanya perlu kata ganti you."
+   ],
+   [
+    "Rina, I have good news for her.",
+    "Berbicara langsung kepada Rina (untukmu) → you; her berarti \"untuknya\", orang lain."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Itu Pak Joko. Apakah kamu mengenalnya?",
+  "prompt": "That is Pak Joko. Do you know ___ (he / him / his)?",
+  "hint": "objek, laki-laki",
+  "ans": "That is Pak Joko. Do you know him?",
+  "why": "Pak Joko laki-laki dan menjadi objek know → him.",
+  "wrong": [
+   [
+    "That is Pak Joko. Do you know he?",
+    "He bentuk subjek; setelah kata kerja know pakai bentuk objek him."
+   ],
+   [
+    "That is Pak Joko. Do you know his?",
+    "His kata milik dan harus diikuti kata benda; sebagai objek pakai him."
+   ],
+   [
+    "That is Pak Joko. Do you know her?",
+    "Pak Joko laki-laki, jadi him, bukan her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Budi sedang sibuk. Jangan telepon dia sekarang.",
+  "prompt": "Budi is busy. Do not call ___ (he / him / his) now.",
+  "hint": "objek, laki-laki",
+  "ans": "Budi is busy. Do not call him now.",
+  "why": "Budi laki-laki dan menjadi objek call → him.",
+  "wrong": [
+   [
+    "Budi is busy. Do not call he now.",
+    "He bentuk subjek; setelah kata kerja call pakai bentuk objek him."
+   ],
+   [
+    "Budi is busy. Do not call his now.",
+    "His kata milik dan harus diikuti kata benda; sebagai objek pakai him."
+   ],
+   [
+    "Budi is busy. Do not call her now.",
+    "Budi laki-laki, jadi him, bukan her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Hari ini ulang tahun Ayah. Kado ini untuknya.",
+  "prompt": "Today is Dad's birthday. This gift is for ___ (he / him / his).",
+  "hint": "setelah preposisi for, laki-laki",
+  "ans": "Today is Dad's birthday. This gift is for him.",
+  "why": "Dad (ayah) laki-laki, dan setelah preposisi for dipakai bentuk objek → him.",
+  "wrong": [
+   [
+    "Today is Dad's birthday. This gift is for he.",
+    "He bentuk subjek; setelah preposisi for pakai bentuk objek him."
+   ],
+   [
+    "Today is Dad's birthday. This gift is for her.",
+    "Dad (ayah) laki-laki, jadi him, bukan her."
+   ],
+   [
+    "Today is Dad's birthday. This gift is for his.",
+    "His berarti \"miliknya\" dan perlu kata benda; setelah for, untuk orangnya, pakai him."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Dimas teman saya. Saya sering makan siang dengannya.",
+  "prompt": "Dimas is my friend. I often have lunch with ___ (he / him / his).",
+  "hint": "setelah preposisi with, laki-laki",
+  "ans": "Dimas is my friend. I often have lunch with him.",
+  "why": "Dimas laki-laki, dan setelah preposisi with dipakai bentuk objek → him.",
+  "wrong": [
+   [
+    "Dimas is my friend. I often have lunch with he.",
+    "He bentuk subjek; setelah preposisi with pakai bentuk objek him."
+   ],
+   [
+    "Dimas is my friend. I often have lunch with her.",
+    "Dimas laki-laki, jadi him, bukan her."
+   ],
+   [
+    "Dimas is my friend. I often have lunch with he's.",
+    "He's = he is; setelah with dipakai kata ganti objek him."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Kakak laki-laki saya tinggal di Jepang. Saya merindukannya.",
+  "prompt": "My older brother lives in Japan. I miss ___ (he / him / it).",
+  "hint": "objek, laki-laki",
+  "ans": "My older brother lives in Japan. I miss him.",
+  "why": "Brother (kakak laki-laki) menjadi objek miss → him.",
+  "wrong": [
+   [
+    "My older brother lives in Japan. I miss he.",
+    "He bentuk subjek; setelah kata kerja miss pakai bentuk objek him."
+   ],
+   [
+    "My older brother lives in Japan. I miss it.",
+    "It untuk benda atau hewan, bukan untuk orang; kakak laki-laki → him."
+   ],
+   [
+    "My older brother lives in Japan. I miss her.",
+    "Brother (kakak laki-laki) laki-laki, jadi him, bukan her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Bu Sari adalah guru kami. Kami sangat menyukainya.",
+  "prompt": "Bu Sari is our teacher. We like ___ (she / her / him) very much.",
+  "hint": "objek, perempuan",
+  "ans": "Bu Sari is our teacher. We like her very much.",
+  "why": "Bu Sari perempuan dan menjadi objek like → her.",
+  "wrong": [
+   [
+    "Bu Sari is our teacher. We like she very much.",
+    "She bentuk subjek; setelah kata kerja like pakai bentuk objek her."
+   ],
+   [
+    "Bu Sari is our teacher. We like him very much.",
+    "Bu Sari perempuan, jadi her, bukan him."
+   ],
+   [
+    "Bu Sari is our teacher. We like hers very much.",
+    "Hers berarti \"miliknya\" (pengganti kata benda), bukan orangnya; objek like di sini her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Rina butuh bantuan. Bisakah kamu membantunya?",
+  "prompt": "Rina needs help. Can you help ___ (she / her / him)?",
+  "hint": "objek, perempuan",
+  "ans": "Rina needs help. Can you help her?",
+  "why": "Rina perempuan dan menjadi objek help → her.",
+  "wrong": [
+   [
+    "Rina needs help. Can you help she?",
+    "She bentuk subjek; setelah kata kerja help pakai bentuk objek her."
+   ],
+   [
+    "Rina needs help. Can you help him?",
+    "Rina perempuan, jadi her, bukan him."
+   ],
+   [
+    "Rina needs help. Can you help hers?",
+    "Hers berarti \"miliknya\" (pengganti kata benda), bukan orangnya; objek help di sini her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ibu saya ada di dapur. Tolong tanyakan kepadanya.",
+  "prompt": "My mother is in the kitchen. Please ask ___ (she / her / him).",
+  "hint": "objek, perempuan",
+  "ans": "My mother is in the kitchen. Please ask her.",
+  "why": "Mother (ibu) perempuan dan menjadi objek ask → her.",
+  "wrong": [
+   [
+    "My mother is in the kitchen. Please ask she.",
+    "She bentuk subjek; setelah kata kerja ask pakai bentuk objek her."
+   ],
+   [
+    "My mother is in the kitchen. Please ask him.",
+    "Mother (ibu) perempuan, jadi her, bukan him."
+   ],
+   [
+    "My mother is in the kitchen. Please ask hers.",
+    "Hers berarti \"miliknya\" (pengganti kata benda), bukan orangnya; objek ask di sini her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ini untuk Putri. Tolong berikan kepadanya.",
+  "prompt": "This is for Putri. Please give it to ___ (she / her / him).",
+  "hint": "setelah preposisi to, perempuan",
+  "ans": "This is for Putri. Please give it to her.",
+  "why": "Putri perempuan, dan setelah preposisi to dipakai bentuk objek → her.",
+  "wrong": [
+   [
+    "This is for Putri. Please give it to she.",
+    "She bentuk subjek; setelah preposisi to pakai bentuk objek her."
+   ],
+   [
+    "This is for Putri. Please give it to him.",
+    "Putri perempuan, jadi her, bukan him."
+   ],
+   [
+    "This is for Putri. Please give it to it.",
+    "It untuk benda; penerimanya Putri (orang, perempuan) → her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Nenek saya tinggal sendirian. Saya mengunjunginya setiap Minggu.",
+  "prompt": "My grandmother lives alone. I visit ___ (she / her / him) every Sunday.",
+  "hint": "objek, perempuan",
+  "ans": "My grandmother lives alone. I visit her every Sunday.",
+  "why": "Grandmother (nenek) perempuan dan menjadi objek visit → her.",
+  "wrong": [
+   [
+    "My grandmother lives alone. I visit she every Sunday.",
+    "She bentuk subjek; setelah kata kerja visit pakai bentuk objek her."
+   ],
+   [
+    "My grandmother lives alone. I visit him every Sunday.",
+    "Grandmother (nenek) perempuan, jadi her, bukan him."
+   ],
+   [
+    "My grandmother lives alone. I visit hers every Sunday.",
+    "Hers berarti \"miliknya\" (pengganti kata benda), bukan orangnya; objek visit di sini her."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "My grandmother lives alone. Every Sunday I visit her."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Orang tua saya tinggal di Solo. Saya menelepon mereka setiap minggu.",
+  "prompt": "My parents live in Solo. I call ___ (they / them / their) every week.",
+  "hint": "objek, dua orang",
+  "ans": "My parents live in Solo. I call them every week.",
+  "why": "Parents (orang tua) dua orang dan menjadi objek call → them.",
+  "wrong": [
+   [
+    "My parents live in Solo. I call they every week.",
+    "They bentuk subjek; setelah kata kerja call pakai bentuk objek them."
+   ],
+   [
+    "My parents live in Solo. I call their every week.",
+    "Their kata milik dan harus diikuti kata benda; sebagai objek pakai them."
+   ],
+   [
+    "My parents live in Solo. I call him every week.",
+    "Him hanya untuk satu laki-laki; orang tua dua orang → them."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "My parents live in Solo. Every week I call them."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Anak-anak lapar. Tolong beri mereka makanan.",
+  "prompt": "The children are hungry. Please give ___ (they / them / their) some food.",
+  "hint": "objek, lebih dari satu orang",
+  "ans": "The children are hungry. Please give them some food.",
+  "why": "The children lebih dari satu orang dan menjadi objek give → them.",
+  "wrong": [
+   [
+    "The children are hungry. Please give they some food.",
+    "They bentuk subjek; setelah kata kerja give pakai bentuk objek them."
+   ],
+   [
+    "The children are hungry. Please give their some food.",
+    "\"Give their some food\" salah: their harus langsung diikuti kata benda; yang diberi adalah anak-anak → them."
+   ],
+   [
+    "The children are hungry. Please give him some food.",
+    "Him hanya untuk satu laki-laki; children lebih dari satu orang → them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Sepatu ini murah. Saya mau membelinya.",
+  "prompt": "These shoes are cheap. I want to buy ___ (it / them / they).",
+  "hint": "objek, benda jamak",
+  "ans": "These shoes are cheap. I want to buy them.",
+  "why": "Shoes benda jamak dan menjadi objek buy → them (them juga dipakai untuk benda).",
+  "wrong": [
+   [
+    "These shoes are cheap. I want to buy it.",
+    "It hanya untuk satu benda; shoes jamak → them."
+   ],
+   [
+    "These shoes are cheap. I want to buy they.",
+    "They bentuk subjek; setelah kata kerja buy pakai bentuk objek them."
+   ],
+   [
+    "These shoes are cheap. I want to buy their.",
+    "Their kata milik dan harus diikuti kata benda; sebagai objek pakai them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Di mana kacamata saya? Saya tidak bisa menemukannya.",
+  "prompt": "Where are my glasses? I cannot find ___ (it / them / they).",
+  "hint": "objek, benda jamak",
+  "ans": "Where are my glasses? I cannot find them.",
+  "why": "Glasses (kacamata) selalu jamak dalam bahasa Inggris, dan menjadi objek find → them.",
+  "wrong": [
+   [
+    "Where are my glasses? I cannot find it.",
+    "Glasses selalu jamak (Where are…), jadi them, bukan it."
+   ],
+   [
+    "Where are my glasses? I cannot find they.",
+    "They bentuk subjek; setelah kata kerja find pakai bentuk objek them."
+   ],
+   [
+    "Where are my glasses? I cannot find their.",
+    "Their kata milik dan harus diikuti kata benda; sebagai objek pakai them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Buku-buku ini berat. Bisakah kamu membawanya?",
+  "prompt": "These books are heavy. Can you carry ___ (it / them / they)?",
+  "hint": "objek, benda jamak",
+  "ans": "These books are heavy. Can you carry them?",
+  "why": "Books benda jamak dan menjadi objek carry → them.",
+  "wrong": [
+   [
+    "These books are heavy. Can you carry it?",
+    "It hanya untuk satu benda; books jamak → them."
+   ],
+   [
+    "These books are heavy. Can you carry they?",
+    "They bentuk subjek; setelah kata kerja carry pakai bentuk objek them."
+   ],
+   [
+    "These books are heavy. Can you carry their?",
+    "Their kata milik dan harus diikuti kata benda; sebagai objek pakai them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Teman-teman saya akan pergi ke Bali. Saya ikut dengan mereka.",
+  "prompt": "My friends are going to Bali. I am going with ___ (they / them / their).",
+  "hint": "setelah preposisi with, jamak",
+  "ans": "My friends are going to Bali. I am going with them.",
+  "why": "My friends lebih dari satu orang, dan setelah preposisi with dipakai bentuk objek → them.",
+  "wrong": [
+   [
+    "My friends are going to Bali. I am going with they.",
+    "They bentuk subjek; setelah preposisi with pakai bentuk objek them."
+   ],
+   [
+    "My friends are going to Bali. I am going with their.",
+    "Their kata milik dan harus diikuti kata benda; setelah with pakai them."
+   ],
+   [
+    "My friends are going to Bali. I am going with theirs.",
+    "Theirs berarti \"milik mereka\" (pengganti kata benda), bukan orangnya; \"dengan mereka\" = with them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Guru kami memberi kami banyak PR.",
+  "prompt": "Our teacher gives ___ (we / us / our) a lot of homework.",
+  "hint": "objek setelah kata kerja",
+  "ans": "Our teacher gives us a lot of homework.",
+  "why": "\"Kami\" sebagai objek setelah kata kerja gives → us.",
+  "wrong": [
+   [
+    "Our teacher gives we a lot of homework.",
+    "We bentuk subjek; setelah kata kerja gives pakai bentuk objek us."
+   ],
+   [
+    "Our teacher gives our a lot of homework.",
+    "\"Gives our a lot of homework\" salah: our harus langsung diikuti kata benda; yang diberi adalah kami → us."
+   ],
+   [
+    "Our teacher gives ours a lot of homework.",
+    "Ours berarti \"milik kami\" (pengganti kata benda), bukan \"kami\"; objek gives di sini us."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Tolong tunggu kami di lobi.",
+  "prompt": "Please wait for ___ (we / us / our) in the lobby.",
+  "hint": "setelah preposisi for",
+  "ans": "Please wait for us in the lobby.",
+  "why": "Setelah preposisi (for) dipakai bentuk objek → us.",
+  "wrong": [
+   [
+    "Please wait for we in the lobby.",
+    "We bentuk subjek; setelah preposisi for pakai bentuk objek us."
+   ],
+   [
+    "Please wait for our in the lobby.",
+    "Our kata milik dan harus diikuti kata benda; setelah for pakai us."
+   ],
+   [
+    "Please wait for ours in the lobby.",
+    "Ours berarti \"milik kami\" (pengganti kata benda), bukan \"kami\"; \"menunggu kami\" = wait for us."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Wait for us in the lobby, please."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ayo makan malam bersama kami malam ini.",
+  "prompt": "Come and have dinner with ___ (we / us / our) tonight.",
+  "hint": "setelah preposisi with",
+  "ans": "Come and have dinner with us tonight.",
+  "why": "Setelah preposisi (with) dipakai bentuk objek → us.",
+  "wrong": [
+   [
+    "Come and have dinner with we tonight.",
+    "We bentuk subjek; setelah preposisi with pakai bentuk objek us."
+   ],
+   [
+    "Come and have dinner with our tonight.",
+    "Our kata milik dan harus diikuti kata benda; setelah with pakai us."
+   ],
+   [
+    "Come and have dinner with ours tonight.",
+    "Ours berarti \"milik kami\" (pengganti kata benda), bukan \"kami\"; \"bersama kami\" = with us."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Permisi, bisakah Anda membantu kami?",
+  "prompt": "Excuse me, can you help ___ (we / us / our)?",
+  "hint": "objek setelah kata kerja",
+  "ans": "Excuse me, can you help us?",
+  "why": "\"Kami\" sebagai objek setelah kata kerja help → us.",
+  "wrong": [
+   [
+    "Excuse me, can you help we?",
+    "We bentuk subjek; setelah kata kerja help pakai bentuk objek us."
+   ],
+   [
+    "Excuse me, can you help our?",
+    "Our kata milik dan harus diikuti kata benda; sebagai objek pakai us."
+   ],
+   [
+    "Excuse me, can you help ours?",
+    "Ours berarti \"milik kami\" (pengganti kata benda), bukan \"kami\"; objek help di sini us."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Saya suka sekali lagu ini. Saya mendengarkannya setiap hari.",
+  "prompt": "I love this song. I listen to ___ (it / them / him) every day.",
+  "hint": "setelah preposisi to, satu benda",
+  "ans": "I love this song. I listen to it every day.",
+  "why": "This song satu benda → it (bentuk objek it sama dengan bentuk subjeknya).",
+  "wrong": [
+   [
+    "I love this song. I listen to them every day.",
+    "Them untuk benda jamak; lagunya satu (this song) → it."
+   ],
+   [
+    "I love this song. I listen to they every day.",
+    "They bentuk subjek dan jamak; setelah to, untuk satu lagu, pakai it."
+   ],
+   [
+    "I love this song. I listen to its every day.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; setelah to pakai it."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I love this song. Every day I listen to it."
+  ]
+ },
+ {
+  "set": "pron2",
+  "promptId": "Ini payung saya. Kamu boleh memakainya.",
+  "prompt": "This is my umbrella. You can use ___ (it / them / her).",
+  "hint": "objek, satu benda",
+  "ans": "This is my umbrella. You can use it.",
+  "why": "My umbrella satu benda dan menjadi objek use → it.",
+  "wrong": [
+   [
+    "This is my umbrella. You can use them.",
+    "Them untuk benda jamak; payungnya satu → it."
+   ],
+   [
+    "This is my umbrella. You can use her.",
+    "Her untuk orang perempuan; payung adalah benda → it."
+   ],
+   [
+    "This is my umbrella. You can use its.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai objek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Kopi ini terlalu panas. Saya tidak bisa meminumnya.",
+  "prompt": "This coffee is too hot. I cannot drink ___ (it / them / him).",
+  "hint": "objek, satu benda",
+  "ans": "This coffee is too hot. I cannot drink it.",
+  "why": "This coffee benda (tak jamak) dan menjadi objek drink → it.",
+  "wrong": [
+   [
+    "This coffee is too hot. I cannot drink them.",
+    "Them untuk benda jamak; coffee tidak jamak → it."
+   ],
+   [
+    "This coffee is too hot. I cannot drink him.",
+    "Him untuk orang laki-laki; kopi adalah benda → it."
+   ],
+   [
+    "This coffee is too hot. I cannot drink its.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai objek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron2",
+  "promptId": "Di mana laporannya? Saya membutuhkannya sekarang.",
+  "prompt": "Where is the report? I need ___ (it / them / him) now.",
+  "hint": "objek, satu benda",
+  "ans": "Where is the report? I need it now.",
+  "why": "The report satu benda dan menjadi objek need → it.",
+  "wrong": [
+   [
+    "Where is the report? I need them now.",
+    "Them untuk benda jamak; laporannya satu (Where is…) → it."
+   ],
+   [
+    "Where is the report? I need they now.",
+    "They bentuk subjek dan jamak; laporannya satu dan menjadi objek → it."
+   ],
+   [
+    "Where is the report? I need its now.",
+    "Its kata milik (…-nya) dan harus diikuti kata benda; sebagai objek pakai it."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Nama saya Budi.",
+  "prompt": "___ (I / My / Me) name is Budi.",
+  "hint": "milik + kata benda",
+  "ans": "My name is Budi.",
+  "why": "Sebelum kata benda (name) dipakai kata milik → my.",
+  "wrong": [
+   [
+    "I name is Budi.",
+    "\"I name\" terjemahan langsung dari \"saya nama\"; sebelum kata benda name pakai kata milik my."
+   ],
+   [
+    "Me name is Budi.",
+    "Me bentuk objek; sebelum kata benda name pakai kata milik my."
+   ],
+   [
+    "Mine name is Budi.",
+    "Mine dipakai tanpa kata benda sesudahnya; sebelum name pakai my."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Saya tidak bisa menemukan dompet saya.",
+  "prompt": "I cannot find ___ (I / me / my) wallet.",
+  "hint": "milik + kata benda",
+  "ans": "I cannot find my wallet.",
+  "why": "Sebelum kata benda (wallet) dipakai kata milik → my.",
+  "wrong": [
+   [
+    "I cannot find I wallet.",
+    "I bentuk subjek; sebelum kata benda wallet pakai kata milik my."
+   ],
+   [
+    "I cannot find me wallet.",
+    "Me bentuk objek; sebelum kata benda wallet pakai kata milik my."
+   ],
+   [
+    "I cannot find mine wallet.",
+    "Mine dipakai tanpa kata benda sesudahnya; sebelum wallet pakai my."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Saya tinggal bersama orang tua saya.",
+  "prompt": "I live with ___ (me / my / mine) parents.",
+  "hint": "milik + kata benda",
+  "ans": "I live with my parents.",
+  "why": "Sebelum kata benda (parents) dipakai kata milik → my.",
+  "wrong": [
+   [
+    "I live with me parents.",
+    "Me bentuk objek; sebelum kata benda parents pakai kata milik my."
+   ],
+   [
+    "I live with I parents.",
+    "I bentuk subjek; sebelum kata benda parents pakai kata milik my."
+   ],
+   [
+    "I live with mine parents.",
+    "Mine dipakai tanpa kata benda sesudahnya; sebelum parents pakai my."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Saya menyikat gigi saya setiap pagi.",
+  "prompt": "I brush ___ (me / my / mine) teeth every morning.",
+  "hint": "milik + kata benda",
+  "ans": "I brush my teeth every morning.",
+  "why": "Bagian tubuh sendiri diberi kata milik: my teeth.",
+  "wrong": [
+   [
+    "I brush me teeth every morning.",
+    "Me bentuk objek; sebelum kata benda teeth pakai kata milik my."
+   ],
+   [
+    "I brush I teeth every morning.",
+    "I bentuk subjek; sebelum kata benda teeth pakai kata milik my."
+   ],
+   [
+    "I brush mine teeth every morning.",
+    "Mine dipakai tanpa kata benda sesudahnya; sebelum teeth pakai my."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every morning I brush my teeth."
+  ]
+ },
+ {
+  "set": "pron3",
+  "promptId": "Siapa namamu?",
+  "prompt": "What is ___ (you / your / yours) name?",
+  "hint": "milik + kata benda",
+  "ans": "What is your name?",
+  "why": "Sebelum kata benda (name) dipakai kata milik → your.",
+  "wrong": [
+   [
+    "What is you name?",
+    "\"You name\" terjemahan langsung dari \"kamu nama\"; sebelum kata benda name pakai kata milik your."
+   ],
+   [
+    "What is you're name?",
+    "You're = you are; untuk milik pakai your."
+   ],
+   [
+    "What is yours name?",
+    "Yours dipakai tanpa kata benda sesudahnya; sebelum name pakai your."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Apakah ini bukumu?",
+  "prompt": "Is this ___ (you / your / yours) book?",
+  "hint": "milik + kata benda",
+  "ans": "Is this your book?",
+  "why": "Sebelum kata benda (book) dipakai kata milik → your.",
+  "wrong": [
+   [
+    "Is this you book?",
+    "\"You book\" terjemahan langsung dari \"kamu buku\"; sebelum kata benda book pakai kata milik your."
+   ],
+   [
+    "Is this yours book?",
+    "Yours dipakai tanpa kata benda sesudahnya; sebelum book pakai your."
+   ],
+   [
+    "Is this you're book?",
+    "You're = you are; untuk milik pakai your."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Tolong buka buku kalian di halaman sepuluh.",
+  "prompt": "Please open ___ (you / your / yours) books to page ten.",
+  "hint": "milik + kata benda",
+  "ans": "Please open your books to page ten.",
+  "why": "Sebelum kata benda (books) dipakai kata milik → your (kamu maupun kalian).",
+  "wrong": [
+   [
+    "Please open you books to page ten.",
+    "You bentuk subjek/objek; sebelum kata benda books pakai kata milik your."
+   ],
+   [
+    "Please open yours books to page ten.",
+    "Yours dipakai tanpa kata benda sesudahnya; sebelum books pakai your."
+   ],
+   [
+    "Please open you're books to page ten.",
+    "You're = you are; untuk milik pakai your."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Terima kasih atas bantuanmu.",
+  "prompt": "Thank you for ___ (you / your / you're) help.",
+  "hint": "milik + kata benda",
+  "ans": "Thank you for your help.",
+  "why": "Sebelum kata benda (help) dipakai kata milik → your.",
+  "wrong": [
+   [
+    "Thank you for you help.",
+    "You bentuk subjek/objek; sebelum kata benda help pakai kata milik your."
+   ],
+   [
+    "Thank you for you're help.",
+    "You're = you are; untuk milik pakai your."
+   ],
+   [
+    "Thank you for yours help.",
+    "Yours dipakai tanpa kata benda sesudahnya; sebelum help pakai your."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Ini Budi. Istrinya seorang dokter.",
+  "prompt": "This is Budi. ___ (His / Her / He) wife is a doctor.",
+  "hint": "milik + kata benda; pemiliknya Budi",
+  "ans": "This is Budi. His wife is a doctor.",
+  "why": "Pemiliknya Budi (laki-laki) → his; his/her mengikuti pemilik, bukan kata bendanya.",
+  "wrong": [
+   [
+    "This is Budi. Her wife is a doctor.",
+    "Her untuk pemilik perempuan; yang punya istri adalah Budi (laki-laki) → his, walaupun wife perempuan."
+   ],
+   [
+    "This is Budi. He wife is a doctor.",
+    "He bentuk subjek; sebelum kata benda wife pakai kata milik his."
+   ],
+   [
+    "This is Budi. Him wife is a doctor.",
+    "Him bentuk objek; sebelum kata benda wife pakai kata milik his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Ayah saya suka memasak. Masakannya selalu enak.",
+  "prompt": "My father likes cooking. ___ (His / Her / He) food is always good.",
+  "hint": "milik + kata benda; pemiliknya ayah",
+  "ans": "My father likes cooking. His food is always good.",
+  "why": "Pemiliknya father (laki-laki) → his.",
+  "wrong": [
+   [
+    "My father likes cooking. Her food is always good.",
+    "Her untuk pemilik perempuan; pemiliknya ayah (laki-laki) → his."
+   ],
+   [
+    "My father likes cooking. He food is always good.",
+    "He bentuk subjek; sebelum kata benda food pakai kata milik his."
+   ],
+   [
+    "My father likes cooking. Him food is always good.",
+    "Him bentuk objek; sebelum kata benda food pakai kata milik his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Dimas menelepon ibunya setiap hari.",
+  "prompt": "Dimas calls ___ (his / her / he) mother every day.",
+  "hint": "milik + kata benda; pemiliknya Dimas",
+  "ans": "Dimas calls his mother every day.",
+  "why": "Pemiliknya Dimas (laki-laki) → his; his/her mengikuti pemilik, bukan kata bendanya.",
+  "wrong": [
+   [
+    "Dimas calls her mother every day.",
+    "Her untuk pemilik perempuan; yang punya ibu adalah Dimas (laki-laki) → his, walaupun mother perempuan."
+   ],
+   [
+    "Dimas calls he mother every day.",
+    "He bentuk subjek; sebelum kata benda mother pakai kata milik his."
+   ],
+   [
+    "Dimas calls him mother every day.",
+    "Him bentuk objek; sebelum kata benda mother pakai kata milik his."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every day Dimas calls his mother."
+  ]
+ },
+ {
+  "set": "pron3",
+  "promptId": "Pak Joko tidak ada di sini hari ini. Mobilnya rusak.",
+  "prompt": "Pak Joko is not here today. ___ (His / Her / He's) car is broken.",
+  "hint": "milik + kata benda; pemiliknya Pak Joko",
+  "ans": "Pak Joko is not here today. His car is broken.",
+  "why": "Pemiliknya Pak Joko (laki-laki) → his.",
+  "wrong": [
+   [
+    "Pak Joko is not here today. Her car is broken.",
+    "Her untuk pemilik perempuan; pemiliknya Pak Joko (laki-laki) → his."
+   ],
+   [
+    "Pak Joko is not here today. He car is broken.",
+    "He bentuk subjek; sebelum kata benda car pakai kata milik his."
+   ],
+   [
+    "Pak Joko is not here today. He's car is broken.",
+    "He's = he is; untuk milik pakai his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Adik laki-laki saya sudah menikah. Anak perempuannya berumur tiga tahun.",
+  "prompt": "My younger brother is married. ___ (His / Her / He) daughter is three.",
+  "hint": "milik + kata benda; pemiliknya adik (lk)",
+  "ans": "My younger brother is married. His daughter is three.",
+  "why": "Pemiliknya brother (laki-laki) → his; his/her mengikuti pemilik, bukan kata bendanya.",
+  "wrong": [
+   [
+    "My younger brother is married. Her daughter is three.",
+    "Her untuk pemilik perempuan; yang punya anak adalah adik laki-laki saya → his, walaupun daughter perempuan."
+   ],
+   [
+    "My younger brother is married. He daughter is three.",
+    "He bentuk subjek; sebelum kata benda daughter pakai kata milik his."
+   ],
+   [
+    "My younger brother is married. Him daughter is three.",
+    "Him bentuk objek; sebelum kata benda daughter pakai kata milik his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Ini Rina. Suaminya bekerja di bank.",
+  "prompt": "This is Rina. ___ (Her / His / She) husband works at a bank.",
+  "hint": "milik + kata benda; pemiliknya Rina",
+  "ans": "This is Rina. Her husband works at a bank.",
+  "why": "Pemiliknya Rina (perempuan) → her; his/her mengikuti pemilik, bukan kata bendanya.",
+  "wrong": [
+   [
+    "This is Rina. His husband works at a bank.",
+    "His untuk pemilik laki-laki; yang punya suami adalah Rina (perempuan) → her, walaupun husband laki-laki."
+   ],
+   [
+    "This is Rina. She husband works at a bank.",
+    "She bentuk subjek; sebelum kata benda husband pakai kata milik her."
+   ],
+   [
+    "This is Rina. Hers husband works at a bank.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum husband pakai her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Ibu saya guru. Murid-muridnya menyayanginya.",
+  "prompt": "My mother is a teacher. ___ (Her / His / She) students love her.",
+  "hint": "milik + kata benda; pemiliknya ibu",
+  "ans": "My mother is a teacher. Her students love her.",
+  "why": "Pemiliknya mother (perempuan) → her.",
+  "wrong": [
+   [
+    "My mother is a teacher. His students love her.",
+    "His untuk pemilik laki-laki; pemiliknya ibu (perempuan) → her."
+   ],
+   [
+    "My mother is a teacher. She students love her.",
+    "She bentuk subjek; sebelum kata benda students pakai kata milik her."
+   ],
+   [
+    "My mother is a teacher. Hers students love her.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum students pakai her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Sari mencintai pekerjaannya.",
+  "prompt": "Sari loves ___ (she / her / hers) job.",
+  "hint": "milik + kata benda; pemiliknya Sari",
+  "ans": "Sari loves her job.",
+  "why": "Pemiliknya Sari (perempuan) dan diikuti kata benda job → her.",
+  "wrong": [
+   [
+    "Sari loves she job.",
+    "She bentuk subjek; sebelum kata benda job pakai kata milik her."
+   ],
+   [
+    "Sari loves hers job.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum job pakai her."
+   ],
+   [
+    "Sari loves his job.",
+    "His untuk pemilik laki-laki; pemiliknya Sari (perempuan) → her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Putri tinggal bersama kakak laki-lakinya.",
+  "prompt": "Putri lives with ___ (her / his / she) older brother.",
+  "hint": "milik + kata benda; pemiliknya Putri",
+  "ans": "Putri lives with her older brother.",
+  "why": "Pemiliknya Putri (perempuan) → her; his/her mengikuti pemilik, bukan kata bendanya.",
+  "wrong": [
+   [
+    "Putri lives with his older brother.",
+    "His untuk pemilik laki-laki; yang punya kakak adalah Putri (perempuan) → her, walaupun brother laki-laki."
+   ],
+   [
+    "Putri lives with she older brother.",
+    "She bentuk subjek; sebelum kata benda brother pakai kata milik her."
+   ],
+   [
+    "Putri lives with hers older brother.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum brother pakai her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Saya punya kakak perempuan. Namanya Maya.",
+  "prompt": "I have an older sister. ___ (She / Her / His) name is Maya.",
+  "hint": "milik + kata benda; pemiliknya kakak",
+  "ans": "I have an older sister. Her name is Maya.",
+  "why": "Pemilik nama itu sister (perempuan) → her.",
+  "wrong": [
+   [
+    "I have an older sister. She name is Maya.",
+    "\"She name\" terjemahan langsung dari \"dia nama\"; sebelum kata benda name pakai kata milik her."
+   ],
+   [
+    "I have an older sister. His name is Maya.",
+    "His untuk pemilik laki-laki; pemilik namanya kakak perempuan → her."
+   ],
+   [
+    "I have an older sister. Hers name is Maya.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum name pakai her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Bandung terkenal dengan makanannya.",
+  "prompt": "Bandung is famous for ___ (it / its / it's) food.",
+  "hint": "milik benda/tempat + kata benda",
+  "ans": "Bandung is famous for its food.",
+  "why": "Pemiliknya Bandung (kota, bukan orang) → its, tanpa apostrof.",
+  "wrong": [
+   [
+    "Bandung is famous for it's food.",
+    "It's = it is; kata milik untuk benda/tempat ditulis its, tanpa apostrof."
+   ],
+   [
+    "Bandung is famous for it food.",
+    "It bentuk subjek/objek; sebelum kata benda food pakai kata milik its."
+   ],
+   [
+    "Bandung is famous for his food.",
+    "His untuk pemilik orang laki-laki; Bandung adalah kota → its."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Ponsel ini bagus, tetapi baterainya lemah.",
+  "prompt": "This phone is nice, but ___ (it / its / it's) battery is weak.",
+  "hint": "milik benda + kata benda",
+  "ans": "This phone is nice, but its battery is weak.",
+  "why": "Pemiliknya this phone (benda) → its, tanpa apostrof.",
+  "wrong": [
+   [
+    "This phone is nice, but it's battery is weak.",
+    "It's = it is; kata milik untuk benda ditulis its, tanpa apostrof."
+   ],
+   [
+    "This phone is nice, but it battery is weak.",
+    "It bentuk subjek/objek; sebelum kata benda battery pakai kata milik its."
+   ],
+   [
+    "This phone is nice, but its' battery is weak.",
+    "Its tidak pernah memakai apostrof, baik di tengah maupun di akhir."
+   ]
+  ],
+  "alt": [
+   "This phone is nice, but the battery is weak."
+  ]
+ },
+ {
+  "set": "pron3",
+  "promptId": "Burung itu tidak bisa terbang. Sayapnya patah.",
+  "prompt": "The bird cannot fly. ___ (It / Its / It's) wing is broken.",
+  "hint": "milik hewan + kata benda",
+  "ans": "The bird cannot fly. Its wing is broken.",
+  "why": "Pemiliknya the bird (hewan) → its, tanpa apostrof.",
+  "wrong": [
+   [
+    "The bird cannot fly. It's wing is broken.",
+    "It's = it is (\"it is wing is broken\"); kata milik ditulis its, tanpa apostrof."
+   ],
+   [
+    "The bird cannot fly. It wing is broken.",
+    "It bentuk subjek/objek; sebelum kata benda wing pakai kata milik its."
+   ],
+   [
+    "The bird cannot fly. Their wing is broken.",
+    "Their untuk pemilik jamak; burungnya satu (the bird) → its."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Setiap negara punya benderanya sendiri.",
+  "prompt": "Every country has ___ (it / its / it's) own flag.",
+  "hint": "milik benda + own",
+  "ans": "Every country has its own flag.",
+  "why": "Pemiliknya every country (benda, tunggal) → its own, tanpa apostrof.",
+  "wrong": [
+   [
+    "Every country has it's own flag.",
+    "It's = it is; kata milik ditulis its, tanpa apostrof: its own."
+   ],
+   [
+    "Every country has it own flag.",
+    "It bentuk subjek/objek; sebelum own + kata benda pakai kata milik its."
+   ],
+   [
+    "Every country has his own flag.",
+    "His untuk pemilik orang laki-laki; country adalah benda → its."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Kami mencintai negara kami.",
+  "prompt": "We love ___ (we / us / our) country.",
+  "hint": "milik + kata benda",
+  "ans": "We love our country.",
+  "why": "Sebelum kata benda (country) dipakai kata milik → our.",
+  "wrong": [
+   [
+    "We love we country.",
+    "We bentuk subjek; sebelum kata benda country pakai kata milik our."
+   ],
+   [
+    "We love us country.",
+    "Us bentuk objek; sebelum kata benda country pakai kata milik our."
+   ],
+   [
+    "We love ours country.",
+    "Ours dipakai tanpa kata benda sesudahnya; sebelum country pakai our."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Guru kami sangat sabar.",
+  "prompt": "___ (We / Our / Us) teacher is very patient.",
+  "hint": "milik + kata benda",
+  "ans": "Our teacher is very patient.",
+  "why": "Sebelum kata benda (teacher) dipakai kata milik → our.",
+  "wrong": [
+   [
+    "We teacher is very patient.",
+    "\"We teacher\" terjemahan langsung dari \"kami guru\"; sebelum kata benda teacher pakai kata milik our."
+   ],
+   [
+    "Us teacher is very patient.",
+    "Us bentuk objek; sebelum kata benda teacher pakai kata milik our."
+   ],
+   [
+    "Ours teacher is very patient.",
+    "Ours dipakai tanpa kata benda sesudahnya; sebelum teacher pakai our."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Saya dan Rina bekerja bersama. Bos kami sangat baik.",
+  "prompt": "Rina and I work together. ___ (Our / We / Their) boss is very nice.",
+  "hint": "milik + kata benda; pemiliknya kami",
+  "ans": "Rina and I work together. Our boss is very nice.",
+  "why": "Pemiliknya Rina + saya (kami) → our.",
+  "wrong": [
+   [
+    "Rina and I work together. We boss is very nice.",
+    "We bentuk subjek; sebelum kata benda boss pakai kata milik our."
+   ],
+   [
+    "Rina and I work together. Us boss is very nice.",
+    "Us bentuk objek; sebelum kata benda boss pakai kata milik our."
+   ],
+   [
+    "Rina and I work together. Their boss is very nice.",
+    "Their berarti milik mereka (tanpa saya); Rina + saya = kami → our."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Selamat datang di rumah kami.",
+  "prompt": "Welcome to ___ (we / us / our) home.",
+  "hint": "milik + kata benda",
+  "ans": "Welcome to our home.",
+  "why": "Sebelum kata benda (home) dipakai kata milik → our.",
+  "wrong": [
+   [
+    "Welcome to we home.",
+    "We bentuk subjek; sebelum kata benda home pakai kata milik our."
+   ],
+   [
+    "Welcome to us home.",
+    "Us bentuk objek; sebelum kata benda home pakai kata milik our."
+   ],
+   [
+    "Welcome to ours home.",
+    "Ours dipakai tanpa kata benda sesudahnya; sebelum home pakai our."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Tetangga saya ramah. Anak-anak mereka juga sopan.",
+  "prompt": "My neighbors are friendly. ___ (They / Their / They're) children are polite too.",
+  "hint": "milik + kata benda; pemiliknya jamak",
+  "ans": "My neighbors are friendly. Their children are polite too.",
+  "why": "Pemiliknya my neighbors (jamak) dan diikuti kata benda children → their.",
+  "wrong": [
+   [
+    "My neighbors are friendly. They children are polite too.",
+    "They bentuk subjek; sebelum kata benda children pakai kata milik their."
+   ],
+   [
+    "My neighbors are friendly. They're children are polite too.",
+    "They're = they are; untuk milik pakai their."
+   ],
+   [
+    "My neighbors are friendly. There children are polite too.",
+    "There berarti \"di sana\"; bunyinya mirip, tetapi kata milik ditulis their."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Anak-anak sedang mengerjakan PR mereka.",
+  "prompt": "The children are doing ___ (they / them / their) homework.",
+  "hint": "milik + kata benda; pemiliknya jamak",
+  "ans": "The children are doing their homework.",
+  "why": "Pemiliknya the children (jamak) dan diikuti kata benda homework → their.",
+  "wrong": [
+   [
+    "The children are doing they homework.",
+    "They bentuk subjek; sebelum kata benda homework pakai kata milik their."
+   ],
+   [
+    "The children are doing them homework.",
+    "Them bentuk objek; sebelum kata benda homework pakai kata milik their."
+   ],
+   [
+    "The children are doing there homework.",
+    "There berarti \"di sana\"; bunyinya mirip, tetapi kata milik ditulis their."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Budi dan Andi kakak beradik. Ayah mereka seorang pilot.",
+  "prompt": "Budi and Andi are brothers. ___ (Their / His / They) father is a pilot.",
+  "hint": "milik + kata benda; pemiliknya dua orang",
+  "ans": "Budi and Andi are brothers. Their father is a pilot.",
+  "why": "Pemiliknya Budi dan Andi (dua orang) → their.",
+  "wrong": [
+   [
+    "Budi and Andi are brothers. His father is a pilot.",
+    "His untuk satu pemilik laki-laki; pemiliknya Budi dan Andi (dua orang) → their."
+   ],
+   [
+    "Budi and Andi are brothers. They father is a pilot.",
+    "They bentuk subjek; sebelum kata benda father pakai kata milik their."
+   ],
+   [
+    "Budi and Andi are brothers. They're father is a pilot.",
+    "They're = they are; untuk milik pakai their."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron3",
+  "promptId": "Apakah kamu tahu alamat mereka?",
+  "prompt": "Do you know ___ (they / them / their) address?",
+  "hint": "milik + kata benda; pemiliknya mereka",
+  "ans": "Do you know their address?",
+  "why": "Sebelum kata benda (address) dipakai kata milik → their.",
+  "wrong": [
+   [
+    "Do you know they address?",
+    "They bentuk subjek; sebelum kata benda address pakai kata milik their."
+   ],
+   [
+    "Do you know them address?",
+    "Them bentuk objek; sebelum kata benda address pakai kata milik their."
+   ],
+   [
+    "Do you know theirs address?",
+    "Theirs dipakai tanpa kata benda sesudahnya; sebelum address pakai their."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Tas ini milik saya.",
+  "prompt": "This bag is ___ (my / mine / me).",
+  "hint": "milik tanpa kata benda",
+  "ans": "This bag is mine.",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milik saya\" = mine.",
+  "wrong": [
+   [
+    "This bag is my.",
+    "My harus diikuti kata benda; kalau tanpa kata benda pakai mine."
+   ],
+   [
+    "This bag is me.",
+    "Me bentuk objek (\"saya\"), bukan \"milik saya\"; untuk milik tanpa kata benda pakai mine."
+   ],
+   [
+    "This bag is I.",
+    "I bentuk subjek; untuk \"milik saya\" tanpa kata benda pakai mine."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Dia (lk) salah satu teman saya.",
+  "prompt": "He is a friend of ___ (me / my / mine).",
+  "hint": "a friend of + milik",
+  "ans": "He is a friend of mine.",
+  "why": "Polanya a friend of + kata milik tanpa kata benda → a friend of mine.",
+  "wrong": [
+   [
+    "He is a friend of my.",
+    "My harus diikuti kata benda; kalau tanpa kata benda pakai mine."
+   ],
+   [
+    "He is a friend of me.",
+    "\"A friend of me\" tidak dipakai; polanya a friend of mine."
+   ],
+   [
+    "He is a friend of I.",
+    "I bentuk subjek dan tidak bisa mengikuti of; polanya a friend of mine."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Payungmu hitam. Punya saya biru.",
+  "prompt": "Your umbrella is black. ___ (My / Mine / Me) is blue.",
+  "hint": "milik tanpa kata benda",
+  "ans": "Your umbrella is black. Mine is blue.",
+  "why": "Kata benda umbrella tidak diulang, jadi \"punya saya\" = mine.",
+  "wrong": [
+   [
+    "Your umbrella is black. My is blue.",
+    "My harus diikuti kata benda; kalau tanpa kata benda pakai mine."
+   ],
+   [
+    "Your umbrella is black. Me is blue.",
+    "Me bentuk objek (\"saya\"), bukan \"punya saya\"; pakai mine."
+   ],
+   [
+    "Your umbrella is black. Mines is blue.",
+    "Mine tidak pernah diberi -s (tidak seperti yours/hers)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Apakah pulpen ini milikmu?",
+  "prompt": "Is this pen ___ (you / your / yours)?",
+  "hint": "milik tanpa kata benda",
+  "ans": "Is this pen yours?",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milikmu\" = yours.",
+  "wrong": [
+   [
+    "Is this pen your?",
+    "Your harus diikuti kata benda; kalau tanpa kata benda pakai yours."
+   ],
+   [
+    "Is this pen your's?",
+    "Yours tidak pernah memakai apostrof."
+   ],
+   [
+    "Is this pen you?",
+    "You berarti \"kamu\", bukan \"milikmu\"; untuk milik tanpa kata benda pakai yours."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Saya lupa membawa pulpen saya. Boleh saya pinjam punyamu?",
+  "prompt": "I forgot my pen. Can I borrow ___ (your / yours / you're)?",
+  "hint": "milik tanpa kata benda",
+  "ans": "I forgot my pen. Can I borrow yours?",
+  "why": "Kata benda pen tidak diulang, jadi \"punyamu\" = yours.",
+  "wrong": [
+   [
+    "I forgot my pen. Can I borrow your?",
+    "Your harus diikuti kata benda; kalau tanpa kata benda pakai yours."
+   ],
+   [
+    "I forgot my pen. Can I borrow your's?",
+    "Yours tidak pernah memakai apostrof."
+   ],
+   [
+    "I forgot my pen. Can I borrow you're?",
+    "You're = you are; untuk \"punyamu\" pakai yours."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Apakah Dimas salah satu temanmu?",
+  "prompt": "Is Dimas a friend of ___ (you / your / yours)?",
+  "hint": "a friend of + milik",
+  "ans": "Is Dimas a friend of yours?",
+  "why": "Polanya a friend of + kata milik tanpa kata benda → a friend of yours.",
+  "wrong": [
+   [
+    "Is Dimas a friend of your?",
+    "Your harus diikuti kata benda; kalau tanpa kata benda pakai yours."
+   ],
+   [
+    "Is Dimas a friend of you?",
+    "\"A friend of you\" tidak dipakai; polanya a friend of yours."
+   ],
+   [
+    "Is Dimas a friend of your's?",
+    "Yours tidak pernah memakai apostrof."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Tanya Budi. Sepertinya ponsel ini miliknya.",
+  "prompt": "Ask Budi. I think this phone is ___ (him / his / he).",
+  "hint": "milik tanpa kata benda, laki-laki",
+  "ans": "Ask Budi. I think this phone is his.",
+  "why": "\"Milik Budi\" (laki-laki) tanpa kata benda → his (bentuknya sama dengan his + kata benda).",
+  "wrong": [
+   [
+    "Ask Budi. I think this phone is him.",
+    "Him bentuk objek (\"dia\"), bukan \"miliknya\"; untuk milik pakai his."
+   ],
+   [
+    "Ask Budi. I think this phone is he.",
+    "He bentuk subjek; untuk \"miliknya\" pakai his."
+   ],
+   [
+    "Ask Budi. I think this phone is hers.",
+    "Hers untuk pemilik perempuan; Budi laki-laki → his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Ini bukan tas Andi. Punya dia berwarna cokelat.",
+  "prompt": "This is not Andi's bag. ___ (Him / His / He's) is brown.",
+  "hint": "milik tanpa kata benda, laki-laki",
+  "ans": "This is not Andi's bag. His is brown.",
+  "why": "Kata benda bag tidak diulang; \"punya Andi\" (laki-laki) → his.",
+  "wrong": [
+   [
+    "This is not Andi's bag. Him is brown.",
+    "Him bentuk objek (\"dia\"), bukan \"punya dia\"; pakai his."
+   ],
+   [
+    "This is not Andi's bag. He's is brown.",
+    "He's = he is, jadi is-nya dobel dan artinya bukan milik; pakai his."
+   ],
+   [
+    "This is not Andi's bag. Hers is brown.",
+    "Hers untuk pemilik perempuan; Andi laki-laki → his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Kata Rina, jaket ini miliknya.",
+  "prompt": "Rina says this jacket is ___ (she / her / hers).",
+  "hint": "milik tanpa kata benda, perempuan",
+  "ans": "Rina says this jacket is hers.",
+  "why": "\"Milik Rina\" (perempuan) tanpa kata benda → hers.",
+  "wrong": [
+   [
+    "Rina says this jacket is her.",
+    "Her harus diikuti kata benda; kalau tanpa kata benda pakai hers."
+   ],
+   [
+    "Rina says this jacket is hers'.",
+    "Hers tidak pernah memakai apostrof."
+   ],
+   [
+    "Rina says this jacket is she.",
+    "She bentuk subjek (\"dia\"), bukan \"miliknya\"; pakai hers."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Itu bukan meja Putri. Punya dia ada di dekat jendela.",
+  "prompt": "That is not Putri's desk. ___ (Her / Hers / Hers') is near the window.",
+  "hint": "milik tanpa kata benda, perempuan",
+  "ans": "That is not Putri's desk. Hers is near the window.",
+  "why": "Kata benda desk tidak diulang; \"punya Putri\" (perempuan) → hers.",
+  "wrong": [
+   [
+    "That is not Putri's desk. Her is near the window.",
+    "Her harus diikuti kata benda; kalau tanpa kata benda pakai hers."
+   ],
+   [
+    "That is not Putri's desk. Hers' is near the window.",
+    "Hers tidak pernah memakai apostrof."
+   ],
+   [
+    "That is not Putri's desk. His is near the window.",
+    "His untuk pemilik laki-laki; Putri perempuan → hers."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Ide saya jelek, tetapi punya dia (pr) bagus sekali.",
+  "prompt": "My idea was bad, but ___ (her / hers / she) was great.",
+  "hint": "milik tanpa kata benda, perempuan",
+  "ans": "My idea was bad, but hers was great.",
+  "why": "Kata benda idea tidak diulang; \"punya dia (pr)\" → hers.",
+  "wrong": [
+   [
+    "My idea was bad, but her was great.",
+    "Her harus diikuti kata benda; kalau tanpa kata benda pakai hers."
+   ],
+   [
+    "My idea was bad, but hers' was great.",
+    "Hers tidak pernah memakai apostrof."
+   ],
+   [
+    "My idea was bad, but his was great.",
+    "His untuk pemilik laki-laki; di sini pemiliknya perempuan → hers."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Maaf, meja ini milik kami.",
+  "prompt": "Sorry, this table is ___ (us / our / ours).",
+  "hint": "milik tanpa kata benda",
+  "ans": "Sorry, this table is ours.",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milik kami\" = ours.",
+  "wrong": [
+   [
+    "Sorry, this table is our.",
+    "Our harus diikuti kata benda; kalau tanpa kata benda pakai ours."
+   ],
+   [
+    "Sorry, this table is our's.",
+    "Ours tidak pernah memakai apostrof."
+   ],
+   [
+    "Sorry, this table is us.",
+    "Us bentuk objek (\"kami\"), bukan \"milik kami\"; pakai ours."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Permisi, sepertinya kursi-kursi ini milik kami.",
+  "prompt": "Excuse me, I think these seats are ___ (we / our / ours).",
+  "hint": "milik tanpa kata benda",
+  "ans": "Excuse me, I think these seats are ours.",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milik kami\" = ours.",
+  "wrong": [
+   [
+    "Excuse me, I think these seats are our.",
+    "Our harus diikuti kata benda; kalau tanpa kata benda pakai ours."
+   ],
+   [
+    "Excuse me, I think these seats are us.",
+    "Us bentuk objek (\"kami\"), bukan \"milik kami\"; pakai ours."
+   ],
+   [
+    "Excuse me, I think these seats are we.",
+    "We bentuk subjek (\"kami\"), bukan \"milik kami\"; pakai ours."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Mobil merah itu milik kami, dan mobil hitam itu milik mereka.",
+  "prompt": "The red car is ours, and the black car is ___ (them / their / theirs).",
+  "hint": "milik tanpa kata benda, jamak",
+  "ans": "The red car is ours, and the black car is theirs.",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milik mereka\" = theirs.",
+  "wrong": [
+   [
+    "The red car is ours, and the black car is their.",
+    "Their harus diikuti kata benda; kalau tanpa kata benda pakai theirs."
+   ],
+   [
+    "The red car is ours, and the black car is them.",
+    "Them bentuk objek (\"mereka\"), bukan \"milik mereka\"; pakai theirs."
+   ],
+   [
+    "The red car is ours, and the black car is their's.",
+    "Theirs tidak pernah memakai apostrof."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Kebun kami kecil, tetapi punya mereka luas sekali.",
+  "prompt": "Our garden is small, but ___ (their / theirs / them) is huge.",
+  "hint": "milik tanpa kata benda, jamak",
+  "ans": "Our garden is small, but theirs is huge.",
+  "why": "Kata benda garden tidak diulang, jadi \"punya mereka\" = theirs.",
+  "wrong": [
+   [
+    "Our garden is small, but their is huge.",
+    "Their harus diikuti kata benda; kalau tanpa kata benda pakai theirs."
+   ],
+   [
+    "Our garden is small, but them is huge.",
+    "Them bentuk objek (\"mereka\"), bukan \"punya mereka\"; pakai theirs."
+   ],
+   [
+    "Our garden is small, but they is huge.",
+    "They bentuk subjek (\"mereka\") dan berpasangan dengan are; untuk \"punya mereka\" pakai theirs."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Kakak perempuan saya bilang dia (pr) akan menelepon saya nanti.",
+  "prompt": "My sister says ___ (she / her / hers) will call me later.",
+  "hint": "subjek, perempuan",
+  "ans": "My sister says she will call me later.",
+  "why": "Di depan kata kerja (will call) perlu bentuk subjek; sister perempuan → she.",
+  "wrong": [
+   [
+    "My sister says her will call me later.",
+    "Her bentuk objek atau kata milik; sebagai subjek will call pakai she."
+   ],
+   [
+    "My sister says hers will call me later.",
+    "Hers berarti \"miliknya\" (pengganti kata benda); yang menelepon adalah orangnya → she."
+   ],
+   [
+    "My sister says him will call me later.",
+    "Him bentuk objek dan untuk laki-laki; subjeknya kakak perempuan → she."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Saya mengirim email kepada mereka kemarin, tetapi mereka tidak membalas.",
+  "prompt": "I emailed ___ (they / them / their) yesterday, but they did not reply.",
+  "hint": "objek, jamak",
+  "ans": "I emailed them yesterday, but they did not reply.",
+  "why": "Setelah kata kerja (emailed) perlu bentuk objek → them.",
+  "wrong": [
+   [
+    "I emailed they yesterday, but they did not reply.",
+    "They bentuk subjek; setelah kata kerja emailed pakai bentuk objek them."
+   ],
+   [
+    "I emailed their yesterday, but they did not reply.",
+    "Their kata milik dan harus diikuti kata benda; sebagai objek pakai them."
+   ],
+   [
+    "I emailed they're yesterday, but they did not reply.",
+    "They're = they are; sebagai objek emailed pakai them."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Ini buku saya, bukan punyamu.",
+  "prompt": "This is ___ (my / mine / me) book, not yours.",
+  "hint": "milik + kata benda",
+  "ans": "This is my book, not yours.",
+  "why": "Ada kata benda (book) sesudahnya → my; mine hanya dipakai tanpa kata benda.",
+  "wrong": [
+   [
+    "This is mine book, not yours.",
+    "\"Mine book\" salah: mine dipakai tanpa kata benda; sebelum book pakai my."
+   ],
+   [
+    "This is me book, not yours.",
+    "Me bentuk objek; sebelum kata benda book pakai kata milik my."
+   ],
+   [
+    "This is I book, not yours.",
+    "I bentuk subjek; sebelum kata benda book pakai kata milik my."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Dimas lupa membawa charger-nya, jadi saya meminjamkan punya saya kepadanya.",
+  "prompt": "Dimas forgot his charger, so I lent him ___ (my / mine / me).",
+  "hint": "milik tanpa kata benda",
+  "ans": "Dimas forgot his charger, so I lent him mine.",
+  "why": "Kata benda charger tidak diulang, jadi \"punya saya\" = mine.",
+  "wrong": [
+   [
+    "Dimas forgot his charger, so I lent him my.",
+    "My harus diikuti kata benda; kalau tanpa kata benda pakai mine."
+   ],
+   [
+    "Dimas forgot his charger, so I lent him me.",
+    "Me berarti \"saya\"; yang dipinjamkan adalah charger milik saya → mine."
+   ],
+   [
+    "Dimas forgot his charger, so I lent him I.",
+    "I bentuk subjek; untuk \"punya saya\" tanpa kata benda pakai mine."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Tetangga kami baik. Mereka sering membawakan kami makanan.",
+  "prompt": "Our neighbors are kind. ___ (They / Them / Their) often bring us food.",
+  "hint": "subjek, jamak",
+  "ans": "Our neighbors are kind. They often bring us food.",
+  "why": "Di depan kata kerja (bring) perlu bentuk subjek → they.",
+  "wrong": [
+   [
+    "Our neighbors are kind. Them often bring us food.",
+    "Them bentuk objek; sebagai subjek di depan kata kerja pakai they."
+   ],
+   [
+    "Our neighbors are kind. Their often bring us food.",
+    "Their kata milik dan harus diikuti kata benda; sebagai subjek pakai they."
+   ],
+   [
+    "Our neighbors are kind. They're often bring us food.",
+    "They're = they are; di depan kata kerja bring cukup they."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Pak Joko ada di sana, tetapi saya tidak berbicara dengannya.",
+  "prompt": "Pak Joko was there, but I did not talk to ___ (he / him / his).",
+  "hint": "setelah preposisi to, laki-laki",
+  "ans": "Pak Joko was there, but I did not talk to him.",
+  "why": "Setelah preposisi (to) perlu bentuk objek; Pak Joko laki-laki → him.",
+  "wrong": [
+   [
+    "Pak Joko was there, but I did not talk to he.",
+    "He bentuk subjek; setelah preposisi to pakai bentuk objek him."
+   ],
+   [
+    "Pak Joko was there, but I did not talk to his.",
+    "His berarti \"miliknya\"; yang diajak bicara adalah orangnya → him."
+   ],
+   [
+    "Pak Joko was there, but I did not talk to her.",
+    "Pak Joko laki-laki, jadi him, bukan her."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Para siswa lupa membawa buku mereka.",
+  "prompt": "The students forgot to bring ___ (they / them / their) books.",
+  "hint": "milik + kata benda, jamak",
+  "ans": "The students forgot to bring their books.",
+  "why": "Ada kata benda (books) sesudahnya → their.",
+  "wrong": [
+   [
+    "The students forgot to bring they books.",
+    "They bentuk subjek; sebelum kata benda books pakai kata milik their."
+   ],
+   [
+    "The students forgot to bring them books.",
+    "Them bentuk objek; sebelum kata benda books pakai kata milik their."
+   ],
+   [
+    "The students forgot to bring theirs books.",
+    "Theirs dipakai tanpa kata benda sesudahnya; sebelum books pakai their."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Kamar ini milik mereka. Punya kami ada di lantai atas.",
+  "prompt": "This room is theirs. ___ (Our / Ours / Us) is upstairs.",
+  "hint": "milik tanpa kata benda",
+  "ans": "This room is theirs. Ours is upstairs.",
+  "why": "Kata benda room tidak diulang, jadi \"punya kami\" = ours.",
+  "wrong": [
+   [
+    "This room is theirs. Our is upstairs.",
+    "Our harus diikuti kata benda; kalau tanpa kata benda pakai ours."
+   ],
+   [
+    "This room is theirs. Us is upstairs.",
+    "Us bentuk objek (\"kami\"), bukan \"punya kami\"; pakai ours."
+   ],
+   [
+    "This room is theirs. Our's is upstairs.",
+    "Ours tidak pernah memakai apostrof."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Saya dan suami saya sibuk, jadi kami jarang memasak di rumah.",
+  "prompt": "My husband and I are busy, so ___ (we / us / our) rarely cook at home.",
+  "hint": "subjek, saya + orang lain",
+  "ans": "My husband and I are busy, so we rarely cook at home.",
+  "why": "Di depan kata kerja (cook) perlu bentuk subjek; suami + saya = kami → we.",
+  "wrong": [
+   [
+    "My husband and I are busy, so us rarely cook at home.",
+    "Us bentuk objek; sebagai subjek di depan kata kerja pakai we."
+   ],
+   [
+    "My husband and I are busy, so our rarely cook at home.",
+    "Our kata milik dan harus diikuti kata benda; sebagai subjek pakai we."
+   ],
+   [
+    "My husband and I are busy, so we're rarely cook at home.",
+    "We're = we are; di depan kata kerja cook cukup we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Bos saya meminta saya menyelesaikan laporan itu hari ini.",
+  "prompt": "My boss asked ___ (I / me / my) to finish the report today.",
+  "hint": "objek setelah kata kerja",
+  "ans": "My boss asked me to finish the report today.",
+  "why": "Setelah kata kerja (asked) perlu bentuk objek → me.",
+  "wrong": [
+   [
+    "My boss asked I to finish the report today.",
+    "I bentuk subjek; setelah kata kerja asked pakai bentuk objek me."
+   ],
+   [
+    "My boss asked my to finish the report today.",
+    "My kata milik dan harus diikuti kata benda; sebagai objek pakai me."
+   ],
+   [
+    "My boss asked mine to finish the report today.",
+    "Mine berarti \"milik saya\" (pengganti kata benda); yang diminta adalah saya → me."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Sari meninggalkan ponselnya di taksi tadi malam.",
+  "prompt": "Sari left ___ (she / her / hers) phone in the taxi last night.",
+  "hint": "milik + kata benda; pemiliknya Sari",
+  "ans": "Sari left her phone in the taxi last night.",
+  "why": "Ada kata benda (phone) sesudahnya dan pemiliknya Sari (perempuan) → her.",
+  "wrong": [
+   [
+    "Sari left she phone in the taxi last night.",
+    "She bentuk subjek; sebelum kata benda phone pakai kata milik her."
+   ],
+   [
+    "Sari left hers phone in the taxi last night.",
+    "Hers dipakai tanpa kata benda sesudahnya; sebelum phone pakai her."
+   ],
+   [
+    "Sari left his phone in the taxi last night.",
+    "His untuk pemilik laki-laki; pemiliknya Sari (perempuan) → her."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last night Sari left her phone in the taxi."
+  ]
+ },
+ {
+  "set": "pron4",
+  "promptId": "Manajer ingin bertemu dengan kami setelah makan siang.",
+  "prompt": "The manager wants to meet ___ (we / us / our) after lunch.",
+  "hint": "objek setelah kata kerja",
+  "ans": "The manager wants to meet us after lunch.",
+  "why": "Setelah kata kerja (meet) perlu bentuk objek → us.",
+  "wrong": [
+   [
+    "The manager wants to meet we after lunch.",
+    "We bentuk subjek; setelah kata kerja meet pakai bentuk objek us."
+   ],
+   [
+    "The manager wants to meet our after lunch.",
+    "Our kata milik dan harus diikuti kata benda; sebagai objek pakai us."
+   ],
+   [
+    "The manager wants to meet ours after lunch.",
+    "Ours berarti \"milik kami\" (pengganti kata benda); yang ingin ditemui adalah orangnya → us."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "After lunch the manager wants to meet us."
+  ]
+ },
+ {
+  "set": "pron4",
+  "promptId": "Budi selalu meminum kopinya tanpa gula.",
+  "prompt": "Budi always drinks ___ (he / him / his) coffee without sugar.",
+  "hint": "milik + kata benda; pemiliknya Budi",
+  "ans": "Budi always drinks his coffee without sugar.",
+  "why": "Ada kata benda (coffee) sesudahnya dan pemiliknya Budi (laki-laki) → his.",
+  "wrong": [
+   [
+    "Budi always drinks he coffee without sugar.",
+    "He bentuk subjek; sebelum kata benda coffee pakai kata milik his."
+   ],
+   [
+    "Budi always drinks him coffee without sugar.",
+    "Him bentuk objek; sebelum kata benda coffee pakai kata milik his."
+   ],
+   [
+    "Budi always drinks her coffee without sugar.",
+    "Her untuk pemilik perempuan; pemiliknya Budi (laki-laki) → his."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Charger ini bukan milik saya. Apakah ini milikmu?",
+  "prompt": "This charger is not mine. Is it ___ (your / yours / you're)?",
+  "hint": "milik tanpa kata benda",
+  "ans": "This charger is not mine. Is it yours?",
+  "why": "Tidak ada kata benda sesudahnya, jadi \"milikmu\" = yours.",
+  "wrong": [
+   [
+    "This charger is not mine. Is it your?",
+    "Your harus diikuti kata benda; kalau tanpa kata benda pakai yours."
+   ],
+   [
+    "This charger is not mine. Is it your's?",
+    "Yours tidak pernah memakai apostrof."
+   ],
+   [
+    "This charger is not mine. Is it you're?",
+    "You're = you are; untuk \"milikmu\" pakai yours."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pron4",
+  "promptId": "Kakak laki-laki saya koki, tetapi dia tidak pernah memasak untuk kami.",
+  "prompt": "My brother is a chef, but ___ (he / him / his) never cooks for us.",
+  "hint": "subjek, laki-laki",
+  "ans": "My brother is a chef, but he never cooks for us.",
+  "why": "Di depan kata kerja (cooks) perlu bentuk subjek; brother laki-laki → he.",
+  "wrong": [
+   [
+    "My brother is a chef, but him never cooks for us.",
+    "Him bentuk objek; sebagai subjek di depan kata kerja pakai he."
+   ],
+   [
+    "My brother is a chef, but his never cooks for us.",
+    "His kata milik dan harus diikuti kata benda; sebagai subjek pakai he."
+   ],
+   [
+    "My brother is a chef, but she never cooks for us.",
+    "Brother (kakak laki-laki) laki-laki, jadi he, bukan she."
+   ]
+  ],
+  "alt": []
+ }
+]

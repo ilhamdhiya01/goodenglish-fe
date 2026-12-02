@@ -536,8 +536,6 @@ export const installMockApi = async (
       return json(route, null);
     }
 
-    if (path === "/words") return json(route, []);
-
     if (path === "/ai/usage") {
       return json(route, opts.aiUsage ?? { used: 2, limit: 20 });
     }

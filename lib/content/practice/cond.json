@@ -1,0 +1,3170 @@
+[
+ {
+  "set": "cond1",
+  "promptId": "Kalau besok hujan, kami akan tinggal di rumah.",
+  "prompt": "If it ___ (rain) tomorrow, we will stay at home.",
+  "hint": "klausa if, subjek it",
+  "ans": "If it rains tomorrow, we will stay at home.",
+  "why": "Kemungkinan nyata di masa depan: klausa if memakai present simple, dan it butuh -s → rains.",
+  "wrong": [
+   [
+    "If it will rain tomorrow, we will stay at home.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: rains."
+   ],
+   [
+    "If it rain tomorrow, we will stay at home.",
+    "Subjeknya it (orang ketiga tunggal), jadi kata kerjanya butuh -s: rains."
+   ],
+   [
+    "If it rained tomorrow, we will stay at home.",
+    "V2 di klausa if dipakai untuk khayalan (bersama would); di sini akibatnya memakai will, jadi klausa if memakai present simple: rains."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We will stay at home if it rains tomorrow."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu tidak bergegas, kamu akan ketinggalan kereta.",
+  "prompt": "If you do not hurry, you ___ (miss) the train.",
+  "hint": "akibat yang mungkin terjadi",
+  "ans": "If you do not hurry, you will miss the train.",
+  "why": "Klausa if memakai present (do not hurry), jadi akibat nyata di masa depan memakai will + V1.",
+  "wrong": [
+   [
+    "If you do not hurry, you would miss the train.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you do not hurry, you will to miss the train.",
+    "Setelah will langsung V1 tanpa to: will miss."
+   ],
+   [
+    "If you do not hurry, you will missing the train.",
+    "Setelah will dipakai V1 (miss), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "If you do not hurry, you are going to miss the train."
+  ],
+  "orders": [
+   "You will miss the train if you do not hurry."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau Rina datang ke pesta, dia akan membawa kue.",
+  "prompt": "If Rina ___ (come) to the party, she will bring a cake.",
+  "hint": "klausa if, subjek tunggal",
+  "ans": "If Rina comes to the party, she will bring a cake.",
+  "why": "Klausa if memakai present simple; Rina orang ketiga tunggal → comes.",
+  "wrong": [
+   [
+    "If Rina will come to the party, she will bring a cake.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: comes."
+   ],
+   [
+    "If Rina come to the party, she will bring a cake.",
+    "Subjeknya Rina (orang ketiga tunggal), jadi kata kerjanya butuh -s: comes."
+   ],
+   [
+    "If Rina is come to the party, she will bring a cake.",
+    "Present simple tidak memakai is + V1; cukup comes."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rina will bring a cake if she comes to the party."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu belajar dengan giat, kamu tidak akan gagal ujian.",
+  "prompt": "If you study hard, you ___ (not / fail) the exam.",
+  "hint": "akibat, kalimat negatif",
+  "ans": "If you study hard, you will not fail the exam.",
+  "why": "Akibat nyata di masa depan yang negatif memakai will not + V1.",
+  "wrong": [
+   [
+    "If you study hard, you would not fail the exam.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you study hard, you will not to fail the exam.",
+    "Setelah will not langsung V1 tanpa to: will not fail."
+   ],
+   [
+    "If you study hard, you not will fail the exam.",
+    "Urutannya terbalik: not diletakkan setelah will → will not fail."
+   ]
+  ],
+  "alt": [
+   "If you study hard, you are not going to fail the exam."
+  ],
+  "orders": [
+   "You will not fail the exam if you study hard."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Saya akan meneleponmu saat saya tiba di Surabaya.",
+  "prompt": "I will call you when I ___ (arrive) in Surabaya.",
+  "hint": "klausa waktu untuk masa depan",
+  "ans": "I will call you when I arrive in Surabaya.",
+  "why": "Setelah when untuk masa depan dipakai present simple, bukan will: when I arrive.",
+  "wrong": [
+   [
+    "I will call you when I will arrive in Surabaya.",
+    "Setelah when tidak dipakai will walaupun artinya masa depan; pakai present simple: arrive."
+   ],
+   [
+    "I will call you when I arrived in Surabaya.",
+    "V2 untuk kejadian lampau; tibanya masih nanti, dan setelah when dipakai present simple: arrive."
+   ],
+   [
+    "I will call you when I arriving in Surabaya.",
+    "Setelah subjek I perlu kata kerja yang lengkap (arrive), bukan V-ing saja."
+   ]
+  ],
+  "alt": [
+   "I will call you when I have arrived in Surabaya."
+  ],
+  "orders": [
+   "When I arrive in Surabaya, I will call you."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Saya tidak akan pergi kecuali kamu ikut dengan saya.",
+  "prompt": "I will not go ___ (if / unless) you come with me.",
+  "hint": "sama dengan if … not",
+  "ans": "I will not go unless you come with me.",
+  "why": "Unless berarti 'kecuali kalau' (= if … not): saya tidak pergi kalau kamu tidak ikut.",
+  "wrong": [
+   [
+    "I will not go if you come with me.",
+    "Artinya jadi 'saya tidak akan pergi kalau kamu ikut', berlawanan dengan maksudnya."
+   ],
+   [
+    "I will not go unless if you come with me.",
+    "Unless sudah mengandung arti if, jadi tidak digabung dengan if."
+   ],
+   [
+    "I will not go except you come with me.",
+    "Except tidak bisa langsung menyambung kalimat seperti ini; 'kecuali kalau' + kalimat = unless."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Unless you come with me, I will not go."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu selesai lebih awal, kamu boleh pulang.",
+  "prompt": "If you finish early, you ___ (can / go) home.",
+  "hint": "akibat: boleh + V1",
+  "ans": "If you finish early, you can go home.",
+  "why": "Di klausa akibat boleh dipakai can + V1 untuk izin: you can go home.",
+  "wrong": [
+   [
+    "If you finish early, you can to go home.",
+    "Setelah can langsung V1 tanpa to: can go."
+   ],
+   [
+    "If you finish early, you can going home.",
+    "Setelah can dipakai V1 (go), bukan V-ing."
+   ],
+   [
+    "If you finish early, you will can go home.",
+    "Dua kata bantu (will dan can) tidak bisa dipakai berurutan; cukup can go."
+   ]
+  ],
+  "alt": [
+   "If you finish early, you may go home."
+  ],
+  "orders": [
+   "You can go home if you finish early."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau dia (lk) tidak menelepon malam ini, saya akan mengiriminya pesan.",
+  "prompt": "If he ___ (not / call) tonight, I will text him.",
+  "hint": "klausa if negatif, subjek he",
+  "ans": "If he does not call tonight, I will text him.",
+  "why": "Klausa if memakai present simple; negatif untuk he = does not + V1.",
+  "wrong": [
+   [
+    "If he will not call tonight, I will text him.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: does not call."
+   ],
+   [
+    "If he do not call tonight, I will text him.",
+    "Subjek he memakai does not, bukan do not."
+   ],
+   [
+    "If he not calls tonight, I will text him.",
+    "Kalimat negatif present simple memakai does not + V1, bukan not + kata kerja."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will text him if he does not call tonight."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kita akan memulai rapat segera setelah Pak Joko tiba.",
+  "prompt": "We will start the meeting as soon as Pak Joko ___ (arrive).",
+  "hint": "klausa waktu, subjek tunggal",
+  "ans": "We will start the meeting as soon as Pak Joko arrives.",
+  "why": "Setelah as soon as untuk masa depan dipakai present simple; Pak Joko tunggal → arrives.",
+  "wrong": [
+   [
+    "We will start the meeting as soon as Pak Joko will arrive.",
+    "Setelah as soon as tidak dipakai will walaupun artinya masa depan; pakai present simple: arrives."
+   ],
+   [
+    "We will start the meeting as soon as Pak Joko arrive.",
+    "Subjeknya Pak Joko (orang ketiga tunggal), jadi kata kerjanya butuh -s: arrives."
+   ],
+   [
+    "We will start the meeting as soon as Pak Joko arrived.",
+    "V2 untuk kejadian lampau; Pak Joko belum tiba, dan setelah as soon as dipakai present simple: arrives."
+   ]
+  ],
+  "alt": [
+   "We will start the meeting as soon as Pak Joko has arrived.",
+   "We will start the meeting as soon as Pak Joko comes."
+  ],
+  "orders": [
+   "As soon as Pak Joko arrives, we will start the meeting."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kita berangkat sekarang, kita akan tiba tepat waktu.",
+  "prompt": "If we leave now, we ___ (arrive) on time.",
+  "hint": "akibat yang mungkin terjadi",
+  "ans": "If we leave now, we will arrive on time.",
+  "why": "Klausa if memakai present (leave), jadi akibatnya memakai will + V1.",
+  "wrong": [
+   [
+    "If we leave now, we would arrive on time.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If we leave now, we will arriving on time.",
+    "Setelah will dipakai V1 (arrive), bukan V-ing."
+   ],
+   [
+    "If we leave now, we will arrived on time.",
+    "Setelah will dipakai V1 (arrive), bukan V2."
+   ]
+  ],
+  "alt": [
+   "If we leave now, we are going to arrive on time.",
+   "If we leave now, we will be on time."
+  ],
+  "orders": [
+   "We will arrive on time if we leave now."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu butuh tumpangan, saya akan menjemputmu.",
+  "prompt": "If you ___ (need) a ride, I will pick you up.",
+  "hint": "klausa if, masa depan nyata",
+  "ans": "If you need a ride, I will pick you up.",
+  "why": "Klausa if memakai present simple tanpa will; subjek you → need.",
+  "wrong": [
+   [
+    "If you will need a ride, I will pick you up.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: need."
+   ],
+   [
+    "If you needs a ride, I will pick you up.",
+    "Subjek you tidak memakai -s; kata kerjanya tetap need."
+   ],
+   [
+    "If you are need a ride, I will pick you up.",
+    "Present simple tidak memakai are + V1; cukup need."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will pick you up if you need a ride."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Apa yang akan kamu lakukan kalau kamu ketinggalan bus terakhir?",
+  "prompt": "What ___ (you / do) if you miss the last bus?",
+  "hint": "akibat, kalimat tanya",
+  "ans": "What will you do if you miss the last bus?",
+  "why": "Pertanyaan tentang akibat nyata di masa depan: will + subjek + V1.",
+  "wrong": [
+   [
+    "What you will do if you miss the last bus?",
+    "Dalam kalimat tanya, will diletakkan sebelum subjek: will you do."
+   ],
+   [
+    "What will you to do if you miss the last bus?",
+    "Setelah will langsung V1 tanpa to: will do."
+   ],
+   [
+    "What will you doing if you miss the last bus?",
+    "Setelah will dipakai V1 (do), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "What are you going to do if you miss the last bus?"
+  ],
+  "orders": [
+   "If you miss the last bus, what will you do?"
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau harganya turun, saya akan membeli ponsel itu.",
+  "prompt": "If the price ___ (go) down, I will buy that phone.",
+  "hint": "klausa if, subjek tunggal",
+  "ans": "If the price goes down, I will buy that phone.",
+  "why": "Klausa if memakai present simple; the price tunggal → goes.",
+  "wrong": [
+   [
+    "If the price will go down, I will buy that phone.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: goes."
+   ],
+   [
+    "If the price go down, I will buy that phone.",
+    "Subjeknya the price (orang ketiga tunggal), jadi kata kerjanya butuh -s: goes."
+   ],
+   [
+    "If the price went down, I will buy that phone.",
+    "V2 di klausa if dipakai untuk khayalan (bersama would); di sini akibatnya memakai will, jadi klausa if memakai present simple: goes."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will buy that phone if the price goes down."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Saya akan mematikan lampu sebelum saya pergi.",
+  "prompt": "I will turn off the lights before I ___ (leave).",
+  "hint": "klausa waktu untuk masa depan",
+  "ans": "I will turn off the lights before I leave.",
+  "why": "Setelah before untuk masa depan dipakai present simple, bukan will: before I leave.",
+  "wrong": [
+   [
+    "I will turn off the lights before I will leave.",
+    "Setelah before tidak dipakai will walaupun artinya masa depan; pakai present simple: leave."
+   ],
+   [
+    "I will turn off the lights before I left.",
+    "V2 untuk kejadian lampau; perginya masih nanti, jadi setelah before dipakai present simple: leave."
+   ],
+   [
+    "I will turn off the lights before I leaving.",
+    "Setelah subjek I perlu kata kerja yang lengkap: leave. (Before leaving benar hanya tanpa I.)"
+   ]
+  ],
+  "alt": [
+   "I will turn off the lights before I go."
+  ],
+  "orders": [
+   "Before I leave, I will turn off the lights.",
+   "I will turn the lights off before I leave."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kita berangkat terlambat, kita mungkin terjebak macet.",
+  "prompt": "If we leave late, we ___ (might / get) stuck in traffic.",
+  "hint": "akibat: mungkin + V1",
+  "ans": "If we leave late, we might get stuck in traffic.",
+  "why": "Untuk akibat yang mungkin (tidak pasti) terjadi dipakai might + V1.",
+  "wrong": [
+   [
+    "If we leave late, we might to get stuck in traffic.",
+    "Setelah might langsung V1 tanpa to: might get."
+   ],
+   [
+    "If we leave late, we might getting stuck in traffic.",
+    "Setelah might dipakai V1 (get), bukan V-ing."
+   ],
+   [
+    "If we leave late, we might got stuck in traffic.",
+    "Setelah might dipakai V1 (get), bukan V2."
+   ]
+  ],
+  "alt": [
+   "If we leave late, we may get stuck in traffic.",
+   "If we leave late, we could get stuck in traffic."
+  ],
+  "orders": [
+   "We might get stuck in traffic if we leave late."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kita akan terlambat kecuali kita berangkat sekarang.",
+  "prompt": "We will be late unless we ___ (leave) now.",
+  "hint": "unless + present",
+  "ans": "We will be late unless we leave now.",
+  "why": "Setelah unless (= if … not) dipakai present simple positif: unless we leave.",
+  "wrong": [
+   [
+    "We will be late unless we will leave now.",
+    "Setelah unless tidak dipakai will walaupun artinya masa depan; pakai present simple: leave."
+   ],
+   [
+    "We will be late unless we do not leave now.",
+    "Unless sudah berarti 'kalau tidak'; kalau ditambah not, artinya malah terbalik."
+   ],
+   [
+    "We will be late unless we left now.",
+    "V2 tidak cocok dengan will be late; untuk kemungkinan nyata pakai present simple: leave."
+   ]
+  ],
+  "alt": [
+   "We will be late unless we go now."
+  ],
+  "orders": [
+   "Unless we leave now, we will be late."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu tidak menyiram tanaman itu, tanaman itu akan mati.",
+  "prompt": "If you do not water the plant, it ___ (die).",
+  "hint": "akibat yang mungkin terjadi",
+  "ans": "If you do not water the plant, it will die.",
+  "why": "Klausa if memakai present (do not water), jadi akibatnya memakai will + V1.",
+  "wrong": [
+   [
+    "If you do not water the plant, it would die.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you do not water the plant, it will dies.",
+    "Setelah will dipakai V1 tanpa -s: will die."
+   ],
+   [
+    "If you do not water the plant, it will to die.",
+    "Setelah will langsung V1 tanpa to: will die."
+   ]
+  ],
+  "alt": [
+   "If you do not water the plant, it is going to die."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau saya punya waktu akhir pekan ini, saya akan mengunjungi nenek saya.",
+  "prompt": "If I ___ (have) time this weekend, I will visit my grandmother.",
+  "hint": "klausa if, masa depan nyata",
+  "ans": "If I have time this weekend, I will visit my grandmother.",
+  "why": "Klausa if memakai present simple tanpa will; subjek I → have.",
+  "wrong": [
+   [
+    "If I will have time this weekend, I will visit my grandmother.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: have."
+   ],
+   [
+    "If I has time this weekend, I will visit my grandmother.",
+    "Has untuk he/she/it; subjek I memakai have."
+   ],
+   [
+    "If I would have time this weekend, I will visit my grandmother.",
+    "Would tidak dipakai di klausa if; untuk kemungkinan nyata pakai present simple: have."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will visit my grandmother if I have time this weekend."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kami akan makan malam setelah Ayah pulang.",
+  "prompt": "We will have dinner after Dad ___ (get) home.",
+  "hint": "klausa waktu, subjek tunggal",
+  "ans": "We will have dinner after Dad gets home.",
+  "why": "Setelah after untuk masa depan dipakai present simple; Dad tunggal → gets.",
+  "wrong": [
+   [
+    "We will have dinner after Dad will get home.",
+    "Setelah after tidak dipakai will walaupun artinya masa depan; pakai present simple: gets."
+   ],
+   [
+    "We will have dinner after Dad get home.",
+    "Subjeknya Dad (orang ketiga tunggal), jadi kata kerjanya butuh -s: gets."
+   ],
+   [
+    "We will have dinner after Dad is get home.",
+    "Present simple tidak memakai is + V1; cukup gets."
+   ]
+  ],
+  "alt": [
+   "We will have dinner after Dad comes home.",
+   "We will have dinner after Dad arrives home."
+  ],
+  "orders": [
+   "After Dad gets home, we will have dinner."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau Dimas lulus ujian itu, orang tuanya akan sangat bangga.",
+  "prompt": "If Dimas passes the exam, his parents ___ (be) very proud.",
+  "hint": "akibat: akan + be",
+  "ans": "If Dimas passes the exam, his parents will be very proud.",
+  "why": "Akibat nyata di masa depan memakai will + V1; V1 dari am/is/are adalah be.",
+  "wrong": [
+   [
+    "If Dimas passes the exam, his parents would be very proud.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If Dimas passes the exam, his parents will to be very proud.",
+    "Setelah will langsung V1 tanpa to: will be."
+   ],
+   [
+    "If Dimas passes the exam, his parents will being very proud.",
+    "Setelah will dipakai V1 (be), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "If Dimas passes the exam, his parents are going to be very proud."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kamu tidak akan lulus kecuali kamu belajar lebih giat.",
+  "prompt": "You will not pass ___ (if / unless) you study harder.",
+  "hint": "sama dengan if … not",
+  "ans": "You will not pass unless you study harder.",
+  "why": "Unless = if … not: kamu tidak lulus kalau tidak belajar lebih giat.",
+  "wrong": [
+   [
+    "You will not pass if you study harder.",
+    "Artinya jadi 'kamu tidak akan lulus kalau belajar lebih giat', berlawanan dengan maksudnya."
+   ],
+   [
+    "You will not pass if not you study harder.",
+    "If not tidak bisa langsung diikuti subjek seperti ini; pakai unless (atau if you do not study)."
+   ],
+   [
+    "You will not pass except you study harder.",
+    "Except tidak bisa langsung menyambung kalimat seperti ini; 'kecuali kalau' + kalimat = unless."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Unless you study harder, you will not pass."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Saat ibu saya pensiun tahun depan, dia akan pindah ke Yogyakarta.",
+  "prompt": "When my mother retires next year, she ___ (move) to Yogyakarta.",
+  "hint": "kalimat utama, masa depan",
+  "ans": "When my mother retires next year, she will move to Yogyakarta.",
+  "why": "Will hanya dipakai di kalimat utama (she will move), tidak di klausa when.",
+  "wrong": [
+   [
+    "When my mother retires next year, she would move to Yogyakarta.",
+    "Would dipakai untuk khayalan; pensiunnya benar-benar akan terjadi, jadi pakai will."
+   ],
+   [
+    "When my mother retires next year, she will moves to Yogyakarta.",
+    "Setelah will dipakai V1 tanpa -s: will move."
+   ],
+   [
+    "When my mother retires next year, she will moving to Yogyakarta.",
+    "Setelah will dipakai V1 (move), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "When my mother retires next year, she is going to move to Yogyakarta."
+  ],
+  "orders": [
+   "My mother will move to Yogyakarta when she retires next year."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau hujan berhenti, kami akan berjalan kaki ke pasar.",
+  "prompt": "If the rain ___ (stop), we will walk to the market.",
+  "hint": "klausa if, subjek tunggal",
+  "ans": "If the rain stops, we will walk to the market.",
+  "why": "Klausa if memakai present simple; the rain tunggal → stops.",
+  "wrong": [
+   [
+    "If the rain will stop, we will walk to the market.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: stops."
+   ],
+   [
+    "If the rain stop, we will walk to the market.",
+    "Subjeknya the rain (orang ketiga tunggal), jadi kata kerjanya butuh -s: stops."
+   ],
+   [
+    "If the rain stopping, we will walk to the market.",
+    "Setelah subjek perlu kata kerja yang lengkap (stops), bukan V-ing saja."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We will walk to the market if the rain stops."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Apakah kamu akan datang kalau saya mengundangmu?",
+  "prompt": "___ (you / come) if I invite you?",
+  "hint": "akibat, kalimat tanya",
+  "ans": "Will you come if I invite you?",
+  "why": "Pertanyaan tentang akibat nyata di masa depan: Will + subjek + V1.",
+  "wrong": [
+   [
+    "Will you to come if I invite you?",
+    "Setelah will langsung V1 tanpa to: will come."
+   ],
+   [
+    "Will you coming if I invite you?",
+    "Setelah will dipakai V1 (come), bukan V-ing."
+   ],
+   [
+    "Do you will come if I invite you?",
+    "Will sudah kata bantu, jadi tidak perlu do: Will you come…?"
+   ]
+  ],
+  "alt": [
+   "Are you going to come if I invite you?"
+  ],
+  "orders": [
+   "If I invite you, will you come?"
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Saya akan menunggu di sini sampai kamu kembali.",
+  "prompt": "I will wait here until you ___ (come) back.",
+  "hint": "klausa waktu untuk masa depan",
+  "ans": "I will wait here until you come back.",
+  "why": "Setelah until untuk masa depan dipakai present simple, bukan will: until you come back.",
+  "wrong": [
+   [
+    "I will wait here until you will come back.",
+    "Setelah until tidak dipakai will walaupun artinya masa depan; pakai present simple: come."
+   ],
+   [
+    "I will wait here until you came back.",
+    "V2 untuk kejadian lampau; kembalinya masih nanti, jadi setelah until dipakai present simple: come."
+   ],
+   [
+    "I will wait here until you coming back.",
+    "Setelah subjek you perlu kata kerja yang lengkap (come), bukan V-ing saja."
+   ]
+  ],
+  "alt": [
+   "I will wait here until you get back.",
+   "I will wait here until you are back."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu memberi tahu dia (pr) yang sebenarnya, dia tidak akan marah.",
+  "prompt": "If you tell her the truth, she ___ (not / be) angry.",
+  "hint": "akibat negatif + kata sifat",
+  "ans": "If you tell her the truth, she will not be angry.",
+  "why": "Akibat nyata yang negatif: will not + be sebelum kata sifat (angry).",
+  "wrong": [
+   [
+    "If you tell her the truth, she would not be angry.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you tell her the truth, she will not angry.",
+    "Sebelum kata sifat (angry) harus ada be: will not be angry."
+   ],
+   [
+    "If you tell her the truth, she will not to be angry.",
+    "Setelah will not langsung V1 tanpa to: will not be."
+   ]
+  ],
+  "alt": [
+   "If you tell her the truth, she is not going to be angry."
+  ],
+  "orders": [
+   "She will not be angry if you tell her the truth."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kita memesan sekarang, makanannya akan tiba sebelum jam tujuh.",
+  "prompt": "If we ___ (order) now, the food will arrive before seven.",
+  "hint": "klausa if, masa depan nyata",
+  "ans": "If we order now, the food will arrive before seven.",
+  "why": "Klausa if memakai present simple tanpa will; subjek we → order.",
+  "wrong": [
+   [
+    "If we will order now, the food will arrive before seven.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: order."
+   ],
+   [
+    "If we orders now, the food will arrive before seven.",
+    "Subjek we tidak memakai -s; kata kerjanya tetap order."
+   ],
+   [
+    "If we ordering now, the food will arrive before seven.",
+    "Setelah subjek we perlu kata kerja yang lengkap (order), bukan V-ing saja."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The food will arrive before seven if we order now."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu menabung, kamu bisa membeli motor tahun depan.",
+  "prompt": "If you save money, you ___ (can / buy) a motorbike next year.",
+  "hint": "akibat: bisa + V1",
+  "ans": "If you save money, you can buy a motorbike next year.",
+  "why": "Di klausa akibat boleh dipakai can + V1 untuk hal yang jadi mungkin: you can buy.",
+  "wrong": [
+   [
+    "If you save money, you can to buy a motorbike next year.",
+    "Setelah can langsung V1 tanpa to: can buy."
+   ],
+   [
+    "If you save money, you can buying a motorbike next year.",
+    "Setelah can dipakai V1 (buy), bukan V-ing."
+   ],
+   [
+    "If you save money, you can bought a motorbike next year.",
+    "Setelah can dipakai V1 (buy), bukan V2."
+   ]
+  ],
+  "alt": [
+   "If you save money, you will be able to buy a motorbike next year.",
+   "If you save money, you could buy a motorbike next year."
+  ],
+  "orders": [
+   "You can buy a motorbike next year if you save money."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau Putri punya waktu luang besok, dia akan membantu kita.",
+  "prompt": "If Putri ___ (have) free time tomorrow, she will help us.",
+  "hint": "klausa if, subjek tunggal",
+  "ans": "If Putri has free time tomorrow, she will help us.",
+  "why": "Klausa if memakai present simple; untuk Putri (tunggal) have menjadi has.",
+  "wrong": [
+   [
+    "If Putri will have free time tomorrow, she will help us.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: has."
+   ],
+   [
+    "If Putri have free time tomorrow, she will help us.",
+    "Putri orang ketiga tunggal, jadi have berubah menjadi has."
+   ],
+   [
+    "If Putri haves free time tomorrow, she will help us.",
+    "Bentuk -s dari have adalah has, bukan haves."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Putri will help us if she has free time tomorrow."
+  ]
+ },
+ {
+  "set": "cond1",
+  "promptId": "Kalau kamu bertanya kepada Budi, dia akan menjelaskan semuanya.",
+  "prompt": "If you ask Budi, he ___ (explain) everything.",
+  "hint": "akibat yang mungkin terjadi",
+  "ans": "If you ask Budi, he will explain everything.",
+  "why": "Klausa if memakai present (ask), jadi akibatnya memakai will + V1 tanpa -s.",
+  "wrong": [
+   [
+    "If you ask Budi, he would explain everything.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you ask Budi, he will explains everything.",
+    "Setelah will dipakai V1 tanpa -s: will explain."
+   ],
+   [
+    "If you ask Budi, he wills explain everything.",
+    "Will tidak pernah diberi -s, juga untuk he/she/it."
+   ]
+  ],
+  "alt": [
+   "If you ask Budi, he is going to explain everything."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya punya lebih banyak waktu luang, saya akan belajar bahasa Jepang.",
+  "prompt": "If I ___ (have) more free time, I would learn Japanese.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If I had more free time, I would learn Japanese.",
+  "why": "Ini khayalan (kenyataannya tidak punya waktu), jadi klausa if memakai V2: had.",
+  "wrong": [
+   [
+    "If I have more free time, I would learn Japanese.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: had."
+   ],
+   [
+    "If I would have more free time, I would learn Japanese.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: had."
+   ],
+   [
+    "If I will have more free time, I would learn Japanese.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: had."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would learn Japanese if I had more free time."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya jadi kamu, saya akan menerima tawaran kerja itu.",
+  "prompt": "If I were you, I ___ (accept) that job offer.",
+  "hint": "akibat dari khayalan",
+  "ans": "If I were you, I would accept that job offer.",
+  "why": "If I were you adalah khayalan, jadi akibatnya memakai would + V1.",
+  "wrong": [
+   [
+    "If I were you, I will accept that job offer.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If I were you, I would accepted that job offer.",
+    "Setelah would dipakai V1 (accept), bukan V2."
+   ],
+   [
+    "If I were you, I would to accept that job offer.",
+    "Setelah would langsung V1 tanpa to: would accept."
+   ]
+  ],
+  "alt": [
+   "If I were you, I would take that job offer."
+  ],
+  "orders": [
+   "I would accept that job offer if I were you."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya jadi kamu, saya tidak akan membeli mobil bekas itu.",
+  "prompt": "If I ___ (be) you, I would not buy that used car.",
+  "hint": "be untuk khayalan",
+  "ans": "If I were you, I would not buy that used car.",
+  "why": "Untuk khayalan, be menjadi were untuk semua subjek: If I were you.",
+  "wrong": [
+   [
+    "If I am you, I would not buy that used car.",
+    "Am untuk keadaan nyata; saya tidak mungkin benar-benar menjadi kamu, jadi pakai were."
+   ],
+   [
+    "If I would be you, I would not buy that used car.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were."
+   ],
+   [
+    "If I will be you, I would not buy that used car.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: were."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not buy that used car if I were you."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kami tinggal dekat pantai, kami akan berenang setiap hari.",
+  "prompt": "If we lived near the beach, we ___ (swim) every day.",
+  "hint": "akibat dari khayalan",
+  "ans": "If we lived near the beach, we would swim every day.",
+  "why": "Klausa if memakai V2 (lived) = khayalan, jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If we lived near the beach, we will swim every day.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If we lived near the beach, we would swam every day.",
+    "Setelah would dipakai V1 (swim), bukan V2."
+   ],
+   [
+    "If we lived near the beach, we would swimming every day.",
+    "Setelah would dipakai V1 (swim), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "If we lived near the beach, we would go swimming every day."
+  ],
+  "orders": [
+   "We would swim every day if we lived near the beach."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya ayah saya ada di sini sekarang, dia pasti tahu apa yang harus dilakukan.",
+  "prompt": "If my father ___ (be) here now, he would know what to do.",
+  "hint": "be untuk khayalan",
+  "ans": "If my father were here now, he would know what to do.",
+  "why": "Kenyataannya ayah tidak ada di sini; untuk khayalan, be menjadi were (was juga dipakai sehari-hari).",
+  "wrong": [
+   [
+    "If my father is here now, he would know what to do.",
+    "Is untuk keadaan nyata; kenyataannya ayah tidak ada di sini, jadi pakai were."
+   ],
+   [
+    "If my father would be here now, he would know what to do.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were."
+   ],
+   [
+    "If my father be here now, he would know what to do.",
+    "Be harus diubah bentuknya; untuk khayalan pakai were."
+   ]
+  ],
+  "alt": [
+   "If my father was here now, he would know what to do."
+  ],
+  "orders": [
+   "My father would know what to do if he were here now."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya punya mobil, saya bisa mengantarmu ke bandara.",
+  "prompt": "If I had a car, I ___ (can / drive) you to the airport.",
+  "hint": "akibat: bisa (khayalan)",
+  "ans": "If I had a car, I could drive you to the airport.",
+  "why": "Kemampuan dalam khayalan memakai could + V1 (bentuk lampau can).",
+  "wrong": [
+   [
+    "If I had a car, I can drive you to the airport.",
+    "Can untuk kemampuan nyata; karena ini khayalan (if I had), pakai could."
+   ],
+   [
+    "If I had a car, I could drove you to the airport.",
+    "Setelah could dipakai V1 (drive), bukan V2."
+   ],
+   [
+    "If I had a car, I could to drive you to the airport.",
+    "Setelah could langsung V1 tanpa to: could drive."
+   ]
+  ],
+  "alt": [
+   "If I had a car, I would be able to drive you to the airport.",
+   "If I had a car, I could take you to the airport."
+  ],
+  "orders": [
+   "I could drive you to the airport if I had a car."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya Rina tahu jawabannya, dia akan memberi tahu kita.",
+  "prompt": "If Rina ___ (know) the answer, she would tell us.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If Rina knew the answer, she would tell us.",
+  "why": "Kenyataannya Rina tidak tahu, jadi klausa if memakai V2: knew.",
+  "wrong": [
+   [
+    "If Rina knows the answer, she would tell us.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: knew."
+   ],
+   [
+    "If Rina would know the answer, she would tell us.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: knew."
+   ],
+   [
+    "If Rina knowed the answer, she would tell us.",
+    "Know adalah kata kerja tak beraturan; V2-nya knew, bukan knowed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rina would tell us if she knew the answer."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya Budi tinggal lebih dekat, dia tidak akan terlambat setiap hari.",
+  "prompt": "If Budi lived closer, he ___ (not / be) late every day.",
+  "hint": "akibat negatif + kata sifat",
+  "ans": "If Budi lived closer, he would not be late every day.",
+  "why": "Klausa if memakai V2 (lived) = khayalan, jadi akibat negatifnya would not + be.",
+  "wrong": [
+   [
+    "If Budi lived closer, he will not be late every day.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If Budi lived closer, he would not late every day.",
+    "Sebelum kata sifat (late) harus ada be: would not be late."
+   ],
+   [
+    "If Budi lived closer, he would not been late every day.",
+    "Setelah would not dipakai V1 (be), bukan V3 (been)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Budi would not be late every day if he lived closer."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya tidak harus bekerja hari ini, saya akan pergi berenang.",
+  "prompt": "If I ___ (not / have) to work today, I would go swimming.",
+  "hint": "klausa if negatif, khayalan",
+  "ans": "If I did not have to work today, I would go swimming.",
+  "why": "Kenyataannya saya harus bekerja; klausa if negatif untuk khayalan memakai did not + V1.",
+  "wrong": [
+   [
+    "If I do not have to work today, I would go swimming.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: did not have."
+   ],
+   [
+    "If I would not have to work today, I would go swimming.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: did not have."
+   ],
+   [
+    "If I did not had to work today, I would go swimming.",
+    "Setelah did not dipakai V1 (have), bukan V2."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would go swimming if I did not have to work today."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Apa yang akan kamu lakukan seandainya kamu menang lotre?",
+  "prompt": "What ___ (you / do) if you won the lottery?",
+  "hint": "akibat khayalan, kalimat tanya",
+  "ans": "What would you do if you won the lottery?",
+  "why": "Klausa if memakai V2 (won) = khayalan, jadi pertanyaannya memakai would + subjek + V1.",
+  "wrong": [
+   [
+    "What will you do if you won the lottery?",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "What you would do if you won the lottery?",
+    "Dalam kalimat tanya, would diletakkan sebelum subjek: would you do."
+   ],
+   [
+    "What would you did if you won the lottery?",
+    "Setelah would dipakai V1 (do), bukan V2."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "If you won the lottery, what would you do?"
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya fasih berbahasa Inggris, saya akan melamar pekerjaan itu.",
+  "prompt": "If I ___ (speak) English fluently, I would apply for that job.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If I spoke English fluently, I would apply for that job.",
+  "why": "Kenyataannya belum fasih, jadi klausa if memakai V2: spoke.",
+  "wrong": [
+   [
+    "If I speak English fluently, I would apply for that job.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: spoke."
+   ],
+   [
+    "If I would speak English fluently, I would apply for that job.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: spoke."
+   ],
+   [
+    "If I speaked English fluently, I would apply for that job.",
+    "Speak adalah kata kerja tak beraturan; V2-nya spoke, bukan speaked."
+   ]
+  ],
+  "alt": [
+   "If I could speak English fluently, I would apply for that job."
+  ],
+  "orders": [
+   "I would apply for that job if I spoke English fluently."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya cuacanya lebih bagus, kami akan makan di luar.",
+  "prompt": "If the weather were nicer, we ___ (eat) outside.",
+  "hint": "akibat dari khayalan",
+  "ans": "If the weather were nicer, we would eat outside.",
+  "why": "Klausa if memakai were (khayalan), jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If the weather were nicer, we will eat outside.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If the weather were nicer, we would ate outside.",
+    "Setelah would dipakai V1 (eat), bukan V2."
+   ],
+   [
+    "If the weather were nicer, we would eating outside.",
+    "Setelah would dipakai V1 (eat), bukan V-ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would eat outside if the weather were nicer."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya lebih tinggi, saya akan bermain basket.",
+  "prompt": "If I ___ (be) taller, I would play basketball.",
+  "hint": "be untuk khayalan",
+  "ans": "If I were taller, I would play basketball.",
+  "why": "Untuk khayalan, be menjadi were untuk semua subjek (was juga dipakai sehari-hari).",
+  "wrong": [
+   [
+    "If I am taller, I would play basketball.",
+    "Am untuk keadaan nyata; ini khayalan (akibatnya memakai would), jadi pakai were."
+   ],
+   [
+    "If I would be taller, I would play basketball.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were."
+   ],
+   [
+    "If I will be taller, I would play basketball.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: were."
+   ]
+  ],
+  "alt": [
+   "If I was taller, I would play basketball."
+  ],
+  "orders": [
+   "I would play basketball if I were taller."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya Sari punya paspor, dia akan bepergian ke luar negeri.",
+  "prompt": "If Sari had a passport, she ___ (travel) abroad.",
+  "hint": "akibat dari khayalan",
+  "ans": "If Sari had a passport, she would travel abroad.",
+  "why": "Klausa if memakai V2 (had) = khayalan, jadi akibatnya would + V1 tanpa -s.",
+  "wrong": [
+   [
+    "If Sari had a passport, she will travel abroad.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If Sari had a passport, she would travels abroad.",
+    "Setelah would dipakai V1 tanpa -s: would travel."
+   ],
+   [
+    "If Sari had a passport, she would traveled abroad.",
+    "Setelah would dipakai V1 (travel), bukan V2."
+   ]
+  ],
+  "alt": [
+   "If Sari had a passport, she would go abroad."
+  ],
+  "orders": [
+   "Sari would travel abroad if she had a passport."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya nenek saya tinggal lebih dekat, kami akan lebih sering mengunjunginya.",
+  "prompt": "If my grandmother ___ (live) closer, we would visit her more often.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If my grandmother lived closer, we would visit her more often.",
+  "why": "Kenyataannya nenek tinggal jauh, jadi klausa if memakai V2: lived.",
+  "wrong": [
+   [
+    "If my grandmother lives closer, we would visit her more often.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: lived."
+   ],
+   [
+    "If my grandmother would live closer, we would visit her more often.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: lived."
+   ],
+   [
+    "If my grandmother will live closer, we would visit her more often.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: lived."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya tidak punya ponsel, saya tidak akan bisa bekerja.",
+  "prompt": "If I did not have a phone, I ___ (cannot / work).",
+  "hint": "akibat: tidak bisa (khayalan)",
+  "ans": "If I did not have a phone, I could not work.",
+  "why": "Ketidakmampuan dalam khayalan memakai could not + V1.",
+  "wrong": [
+   [
+    "If I did not have a phone, I cannot work.",
+    "Cannot untuk keadaan nyata; klausa if memakai V2 (khayalan), jadi pakai could not."
+   ],
+   [
+    "If I did not have a phone, I could not worked.",
+    "Setelah could not dipakai V1 (work), bukan V2."
+   ],
+   [
+    "If I did not have a phone, I could not to work.",
+    "Setelah could not langsung V1 tanpa to: could not work."
+   ]
+  ],
+  "alt": [
+   "If I did not have a phone, I would not be able to work."
+  ],
+  "orders": [
+   "I could not work if I did not have a phone."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya rumah ini punya taman, anak-anak akan bermain di luar.",
+  "prompt": "If this house ___ (have) a garden, the children would play outside.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If this house had a garden, the children would play outside.",
+  "why": "Kenyataannya rumah ini tidak punya taman, jadi klausa if memakai V2: had.",
+  "wrong": [
+   [
+    "If this house has a garden, the children would play outside.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: had."
+   ],
+   [
+    "If this house would have a garden, the children would play outside.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: had."
+   ],
+   [
+    "If this house have a garden, the children would play outside.",
+    "Have adalah bentuk present (dan this house butuh has); untuk khayalan pakai V2: had."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The children would play outside if this house had a garden."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kamu lebih banyak tidur, kamu akan merasa lebih baik.",
+  "prompt": "If you slept more, you ___ (feel) better.",
+  "hint": "akibat dari khayalan",
+  "ans": "If you slept more, you would feel better.",
+  "why": "Klausa if memakai V2 (slept) = khayalan, jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If you slept more, you will feel better.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If you slept more, you would felt better.",
+    "Setelah would dipakai V1 (feel), bukan V2."
+   ],
+   [
+    "If you slept more, you would to feel better.",
+    "Setelah would langsung V1 tanpa to: would feel."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "You would feel better if you slept more."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya Andi tidak begitu sering merokok, dia akan lebih sehat.",
+  "prompt": "If Andi ___ (not / smoke) so much, he would be healthier.",
+  "hint": "klausa if negatif, khayalan",
+  "ans": "If Andi did not smoke so much, he would be healthier.",
+  "why": "Kenyataannya Andi sering merokok; klausa if negatif untuk khayalan memakai did not + V1.",
+  "wrong": [
+   [
+    "If Andi does not smoke so much, he would be healthier.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: did not smoke."
+   ],
+   [
+    "If Andi did not smoked so much, he would be healthier.",
+    "Setelah did not dipakai V1 (smoke), bukan V2."
+   ],
+   [
+    "If Andi not smoked so much, he would be healthier.",
+    "Kalimat negatif V2 memakai did not + V1, bukan not + V2."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Andi would be healthier if he did not smoke so much."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya kaya, saya akan membelikan orang tua saya rumah.",
+  "prompt": "If I were rich, I ___ (buy) my parents a house.",
+  "hint": "akibat dari khayalan",
+  "ans": "If I were rich, I would buy my parents a house.",
+  "why": "If I were rich adalah khayalan, jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If I were rich, I will buy my parents a house.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If I were rich, I would bought my parents a house.",
+    "Setelah would dipakai V1 (buy), bukan V2."
+   ],
+   [
+    "If I were rich, I would to buy my parents a house.",
+    "Setelah would langsung V1 tanpa to: would buy."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would buy my parents a house if I were rich."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya bisa memasak, saya tidak akan makan di luar setiap hari.",
+  "prompt": "If I ___ (can / cook), I would not eat out every day.",
+  "hint": "klausa if: bisa (khayalan)",
+  "ans": "If I could cook, I would not eat out every day.",
+  "why": "Kenyataannya tidak bisa memasak; bentuk lampau can untuk khayalan adalah could + V1.",
+  "wrong": [
+   [
+    "If I can cook, I would not eat out every day.",
+    "Can untuk kemampuan nyata; ini khayalan (akibatnya memakai would), jadi pakai could."
+   ],
+   [
+    "If I could cooked, I would not eat out every day.",
+    "Setelah could dipakai V1 (cook), bukan V2."
+   ],
+   [
+    "If I would can cook, I would not eat out every day.",
+    "Would dan can tidak bisa digabung, dan would tidak dipakai di klausa if; pakai could cook."
+   ]
+  ],
+  "alt": [
+   "If I knew how to cook, I would not eat out every day.",
+   "If I were able to cook, I would not eat out every day."
+  ],
+  "orders": [
+   "I would not eat out every day if I could cook."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Apakah kamu akan pindah ke luar negeri seandainya kamu punya kesempatan?",
+  "prompt": "___ (you / move) abroad if you had the chance?",
+  "hint": "akibat khayalan, kalimat tanya",
+  "ans": "Would you move abroad if you had the chance?",
+  "why": "Klausa if memakai V2 (had) = khayalan, jadi pertanyaannya Would + subjek + V1.",
+  "wrong": [
+   [
+    "Will you move abroad if you had the chance?",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "Would you moved abroad if you had the chance?",
+    "Setelah would dipakai V1 (move), bukan V2."
+   ],
+   [
+    "Would you to move abroad if you had the chance?",
+    "Setelah would langsung V1 tanpa to: would move."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "If you had the chance, would you move abroad?"
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kita lebih muda, kita akan mendaki gunung itu.",
+  "prompt": "If we ___ (be) younger, we would climb that mountain.",
+  "hint": "be untuk khayalan",
+  "ans": "If we were younger, we would climb that mountain.",
+  "why": "Untuk khayalan, be menjadi were: if we were younger.",
+  "wrong": [
+   [
+    "If we are younger, we would climb that mountain.",
+    "Are untuk keadaan nyata; ini khayalan (akibatnya memakai would), jadi pakai were."
+   ],
+   [
+    "If we would be younger, we would climb that mountain.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were."
+   ],
+   [
+    "If we was younger, we would climb that mountain.",
+    "Subjek we selalu memakai were, bukan was."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would climb that mountain if we were younger."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kamu bisa tinggal di mana saja, kamu akan tinggal di mana?",
+  "prompt": "Where ___ (you / live) if you could live anywhere?",
+  "hint": "akibat khayalan, kalimat tanya",
+  "ans": "Where would you live if you could live anywhere?",
+  "why": "Klausa if memakai could (khayalan), jadi pertanyaannya would + subjek + V1.",
+  "wrong": [
+   [
+    "Where will you live if you could live anywhere?",
+    "Will untuk kemungkinan nyata; klausa if memakai could (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "Where do you live if you could live anywhere?",
+    "Do you live menanyakan tempat tinggal yang sebenarnya; untuk khayalan pakai would you live."
+   ],
+   [
+    "Where would you to live if you could live anywhere?",
+    "Setelah would langsung V1 tanpa to: would live."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "If you could live anywhere, where would you live?"
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya Dimas bekerja dari rumah, dia akan lebih sering bertemu anak-anaknya.",
+  "prompt": "If Dimas ___ (work) from home, he would see his children more.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If Dimas worked from home, he would see his children more.",
+  "why": "Kenyataannya Dimas tidak bekerja dari rumah, jadi klausa if memakai V2: worked.",
+  "wrong": [
+   [
+    "If Dimas works from home, he would see his children more.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: worked."
+   ],
+   [
+    "If Dimas would work from home, he would see his children more.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: worked."
+   ],
+   [
+    "If Dimas will work from home, he would see his children more.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: worked."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Dimas would see his children more if he worked from home."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kamu bertanya dengan sopan, dia (pr) mungkin akan membantumu.",
+  "prompt": "If you asked her politely, she ___ (might / help) you.",
+  "hint": "akibat: mungkin (khayalan)",
+  "ans": "If you asked her politely, she might help you.",
+  "why": "Akibat khayalan yang tidak pasti memakai might + V1.",
+  "wrong": [
+   [
+    "If you asked her politely, she might helped you.",
+    "Setelah might dipakai V1 (help), bukan V2."
+   ],
+   [
+    "If you asked her politely, she might to help you.",
+    "Setelah might langsung V1 tanpa to: might help."
+   ],
+   [
+    "If you asked her politely, she might helps you.",
+    "Setelah might dipakai V1 tanpa -s: might help."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "She might help you if you asked her politely."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya tahu nomor telepon Budi, saya akan meneleponnya sekarang juga.",
+  "prompt": "If I ___ (know) Budi's number, I would call him right now.",
+  "hint": "klausa if, khayalan sekarang",
+  "ans": "If I knew Budi's number, I would call him right now.",
+  "why": "Kenyataannya saya tidak tahu nomornya, jadi klausa if memakai V2: knew.",
+  "wrong": [
+   [
+    "If I know Budi's number, I would call him right now.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: knew."
+   ],
+   [
+    "If I would know Budi's number, I would call him right now.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: knew."
+   ],
+   [
+    "If I will know Budi's number, I would call him right now.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: knew."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya saya jadi kamu, saya tidak akan khawatir soal itu.",
+  "prompt": "If I were you, I ___ (not / worry) about that.",
+  "hint": "akibat negatif dari khayalan",
+  "ans": "If I were you, I would not worry about that.",
+  "why": "If I were you adalah khayalan, jadi akibat negatifnya would not + V1.",
+  "wrong": [
+   [
+    "If I were you, I will not worry about that.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If I were you, I would not worried about that.",
+    "Setelah would not dipakai V1 (worry), bukan V2."
+   ],
+   [
+    "If I were you, I would not worrying about that.",
+    "Setelah would not dipakai V1 (worry), bukan V-ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not worry about that if I were you."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kantornya tidak begitu jauh, saya akan bersepeda ke tempat kerja.",
+  "prompt": "If the office ___ (not / be) so far, I would cycle to work.",
+  "hint": "be negatif untuk khayalan",
+  "ans": "If the office were not so far, I would cycle to work.",
+  "why": "Kenyataannya kantornya jauh; be negatif untuk khayalan = were not (was not juga dipakai sehari-hari).",
+  "wrong": [
+   [
+    "If the office is not so far, I would cycle to work.",
+    "Is not untuk keadaan nyata; ini khayalan (akibatnya memakai would), jadi pakai were not."
+   ],
+   [
+    "If the office would not be so far, I would cycle to work.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were not."
+   ],
+   [
+    "If the office did not be so far, I would cycle to work.",
+    "Be tidak memakai did; bentuk negatifnya were not."
+   ]
+  ],
+  "alt": [
+   "If the office was not so far, I would cycle to work."
+  ],
+  "orders": [
+   "I would cycle to work if the office were not so far."
+  ]
+ },
+ {
+  "set": "cond2",
+  "promptId": "Seandainya kita punya lebih banyak uang, kita bisa merenovasi dapur.",
+  "prompt": "If we had more money, we ___ (can / renovate) the kitchen.",
+  "hint": "akibat: bisa (khayalan)",
+  "ans": "If we had more money, we could renovate the kitchen.",
+  "why": "Kemampuan dalam khayalan memakai could + V1.",
+  "wrong": [
+   [
+    "If we had more money, we can renovate the kitchen.",
+    "Can untuk kemampuan nyata; klausa if memakai V2 (khayalan), jadi pakai could."
+   ],
+   [
+    "If we had more money, we could renovated the kitchen.",
+    "Setelah could dipakai V1 (renovate), bukan V2."
+   ],
+   [
+    "If we had more money, we could renovating the kitchen.",
+    "Setelah could dipakai V1 (renovate), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "If we had more money, we would be able to renovate the kitchen."
+  ],
+  "orders": [
+   "We could renovate the kitchen if we had more money."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya saya tahu kamu sakit, saya pasti menjengukmu kemarin.",
+  "prompt": "If I ___ (know) you were sick, I would have visited you yesterday.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If I had known you were sick, I would have visited you yesterday.",
+  "why": "Kenyataannya dulu saya tidak tahu; andai-andai lampau di klausa if memakai had + V3.",
+  "wrong": [
+   [
+    "If I would have known you were sick, I would have visited you yesterday.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had known."
+   ],
+   [
+    "If I had knew you were sick, I would have visited you yesterday.",
+    "Setelah had dipakai V3 (known), bukan V2 (knew)."
+   ],
+   [
+    "If I have known you were sick, I would have visited you yesterday.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had known."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have visited you yesterday if I had known you were sick."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kami berangkat lebih awal, kami tidak akan ketinggalan pesawat tadi malam.",
+  "prompt": "If we had left earlier, we ___ (not / miss) our flight last night.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If we had left earlier, we would not have missed our flight last night.",
+  "why": "Klausa if memakai had + V3 dan kejadiannya tadi malam, jadi akibatnya would not have + V3.",
+  "wrong": [
+   [
+    "If we had left earlier, we would not miss our flight last night.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (last night), jadi pakai would not have missed."
+   ],
+   [
+    "If we had left earlier, we would not have miss our flight last night.",
+    "Setelah would/could/might have dipakai V3 (missed), bukan V1."
+   ],
+   [
+    "If we had left earlier, we would not had missed our flight last night.",
+    "Setelah would/could dipakai have (V1), bukan had: would not have missed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would not have missed our flight last night if we had left earlier."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya waktu itu Rina lebih cepat ke dokter, dia pasti lebih cepat sembuh.",
+  "prompt": "If Rina ___ (go) to the doctor sooner, she would have recovered faster.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If Rina had gone to the doctor sooner, she would have recovered faster.",
+  "why": "Andai-andai lampau di klausa if memakai had + V3; V3 dari go adalah gone.",
+  "wrong": [
+   [
+    "If Rina had went to the doctor sooner, she would have recovered faster.",
+    "Setelah had dipakai V3 (gone), bukan V2 (went)."
+   ],
+   [
+    "If Rina would have gone to the doctor sooner, she would have recovered faster.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had gone."
+   ],
+   [
+    "If Rina has gone to the doctor sooner, she would have recovered faster.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had gone."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rina would have recovered faster if she had gone to the doctor sooner."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kamu memberi tahu saya, saya bisa membantumu kemarin.",
+  "prompt": "If you had told me, I ___ (can / help) you yesterday.",
+  "hint": "akibat lampau: bisa, tapi tidak",
+  "ans": "If you had told me, I could have helped you yesterday.",
+  "why": "Kemampuan di masa lampau yang tidak terwujud memakai could have + V3.",
+  "wrong": [
+   [
+    "If you had told me, I could help you yesterday.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (yesterday), jadi pakai could have helped."
+   ],
+   [
+    "If you had told me, I could have help you yesterday.",
+    "Setelah would/could/might have dipakai V3 (helped), bukan V1."
+   ],
+   [
+    "If you had told me, I can have helped you yesterday.",
+    "Can have + V3 tidak dipakai untuk pengandaian; bentuknya could have + V3."
+   ]
+  ],
+  "alt": [
+   "If you had told me, I would have been able to help you yesterday."
+  ],
+  "orders": [
+   "I could have helped you yesterday if you had told me."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya tadi malam saya tidak makan terlalu banyak, saya pasti tidur lebih nyenyak.",
+  "prompt": "If I ___ (not / eat) so much last night, I would have slept better.",
+  "hint": "klausa if negatif, andai dulu",
+  "ans": "If I had not eaten so much last night, I would have slept better.",
+  "why": "Kenyataannya tadi malam saya makan terlalu banyak; andai-andai lampau negatif = had not + V3.",
+  "wrong": [
+   [
+    "If I would not have eaten so much last night, I would have slept better.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had not eaten."
+   ],
+   [
+    "If I had not ate so much last night, I would have slept better.",
+    "Setelah had dipakai V3 (eaten), bukan V2 (ate)."
+   ],
+   [
+    "If I did not eat so much last night, I would have slept better.",
+    "Did not + V1 untuk khayalan sekarang; kejadiannya tadi malam dan akibatnya would have + V3, jadi pakai had not eaten."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have slept better if I had not eaten so much last night."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya Dimas belajar lebih giat, dia pasti lulus ujian bulan lalu.",
+  "prompt": "If Dimas had studied harder, he ___ (pass) the exam last month.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If Dimas had studied harder, he would have passed the exam last month.",
+  "why": "Klausa if memakai had + V3 dan ujiannya bulan lalu, jadi akibatnya would have + V3.",
+  "wrong": [
+   [
+    "If Dimas had studied harder, he would pass the exam last month.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (last month), jadi pakai would have passed."
+   ],
+   [
+    "If Dimas had studied harder, he would have pass the exam last month.",
+    "Setelah would/could/might have dipakai V3 (passed), bukan V1."
+   ],
+   [
+    "If Dimas had studied harder, he would passed the exam last month.",
+    "Setelah would harus ada have dulu sebelum V3: would have passed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Dimas would have passed the exam last month if he had studied harder."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya saya melihat pesanmu tadi pagi, saya pasti langsung membalasnya.",
+  "prompt": "If I ___ (see) your message this morning, I would have replied right away.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If I had seen your message this morning, I would have replied right away.",
+  "why": "Kenyataannya saya tidak melihat pesannya; andai-andai lampau di klausa if memakai had + V3.",
+  "wrong": [
+   [
+    "If I had saw your message this morning, I would have replied right away.",
+    "Setelah had dipakai V3 (seen), bukan V2 (saw)."
+   ],
+   [
+    "If I would have seen your message this morning, I would have replied right away.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had seen."
+   ],
+   [
+    "If I have seen your message this morning, I would have replied right away.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had seen."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have replied right away if I had seen your message this morning."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kita memesan tiketnya lebih awal, kita mungkin membayar lebih murah.",
+  "prompt": "If we had booked the tickets earlier, we ___ (might / pay) less.",
+  "hint": "akibat lampau: mungkin",
+  "ans": "If we had booked the tickets earlier, we might have paid less.",
+  "why": "Akibat lampau yang mungkin terjadi (tapi tidak terjadi) memakai might have + V3.",
+  "wrong": [
+   [
+    "If we had booked the tickets earlier, we might paid less.",
+    "Setelah might harus ada have dulu sebelum V3: might have paid."
+   ],
+   [
+    "If we had booked the tickets earlier, we might have pay less.",
+    "Setelah would/could/might have dipakai V3 (paid), bukan V1."
+   ],
+   [
+    "If we had booked the tickets earlier, we might have payed less.",
+    "V3 dari pay adalah paid, bukan payed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We might have paid less if we had booked the tickets earlier."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya dulu saya kuliah kedokteran, sekarang saya sudah jadi dokter.",
+  "prompt": "If I had studied medicine, I ___ (be) a doctor now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If I had studied medicine, I would be a doctor now.",
+  "why": "Syaratnya lampau (had studied) tetapi akibatnya sekarang (now), jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If I had studied medicine, I will be a doctor now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If I had studied medicine, I would been a doctor now.",
+    "Setelah would dipakai V1 (be), bukan V3 (been)."
+   ],
+   [
+    "If I had studied medicine, I would to be a doctor now.",
+    "Setelah would langsung V1 tanpa to: would be."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would be a doctor now if I had studied medicine."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya sopir itu mengambil rute lain, kami pasti tiba tepat waktu.",
+  "prompt": "If the driver ___ (take) a different route, we would have arrived on time.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If the driver had taken a different route, we would have arrived on time.",
+  "why": "Andai-andai lampau di klausa if memakai had + V3; V3 dari take adalah taken.",
+  "wrong": [
+   [
+    "If the driver had took a different route, we would have arrived on time.",
+    "Setelah had dipakai V3 (taken), bukan V2 (took)."
+   ],
+   [
+    "If the driver would have taken a different route, we would have arrived on time.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had taken."
+   ],
+   [
+    "If the driver has taken a different route, we would have arrived on time.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had taken."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have arrived on time if the driver had taken a different route."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Apa yang akan kamu lakukan seandainya waktu itu paspormu hilang di Bali?",
+  "prompt": "What ___ (you / do) if you had lost your passport in Bali?",
+  "hint": "akibat lampau, kalimat tanya",
+  "ans": "What would you have done if you had lost your passport in Bali?",
+  "why": "Klausa if memakai had + V3 (andai dulu), jadi pertanyaannya would + subjek + have + V3.",
+  "wrong": [
+   [
+    "What would you have did if you had lost your passport in Bali?",
+    "Setelah would have dipakai V3 (done), bukan V2 (did)."
+   ],
+   [
+    "What would you had done if you had lost your passport in Bali?",
+    "Setelah would/could dipakai have (V1), bukan had: would you have done."
+   ],
+   [
+    "What you would have done if you had lost your passport in Bali?",
+    "Dalam kalimat tanya, would diletakkan sebelum subjek: would you have done."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "If you had lost your passport in Bali, what would you have done?"
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya tahun lalu saya menerima tawaran itu, sekarang saya berada di Singapura.",
+  "prompt": "If I ___ (accept) that offer last year, I would be in Singapore now.",
+  "hint": "syarat lampau → akibat sekarang",
+  "ans": "If I had accepted that offer last year, I would be in Singapore now.",
+  "why": "Syaratnya tahun lalu dan tidak terjadi → had + V3, walaupun akibatnya sekarang (would be … now).",
+  "wrong": [
+   [
+    "If I would have accepted that offer last year, I would be in Singapore now.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had accepted."
+   ],
+   [
+    "If I have accepted that offer last year, I would be in Singapore now.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had accepted."
+   ],
+   [
+    "If I had accept that offer last year, I would be in Singapore now.",
+    "Setelah had (not) dipakai V3 (accepted), bukan V1."
+   ]
+  ],
+  "alt": [
+   "If I had taken that offer last year, I would be in Singapore now."
+  ],
+  "orders": [
+   "I would be in Singapore now if I had accepted that offer last year."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya Pak Joko tidak mengingatkan saya, saya pasti lupa rapat kemarin.",
+  "prompt": "If Pak Joko ___ (not / remind) me, I would have forgotten yesterday's meeting.",
+  "hint": "klausa if negatif, andai dulu",
+  "ans": "If Pak Joko had not reminded me, I would have forgotten yesterday's meeting.",
+  "why": "Kenyataannya Pak Joko mengingatkan; andai-andai lampau negatif = had not + V3.",
+  "wrong": [
+   [
+    "If Pak Joko would not have reminded me, I would have forgotten yesterday's meeting.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had not reminded."
+   ],
+   [
+    "If Pak Joko has not reminded me, I would have forgotten yesterday's meeting.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had not reminded."
+   ],
+   [
+    "If Pak Joko had not remind me, I would have forgotten yesterday's meeting.",
+    "Setelah had (not) dipakai V3 (reminded), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have forgotten yesterday's meeting if Pak Joko had not reminded me."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya saya membawa payung, saya tidak akan kehujanan kemarin.",
+  "prompt": "If I had brought an umbrella, I ___ (not / get) wet yesterday.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If I had brought an umbrella, I would not have gotten wet yesterday.",
+  "why": "Klausa if memakai had + V3 dan kejadiannya kemarin, jadi akibatnya would not have + V3.",
+  "wrong": [
+   [
+    "If I had brought an umbrella, I would not get wet yesterday.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (yesterday), jadi pakai would not have gotten."
+   ],
+   [
+    "If I had brought an umbrella, I would not have get wet yesterday.",
+    "Setelah would/could/might have dipakai V3 (gotten), bukan V1."
+   ],
+   [
+    "If I had brought an umbrella, I would not had gotten wet yesterday.",
+    "Setelah would/could dipakai have (V1), bukan had: would not have gotten."
+   ]
+  ],
+  "alt": [
+   "If I had brought an umbrella, I would not have got wet yesterday."
+  ],
+  "orders": [
+   "I would not have gotten wet yesterday if I had brought an umbrella."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya tadi malam saya tidur lebih awal, sekarang saya tidak akan mengantuk.",
+  "prompt": "If I had slept earlier last night, I ___ (not / be) sleepy now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If I had slept earlier last night, I would not be sleepy now.",
+  "why": "Syaratnya tadi malam (had slept) tetapi akibatnya sekarang (now), jadi would not + be.",
+  "wrong": [
+   [
+    "If I had slept earlier last night, I will not be sleepy now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If I had slept earlier last night, I would not been sleepy now.",
+    "Setelah would not dipakai V1 (be), bukan V3 (been)."
+   ],
+   [
+    "If I had slept earlier last night, I would not sleepy now.",
+    "Sebelum kata sifat (sleepy) harus ada be: would not be sleepy."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not be sleepy now if I had slept earlier last night."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kami membeli tanah itu pada tahun 2010, kami pasti sudah untung besar.",
+  "prompt": "If we ___ (buy) that land in 2010, we would have made a fortune.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If we had bought that land in 2010, we would have made a fortune.",
+  "why": "Tahun 2010 sudah lewat dan kami tidak membelinya; andai-andai lampau = had + V3.",
+  "wrong": [
+   [
+    "If we bought that land in 2010, we would have made a fortune.",
+    "V2 saja dipakai untuk khayalan sekarang; ini andai-andai tentang tahun 2010 dengan akibat would have + V3, jadi pakai had bought."
+   ],
+   [
+    "If we would have bought that land in 2010, we would have made a fortune.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had bought."
+   ],
+   [
+    "If we had buy that land in 2010, we would have made a fortune.",
+    "Setelah had (not) dipakai V3 (bought), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have made a fortune if we had bought that land in 2010."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya Sari mengecek emailnya, dia pasti melihat undangan itu.",
+  "prompt": "If Sari had checked her email, she ___ (see) the invitation.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If Sari had checked her email, she would have seen the invitation.",
+  "why": "Klausa if memakai had + V3 (andai dulu), jadi akibatnya would have + V3: seen.",
+  "wrong": [
+   [
+    "If Sari had checked her email, she would have saw the invitation.",
+    "Setelah would have dipakai V3 (seen), bukan V2 (saw)."
+   ],
+   [
+    "If Sari had checked her email, she would have see the invitation.",
+    "Setelah would/could/might have dipakai V3 (seen), bukan V1."
+   ],
+   [
+    "If Sari had checked her email, she will have seen the invitation.",
+    "Will have + V3 bukan bentuk pengandaian; untuk akibat lampau yang tidak terjadi pakai would have seen."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Sari would have seen the invitation if she had checked her email."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya dulu saya tidak pindah ke Jakarta, sekarang saya masih tinggal dengan orang tua saya.",
+  "prompt": "If I ___ (not / move) to Jakarta, I would still live with my parents.",
+  "hint": "syarat lampau → akibat sekarang",
+  "ans": "If I had not moved to Jakarta, I would still live with my parents.",
+  "why": "Pindahnya sudah terjadi dulu → had not + V3, walaupun akibatnya sekarang (would still live).",
+  "wrong": [
+   [
+    "If I would not have moved to Jakarta, I would still live with my parents.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had not moved."
+   ],
+   [
+    "If I have not moved to Jakarta, I would still live with my parents.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had not moved."
+   ],
+   [
+    "If I had not move to Jakarta, I would still live with my parents.",
+    "Setelah had (not) dipakai V3 (moved), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would still live with my parents if I had not moved to Jakarta."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya cuacanya lebih bagus, kami pasti pergi ke pantai kemarin.",
+  "prompt": "If the weather ___ (be) better, we would have gone to the beach yesterday.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If the weather had been better, we would have gone to the beach yesterday.",
+  "why": "Andai-andai tentang cuaca kemarin: be di klausa if menjadi had been.",
+  "wrong": [
+   [
+    "If the weather would have been better, we would have gone to the beach yesterday.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had been."
+   ],
+   [
+    "If the weather had be better, we would have gone to the beach yesterday.",
+    "Setelah had dipakai V3 (been), bukan be."
+   ],
+   [
+    "If the weather has been better, we would have gone to the beach yesterday.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had been."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have gone to the beach yesterday if the weather had been better."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kamu tidak menolong saya, saya tidak akan bisa menyelesaikan laporan itu.",
+  "prompt": "If you had not helped me, I ___ (cannot / finish) the report.",
+  "hint": "akibat lampau: tidak akan bisa",
+  "ans": "If you had not helped me, I could not have finished the report.",
+  "why": "Ketidakmampuan dalam andai-andai lampau memakai could not have + V3.",
+  "wrong": [
+   [
+    "If you had not helped me, I cannot have finished the report.",
+    "Cannot have + V3 tidak dipakai untuk pengandaian; bentuknya could not have + V3."
+   ],
+   [
+    "If you had not helped me, I could not have finish the report.",
+    "Setelah would/could/might have dipakai V3 (finished), bukan V1."
+   ],
+   [
+    "If you had not helped me, I could not had finished the report.",
+    "Setelah would/could dipakai have (V1), bukan had: could not have finished."
+   ]
+  ],
+  "alt": [
+   "If you had not helped me, I would not have been able to finish the report."
+  ],
+  "orders": [
+   "I could not have finished the report if you had not helped me."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya dulu kami tidak menabung, sekarang kami tidak punya rumah ini.",
+  "prompt": "If we had not saved money, we ___ (not / have) this house now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If we had not saved money, we would not have this house now.",
+  "why": "Syaratnya lampau (had not saved) tetapi akibatnya sekarang (now), jadi would not + V1.",
+  "wrong": [
+   [
+    "If we had not saved money, we will not have this house now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If we had not saved money, we would not had this house now.",
+    "Setelah would not dipakai V1 (have), bukan V2."
+   ],
+   [
+    "If we had not saved money, we would not having this house now.",
+    "Setelah would not dipakai V1 (have), bukan V-ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would not have this house now if we had not saved money."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya kamu mendengarkan nasihat saya, kamu tidak akan kehilangan uang itu.",
+  "prompt": "If you ___ (listen) to my advice, you would not have lost that money.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If you had listened to my advice, you would not have lost that money.",
+  "why": "Kenyataannya dulu kamu tidak mendengarkan; klausa if memakai had + V3.",
+  "wrong": [
+   [
+    "If you would have listened to my advice, you would not have lost that money.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had listened."
+   ],
+   [
+    "If you have listened to my advice, you would not have lost that money.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had listened."
+   ],
+   [
+    "If you had listen to my advice, you would not have lost that money.",
+    "Setelah had (not) dipakai V3 (listened), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "You would not have lost that money if you had listened to my advice."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya tim kami berlatih lebih keras, kami pasti menang pertandingan kemarin.",
+  "prompt": "If our team had trained harder, we ___ (win) yesterday's match.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If our team had trained harder, we would have won yesterday's match.",
+  "why": "Klausa if memakai had + V3 dan pertandingannya kemarin, jadi akibatnya would have + V3: won.",
+  "wrong": [
+   [
+    "If our team had trained harder, we would win yesterday's match.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (yesterday's match), jadi pakai would have won."
+   ],
+   [
+    "If our team had trained harder, we would have win yesterday's match.",
+    "Setelah would/could/might have dipakai V3 (won), bukan V1."
+   ],
+   [
+    "If our team had trained harder, we would won yesterday's match.",
+    "Setelah would harus ada have dulu sebelum V3: would have won."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have won yesterday's match if our team had trained harder."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya dulu saya belajar menyetir, sekarang saya tidak butuh sopir.",
+  "prompt": "If I ___ (learn) to drive, I would not need a driver now.",
+  "hint": "syarat lampau → akibat sekarang",
+  "ans": "If I had learned to drive, I would not need a driver now.",
+  "why": "Belajar menyetirnya dulu tidak terjadi → had + V3, walaupun akibatnya sekarang (now).",
+  "wrong": [
+   [
+    "If I would have learned to drive, I would not need a driver now.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had learned."
+   ],
+   [
+    "If I have learned to drive, I would not need a driver now.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had learned."
+   ],
+   [
+    "If I had learn to drive, I would not need a driver now.",
+    "Setelah had (not) dipakai V3 (learned), bukan V1."
+   ]
+  ],
+  "alt": [
+   "If I had learnt to drive, I would not need a driver now."
+  ],
+  "orders": [
+   "I would not need a driver now if I had learned to drive."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya klien itu tanda tangan minggu lalu, kami pasti sudah memulai proyeknya.",
+  "prompt": "If the client ___ (sign) last week, we would have started the project.",
+  "hint": "klausa if, andai dulu",
+  "ans": "If the client had signed last week, we would have started the project.",
+  "why": "Minggu lalu sudah lewat dan klien tidak tanda tangan; klausa if memakai had + V3.",
+  "wrong": [
+   [
+    "If the client would have signed last week, we would have started the project.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had signed."
+   ],
+   [
+    "If the client has signed last week, we would have started the project.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had signed."
+   ],
+   [
+    "If the client had sign last week, we would have started the project.",
+    "Setelah had (not) dipakai V3 (signed), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have started the project if the client had signed last week."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Apakah kamu akan mengambil pekerjaan itu seandainya waktu itu mereka menawarkan gaji lebih tinggi?",
+  "prompt": "___ (you / take) the job if they had offered a higher salary?",
+  "hint": "akibat lampau, kalimat tanya",
+  "ans": "Would you have taken the job if they had offered a higher salary?",
+  "why": "Klausa if memakai had + V3 (andai dulu), jadi pertanyaannya Would + subjek + have + V3.",
+  "wrong": [
+   [
+    "Would you have took the job if they had offered a higher salary?",
+    "Setelah would have dipakai V3 (taken), bukan V2 (took)."
+   ],
+   [
+    "Would you had taken the job if they had offered a higher salary?",
+    "Setelah would/could dipakai have (V1), bukan had: Would you have taken."
+   ],
+   [
+    "Will you have taken the job if they had offered a higher salary?",
+    "Will have + V3 bukan bentuk pengandaian; untuk akibat lampau yang tidak terjadi pakai would you have taken."
+   ]
+  ],
+  "alt": [
+   "Would you have accepted the job if they had offered a higher salary?"
+  ],
+  "orders": [
+   "If they had offered a higher salary, would you have taken the job?"
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya Andi menyimpan nomor itu, sekarang dia tahu harus menelepon siapa.",
+  "prompt": "If Andi had saved the number, he ___ (know) who to call now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If Andi had saved the number, he would know who to call now.",
+  "why": "Syaratnya lampau (had saved) tetapi akibatnya sekarang (now), jadi would + V1.",
+  "wrong": [
+   [
+    "If Andi had saved the number, he will know who to call now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If Andi had saved the number, he would knew who to call now.",
+    "Setelah would dipakai V1 (know), bukan V2."
+   ],
+   [
+    "If Andi had saved the number, he would knows who to call now.",
+    "Setelah would dipakai V1 tanpa -s: would know."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Andi would know who to call now if he had saved the number."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya tidak hujan, pertandingan kemarin tidak akan dibatalkan.",
+  "prompt": "If it ___ (not / rain), yesterday's match would not have been canceled.",
+  "hint": "klausa if negatif, andai dulu",
+  "ans": "If it had not rained, yesterday's match would not have been canceled.",
+  "why": "Kenyataannya kemarin hujan; andai-andai lampau negatif = had not + V3.",
+  "wrong": [
+   [
+    "If it would not have rained, yesterday's match would not have been canceled.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had not rained."
+   ],
+   [
+    "If it has not rained, yesterday's match would not have been canceled.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had not rained."
+   ],
+   [
+    "If it had not rain, yesterday's match would not have been canceled.",
+    "Setelah had (not) dipakai V3 (rained), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Yesterday's match would not have been canceled if it had not rained."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya dulu Putri menyelesaikan kuliahnya, sekarang dia punya pekerjaan yang lebih baik.",
+  "prompt": "If Putri ___ (finish) her degree, she would have a better job now.",
+  "hint": "syarat lampau → akibat sekarang",
+  "ans": "If Putri had finished her degree, she would have a better job now.",
+  "why": "Kuliahnya dulu tidak selesai → had + V3, walaupun akibatnya sekarang (would have a job now).",
+  "wrong": [
+   [
+    "If Putri would have finished her degree, she would have a better job now.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had finished."
+   ],
+   [
+    "If Putri has finished her degree, she would have a better job now.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had finished."
+   ],
+   [
+    "If Putri had finish her degree, she would have a better job now.",
+    "Setelah had (not) dipakai V3 (finished), bukan V1."
+   ]
+  ],
+  "alt": [
+   "If Putri had completed her degree, she would have a better job now."
+  ],
+  "orders": [
+   "Putri would have a better job now if she had finished her degree."
+  ]
+ },
+ {
+  "set": "cond3",
+  "promptId": "Seandainya mereka memeriksa ulang data itu, mereka pasti menemukan kesalahannya.",
+  "prompt": "If they had double-checked the data, they ___ (find) the mistake.",
+  "hint": "akibat lampau, tidak terjadi",
+  "ans": "If they had double-checked the data, they would have found the mistake.",
+  "why": "Klausa if memakai had + V3 (andai dulu), jadi akibatnya would have + V3: found.",
+  "wrong": [
+   [
+    "If they had double-checked the data, they would have find the mistake.",
+    "Setelah would/could/might have dipakai V3 (found), bukan V1."
+   ],
+   [
+    "If they had double-checked the data, they would have finded the mistake.",
+    "V3 dari find adalah found, bukan finded."
+   ],
+   [
+    "If they had double-checked the data, they would had found the mistake.",
+    "Setelah would/could dipakai have (V1), bukan had: would have found."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "They would have found the mistake if they had double-checked the data."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja kami punya anggaran yang lebih besar untuk proyek ini.",
+  "prompt": "If only we ___ (have) a bigger budget for this project.",
+  "hint": "if only + keadaan sekarang",
+  "ans": "If only we had a bigger budget for this project.",
+  "why": "If only untuk keadaan sekarang yang tidak nyata memakai V2: had.",
+  "wrong": [
+   [
+    "If only we have a bigger budget for this project.",
+    "Have menyatakan keadaan nyata; setelah if only untuk hal yang tidak nyata dipakai V2: had."
+   ],
+   [
+    "If only we would have a bigger budget for this project.",
+    "Setelah if only untuk keadaan sekarang dipakai V2 (had), bukan would + V1."
+   ],
+   [
+    "If only we will have a bigger budget for this project.",
+    "Will tidak dipakai setelah if only; untuk keadaan sekarang yang tidak nyata pakai V2: had."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja saya bisa datang ke pernikahanmu, tapi saya harus bekerja.",
+  "prompt": "I wish I ___ (can / come) to your wedding, but I have to work.",
+  "hint": "wish + kemampuan",
+  "ans": "I wish I could come to your wedding, but I have to work.",
+  "why": "Setelah wish, 'bisa' yang tidak nyata memakai could + V1, bukan can.",
+  "wrong": [
+   [
+    "I wish I can come to your wedding, but I have to work.",
+    "Setelah wish tidak dipakai can; kenyataannya tidak bisa datang, jadi pakai could."
+   ],
+   [
+    "I wish I could to come to your wedding, but I have to work.",
+    "Setelah could langsung V1 tanpa to: could come."
+   ],
+   [
+    "I wish I will come to your wedding, but I have to work.",
+    "Will tidak dipakai setelah wish; untuk 'andai bisa' pakai could come."
+   ]
+  ],
+  "alt": [
+   "I wish I could go to your wedding, but I have to work.",
+   "I wish I were able to come to your wedding, but I have to work."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja dulu saya belajar lebih giat waktu masih sekolah.",
+  "prompt": "I wish I ___ (study) harder when I was in school.",
+  "hint": "wish + penyesalan lampau",
+  "ans": "I wish I had studied harder when I was in school.",
+  "why": "Penyesalan tentang masa lampau: wish + had + V3.",
+  "wrong": [
+   [
+    "I wish I would have studied harder when I was in school.",
+    "Setelah wish tidak dipakai would have; penyesalan lampau memakai had + V3: had studied."
+   ],
+   [
+    "I wish I have studied harder when I was in school.",
+    "Have + V3 bukan bentuk pengandaian; penyesalan lampau setelah wish memakai had + V3."
+   ],
+   [
+    "I wish I had study harder when I was in school.",
+    "Setelah had (not) dipakai V3 (studied), bukan V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja tetangga saya tidak memutar musik keras-keras setiap malam.",
+  "prompt": "I wish my neighbors ___ (not / play) loud music every night.",
+  "hint": "wish + kesal pada kebiasaan",
+  "ans": "I wish my neighbors would not play loud music every night.",
+  "why": "Kesal pada kebiasaan orang lain: wish + would (not) + V1.",
+  "wrong": [
+   [
+    "I wish my neighbors will not play loud music every night.",
+    "Will tidak dipakai setelah wish; untuk kebiasaan yang mengesalkan pakai would not + V1."
+   ],
+   [
+    "I wish my neighbors do not play loud music every night.",
+    "Present simple tidak dipakai setelah wish; pakai would not play (atau did not play)."
+   ],
+   [
+    "I wish my neighbors would not played loud music every night.",
+    "Setelah would not dipakai V1 (play), bukan V2."
+   ]
+  ],
+  "alt": [
+   "I wish my neighbors did not play loud music every night."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja hari ini hari Jumat, tapi ini baru hari Selasa.",
+  "prompt": "I wish it ___ (be) Friday today, but it is only Tuesday.",
+  "hint": "wish + keadaan sekarang",
+  "ans": "I wish it were Friday today, but it is only Tuesday.",
+  "why": "Keadaan sekarang yang tidak nyata setelah wish: be menjadi were (was juga dipakai sehari-hari).",
+  "wrong": [
+   [
+    "I wish it is Friday today, but it is only Tuesday.",
+    "Is menyatakan keadaan nyata; setelah wish dipakai were karena kenyataannya bukan hari Jumat."
+   ],
+   [
+    "I wish it would be Friday today, but it is only Tuesday.",
+    "Wish + would dipakai untuk tindakan orang lain yang mengesalkan, bukan untuk keadaan; pakai were."
+   ],
+   [
+    "I wish it will be Friday today, but it is only Tuesday.",
+    "Will tidak dipakai setelah wish; untuk keadaan sekarang yang tidak nyata pakai were."
+   ]
+  ],
+  "alt": [
+   "I wish it was Friday today, but it is only Tuesday."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja waktu itu saya mendengarkan nasihat ibu saya.",
+  "prompt": "If only I ___ (listen) to my mother's advice back then.",
+  "hint": "if only + penyesalan lampau",
+  "ans": "If only I had listened to my mother's advice back then.",
+  "why": "If only untuk penyesalan lampau (back then) memakai had + V3.",
+  "wrong": [
+   [
+    "If only I would have listened to my mother's advice back then.",
+    "Setelah if only tidak dipakai would have; penyesalan lampau memakai had + V3: had listened."
+   ],
+   [
+    "If only I have listened to my mother's advice back then.",
+    "Have + V3 bukan bentuk pengandaian; penyesalan lampau memakai had + V3."
+   ],
+   [
+    "If only I had listen to my mother's advice back then.",
+    "Setelah had (not) dipakai V3 (listened), bukan V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja hujannya berhenti. Kita sudah menunggu selama satu jam.",
+  "prompt": "I wish it ___ (stop) raining. We have been waiting for an hour.",
+  "hint": "wish + ingin sesuatu berubah",
+  "ans": "I wish it would stop raining. We have been waiting for an hour.",
+  "why": "Ingin sesuatu yang mengesalkan berubah: wish + would + V1.",
+  "wrong": [
+   [
+    "I wish it will stop raining. We have been waiting for an hour.",
+    "Will tidak dipakai setelah wish; pakai would + V1: would stop."
+   ],
+   [
+    "I wish it stops raining. We have been waiting for an hour.",
+    "Present simple tidak dipakai setelah wish (itu pola hope); pakai would stop."
+   ],
+   [
+    "I wish it would stopped raining. We have been waiting for an hour.",
+    "Setelah would dipakai V1 (stop), bukan V2."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja saya tahu cara memperbaiki printer ini.",
+  "prompt": "I wish I ___ (know) how to fix this printer.",
+  "hint": "wish + keadaan sekarang",
+  "ans": "I wish I knew how to fix this printer.",
+  "why": "Kenyataannya saya tidak tahu; keadaan sekarang yang tidak nyata setelah wish memakai V2: knew.",
+  "wrong": [
+   [
+    "I wish I know how to fix this printer.",
+    "Present simple tidak dipakai setelah wish; kenyataannya tidak tahu, jadi pakai V2: knew."
+   ],
+   [
+    "I wish I would know how to fix this printer.",
+    "Wish + would bukan untuk keadaan diri sendiri; untuk keadaan sekarang yang tidak nyata pakai V2: knew."
+   ],
+   [
+    "I wish I knowed how to fix this printer.",
+    "Know adalah kata kerja tak beraturan; V2-nya knew, bukan knowed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja kemarin saya tidak mengirim email itu ke semua orang.",
+  "prompt": "I wish I ___ (not / send) that email to everyone yesterday.",
+  "hint": "wish + penyesalan lampau",
+  "ans": "I wish I had not sent that email to everyone yesterday.",
+  "why": "Penyesalan tentang kemarin: wish + had not + V3.",
+  "wrong": [
+   [
+    "I wish I would not have sent that email to everyone yesterday.",
+    "Setelah wish tidak dipakai would have; penyesalan lampau memakai had not + V3: had not sent."
+   ],
+   [
+    "I wish I have not sent that email to everyone yesterday.",
+    "Have + V3 bukan bentuk pengandaian; penyesalan lampau setelah wish memakai had not + V3."
+   ],
+   [
+    "I wish I had not send that email to everyone yesterday.",
+    "Setelah had (not) dipakai V3 (sent), bukan V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Dimas berandai-andai bisa bekerja dari rumah, tapi bosnya tidak mengizinkan.",
+  "prompt": "Dimas wishes he ___ (can / work) from home, but his boss says no.",
+  "hint": "wish + kemampuan",
+  "ans": "Dimas wishes he could work from home, but his boss says no.",
+  "why": "Setelah wish, 'bisa' yang tidak nyata memakai could + V1, bukan can.",
+  "wrong": [
+   [
+    "Dimas wishes he can work from home, but his boss says no.",
+    "Setelah wish tidak dipakai can; kenyataannya tidak bisa, jadi pakai could."
+   ],
+   [
+    "Dimas wishes he could worked from home, but his boss says no.",
+    "Setelah could dipakai V1 (work), bukan V2."
+   ],
+   [
+    "Dimas wishes he could to work from home, but his boss says no.",
+    "Setelah could langsung V1 tanpa to: could work."
+   ]
+  ],
+  "alt": [
+   "Dimas wishes he were able to work from home, but his boss says no."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja kamu ada di sini bersama kami sekarang.",
+  "prompt": "We wish you ___ (be) here with us right now.",
+  "hint": "wish + keadaan sekarang",
+  "ans": "We wish you were here with us right now.",
+  "why": "Kenyataannya kamu tidak ada di sini; keadaan sekarang yang tidak nyata setelah wish memakai were.",
+  "wrong": [
+   [
+    "We wish you are here with us right now.",
+    "Are menyatakan keadaan nyata; setelah wish dipakai were karena kenyataannya kamu tidak di sini."
+   ],
+   [
+    "We wish you would be here with us right now.",
+    "Wish + would dipakai untuk tindakan yang mengesalkan, bukan untuk keadaan; pakai were."
+   ],
+   [
+    "We wish you was here with us right now.",
+    "Subjek you selalu memakai were, bukan was."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Andai saja bos saya mau mendengarkan ide-ide kami sesekali.",
+  "prompt": "I wish my boss ___ (listen) to our ideas once in a while.",
+  "hint": "wish + kesal pada kebiasaan",
+  "ans": "I wish my boss would listen to our ideas once in a while.",
+  "why": "Kesal pada sikap orang lain dan ingin dia berubah: wish + would + V1.",
+  "wrong": [
+   [
+    "I wish my boss will listen to our ideas once in a while.",
+    "Will tidak dipakai setelah wish; pakai would + V1: would listen."
+   ],
+   [
+    "I wish my boss listens to our ideas once in a while.",
+    "Present simple tidak dipakai setelah wish; pakai would listen (atau listened)."
+   ],
+   [
+    "I wish my boss would listened to our ideas once in a while.",
+    "Setelah would dipakai V1 (listen), bukan V2."
+   ]
+  ],
+  "alt": [
+   "I wish my boss listened to our ideas once in a while."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Kalau klien menyetujui desainnya besok, kami akan mulai mencetak hari Senin.",
+  "prompt": "If the client ___ (approve) the design tomorrow, we will start printing on Monday.",
+  "hint": "kemungkinan nyata, masa depan",
+  "ans": "If the client approves the design tomorrow, we will start printing on Monday.",
+  "why": "Besok + will di klausa akibat = kemungkinan nyata (tipe 1): klausa if memakai present simple.",
+  "wrong": [
+   [
+    "If the client will approve the design tomorrow, we will start printing on Monday.",
+    "Di klausa if tidak dipakai will walaupun artinya masa depan; pakai present simple: approves."
+   ],
+   [
+    "If the client approved the design tomorrow, we will start printing on Monday.",
+    "V2 di klausa if dipakai untuk khayalan (bersama would); di sini akibatnya memakai will, jadi klausa if memakai present simple: approves."
+   ],
+   [
+    "If the client had approved the design tomorrow, we will start printing on Monday.",
+    "Had + V3 untuk andai-andai lampau; ini kemungkinan nyata besok (akibatnya will), jadi pakai approves."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We will start printing on Monday if the client approves the design tomorrow."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Kalau kamu tidak mencadangkan berkas-berkasmu, suatu hari kamu akan kehilangan semuanya.",
+  "prompt": "If you do not back up your files, you ___ (lose) everything one day.",
+  "hint": "kemungkinan nyata, masa depan",
+  "ans": "If you do not back up your files, you will lose everything one day.",
+  "why": "Klausa if memakai present (do not back up) = kemungkinan nyata, jadi akibatnya will + V1.",
+  "wrong": [
+   [
+    "If you do not back up your files, you would lose everything one day.",
+    "Would dipakai untuk khayalan (if + V2); di sini kemungkinannya nyata, jadi akibatnya memakai will."
+   ],
+   [
+    "If you do not back up your files, you would have lost everything one day.",
+    "Would have + V3 untuk akibat lampau yang tidak terjadi; ini kemungkinan nyata di masa depan, jadi pakai will lose."
+   ],
+   [
+    "If you do not back up your files, you will to lose everything one day.",
+    "Setelah will langsung V1 tanpa to: will lose."
+   ]
+  ],
+  "alt": [
+   "If you do not back up your files, you are going to lose everything one day."
+  ],
+  "orders": [
+   "You will lose everything one day if you do not back up your files."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Kami tidak akan memperpanjang kontraknya kecuali mereka menurunkan harga.",
+  "prompt": "We will not renew the contract unless they ___ (lower) the price.",
+  "hint": "unless, kemungkinan nyata",
+  "ans": "We will not renew the contract unless they lower the price.",
+  "why": "Will not di kalimat utama = kemungkinan nyata; setelah unless dipakai present simple positif.",
+  "wrong": [
+   [
+    "We will not renew the contract unless they will lower the price.",
+    "Setelah unless tidak dipakai will walaupun artinya masa depan; pakai present simple: lower."
+   ],
+   [
+    "We will not renew the contract unless they lowered the price.",
+    "V2 dipakai untuk khayalan (bersama would); kalimat utamanya memakai will, jadi pakai present simple: lower."
+   ],
+   [
+    "We will not renew the contract unless they do not lower the price.",
+    "Unless sudah berarti 'kalau tidak'; kalau ditambah not, artinya malah terbalik."
+   ]
+  ],
+  "alt": [
+   "We will not renew the contract unless they reduce the price.",
+   "We will not renew the contract unless they cut the price."
+  ],
+  "orders": [
+   "Unless they lower the price, we will not renew the contract."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Apa yang akan terjadi kalau servernya mati saat presentasi nanti?",
+  "prompt": "What ___ (happen) if the server goes down during the presentation?",
+  "hint": "kemungkinan nyata, masa depan",
+  "ans": "What will happen if the server goes down during the presentation?",
+  "why": "Klausa if memakai present (goes down) = kemungkinan nyata, jadi pertanyaannya will + V1.",
+  "wrong": [
+   [
+    "What will happens if the server goes down during the presentation?",
+    "Setelah will dipakai V1 tanpa -s: will happen."
+   ],
+   [
+    "What will be happen if the server goes down during the presentation?",
+    "Happen tidak memakai be; cukup will happen."
+   ],
+   [
+    "What would have happened if the server goes down during the presentation?",
+    "Would have + V3 untuk akibat lampau yang tidak terjadi; presentasinya belum berlangsung, jadi pakai will happen."
+   ]
+  ],
+  "alt": [
+   "What is going to happen if the server goes down during the presentation?",
+   "What happens if the server goes down during the presentation?"
+  ],
+  "orders": [
+   "If the server goes down during the presentation, what will happen?"
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Saya akan mengabari Anda segera setelah manajer mengambil keputusan.",
+  "prompt": "I will let you know as soon as the manager ___ (make) a decision.",
+  "hint": "klausa waktu, masa depan",
+  "ans": "I will let you know as soon as the manager makes a decision.",
+  "why": "Setelah as soon as untuk masa depan dipakai present simple; the manager tunggal → makes.",
+  "wrong": [
+   [
+    "I will let you know as soon as the manager will make a decision.",
+    "Setelah as soon as tidak dipakai will walaupun artinya masa depan; pakai present simple: makes."
+   ],
+   [
+    "I will let you know as soon as the manager made a decision.",
+    "V2 untuk kejadian lampau; keputusannya belum diambil, jadi setelah as soon as dipakai present simple: makes."
+   ],
+   [
+    "I will let you know as soon as the manager make a decision.",
+    "Subjeknya the manager (orang ketiga tunggal), jadi kata kerjanya butuh -s: makes."
+   ]
+  ],
+  "alt": [
+   "I will let you know as soon as the manager has made a decision."
+  ],
+  "orders": [
+   "As soon as the manager makes a decision, I will let you know."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya kami punya lebih banyak staf, kami tidak perlu lembur setiap minggu.",
+  "prompt": "If we ___ (have) more staff, we would not need to work overtime every week.",
+  "hint": "khayalan, keadaan sekarang",
+  "ans": "If we had more staff, we would not need to work overtime every week.",
+  "why": "Would not di klausa akibat + keadaan sekarang = khayalan (tipe 2): klausa if memakai V2.",
+  "wrong": [
+   [
+    "If we have more staff, we would not need to work overtime every week.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: had."
+   ],
+   [
+    "If we would have more staff, we would not need to work overtime every week.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: had."
+   ],
+   [
+    "If we will have more staff, we would not need to work overtime every week.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: had."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would not need to work overtime every week if we had more staff."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya saya atasanmu, saya akan memberimu kenaikan gaji.",
+  "prompt": "If I were your boss, I ___ (give) you a raise.",
+  "hint": "khayalan, keadaan sekarang",
+  "ans": "If I were your boss, I would give you a raise.",
+  "why": "If I were your boss adalah khayalan sekarang (tipe 2), jadi akibatnya would + V1.",
+  "wrong": [
+   [
+    "If I were your boss, I will give you a raise.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If I were your boss, I would gave you a raise.",
+    "Setelah would dipakai V1 (give), bukan V2."
+   ],
+   [
+    "If I were your boss, I give you a raise.",
+    "Present simple menyatakan kebiasaan nyata; akibat dari khayalan memakai would + V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would give you a raise if I were your boss."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya Sari tinggal di Jakarta, dia bisa menghadiri rapat ini secara langsung.",
+  "prompt": "If Sari ___ (live) in Jakarta, she could attend this meeting in person.",
+  "hint": "khayalan, keadaan sekarang",
+  "ans": "If Sari lived in Jakarta, she could attend this meeting in person.",
+  "why": "Could di klausa akibat + rapat ini (sekarang) = khayalan (tipe 2): klausa if memakai V2.",
+  "wrong": [
+   [
+    "If Sari lives in Jakarta, she could attend this meeting in person.",
+    "Present simple dipakai untuk kemungkinan nyata; ini khayalan (akibatnya memakai would/could), jadi klausa if memakai V2: lived."
+   ],
+   [
+    "If Sari would live in Jakarta, she could attend this meeting in person.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: lived."
+   ],
+   [
+    "If Sari has lived in Jakarta, she could attend this meeting in person.",
+    "Has + V3 bukan bentuk pengandaian; untuk khayalan sekarang klausa if memakai V2: lived."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Sari could attend this meeting in person if she lived in Jakarta."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya internet di sini lebih cepat, saya tidak akan mengeluh soal itu.",
+  "prompt": "If the internet here were faster, I ___ (not / complain) about it.",
+  "hint": "khayalan, keadaan sekarang",
+  "ans": "If the internet here were faster, I would not complain about it.",
+  "why": "Klausa if memakai were (khayalan sekarang, tipe 2), jadi akibatnya would not + V1.",
+  "wrong": [
+   [
+    "If the internet here were faster, I will not complain about it.",
+    "Will untuk kemungkinan nyata; klausa if memakai V2 (khayalan), jadi akibatnya memakai would."
+   ],
+   [
+    "If the internet here were faster, I would not complained about it.",
+    "Setelah would not dipakai V1 (complain), bukan V2."
+   ],
+   [
+    "If the internet here were faster, I do not complain about it.",
+    "Present simple menyatakan kenyataan; akibat dari khayalan memakai would not + V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya saya sepuluh tahun lebih muda, saya akan mendaftar beasiswa itu.",
+  "prompt": "If I ___ (be) ten years younger, I would apply for that scholarship.",
+  "hint": "khayalan, keadaan sekarang",
+  "ans": "If I were ten years younger, I would apply for that scholarship.",
+  "why": "Would di klausa akibat + hal yang mustahil = khayalan (tipe 2): be menjadi were (was juga dipakai).",
+  "wrong": [
+   [
+    "If I am ten years younger, I would apply for that scholarship.",
+    "Am untuk keadaan nyata; ini khayalan (akibatnya memakai would), jadi pakai were."
+   ],
+   [
+    "If I would be ten years younger, I would apply for that scholarship.",
+    "Would tidak dipakai di klausa if; would hanya ada di klausa akibat. Klausa if memakai V2: were."
+   ],
+   [
+    "If I will be ten years younger, I would apply for that scholarship.",
+    "Will tidak dipakai di klausa if, dan ini khayalan, bukan rencana nyata; klausa if memakai V2: were."
+   ]
+  ],
+  "alt": [
+   "If I was ten years younger, I would apply for that scholarship."
+  ],
+  "orders": [
+   "I would apply for that scholarship if I were ten years younger."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya kami tahu soal kemacetan itu, kami pasti berangkat dari rumah lebih awal.",
+  "prompt": "If we ___ (know) about the traffic jam, we would have left home earlier.",
+  "hint": "andai dulu, tidak terjadi",
+  "ans": "If we had known about the traffic jam, we would have left home earlier.",
+  "why": "Would have + V3 di klausa akibat = andai-andai lampau (tipe 3): klausa if memakai had + V3.",
+  "wrong": [
+   [
+    "If we know about the traffic jam, we would have left home earlier.",
+    "Present simple untuk kemungkinan nyata; akibatnya would have + V3 (andai dulu), jadi klausa if memakai had known."
+   ],
+   [
+    "If we would have known about the traffic jam, we would have left home earlier.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had known."
+   ],
+   [
+    "If we had knew about the traffic jam, we would have left home earlier.",
+    "Setelah had dipakai V3 (known), bukan V2 (knew)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have left home earlier if we had known about the traffic jam."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya saya membawa dompet, saya pasti membelikanmu makan siang kemarin.",
+  "prompt": "If I had brought my wallet, I ___ (buy) you lunch yesterday.",
+  "hint": "andai dulu, tidak terjadi",
+  "ans": "If I had brought my wallet, I would have bought you lunch yesterday.",
+  "why": "Klausa if memakai had + V3 dan kejadiannya kemarin (tipe 3), jadi akibatnya would have + V3.",
+  "wrong": [
+   [
+    "If I had brought my wallet, I would buy you lunch yesterday.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (yesterday), jadi pakai would have bought."
+   ],
+   [
+    "If I had brought my wallet, I will buy you lunch yesterday.",
+    "Will untuk kemungkinan nyata di masa depan; ini andai-andai tentang kemarin, jadi pakai would have bought."
+   ],
+   [
+    "If I had brought my wallet, I would have buy you lunch yesterday.",
+    "Setelah would/could/might have dipakai V3 (bought), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have bought you lunch yesterday if I had brought my wallet."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya kamu tidak menelepon saya tadi pagi, saya pasti kesiangan.",
+  "prompt": "If you ___ (not / call) me this morning, I would have overslept.",
+  "hint": "andai dulu, tidak terjadi",
+  "ans": "If you had not called me this morning, I would have overslept.",
+  "why": "Would have + V3 di klausa akibat + tadi pagi = andai-andai lampau (tipe 3): had not + V3.",
+  "wrong": [
+   [
+    "If you do not call me this morning, I would have overslept.",
+    "Present simple untuk kemungkinan nyata; ini andai-andai tentang tadi pagi (akibatnya would have + V3), jadi pakai had not called."
+   ],
+   [
+    "If you would not have called me this morning, I would have overslept.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had not called."
+   ],
+   [
+    "If you had not call me this morning, I would have overslept.",
+    "Setelah had (not) dipakai V3 (called), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would have overslept if you had not called me this morning."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya kamu memberi tahu kami lebih cepat, kami bisa mengubah jadwalnya minggu lalu.",
+  "prompt": "If you had told us sooner, we ___ (can / change) the schedule last week.",
+  "hint": "andai dulu: bisa, tapi tidak",
+  "ans": "If you had told us sooner, we could have changed the schedule last week.",
+  "why": "Klausa if memakai had + V3 dan kejadiannya minggu lalu (tipe 3), jadi 'bisa' = could have + V3.",
+  "wrong": [
+   [
+    "If you had told us sooner, we could change the schedule last week.",
+    "Would/could + V1 untuk akibat sekarang atau nanti; akibatnya sudah lewat (last week), jadi pakai could have changed."
+   ],
+   [
+    "If you had told us sooner, we can change the schedule last week.",
+    "Can untuk kemampuan nyata sekarang; ini andai-andai tentang minggu lalu, jadi pakai could have changed."
+   ],
+   [
+    "If you had told us sooner, we could have change the schedule last week.",
+    "Setelah would/could/might have dipakai V3 (changed), bukan V1."
+   ]
+  ],
+  "alt": [
+   "If you had told us sooner, we would have been able to change the schedule last week."
+  ],
+  "orders": [
+   "We could have changed the schedule last week if you had told us sooner."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya Budi melamar posisi itu tahun lalu, dia pasti mendapatkannya.",
+  "prompt": "If Budi ___ (apply) for that position last year, he would have gotten it.",
+  "hint": "andai dulu, tidak terjadi",
+  "ans": "If Budi had applied for that position last year, he would have gotten it.",
+  "why": "Tahun lalu + would have + V3 di klausa akibat = andai-andai lampau (tipe 3): had + V3.",
+  "wrong": [
+   [
+    "If Budi applies for that position last year, he would have gotten it.",
+    "Present simple untuk kemungkinan nyata; ini andai-andai tentang tahun lalu, jadi klausa if memakai had applied."
+   ],
+   [
+    "If Budi would have applied for that position last year, he would have gotten it.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had applied."
+   ],
+   [
+    "If Budi had apply for that position last year, he would have gotten it.",
+    "Setelah had (not) dipakai V3 (applied), bukan V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya dulu saya terus les bahasa Inggris, sekarang saya lebih percaya diri.",
+  "prompt": "If I had kept taking English lessons, I ___ (be) more confident now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If I had kept taking English lessons, I would be more confident now.",
+  "why": "Syaratnya lampau (had kept) tetapi akibatnya sekarang (now), jadi would + V1.",
+  "wrong": [
+   [
+    "If I had kept taking English lessons, I will be more confident now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If I had kept taking English lessons, I would been more confident now.",
+    "Setelah would dipakai V1 (be), bukan V3 (been)."
+   ],
+   [
+    "If I had kept taking English lessons, I am more confident now.",
+    "Am menyatakan kenyataan; ini akibat khayalan dari syarat yang tidak terjadi, jadi pakai would be."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would be more confident now if I had kept taking English lessons."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya kita memperbaiki bug itu bulan lalu, sekarang pelanggan tidak akan mengeluh.",
+  "prompt": "If we ___ (fix) that bug last month, customers would not be complaining now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If we had fixed that bug last month, customers would not be complaining now.",
+  "why": "Syaratnya bulan lalu dan tidak terjadi → had + V3, walaupun akibatnya sekarang (now).",
+  "wrong": [
+   [
+    "If we fix that bug last month, customers would not be complaining now.",
+    "Present simple untuk kemungkinan nyata; ini andai-andai tentang bulan lalu, jadi klausa if memakai had fixed."
+   ],
+   [
+    "If we would have fixed that bug last month, customers would not be complaining now.",
+    "Would have tidak dipakai di klausa if; untuk andai-andai lampau, klausa if memakai had + V3: had fixed."
+   ],
+   [
+    "If we have fixed that bug last month, customers would not be complaining now.",
+    "Have/has + V3 bukan bentuk pengandaian; untuk andai-andai lampau, klausa if memakai had + V3: had fixed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Customers would not be complaining now if we had fixed that bug last month."
+  ]
+ },
+ {
+  "set": "cond4",
+  "promptId": "Seandainya tadi pagi saya sarapan, sekarang saya tidak akan selapar ini.",
+  "prompt": "If I had eaten breakfast this morning, I ___ (not / be) so hungry now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If I had eaten breakfast this morning, I would not be so hungry now.",
+  "why": "Syaratnya tadi pagi (had eaten) tetapi akibatnya sekarang (now), jadi would not + be.",
+  "wrong": [
+   [
+    "If I had eaten breakfast this morning, I will not be so hungry now.",
+    "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
+   ],
+   [
+    "If I had eaten breakfast this morning, I would not been so hungry now.",
+    "Setelah would not dipakai V1 (be), bukan V3 (been)."
+   ],
+   [
+    "If I had eaten breakfast this morning, I would not so hungry now.",
+    "Sebelum kata sifat (hungry) harus ada be: would not be so hungry."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not be so hungry now if I had eaten breakfast this morning."
+  ]
+ }
+]

@@ -3050,5 +3050,724 @@
   "alt": [
    "This is the best fried rice I ever ate."
   ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi Rina sedang memasak makan malam ketika suaminya pulang.",
+  "prompt": "Rina ___ (cook) dinner when her husband came home.",
+  "hint": "sedang berlangsung, lalu disela",
+  "ans": "Rina was cooking dinner when her husband came home.",
+  "why": "Memasak sedang berlangsung ketika suaminya pulang → past continuous: was cooking.",
+  "wrong": [
+   [
+    "Rina is cooking dinner when her husband came home.",
+    "Kejadiannya lampau (came home), jadi pakai was, bukan is."
+   ],
+   [
+    "Rina was cook dinner when her husband came home.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (cooking)."
+   ],
+   [
+    "Rina were cooking dinner when her husband came home.",
+    "Rina tunggal, jadi pakai was, bukan were."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ketika saya sampai di rumah tadi malam, saya langsung tidur.",
+  "prompt": "When I got home last night, I ___ (go) straight to bed.",
+  "hint": "dua kejadian berurutan",
+  "ans": "When I got home last night, I went straight to bed.",
+  "why": "Sampai di rumah lalu tidur adalah dua kejadian berurutan → keduanya past simple: went.",
+  "wrong": [
+   [
+    "When I got home last night, I go straight to bed.",
+    "Last night menunjukkan lampau, jadi kata kerjanya harus V2 (went), bukan V1."
+   ],
+   [
+    "When I got home last night, I was go straight to bed.",
+    "Was + V1 tidak benar; dua kejadian berurutan cukup V2: went."
+   ],
+   [
+    "When I got home last night, I did went straight to bed.",
+    "Kalimat positif tidak memakai did, dan setelah did tidak boleh V2; cukup went."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kami sedang makan siang ketika Pak Joko tiba tadi.",
+  "prompt": "We ___ (eat) lunch when Pak Joko arrived.",
+  "hint": "sedang berlangsung, subjek we",
+  "ans": "We were eating lunch when Pak Joko arrived.",
+  "why": "Makan siang sedang berlangsung ketika Pak Joko tiba → were eating.",
+  "wrong": [
+   [
+    "We was eating lunch when Pak Joko arrived.",
+    "Subjek we memakai were, bukan was."
+   ],
+   [
+    "We are eating lunch when Pak Joko arrived.",
+    "Kejadiannya lampau (arrived), jadi pakai were, bukan are."
+   ],
+   [
+    "We were ateing lunch when Pak Joko arrived.",
+    "V-ing dibentuk dari kata dasar (eat → eating), bukan dari V2 ate."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi saya sedang mandi ketika bel pintu berbunyi.",
+  "prompt": "I was taking a shower when the doorbell ___ (ring).",
+  "hint": "kejadian singkat yang menyela",
+  "ans": "I was taking a shower when the doorbell rang.",
+  "why": "Bel berbunyi adalah kejadian singkat yang menyela kegiatan mandi → past simple: rang.",
+  "wrong": [
+   [
+    "I was taking a shower when the doorbell ring.",
+    "Kejadiannya lampau, jadi kata kerjanya harus V2 (rang), bukan V1."
+   ],
+   [
+    "I was taking a shower when the doorbell was ring.",
+    "Was + V1 tidak benar; kejadian yang menyela cukup V2: rang."
+   ],
+   [
+    "I was taking a shower when the doorbell ringed.",
+    "Ring tidak beraturan; V2-nya rang, bukan ringed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kemarin, ketika saya sedang berjalan pulang, hujan mulai turun.",
+  "prompt": "While I ___ (walk) home yesterday, it started to rain.",
+  "hint": "while + kegiatan berlangsung",
+  "ans": "While I was walking home yesterday, it started to rain.",
+  "why": "While diikuti kegiatan yang sedang berlangsung di masa lampau → was walking.",
+  "wrong": [
+   [
+    "While I am walking home yesterday, it started to rain.",
+    "Yesterday menunjukkan lampau, jadi pakai was, bukan am."
+   ],
+   [
+    "While I was walk home yesterday, it started to rain.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (walking)."
+   ],
+   [
+    "While I were walking home yesterday, it started to rain.",
+    "Subjek I memakai was, bukan were."
+   ]
+  ],
+  "alt": [
+   "While I walked home yesterday, it started to rain."
+  ],
+  "orders": [
+   "It started to rain while I was walking home yesterday."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Waktu itu saya tahu jawabannya, tetapi saya tidak mengatakan apa-apa.",
+  "prompt": "I ___ (know) the answer, but I did not say anything.",
+  "hint": "know = keadaan, bukan kegiatan",
+  "ans": "I knew the answer, but I did not say anything.",
+  "why": "Know adalah kata kerja keadaan, jadi tidak memakai -ing; lampau → knew.",
+  "wrong": [
+   [
+    "I was knowing the answer, but I did not say anything.",
+    "Know adalah kata kerja keadaan, jadi tidak dipakai dalam bentuk -ing."
+   ],
+   [
+    "I knowed the answer, but I did not say anything.",
+    "Know tidak beraturan; V2-nya knew, bukan knowed."
+   ],
+   [
+    "I was know the answer, but I did not say anything.",
+    "Was + V1 tidak benar; cukup V2: knew."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Anak-anak sedang mengerjakan PR mereka ketika saya sampai di rumah tadi malam.",
+  "prompt": "The children ___ (do) their homework when I got home last night.",
+  "hint": "sedang berlangsung, subjek jamak",
+  "ans": "The children were doing their homework when I got home last night.",
+  "why": "Mengerjakan PR sedang berlangsung ketika saya sampai; the children jamak → were doing.",
+  "wrong": [
+   [
+    "The children was doing their homework when I got home last night.",
+    "The children jamak, jadi pakai were, bukan was."
+   ],
+   [
+    "The children were do their homework when I got home last night.",
+    "Setelah were untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (doing)."
+   ],
+   [
+    "The children were did their homework when I got home last night.",
+    "Setelah were pakai V-ing (doing), bukan V2 did."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kemarin Sari sedang berjalan ke stasiun ketika dia terjatuh.",
+  "prompt": "Sari was walking to the station when she ___ (fall).",
+  "hint": "kejadian tiba-tiba, V2",
+  "ans": "Sari was walking to the station when she fell.",
+  "why": "Terjatuh adalah kejadian singkat yang menyela kegiatan berjalan → past simple: fell.",
+  "wrong": [
+   [
+    "Sari was walking to the station when she fall.",
+    "Kejadiannya lampau, jadi kata kerjanya harus V2 (fell), bukan V1."
+   ],
+   [
+    "Sari was walking to the station when she was fell.",
+    "Was tidak digabung dengan V2; kejadian singkat yang menyela cukup fell."
+   ],
+   [
+    "Sari was walking to the station when she falled.",
+    "Fall tidak beraturan; V2-nya fell, bukan falled."
+   ]
+  ],
+  "alt": [
+   "Sari was walking to the station when she fell down.",
+   "Sari was walking to the station when she fell over."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Pukul sembilan tadi malam, saya sedang belajar bahasa Inggris.",
+  "prompt": "At nine o'clock last night, I ___ (study) English.",
+  "hint": "titik waktu lampau, sedang",
+  "ans": "At nine o'clock last night, I was studying English.",
+  "why": "Pada titik waktu lampau (pukul sembilan tadi malam) kegiatannya sedang berlangsung → was studying.",
+  "wrong": [
+   [
+    "At nine o'clock last night, I am studying English.",
+    "Last night menunjukkan lampau, jadi pakai was, bukan am."
+   ],
+   [
+    "At nine o'clock last night, I was study English.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (studying)."
+   ],
+   [
+    "At nine o'clock last night, I were studying English.",
+    "Subjek I memakai was, bukan were."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I was studying English at nine o'clock last night."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ketika guru masuk tadi, semua orang berhenti berbicara.",
+  "prompt": "When the teacher came in, everyone ___ (stop) talking.",
+  "hint": "kejadian berurutan, V2",
+  "ans": "When the teacher came in, everyone stopped talking.",
+  "why": "Guru masuk, lalu semua berhenti berbicara: dua kejadian berurutan → past simple: stopped.",
+  "wrong": [
+   [
+    "When the teacher came in, everyone stop talking.",
+    "Kejadiannya lampau (came in), jadi kata kerjanya harus V2: stopped."
+   ],
+   [
+    "When the teacher came in, everyone was stop talking.",
+    "Was + V1 tidak benar; kejadian berurutan cukup V2: stopped."
+   ],
+   [
+    "When the teacher came in, everyone is stopping talking.",
+    "Kejadiannya lampau (came in), jadi tidak memakai present continuous; pakai stopped."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi ayah saya sedang membaca koran ketika saya bangun.",
+  "prompt": "My father ___ (read) the newspaper when I woke up.",
+  "hint": "sedang berlangsung waktu itu",
+  "ans": "My father was reading the newspaper when I woke up.",
+  "why": "Membaca koran sedang berlangsung ketika saya bangun → was reading.",
+  "wrong": [
+   [
+    "My father is reading the newspaper when I woke up.",
+    "Kejadiannya lampau (woke up), jadi pakai was, bukan is."
+   ],
+   [
+    "My father were reading the newspaper when I woke up.",
+    "My father tunggal, jadi pakai was, bukan were."
+   ],
+   [
+    "My father did reading the newspaper when I woke up.",
+    "Did tidak dipakai dengan V-ing; yang benar was reading."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kamu sedang apa ketika saya meneleponmu tadi pagi?",
+  "prompt": "What ___ (you / do) when I called you this morning?",
+  "hint": "tanya, sedang apa waktu itu",
+  "ans": "What were you doing when I called you this morning?",
+  "why": "Menanyakan kegiatan yang sedang berlangsung saat ditelepon → were you doing.",
+  "wrong": [
+   [
+    "What was you doing when I called you this morning?",
+    "Subjek you memakai were, bukan was."
+   ],
+   [
+    "What are you doing when I called you this morning?",
+    "Kejadiannya lampau (called), jadi pakai were, bukan are."
+   ],
+   [
+    "What did you doing when I called you this morning?",
+    "Did tidak dipakai dengan V-ing; yang benar were you doing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kami sedang menonton film ketika listrik padam tadi malam.",
+  "prompt": "We were watching a movie when the power ___ (go) out last night.",
+  "hint": "kejadian yang menyela, V2",
+  "ans": "We were watching a movie when the power went out last night.",
+  "why": "Listrik padam adalah kejadian singkat yang menyela kegiatan menonton → past simple: went out.",
+  "wrong": [
+   [
+    "We were watching a movie when the power go out last night.",
+    "Last night menunjukkan lampau, jadi kata kerjanya harus V2 (went), bukan V1."
+   ],
+   [
+    "We were watching a movie when the power is going out last night.",
+    "Last night menunjukkan lampau, jadi tidak memakai present continuous; pakai went."
+   ],
+   [
+    "We were watching a movie when the power did went out last night.",
+    "Kalimat positif tidak memakai did, dan setelah did tidak boleh V2; cukup went."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last night, we were watching a movie when the power went out."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Waktu saya masih mahasiswa, saya punya sepeda motor tua.",
+  "prompt": "When I was a student, I ___ (have) an old motorbike.",
+  "hint": "punya = keadaan, lampau",
+  "ans": "When I was a student, I had an old motorbike.",
+  "why": "Have dengan arti punya adalah kata kerja keadaan, jadi tidak memakai -ing; lampau → had.",
+  "wrong": [
+   [
+    "When I was a student, I was having an old motorbike.",
+    "Have dengan arti punya adalah kata kerja keadaan, jadi tidak dipakai dalam bentuk -ing."
+   ],
+   [
+    "When I was a student, I have an old motorbike.",
+    "Ini cerita masa lampau (when I was a student), jadi pakai V2: had."
+   ],
+   [
+    "When I was a student, I was have an old motorbike.",
+    "Was + V1 tidak benar; cukup V2: had."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ketika Dimas sedang tidur tadi malam, seseorang mencuri sepedanya.",
+  "prompt": "While Dimas ___ (sleep) last night, someone stole his bike.",
+  "hint": "while + kegiatan berlangsung",
+  "ans": "While Dimas was sleeping last night, someone stole his bike.",
+  "why": "Tidur sedang berlangsung ketika sepedanya dicuri → while + past continuous: was sleeping.",
+  "wrong": [
+   [
+    "While Dimas is sleeping last night, someone stole his bike.",
+    "Last night menunjukkan lampau, jadi pakai was, bukan is."
+   ],
+   [
+    "While Dimas was sleep last night, someone stole his bike.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (sleeping)."
+   ],
+   [
+    "While Dimas did sleeping last night, someone stole his bike.",
+    "Did tidak dipakai dengan V-ing; yang benar was sleeping."
+   ]
+  ],
+  "alt": [
+   "While Dimas slept last night, someone stole his bike."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Maaf, tadi saya sedang tidak mendengarkan. Bisa diulangi?",
+  "prompt": "Sorry, I ___ (not / listen). Can you say that again?",
+  "hint": "negatif, sedang (tadi)",
+  "ans": "Sorry, I was not listening. Can you say that again?",
+  "why": "Tadi, saat lawan bicara berbicara, kegiatan mendengarkan sedang tidak berlangsung → was not listening.",
+  "wrong": [
+   [
+    "Sorry, I were not listening. Can you say that again?",
+    "Subjek I memakai was, bukan were."
+   ],
+   [
+    "Sorry, I did not listening. Can you say that again?",
+    "Did not tidak dipakai dengan V-ing; yang benar was not listening."
+   ],
+   [
+    "Sorry, I was not listen. Can you say that again?",
+    "Setelah was not untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (listening)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi dia (lk) sedang berlari mengejar bus ketika dia menjatuhkan ponselnya.",
+  "prompt": "He was running for the bus when he ___ (drop) his phone.",
+  "hint": "kejadian singkat yang menyela",
+  "ans": "He was running for the bus when he dropped his phone.",
+  "why": "Menjatuhkan ponsel adalah kejadian singkat yang menyela kegiatan berlari → past simple: dropped.",
+  "wrong": [
+   [
+    "He was running for the bus when he drop his phone.",
+    "Kejadiannya lampau, jadi kata kerjanya harus V2 (dropped), bukan V1."
+   ],
+   [
+    "He was running for the bus when he was drop his phone.",
+    "Was + V1 tidak benar; kejadian yang menyela cukup V2: dropped."
+   ],
+   [
+    "He was running for the bus when he did dropping his phone.",
+    "Did tidak dipakai dengan V-ing; kejadian singkat yang menyela cukup dropped."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Pada jam segini kemarin, kami sedang terbang ke Bali.",
+  "prompt": "This time yesterday, we ___ (fly) to Bali.",
+  "hint": "jam segini kemarin, sedang",
+  "ans": "This time yesterday, we were flying to Bali.",
+  "why": "This time yesterday = titik waktu lampau saat kegiatan sedang berlangsung → were flying.",
+  "wrong": [
+   [
+    "This time yesterday, we was flying to Bali.",
+    "Subjek we memakai were, bukan was."
+   ],
+   [
+    "This time yesterday, we are flying to Bali.",
+    "Yesterday menunjukkan lampau, jadi pakai were, bukan are."
+   ],
+   [
+    "This time yesterday, we were flew to Bali.",
+    "Setelah were pakai V-ing (flying), bukan V2 flew."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We were flying to Bali this time yesterday."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi, ketika dia (pr) mendengar kabar itu, dia langsung menelepon ibunya.",
+  "prompt": "When she ___ (hear) the news, she called her mother.",
+  "hint": "kejadian berurutan, V2",
+  "ans": "When she heard the news, she called her mother.",
+  "why": "Mendengar kabar lalu menelepon adalah dua kejadian berurutan → keduanya past simple: heard.",
+  "wrong": [
+   [
+    "When she hear the news, she called her mother.",
+    "Kejadiannya lampau (called), jadi kata kerjanya harus V2: heard."
+   ],
+   [
+    "When she heared the news, she called her mother.",
+    "Hear tidak beraturan; V2-nya heard, bukan heared."
+   ],
+   [
+    "When she was hear the news, she called her mother.",
+    "Was + V1 tidak benar; kejadian berurutan cukup V2: heard."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ketika kami sedang menunggu kereta waktu itu, kami mengobrol tentang pekerjaan.",
+  "prompt": "While we ___ (wait) for the train, we talked about work.",
+  "hint": "while + kegiatan berlangsung",
+  "ans": "While we were waiting for the train, we talked about work.",
+  "why": "While diikuti kegiatan yang sedang berlangsung di masa lampau; subjek we → were waiting.",
+  "wrong": [
+   [
+    "While we was waiting for the train, we talked about work.",
+    "Subjek we memakai were, bukan was."
+   ],
+   [
+    "While we are waiting for the train, we talked about work.",
+    "Kejadiannya lampau (talked), jadi pakai were, bukan are."
+   ],
+   [
+    "While we were wait for the train, we talked about work.",
+    "Setelah were untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (waiting)."
+   ]
+  ],
+  "alt": [
+   "While we waited for the train, we talked about work."
+  ],
+  "orders": [
+   "We talked about work while we were waiting for the train."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Apakah kamu sedang tidur ketika saya mengetuk pintumu tadi?",
+  "prompt": "___ (you / sleep) when I knocked on your door?",
+  "hint": "tanya, sedang (lampau)",
+  "ans": "Were you sleeping when I knocked on your door?",
+  "why": "Menanyakan kegiatan yang sedang berlangsung saat pintu diketuk → Were you sleeping…?",
+  "wrong": [
+   [
+    "Was you sleeping when I knocked on your door?",
+    "Subjek you memakai were, bukan was."
+   ],
+   [
+    "Did you sleeping when I knocked on your door?",
+    "Did tidak dipakai dengan V-ing; yang benar Were you sleeping."
+   ],
+   [
+    "Are you sleeping when I knocked on your door?",
+    "Kejadiannya lampau (knocked), jadi pakai Were, bukan Are."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kemarin, ketika saya sedang membersihkan kamar, saya menemukan beberapa foto lama.",
+  "prompt": "While I was cleaning my room, I ___ (find) some old photos.",
+  "hint": "kejadian singkat, V2",
+  "ans": "While I was cleaning my room, I found some old photos.",
+  "why": "Menemukan foto adalah kejadian singkat di tengah kegiatan membersihkan kamar → past simple: found.",
+  "wrong": [
+   [
+    "While I was cleaning my room, I find some old photos.",
+    "Kejadiannya lampau, jadi kata kerjanya harus V2 (found), bukan V1."
+   ],
+   [
+    "While I was cleaning my room, I was find some old photos.",
+    "Was + V1 tidak benar; kejadian singkat cukup V2: found."
+   ],
+   [
+    "While I was cleaning my room, I finded some old photos.",
+    "Find tidak beraturan; V2-nya found, bukan finded."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Kemarin pukul dua belas siang, Bu Sari masih berbicara dengan seorang klien.",
+  "prompt": "At noon yesterday, Bu Sari ___ (still / talk) to a client.",
+  "hint": "titik waktu lampau, masih",
+  "ans": "At noon yesterday, Bu Sari was still talking to a client.",
+  "why": "Pada pukul dua belas kemarin kegiatannya masih berlangsung → was still talking.",
+  "wrong": [
+   [
+    "At noon yesterday, Bu Sari is still talking to a client.",
+    "Yesterday menunjukkan lampau, jadi pakai was, bukan is."
+   ],
+   [
+    "At noon yesterday, Bu Sari were still talking to a client.",
+    "Bu Sari tunggal, jadi pakai was, bukan were."
+   ],
+   [
+    "At noon yesterday, Bu Sari was still talk to a client.",
+    "Setelah was untuk kegiatan yang masih berlangsung, kata kerjanya harus V-ing (talking)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi kami tidak mengerti petunjuknya, jadi kami bertanya kepada Bu Rina.",
+  "prompt": "We ___ (not / understand) the instructions, so we asked Bu Rina.",
+  "hint": "understand = keadaan, negatif",
+  "ans": "We did not understand the instructions, so we asked Bu Rina.",
+  "why": "Understand adalah kata kerja keadaan, jadi tidak memakai -ing; negatif lampau → did not understand.",
+  "wrong": [
+   [
+    "We were not understanding the instructions, so we asked Bu Rina.",
+    "Understand adalah kata kerja keadaan, jadi tidak dipakai dalam bentuk -ing."
+   ],
+   [
+    "We did not understood the instructions, so we asked Bu Rina.",
+    "Setelah did not kata kerjanya bentuk dasar: understand."
+   ],
+   [
+    "We was not understand the instructions, so we asked Bu Rina.",
+    "Negatif past simple memakai did not + V1, bukan was not + V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ponsel saya berdering ketika saya sedang berbicara dengan seorang pelanggan tadi.",
+  "prompt": "My phone rang while I ___ (talk) to a customer.",
+  "hint": "while + kegiatan berlangsung",
+  "ans": "My phone rang while I was talking to a customer.",
+  "why": "Berbicara dengan pelanggan sedang berlangsung ketika ponsel berdering → was talking.",
+  "wrong": [
+   [
+    "My phone rang while I am talking to a customer.",
+    "Kejadiannya lampau (rang), jadi pakai was, bukan am."
+   ],
+   [
+    "My phone rang while I was talk to a customer.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (talking)."
+   ],
+   [
+    "My phone rang while I did talking to a customer.",
+    "Did tidak dipakai dengan V-ing; yang benar was talking."
+   ]
+  ],
+  "alt": [
+   "My phone rang while I talked to a customer."
+  ],
+  "orders": [
+   "While I was talking to a customer, my phone rang."
+  ]
+ },
+ {
+  "set": "tense5",
+  "promptId": "Ketika hujan berhenti kemarin, kami melanjutkan perjalanan kami.",
+  "prompt": "When the rain stopped, we ___ (continue) our trip.",
+  "hint": "dua kejadian berurutan",
+  "ans": "When the rain stopped, we continued our trip.",
+  "why": "Hujan berhenti, lalu perjalanan dilanjutkan: dua kejadian berurutan → past simple: continued.",
+  "wrong": [
+   [
+    "When the rain stopped, we continue our trip.",
+    "Kejadiannya lampau (stopped), jadi kata kerjanya harus V2: continued."
+   ],
+   [
+    "When the rain stopped, we were continue our trip.",
+    "Were + V1 tidak benar; kejadian berurutan cukup V2: continued."
+   ],
+   [
+    "When the rain stopped, we did continuing our trip.",
+    "Did tidak dipakai dengan V-ing; kejadian berurutan cukup V2: continued."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Mereka sedang tidak memakai helm ketika polisi menghentikan mereka waktu itu.",
+  "prompt": "They ___ (not / wear) helmets when the police stopped them.",
+  "hint": "negatif, sedang (lampau)",
+  "ans": "They were not wearing helmets when the police stopped them.",
+  "why": "Keadaan yang sedang berlangsung saat polisi menghentikan mereka → were not wearing.",
+  "wrong": [
+   [
+    "They was not wearing helmets when the police stopped them.",
+    "Subjek they memakai were, bukan was."
+   ],
+   [
+    "They did not wearing helmets when the police stopped them.",
+    "Did not tidak dipakai dengan V-ing; yang benar were not wearing."
+   ],
+   [
+    "They were not wear helmets when the police stopped them.",
+    "Setelah were not untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (wearing)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Putri butuh taksi karena waktu itu sedang hujan deras.",
+  "prompt": "Putri ___ (need) a taxi because it was raining heavily.",
+  "hint": "need = keadaan, bukan kegiatan",
+  "ans": "Putri needed a taxi because it was raining heavily.",
+  "why": "Need adalah kata kerja keadaan, jadi tidak memakai -ing; lampau → needed.",
+  "wrong": [
+   [
+    "Putri was needing a taxi because it was raining heavily.",
+    "Need adalah kata kerja keadaan, jadi tidak dipakai dalam bentuk -ing."
+   ],
+   [
+    "Putri need a taxi because it was raining heavily.",
+    "Kejadiannya lampau (was raining), jadi kata kerjanya harus V2: needed."
+   ],
+   [
+    "Putri was need a taxi because it was raining heavily.",
+    "Was + V1 tidak benar; cukup V2: needed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Tadi saya sedang menyetir ke kantor ketika atasan saya menelepon.",
+  "prompt": "I ___ (drive) to work when my boss called.",
+  "hint": "sedang berlangsung, lalu disela",
+  "ans": "I was driving to work when my boss called.",
+  "why": "Menyetir sedang berlangsung ketika atasan menelepon → was driving.",
+  "wrong": [
+   [
+    "I am driving to work when my boss called.",
+    "Kejadiannya lampau (called), jadi pakai was, bukan am."
+   ],
+   [
+    "I was drive to work when my boss called.",
+    "Setelah was untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (driving)."
+   ],
+   [
+    "I was drove to work when my boss called.",
+    "Setelah was pakai V-ing (driving), bukan V2 drove."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "tense5",
+  "promptId": "Apakah sedang hujan ketika kamu berangkat dari rumah tadi pagi?",
+  "prompt": "___ (it / rain) when you left home this morning?",
+  "hint": "tanya, sedang (lampau)",
+  "ans": "Was it raining when you left home this morning?",
+  "why": "Menanyakan keadaan yang sedang berlangsung saat berangkat; subjek it → Was it raining…?",
+  "wrong": [
+   [
+    "Is it raining when you left home this morning?",
+    "Kejadiannya lampau (left), jadi pakai Was, bukan Is."
+   ],
+   [
+    "Did it raining when you left home this morning?",
+    "Did tidak dipakai dengan V-ing; yang benar Was it raining."
+   ],
+   [
+    "Were it raining when you left home this morning?",
+    "Subjek it memakai was, bukan were."
+   ]
+  ],
+  "alt": []
  }
 ]

@@ -435,6 +435,13 @@ export const TOPIK_HALAMAN: Record<string, string> = {
   bedo: "bedo",
   tense: "tense",
   thit: "thit",
+  pron: "pron",
+  art: "art",
+  modal: "modal",
+  comp: "comp",
+  pasif: "pasif",
+  ving: "ving",
+  cond: "cond",
   conj: "conj",
   r: "ask",
 };

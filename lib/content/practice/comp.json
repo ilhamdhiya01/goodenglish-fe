@@ -1,0 +1,2894 @@
+[
+ {
+  "set": "comp1",
+  "promptId": "Bus lebih murah daripada kereta.",
+  "prompt": "The bus is ___ (cheap) than the train.",
+  "hint": "cheap: satu suku kata",
+  "ans": "The bus is cheaper than the train.",
+  "why": "Cheap hanya satu suku kata, jadi bentuk \"lebih\"-nya cukup ditambah -er: cheaper.",
+  "wrong": [
+   [
+    "The bus is more cheap than the train.",
+    "Cheap kata pendek, jadi cukup cheaper; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "The bus is more cheaper than the train.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup cheaper."
+   ],
+   [
+    "The bus is cheap than the train.",
+    "Sebelum than perlu bentuk perbandingan (cheaper), bukan bentuk dasar cheap."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Dimas lebih tinggi daripada ayahnya.",
+  "prompt": "Dimas is ___ (tall) than his father.",
+  "hint": "tall: satu suku kata",
+  "ans": "Dimas is taller than his father.",
+  "why": "Tall hanya satu suku kata, jadi tambah -er: taller than.",
+  "wrong": [
+   [
+    "Dimas is more tall than his father.",
+    "Tall kata pendek, jadi cukup taller; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Dimas is tallest than his father.",
+    "Tallest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai taller."
+   ],
+   [
+    "Dimas is more taller than his father.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup taller."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Kamar saya lebih kecil daripada kamar adik laki-laki saya.",
+  "prompt": "My room is ___ (small) than my brother's room.",
+  "hint": "small: satu suku kata",
+  "ans": "My room is smaller than my brother's room.",
+  "why": "Small hanya satu suku kata, jadi tambah -er: smaller than.",
+  "wrong": [
+   [
+    "My room is more small than my brother's room.",
+    "Small kata pendek, jadi cukup smaller; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "My room is small than my brother's room.",
+    "Sebelum than perlu bentuk perbandingan (smaller), bukan bentuk dasar small."
+   ],
+   [
+    "My room is smallest than my brother's room.",
+    "Smallest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai smaller."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Di Jakarta, mobil tidak lebih cepat daripada motor.",
+  "prompt": "In Jakarta, a car is not ___ (fast) than a motorcycle.",
+  "hint": "fast: satu suku kata",
+  "ans": "In Jakarta, a car is not faster than a motorcycle.",
+  "why": "Fast hanya satu suku kata, jadi tambah -er: faster than.",
+  "wrong": [
+   [
+    "In Jakarta, a car is not more fast than a motorcycle.",
+    "Fast kata pendek, jadi cukup faster; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "In Jakarta, a car is not more faster than a motorcycle.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup faster."
+   ],
+   [
+    "In Jakarta, a car is not fastest than a motorcycle.",
+    "Fastest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai faster."
+   ]
+  ],
+  "alt": [
+   "In Jakarta, a car is not quicker than a motorcycle."
+  ],
+  "orders": [
+   "A car is not faster than a motorcycle in Jakarta."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Bandung lebih dingin daripada Jakarta pada malam hari.",
+  "prompt": "Bandung is ___ (cold) than Jakarta at night.",
+  "hint": "cold: satu suku kata",
+  "ans": "Bandung is colder than Jakarta at night.",
+  "why": "Cold hanya satu suku kata, jadi tambah -er: colder than.",
+  "wrong": [
+   [
+    "Bandung is more cold than Jakarta at night.",
+    "Cold kata pendek, jadi cukup colder; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Bandung is coldder than Jakarta at night.",
+    "Ejaannya salah: cold berakhir dengan dua konsonan (l-d), jadi d tidak digandakan → colder."
+   ],
+   [
+    "Bandung is cold than Jakarta at night.",
+    "Sebelum than perlu bentuk perbandingan (colder), bukan bentuk dasar cold."
+   ]
+  ],
+  "alt": [
+   "Bandung is cooler than Jakarta at night."
+  ],
+  "orders": [
+   "At night, Bandung is colder than Jakarta."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Apakah Rina lebih tua daripada kamu?",
+  "prompt": "Is Rina ___ (old) than you?",
+  "hint": "old: satu suku kata",
+  "ans": "Is Rina older than you?",
+  "why": "Old hanya satu suku kata, jadi tambah -er: older than.",
+  "wrong": [
+   [
+    "Is Rina more old than you?",
+    "Old kata pendek, jadi cukup older; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Is Rina elder than you?",
+    "Elder tidak bisa diikuti than; untuk \"lebih tua daripada\" pakai older than."
+   ],
+   [
+    "Is Rina more older than you?",
+    "More dan -er tidak boleh dipakai bersamaan; cukup older."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Jembatan ini lebih panjang daripada jembatan yang lama.",
+  "prompt": "This bridge is ___ (long) than the old one.",
+  "hint": "long: satu suku kata",
+  "ans": "This bridge is longer than the old one.",
+  "why": "Long hanya satu suku kata, jadi tambah -er: longer than.",
+  "wrong": [
+   [
+    "This bridge is more long than the old one.",
+    "Long kata pendek, jadi cukup longer; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "This bridge is longger than the old one.",
+    "Ejaannya salah: long berakhir dengan dua konsonan (n-g), jadi g tidak digandakan → longer."
+   ],
+   [
+    "This bridge is long than the old one.",
+    "Sebelum than perlu bentuk perbandingan (longer), bukan bentuk dasar long."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Latihan ini lebih mudah daripada latihan sebelumnya.",
+  "prompt": "This exercise is ___ (easy) than the last one.",
+  "hint": "easy: berakhiran -y",
+  "ans": "This exercise is easier than the last one.",
+  "why": "Kata sifat berakhiran konsonan + y: y menjadi i lalu tambah -er → easier.",
+  "wrong": [
+   [
+    "This exercise is easyer than the last one.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → easier, bukan easyer."
+   ],
+   [
+    "This exercise is more easier than the last one.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup easier."
+   ],
+   [
+    "This exercise is easy than the last one.",
+    "Sebelum than perlu bentuk perbandingan (easier), bukan bentuk dasar easy."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Di kantor kami, hari Senin lebih sibuk daripada hari Jumat.",
+  "prompt": "Mondays are ___ (busy) than Fridays at our office.",
+  "hint": "busy: berakhiran -y",
+  "ans": "Mondays are busier than Fridays at our office.",
+  "why": "Busy berakhiran konsonan + y: y menjadi i lalu tambah -er → busier.",
+  "wrong": [
+   [
+    "Mondays are busyer than Fridays at our office.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → busier, bukan busyer."
+   ],
+   [
+    "Mondays are more busier than Fridays at our office.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup busier."
+   ],
+   [
+    "Mondays are busiest than Fridays at our office.",
+    "Busiest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai busier."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At our office, Mondays are busier than Fridays."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Kopermu lebih berat daripada koper saya.",
+  "prompt": "Your suitcase is ___ (heavy) than mine.",
+  "hint": "heavy: berakhiran -y",
+  "ans": "Your suitcase is heavier than mine.",
+  "why": "Heavy berakhiran konsonan + y: y menjadi i lalu tambah -er → heavier.",
+  "wrong": [
+   [
+    "Your suitcase is heavyer than mine.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → heavier, bukan heavyer."
+   ],
+   [
+    "Your suitcase is more heavier than mine.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup heavier."
+   ],
+   [
+    "Your suitcase is heavy than mine.",
+    "Sebelum than perlu bentuk perbandingan (heavier), bukan bentuk dasar heavy."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Dia (pr) terlihat lebih bahagia daripada sebelumnya.",
+  "prompt": "She looks ___ (happy) than before.",
+  "hint": "happy: berakhiran -y",
+  "ans": "She looks happier than before.",
+  "why": "Happy berakhiran konsonan + y: y menjadi i lalu tambah -er → happier.",
+  "wrong": [
+   [
+    "She looks happyer than before.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → happier, bukan happyer."
+   ],
+   [
+    "She looks more happier than before.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup happier."
+   ],
+   [
+    "She looks happiest than before.",
+    "Happiest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai happier."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Sambal ini lebih pedas daripada sambal ibu saya.",
+  "prompt": "This sambal is ___ (spicy) than my mother's.",
+  "hint": "spicy: berakhiran -y",
+  "ans": "This sambal is spicier than my mother's.",
+  "why": "Spicy berakhiran konsonan + y: y menjadi i lalu tambah -er → spicier.",
+  "wrong": [
+   [
+    "This sambal is spicyer than my mother's.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → spicier, bukan spicyer."
+   ],
+   [
+    "This sambal is more spicier than my mother's.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup spicier."
+   ],
+   [
+    "This sambal is spicy than my mother's.",
+    "Sebelum than perlu bentuk perbandingan (spicier), bukan bentuk dasar spicy."
+   ]
+  ],
+  "alt": [
+   "This sambal is hotter than my mother's."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Hari ini kereta tiba lebih awal daripada biasanya.",
+  "prompt": "Today the train arrived ___ (early) than usual.",
+  "hint": "early: berakhiran -y",
+  "ans": "Today the train arrived earlier than usual.",
+  "why": "Early berakhiran konsonan + y: y menjadi i lalu tambah -er → earlier.",
+  "wrong": [
+   [
+    "Today the train arrived earlyer than usual.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -er → earlier, bukan earlyer."
+   ],
+   [
+    "Today the train arrived more earlier than usual.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup earlier."
+   ],
+   [
+    "Today the train arrived early than usual.",
+    "Sebelum than perlu bentuk perbandingan (earlier), bukan bentuk dasar early."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The train arrived earlier than usual today."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Surabaya lebih besar daripada Malang.",
+  "prompt": "Surabaya is ___ (big) than Malang.",
+  "hint": "big: konsonan-vokal-konsonan",
+  "ans": "Surabaya is bigger than Malang.",
+  "why": "Big berpola konsonan-vokal-konsonan, jadi g digandakan sebelum -er: bigger.",
+  "wrong": [
+   [
+    "Surabaya is biger than Malang.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -er → bigger, bukan biger."
+   ],
+   [
+    "Surabaya is more big than Malang.",
+    "Big kata pendek, jadi cukup bigger; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Surabaya is more bigger than Malang.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup bigger."
+   ]
+  ],
+  "alt": [
+   "Surabaya is larger than Malang."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Hari ini lebih panas daripada kemarin.",
+  "prompt": "Today is ___ (hot) than yesterday.",
+  "hint": "hot: konsonan-vokal-konsonan",
+  "ans": "Today is hotter than yesterday.",
+  "why": "Hot berpola konsonan-vokal-konsonan, jadi t digandakan sebelum -er: hotter.",
+  "wrong": [
+   [
+    "Today is hoter than yesterday.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -er → hotter, bukan hoter."
+   ],
+   [
+    "Today is more hot than yesterday.",
+    "Hot kata pendek, jadi cukup hotter; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Today is hottest than yesterday.",
+    "Hottest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai hotter."
+   ]
+  ],
+  "alt": [
+   "Today is warmer than yesterday."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Laptop baru saya lebih tipis daripada yang lama.",
+  "prompt": "My new laptop is ___ (thin) than my old one.",
+  "hint": "thin: konsonan-vokal-konsonan",
+  "ans": "My new laptop is thinner than my old one.",
+  "why": "Thin berakhir dengan vokal + satu konsonan, jadi n digandakan sebelum -er: thinner.",
+  "wrong": [
+   [
+    "My new laptop is thiner than my old one.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -er → thinner, bukan thiner."
+   ],
+   [
+    "My new laptop is more thin than my old one.",
+    "Thin kata pendek, jadi cukup thinner; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "My new laptop is thin than my old one.",
+    "Sebelum than perlu bentuk perbandingan (thinner), bukan bentuk dasar thin."
+   ]
+  ],
+  "alt": [
+   "My new laptop is slimmer than my old one."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Kucing kami lebih gemuk daripada kucing tetangga kami.",
+  "prompt": "Our cat is ___ (fat) than our neighbor's cat.",
+  "hint": "fat: konsonan-vokal-konsonan",
+  "ans": "Our cat is fatter than our neighbor's cat.",
+  "why": "Fat berpola konsonan-vokal-konsonan, jadi t digandakan sebelum -er: fatter.",
+  "wrong": [
+   [
+    "Our cat is fater than our neighbor's cat.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -er → fatter, bukan fater."
+   ],
+   [
+    "Our cat is more fat than our neighbor's cat.",
+    "Fat kata pendek, jadi cukup fatter; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Our cat is more fatter than our neighbor's cat.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup fatter."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Hotel ini lebih mahal daripada hotel yang satunya.",
+  "prompt": "This hotel is ___ (expensive) than the other one.",
+  "hint": "expensive: kata panjang",
+  "ans": "This hotel is more expensive than the other one.",
+  "why": "Expensive punya tiga suku kata, jadi bentuk \"lebih\"-nya memakai more: more expensive.",
+  "wrong": [
+   [
+    "This hotel is expensiver than the other one.",
+    "Expensive kata panjang, jadi tidak bisa diberi -er; pakai more expensive."
+   ],
+   [
+    "This hotel is more expensiver than the other one.",
+    "Sudah ada more, jadi kata sifatnya tetap bentuk dasar: more expensive, tanpa -er."
+   ],
+   [
+    "This hotel is expensive than the other one.",
+    "Sebelum than perlu bentuk perbandingan (more expensive), bukan bentuk dasar expensive."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Sofa itu lebih nyaman daripada kursi itu.",
+  "prompt": "The sofa is ___ (comfortable) than the chair.",
+  "hint": "comfortable: kata panjang",
+  "ans": "The sofa is more comfortable than the chair.",
+  "why": "Comfortable kata panjang, jadi bentuk \"lebih\"-nya memakai more: more comfortable.",
+  "wrong": [
+   [
+    "The sofa is comfortabler than the chair.",
+    "Comfortable kata panjang, jadi tidak bisa diberi -er; pakai more comfortable."
+   ],
+   [
+    "The sofa is most comfortable than the chair.",
+    "Most comfortable berarti \"paling\"; untuk membandingkan dua hal dengan than pakai more comfortable."
+   ],
+   [
+    "The sofa is comfortable than the chair.",
+    "Sebelum than perlu bentuk perbandingan (more comfortable), bukan bentuk dasar comfortable."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Bukunya lebih menarik daripada filmnya.",
+  "prompt": "The book is ___ (interesting) than the movie.",
+  "hint": "interesting: kata panjang",
+  "ans": "The book is more interesting than the movie.",
+  "why": "Interesting kata panjang, jadi bentuk \"lebih\"-nya memakai more: more interesting.",
+  "wrong": [
+   [
+    "The book is interestinger than the movie.",
+    "Interesting kata panjang, jadi tidak bisa diberi -er; pakai more interesting."
+   ],
+   [
+    "The book is more interested than the movie.",
+    "Interested berarti \"tertarik\" (perasaan orang); buku yang \"menarik\" adalah interesting."
+   ],
+   [
+    "The book is most interesting than the movie.",
+    "Most interesting berarti \"paling\"; untuk membandingkan dua hal dengan than pakai more interesting."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Bagi saya, matematika lebih sulit daripada bahasa Inggris.",
+  "prompt": "For me, math is ___ (difficult) than English.",
+  "hint": "difficult: kata panjang",
+  "ans": "For me, math is more difficult than English.",
+  "why": "Difficult punya tiga suku kata, jadi bentuk \"lebih\"-nya memakai more: more difficult.",
+  "wrong": [
+   [
+    "For me, math is difficulter than English.",
+    "Difficult kata panjang, jadi tidak bisa diberi -er; pakai more difficult."
+   ],
+   [
+    "For me, math is more difficulter than English.",
+    "Sudah ada more, jadi kata sifatnya tetap bentuk dasar: more difficult, tanpa -er."
+   ],
+   [
+    "For me, math is difficult than English.",
+    "Sebelum than perlu bentuk perbandingan (more difficult), bukan bentuk dasar difficult."
+   ]
+  ],
+  "alt": [
+   "For me, math is harder than English."
+  ],
+  "orders": [
+   "Math is more difficult than English for me."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Uang tidak lebih penting daripada kesehatan.",
+  "prompt": "Money is not ___ (important) than health.",
+  "hint": "important: kata panjang",
+  "ans": "Money is not more important than health.",
+  "why": "Important punya tiga suku kata, jadi bentuk \"lebih\"-nya memakai more: more important.",
+  "wrong": [
+   [
+    "Money is not importanter than health.",
+    "Important kata panjang, jadi tidak bisa diberi -er; pakai more important."
+   ],
+   [
+    "Money is not most important than health.",
+    "Most important berarti \"paling\"; untuk membandingkan dua hal dengan than pakai more important."
+   ],
+   [
+    "Money is not important than health.",
+    "Sebelum than perlu bentuk perbandingan (more important), bukan bentuk dasar important."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Bali lebih populer daripada Lombok di kalangan turis.",
+  "prompt": "Bali is ___ (popular) than Lombok among tourists.",
+  "hint": "popular: kata panjang",
+  "ans": "Bali is more popular than Lombok among tourists.",
+  "why": "Popular punya tiga suku kata, jadi bentuk \"lebih\"-nya memakai more: more popular.",
+  "wrong": [
+   [
+    "Bali is popularer than Lombok among tourists.",
+    "Popular kata panjang, jadi tidak bisa diberi -er; pakai more popular."
+   ],
+   [
+    "Bali is more populer than Lombok among tourists.",
+    "Populer adalah ejaan bahasa Indonesia; dalam bahasa Inggris ejaannya popular."
+   ],
+   [
+    "Bali is popular than Lombok among tourists.",
+    "Sebelum than perlu bentuk perbandingan (more popular), bukan bentuk dasar popular."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Apakah jalan baru itu lebih berbahaya daripada jalan yang lama?",
+  "prompt": "Is the new road ___ (dangerous) than the old one?",
+  "hint": "dangerous: kata panjang",
+  "ans": "Is the new road more dangerous than the old one?",
+  "why": "Dangerous punya tiga suku kata, jadi bentuk \"lebih\"-nya memakai more: more dangerous.",
+  "wrong": [
+   [
+    "Is the new road dangerouser than the old one?",
+    "Dangerous kata panjang, jadi tidak bisa diberi -er; pakai more dangerous."
+   ],
+   [
+    "Is the new road more danger than the old one?",
+    "Danger adalah kata benda (bahaya); yang dibandingkan harus kata sifat: more dangerous."
+   ],
+   [
+    "Is the new road most dangerous than the old one?",
+    "Most dangerous berarti \"paling\"; untuk membandingkan dua hal dengan than pakai more dangerous."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Pak Joko lebih muda daripada ayah saya.",
+  "prompt": "Pak Joko is younger ___ (than / from / then) my father.",
+  "hint": "kata pembanding setelah -er",
+  "ans": "Pak Joko is younger than my father.",
+  "why": "Setelah bentuk perbandingan (younger), \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "Pak Joko is younger from my father.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "Pak Joko is younger then my father.",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ],
+   [
+    "Pak Joko is younger that my father.",
+    "That berarti \"itu/bahwa\"; setelah bentuk perbandingan pakai than."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Di sini teh lebih murah daripada kopi.",
+  "prompt": "Tea is cheaper ___ (than / from / then) coffee here.",
+  "hint": "kata pembanding setelah -er",
+  "ans": "Tea is cheaper than coffee here.",
+  "why": "Setelah bentuk perbandingan (cheaper), \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "Tea is cheaper from coffee here.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "Tea is cheaper then coffee here.",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ],
+   [
+    "Tea is cheaper of coffee here.",
+    "Of tidak dipakai setelah bentuk -er/more; kata pembandingnya than."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Here, tea is cheaper than coffee."
+  ]
+ },
+ {
+  "set": "comp1",
+  "promptId": "Minggu ini lebih sibuk daripada minggu lalu.",
+  "prompt": "This week is busier ___ (than / from / as) last week.",
+  "hint": "kata pembanding setelah -er",
+  "ans": "This week is busier than last week.",
+  "why": "Setelah bentuk perbandingan (busier), \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "This week is busier from last week.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "This week is busier as last week.",
+    "As dipakai dalam pola as … as; setelah bentuk -er/more kata pembandingnya than."
+   ],
+   [
+    "This week is busier that last week.",
+    "That berarti \"itu/bahwa\"; setelah bentuk perbandingan pakai than."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Naik pesawat lebih mahal daripada naik kereta.",
+  "prompt": "Flying is more expensive ___ (than / from / then) taking the train.",
+  "hint": "kata pembanding setelah more …",
+  "ans": "Flying is more expensive than taking the train.",
+  "why": "Setelah more expensive, \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "Flying is more expensive from taking the train.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "Flying is more expensive then taking the train.",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ],
+   [
+    "Flying is more expensive of taking the train.",
+    "Of tidak dipakai setelah bentuk -er/more; kata pembandingnya than."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Apakah rumah Sari lebih besar daripada rumahmu?",
+  "prompt": "Is Sari's house bigger ___ (than / from / that) yours?",
+  "hint": "kata pembanding setelah -er",
+  "ans": "Is Sari's house bigger than yours?",
+  "why": "Setelah bentuk perbandingan (bigger), \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "Is Sari's house bigger from yours?",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "Is Sari's house bigger that yours?",
+    "That berarti \"itu/bahwa\"; setelah bentuk perbandingan pakai than."
+   ],
+   [
+    "Is Sari's house bigger then yours?",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp1",
+  "promptId": "Pekerjaan baru saya lebih menarik daripada yang lama.",
+  "prompt": "My new job is more interesting ___ (than / from / then) my old one.",
+  "hint": "kata pembanding setelah more …",
+  "ans": "My new job is more interesting than my old one.",
+  "why": "Setelah more interesting, \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "My new job is more interesting from my old one.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "My new job is more interesting then my old one.",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ],
+   [
+    "My new job is more interesting as my old one.",
+    "As dipakai dalam pola as … as; setelah bentuk -er/more kata pembandingnya than."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini ponsel paling murah di toko itu.",
+  "prompt": "This is the ___ (cheap) phone in the shop.",
+  "hint": "cheap: paling, satu suku kata",
+  "ans": "This is the cheapest phone in the shop.",
+  "why": "Cheap satu suku kata, jadi bentuk \"paling\"-nya the + -est: the cheapest.",
+  "wrong": [
+   [
+    "This is the most cheap phone in the shop.",
+    "Cheap kata pendek, jadi pakai -est (cheapest), bukan most."
+   ],
+   [
+    "This is the most cheapest phone in the shop.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup cheapest."
+   ],
+   [
+    "This is the cheaper phone in the shop.",
+    "Cheaper berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai cheapest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Andi adalah siswa paling tinggi di kelas saya.",
+  "prompt": "Andi is ___ (tall) student in my class.",
+  "hint": "tall: paling, jangan lupa the",
+  "ans": "Andi is the tallest student in my class.",
+  "why": "Bentuk \"paling\" untuk kata pendek: the + -est → the tallest.",
+  "wrong": [
+   [
+    "Andi is tallest student in my class.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the tallest student."
+   ],
+   [
+    "Andi is the most tall student in my class.",
+    "Tall kata pendek, jadi pakai -est (the tallest), bukan most."
+   ],
+   [
+    "Andi is the taller student in my class.",
+    "Taller berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the tallest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Nenek saya adalah orang paling tua di keluarga kami.",
+  "prompt": "My grandmother is the ___ (old) person in our family.",
+  "hint": "old: paling, satu suku kata",
+  "ans": "My grandmother is the oldest person in our family.",
+  "why": "Old satu suku kata, jadi bentuk \"paling\"-nya the oldest.",
+  "wrong": [
+   [
+    "My grandmother is the most old person in our family.",
+    "Old kata pendek, jadi pakai -est (oldest), bukan most."
+   ],
+   [
+    "My grandmother is the older person in our family.",
+    "Older berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai oldest."
+   ],
+   [
+    "My grandmother is the most oldest person in our family.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup oldest."
+   ]
+  ],
+  "alt": [
+   "My grandmother is the eldest person in our family."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Putri adalah orang paling muda di tim kami.",
+  "prompt": "Putri is ___ (young) person on our team.",
+  "hint": "young: paling, jangan lupa the",
+  "ans": "Putri is the youngest person on our team.",
+  "why": "Bentuk \"paling\" untuk kata pendek: the + -est → the youngest.",
+  "wrong": [
+   [
+    "Putri is youngest person on our team.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the youngest person."
+   ],
+   [
+    "Putri is the most young person on our team.",
+    "Young kata pendek, jadi pakai -est (the youngest), bukan most."
+   ],
+   [
+    "Putri is the younger person on our team.",
+    "Younger berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the youngest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Sungai Kapuas adalah sungai terpanjang di Indonesia.",
+  "prompt": "The Kapuas is the ___ (long) river in Indonesia.",
+  "hint": "long: ter-, satu suku kata",
+  "ans": "The Kapuas is the longest river in Indonesia.",
+  "why": "Long satu suku kata, jadi bentuk \"ter-/paling\"-nya the longest.",
+  "wrong": [
+   [
+    "The Kapuas is the most long river in Indonesia.",
+    "Long kata pendek, jadi pakai -est (longest), bukan most."
+   ],
+   [
+    "The Kapuas is the longer river in Indonesia.",
+    "Longer berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai longest."
+   ],
+   [
+    "The Kapuas is the longgest river in Indonesia.",
+    "Ejaannya salah: long berakhir dengan dua konsonan (n-g), jadi g tidak digandakan → longest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Februari adalah bulan terpendek dalam setahun.",
+  "prompt": "February is ___ (short) month of the year.",
+  "hint": "short: ter-, jangan lupa the",
+  "ans": "February is the shortest month of the year.",
+  "why": "Bentuk \"ter-/paling\" untuk kata pendek: the + -est → the shortest.",
+  "wrong": [
+   [
+    "February is shortest month of the year.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the shortest month."
+   ],
+   [
+    "February is the most short month of the year.",
+    "Short kata pendek, jadi pakai -est (the shortest), bukan most."
+   ],
+   [
+    "February is the shorter month of the year.",
+    "Shorter berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the shortest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Mana jalan paling cepat ke bandara?",
+  "prompt": "Which is the ___ (fast) way to the airport?",
+  "hint": "fast: paling, satu suku kata",
+  "ans": "Which is the fastest way to the airport?",
+  "why": "Fast satu suku kata, jadi bentuk \"paling\"-nya the fastest.",
+  "wrong": [
+   [
+    "Which is the most fast way to the airport?",
+    "Fast kata pendek, jadi pakai -est (fastest), bukan most."
+   ],
+   [
+    "Which is the most fastest way to the airport?",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup fastest."
+   ],
+   [
+    "Which is the more fast way to the airport?",
+    "More berarti \"lebih\" dan tidak dipakai dengan kata pendek; untuk \"paling cepat\" pakai fastest."
+   ]
+  ],
+  "alt": [
+   "Which is the quickest way to the airport?"
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini yang paling kecil dari ketiga kamar itu.",
+  "prompt": "This is ___ (small) of the three rooms.",
+  "hint": "small: paling, jangan lupa the",
+  "ans": "This is the smallest of the three rooms.",
+  "why": "Paling kecil dari tiga: the + -est → the smallest of the three rooms.",
+  "wrong": [
+   [
+    "This is smallest of the three rooms.",
+    "Bentuk \"paling\" yang berdiri sebagai \"yang paling …\" wajib diawali the: the smallest of the three."
+   ],
+   [
+    "This is the most small of the three rooms.",
+    "Small kata pendek, jadi pakai -est (the smallest), bukan most."
+   ],
+   [
+    "This is the smaller of the three rooms.",
+    "The smaller hanya untuk memilih dari dua; di sini ada tiga kamar, jadi the smallest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Puncak Jaya adalah gunung tertinggi di Indonesia.",
+  "prompt": "Puncak Jaya is the ___ (high) mountain in Indonesia.",
+  "hint": "high: ter-, satu suku kata",
+  "ans": "Puncak Jaya is the highest mountain in Indonesia.",
+  "why": "High satu suku kata, jadi bentuk \"ter-/paling\"-nya the highest.",
+  "wrong": [
+   [
+    "Puncak Jaya is the most high mountain in Indonesia.",
+    "High kata pendek, jadi pakai -est (highest), bukan most."
+   ],
+   [
+    "Puncak Jaya is the higher mountain in Indonesia.",
+    "Higher berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai highest."
+   ],
+   [
+    "Puncak Jaya is the most highest mountain in Indonesia.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup highest."
+   ]
+  ],
+  "alt": [
+   "Puncak Jaya is the tallest mountain in Indonesia."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini ruangan paling dingin di kantor.",
+  "prompt": "This is ___ (cold) room in the office.",
+  "hint": "cold: paling, jangan lupa the",
+  "ans": "This is the coldest room in the office.",
+  "why": "Bentuk \"paling\" untuk kata pendek: the + -est → the coldest.",
+  "wrong": [
+   [
+    "This is coldest room in the office.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the coldest room."
+   ],
+   [
+    "This is the most cold room in the office.",
+    "Cold kata pendek, jadi pakai -est (the coldest), bukan most."
+   ],
+   [
+    "This is the most coldest room in the office.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup the coldest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Bagi saya, Senin adalah hari paling sibuk dalam seminggu.",
+  "prompt": "Monday is the ___ (busy) day of the week for me.",
+  "hint": "busy: paling, berakhiran -y",
+  "ans": "Monday is the busiest day of the week for me.",
+  "why": "Busy berakhiran konsonan + y: y menjadi i lalu tambah -est → the busiest.",
+  "wrong": [
+   [
+    "Monday is the busyest day of the week for me.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → busiest, bukan busyest."
+   ],
+   [
+    "Monday is the most busiest day of the week for me.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup busiest."
+   ],
+   [
+    "Monday is the busier day of the week for me.",
+    "Busier berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai busiest."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "For me, Monday is the busiest day of the week."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini soal paling mudah di ujian itu.",
+  "prompt": "This is ___ (easy) question on the test.",
+  "hint": "easy: paling, jangan lupa the",
+  "ans": "This is the easiest question on the test.",
+  "why": "Easy berakhiran konsonan + y: the + easiest.",
+  "wrong": [
+   [
+    "This is easiest question on the test.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the easiest question."
+   ],
+   [
+    "This is the easyest question on the test.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → easiest, bukan easyest."
+   ],
+   [
+    "This is the most easiest question on the test.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup the easiest."
+   ]
+  ],
+  "alt": [
+   "This is the simplest question on the test."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Apa benda paling berat di dalam tasmu?",
+  "prompt": "What is the ___ (heavy) thing in your bag?",
+  "hint": "heavy: paling, berakhiran -y",
+  "ans": "What is the heaviest thing in your bag?",
+  "why": "Heavy berakhiran konsonan + y: y menjadi i lalu tambah -est → the heaviest.",
+  "wrong": [
+   [
+    "What is the heavyest thing in your bag?",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → heaviest, bukan heavyest."
+   ],
+   [
+    "What is the most heaviest thing in your bag?",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup heaviest."
+   ],
+   [
+    "What is the heavier thing in your bag?",
+    "Heavier berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai heaviest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Itu adalah hari paling bahagia dalam hidup saya.",
+  "prompt": "It was ___ (happy) day of my life.",
+  "hint": "happy: paling, jangan lupa the",
+  "ans": "It was the happiest day of my life.",
+  "why": "Happy berakhiran konsonan + y: the + happiest.",
+  "wrong": [
+   [
+    "It was happiest day of my life.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the happiest day."
+   ],
+   [
+    "It was the happyest day of my life.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → happiest, bukan happyest."
+   ],
+   [
+    "It was the most happiest day of my life.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup the happiest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Dimas adalah orang paling lucu di kantor kami.",
+  "prompt": "Dimas is the ___ (funny) person in our office.",
+  "hint": "funny: paling, berakhiran -y",
+  "ans": "Dimas is the funniest person in our office.",
+  "why": "Funny berakhiran konsonan + y: y menjadi i lalu tambah -est → the funniest.",
+  "wrong": [
+   [
+    "Dimas is the funnyest person in our office.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → funniest, bukan funnyest."
+   ],
+   [
+    "Dimas is the most funniest person in our office.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup funniest."
+   ],
+   [
+    "Dimas is the funnier person in our office.",
+    "Funnier berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai funniest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Kami tinggal di jalan paling bising di kota ini.",
+  "prompt": "We live on ___ (noisy) street in this town.",
+  "hint": "noisy: paling, jangan lupa the",
+  "ans": "We live on the noisiest street in this town.",
+  "why": "Noisy berakhiran konsonan + y: the + noisiest.",
+  "wrong": [
+   [
+    "We live on noisiest street in this town.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the noisiest street."
+   ],
+   [
+    "We live on the noisyest street in this town.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → noisiest, bukan noisyest."
+   ],
+   [
+    "We live on the most noisiest street in this town.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup the noisiest."
+   ]
+  ],
+  "alt": [
+   "We live on the loudest street in this town."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Jakarta adalah kota terbesar di Indonesia.",
+  "prompt": "Jakarta is ___ (big) city in Indonesia.",
+  "hint": "big: ter-, jangan lupa the",
+  "ans": "Jakarta is the biggest city in Indonesia.",
+  "why": "Big berpola konsonan-vokal-konsonan: g digandakan → the biggest.",
+  "wrong": [
+   [
+    "Jakarta is biggest city in Indonesia.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the biggest city."
+   ],
+   [
+    "Jakarta is the bigest city in Indonesia.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -est → biggest, bukan bigest."
+   ],
+   [
+    "Jakarta is the most big city in Indonesia.",
+    "Big kata pendek, jadi pakai -est (the biggest), bukan most."
+   ]
+  ],
+  "alt": [
+   "Jakarta is the largest city in Indonesia."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Oktober biasanya bulan paling panas di sini.",
+  "prompt": "October is usually the ___ (hot) month here.",
+  "hint": "hot: paling, konsonan ganda",
+  "ans": "October is usually the hottest month here.",
+  "why": "Hot berpola konsonan-vokal-konsonan: t digandakan → the hottest.",
+  "wrong": [
+   [
+    "October is usually the hotest month here.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -est → hottest, bukan hotest."
+   ],
+   [
+    "October is usually the most hot month here.",
+    "Hot kata pendek, jadi pakai -est (hottest), bukan most."
+   ],
+   [
+    "October is usually the hotter month here.",
+    "Hotter berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai hottest."
+   ]
+  ],
+  "alt": [
+   "October is usually the warmest month here."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Buku mana yang paling tipis di rak itu?",
+  "prompt": "Which is the ___ (thin) book on the shelf?",
+  "hint": "thin: paling, konsonan ganda",
+  "ans": "Which is the thinnest book on the shelf?",
+  "why": "Thin berakhir dengan vokal + satu konsonan: n digandakan → the thinnest.",
+  "wrong": [
+   [
+    "Which is the thinest book on the shelf?",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -est → thinnest, bukan thinest."
+   ],
+   [
+    "Which is the most thin book on the shelf?",
+    "Thin kata pendek, jadi pakai -est (thinnest), bukan most."
+   ],
+   [
+    "Which is the most thinnest book on the shelf?",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup thinnest."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Itu film paling sedih yang pernah saya tonton.",
+  "prompt": "It is ___ (sad) movie I have ever seen.",
+  "hint": "sad: paling, jangan lupa the",
+  "ans": "It is the saddest movie I have ever seen.",
+  "why": "Sad berpola konsonan-vokal-konsonan: d digandakan → the saddest.",
+  "wrong": [
+   [
+    "It is saddest movie I have ever seen.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the saddest movie."
+   ],
+   [
+    "It is the sadest movie I have ever seen.",
+    "Ejaannya salah: konsonan terakhir digandakan sebelum -est → saddest, bukan sadest."
+   ],
+   [
+    "It is the most sad movie I have ever seen.",
+    "Sad kata pendek, jadi pakai -est (the saddest), bukan most."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini bukan restoran paling mahal di kota ini.",
+  "prompt": "This is not the ___ (expensive) restaurant in town.",
+  "hint": "expensive: paling, kata panjang",
+  "ans": "This is not the most expensive restaurant in town.",
+  "why": "Expensive kata panjang, jadi bentuk \"paling\"-nya the most expensive.",
+  "wrong": [
+   [
+    "This is not the expensivest restaurant in town.",
+    "Expensive kata panjang, jadi tidak bisa diberi -est; pakai most expensive."
+   ],
+   [
+    "This is not the more expensive restaurant in town.",
+    "More expensive berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai most expensive."
+   ],
+   [
+    "This is not the most expensivest restaurant in town.",
+    "Sudah ada most, jadi kata sifatnya tetap bentuk dasar: most expensive, tanpa -est."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Kesehatan adalah hal terpenting dalam hidup.",
+  "prompt": "Health is ___ (important) thing in life.",
+  "hint": "important: ter-, jangan lupa the",
+  "ans": "Health is the most important thing in life.",
+  "why": "Important kata panjang: the most important.",
+  "wrong": [
+   [
+    "Health is most important thing in life.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the most important thing."
+   ],
+   [
+    "Health is the importantest thing in life.",
+    "Important kata panjang, jadi tidak bisa diberi -est; pakai most important."
+   ],
+   [
+    "Health is the more important thing in life.",
+    "More important berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the most important."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Borobudur adalah candi paling terkenal di Indonesia.",
+  "prompt": "Borobudur is ___ (famous) temple in Indonesia.",
+  "hint": "famous: paling, jangan lupa the",
+  "ans": "Borobudur is the most famous temple in Indonesia.",
+  "why": "Famous memakai most: the most famous.",
+  "wrong": [
+   [
+    "Borobudur is most famous temple in Indonesia.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the most famous temple."
+   ],
+   [
+    "Borobudur is the famousest temple in Indonesia.",
+    "Famous tidak bisa diberi -est; pakai the most famous."
+   ],
+   [
+    "Borobudur is the more famous temple in Indonesia.",
+    "More famous berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the most famous."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Apa bagian tersulit dari pekerjaanmu?",
+  "prompt": "What is the ___ (difficult) part of your job?",
+  "hint": "difficult: ter-, kata panjang",
+  "ans": "What is the most difficult part of your job?",
+  "why": "Difficult kata panjang, jadi bentuk \"ter-/paling\"-nya the most difficult.",
+  "wrong": [
+   [
+    "What is the difficultest part of your job?",
+    "Difficult kata panjang, jadi tidak bisa diberi -est; pakai most difficult."
+   ],
+   [
+    "What is the most difficulty part of your job?",
+    "Difficulty adalah kata benda (kesulitan); sebelum part perlu kata sifat: most difficult."
+   ],
+   [
+    "What is the most difficultest part of your job?",
+    "Sudah ada most, jadi kata sifatnya tetap bentuk dasar: most difficult, tanpa -est."
+   ]
+  ],
+  "alt": [
+   "What is the hardest part of your job?",
+   "What is the toughest part of your job?"
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Raja Ampat adalah tempat terindah di Indonesia.",
+  "prompt": "Raja Ampat is the ___ (beautiful) place in Indonesia.",
+  "hint": "beautiful: ter-, kata panjang",
+  "ans": "Raja Ampat is the most beautiful place in Indonesia.",
+  "why": "Beautiful kata panjang, jadi bentuk \"ter-/paling\"-nya the most beautiful.",
+  "wrong": [
+   [
+    "Raja Ampat is the beautifulest place in Indonesia.",
+    "Beautiful kata panjang, jadi tidak bisa diberi -est; pakai most beautiful."
+   ],
+   [
+    "Raja Ampat is the more beautiful place in Indonesia.",
+    "More beautiful berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai most beautiful."
+   ],
+   [
+    "Raja Ampat is the most beauty place in Indonesia.",
+    "Beauty adalah kata benda (keindahan); sebelum place perlu kata sifat: most beautiful."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Sepak bola adalah olahraga paling populer di Indonesia.",
+  "prompt": "Soccer is ___ (popular) sport in Indonesia.",
+  "hint": "popular: paling, jangan lupa the",
+  "ans": "Soccer is the most popular sport in Indonesia.",
+  "why": "Popular kata panjang: the most popular.",
+  "wrong": [
+   [
+    "Soccer is most popular sport in Indonesia.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the most popular sport."
+   ],
+   [
+    "Soccer is the popularest sport in Indonesia.",
+    "Popular kata panjang, jadi tidak bisa diberi -est; pakai most popular."
+   ],
+   [
+    "Soccer is the more popular sport in Indonesia.",
+    "More popular berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the most popular."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Ini kursi paling nyaman di rumah.",
+  "prompt": "This is the ___ (comfortable) chair in the house.",
+  "hint": "comfortable: paling, kata panjang",
+  "ans": "This is the most comfortable chair in the house.",
+  "why": "Comfortable kata panjang, jadi bentuk \"paling\"-nya the most comfortable.",
+  "wrong": [
+   [
+    "This is the comfortablest chair in the house.",
+    "Comfortable kata panjang, jadi tidak bisa diberi -est; pakai most comfortable."
+   ],
+   [
+    "This is the more comfortable chair in the house.",
+    "More comfortable berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai most comfortable."
+   ],
+   [
+    "This is the most comfort chair in the house.",
+    "Comfort adalah kata benda (kenyamanan); sebelum chair perlu kata sifat: most comfortable."
+   ]
+  ],
+  "alt": [
+   "This is the comfiest chair in the house."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Itu jalan paling berbahaya di kota ini.",
+  "prompt": "That is ___ (dangerous) road in the city.",
+  "hint": "dangerous: paling, jangan lupa the",
+  "ans": "That is the most dangerous road in the city.",
+  "why": "Dangerous kata panjang: the most dangerous.",
+  "wrong": [
+   [
+    "That is most dangerous road in the city.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the most dangerous road."
+   ],
+   [
+    "That is the dangerousest road in the city.",
+    "Dangerous kata panjang, jadi tidak bisa diberi -est; pakai most dangerous."
+   ],
+   [
+    "That is the most danger road in the city.",
+    "Danger adalah kata benda (bahaya); sebelum road perlu kata sifat: the most dangerous."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp2",
+  "promptId": "Rendang adalah makanan paling enak di dunia.",
+  "prompt": "Rendang is ___ (delicious) food in the world.",
+  "hint": "delicious: paling, jangan lupa the",
+  "ans": "Rendang is the most delicious food in the world.",
+  "why": "Delicious kata panjang: the most delicious.",
+  "wrong": [
+   [
+    "Rendang is most delicious food in the world.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the most delicious food."
+   ],
+   [
+    "Rendang is the deliciousest food in the world.",
+    "Delicious kata panjang, jadi tidak bisa diberi -est; pakai most delicious."
+   ],
+   [
+    "Rendang is the more delicious food in the world.",
+    "More delicious berarti \"lebih\" (membandingkan dua hal); untuk \"paling\" di antara semuanya pakai the most delicious."
+   ]
+  ],
+  "alt": [
+   "Rendang is the tastiest food in the world.",
+   "Rendang is the best food in the world."
+  ]
+ },
+ {
+  "set": "comp2",
+  "promptId": "Siapa pengemudi paling hati-hati di keluargamu?",
+  "prompt": "Who is the ___ (careful) driver in your family?",
+  "hint": "careful: paling, pakai most",
+  "ans": "Who is the most careful driver in your family?",
+  "why": "Careful memakai most: the most careful driver.",
+  "wrong": [
+   [
+    "Who is the carefulest driver in your family?",
+    "Careful tidak bisa diberi -est; pakai most careful."
+   ],
+   [
+    "Who is the most carefully driver in your family?",
+    "Carefully adalah kata keterangan; sebelum kata benda driver perlu kata sifat: most careful."
+   ],
+   [
+    "Who is the most care driver in your family?",
+    "Care adalah kata benda/kata kerja; sebelum driver perlu kata sifat: most careful."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Idemu lebih bagus daripada ide saya.",
+  "prompt": "Your idea is ___ (good) than mine.",
+  "hint": "good: tak beraturan",
+  "ans": "Your idea is better than mine.",
+  "why": "Good tak beraturan: good → better → the best.",
+  "wrong": [
+   [
+    "Your idea is gooder than mine.",
+    "Good tidak diberi -er; bentuk \"lebih\"-nya tak beraturan: better."
+   ],
+   [
+    "Your idea is more good than mine.",
+    "Good tidak memakai more; bentuk \"lebih\"-nya better."
+   ],
+   [
+    "Your idea is more better than mine.",
+    "Better sudah berarti \"lebih baik\", jadi tidak perlu more lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Rina berbicara bahasa Inggris lebih baik daripada kakak laki-lakinya.",
+  "prompt": "Rina speaks English ___ (well) than her brother.",
+  "hint": "well: tak beraturan",
+  "ans": "Rina speaks English better than her brother.",
+  "why": "Well (dengan baik) tak beraturan: well → better → best.",
+  "wrong": [
+   [
+    "Rina speaks English weller than her brother.",
+    "Well tidak diberi -er; bentuk \"lebih\"-nya tak beraturan: better."
+   ],
+   [
+    "Rina speaks English more well than her brother.",
+    "Well tidak memakai more; bentuk \"lebih\"-nya better."
+   ],
+   [
+    "Rina speaks English more better than her brother.",
+    "Better sudah berarti \"lebih baik\", jadi tidak perlu more lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Ini nasi goreng paling enak yang pernah saya makan.",
+  "prompt": "This is ___ (good) nasi goreng I have ever eaten.",
+  "hint": "good: paling, tak beraturan",
+  "ans": "This is the best nasi goreng I have ever eaten.",
+  "why": "Bentuk \"paling\" dari good adalah the best.",
+  "wrong": [
+   [
+    "This is the goodest nasi goreng I have ever eaten.",
+    "Good tidak diberi -est; bentuk \"paling\"-nya tak beraturan: the best."
+   ],
+   [
+    "This is the most good nasi goreng I have ever eaten.",
+    "Good tidak memakai most; bentuk \"paling\"-nya the best."
+   ],
+   [
+    "This is the better nasi goreng I have ever eaten.",
+    "Better berarti \"lebih baik\"; dengan \"yang pernah saya makan\" (paling) pakai the best."
+   ]
+  ],
+  "alt": [
+   "This is the most delicious nasi goreng I have ever eaten.",
+   "This is the tastiest nasi goreng I have ever eaten."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Kemacetan hari ini lebih parah daripada kemarin.",
+  "prompt": "The traffic today is ___ (bad) than yesterday.",
+  "hint": "bad: tak beraturan",
+  "ans": "The traffic today is worse than yesterday.",
+  "why": "Bad tak beraturan: bad → worse → the worst.",
+  "wrong": [
+   [
+    "The traffic today is badder than yesterday.",
+    "Bad tidak diberi -er; bentuk \"lebih\"-nya tak beraturan: worse."
+   ],
+   [
+    "The traffic today is more bad than yesterday.",
+    "Bad tidak memakai more; bentuk \"lebih\"-nya worse."
+   ],
+   [
+    "The traffic today is worser than yesterday.",
+    "Worse sudah bentuk \"lebih\", jadi tidak ditambah -er lagi."
+   ]
+  ],
+  "alt": [
+   "The traffic today is heavier than yesterday."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Sakit kepala saya makin parah, jadi saya mau pulang.",
+  "prompt": "My headache is getting ___ (bad), so I am going home.",
+  "hint": "bad: makin …, tak beraturan",
+  "ans": "My headache is getting worse, so I am going home.",
+  "why": "\"Makin parah\" = getting + bentuk \"lebih\" dari bad, yaitu worse.",
+  "wrong": [
+   [
+    "My headache is getting badder, so I am going home.",
+    "Bad tidak diberi -er; bentuk \"lebih\"-nya tak beraturan: worse."
+   ],
+   [
+    "My headache is getting more bad, so I am going home.",
+    "Bad tidak memakai more; bentuk \"lebih\"-nya worse."
+   ],
+   [
+    "My headache is getting worst, so I am going home.",
+    "Worst berarti \"paling buruk\"; untuk \"makin parah\" pakai bentuk \"lebih\": getting worse."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Itu rapat paling buruk yang kami adakan tahun ini.",
+  "prompt": "That was ___ (bad) meeting we have had this year.",
+  "hint": "bad: paling, tak beraturan",
+  "ans": "That was the worst meeting we have had this year.",
+  "why": "Bentuk \"paling\" dari bad adalah the worst.",
+  "wrong": [
+   [
+    "That was the baddest meeting we have had this year.",
+    "Bad tidak diberi -est; bentuk \"paling\"-nya tak beraturan: the worst."
+   ],
+   [
+    "That was the most bad meeting we have had this year.",
+    "Bad tidak memakai most; bentuk \"paling\"-nya the worst."
+   ],
+   [
+    "That was the worse meeting we have had this year.",
+    "Worse berarti \"lebih buruk\"; untuk \"paling buruk\" pakai the worst."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Senin pagi adalah waktu terburuk untuk menyetir di Jakarta.",
+  "prompt": "Monday morning is the ___ (bad) time to drive in Jakarta.",
+  "hint": "bad: ter-, tak beraturan",
+  "ans": "Monday morning is the worst time to drive in Jakarta.",
+  "why": "Bentuk \"ter-/paling\" dari bad adalah the worst.",
+  "wrong": [
+   [
+    "Monday morning is the baddest time to drive in Jakarta.",
+    "Bad tidak diberi -est; bentuk \"paling\"-nya tak beraturan: worst."
+   ],
+   [
+    "Monday morning is the most bad time to drive in Jakarta.",
+    "Bad tidak memakai most; bentuk \"paling\"-nya worst."
+   ],
+   [
+    "Monday morning is the most worst time to drive in Jakarta.",
+    "Worst sudah berarti \"paling buruk\", jadi tidak perlu most lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Kantor saya lebih jauh dari stasiun daripada kantormu.",
+  "prompt": "My office is ___ (far) from the station than yours.",
+  "hint": "far: tak beraturan",
+  "ans": "My office is farther from the station than yours.",
+  "why": "Far tak beraturan: far → farther/further → the farthest/furthest.",
+  "wrong": [
+   [
+    "My office is farer from the station than yours.",
+    "Far tidak cukup diberi -er; bentuk \"lebih\"-nya farther atau further."
+   ],
+   [
+    "My office is more far from the station than yours.",
+    "Far tidak memakai more; bentuk \"lebih\"-nya farther atau further."
+   ],
+   [
+    "My office is more farther from the station than yours.",
+    "Farther sudah berarti \"lebih jauh\", jadi tidak perlu more lagi."
+   ]
+  ],
+  "alt": [
+   "My office is further from the station than yours."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Siapa yang tinggal paling jauh dari kantor?",
+  "prompt": "Who lives the ___ (far) from the office?",
+  "hint": "far: paling, tak beraturan",
+  "ans": "Who lives the farthest from the office?",
+  "why": "Bentuk \"paling\" dari far adalah the farthest (atau the furthest).",
+  "wrong": [
+   [
+    "Who lives the farest from the office?",
+    "Far tidak cukup diberi -est; bentuk \"paling\"-nya farthest atau furthest."
+   ],
+   [
+    "Who lives the most far from the office?",
+    "Far tidak memakai most; bentuk \"paling\"-nya farthest atau furthest."
+   ],
+   [
+    "Who lives the most farthest from the office?",
+    "Farthest sudah berarti \"paling jauh\", jadi tidak perlu most lagi."
+   ]
+  ],
+  "alt": [
+   "Who lives the furthest from the office?"
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Minggu ini saya punya lebih banyak rapat daripada minggu lalu.",
+  "prompt": "I have ___ (many) meetings this week than last week.",
+  "hint": "many: lebih banyak",
+  "ans": "I have more meetings this week than last week.",
+  "why": "Bentuk \"lebih\" dari many adalah more: more meetings than.",
+  "wrong": [
+   [
+    "I have manier meetings this week than last week.",
+    "Many tidak diberi -er; \"lebih banyak\" adalah more."
+   ],
+   [
+    "I have more many meetings this week than last week.",
+    "More sudah berarti \"lebih banyak\"; many tidak perlu ditulis lagi."
+   ],
+   [
+    "I have most meetings this week than last week.",
+    "Most berarti \"paling banyak\"; untuk membandingkan dengan than pakai more."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Laporan ini butuh lebih banyak waktu daripada laporan sebelumnya.",
+  "prompt": "This report needs ___ (much) time than the last one.",
+  "hint": "much: lebih banyak",
+  "ans": "This report needs more time than the last one.",
+  "why": "Bentuk \"lebih\" dari much adalah more: more time than.",
+  "wrong": [
+   [
+    "This report needs mucher time than the last one.",
+    "Much tidak diberi -er; \"lebih banyak\" adalah more."
+   ],
+   [
+    "This report needs more much time than the last one.",
+    "More sudah berarti \"lebih banyak\"; much tidak perlu ditulis lagi."
+   ],
+   [
+    "This report needs most time than the last one.",
+    "Most berarti \"paling banyak\"; untuk membandingkan dengan than pakai more."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Departemen mana yang menghabiskan uang paling banyak?",
+  "prompt": "Which department spends the ___ (much) money?",
+  "hint": "much: paling banyak",
+  "ans": "Which department spends the most money?",
+  "why": "Bentuk \"paling\" dari much adalah the most: the most money.",
+  "wrong": [
+   [
+    "Which department spends the muchest money?",
+    "Much tidak diberi -est; \"paling banyak\" adalah most."
+   ],
+   [
+    "Which department spends the most much money?",
+    "Most sudah berarti \"paling banyak\"; much tidak perlu ditulis lagi."
+   ],
+   [
+    "Which department spends the more money?",
+    "More berarti \"lebih banyak\"; untuk \"paling banyak\" pakai the most."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Saya minum kopi lebih sedikit daripada dulu.",
+  "prompt": "I drink ___ (little) coffee than I used to.",
+  "hint": "little: lebih sedikit",
+  "ans": "I drink less coffee than I used to.",
+  "why": "Bentuk \"lebih\" dari little (sedikit) adalah less: less coffee than.",
+  "wrong": [
+   [
+    "I drink littler coffee than I used to.",
+    "Untuk jumlah, little tidak diberi -er; \"lebih sedikit\" adalah less."
+   ],
+   [
+    "I drink more little coffee than I used to.",
+    "Little (sedikit) tidak memakai more; \"lebih sedikit\" adalah less."
+   ],
+   [
+    "I drink lesser coffee than I used to.",
+    "Lesser tidak dipakai untuk jumlah dan tidak diikuti than; \"lebih sedikit\" adalah less."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Di antara kami semua, Budi punya waktu luang paling sedikit.",
+  "prompt": "Of all of us, Budi has the ___ (little) free time.",
+  "hint": "little: paling sedikit",
+  "ans": "Of all of us, Budi has the least free time.",
+  "why": "Bentuk \"paling\" dari little (sedikit) adalah the least.",
+  "wrong": [
+   [
+    "Of all of us, Budi has the littlest free time.",
+    "Untuk jumlah, little tidak diberi -est; \"paling sedikit\" adalah the least."
+   ],
+   [
+    "Of all of us, Budi has the most little free time.",
+    "Little (sedikit) tidak memakai most; \"paling sedikit\" adalah the least."
+   ],
+   [
+    "Of all of us, Budi has the less free time.",
+    "Less berarti \"lebih sedikit\"; di antara semua orang (paling) pakai the least."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Siapa yang menyanyi paling bagus di keluargamu?",
+  "prompt": "Who sings the ___ (well) in your family?",
+  "hint": "well: paling, tak beraturan",
+  "ans": "Who sings the best in your family?",
+  "why": "Bentuk \"paling\" dari well (dengan baik) adalah best.",
+  "wrong": [
+   [
+    "Who sings the wellest in your family?",
+    "Well tidak diberi -est; bentuk \"paling\"-nya tak beraturan: best."
+   ],
+   [
+    "Who sings the most well in your family?",
+    "Well tidak memakai most; bentuk \"paling\"-nya best."
+   ],
+   [
+    "Who sings the goodest in your family?",
+    "Bentuk goodest tidak ada; \"paling baik/bagus\" adalah best."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Putri sekarang sama tingginya dengan ibunya.",
+  "prompt": "Putri is now ___ (tall) her mother.",
+  "hint": "sama …-nya: as … as",
+  "ans": "Putri is now as tall as her mother.",
+  "why": "\"Sama tingginya dengan\" = as + kata sifat dasar + as: as tall as.",
+  "wrong": [
+   [
+    "Putri is now as taller as her mother.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (tall), tanpa -er/more."
+   ],
+   [
+    "Putri is now same tall with her mother.",
+    "Ini terjemahan kata per kata dari \"sama tinggi dengan\"; pola Inggrisnya as tall as."
+   ],
+   [
+    "Putri is now so tall as her mother.",
+    "So … as hanya mungkin dalam kalimat negatif (not so … as); kalimat positif memakai as … as."
+   ]
+  ],
+  "alt": [
+   "Putri is now the same height as her mother."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Ponsel ini tidak semahal yang saya kira.",
+  "prompt": "This phone is not ___ (expensive) I expected.",
+  "hint": "tidak se-…: not as … as",
+  "ans": "This phone is not as expensive as I expected.",
+  "why": "\"Tidak semahal\" = not as + kata sifat dasar + as: not as expensive as.",
+  "wrong": [
+   [
+    "This phone is not as expensive than I expected.",
+    "Pola \"se-/sama …-nya\" adalah as … as; than hanya dipakai setelah bentuk -er/more."
+   ],
+   [
+    "This phone is not as more expensive as I expected.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (expensive), tanpa -er/more."
+   ],
+   [
+    "This phone is not more expensive as I expected.",
+    "More harus berpasangan dengan than, dan artinya \"lebih mahal\"; \"tidak semahal\" adalah not as expensive as."
+   ]
+  ],
+  "alt": [
+   "This phone is not so expensive as I expected."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Apakah Bandung sepanas Jakarta?",
+  "prompt": "Is Bandung as ___ (hot / hotter / hottest) as Jakarta?",
+  "hint": "se-…: as … as",
+  "ans": "Is Bandung as hot as Jakarta?",
+  "why": "Di antara as … as dipakai kata sifat bentuk dasar: as hot as.",
+  "wrong": [
+   [
+    "Is Bandung as hotter as Jakarta?",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (hot), tanpa -er/more."
+   ],
+   [
+    "Is Bandung as hottest as Jakarta?",
+    "Hottest berarti \"paling panas\"; di antara as … as dipakai bentuk dasar hot."
+   ],
+   [
+    "Is Bandung as more hot as Jakarta?",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (hot), tanpa -er/more."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Bos baru saya seramah bos lama saya.",
+  "prompt": "My new boss is as friendly ___ (as / than / like) my old one.",
+  "hint": "se-…: as … as",
+  "ans": "My new boss is as friendly as my old one.",
+  "why": "\"Seramah\" = as friendly as; pola ini selalu ditutup dengan as.",
+  "wrong": [
+   [
+    "My new boss is as friendly than my old one.",
+    "Pola \"se-/sama …-nya\" adalah as … as; than hanya dipakai setelah bentuk -er/more."
+   ],
+   [
+    "My new boss is as friendly like my old one.",
+    "Like tidak menutup pola as … as; kata keduanya harus as juga."
+   ],
+   [
+    "My new boss is as friendly with my old one.",
+    "\"Dengan\" di sini bukan with; pola persamaannya as … as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Film kedua tidak sebagus film pertama.",
+  "prompt": "The second movie was not as ___ (good / better / best) as the first.",
+  "hint": "tidak se-…: not as … as",
+  "ans": "The second movie was not as good as the first.",
+  "why": "Di antara as … as dipakai kata sifat bentuk dasar: not as good as.",
+  "wrong": [
+   [
+    "The second movie was not as better as the first.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (good), tanpa -er/more."
+   ],
+   [
+    "The second movie was not as best as the first.",
+    "Best berarti \"paling bagus\"; di antara as … as dipakai bentuk dasar good."
+   ],
+   [
+    "The second movie was not as well as the first.",
+    "Well adalah kata keterangan; setelah was perlu kata sifat: as good as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Dimas tidak bekerja sekeras kakak perempuannya.",
+  "prompt": "Dimas does not work ___ (hard) his sister.",
+  "hint": "tidak se-…: not as … as",
+  "ans": "Dimas does not work as hard as his sister.",
+  "why": "\"Tidak sekeras\" = not as + hard + as; hard sudah berfungsi sebagai kata keterangan.",
+  "wrong": [
+   [
+    "Dimas does not work as hardly as his sister.",
+    "Hardly berarti \"hampir tidak\", bukan \"dengan keras\"; kata keterangannya tetap hard."
+   ],
+   [
+    "Dimas does not work as harder as his sister.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (hard), tanpa -er/more."
+   ],
+   [
+    "Dimas does not work as hard than his sister.",
+    "Pola \"se-/sama …-nya\" adalah as … as; than hanya dipakai setelah bentuk -er/more."
+   ]
+  ],
+  "alt": [
+   "Dimas does not work so hard as his sister."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Tolong balas email ini secepat mungkin.",
+  "prompt": "Please reply to this email as ___ (soon / sooner / soonest) as possible.",
+  "hint": "se-… mungkin: as … as possible",
+  "ans": "Please reply to this email as soon as possible.",
+  "why": "\"Secepat mungkin\" = as soon as possible; di antara as … as dipakai bentuk dasar.",
+  "wrong": [
+   [
+    "Please reply to this email as sooner as possible.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (soon), tanpa -er/more."
+   ],
+   [
+    "Please reply to this email as soonest as possible.",
+    "Soonest bentuk \"paling\"; di antara as … as dipakai bentuk dasar soon."
+   ],
+   [
+    "Please reply to this email as more soon as possible.",
+    "Di antara as … as kata sifat/keterangannya tetap bentuk dasar (soon), tanpa -er/more."
+   ]
+  ],
+  "alt": [
+   "Please reply to this email as quickly as possible.",
+   "Please reply to this email as fast as possible."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Bahasa Indonesiamu hampir sebagus bahasa Indonesia saya.",
+  "prompt": "Your Indonesian is almost as good ___ (as / than / like) mine.",
+  "hint": "se-…: as … as",
+  "ans": "Your Indonesian is almost as good as mine.",
+  "why": "\"Sebagus\" = as good as; pola ini selalu ditutup dengan as.",
+  "wrong": [
+   [
+    "Your Indonesian is almost as good than mine.",
+    "Pola \"se-/sama …-nya\" adalah as … as; than hanya dipakai setelah bentuk -er/more."
+   ],
+   [
+    "Your Indonesian is almost as good like mine.",
+    "Like tidak menutup pola as … as; kata keduanya harus as juga."
+   ],
+   [
+    "Your Indonesian is almost as good from mine.",
+    "From berarti \"dari\"; pola persamaan as good … harus ditutup dengan as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Tolong menyetir lebih hati-hati saat hujan.",
+  "prompt": "Please drive ___ (carefully) when it rains.",
+  "hint": "carefully: kata keterangan -ly",
+  "ans": "Please drive more carefully when it rains.",
+  "why": "Kata keterangan berakhiran -ly memakai more: more carefully.",
+  "wrong": [
+   [
+    "Please drive more careful when it rains.",
+    "Careful adalah kata sifat; untuk menerangkan cara menyetir (drive) perlu kata keterangan: more carefully."
+   ],
+   [
+    "Please drive carefullier when it rains.",
+    "Kata keterangan berakhiran -ly tidak diberi -er; pakai more carefully."
+   ],
+   [
+    "Please drive more care when it rains.",
+    "Care adalah kata benda; untuk menerangkan drive perlu kata keterangan: more carefully."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Bisakah Anda berbicara lebih lambat?",
+  "prompt": "Can you speak ___ (slowly), please?",
+  "hint": "slowly: kata keterangan -ly",
+  "ans": "Can you speak more slowly, please?",
+  "why": "Kata keterangan berakhiran -ly memakai more: more slowly.",
+  "wrong": [
+   [
+    "Can you speak more slow, please?",
+    "Slow satu suku kata sehingga tidak memakai more; pakai more slowly (atau slower)."
+   ],
+   [
+    "Can you speak slowlier, please?",
+    "Kata keterangan berakhiran -ly tidak diberi -er; pakai more slowly."
+   ],
+   [
+    "Can you speak more slower, please?",
+    "More dan -er tidak boleh dipakai bersamaan; pakai more slowly (atau slower)."
+   ]
+  ],
+  "alt": [
+   "Can you speak slower, please?"
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Budi berlari lebih cepat daripada kakak laki-lakinya.",
+  "prompt": "Budi runs ___ (fast) than his older brother.",
+  "hint": "fast: kata keterangan tanpa -ly",
+  "ans": "Budi runs faster than his older brother.",
+  "why": "Fast sebagai kata keterangan bentuknya tetap fast, jadi \"lebih cepat\" = faster.",
+  "wrong": [
+   [
+    "Budi runs more fast than his older brother.",
+    "Fast kata pendek, jadi cukup faster, bukan more fast."
+   ],
+   [
+    "Budi runs more fastly than his older brother.",
+    "Kata fastly tidak ada; kata keterangan dari fast tetap fast → faster."
+   ],
+   [
+    "Budi runs more faster than his older brother.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup faster."
+   ]
+  ],
+  "alt": [
+   "Budi runs quicker than his older brother."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Kamu perlu belajar lebih keras supaya lulus ujian.",
+  "prompt": "You need to study ___ (hard) to pass the exam.",
+  "hint": "hard: kata keterangan tanpa -ly",
+  "ans": "You need to study harder to pass the exam.",
+  "why": "Hard sebagai kata keterangan bentuknya tetap hard, jadi \"lebih keras\" = harder.",
+  "wrong": [
+   [
+    "You need to study more hard to pass the exam.",
+    "Hard kata pendek, jadi cukup harder, bukan more hard."
+   ],
+   [
+    "You need to study more hardly to pass the exam.",
+    "Hardly berarti \"hampir tidak\", bukan \"dengan keras\"; \"lebih keras\" adalah harder."
+   ],
+   [
+    "You need to study more harder to pass the exam.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup harder."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Tim itu menyelesaikan proyeknya lebih cepat daripada perkiraan kami.",
+  "prompt": "The team finished the project ___ (quickly) than we expected.",
+  "hint": "quickly: kata keterangan -ly",
+  "ans": "The team finished the project more quickly than we expected.",
+  "why": "Kata keterangan berakhiran -ly memakai more: more quickly than.",
+  "wrong": [
+   [
+    "The team finished the project more quick than we expected.",
+    "Quick adalah kata sifat pendek dan tidak memakai more; kata keterangannya more quickly."
+   ],
+   [
+    "The team finished the project quicklier than we expected.",
+    "Kata keterangan berakhiran -ly tidak diberi -er; pakai more quickly."
+   ],
+   [
+    "The team finished the project most quickly than we expected.",
+    "Most quickly berarti \"paling cepat\"; untuk membandingkan dengan than pakai more quickly."
+   ]
+  ],
+  "alt": [
+   "The team finished the project faster than we expected.",
+   "The team finished the project quicker than we expected.",
+   "The team finished the project sooner than we expected."
+  ]
+ },
+ {
+  "set": "comp3",
+  "promptId": "Bu Sari menjelaskan tata bahasa lebih jelas daripada guru lama saya.",
+  "prompt": "Bu Sari explains grammar ___ (clearly) than my old teacher.",
+  "hint": "clearly: kata keterangan -ly",
+  "ans": "Bu Sari explains grammar more clearly than my old teacher.",
+  "why": "Kata keterangan berakhiran -ly memakai more: more clearly than.",
+  "wrong": [
+   [
+    "Bu Sari explains grammar more clear than my old teacher.",
+    "Clear adalah kata sifat; untuk menerangkan cara menjelaskan (explains) perlu kata keterangan: more clearly."
+   ],
+   [
+    "Bu Sari explains grammar clearlier than my old teacher.",
+    "Kata keterangan berakhiran -ly tidak diberi -er; pakai more clearly."
+   ],
+   [
+    "Bu Sari explains grammar more clearer than my old teacher.",
+    "More dan -er tidak boleh dipakai bersamaan; di sini pakai more clearly."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp3",
+  "promptId": "Pagi ini saya tiba lebih lambat daripada yang lain.",
+  "prompt": "I arrived ___ (late) than everyone else this morning.",
+  "hint": "late: kata keterangan tanpa -ly",
+  "ans": "I arrived later than everyone else this morning.",
+  "why": "Late sebagai kata keterangan bentuknya tetap late, jadi \"lebih lambat\" = later.",
+  "wrong": [
+   [
+    "I arrived more late than everyone else this morning.",
+    "Late kata pendek, jadi cukup later, bukan more late."
+   ],
+   [
+    "I arrived more lately than everyone else this morning.",
+    "Lately berarti \"akhir-akhir ini\", bukan \"terlambat\"; \"lebih lambat\" adalah later."
+   ],
+   [
+    "I arrived latter than everyone else this morning.",
+    "Latter (dua t) berarti \"yang disebut terakhir\"; bentuk \"lebih\" dari late adalah later."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This morning I arrived later than everyone else."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Printer baru itu jauh lebih cepat daripada yang lama.",
+  "prompt": "The new printer is ___ (much / very / more) faster than the old one.",
+  "hint": "penguat sebelum bentuk -er",
+  "ans": "The new printer is much faster than the old one.",
+  "why": "Untuk \"jauh lebih …\", bentuk perbandingan diperkuat dengan much (atau a lot / far): much faster.",
+  "wrong": [
+   [
+    "The new printer is very faster than the old one.",
+    "Very tidak bisa dipakai di depan bentuk perbandingan (faster); penguatnya much, a lot, atau far."
+   ],
+   [
+    "The new printer is more faster than the old one.",
+    "Faster sudah bentuk \"lebih\"; more faster adalah perbandingan dobel."
+   ],
+   [
+    "The new printer is many faster than the old one.",
+    "Many dipakai untuk kata benda jamak, bukan untuk memperkuat bentuk -er; pakai much."
+   ]
+  ],
+  "alt": [
+   "The new printer is a lot faster than the old one.",
+   "The new printer is far faster than the old one.",
+   "The new printer is way faster than the old one."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Tiket pesawat jauh lebih mahal saat Lebaran.",
+  "prompt": "Plane tickets are ___ (a lot / very / too) more expensive during Lebaran.",
+  "hint": "penguat sebelum more …",
+  "ans": "Plane tickets are a lot more expensive during Lebaran.",
+  "why": "Untuk \"jauh lebih …\", bentuk perbandingan diperkuat dengan a lot (atau much / far): a lot more expensive.",
+  "wrong": [
+   [
+    "Plane tickets are very more expensive during Lebaran.",
+    "Very tidak bisa dipakai di depan bentuk perbandingan (more expensive); penguatnya much, a lot, atau far."
+   ],
+   [
+    "Plane tickets are too more expensive during Lebaran.",
+    "Too (terlalu) tidak bisa dipakai di depan more expensive; penguatnya a lot, much, atau far."
+   ],
+   [
+    "Plane tickets are most more expensive during Lebaran.",
+    "Most dan more tidak bisa dipakai bersamaan; untuk \"jauh lebih\" pakai a lot / much."
+   ]
+  ],
+  "alt": [
+   "Plane tickets are much more expensive during Lebaran.",
+   "Plane tickets are far more expensive during Lebaran.",
+   "Plane tickets are way more expensive during Lebaran."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Kemeja ini sedikit lebih besar daripada ukuran saya yang biasa.",
+  "prompt": "This shirt is ___ (a bit / a few / very) bigger than my usual size.",
+  "hint": "sedikit lebih …",
+  "ans": "This shirt is a bit bigger than my usual size.",
+  "why": "Untuk \"sedikit lebih …\", pakai a bit (atau a little / slightly) + bentuk perbandingan: a bit bigger.",
+  "wrong": [
+   [
+    "This shirt is a few bigger than my usual size.",
+    "A few dipakai untuk kata benda jamak (a few shirts), bukan di depan bentuk -er."
+   ],
+   [
+    "This shirt is very bigger than my usual size.",
+    "Very tidak bisa dipakai di depan bentuk perbandingan (bigger); penguatnya much, a lot, atau far."
+   ],
+   [
+    "This shirt is less bigger than my usual size.",
+    "Less tidak dipakai di depan bentuk -er, dan artinya malah \"kurang\"; \"sedikit lebih besar\" adalah a bit bigger."
+   ]
+  ],
+  "alt": [
+   "This shirt is a little bigger than my usual size.",
+   "This shirt is slightly bigger than my usual size.",
+   "This shirt is a little bit bigger than my usual size."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Penjualan bulan ini sedikit lebih tinggi daripada bulan lalu.",
+  "prompt": "Sales are slightly ___ (high) this month than last month.",
+  "hint": "high: setelah slightly",
+  "ans": "Sales are slightly higher this month than last month.",
+  "why": "Setelah slightly tetap dipakai bentuk perbandingan biasa: slightly higher than.",
+  "wrong": [
+   [
+    "Sales are slightly more high this month than last month.",
+    "High kata pendek, jadi cukup higher, bukan more high."
+   ],
+   [
+    "Sales are slightly high this month than last month.",
+    "Ada than, jadi perlu bentuk perbandingan higher, bukan bentuk dasar high."
+   ],
+   [
+    "Sales are slightly highest this month than last month.",
+    "Highest berarti \"paling tinggi\"; untuk membandingkan dua bulan dengan than pakai higher."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Hotelnya jauh lebih bagus daripada yang kami kira.",
+  "prompt": "The hotel was much ___ (good) than we expected.",
+  "hint": "good: setelah much",
+  "ans": "The hotel was much better than we expected.",
+  "why": "\"Jauh lebih bagus\" = much + better; good tak beraturan.",
+  "wrong": [
+   [
+    "The hotel was much more good than we expected.",
+    "Good tidak memakai more; bentuk \"lebih\"-nya better."
+   ],
+   [
+    "The hotel was much more better than we expected.",
+    "Better sudah berarti \"lebih bagus\"; penguatnya cukup much, tanpa more."
+   ],
+   [
+    "The hotel was much best than we expected.",
+    "Best berarti \"paling bagus\"; untuk membandingkan dengan than pakai better."
+   ]
+  ],
+  "alt": [
+   "The hotel was much nicer than we expected."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Sekarang perjalanan saya ke kantor jauh lebih singkat.",
+  "prompt": "My trip to work is a lot ___ (short) now.",
+  "hint": "short: setelah a lot",
+  "ans": "My trip to work is a lot shorter now.",
+  "why": "\"Jauh lebih singkat\" = a lot + shorter; a lot harus diikuti bentuk perbandingan.",
+  "wrong": [
+   [
+    "My trip to work is a lot more short now.",
+    "Short kata pendek, jadi cukup shorter, bukan more short."
+   ],
+   [
+    "My trip to work is a lot shortest now.",
+    "Shortest berarti \"paling singkat\"; setelah a lot untuk arti \"jauh lebih\" pakai shorter."
+   ],
+   [
+    "My trip to work is a lot short now.",
+    "A lot sebagai penguat harus diikuti bentuk perbandingan: a lot shorter, bukan a lot short."
+   ]
+  ],
+  "alt": [
+   "My trip to work is a lot quicker now.",
+   "My trip to work is a lot faster now."
+  ],
+  "orders": [
+   "Now my trip to work is a lot shorter."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Saya merasa jauh lebih baik hari ini, terima kasih.",
+  "prompt": "I feel ___ (much / very / more) better today, thank you.",
+  "hint": "penguat sebelum better",
+  "ans": "I feel much better today, thank you.",
+  "why": "Better diperkuat dengan much (atau a lot / far): much better.",
+  "wrong": [
+   [
+    "I feel very better today, thank you.",
+    "Very tidak bisa dipakai di depan bentuk perbandingan (better); penguatnya much, a lot, atau far."
+   ],
+   [
+    "I feel more better today, thank you.",
+    "Better sudah berarti \"lebih baik\"; more better adalah perbandingan dobel."
+   ],
+   [
+    "I feel many better today, thank you.",
+    "Many dipakai untuk kata benda jamak, bukan untuk memperkuat better; pakai much."
+   ]
+  ],
+  "alt": [
+   "I feel a lot better today, thank you.",
+   "I feel far better today, thank you.",
+   "I feel so much better today, thank you.",
+   "I feel way better today, thank you."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Ponselmu sama dengan ponsel saya.",
+  "prompt": "Your phone is the same ___ (as / with / like) mine.",
+  "hint": "sama dengan: the same …",
+  "ans": "Your phone is the same as mine.",
+  "why": "\"Sama dengan\" = the same as.",
+  "wrong": [
+   [
+    "Your phone is the same with mine.",
+    "\"Dengan\" di sini bukan with; pasangan the same adalah as."
+   ],
+   [
+    "Your phone is the same like mine.",
+    "The same tidak dipasangkan dengan like; yang benar the same as."
+   ],
+   [
+    "Your phone is the same than mine.",
+    "Than hanya dipakai setelah bentuk -er/more; pasangan the same adalah as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Apakah kopi Indonesia berbeda dengan kopi Vietnam?",
+  "prompt": "Is Indonesian coffee different ___ (from / with / as) Vietnamese coffee?",
+  "hint": "berbeda dengan: different …",
+  "ans": "Is Indonesian coffee different from Vietnamese coffee?",
+  "why": "\"Berbeda dengan/dari\" = different from.",
+  "wrong": [
+   [
+    "Is Indonesian coffee different with Vietnamese coffee?",
+    "\"Dengan\" di sini bukan with; pasangan different adalah from."
+   ],
+   [
+    "Is Indonesian coffee different as Vietnamese coffee?",
+    "As adalah pasangan the same (the same as); different memakai from."
+   ],
+   [
+    "Is Indonesian coffee different of Vietnamese coffee?",
+    "Different tidak dipasangkan dengan of; yang benar different from."
+   ]
+  ],
+  "alt": [
+   "Is Indonesian coffee different than Vietnamese coffee?",
+   "Is Indonesian coffee different to Vietnamese coffee?"
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Laptop Rina sama dengan laptop saya.",
+  "prompt": "Rina's laptop is ___ (same) as mine.",
+  "hint": "sama dengan: … as",
+  "ans": "Rina's laptop is the same as mine.",
+  "why": "Same selalu didahului the: the same as.",
+  "wrong": [
+   [
+    "Rina's laptop is same as mine.",
+    "Same tidak bisa berdiri tanpa the: the same as mine."
+   ],
+   [
+    "Rina's laptop is as same as mine.",
+    "Pola as … as tidak dipakai dengan same; yang benar the same as."
+   ],
+   [
+    "Rina's laptop is a same as mine.",
+    "Same selalu memakai the, bukan a: the same as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Hidup di desa sangat berbeda dengan hidup di Jakarta.",
+  "prompt": "Life in a village is very different ___ (from / with / like) life in Jakarta.",
+  "hint": "berbeda dengan: different …",
+  "ans": "Life in a village is very different from life in Jakarta.",
+  "why": "\"Berbeda dengan/dari\" = different from.",
+  "wrong": [
+   [
+    "Life in a village is very different with life in Jakarta.",
+    "\"Dengan\" di sini bukan with; pasangan different adalah from."
+   ],
+   [
+    "Life in a village is very different like life in Jakarta.",
+    "Like berarti \"seperti\" (mirip), kebalikan dari maksud kalimat; different memakai from."
+   ],
+   [
+    "Life in a village is very different of life in Jakarta.",
+    "Different tidak dipasangkan dengan of; yang benar different from."
+   ]
+  ],
+  "alt": [
+   "Life in a village is very different than life in Jakarta.",
+   "Life in a village is very different to life in Jakarta."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Ujian kedua kurang sulit dibandingkan ujian pertama.",
+  "prompt": "The second exam was ___ (less / fewer / little) difficult than the first.",
+  "hint": "kurang …: lawan dari more",
+  "ans": "The second exam was less difficult than the first.",
+  "why": "\"Kurang + kata sifat\" = less + kata sifat dasar + than: less difficult than.",
+  "wrong": [
+   [
+    "The second exam was fewer difficult than the first.",
+    "Fewer dipakai untuk kata benda jamak (fewer questions), bukan di depan kata sifat."
+   ],
+   [
+    "The second exam was little difficult than the first.",
+    "Ada than, jadi perlu bentuk perbandingan less, bukan little."
+   ],
+   [
+    "The second exam was least difficult than the first.",
+    "Least berarti \"paling tidak\"; untuk membandingkan dua ujian dengan than pakai less."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Rute ini kurang padat dibandingkan jalan utama.",
+  "prompt": "This route is less ___ (crowded / more crowded / crowd) than the main road.",
+  "hint": "less + bentuk dasar",
+  "ans": "This route is less crowded than the main road.",
+  "why": "Setelah less dipakai kata sifat bentuk dasar: less crowded than.",
+  "wrong": [
+   [
+    "This route is less more crowded than the main road.",
+    "Less dan more tidak bisa dipakai bersamaan; setelah less cukup crowded."
+   ],
+   [
+    "This route is less crowdeder than the main road.",
+    "Crowded tidak bisa diberi -er, dan setelah less dipakai bentuk dasar: crowded."
+   ],
+   [
+    "This route is less crowd than the main road.",
+    "Crowd adalah kata benda (kerumunan); setelah less di sini perlu kata sifat crowded."
+   ]
+  ],
+  "alt": [
+   "This route is less busy than the main road."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Bekerja dari rumah kurang melelahkan dibandingkan pulang-pergi setiap hari.",
+  "prompt": "Working from home is less ___ (tiring / tired / more tiring) than commuting every day.",
+  "hint": "less + bentuk dasar",
+  "ans": "Working from home is less tiring than commuting every day.",
+  "why": "Setelah less dipakai kata sifat bentuk dasar; \"melelahkan\" = tiring.",
+  "wrong": [
+   [
+    "Working from home is less tired than commuting every day.",
+    "Tired berarti \"lelah\" (yang dirasakan orang); kegiatan yang \"melelahkan\" adalah tiring."
+   ],
+   [
+    "Working from home is less more tiring than commuting every day.",
+    "Less dan more tidak bisa dipakai bersamaan; setelah less cukup tiring."
+   ],
+   [
+    "Working from home is less tire than commuting every day.",
+    "Tire adalah kata kerja/kata benda; setelah less di sini perlu kata sifat tiring."
+   ]
+  ],
+  "alt": [
+   "Working from home is less exhausting than commuting every day."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Medan adalah salah satu kota terbesar di Indonesia.",
+  "prompt": "Medan is one of the biggest ___ (city) in Indonesia.",
+  "hint": "salah satu dari banyak → jamak",
+  "ans": "Medan is one of the biggest cities in Indonesia.",
+  "why": "Setelah one of the + superlatif, kata bendanya jamak: one of the biggest cities.",
+  "wrong": [
+   [
+    "Medan is one of the biggest city in Indonesia.",
+    "\"Salah satu\" diambil dari banyak kota, jadi kata bendanya harus jamak: cities."
+   ],
+   [
+    "Medan is one of the biggest citys in Indonesia.",
+    "Ejaan jamaknya salah: y setelah konsonan menjadi -ies → cities."
+   ],
+   [
+    "Medan is one of the biggest cityes in Indonesia.",
+    "Ejaan jamaknya salah: y setelah konsonan menjadi -ies → cities."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Rendang adalah salah satu hidangan paling terkenal di Indonesia.",
+  "prompt": "Rendang is one of the ___ (famous) dishes in Indonesia.",
+  "hint": "famous: salah satu yang paling …",
+  "ans": "Rendang is one of the most famous dishes in Indonesia.",
+  "why": "One of the + superlatif + kata benda jamak: one of the most famous dishes.",
+  "wrong": [
+   [
+    "Rendang is one of the famousest dishes in Indonesia.",
+    "Famous tidak bisa diberi -est; pakai most famous."
+   ],
+   [
+    "Rendang is one of the most fame dishes in Indonesia.",
+    "Fame adalah kata benda (ketenaran); sebelum dishes perlu kata sifat: most famous."
+   ],
+   [
+    "Rendang is one of the most famousest dishes in Indonesia.",
+    "Sudah ada most, jadi kata sifatnya tetap bentuk dasar: most famous, tanpa -est."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Dia (pr) adalah salah satu karyawan terbaik di perusahaan kami.",
+  "prompt": "She is one of the best ___ (employee) in our company.",
+  "hint": "salah satu dari banyak → jamak",
+  "ans": "She is one of the best employees in our company.",
+  "why": "Setelah one of the + superlatif, kata bendanya jamak: one of the best employees.",
+  "wrong": [
+   [
+    "She is one of the best employee in our company.",
+    "\"Salah satu\" diambil dari banyak karyawan, jadi kata bendanya harus jamak: employees."
+   ],
+   [
+    "She is one of the best employes in our company.",
+    "Ejaan jamaknya salah: employee + s → employees (e-nya tetap dua)."
+   ],
+   [
+    "She is one of the best an employee in our company.",
+    "Setelah the best tidak bisa ada an, dan kata bendanya harus jamak: one of the best employees."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Itu salah satu hari terburuk dalam hidup saya.",
+  "prompt": "It was one of ___ (bad) days of my life.",
+  "hint": "bad: salah satu yang ter-…",
+  "ans": "It was one of the worst days of my life.",
+  "why": "One of + the + superlatif; superlatif bad adalah the worst.",
+  "wrong": [
+   [
+    "It was one of worst days of my life.",
+    "Superlatif setelah one of wajib memakai the: one of the worst days."
+   ],
+   [
+    "It was one of the most bad days of my life.",
+    "Bad tidak memakai most; bentuk \"paling\"-nya the worst."
+   ],
+   [
+    "It was one of the baddest days of my life.",
+    "Bad tidak diberi -est; bentuk \"paling\"-nya tak beraturan: the worst."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Danau Toba adalah salah satu danau terbesar di Asia Tenggara.",
+  "prompt": "Lake Toba is one of the ___ (large) lakes in Southeast Asia.",
+  "hint": "large: salah satu yang ter-…",
+  "ans": "Lake Toba is one of the largest lakes in Southeast Asia.",
+  "why": "One of the + superlatif + kata benda jamak: one of the largest lakes.",
+  "wrong": [
+   [
+    "Lake Toba is one of the most large lakes in Southeast Asia.",
+    "Large kata pendek, jadi pakai -est (largest), bukan most."
+   ],
+   [
+    "Lake Toba is one of the most largest lakes in Southeast Asia.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup largest."
+   ],
+   [
+    "Lake Toba is one of the largeest lakes in Southeast Asia.",
+    "Ejaannya salah: large sudah berakhiran e, jadi cukup tambah -st → largest."
+   ]
+  ],
+  "alt": [
+   "Lake Toba is one of the biggest lakes in Southeast Asia."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Tinggal di Yogyakarta lebih murah daripada tinggal di Jakarta.",
+  "prompt": "Living in Yogyakarta is ___ (cheap) than living in Jakarta.",
+  "hint": "cheap: lebih … daripada",
+  "ans": "Living in Yogyakarta is cheaper than living in Jakarta.",
+  "why": "Cheap satu suku kata, jadi bentuk \"lebih\"-nya cheaper than.",
+  "wrong": [
+   [
+    "Living in Yogyakarta is more cheap than living in Jakarta.",
+    "Cheap kata pendek, jadi cukup cheaper; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Living in Yogyakarta is more cheaper than living in Jakarta.",
+    "More dan -er tidak boleh dipakai bersamaan; cukup cheaper."
+   ],
+   [
+    "Living in Yogyakarta is cheapest than living in Jakarta.",
+    "Cheapest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai cheaper."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Dari ketiga hotel itu, yang ini paling nyaman.",
+  "prompt": "Of the three hotels, this one is ___ (comfortable).",
+  "hint": "comfortable: paling dari tiga",
+  "ans": "Of the three hotels, this one is the most comfortable.",
+  "why": "Paling nyaman dari tiga pilihan: the most + kata panjang → the most comfortable.",
+  "wrong": [
+   [
+    "Of the three hotels, this one is the comfortablest.",
+    "Comfortable kata panjang, jadi tidak bisa diberi -est; pakai the most comfortable."
+   ],
+   [
+    "Of the three hotels, this one is more comfortable.",
+    "More comfortable berarti \"lebih nyaman\" (dua pilihan); di antara tiga hotel pakai the most comfortable."
+   ],
+   [
+    "Of the three hotels, this one is the most comfort.",
+    "Comfort adalah kata benda (kenyamanan); di sini perlu kata sifat: the most comfortable."
+   ]
+  ],
+  "alt": [
+   "Of the three hotels, this one is most comfortable."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Tidak ada orang di kantor yang bekerja lebih keras daripada Pak Joko.",
+  "prompt": "Nobody in the office works ___ (hard) than Pak Joko.",
+  "hint": "hard: kata keterangan tanpa -ly",
+  "ans": "Nobody in the office works harder than Pak Joko.",
+  "why": "Hard sebagai kata keterangan bentuknya tetap hard, jadi \"lebih keras\" = harder than.",
+  "wrong": [
+   [
+    "Nobody in the office works more hard than Pak Joko.",
+    "Hard kata pendek, jadi cukup harder, bukan more hard."
+   ],
+   [
+    "Nobody in the office works more hardly than Pak Joko.",
+    "Hardly berarti \"hampir tidak\", bukan \"dengan keras\"; \"lebih keras\" adalah harder."
+   ],
+   [
+    "Nobody in the office works hardest than Pak Joko.",
+    "Hardest berarti \"paling keras\"; dengan than pakai bentuk \"lebih\": harder."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Laporan bulan ini tidak serinci laporan bulan lalu.",
+  "prompt": "This month's report is not as detailed ___ (as / than / like) last month's.",
+  "hint": "tidak se-…: not as … as",
+  "ans": "This month's report is not as detailed as last month's.",
+  "why": "\"Tidak serinci\" = not as detailed as; pola ini ditutup dengan as.",
+  "wrong": [
+   [
+    "This month's report is not as detailed than last month's.",
+    "Pola \"se-/sama …-nya\" adalah as … as; than hanya dipakai setelah bentuk -er/more."
+   ],
+   [
+    "This month's report is not as detailed like last month's.",
+    "Like tidak menutup pola as … as; kata keduanya harus as juga."
+   ],
+   [
+    "This month's report is not as detailed with last month's.",
+    "\"Dengan\" di sini bukan with; pola persamaannya as … as."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Mana yang lebih jauh dari sini, bandara atau stasiun?",
+  "prompt": "Which is ___ (far) from here, the airport or the station?",
+  "hint": "far: dua pilihan, tak beraturan",
+  "ans": "Which is farther from here, the airport or the station?",
+  "why": "Membandingkan dua tempat: bentuk \"lebih\" dari far adalah farther (atau further).",
+  "wrong": [
+   [
+    "Which is more far from here, the airport or the station?",
+    "Far tidak memakai more; bentuk \"lebih\"-nya farther atau further."
+   ],
+   [
+    "Which is farer from here, the airport or the station?",
+    "Far tidak cukup diberi -er; bentuk \"lebih\"-nya farther atau further."
+   ],
+   [
+    "Which is more farther from here, the airport or the station?",
+    "Farther sudah berarti \"lebih jauh\", jadi tidak perlu more lagi."
+   ]
+  ],
+  "alt": [
+   "Which is further from here, the airport or the station?"
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Macetnya bahkan lebih parah daripada yang saya perkirakan.",
+  "prompt": "The traffic was even ___ (bad) than I expected.",
+  "hint": "bad: setelah even",
+  "ans": "The traffic was even worse than I expected.",
+  "why": "\"Bahkan lebih parah\" = even + worse; bad tak beraturan.",
+  "wrong": [
+   [
+    "The traffic was even more bad than I expected.",
+    "Bad tidak memakai more; bentuk \"lebih\"-nya worse."
+   ],
+   [
+    "The traffic was even worser than I expected.",
+    "Worse sudah bentuk \"lebih\", jadi tidak ditambah -er lagi."
+   ],
+   [
+    "The traffic was even worst than I expected.",
+    "Worst berarti \"paling parah\"; dengan than pakai bentuk \"lebih\": worse."
+   ]
+  ],
+  "alt": [
+   "The traffic was even heavier than I expected."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Makanan di sini jauh lebih enak daripada di hotel.",
+  "prompt": "The food here is much better ___ (than / from / then) at the hotel.",
+  "hint": "kata pembanding setelah better",
+  "ans": "The food here is much better than at the hotel.",
+  "why": "Setelah bentuk perbandingan (much better), \"daripada\" selalu than.",
+  "wrong": [
+   [
+    "The food here is much better from at the hotel.",
+    "\"Daripada\" dalam perbandingan adalah than; from berarti \"dari\" (asal/tempat)."
+   ],
+   [
+    "The food here is much better then at the hotel.",
+    "Then berarti \"lalu/kemudian\"; kata pembandingnya than (dengan huruf a)."
+   ],
+   [
+    "The food here is much better as at the hotel.",
+    "As dipakai dalam pola as … as; setelah better kata pembandingnya than."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Apa cara terbaik untuk mempelajari kosakata baru?",
+  "prompt": "What is ___ (good) way to learn new vocabulary?",
+  "hint": "good: ter-, jangan lupa the",
+  "ans": "What is the best way to learn new vocabulary?",
+  "why": "\"Terbaik\" = the best; superlatif di depan kata benda memakai the.",
+  "wrong": [
+   [
+    "What is best way to learn new vocabulary?",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the best way."
+   ],
+   [
+    "What is the most good way to learn new vocabulary?",
+    "Good tidak memakai most; bentuk \"paling\"-nya the best."
+   ],
+   [
+    "What is the goodest way to learn new vocabulary?",
+    "Good tidak diberi -est; bentuk \"paling\"-nya tak beraturan: the best."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Dimas dua tahun lebih muda daripada istrinya.",
+  "prompt": "Dimas is two years ___ (young) than his wife.",
+  "hint": "young: selisih + bentuk -er",
+  "ans": "Dimas is two years younger than his wife.",
+  "why": "Selisih (two years) ditaruh di depan bentuk perbandingan: two years younger than.",
+  "wrong": [
+   [
+    "Dimas is two years more young than his wife.",
+    "Young kata pendek, jadi cukup younger; more hanya untuk kata sifat yang panjang."
+   ],
+   [
+    "Dimas is two years youngest than his wife.",
+    "Youngest berarti \"paling\"; untuk membandingkan dua hal dengan than pakai younger."
+   ],
+   [
+    "Dimas is two years young than his wife.",
+    "Sebelum than perlu bentuk perbandingan (younger), bukan bentuk dasar young."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "comp4",
+  "promptId": "Tahun ini saya perlu berolahraga lebih teratur.",
+  "prompt": "I need to exercise ___ (regularly) this year.",
+  "hint": "regularly: kata keterangan -ly",
+  "ans": "I need to exercise more regularly this year.",
+  "why": "Kata keterangan berakhiran -ly memakai more: more regularly.",
+  "wrong": [
+   [
+    "I need to exercise more regular this year.",
+    "Regular adalah kata sifat; untuk menerangkan exercise (kata kerja) perlu kata keterangan: more regularly."
+   ],
+   [
+    "I need to exercise regularlier this year.",
+    "Kata keterangan berakhiran -ly tidak diberi -er; pakai more regularly."
+   ],
+   [
+    "I need to exercise regularer this year.",
+    "Regular tidak bisa diberi -er, dan di sini perlu kata keterangan: more regularly."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This year I need to exercise more regularly."
+  ]
+ },
+ {
+  "set": "comp4",
+  "promptId": "Ini minggu paling sibuk dalam setahun bagi tim kami.",
+  "prompt": "This is ___ (busy) week of the year for our team.",
+  "hint": "busy: paling, jangan lupa the",
+  "ans": "This is the busiest week of the year for our team.",
+  "why": "Busy berakhiran konsonan + y: the + busiest.",
+  "wrong": [
+   [
+    "This is busiest week of the year for our team.",
+    "Bentuk \"paling\" di depan kata benda wajib diawali the: the busiest week."
+   ],
+   [
+    "This is the busyest week of the year for our team.",
+    "Ejaannya salah: y setelah konsonan berubah menjadi i sebelum -est → busiest, bukan busyest."
+   ],
+   [
+    "This is the most busiest week of the year for our team.",
+    "Most dan -est tidak boleh dipakai bersamaan; cukup the busiest."
+   ]
+  ],
+  "alt": []
+ }
+]

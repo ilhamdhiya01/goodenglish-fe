@@ -19,7 +19,6 @@ export const ROUTES = {
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",
   ADMIN_TOKENS: "/admin/tokens",
-  ADMIN_WORDS: "/admin/words",
   ADMIN_AI: "/admin/ai",
   grammarSub: (sub: string) => `/grammar/${sub}`,
   roleplay: (scenarioId: string) => `/scenario/roleplay/${scenarioId}`,
@@ -43,11 +42,6 @@ export const API_LAPORAN = `${API_BASE_URL}/me/laporan`;
 export const API_RENCANA_MINGGU = `${API_BASE_URL}/rencana/minggu`;
 export const API_ADMIN_RENCANA_MINGGU = `${API_BASE_URL}/admin/rencana/minggu`;
 export const API_AI_CHECK_SENTENCES = `${API_BASE_URL}/ai/check-sentences`;
-
-// Shared vocabulary added by admins (read by everyone, written by admins)
-export const API_WORDS = `${API_BASE_URL}/words`;
-export const API_ADMIN_WORDS = `${API_BASE_URL}/admin/words`;
-export const API_ADMIN_WORD = (id: string) => `${API_ADMIN_WORDS}/${id}`;
 
 // "Tanya AI" (Gemini, proxied by the backend)
 export const API_AI_CHAT = `${API_BASE_URL}/ai/chat`;

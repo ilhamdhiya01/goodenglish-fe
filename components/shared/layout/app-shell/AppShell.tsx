@@ -33,7 +33,6 @@ import {
 } from "@/lib/helpers/storage.helper";
 import { useSession } from "@/lib/hooks/auth/useSession";
 import { useProgress } from "@/lib/hooks/progress/useProgress";
-import { useWords } from "@/lib/hooks/words/useWords";
 import {
   kirimLaporan,
   muatLaporan,
@@ -47,7 +46,6 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
-import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 import { useAccountActions } from "../account/useAccountActions";
@@ -92,19 +90,9 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     refetch: refetchProgress,
   } = useProgress(!!session);
   const [retryingProgress, setRetryingProgress] = useState(false);
-  const { words, isError: wordsError } = useWords(!!session);
   const setSession = useAccessStore((s) => s.setSession);
-  const setWords = useSharedWordsStore((s) => s.setWords);
   const { actions, extras } = useAccountActions();
   const aiOpen = useAiChatStore((s) => s.open);
-
-  // Also re-runs after an admin edit refetches the list.
-  useEffect(() => {
-    if (words) setWords(words);
-  }, [words, setWords]);
-  // A failed word list must not lock the learner out: the app still works
-  // with just the bundled vocabulary.
-  const wordsSettled = !!words || wordsError;
 
   const [ready, setReady] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
@@ -173,9 +161,9 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   }, [isUnauthorized, router]);
 
   useEffect(() => {
-    if (!session || !progress || !wordsSettled || ready || legacy) return;
+    if (!session || !progress || ready || legacy) return;
     start(progress);
-  }, [session, progress, wordsSettled, ready, legacy, start]);
+  }, [session, progress, ready, legacy, start]);
 
   // Routes this token may not open bounce to its first allowed menu; the
   // admin dashboard lives outside this shell.

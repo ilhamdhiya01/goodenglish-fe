@@ -16,7 +16,6 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { useQuizStore } from "@/stores/useQuizStore";
-import { useExtraWords } from "@/stores/useSharedWordsStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
 
 interface LevelStat {
@@ -30,7 +29,7 @@ interface LevelStat {
 // Known / total per level the token may open (levels it may not are hidden).
 const useLevelStats = () => {
   const known = useProgressStore((s) => s.known);
-  const custom = useExtraWords();
+  const custom = useProgressStore((s) => s.custom);
   const allowed = useAccessStore((s) => s.session?.levels);
   return useMemo<LevelStat[]>(
     () =>

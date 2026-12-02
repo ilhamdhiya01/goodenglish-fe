@@ -54,7 +54,7 @@ export const PILOT = {
 /**
  * Week → grammar topic for Blok Bentuk on "Bertanya" days, filled in by the
  * admin ("level|week" → topic id: whb, irr, prep, bedo, tense, thit, conj,
- * r). Weeks without an entry use Bertanya ("r"). Replaced by the admin
+ * pron, art, modal, comp, pasif, ving, cond, r). Weeks without an entry use Bertanya ("r"). Replaced by the admin
  * mapping on the server in urutan 8.
  */
 export const GRAMMAR_WEEK_TOPIC: Record<string, string> = {};

@@ -1,0 +1,2912 @@
+[
+ {
+  "set": "art1",
+  "promptId": "Kakak perempuan saya seorang perawat.",
+  "prompt": "My sister is ___ (a / an / —) nurse.",
+  "hint": "pekerjaan, bunyi awal konsonan",
+  "ans": "My sister is a nurse.",
+  "why": "Pekerjaan (kata benda tunggal) wajib memakai a/an; nurse diawali bunyi konsonan → a nurse.",
+  "wrong": [
+   [
+    "My sister is an nurse.",
+    "Nurse diawali bunyi konsonan /n/, jadi a, bukan an."
+   ],
+   [
+    "My sister is nurse.",
+    "Dalam bahasa Inggris pekerjaan wajib memakai a/an: a nurse, bukan nurse saja."
+   ],
+   [
+    "My sister is one nurse.",
+    "One dipakai untuk menghitung jumlah; untuk menyebut pekerjaan seseorang pakai a: a nurse."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Rapatnya mulai satu jam lagi.",
+  "prompt": "The meeting starts in ___ (a / an / —) hour.",
+  "hint": "h tidak dibunyikan",
+  "ans": "The meeting starts in an hour.",
+  "why": "H pada hour tidak dibunyikan (\"awer\"), jadi bunyi awalnya vokal → an hour.",
+  "wrong": [
+   [
+    "The meeting starts in a hour.",
+    "Hour berbunyi awal vokal karena h-nya tidak dibunyikan, jadi an, bukan a."
+   ],
+   [
+    "The meeting starts in hour.",
+    "Hour kata benda tunggal yang bisa dihitung, jadi perlu an."
+   ],
+   [
+    "The meeting starts in the hour.",
+    "In the hour bukan ungkapan untuk \"satu jam lagi\"; pakai in an hour."
+   ]
+  ],
+  "alt": [
+   "The meeting starts in one hour."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Mereka adalah siswa di sekolah saya.",
+  "prompt": "They are ___ (a / an / —) students at my school.",
+  "hint": "jamak: perlu a/an atau tidak?",
+  "ans": "They are students at my school.",
+  "why": "Students jamak, jadi tidak boleh memakai a/an.",
+  "wrong": [
+   [
+    "They are a students at my school.",
+    "A hanya untuk satu benda/orang, padahal students jamak."
+   ],
+   [
+    "They are an students at my school.",
+    "An hanya untuk satu benda/orang, padahal students jamak."
+   ],
+   [
+    "They are one students at my school.",
+    "One berarti satu, padahal students jamak (lebih dari satu)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Jerman adalah sebuah negara Eropa.",
+  "prompt": "Germany is ___ (a / an / —) European country.",
+  "hint": "bunyi awal, bukan huruf awal",
+  "ans": "Germany is a European country.",
+  "why": "European diawali bunyi /yu/ (konsonan), jadi a walaupun huruf awalnya E.",
+  "wrong": [
+   [
+    "Germany is an European country.",
+    "Yang menentukan bunyi, bukan huruf: European berbunyi awal /yu/, jadi a, bukan an."
+   ],
+   [
+    "Germany is European country.",
+    "Country kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ],
+   [
+    "Germany is the European country.",
+    "The berarti hanya ada satu negara Eropa; Jerman salah satu dari banyak negara Eropa, jadi a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Ada sebuah payung di tas saya.",
+  "prompt": "There is ___ (a / an / —) umbrella in my bag.",
+  "hint": "baru disebut, bunyi awal vokal",
+  "ans": "There is an umbrella in my bag.",
+  "why": "Umbrella kata benda tunggal berawal bunyi vokal (\"ambrela\") → an umbrella.",
+  "wrong": [
+   [
+    "There is a umbrella in my bag.",
+    "Umbrella diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "There is umbrella in my bag.",
+    "Umbrella kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "There is the umbrella in my bag.",
+    "Setelah there is, benda yang baru disebut memakai a/an, bukan the."
+   ]
+  ],
+  "alt": [
+   "There is one umbrella in my bag."
+  ],
+  "orders": [
+   "In my bag there is an umbrella."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Apakah ada universitas di kotamu?",
+  "prompt": "Is there ___ (a / an / —) university in your city?",
+  "hint": "bunyi awal /yu/",
+  "ans": "Is there a university in your city?",
+  "why": "University diawali bunyi /yu/ (konsonan), jadi a university.",
+  "wrong": [
+   [
+    "Is there an university in your city?",
+    "Huruf awalnya u, tetapi bunyinya /yu/, jadi a, bukan an."
+   ],
+   [
+    "Is there university in your city?",
+    "University kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ],
+   [
+    "Is there the university in your city?",
+    "Setelah is there, benda yang ditanyakan ada-tidaknya memakai a/an, bukan the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Pak Budi adalah pria yang jujur.",
+  "prompt": "Pak Budi is ___ (a / an / —) honest man.",
+  "hint": "bunyi awal honest",
+  "ans": "Pak Budi is an honest man.",
+  "why": "H pada honest tidak dibunyikan (\"onest\"), jadi an honest man.",
+  "wrong": [
+   [
+    "Pak Budi is a honest man.",
+    "Honest berbunyi awal vokal karena h-nya tidak dibunyikan, jadi an, bukan a."
+   ],
+   [
+    "Pak Budi is honest man.",
+    "Man kata benda tunggal, jadi tetap perlu artikel: an honest man."
+   ],
+   [
+    "Pak Budi is the honest man.",
+    "The honest man berarti pria jujur tertentu yang sudah dibicarakan; untuk menggambarkan Pak Budi pakai an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya ingin minum air.",
+  "prompt": "I want to drink ___ (a / an / —) water.",
+  "hint": "air: bisa dihitung atau tidak?",
+  "ans": "I want to drink water.",
+  "why": "Water tidak bisa dihitung, jadi tidak memakai a/an.",
+  "wrong": [
+   [
+    "I want to drink a water.",
+    "Water tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "I want to drink an water.",
+    "Water tidak bisa dihitung, dan bunyi awalnya pun konsonan, jadi an salah."
+   ],
+   [
+    "I want to drink one water.",
+    "Water tidak bisa dihitung satu-dua, jadi tidak bisa memakai one."
+   ]
+  ],
+  "alt": [
+   "I want to drink some water."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Sekolah kami punya seragam.",
+  "prompt": "Our school has ___ (a / an / —) uniform.",
+  "hint": "bunyi awal /yu/",
+  "ans": "Our school has a uniform.",
+  "why": "Uniform diawali bunyi /yu/ (konsonan), jadi a uniform.",
+  "wrong": [
+   [
+    "Our school has an uniform.",
+    "Uniform berbunyi awal /yu/, bukan bunyi vokal, jadi a, bukan an."
+   ],
+   [
+    "Our school has uniform.",
+    "Uniform kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ],
+   [
+    "Our school has the uniform.",
+    "The untuk benda yang sudah jelas yang mana; di sini seragamnya baru disebut, jadi a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Tetangga saya punya sebuah mobil tua.",
+  "prompt": "My neighbor has ___ (a / an / —) old car.",
+  "hint": "lihat bunyi awal kata sifatnya",
+  "ans": "My neighbor has an old car.",
+  "why": "A/an mengikuti bunyi kata sesudahnya; old diawali bunyi vokal → an old car.",
+  "wrong": [
+   [
+    "My neighbor has a old car.",
+    "Kata tepat setelah artikel adalah old (bunyi vokal), jadi an, bukan a."
+   ],
+   [
+    "My neighbor has old car.",
+    "Car kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "My neighbor has the old car.",
+    "The old car berarti mobil tua yang sudah jelas yang mana; di sini baru disebut, jadi an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya mau tiket sekali jalan ke Surabaya.",
+  "prompt": "I want ___ (a / an / —) one-way ticket to Surabaya.",
+  "hint": "bunyi awal /w/",
+  "ans": "I want a one-way ticket to Surabaya.",
+  "why": "One-way diawali bunyi /w/ (\"wan\"), jadi a one-way ticket.",
+  "wrong": [
+   [
+    "I want an one-way ticket to Surabaya.",
+    "One berbunyi awal /w/ (\"wan\"), bukan bunyi vokal, jadi a, bukan an."
+   ],
+   [
+    "I want one-way ticket to Surabaya.",
+    "Ticket kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ],
+   [
+    "I want the one-way ticket to Surabaya.",
+    "The untuk tiket yang sudah jelas yang mana; di sini tiketnya baru mau dibeli, jadi a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Sari makan sebuah apel setiap hari.",
+  "prompt": "Sari eats ___ (a / an / —) apple every day.",
+  "hint": "satu buah, bunyi awal vokal",
+  "ans": "Sari eats an apple every day.",
+  "why": "Apple kata benda tunggal berawal bunyi vokal → an apple.",
+  "wrong": [
+   [
+    "Sari eats a apple every day.",
+    "Apple diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "Sari eats apple every day.",
+    "Apple tunggal dan bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "Sari eats the apple every day.",
+    "The apple berarti apel yang sama setiap hari; maksudnya sebuah apel (yang mana saja), jadi an."
+   ]
+  ],
+  "alt": [
+   "Sari eats one apple every day."
+  ],
+  "orders": [
+   "Every day Sari eats an apple."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Kami ada PR hari ini.",
+  "prompt": "We have ___ (a / an / —) homework today.",
+  "hint": "PR: bisa dihitung atau tidak?",
+  "ans": "We have homework today.",
+  "why": "Homework tidak bisa dihitung, jadi tidak memakai a/an.",
+  "wrong": [
+   [
+    "We have a homework today.",
+    "Homework tidak bisa dihitung, jadi \"a homework\" salah."
+   ],
+   [
+    "We have an homework today.",
+    "Homework tidak bisa dihitung, dan h-nya dibunyikan, jadi an salah."
+   ],
+   [
+    "We have one homework today.",
+    "Homework tidak bisa dihitung satu-dua, jadi tidak bisa memakai one."
+   ]
+  ],
+  "alt": [
+   "We have some homework today."
+  ],
+  "orders": [
+   "Today we have homework."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Apakah ayahmu seorang guru?",
+  "prompt": "Is your father ___ (a / an / —) teacher?",
+  "hint": "pekerjaan, satu orang",
+  "ans": "Is your father a teacher?",
+  "why": "Pekerjaan wajib memakai a/an; teacher diawali bunyi konsonan → a teacher.",
+  "wrong": [
+   [
+    "Is your father an teacher?",
+    "Teacher diawali bunyi konsonan /t/, jadi a, bukan an."
+   ],
+   [
+    "Is your father teacher?",
+    "Pekerjaan wajib memakai a/an: a teacher, bukan teacher saja."
+   ],
+   [
+    "Is your father one teacher?",
+    "One dipakai untuk menghitung; untuk menanyakan pekerjaan pakai a: a teacher."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Ibu saya seorang guru bahasa Inggris.",
+  "prompt": "My mother is ___ (a / an / —) English teacher.",
+  "hint": "pekerjaan, bunyi awal vokal",
+  "ans": "My mother is an English teacher.",
+  "why": "Pekerjaan wajib memakai a/an; English diawali bunyi vokal → an English teacher.",
+  "wrong": [
+   [
+    "My mother is a English teacher.",
+    "English diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "My mother is English teacher.",
+    "Pekerjaan wajib memakai a/an: an English teacher."
+   ],
+   [
+    "My mother is one English teacher.",
+    "One dipakai untuk menghitung; untuk menyebut pekerjaan pakai an: an English teacher."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya sakit kepala hari ini.",
+  "prompt": "I have ___ (a / an / —) headache today.",
+  "hint": "satu, bunyi awal konsonan",
+  "ans": "I have a headache today.",
+  "why": "Headache kata benda tunggal yang bisa dihitung dan h-nya dibunyikan, jadi a headache.",
+  "wrong": [
+   [
+    "I have an headache today.",
+    "H pada headache dibunyikan (konsonan), jadi a, bukan an."
+   ],
+   [
+    "I have headache today.",
+    "Dalam bahasa Inggris sakit kepala tetap perlu a: have a headache."
+   ],
+   [
+    "I have the headache today.",
+    "Ungkapannya have a headache; the tidak dipakai untuk menyebut sakit yang baru dirasakan."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Today I have a headache."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya biasanya makan sebutir telur saat sarapan.",
+  "prompt": "I usually have ___ (a / an / —) egg for breakfast.",
+  "hint": "satu butir, bunyi awal vokal",
+  "ans": "I usually have an egg for breakfast.",
+  "why": "Egg kata benda tunggal berawal bunyi vokal → an egg.",
+  "wrong": [
+   [
+    "I usually have a egg for breakfast.",
+    "Egg diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "I usually have egg for breakfast.",
+    "Egg tunggal dan bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "I usually have the egg for breakfast.",
+    "The egg berarti telur tertentu yang sudah jelas; maksudnya sebutir telur (yang mana saja), jadi an."
+   ]
+  ],
+  "alt": [
+   "I usually have one egg for breakfast."
+  ],
+  "orders": [
+   "Usually I have an egg for breakfast."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Sari tidak suka telur.",
+  "prompt": "Sari does not like ___ (a / an / —) eggs.",
+  "hint": "telur secara umum, jamak",
+  "ans": "Sari does not like eggs.",
+  "why": "Eggs jamak dan dibicarakan secara umum, jadi tanpa a/an.",
+  "wrong": [
+   [
+    "Sari does not like a eggs.",
+    "A hanya untuk satu benda, padahal eggs jamak."
+   ],
+   [
+    "Sari does not like an eggs.",
+    "An hanya untuk satu benda; eggs jamak walaupun bunyi awalnya vokal."
+   ],
+   [
+    "Sari does not like one eggs.",
+    "One berarti satu, padahal eggs jamak."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Rumah yang indah sekali!",
+  "prompt": "What ___ (a / an / —) beautiful house!",
+  "hint": "kalimat seru, bunyi awal konsonan",
+  "ans": "What a beautiful house!",
+  "why": "A/an mengikuti bunyi kata sesudahnya; beautiful diawali bunyi konsonan → a beautiful house.",
+  "wrong": [
+   [
+    "What an beautiful house!",
+    "Beautiful diawali bunyi konsonan /b/, jadi a, bukan an."
+   ],
+   [
+    "What beautiful house!",
+    "House kata benda tunggal, jadi setelah what tetap perlu a: what a beautiful house."
+   ],
+   [
+    "What the beautiful house!",
+    "Kalimat seru memakai pola what a/an + kata benda tunggal, bukan what the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya punya seorang paman di Medan.",
+  "prompt": "I have ___ (a / an / —) uncle in Medan.",
+  "hint": "bunyi awal u pada uncle",
+  "ans": "I have an uncle in Medan.",
+  "why": "Uncle diawali bunyi vokal (\"angkel\"), jadi an uncle.",
+  "wrong": [
+   [
+    "I have a uncle in Medan.",
+    "Uncle berbunyi awal vokal, berbeda dengan uniform (/yu/), jadi an, bukan a."
+   ],
+   [
+    "I have uncle in Medan.",
+    "Uncle kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "I have the uncle in Medan.",
+    "The uncle berarti paman yang sudah jelas yang mana; di sini baru disebut, jadi an."
+   ]
+  ],
+  "alt": [
+   "I have one uncle in Medan."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Rina mandi setiap pagi.",
+  "prompt": "Rina takes ___ (a / an / —) shower every morning.",
+  "hint": "ungkapan mandi",
+  "ans": "Rina takes a shower every morning.",
+  "why": "Ungkapannya take a shower; shower kata benda tunggal berawal bunyi konsonan.",
+  "wrong": [
+   [
+    "Rina takes an shower every morning.",
+    "Shower diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Rina takes shower every morning.",
+    "Shower kata benda tunggal yang bisa dihitung, jadi perlu a: take a shower."
+   ],
+   [
+    "Rina takes the shower every morning.",
+    "Ungkapan untuk mandi adalah take a shower, bukan take the shower."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every morning Rina takes a shower."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Cerita yang menarik sekali!",
+  "prompt": "What ___ (a / an / —) interesting story!",
+  "hint": "kalimat seru, bunyi awal vokal",
+  "ans": "What an interesting story!",
+  "why": "Interesting diawali bunyi vokal → what an interesting story.",
+  "wrong": [
+   [
+    "What a interesting story!",
+    "Interesting diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "What interesting story!",
+    "Story kata benda tunggal, jadi setelah what tetap perlu an."
+   ],
+   [
+    "What the interesting story!",
+    "Kalimat seru memakai pola what a/an + kata benda tunggal, bukan what the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Budi dan Andi adalah teman lama.",
+  "prompt": "Budi and Andi are ___ (a / an / —) old friends.",
+  "hint": "dua orang, jamak",
+  "ans": "Budi and Andi are old friends.",
+  "why": "Friends jamak (dua orang), jadi tidak boleh memakai a/an.",
+  "wrong": [
+   [
+    "Budi and Andi are a old friends.",
+    "A hanya untuk satu orang, padahal friends jamak."
+   ],
+   [
+    "Budi and Andi are an old friends.",
+    "An hanya untuk satu orang; old friends jamak walaupun old berawal bunyi vokal."
+   ],
+   [
+    "Budi and Andi are one old friends.",
+    "One berarti satu, padahal Budi dan Andi dua orang (friends)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Hari ini hari yang panas.",
+  "prompt": "It is ___ (a / an / —) hot day today.",
+  "hint": "h dibunyikan atau tidak?",
+  "ans": "It is a hot day today.",
+  "why": "H pada hot dibunyikan (konsonan), jadi a hot day.",
+  "wrong": [
+   [
+    "It is an hot day today.",
+    "H pada hot dibunyikan, tidak seperti hour, jadi a, bukan an."
+   ],
+   [
+    "It is hot day today.",
+    "Day kata benda tunggal yang bisa dihitung, jadi perlu a: a hot day."
+   ],
+   [
+    "It is the hot day today.",
+    "The hot day berarti hari panas tertentu yang sudah dibicarakan; untuk menggambarkan hari ini pakai a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Bali adalah sebuah pulau.",
+  "prompt": "Bali is ___ (a / an / —) island.",
+  "hint": "satu, bunyi awal vokal",
+  "ans": "Bali is an island.",
+  "why": "Island kata benda tunggal berawal bunyi vokal (\"ailend\") → an island.",
+  "wrong": [
+   [
+    "Bali is a island.",
+    "Island diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "Bali is island.",
+    "Island tunggal dan bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "Bali is the island.",
+    "The island berarti pulau tertentu yang sudah dibicarakan; \"sebuah pulau\" → an island."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Ada seekor kucing di bawah meja.",
+  "prompt": "There is ___ (a / an / —) cat under the table.",
+  "hint": "baru disebut, satu ekor",
+  "ans": "There is a cat under the table.",
+  "why": "Cat kata benda tunggal yang baru disebut dan berawal bunyi konsonan → a cat.",
+  "wrong": [
+   [
+    "There is an cat under the table.",
+    "Cat diawali bunyi konsonan /k/, jadi a, bukan an."
+   ],
+   [
+    "There is cat under the table.",
+    "Cat kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ],
+   [
+    "There is the cat under the table.",
+    "Setelah there is, benda yang baru disebut memakai a/an, bukan the."
+   ]
+  ],
+  "alt": [
+   "There is one cat under the table."
+  ],
+  "orders": [
+   "Under the table there is a cat."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Saya punya ide!",
+  "prompt": "I have ___ (a / an / —) idea!",
+  "hint": "baru muncul, bunyi awal vokal",
+  "ans": "I have an idea!",
+  "why": "Idea kata benda tunggal berawal bunyi vokal (\"aidia\") → an idea.",
+  "wrong": [
+   [
+    "I have a idea!",
+    "Idea diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "I have idea!",
+    "Idea tunggal dan bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "I have the idea!",
+    "The idea berarti ide yang sudah dibicarakan; ide yang baru muncul → an idea."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Dimas suka sekali musik Indonesia.",
+  "prompt": "Dimas loves ___ (a / an / —) Indonesian music.",
+  "hint": "musik: bisa dihitung atau tidak?",
+  "ans": "Dimas loves Indonesian music.",
+  "why": "Music tidak bisa dihitung, jadi tidak memakai a/an.",
+  "wrong": [
+   [
+    "Dimas loves a Indonesian music.",
+    "Music tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "Dimas loves an Indonesian music.",
+    "Indonesian memang berawal bunyi vokal, tetapi music tidak bisa dihitung, jadi an salah."
+   ],
+   [
+    "Dimas loves one Indonesian music.",
+    "Music tidak bisa dihitung satu-dua, jadi tidak bisa memakai one."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art1",
+  "promptId": "Dia (pr) punya seekor anjing dan dua ekor kucing.",
+  "prompt": "She has ___ (a / an / —) dog and two cats.",
+  "hint": "satu ekor, bunyi awal konsonan",
+  "ans": "She has a dog and two cats.",
+  "why": "Dog kata benda tunggal yang bisa dihitung dan berawal bunyi konsonan → a dog.",
+  "wrong": [
+   [
+    "She has an dog and two cats.",
+    "Dog diawali bunyi konsonan /d/, jadi a, bukan an."
+   ],
+   [
+    "She has dog and two cats.",
+    "Dog tunggal dan bisa dihitung, jadi wajib ada a (berbeda dengan two cats)."
+   ],
+   [
+    "She has the dog and two cats.",
+    "The dog berarti anjing yang sudah jelas yang mana; di sini baru disebut, jadi a."
+   ]
+  ],
+  "alt": [
+   "She has one dog and two cats."
+  ],
+  "orders": [
+   "She has two cats and a dog."
+  ]
+ },
+ {
+  "set": "art1",
+  "promptId": "Harimau adalah hewan.",
+  "prompt": "A tiger is ___ (a / an / —) animal.",
+  "hint": "satu jenis, bunyi awal vokal",
+  "ans": "A tiger is an animal.",
+  "why": "Animal kata benda tunggal berawal bunyi vokal → an animal.",
+  "wrong": [
+   [
+    "A tiger is a animal.",
+    "Animal diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "A tiger is animal.",
+    "Animal tunggal dan bisa dihitung, jadi wajib ada an."
+   ],
+   [
+    "A tiger is the animal.",
+    "The animal berarti hewan tertentu; harimau hanya salah satu jenis hewan, jadi an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Saya membeli sebuah jaket, tetapi jaket itu terlalu kecil.",
+  "prompt": "I bought a jacket, but ___ (a / an / the) jacket is too small.",
+  "hint": "sudah disebut sebelumnya",
+  "ans": "I bought a jacket, but the jacket is too small.",
+  "why": "Jaketnya sudah disebut (a jacket), jadi penyebutan kedua memakai the.",
+  "wrong": [
+   [
+    "I bought a jacket, but a jacket is too small.",
+    "A jacket berarti jaket lain yang baru disebut; jaketnya sudah disebut tadi, jadi the."
+   ],
+   [
+    "I bought a jacket, but an jacket is too small.",
+    "An tidak cocok: jacket berawal bunyi konsonan, dan jaketnya sudah disebut, jadi the."
+   ],
+   [
+    "I bought a jacket, but jacket is too small.",
+    "Jacket kata benda tunggal, tidak bisa tanpa artikel; karena sudah disebut, pakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Ada sebuah kedai kopi baru di dekat kantor saya.",
+  "prompt": "There is ___ (a / an / the) new coffee shop near my office.",
+  "hint": "baru disebut pertama kali",
+  "ans": "There is a new coffee shop near my office.",
+  "why": "Kedai kopinya baru disebut pertama kali; new berawal bunyi konsonan → a.",
+  "wrong": [
+   [
+    "There is the new coffee shop near my office.",
+    "Setelah there is, benda yang baru diperkenalkan memakai a/an, bukan the."
+   ],
+   [
+    "There is an new coffee shop near my office.",
+    "New diawali bunyi konsonan /n/, jadi a, bukan an."
+   ],
+   [
+    "There is new coffee shop near my office.",
+    "Coffee shop kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": [
+   "There is one new coffee shop near my office."
+  ],
+  "orders": [
+   "Near my office there is a new coffee shop."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Saya ada janji dengan dokter gigi jam tiga.",
+  "prompt": "I have ___ (a / an / the) appointment with the dentist at three.",
+  "hint": "baru disebut, bunyi awal vokal",
+  "ans": "I have an appointment with the dentist at three.",
+  "why": "Janjinya baru disebut; appointment berawal bunyi vokal → an appointment.",
+  "wrong": [
+   [
+    "I have the appointment with the dentist at three.",
+    "The appointment berarti janji yang sudah dibicarakan; di sini baru diberitahukan, jadi an."
+   ],
+   [
+    "I have a appointment with the dentist at three.",
+    "Appointment diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "I have appointment with the dentist at three.",
+    "Appointment kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At three I have an appointment with the dentist."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Sari mengirimi saya sebuah pesan. Saya membaca pesan itu tadi pagi.",
+  "prompt": "Sari sent me a message. I read ___ (a / an / the) message this morning.",
+  "hint": "sudah disebut sebelumnya",
+  "ans": "Sari sent me a message. I read the message this morning.",
+  "why": "Pesannya sudah disebut di kalimat pertama, jadi the message.",
+  "wrong": [
+   [
+    "Sari sent me a message. I read a message this morning.",
+    "A message berarti pesan lain yang baru disebut; yang dimaksud pesan dari Sari tadi, jadi the."
+   ],
+   [
+    "Sari sent me a message. I read an message this morning.",
+    "An tidak cocok: message berawal bunyi konsonan, dan pesannya sudah disebut, jadi the."
+   ],
+   [
+    "Sari sent me a message. I read message this morning.",
+    "Message kata benda tunggal, tidak bisa tanpa artikel; karena sudah disebut, pakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Saya melihat seekor ular di kebun. Ular itu besar sekali!",
+  "prompt": "I saw ___ (a / an / the) snake in the garden. The snake was huge!",
+  "hint": "baru disebut pertama kali",
+  "ans": "I saw a snake in the garden. The snake was huge!",
+  "why": "Ularnya baru disebut pertama kali → a snake; penyebutan kedua baru the snake.",
+  "wrong": [
+   [
+    "I saw the snake in the garden. The snake was huge!",
+    "The dipakai setelah ularnya pernah disebut; ini penyebutan pertama, jadi a."
+   ],
+   [
+    "I saw an snake in the garden. The snake was huge!",
+    "Snake diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "I saw snake in the garden. The snake was huge!",
+    "Snake kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Ada sebuah ATM di sebelah apotek itu.",
+  "prompt": "There is ___ (a / an / the) ATM next to the pharmacy.",
+  "hint": "bunyi awal singkatan",
+  "ans": "There is an ATM next to the pharmacy.",
+  "why": "ATM dibaca \"ei-ti-em\" (bunyi awal vokal) dan baru disebut → an ATM.",
+  "wrong": [
+   [
+    "There is a ATM next to the pharmacy.",
+    "ATM dibaca \"ei-ti-em\", bunyi awalnya vokal, jadi an, bukan a."
+   ],
+   [
+    "There is the ATM next to the pharmacy.",
+    "Setelah there is, benda yang baru diperkenalkan memakai a/an, bukan the."
+   ],
+   [
+    "There is ATM next to the pharmacy.",
+    "ATM kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": [
+   "There is one ATM next to the pharmacy."
+  ],
+  "orders": [
+   "Next to the pharmacy there is an ATM."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Kami menemukan sebuah hotel di internet, tetapi hotel itu penuh.",
+  "prompt": "We found a hotel online, but ___ (a / an / the) hotel was full.",
+  "hint": "hotel yang tadi disebut",
+  "ans": "We found a hotel online, but the hotel was full.",
+  "why": "Hotelnya sudah disebut (a hotel), jadi penyebutan kedua memakai the.",
+  "wrong": [
+   [
+    "We found a hotel online, but a hotel was full.",
+    "A hotel berarti hotel lain yang baru disebut; hotelnya sudah disebut tadi, jadi the."
+   ],
+   [
+    "We found a hotel online, but an hotel was full.",
+    "Hotel berawal bunyi konsonan (h dibunyikan), dan hotelnya sudah disebut, jadi the."
+   ],
+   [
+    "We found a hotel online, but hotel was full.",
+    "Hotel kata benda tunggal, tidak bisa tanpa artikel; karena sudah disebut, pakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Adik perempuan saya ingin menjadi dokter.",
+  "prompt": "My sister wants to be ___ (a / an / the) doctor.",
+  "hint": "pekerjaan",
+  "ans": "My sister wants to be a doctor.",
+  "why": "Pekerjaan memakai a/an; doctor berawal bunyi konsonan → a doctor.",
+  "wrong": [
+   [
+    "My sister wants to be the doctor.",
+    "The doctor berarti dokter tertentu; untuk menyebut pekerjaan atau cita-cita pakai a."
+   ],
+   [
+    "My sister wants to be an doctor.",
+    "Doctor diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "My sister wants to be doctor.",
+    "Pekerjaan wajib memakai a/an: a doctor, bukan doctor saja."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Andi sedang belajar untuk menjadi insinyur.",
+  "prompt": "Andi is studying to be ___ (a / an / the) engineer.",
+  "hint": "pekerjaan, bunyi awal vokal",
+  "ans": "Andi is studying to be an engineer.",
+  "why": "Pekerjaan memakai a/an; engineer berawal bunyi vokal → an engineer.",
+  "wrong": [
+   [
+    "Andi is studying to be the engineer.",
+    "The engineer berarti insinyur tertentu; untuk menyebut pekerjaan atau cita-cita pakai an."
+   ],
+   [
+    "Andi is studying to be a engineer.",
+    "Engineer diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "Andi is studying to be engineer.",
+    "Pekerjaan wajib memakai a/an: an engineer, bukan engineer saja."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Jangan menatap matahari secara langsung.",
+  "prompt": "Do not look directly at ___ (a / an / the) sun.",
+  "hint": "hanya ada satu",
+  "ans": "Do not look directly at the sun.",
+  "why": "Matahari hanya ada satu, jadi selalu the sun.",
+  "wrong": [
+   [
+    "Do not look directly at a sun.",
+    "A sun berarti salah satu dari banyak matahari; matahari kita hanya satu, jadi the."
+   ],
+   [
+    "Do not look directly at an sun.",
+    "An tidak cocok: sun berawal bunyi konsonan, dan matahari hanya satu, jadi the."
+   ],
+   [
+    "Do not look directly at sun.",
+    "Sun kata benda tunggal; karena hanya ada satu, wajib the sun."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Saya menemukan resep ini di internet.",
+  "prompt": "I found this recipe on ___ (a / an / the) internet.",
+  "hint": "hanya ada satu",
+  "ans": "I found this recipe on the internet.",
+  "why": "Internet hanya ada satu dan semua orang tahu yang mana, jadi the internet.",
+  "wrong": [
+   [
+    "I found this recipe on an internet.",
+    "Internet memang berawal bunyi vokal, tetapi internet hanya satu, jadi the, bukan an."
+   ],
+   [
+    "I found this recipe on a internet.",
+    "A tidak cocok: internet hanya ada satu (dan bunyi awalnya vokal), jadi the."
+   ],
+   [
+    "I found this recipe on internet.",
+    "Ungkapannya on the internet; internet selalu memakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Bisakah kamu merekomendasikan restoran yang bagus di dekat sini?",
+  "prompt": "Can you recommend ___ (a / an / the) good restaurant near here?",
+  "hint": "belum jelas yang mana",
+  "ans": "Can you recommend a good restaurant near here?",
+  "why": "Restorannya belum diketahui yang mana (yang mana saja asal bagus) → a good restaurant.",
+  "wrong": [
+   [
+    "Can you recommend the good restaurant near here?",
+    "The good restaurant berarti restoran yang sudah jelas; penanya justru belum tahu yang mana, jadi a."
+   ],
+   [
+    "Can you recommend an good restaurant near here?",
+    "Good diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Can you recommend good restaurant near here?",
+    "Restaurant kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Kami menunggu selama satu jam, tetapi busnya tidak pernah datang.",
+  "prompt": "We waited for ___ (a / an / the) hour, but the bus never came.",
+  "hint": "h tidak dibunyikan",
+  "ans": "We waited for an hour, but the bus never came.",
+  "why": "H pada hour tidak dibunyikan, jadi an hour (satu jam).",
+  "wrong": [
+   [
+    "We waited for a hour, but the bus never came.",
+    "Hour berbunyi awal vokal karena h-nya tidak dibunyikan, jadi an, bukan a."
+   ],
+   [
+    "We waited for the hour, but the bus never came.",
+    "The hour berarti jam tertentu yang sudah jelas; maksudnya selama satu jam, jadi an."
+   ],
+   [
+    "We waited for hour, but the bus never came.",
+    "Hour kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": [
+   "We waited for one hour, but the bus never came."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Apa ibu kota Jepang?",
+  "prompt": "What is ___ (a / an / the) capital of Japan?",
+  "hint": "hanya satu di negara itu",
+  "ans": "What is the capital of Japan?",
+  "why": "Ibu kota sebuah negara hanya satu, jadi the capital of Japan.",
+  "wrong": [
+   [
+    "What is a capital of Japan?",
+    "A capital berarti salah satu dari beberapa ibu kota; Jepang hanya punya satu, jadi the."
+   ],
+   [
+    "What is an capital of Japan?",
+    "An tidak cocok: capital berawal bunyi konsonan, dan ibu kotanya hanya satu, jadi the."
+   ],
+   [
+    "What is capital of Japan?",
+    "Capital kata benda tunggal yang jelas yang mana (of Japan), jadi wajib the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Rina punya seekor kucing dan seekor anjing. Kucing itu sudah sangat tua.",
+  "prompt": "Rina has ___ (a / an / the) cat and a dog. The cat is very old.",
+  "hint": "baru disebut pertama kali",
+  "ans": "Rina has a cat and a dog. The cat is very old.",
+  "why": "Kucingnya baru disebut pertama kali → a cat; penyebutan kedua baru the cat.",
+  "wrong": [
+   [
+    "Rina has the cat and a dog. The cat is very old.",
+    "The dipakai setelah kucingnya pernah disebut; ini penyebutan pertama, jadi a."
+   ],
+   [
+    "Rina has an cat and a dog. The cat is very old.",
+    "Cat diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Rina has cat and a dog. The cat is very old.",
+    "Cat kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": [
+   "Rina has one cat and a dog. The cat is very old."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Itu ide yang bagus sekali!",
+  "prompt": "That is ___ (a / an / the) excellent idea!",
+  "hint": "menilai, bunyi awal vokal",
+  "ans": "That is an excellent idea!",
+  "why": "Ide itu dinilai sebagai salah satu ide bagus; excellent berawal bunyi vokal → an.",
+  "wrong": [
+   [
+    "That is the excellent idea!",
+    "The excellent idea berarti ide bagus tertentu yang sudah dibicarakan; untuk menilai pakai an."
+   ],
+   [
+    "That is a excellent idea!",
+    "Excellent diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "That is excellent idea!",
+    "Idea kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Ibu sedang memasak di dapur.",
+  "prompt": "Mom is cooking in ___ (a / an / the) kitchen.",
+  "hint": "dapur di rumah sendiri",
+  "ans": "Mom is cooking in the kitchen.",
+  "why": "Yang dimaksud dapur di rumah itu, jadi sudah jelas yang mana → the kitchen.",
+  "wrong": [
+   [
+    "Mom is cooking in a kitchen.",
+    "A kitchen berarti sebuah dapur entah di mana; ini dapur rumah sendiri, jadi the."
+   ],
+   [
+    "Mom is cooking in an kitchen.",
+    "An tidak cocok: kitchen berawal bunyi konsonan, dan dapurnya sudah jelas, jadi the."
+   ],
+   [
+    "Mom is cooking in kitchen.",
+    "Kitchen kata benda tunggal, tidak bisa tanpa artikel; pakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Bandung adalah kota yang indah.",
+  "prompt": "Bandung is ___ (a / an / the) beautiful city.",
+  "hint": "salah satu dari banyak",
+  "ans": "Bandung is a beautiful city.",
+  "why": "Bandung digambarkan sebagai salah satu kota indah → a beautiful city.",
+  "wrong": [
+   [
+    "Bandung is the beautiful city.",
+    "The beautiful city berarti hanya ada satu kota indah; Bandung salah satunya, jadi a."
+   ],
+   [
+    "Bandung is an beautiful city.",
+    "Beautiful diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Bandung is beautiful city.",
+    "City kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Apakah ada lift di gedung ini?",
+  "prompt": "Is there ___ (a / an / the) elevator in this building?",
+  "hint": "ada atau tidak, bunyi awal vokal",
+  "ans": "Is there an elevator in this building?",
+  "why": "Liftnya baru ditanyakan ada-tidaknya; elevator berawal bunyi vokal → an elevator.",
+  "wrong": [
+   [
+    "Is there the elevator in this building?",
+    "Setelah is there, benda yang ditanyakan ada-tidaknya memakai a/an, bukan the."
+   ],
+   [
+    "Is there a elevator in this building?",
+    "Elevator diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "Is there elevator in this building?",
+    "Elevator kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Ini restoran terbaik di kota ini.",
+  "prompt": "This is ___ (a / an / the) best restaurant in town.",
+  "hint": "paling … (superlatif)",
+  "ans": "This is the best restaurant in town.",
+  "why": "Sebelum superlatif (best) selalu the.",
+  "wrong": [
+   [
+    "This is a best restaurant in town.",
+    "Yang terbaik hanya satu, jadi sebelum best pakai the, bukan a."
+   ],
+   [
+    "This is an best restaurant in town.",
+    "Sebelum superlatif pakai the; an juga tidak cocok dengan bunyi awal best."
+   ],
+   [
+    "This is best restaurant in town.",
+    "Superlatif + kata benda wajib memakai the: the best restaurant."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Januari adalah bulan pertama dalam setahun.",
+  "prompt": "January is ___ (a / an / the) first month of the year.",
+  "hint": "urutan (pertama, kedua…)",
+  "ans": "January is the first month of the year.",
+  "why": "Sebelum kata urutan (first) dipakai the: the first month.",
+  "wrong": [
+   [
+    "January is a first month of the year.",
+    "Bulan pertama hanya satu, jadi sebelum first pakai the, bukan a."
+   ],
+   [
+    "January is an first month of the year.",
+    "Sebelum kata urutan pakai the; an juga tidak cocok dengan bunyi awal first."
+   ],
+   [
+    "January is first month of the year.",
+    "Kata urutan + kata benda wajib memakai the: the first month."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Dimas membeli sebuah laptop minggu lalu. Laptop itu sangat cepat.",
+  "prompt": "Dimas bought ___ (a / an / the) laptop last week. The laptop is very fast.",
+  "hint": "baru disebut pertama kali",
+  "ans": "Dimas bought a laptop last week. The laptop is very fast.",
+  "why": "Laptopnya baru disebut pertama kali → a laptop; penyebutan kedua baru the laptop.",
+  "wrong": [
+   [
+    "Dimas bought the laptop last week. The laptop is very fast.",
+    "The dipakai setelah laptopnya pernah disebut; ini penyebutan pertama, jadi a."
+   ],
+   [
+    "Dimas bought an laptop last week. The laptop is very fast.",
+    "Laptop diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Dimas bought laptop last week. The laptop is very fast.",
+    "Laptop kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Dia (lk) menceritakan sebuah kisah menarik kepada kami. Kisah itu nyata.",
+  "prompt": "He told us ___ (a / an / the) interesting story. The story was true.",
+  "hint": "baru disebut, bunyi awal vokal",
+  "ans": "He told us an interesting story. The story was true.",
+  "why": "Ceritanya baru disebut pertama kali; interesting berawal bunyi vokal → an.",
+  "wrong": [
+   [
+    "He told us the interesting story. The story was true.",
+    "The dipakai setelah ceritanya pernah disebut; ini penyebutan pertama, jadi an."
+   ],
+   [
+    "He told us a interesting story. The story was true.",
+    "Interesting diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "He told us interesting story. The story was true.",
+    "Story kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Dimas dan saya bekerja di perusahaan yang sama.",
+  "prompt": "Dimas and I work at ___ (a / an / the) same company.",
+  "hint": "pasangan tetap kata same",
+  "ans": "Dimas and I work at the same company.",
+  "why": "Same selalu didahului the: the same company.",
+  "wrong": [
+   [
+    "Dimas and I work at a same company.",
+    "Same tidak pernah memakai a; selalu the same."
+   ],
+   [
+    "Dimas and I work at an same company.",
+    "Same tidak pernah memakai an; selalu the same."
+   ],
+   [
+    "Dimas and I work at same company.",
+    "Same tidak bisa berdiri tanpa the: the same company."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Itu rapat yang lama, jadi semua orang capek.",
+  "prompt": "It was ___ (a / an / the) long meeting, so everyone was tired.",
+  "hint": "menggambarkan, satu benda",
+  "ans": "It was a long meeting, so everyone was tired.",
+  "why": "Rapatnya baru digambarkan (rapat yang lama) → a long meeting.",
+  "wrong": [
+   [
+    "It was the long meeting, so everyone was tired.",
+    "The long meeting berarti rapat lama yang sudah dibicarakan; di sini baru digambarkan, jadi a."
+   ],
+   [
+    "It was an long meeting, so everyone was tired.",
+    "Long diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "It was long meeting, so everyone was tired.",
+    "Meeting kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Saya makan sebuah jeruk dan sebuah pisang. Jeruk itu manis sekali.",
+  "prompt": "I ate ___ (a / an / the) orange and a banana. The orange was very sweet.",
+  "hint": "baru disebut, bunyi awal vokal",
+  "ans": "I ate an orange and a banana. The orange was very sweet.",
+  "why": "Jeruknya baru disebut pertama kali; orange berawal bunyi vokal → an orange.",
+  "wrong": [
+   [
+    "I ate the orange and a banana. The orange was very sweet.",
+    "The dipakai setelah jeruknya pernah disebut; ini penyebutan pertama, jadi an."
+   ],
+   [
+    "I ate a orange and a banana. The orange was very sweet.",
+    "Orange diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "I ate orange and a banana. The orange was very sweet.",
+    "Orange di sini buah tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": [
+   "I ate one orange and a banana. The orange was very sweet."
+  ]
+ },
+ {
+  "set": "art2",
+  "promptId": "Siapa orang tertua di keluargamu?",
+  "prompt": "Who is ___ (a / an / the) oldest person in your family?",
+  "hint": "paling … (superlatif)",
+  "ans": "Who is the oldest person in your family?",
+  "why": "Sebelum superlatif (oldest) selalu the.",
+  "wrong": [
+   [
+    "Who is an oldest person in your family?",
+    "Oldest memang berawal bunyi vokal, tetapi superlatif memakai the, bukan an."
+   ],
+   [
+    "Who is a oldest person in your family?",
+    "Yang tertua hanya satu, jadi sebelum oldest pakai the, bukan a."
+   ],
+   [
+    "Who is oldest person in your family?",
+    "Superlatif + kata benda wajib memakai the: the oldest person."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Apakah Anda mau secangkir teh?",
+  "prompt": "Would you like ___ (a / an / the) cup of tea?",
+  "hint": "secangkir, baru ditawarkan",
+  "ans": "Would you like a cup of tea?",
+  "why": "Secangkir teh yang baru ditawarkan → a cup of tea.",
+  "wrong": [
+   [
+    "Would you like the cup of tea?",
+    "The cup of tea berarti cangkir teh tertentu yang sudah jelas; ini baru ditawarkan, jadi a."
+   ],
+   [
+    "Would you like an cup of tea?",
+    "Cup diawali bunyi konsonan, jadi a, bukan an."
+   ],
+   [
+    "Would you like cup of tea?",
+    "Cup kata benda tunggal yang bisa dihitung, jadi wajib ada a."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Apakah kamar ini punya AC?",
+  "prompt": "Does this room have ___ (a / an / the) air conditioner?",
+  "hint": "ada atau tidak, bunyi awal vokal",
+  "ans": "Does this room have an air conditioner?",
+  "why": "AC-nya baru ditanyakan ada-tidaknya; air berawal bunyi vokal → an air conditioner.",
+  "wrong": [
+   [
+    "Does this room have the air conditioner?",
+    "The air conditioner berarti AC yang sudah jelas; di sini baru ditanyakan ada atau tidak, jadi an."
+   ],
+   [
+    "Does this room have a air conditioner?",
+    "Air diawali bunyi vokal, jadi an, bukan a."
+   ],
+   [
+    "Does this room have air conditioner?",
+    "Air conditioner kata benda tunggal yang bisa dihitung, jadi wajib ada an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art2",
+  "promptId": "Bisa tolong tutup pintunya?",
+  "prompt": "Can you close ___ (a / an / the) door, please?",
+  "hint": "pintu yang sudah jelas",
+  "ans": "Can you close the door, please?",
+  "why": "Pembicara dan pendengar sama-sama tahu pintu yang dimaksud, jadi the door.",
+  "wrong": [
+   [
+    "Can you close a door, please?",
+    "A door berarti pintu yang mana saja; yang dimaksud pintu ruangan ini, jadi the."
+   ],
+   [
+    "Can you close an door, please?",
+    "An tidak cocok: door berawal bunyi konsonan, dan pintunya sudah jelas, jadi the."
+   ],
+   [
+    "Can you close door, please?",
+    "Door kata benda tunggal, tidak bisa tanpa artikel; pakai the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Banyak orang percaya bahwa anjing adalah hewan yang setia.",
+  "prompt": "Many people believe that ___ (a / an / the / —) dogs are loyal animals.",
+  "hint": "anjing secara umum",
+  "ans": "Many people believe that dogs are loyal animals.",
+  "why": "Membicarakan anjing secara umum (jamak) → tanpa artikel.",
+  "wrong": [
+   [
+    "Many people believe that the dogs are loyal animals.",
+    "The dogs berarti anjing-anjing tertentu; yang dimaksud semua anjing secara umum."
+   ],
+   [
+    "Many people believe that a dogs are loyal animals.",
+    "A hanya untuk kata benda tunggal, padahal dogs jamak."
+   ],
+   [
+    "Many people believe that an dogs are loyal animals.",
+    "An hanya untuk kata benda tunggal, padahal dogs jamak."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kakak laki-laki saya bekerja di Amerika Serikat.",
+  "prompt": "My older brother works in ___ (a / an / the / —) United States.",
+  "hint": "nama negara + States",
+  "ans": "My older brother works in the United States.",
+  "why": "Nama negara yang mengandung States memakai the: the United States.",
+  "wrong": [
+   [
+    "My older brother works in United States.",
+    "United States termasuk pengecualian: nama negara ini wajib memakai the."
+   ],
+   [
+    "My older brother works in a United States.",
+    "Negara ini hanya satu, jadi the United States, bukan a."
+   ],
+   [
+    "My older brother works in an United States.",
+    "United berbunyi awal /yu/ dan negaranya hanya satu, jadi the, bukan an."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kakek saya selalu berkata bahwa hidup itu singkat.",
+  "prompt": "My grandfather always says that ___ (a / an / the / —) life is short.",
+  "hint": "hidup secara umum",
+  "ans": "My grandfather always says that life is short.",
+  "why": "Life sebagai hal umum (kehidupan) tidak memakai artikel.",
+  "wrong": [
+   [
+    "My grandfather always says that the life is short.",
+    "The life berarti kehidupan tertentu (mis. the life of a farmer); hidup secara umum tanpa the."
+   ],
+   [
+    "My grandfather always says that a life is short.",
+    "A life berarti satu kehidupan seseorang; untuk hidup secara umum tidak dipakai artikel."
+   ],
+   [
+    "My grandfather always says that an life is short.",
+    "An tidak cocok: life berawal bunyi konsonan, dan hidup secara umum tanpa artikel."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Sepupu saya sedang kuliah di Belanda tahun ini.",
+  "prompt": "My cousin is studying in ___ (a / an / the / —) Netherlands this year.",
+  "hint": "nama negara berakhiran -s",
+  "ans": "My cousin is studying in the Netherlands this year.",
+  "why": "The Netherlands termasuk nama negara yang selalu memakai the.",
+  "wrong": [
+   [
+    "My cousin is studying in Netherlands this year.",
+    "Netherlands termasuk pengecualian: nama negara ini wajib memakai the."
+   ],
+   [
+    "My cousin is studying in a Netherlands this year.",
+    "Nama negara ini berbentuk jamak (-s) dan hanya satu, jadi the, bukan a."
+   ],
+   [
+    "My cousin is studying in an Netherlands this year.",
+    "Nama negara ini memakai the; an juga tidak cocok dengan bunyi awal Netherlands."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This year my cousin is studying in the Netherlands."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Putri berhenti makan daging dua tahun yang lalu.",
+  "prompt": "Putri stopped eating ___ (a / an / the / —) meat two years ago.",
+  "hint": "daging secara umum",
+  "ans": "Putri stopped eating meat two years ago.",
+  "why": "Daging secara umum (tak terhitung) → tanpa artikel.",
+  "wrong": [
+   [
+    "Putri stopped eating the meat two years ago.",
+    "The meat berarti daging tertentu; yang dimaksud daging secara umum."
+   ],
+   [
+    "Putri stopped eating a meat two years ago.",
+    "Meat tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "Putri stopped eating an meat two years ago.",
+    "Meat tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Two years ago Putri stopped eating meat."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Kata orang, uang tidak bisa membeli kebahagiaan.",
+  "prompt": "They say ___ (a / an / the / —) money cannot buy happiness.",
+  "hint": "uang secara umum",
+  "ans": "They say money cannot buy happiness.",
+  "why": "Uang secara umum (tak terhitung) → tanpa artikel.",
+  "wrong": [
+   [
+    "They say the money cannot buy happiness.",
+    "The money berarti uang tertentu; peribahasa ini tentang uang secara umum."
+   ],
+   [
+    "They say a money cannot buy happiness.",
+    "Money tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "They say an money cannot buy happiness.",
+    "Money tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Apakah kamu pernah ke Filipina?",
+  "prompt": "Have you ever been to ___ (a / an / the / —) Philippines?",
+  "hint": "nama negara kepulauan, -s",
+  "ans": "Have you ever been to the Philippines?",
+  "why": "The Philippines termasuk nama negara yang selalu memakai the.",
+  "wrong": [
+   [
+    "Have you ever been to Philippines?",
+    "Philippines termasuk pengecualian: nama negara kepulauan ini wajib memakai the."
+   ],
+   [
+    "Have you ever been to a Philippines?",
+    "Nama negara ini berbentuk jamak (-s) dan hanya satu, jadi the, bukan a."
+   ],
+   [
+    "Have you ever been to an Philippines?",
+    "Nama negara ini memakai the; an juga tidak cocok dengan bunyi awal Philippines."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Apakah ayahmu suka musik klasik?",
+  "prompt": "Does your father like ___ (a / an / the / —) classical music?",
+  "hint": "musik secara umum",
+  "ans": "Does your father like classical music?",
+  "why": "Jenis musik secara umum (tak terhitung) → tanpa artikel.",
+  "wrong": [
+   [
+    "Does your father like the classical music?",
+    "The classical music berarti musik klasik tertentu; yang ditanyakan kesukaan secara umum."
+   ],
+   [
+    "Does your father like a classical music?",
+    "Music tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "Does your father like an classical music?",
+    "Music tidak bisa dihitung (dan classical berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Saya sangat menikmati kopi yang kamu buat tadi pagi.",
+  "prompt": "I really enjoyed ___ (a / an / the / —) coffee you made this morning.",
+  "hint": "kopi tertentu, bukan umum",
+  "ans": "I really enjoyed the coffee you made this morning.",
+  "why": "Kopinya spesifik (yang kamu buat tadi pagi), jadi the coffee.",
+  "wrong": [
+   [
+    "I really enjoyed coffee you made this morning.",
+    "Tanpa artikel berarti kopi secara umum; ini kopi tertentu (yang kamu buat), jadi perlu the."
+   ],
+   [
+    "I really enjoyed a coffee you made this morning.",
+    "A coffee berarti secangkir kopi yang belum jelas; kopinya sudah jelas (yang kamu buat), jadi the."
+   ],
+   [
+    "I really enjoyed an coffee you made this morning.",
+    "An tidak cocok: coffee berawal bunyi konsonan, dan kopinya sudah jelas, jadi the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kami biasanya sarapan jam tujuh pada hari kerja.",
+  "prompt": "We usually have ___ (a / an / the / —) breakfast at seven on weekdays.",
+  "hint": "waktu makan",
+  "ans": "We usually have breakfast at seven on weekdays.",
+  "why": "Nama waktu makan (breakfast, lunch, dinner) tidak memakai artikel.",
+  "wrong": [
+   [
+    "We usually have the breakfast at seven on weekdays.",
+    "Have breakfast tidak memakai the; nama waktu makan tanpa artikel."
+   ],
+   [
+    "We usually have a breakfast at seven on weekdays.",
+    "Have a breakfast salah; nama waktu makan tanpa artikel (kecuali ada kata sifat di depannya)."
+   ],
+   [
+    "We usually have an breakfast at seven on weekdays.",
+    "Nama waktu makan tanpa artikel; an juga tidak cocok dengan bunyi awal breakfast."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "On weekdays we usually have breakfast at seven."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Bisakah kita makan siang bersama setelah rapat?",
+  "prompt": "Can we have ___ (a / an / the / —) lunch together after the meeting?",
+  "hint": "makan siang = have + ?",
+  "ans": "Can we have lunch together after the meeting?",
+  "why": "Nama waktu makan (lunch) tidak memakai artikel: have lunch.",
+  "wrong": [
+   [
+    "Can we have the lunch together after the meeting?",
+    "Have lunch tidak memakai the; nama waktu makan tanpa artikel."
+   ],
+   [
+    "Can we have a lunch together after the meeting?",
+    "Have a lunch salah; nama waktu makan tanpa artikel (kecuali ada kata sifat di depannya)."
+   ],
+   [
+    "Can we have an lunch together after the meeting?",
+    "Nama waktu makan tanpa artikel; an juga tidak cocok dengan bunyi awal lunch."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kami pulang lebih awal karena musik di pesta itu terlalu keras.",
+  "prompt": "We left early because ___ (a / an / the / —) music at the party was too loud.",
+  "hint": "musik tertentu, bukan umum",
+  "ans": "We left early because the music at the party was too loud.",
+  "why": "Musiknya spesifik (musik di pesta itu), jadi the music.",
+  "wrong": [
+   [
+    "We left early because music at the party was too loud.",
+    "Tanpa artikel berarti musik secara umum; ini musik tertentu (di pesta itu), jadi perlu the."
+   ],
+   [
+    "We left early because a music at the party was too loud.",
+    "Music tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "We left early because an music at the party was too loud.",
+    "Music tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Sebagian besar rekan kerja saya berbahasa Inggris dengan sangat baik.",
+  "prompt": "Most of my coworkers speak ___ (a / an / the / —) English very well.",
+  "hint": "nama bahasa",
+  "ans": "Most of my coworkers speak English very well.",
+  "why": "Nama bahasa tidak memakai artikel: speak English.",
+  "wrong": [
+   [
+    "Most of my coworkers speak the English very well.",
+    "Nama bahasa tidak memakai the (the English berarti orang Inggris)."
+   ],
+   [
+    "Most of my coworkers speak an English very well.",
+    "English di sini nama bahasa, bukan benda yang bisa dihitung, jadi tanpa an."
+   ],
+   [
+    "Most of my coworkers speak a English very well.",
+    "Nama bahasa tidak memakai artikel; a juga tidak cocok dengan bunyi awal English."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Bisa tolong ambilkan garamnya?",
+  "prompt": "Can you pass me ___ (a / an / the / —) salt, please?",
+  "hint": "garam yang ada di meja",
+  "ans": "Can you pass me the salt, please?",
+  "why": "Garam yang dimaksud jelas (yang ada di meja), jadi the salt.",
+  "wrong": [
+   [
+    "Can you pass me salt, please?",
+    "Tanpa artikel berarti garam secara umum; yang diminta garam yang ada di meja, jadi the."
+   ],
+   [
+    "Can you pass me a salt, please?",
+    "Salt tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "Can you pass me an salt, please?",
+    "Salt tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Anak-anak lelaki saya bermain basket setiap Sabtu sore.",
+  "prompt": "My sons play ___ (a / an / the / —) basketball every Saturday afternoon.",
+  "hint": "nama olahraga",
+  "ans": "My sons play basketball every Saturday afternoon.",
+  "why": "Nama olahraga setelah play tidak memakai artikel.",
+  "wrong": [
+   [
+    "My sons play the basketball every Saturday afternoon.",
+    "Play + nama olahraga tidak memakai the: play basketball."
+   ],
+   [
+    "My sons play a basketball every Saturday afternoon.",
+    "Basketball di sini nama olahraga, bukan sebuah bola, jadi tanpa a."
+   ],
+   [
+    "My sons play an basketball every Saturday afternoon.",
+    "Nama olahraga tanpa artikel; an juga tidak cocok dengan bunyi awal basketball."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every Saturday afternoon my sons play basketball."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Apakah kamu mau main bulu tangkis sepulang kerja?",
+  "prompt": "Do you want to play ___ (a / an / the / —) badminton after work?",
+  "hint": "play + olahraga",
+  "ans": "Do you want to play badminton after work?",
+  "why": "Nama olahraga setelah play tidak memakai artikel: play badminton.",
+  "wrong": [
+   [
+    "Do you want to play the badminton after work?",
+    "Play + nama olahraga tidak memakai the: play badminton."
+   ],
+   [
+    "Do you want to play a badminton after work?",
+    "Badminton nama olahraga dan tidak bisa dihitung, jadi tanpa a."
+   ],
+   [
+    "Do you want to play an badminton after work?",
+    "Nama olahraga tanpa artikel; an juga tidak cocok dengan bunyi awal badminton."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Apakah kamu sudah menerima informasi yang saya kirim kemarin?",
+  "prompt": "Did you get ___ (a / an / the / —) information I sent you yesterday?",
+  "hint": "informasi tertentu",
+  "ans": "Did you get the information I sent you yesterday?",
+  "why": "Informasinya spesifik (yang saya kirim kemarin), jadi the information.",
+  "wrong": [
+   [
+    "Did you get information I sent you yesterday?",
+    "Tanpa artikel berarti informasi secara umum; ini informasi tertentu (yang saya kirim), jadi the."
+   ],
+   [
+    "Did you get an information I sent you yesterday?",
+    "Information tidak bisa dihitung, jadi \"an information\" salah."
+   ],
+   [
+    "Did you get a information I sent you yesterday?",
+    "Information tidak bisa dihitung (dan berawal bunyi vokal), jadi a salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Saya berangkat kerja naik bus setiap hari.",
+  "prompt": "I go to work by ___ (a / an / the / —) bus every day.",
+  "hint": "by + kendaraan",
+  "ans": "I go to work by bus every day.",
+  "why": "By + kendaraan (by bus, by car) tidak memakai artikel.",
+  "wrong": [
+   [
+    "I go to work by the bus every day.",
+    "Setelah by untuk cara bepergian tidak dipakai the: by bus."
+   ],
+   [
+    "I go to work by a bus every day.",
+    "Setelah by untuk cara bepergian tidak dipakai a: by bus, bukan by a bus."
+   ],
+   [
+    "I go to work by an bus every day.",
+    "By + kendaraan tanpa artikel; an juga tidak cocok dengan bunyi awal bus."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every day I go to work by bus."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Buku ini tentang kehidupan seorang petani di Jawa.",
+  "prompt": "This book is about ___ (a / an / the / —) life of a farmer in Java.",
+  "hint": "kehidupan tertentu (of …)",
+  "ans": "This book is about the life of a farmer in Java.",
+  "why": "Kehidupan yang dimaksud spesifik (of a farmer), jadi the life.",
+  "wrong": [
+   [
+    "This book is about life of a farmer in Java.",
+    "Life tanpa artikel berarti hidup secara umum; di sini dibatasi of a farmer, jadi the."
+   ],
+   [
+    "This book is about a life of a farmer in Java.",
+    "Kehidupan yang dimaksud sudah dibatasi (of a farmer), jadi the life, bukan a life."
+   ],
+   [
+    "This book is about an life of a farmer in Java.",
+    "An tidak cocok: life berawal bunyi konsonan, dan kehidupannya sudah jelas, jadi the."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Apakah suamimu ada di rumah sekarang?",
+  "prompt": "Is your husband at ___ (a / an / the / —) home right now?",
+  "hint": "ungkapan tetap: di rumah",
+  "ans": "Is your husband at home right now?",
+  "why": "At home adalah ungkapan tetap tanpa artikel.",
+  "wrong": [
+   [
+    "Is your husband at the home right now?",
+    "Ungkapan untuk \"di rumah\" adalah at home, tanpa the."
+   ],
+   [
+    "Is your husband at a home right now?",
+    "At a home berarti di sebuah panti atau rumah entah yang mana; \"di rumah\" = at home."
+   ],
+   [
+    "Is your husband at an home right now?",
+    "At home tanpa artikel; an juga tidak cocok dengan bunyi awal home."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Pak Joko masih di tempat kerja, jadi tolong telepon dia nanti.",
+  "prompt": "Pak Joko is still at ___ (a / an / the / —) work, so please call him later.",
+  "hint": "ungkapan tetap: sedang kerja",
+  "ans": "Pak Joko is still at work, so please call him later.",
+  "why": "At work adalah ungkapan tetap tanpa artikel.",
+  "wrong": [
+   [
+    "Pak Joko is still at the work, so please call him later.",
+    "Ungkapan untuk \"di tempat kerja\" adalah at work, tanpa the."
+   ],
+   [
+    "Pak Joko is still at a work, so please call him later.",
+    "Work tidak bisa dihitung, dan at work tidak memakai a."
+   ],
+   [
+    "Pak Joko is still at an work, so please call him later.",
+    "At work tanpa artikel; an juga tidak cocok dengan bunyi awal work."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Bagaimana cuaca di Bandung akhir pekan lalu?",
+  "prompt": "How was ___ (a / an / the / —) weather in Bandung last weekend?",
+  "hint": "cuaca saat itu",
+  "ans": "How was the weather in Bandung last weekend?",
+  "why": "Cuaca di tempat dan waktu tertentu selalu the weather.",
+  "wrong": [
+   [
+    "How was weather in Bandung last weekend?",
+    "Cuaca yang ditanyakan spesifik (di Bandung akhir pekan lalu), jadi perlu the."
+   ],
+   [
+    "How was a weather in Bandung last weekend?",
+    "Weather tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "How was an weather in Bandung last weekend?",
+    "Weather tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Saya biasanya tidur sebelum jam sebelas.",
+  "prompt": "I usually go to ___ (a / an / the / —) bed before eleven.",
+  "hint": "ungkapan tetap: pergi tidur",
+  "ans": "I usually go to bed before eleven.",
+  "why": "Go to bed (pergi tidur) adalah ungkapan tetap tanpa artikel.",
+  "wrong": [
+   [
+    "I usually go to the bed before eleven.",
+    "Go to the bed berarti mendatangi ranjang tertentu; \"pergi tidur\" = go to bed."
+   ],
+   [
+    "I usually go to a bed before eleven.",
+    "Go to a bed bukan ungkapan untuk tidur; pakai go to bed tanpa artikel."
+   ],
+   [
+    "I usually go to an bed before eleven.",
+    "Go to bed tanpa artikel; an juga tidak cocok dengan bunyi awal bed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Usually I go to bed before eleven."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Di mana uang yang saya berikan kepadamu kemarin?",
+  "prompt": "Where is ___ (a / an / the / —) money I gave you yesterday?",
+  "hint": "uang tertentu",
+  "ans": "Where is the money I gave you yesterday?",
+  "why": "Uangnya spesifik (yang saya berikan kemarin), jadi the money.",
+  "wrong": [
+   [
+    "Where is money I gave you yesterday?",
+    "Tanpa artikel berarti uang secara umum; ini uang tertentu (yang saya berikan), jadi the."
+   ],
+   [
+    "Where is a money I gave you yesterday?",
+    "Money tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "Where is an money I gave you yesterday?",
+    "Money tidak bisa dihitung (dan berawal bunyi konsonan), jadi an salah."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kakak perempuan saya tinggal di Jepang bersama suaminya.",
+  "prompt": "My sister lives in ___ (a / an / the / —) Japan with her husband.",
+  "hint": "nama negara",
+  "ans": "My sister lives in Japan with her husband.",
+  "why": "Nama negara pada umumnya tidak memakai artikel: in Japan.",
+  "wrong": [
+   [
+    "My sister lives in the Japan with her husband.",
+    "Japan tidak memakai the; the hanya untuk nama seperti the United States."
+   ],
+   [
+    "My sister lives in a Japan with her husband.",
+    "Japan adalah nama negara, bukan kata benda biasa, jadi tidak memakai a."
+   ],
+   [
+    "My sister lives in an Japan with her husband.",
+    "Japan nama negara, jadi tanpa artikel; an juga tidak cocok dengan bunyi awalnya."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Orang tua saya pindah ke Surabaya pada tahun 2010.",
+  "prompt": "My parents moved to ___ (a / an / the / —) Surabaya in 2010.",
+  "hint": "nama kota",
+  "ans": "My parents moved to Surabaya in 2010.",
+  "why": "Nama kota tidak memakai artikel: to Surabaya.",
+  "wrong": [
+   [
+    "My parents moved to the Surabaya in 2010.",
+    "Nama kota tidak memakai the: to Surabaya."
+   ],
+   [
+    "My parents moved to a Surabaya in 2010.",
+    "Surabaya nama kota, bukan kata benda biasa, jadi tidak memakai a."
+   ],
+   [
+    "My parents moved to an Surabaya in 2010.",
+    "Surabaya nama kota, jadi tanpa artikel; an juga tidak cocok dengan bunyi awalnya."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "In 2010 my parents moved to Surabaya."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Bisakah kamu memberi makan anjing-anjing itu selama saya pergi?",
+  "prompt": "Could you feed ___ (a / an / the / —) dogs while I am away?",
+  "hint": "anjing tertentu, jamak",
+  "ans": "Could you feed the dogs while I am away?",
+  "why": "Anjingnya spesifik (anjing-anjing yang sama-sama kita tahu), jadi the dogs.",
+  "wrong": [
+   [
+    "Could you feed dogs while I am away?",
+    "Tanpa artikel berarti anjing secara umum; yang dimaksud anjing-anjing tertentu, jadi the."
+   ],
+   [
+    "Could you feed a dogs while I am away?",
+    "A hanya untuk kata benda tunggal, padahal dogs jamak."
+   ],
+   [
+    "Could you feed an dogs while I am away?",
+    "An hanya untuk kata benda tunggal, padahal dogs jamak."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Kami akan pindah ke kantor baru bulan depan.",
+  "prompt": "We are moving to a new office ___ (a / an / the / —) next month.",
+  "hint": "next + waktu",
+  "ans": "We are moving to a new office next month.",
+  "why": "Next month (bulan depan, dihitung dari sekarang) tidak memakai artikel.",
+  "wrong": [
+   [
+    "We are moving to a new office the next month.",
+    "Untuk \"bulan depan\" dihitung dari sekarang tidak dipakai the: next month."
+   ],
+   [
+    "We are moving to a new office a next month.",
+    "A next month tidak ada; keterangan waktu next month berdiri tanpa artikel."
+   ],
+   [
+    "We are moving to a new office an next month.",
+    "Next month tanpa artikel; an juga tidak cocok dengan bunyi awal next."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Next month we are moving to a new office."
+  ]
+ },
+ {
+  "set": "art3",
+  "promptId": "Tolong beri tahu anak-anak itu bahwa makan malam sudah siap.",
+  "prompt": "Please tell ___ (a / an / the / —) children that dinner is ready.",
+  "hint": "anak-anak tertentu",
+  "ans": "Please tell the children that dinner is ready.",
+  "why": "Anak-anak yang dimaksud jelas (anak-anak di rumah itu), jadi the children.",
+  "wrong": [
+   [
+    "Please tell children that dinner is ready.",
+    "Tanpa artikel berarti anak-anak secara umum; yang dimaksud anak-anak tertentu, jadi the."
+   ],
+   [
+    "Please tell a children that dinner is ready.",
+    "A hanya untuk kata benda tunggal, padahal children jamak."
+   ],
+   [
+    "Please tell an children that dinner is ready.",
+    "An hanya untuk kata benda tunggal, padahal children jamak."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art3",
+  "promptId": "Dimas memulai pekerjaan barunya minggu lalu.",
+  "prompt": "Dimas started his new job ___ (a / an / the / —) last week.",
+  "hint": "last + waktu",
+  "ans": "Dimas started his new job last week.",
+  "why": "Last week (minggu lalu) tidak memakai artikel.",
+  "wrong": [
+   [
+    "Dimas started his new job the last week.",
+    "Untuk \"minggu lalu\" dihitung dari sekarang tidak dipakai the: last week."
+   ],
+   [
+    "Dimas started his new job a last week.",
+    "A last week tidak ada; keterangan waktu last week berdiri tanpa artikel."
+   ],
+   [
+    "Dimas started his new job an last week.",
+    "Last week tanpa artikel; an juga tidak cocok dengan bunyi awal last."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last week Dimas started his new job."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Ada tiga kotak di bawah meja saya.",
+  "prompt": "There are three ___ (box / boxes) under my desk.",
+  "hint": "setelah angka lebih dari satu",
+  "ans": "There are three boxes under my desk.",
+  "why": "Setelah three, kata benda harus jamak; box + es → boxes.",
+  "wrong": [
+   [
+    "There are three box under my desk.",
+    "Setelah three kata benda harus jamak: boxes, bukan box."
+   ],
+   [
+    "There are three boxs under my desk.",
+    "Kata berakhiran -x mendapat -es, bukan -s: boxes."
+   ],
+   [
+    "There are three box's under my desk.",
+    "Box's (dengan apostrof) menyatakan milik, bukan jamak; jamaknya boxes."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Under my desk there are three boxes."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Kami mengunjungi banyak kota di Jawa tahun lalu.",
+  "prompt": "We visited many ___ (city / cities) in Java last year.",
+  "hint": "setelah many",
+  "ans": "We visited many cities in Java last year.",
+  "why": "Setelah many, kata benda harus jamak; city → cities (y menjadi ies).",
+  "wrong": [
+   [
+    "We visited many city in Java last year.",
+    "Setelah many kata benda harus jamak: cities, bukan city."
+   ],
+   [
+    "We visited many citys in Java last year.",
+    "Konsonan + y berubah menjadi -ies: cities, bukan citys."
+   ],
+   [
+    "We visited many cityes in Java last year.",
+    "Ejaannya salah: y diganti i lalu ditambah es → cities."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last year we visited many cities in Java."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya punya beberapa pertanyaan tentang jadwalnya.",
+  "prompt": "I have a few ___ (question / questions) about the schedule.",
+  "hint": "setelah a few",
+  "ans": "I have a few questions about the schedule.",
+  "why": "Setelah a few, kata benda harus jamak: questions.",
+  "wrong": [
+   [
+    "I have a few question about the schedule.",
+    "A few berarti beberapa, jadi kata bendanya jamak: questions."
+   ],
+   [
+    "I have a few questiones about the schedule.",
+    "Question cukup ditambah -s, bukan -es: questions."
+   ],
+   [
+    "I have a few question's about the schedule.",
+    "Apostrof menyatakan milik, bukan jamak; jamaknya questions."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Dimas punya dua jam tangan, tetapi dia tidak pernah memakainya.",
+  "prompt": "Dimas has two ___ (watch / watches), but he never wears them.",
+  "hint": "akhiran -ch, jamak",
+  "ans": "Dimas has two watches, but he never wears them.",
+  "why": "Setelah two, kata benda harus jamak; watch + es → watches.",
+  "wrong": [
+   [
+    "Dimas has two watch, but he never wears them.",
+    "Setelah two kata benda harus jamak: watches, bukan watch."
+   ],
+   [
+    "Dimas has two watchs, but he never wears them.",
+    "Kata berakhiran -ch mendapat -es, bukan -s: watches."
+   ],
+   [
+    "Dimas has two watchies, but he never wears them.",
+    "Ejaannya salah; watch + es → watches."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Beberapa siswa sedang menunggu di luar.",
+  "prompt": "Some ___ (student / students) are waiting outside.",
+  "hint": "some + kata kerja are",
+  "ans": "Some students are waiting outside.",
+  "why": "Some + kata benda yang bisa dihitung → jamak, dan kata kerjanya are: students.",
+  "wrong": [
+   [
+    "Some student are waiting outside.",
+    "Kata kerjanya are dan ada some, jadi kata bendanya jamak: students."
+   ],
+   [
+    "Some studentes are waiting outside.",
+    "Student cukup ditambah -s, bukan -es: students."
+   ],
+   [
+    "Some student's are waiting outside.",
+    "Apostrof menyatakan milik, bukan jamak; jamaknya students."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Bu Sari punya tiga anak, dua laki-laki dan satu perempuan.",
+  "prompt": "Bu Sari has three ___ (child / children), two boys and a girl.",
+  "hint": "jamak tak beraturan",
+  "ans": "Bu Sari has three children, two boys and a girl.",
+  "why": "Jamak dari child tidak beraturan: children.",
+  "wrong": [
+   [
+    "Bu Sari has three child, two boys and a girl.",
+    "Setelah three kata benda harus jamak: children, bukan child."
+   ],
+   [
+    "Bu Sari has three childs, two boys and a girl.",
+    "Child tidak ditambah -s; jamaknya tidak beraturan: children."
+   ],
+   [
+    "Bu Sari has three childrens, two boys and a girl.",
+    "Children sudah jamak, jadi tidak perlu -s lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Banyak orang sedang menunggu bus.",
+  "prompt": "Many ___ (people is / people are) waiting for the bus.",
+  "hint": "people: tunggal atau jamak?",
+  "ans": "Many people are waiting for the bus.",
+  "why": "People sudah jamak (dari person), jadi kata kerjanya are.",
+  "wrong": [
+   [
+    "Many people is waiting for the bus.",
+    "People jamak, jadi kata kerjanya are, bukan is."
+   ],
+   [
+    "Many peoples are waiting for the bus.",
+    "People sudah jamak; tidak perlu -s (peoples berarti bangsa-bangsa)."
+   ],
+   [
+    "Many person are waiting for the bus.",
+    "Setelah many harus jamak: people, bukan person."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Kedua pria itu berasal dari Makassar.",
+  "prompt": "Both ___ (man / men) are from Makassar.",
+  "hint": "jamak tak beraturan",
+  "ans": "Both men are from Makassar.",
+  "why": "Jamak dari man tidak beraturan: men.",
+  "wrong": [
+   [
+    "Both man are from Makassar.",
+    "Both berarti dua orang, jadi harus jamak: men, bukan man."
+   ],
+   [
+    "Both mans are from Makassar.",
+    "Man tidak ditambah -s; jamaknya tidak beraturan: men."
+   ],
+   [
+    "Both mens are from Makassar.",
+    "Men sudah jamak, jadi tidak perlu -s lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Sebagian besar perawat di sini perempuan.",
+  "prompt": "Most of the nurses here are ___ (woman / women).",
+  "hint": "jamak dari woman",
+  "ans": "Most of the nurses here are women.",
+  "why": "Jamak dari woman tidak beraturan: women.",
+  "wrong": [
+   [
+    "Most of the nurses here are woman.",
+    "Nurses jamak, jadi harus women, bukan woman."
+   ],
+   [
+    "Most of the nurses here are womans.",
+    "Woman tidak ditambah -s; jamaknya tidak beraturan: women."
+   ],
+   [
+    "Most of the nurses here are womens.",
+    "Women sudah jamak, jadi tidak perlu -s lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Kedua kaki saya selalu dingin pada malam hari.",
+  "prompt": "My ___ (foot / feet) are always cold at night.",
+  "hint": "jamak tak beraturan, ada are",
+  "ans": "My feet are always cold at night.",
+  "why": "Kata kerjanya are, jadi kata bendanya jamak; jamak dari foot adalah feet.",
+  "wrong": [
+   [
+    "My foot are always cold at night.",
+    "Kata kerjanya are, jadi harus jamak: feet, bukan foot."
+   ],
+   [
+    "My foots are always cold at night.",
+    "Foot tidak ditambah -s; jamaknya tidak beraturan: feet."
+   ],
+   [
+    "My feets are always cold at night.",
+    "Feet sudah jamak, jadi tidak perlu -s lagi."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At night my feet are always cold."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Bayi itu sudah punya empat gigi.",
+  "prompt": "The baby already has four ___ (tooth / teeth).",
+  "hint": "jamak dari tooth",
+  "ans": "The baby already has four teeth.",
+  "why": "Jamak dari tooth tidak beraturan: teeth.",
+  "wrong": [
+   [
+    "The baby already has four tooth.",
+    "Setelah four kata benda harus jamak: teeth, bukan tooth."
+   ],
+   [
+    "The baby already has four tooths.",
+    "Tooth tidak ditambah -s; jamaknya tidak beraturan: teeth."
+   ],
+   [
+    "The baby already has four teeths.",
+    "Teeth sudah jamak, jadi tidak perlu -s lagi."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya butuh beberapa informasi tentang kursus itu.",
+  "prompt": "I need ___ (an information / some information) about the course.",
+  "hint": "informasi: bisa dihitung?",
+  "ans": "I need some information about the course.",
+  "why": "Information tidak bisa dihitung: tanpa a/an dan tanpa -s; pakai some information.",
+  "wrong": [
+   [
+    "I need an information about the course.",
+    "Information tidak bisa dihitung, jadi tidak bisa memakai an."
+   ],
+   [
+    "I need some informations about the course.",
+    "Information tidak bisa dihitung, jadi tidak pernah mendapat -s."
+   ],
+   [
+    "I need many informations about the course.",
+    "Many hanya untuk kata benda jamak yang bisa dihitung; information tak terhitung dan tanpa -s."
+   ]
+  ],
+  "alt": [
+   "I need information about the course.",
+   "I need a little information about the course.",
+   "I need a bit of information about the course."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Biar saya beri kamu satu nasihat.",
+  "prompt": "Let me give you ___ (an advice / a piece of advice).",
+  "hint": "cara menghitung nasihat",
+  "ans": "Let me give you a piece of advice.",
+  "why": "Advice tidak bisa dihitung; untuk \"satu nasihat\" pakai a piece of advice.",
+  "wrong": [
+   [
+    "Let me give you an advice.",
+    "Advice tidak bisa dihitung, jadi tidak bisa langsung memakai an."
+   ],
+   [
+    "Let me give you a piece of advices.",
+    "Advice tidak pernah mendapat -s, juga setelah a piece of."
+   ],
+   [
+    "Let me give you an advices.",
+    "Advice tidak bisa dihitung: tidak bisa memakai an dan tidak mendapat -s."
+   ]
+  ],
+  "alt": [
+   "Let me give you one piece of advice.",
+   "Let me give you a bit of advice.",
+   "Let me give you a word of advice.",
+   "Let me give you some advice.",
+   "Let me give you advice."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Perabotnya terbuat dari kayu jati.",
+  "prompt": "The ___ (furniture is / furnitures are) made of teak wood.",
+  "hint": "perabot: is atau are?",
+  "ans": "The furniture is made of teak wood.",
+  "why": "Furniture tidak bisa dihitung: tanpa -s dan kata kerjanya tunggal (is).",
+  "wrong": [
+   [
+    "The furnitures are made of teak wood.",
+    "Furniture tidak bisa dihitung, jadi tidak mendapat -s dan tidak memakai are."
+   ],
+   [
+    "The furniture are made of teak wood.",
+    "Furniture dianggap tunggal, jadi kata kerjanya is, bukan are."
+   ],
+   [
+    "The furnitures is made of teak wood.",
+    "Furniture tidak pernah mendapat -s."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Berapa banyak bagasi Anda?",
+  "prompt": "How ___ (much luggage / many luggages) do you have?",
+  "hint": "bagasi: much atau many?",
+  "ans": "How much luggage do you have?",
+  "why": "Luggage tidak bisa dihitung: pakai much dan tanpa -s.",
+  "wrong": [
+   [
+    "How many luggages do you have?",
+    "Luggage tidak bisa dihitung, jadi tidak memakai many dan tidak mendapat -s."
+   ],
+   [
+    "How many luggage do you have?",
+    "Many hanya untuk yang bisa dihitung; luggage tak terhitung → much."
+   ],
+   [
+    "How much luggages do you have?",
+    "Luggage tidak pernah mendapat -s."
+   ]
+  ],
+  "alt": [
+   "How much baggage do you have?"
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya punya banyak PR malam ini.",
+  "prompt": "I have ___ (many homeworks / a lot of homework) tonight.",
+  "hint": "PR: bisa dihitung?",
+  "ans": "I have a lot of homework tonight.",
+  "why": "Homework tidak bisa dihitung: tanpa -s; \"banyak PR\" = a lot of homework.",
+  "wrong": [
+   [
+    "I have many homeworks tonight.",
+    "Homework tidak bisa dihitung, jadi tidak memakai many dan tidak mendapat -s."
+   ],
+   [
+    "I have a lot of homeworks tonight.",
+    "Homework tidak pernah mendapat -s, juga setelah a lot of."
+   ],
+   [
+    "I have many homework tonight.",
+    "Many hanya untuk yang bisa dihitung; untuk homework pakai a lot of."
+   ]
+  ],
+  "alt": [
+   "I have lots of homework tonight.",
+   "I have much homework tonight.",
+   "I have so much homework tonight."
+  ],
+  "orders": [
+   "Tonight I have a lot of homework."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya tidak membawa banyak uang.",
+  "prompt": "I do not have ___ (much money / many moneys) with me.",
+  "hint": "uang: much atau many?",
+  "ans": "I do not have much money with me.",
+  "why": "Money tidak bisa dihitung: pakai much dan tanpa -s.",
+  "wrong": [
+   [
+    "I do not have many money with me.",
+    "Money tidak bisa dihitung, jadi pakai much, bukan many."
+   ],
+   [
+    "I do not have much moneys with me.",
+    "Money tidak pernah mendapat -s."
+   ],
+   [
+    "I do not have many moneys with me.",
+    "Money tidak bisa dihitung: tidak memakai many dan tidak mendapat -s."
+   ]
+  ],
+  "alt": [
+   "I do not have a lot of money with me.",
+   "I do not have lots of money with me."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Kabarnya bagus: kita mendapat kontrak itu.",
+  "prompt": "The ___ (news is / news are) good: we got the contract.",
+  "hint": "news: tunggal atau jamak?",
+  "ans": "The news is good: we got the contract.",
+  "why": "News berakhiran -s tetapi tak terhitung dan tunggal, jadi kata kerjanya is.",
+  "wrong": [
+   [
+    "The news are good: we got the contract.",
+    "News bukan jamak walaupun berakhiran -s; kata kerjanya is, bukan are."
+   ],
+   [
+    "The new is good: we got the contract.",
+    "New adalah kata sifat (baru); kata bendanya news (kabar)."
+   ],
+   [
+    "The newses are good: we got the contract.",
+    "News tidak punya bentuk jamak; newses tidak ada."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya punya kabar baik untukmu.",
+  "prompt": "I have ___ (a good news / some good news) for you.",
+  "hint": "kabar: bisa dihitung?",
+  "ans": "I have some good news for you.",
+  "why": "News tidak bisa dihitung: tanpa a; pakai some good news.",
+  "wrong": [
+   [
+    "I have a good news for you.",
+    "News tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "I have many good news for you.",
+    "Many hanya untuk kata benda yang bisa dihitung; news tak terhitung."
+   ],
+   [
+    "I have some good new for you.",
+    "Kata bendanya news (dengan -s); new adalah kata sifat."
+   ]
+  ],
+  "alt": [
+   "I have good news for you.",
+   "I have a piece of good news for you.",
+   "I have a bit of good news for you."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Kami perlu membeli beberapa peralatan baru untuk kantor.",
+  "prompt": "We need to buy ___ (a new equipment / some new equipment) for the office.",
+  "hint": "peralatan: bisa dihitung?",
+  "ans": "We need to buy some new equipment for the office.",
+  "why": "Equipment tidak bisa dihitung: tanpa a dan tanpa -s; pakai some new equipment.",
+  "wrong": [
+   [
+    "We need to buy a new equipment for the office.",
+    "Equipment tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "We need to buy some new equipments for the office.",
+    "Equipment tidak pernah mendapat -s."
+   ],
+   [
+    "We need to buy many new equipment for the office.",
+    "Many hanya untuk kata benda yang bisa dihitung; equipment tak terhitung."
+   ]
+  ],
+  "alt": [
+   "We need to buy new equipment for the office."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Dia (pr) sedang melakukan penelitian tentang makanan lokal.",
+  "prompt": "She is doing ___ (a research / research) on local food.",
+  "hint": "penelitian: bisa dihitung?",
+  "ans": "She is doing research on local food.",
+  "why": "Research tidak bisa dihitung: tanpa a dan tanpa -s.",
+  "wrong": [
+   [
+    "She is doing a research on local food.",
+    "Research tidak bisa dihitung, jadi tidak bisa memakai a."
+   ],
+   [
+    "She is doing researches on local food.",
+    "Research sebagai kata benda tak terhitung tidak mendapat -s."
+   ],
+   [
+    "She is doing a researches on local food.",
+    "Research tidak bisa dihitung: tidak memakai a dan tidak mendapat -s."
+   ]
+  ],
+  "alt": [
+   "She is doing some research on local food."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Lalu lintas di Jakarta terlalu padat.",
+  "prompt": "There is too ___ (much traffic / many traffics) in Jakarta.",
+  "hint": "lalu lintas: much atau many?",
+  "ans": "There is too much traffic in Jakarta.",
+  "why": "Traffic tidak bisa dihitung: pakai much dan tanpa -s.",
+  "wrong": [
+   [
+    "There is too many traffic in Jakarta.",
+    "Traffic tidak bisa dihitung, jadi pakai much, bukan many."
+   ],
+   [
+    "There is too many traffics in Jakarta.",
+    "Traffic tidak bisa dihitung: tidak memakai many dan tidak mendapat -s."
+   ],
+   [
+    "There is too much traffics in Jakarta.",
+    "Traffic tidak pernah mendapat -s."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "In Jakarta there is too much traffic."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya punya dua buah bagasi untuk check-in.",
+  "prompt": "I have two ___ (luggages / pieces of luggage) to check in.",
+  "hint": "cara menghitung bagasi",
+  "ans": "I have two pieces of luggage to check in.",
+  "why": "Luggage tidak bisa dihitung; untuk menghitungnya pakai pieces of luggage.",
+  "wrong": [
+   [
+    "I have two luggages to check in.",
+    "Luggage tidak bisa dihitung, jadi tidak mendapat -s; hitung dengan pieces of."
+   ],
+   [
+    "I have two piece of luggage to check in.",
+    "Setelah two, kata piece harus jamak: two pieces of luggage."
+   ],
+   [
+    "I have two pieces of luggages to check in.",
+    "Yang dijamakkan piece, bukan luggage: pieces of luggage."
+   ]
+  ],
+  "alt": [
+   "I have two items of luggage to check in.",
+   "I have two pieces of baggage to check in.",
+   "I have two bags to check in."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Berapa orang yang datang ke rapat itu?",
+  "prompt": "How ___ (much people / many people) came to the meeting?",
+  "hint": "orang: much atau many?",
+  "ans": "How many people came to the meeting?",
+  "why": "People jamak dan bisa dihitung → how many people.",
+  "wrong": [
+   [
+    "How much people came to the meeting?",
+    "People bisa dihitung (jamak dari person), jadi many, bukan much."
+   ],
+   [
+    "How many peoples came to the meeting?",
+    "People sudah jamak; tidak perlu -s."
+   ],
+   [
+    "How many person came to the meeting?",
+    "Setelah many harus jamak: people, bukan person."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "art4",
+  "promptId": "Kita tidak punya banyak waktu sebelum penerbangan.",
+  "prompt": "We do not have ___ (much time / many times) before the flight.",
+  "hint": "waktu: much atau many?",
+  "ans": "We do not have much time before the flight.",
+  "why": "Time dalam arti waktu tidak bisa dihitung → much time.",
+  "wrong": [
+   [
+    "We do not have many time before the flight.",
+    "Time (waktu) tidak bisa dihitung, jadi much, bukan many."
+   ],
+   [
+    "We do not have many times before the flight.",
+    "Many times berarti berkali-kali; untuk waktu yang tersedia pakai much time."
+   ],
+   [
+    "We do not have much times before the flight.",
+    "Time dalam arti waktu tidak mendapat -s."
+   ]
+  ],
+  "alt": [
+   "We do not have a lot of time before the flight.",
+   "We do not have lots of time before the flight."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Tidak ada banyak kursi di ruang rapat.",
+  "prompt": "There are not ___ (much / many) chairs in the meeting room.",
+  "hint": "kursi: much atau many?",
+  "ans": "There are not many chairs in the meeting room.",
+  "why": "Chairs jamak dan bisa dihitung → many.",
+  "wrong": [
+   [
+    "There are not much chairs in the meeting room.",
+    "Chairs bisa dihitung dan jamak, jadi many, bukan much."
+   ],
+   [
+    "There are not a little chairs in the meeting room.",
+    "A little hanya untuk yang tak terhitung; chairs bisa dihitung."
+   ],
+   [
+    "There are not a lot chairs in the meeting room.",
+    "A lot harus diikuti of sebelum kata benda: a lot of chairs."
+   ]
+  ],
+  "alt": [
+   "There are not a lot of chairs in the meeting room.",
+   "There are not lots of chairs in the meeting room."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Boleh saya minta sedikit gula di teh saya?",
+  "prompt": "Can I have ___ (a few / a little) sugar in my tea?",
+  "hint": "gula: bisa dihitung?",
+  "ans": "Can I have a little sugar in my tea?",
+  "why": "Sugar tidak bisa dihitung → a little (sedikit).",
+  "wrong": [
+   [
+    "Can I have a few sugar in my tea?",
+    "A few untuk kata benda jamak yang bisa dihitung; sugar tak terhitung → a little."
+   ],
+   [
+    "Can I have many sugar in my tea?",
+    "Many untuk kata benda jamak yang bisa dihitung; sugar tak terhitung."
+   ],
+   [
+    "Can I have a little of sugar in my tea?",
+    "A little langsung diikuti kata benda, tanpa of: a little sugar."
+   ]
+  ],
+  "alt": [
+   "Can I have some sugar in my tea?",
+   "Can I have a bit of sugar in my tea?",
+   "Can I have a little bit of sugar in my tea?"
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Saya punya beberapa teman di Surabaya.",
+  "prompt": "I have ___ (a few / a little) friends in Surabaya.",
+  "hint": "teman: bisa dihitung?",
+  "ans": "I have a few friends in Surabaya.",
+  "why": "Friends jamak dan bisa dihitung → a few (beberapa).",
+  "wrong": [
+   [
+    "I have a little friends in Surabaya.",
+    "A little untuk yang tak terhitung; friends bisa dihitung → a few."
+   ],
+   [
+    "I have much friends in Surabaya.",
+    "Much untuk yang tak terhitung; friends jamak dan bisa dihitung."
+   ],
+   [
+    "I have a few of friends in Surabaya.",
+    "A few langsung diikuti kata benda, tanpa of: a few friends."
+   ]
+  ],
+  "alt": [
+   "I have some friends in Surabaya.",
+   "I have several friends in Surabaya."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Hanya tersisa sedikit air di botol itu.",
+  "prompt": "There is only ___ (a few / a little) water left in the bottle.",
+  "hint": "air: bisa dihitung?",
+  "ans": "There is only a little water left in the bottle.",
+  "why": "Water tidak bisa dihitung → a little (sedikit).",
+  "wrong": [
+   [
+    "There is only a few water left in the bottle.",
+    "A few untuk kata benda jamak yang bisa dihitung; water tak terhitung → a little."
+   ],
+   [
+    "There is only many water left in the bottle.",
+    "Many untuk kata benda jamak yang bisa dihitung; water tak terhitung."
+   ],
+   [
+    "There is only several water left in the bottle.",
+    "Several (beberapa) hanya untuk kata benda jamak yang bisa dihitung; water tak terhitung."
+   ]
+  ],
+  "alt": [
+   "There is only a bit of water left in the bottle.",
+   "There is only a little bit of water left in the bottle."
+  ]
+ },
+ {
+  "set": "art4",
+  "promptId": "Informasi ini sangat berguna.",
+  "prompt": "___ (This information is / These informations are) very useful.",
+  "hint": "information + is atau are?",
+  "ans": "This information is very useful.",
+  "why": "Information tidak bisa dihitung: tanpa -s, memakai this dan kata kerja is.",
+  "wrong": [
+   [
+    "These informations are very useful.",
+    "Information tidak bisa dihitung: tidak mendapat -s dan tidak memakai these/are."
+   ],
+   [
+    "These information are very useful.",
+    "Information dianggap tunggal, jadi this … is, bukan these … are."
+   ],
+   [
+    "This information are very useful.",
+    "Information dianggap tunggal, jadi kata kerjanya is, bukan are."
+   ]
+  ],
+  "alt": []
+ }
+]

@@ -34,7 +34,6 @@ import { useAiChatStore } from "@/stores/useAiChatStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useProgressStore } from "@/stores/useProgressStore";
-import { isSharedKey } from "@/stores/useSharedWordsStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
 
 interface Props {
@@ -79,9 +78,8 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const note = notesReady ? noteOf(en) : null;
   const hidden = quiz && !revealed;
   // Bentuk V1 → V2 → V3 (lihat lib/verb-forms: data per kartu, Kataku jatuh ke tabel tak beraturan).
-  // it[6] terisi untuk kata tambahan: Kataku milik sendiri, atau kosakata
-  // bersama dari admin (dikelola di dashboard, tampil seperti kata biasa).
-  const isMine = !!it[6] && !isSharedKey(it[6]);
+  // it[6] terisi untuk kata tambahan: Kataku milik sendiri.
+  const isMine = !!it[6];
   // Saved from Bacaan: private to this learner, with where it came from.
   const personal = isMine
     ? custom.find((c) => c.key === it[6] && c.personal)

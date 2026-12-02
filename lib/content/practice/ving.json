@@ -1,0 +1,2919 @@
+[
+ {
+  "set": "ving1",
+  "promptId": "Saya ingin pergi ke pantai akhir pekan ini.",
+  "prompt": "I want ___ (go) to the beach this weekend.",
+  "hint": "setelah want",
+  "ans": "I want to go to the beach this weekend.",
+  "why": "Want diikuti to + V1: want to go.",
+  "wrong": [
+   [
+    "I want go to the beach this weekend.",
+    "Setelah want tidak bisa langsung kata kerja dasar; perlu to: want to go."
+   ],
+   [
+    "I want going to the beach this weekend.",
+    "Want tidak diikuti V-ing; yang benar want to go."
+   ],
+   [
+    "I want to going to the beach this weekend.",
+    "Setelah to dipakai bentuk dasar (go), bukan V-ing (going)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This weekend I want to go to the beach."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya perlu mengecas ponsel saya.",
+  "prompt": "I need ___ (charge) my phone.",
+  "hint": "setelah need",
+  "ans": "I need to charge my phone.",
+  "why": "Need diikuti to + V1: need to charge.",
+  "wrong": [
+   [
+    "I need charge my phone.",
+    "Setelah need tidak bisa langsung kata kerja dasar; perlu to: need to charge."
+   ],
+   [
+    "I need charging my phone.",
+    "Need tidak diikuti V-ing; yang benar need to charge."
+   ],
+   [
+    "I need to charged my phone.",
+    "Setelah to dipakai bentuk dasar (charge), bukan V2 (charged)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Kami memutuskan untuk naik kereta ke Bandung.",
+  "prompt": "We decided ___ (take) the train to Bandung.",
+  "hint": "setelah decide",
+  "ans": "We decided to take the train to Bandung.",
+  "why": "Decide diikuti to + V1: decided to take.",
+  "wrong": [
+   [
+    "We decided take the train to Bandung.",
+    "Setelah decided tidak bisa langsung kata kerja dasar; perlu to: decided to take."
+   ],
+   [
+    "We decided taking the train to Bandung.",
+    "Decide tidak diikuti V-ing; yang benar decide to take."
+   ],
+   [
+    "We decided to took the train to Bandung.",
+    "Setelah to dipakai bentuk dasar (take), bukan V2 (took)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Dimas memutuskan untuk tidak menjual motornya.",
+  "prompt": "Dimas decided ___ (not / sell) his motorcycle.",
+  "hint": "decide + tidak ...",
+  "ans": "Dimas decided not to sell his motorcycle.",
+  "why": "Bentuk negatifnya not to + V1: decided not to sell.",
+  "wrong": [
+   [
+    "Dimas decided to don't sell his motorcycle.",
+    "Don't tidak dipakai setelah to; bentuk negatifnya not to sell."
+   ],
+   [
+    "Dimas decided not sell his motorcycle.",
+    "Setelah decided tetap perlu to: not to sell."
+   ],
+   [
+    "Dimas decided don't to sell his motorcycle.",
+    "Don't tidak bisa ditaruh di depan to; pakai not: not to sell."
+   ]
+  ],
+  "alt": [
+   "Dimas decided to not sell his motorcycle."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Mereka berencana mengunjungi nenek mereka bulan depan.",
+  "prompt": "They plan ___ (visit) their grandmother next month.",
+  "hint": "setelah plan",
+  "ans": "They plan to visit their grandmother next month.",
+  "why": "Plan diikuti to + V1: plan to visit.",
+  "wrong": [
+   [
+    "They plan visit their grandmother next month.",
+    "Setelah plan tidak bisa langsung kata kerja dasar; perlu to: plan to visit."
+   ],
+   [
+    "They plan to visiting their grandmother next month.",
+    "Setelah to dipakai bentuk dasar (visit), bukan V-ing (visiting)."
+   ],
+   [
+    "They plan to visited their grandmother next month.",
+    "Setelah to dipakai bentuk dasar (visit), bukan V2 (visited)."
+   ]
+  ],
+  "alt": [
+   "They plan on visiting their grandmother next month."
+  ],
+  "orders": [
+   "Next month they plan to visit their grandmother."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya berharap bisa segera bertemu kamu lagi.",
+  "prompt": "I hope ___ (see) you again soon.",
+  "hint": "setelah hope",
+  "ans": "I hope to see you again soon.",
+  "why": "Hope diikuti to + V1: hope to see.",
+  "wrong": [
+   [
+    "I hope see you again soon.",
+    "Setelah hope tidak bisa langsung kata kerja dasar; perlu to: hope to see."
+   ],
+   [
+    "I hope seeing you again soon.",
+    "Hope tidak diikuti V-ing; yang benar hope to see."
+   ],
+   [
+    "I hope to seeing you again soon.",
+    "Setelah to dipakai bentuk dasar (see), bukan V-ing (seeing)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya ingin memesan nasi goreng.",
+  "prompt": "I would like ___ (order) fried rice, please.",
+  "hint": "setelah would like",
+  "ans": "I would like to order fried rice, please.",
+  "why": "Would like diikuti to + V1: would like to order.",
+  "wrong": [
+   [
+    "I would like order fried rice, please.",
+    "Setelah would like tidak bisa langsung kata kerja dasar; perlu to: would like to order."
+   ],
+   [
+    "I would like ordering fried rice, please.",
+    "Would like tidak diikuti V-ing; yang benar would like to order."
+   ],
+   [
+    "I would like to ordering fried rice, please.",
+    "Setelah to dipakai bentuk dasar (order), bukan V-ing (ordering)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Apakah Anda ingin minum sesuatu?",
+  "prompt": "Would you like ___ (drink) something?",
+  "hint": "setelah would you like",
+  "ans": "Would you like to drink something?",
+  "why": "Would you like diikuti to + V1: to drink.",
+  "wrong": [
+   [
+    "Would you like drink something?",
+    "Setelah would you like perlu to sebelum kata kerja: to drink."
+   ],
+   [
+    "Would you like drinking something?",
+    "Would you like tidak diikuti V-ing; yang benar to drink."
+   ],
+   [
+    "Would you like to drank something?",
+    "Setelah to dipakai bentuk dasar (drink), bukan V2 (drank)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Budi berjanji akan menelepon saya malam ini.",
+  "prompt": "Budi promised ___ (call) me tonight.",
+  "hint": "setelah promise",
+  "ans": "Budi promised to call me tonight.",
+  "why": "Promise diikuti to + V1: promised to call.",
+  "wrong": [
+   [
+    "Budi promised call me tonight.",
+    "Setelah promised tidak bisa langsung kata kerja dasar; perlu to: promised to call."
+   ],
+   [
+    "Budi promised calling me tonight.",
+    "Promise tidak diikuti V-ing; yang benar promise to call."
+   ],
+   [
+    "Budi promised to called me tonight.",
+    "Setelah to dipakai bentuk dasar (call), bukan V2 (called)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Putri sedang belajar menyetir mobil.",
+  "prompt": "Putri is learning ___ (drive) a car.",
+  "hint": "setelah learn",
+  "ans": "Putri is learning to drive a car.",
+  "why": "Learn diikuti to + V1: learning to drive.",
+  "wrong": [
+   [
+    "Putri is learning drive a car.",
+    "Setelah learning tidak bisa langsung kata kerja dasar; perlu to: learning to drive."
+   ],
+   [
+    "Putri is learning to driving a car.",
+    "Setelah to dipakai bentuk dasar (drive), bukan V-ing (driving)."
+   ],
+   [
+    "Putri is learning to drove a car.",
+    "Setelah to dipakai bentuk dasar (drive), bukan V2 (drove)."
+   ]
+  ],
+  "alt": [
+   "Putri is learning how to drive a car."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Pak Joko setuju untuk menunggu sampai hari Jumat.",
+  "prompt": "Pak Joko agreed ___ (wait) until Friday.",
+  "hint": "setelah agree",
+  "ans": "Pak Joko agreed to wait until Friday.",
+  "why": "Agree diikuti to + V1: agreed to wait.",
+  "wrong": [
+   [
+    "Pak Joko agreed wait until Friday.",
+    "Setelah agreed tidak bisa langsung kata kerja dasar; perlu to: agreed to wait."
+   ],
+   [
+    "Pak Joko agreed waiting until Friday.",
+    "Agree tidak diikuti V-ing; yang benar agree to wait."
+   ],
+   [
+    "Pak Joko agreed to waited until Friday.",
+    "Setelah to dipakai bentuk dasar (wait), bukan V2 (waited)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Jangan lupa mengunci pintu.",
+  "prompt": "Don't forget ___ (lock) the door.",
+  "hint": "lupa untuk melakukan",
+  "ans": "Don't forget to lock the door.",
+  "why": "Lupa (untuk) melakukan sesuatu = forget to + V1: forget to lock.",
+  "wrong": [
+   [
+    "Don't forget lock the door.",
+    "Setelah forget tidak bisa langsung kata kerja dasar; perlu to: forget to lock."
+   ],
+   [
+    "Don't forget to locking the door.",
+    "Setelah to dipakai bentuk dasar (lock), bukan V-ing (locking)."
+   ],
+   [
+    "Don't forget to locked the door.",
+    "Setelah to dipakai bentuk dasar (lock), bukan V2 (locked)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya sedang berusaha menabung lebih banyak uang.",
+  "prompt": "I am trying ___ (save) more money.",
+  "hint": "berusaha = try + ?",
+  "ans": "I am trying to save more money.",
+  "why": "Berusaha melakukan sesuatu = try to + V1: trying to save.",
+  "wrong": [
+   [
+    "I am trying save more money.",
+    "Setelah trying tidak bisa langsung kata kerja dasar; perlu to: trying to save."
+   ],
+   [
+    "I am trying to saving more money.",
+    "Setelah to dipakai bentuk dasar (save), bukan V-ing (saving)."
+   ],
+   [
+    "I am trying to saved more money.",
+    "Setelah to dipakai bentuk dasar (save), bukan V2 (saved)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Sari menawarkan untuk meminjamkan payungnya kepada saya.",
+  "prompt": "Sari offered ___ (lend) me her umbrella.",
+  "hint": "setelah offer",
+  "ans": "Sari offered to lend me her umbrella.",
+  "why": "Offer diikuti to + V1: offered to lend.",
+  "wrong": [
+   [
+    "Sari offered lend me her umbrella.",
+    "Setelah offered tidak bisa langsung kata kerja dasar; perlu to: offered to lend."
+   ],
+   [
+    "Sari offered lending me her umbrella.",
+    "Offer tidak diikuti V-ing; yang benar offer to lend."
+   ],
+   [
+    "Sari offered to lent me her umbrella.",
+    "Setelah to dipakai bentuk dasar (lend), bukan V2 (lent)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Anak laki-laki itu menolak makan sayurnya.",
+  "prompt": "The boy refused ___ (eat) his vegetables.",
+  "hint": "setelah refuse",
+  "ans": "The boy refused to eat his vegetables.",
+  "why": "Refuse diikuti to + V1: refused to eat.",
+  "wrong": [
+   [
+    "The boy refused eat his vegetables.",
+    "Setelah refused tidak bisa langsung kata kerja dasar; perlu to: refused to eat."
+   ],
+   [
+    "The boy refused eating his vegetables.",
+    "Refuse tidak diikuti V-ing; yang benar refuse to eat."
+   ],
+   [
+    "The boy refused to ate his vegetables.",
+    "Setelah to dipakai bentuk dasar (eat), bukan V2 (ate)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Senang bertemu dengan Anda, Bu Sari.",
+  "prompt": "Nice ___ (meet) you, Bu Sari.",
+  "hint": "kata sifat + ?",
+  "ans": "Nice to meet you, Bu Sari.",
+  "why": "Kata sifat (nice) diikuti to + V1: nice to meet you.",
+  "wrong": [
+   [
+    "Nice meet you, Bu Sari.",
+    "Setelah kata sifat nice perlu to sebelum kata kerja: nice to meet you."
+   ],
+   [
+    "Nice to meeting you, Bu Sari.",
+    "Setelah to dipakai bentuk dasar (meet), bukan V-ing (meeting)."
+   ],
+   [
+    "Nice to met you, Bu Sari.",
+    "Setelah to dipakai bentuk dasar (meet), bukan V2 (met)."
+   ]
+  ],
+  "alt": [
+   "Nice meeting you, Bu Sari."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya senang membantu Anda.",
+  "prompt": "I am happy ___ (help) you.",
+  "hint": "kata sifat + ?",
+  "ans": "I am happy to help you.",
+  "why": "Kata sifat (happy) diikuti to + V1: happy to help.",
+  "wrong": [
+   [
+    "I am happy help you.",
+    "Setelah kata sifat happy perlu to sebelum kata kerja: happy to help."
+   ],
+   [
+    "I am happy to helping you.",
+    "Setelah to dipakai bentuk dasar (help), bukan V-ing (helping)."
+   ],
+   [
+    "I am happy for help you.",
+    "Kata sifat + kata kerja disambung dengan to, bukan for: happy to help."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Bahasa Inggris tidak sulit dipahami.",
+  "prompt": "English is not difficult ___ (understand).",
+  "hint": "kata sifat + ?",
+  "ans": "English is not difficult to understand.",
+  "why": "Kata sifat (difficult) diikuti to + V1: difficult to understand.",
+  "wrong": [
+   [
+    "English is not difficult understand.",
+    "Setelah kata sifat difficult perlu to sebelum kata kerja: difficult to understand."
+   ],
+   [
+    "English is not difficult to understanding.",
+    "Setelah to dipakai bentuk dasar (understand), bukan V-ing (understanding)."
+   ],
+   [
+    "English is not difficult for understand.",
+    "Kata sifat + kata kerja disambung dengan to, bukan for: difficult to understand."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Apakah kamu sudah siap pergi?",
+  "prompt": "Are you ready ___ (go)?",
+  "hint": "kata sifat + ?",
+  "ans": "Are you ready to go?",
+  "why": "Kata sifat (ready) diikuti to + V1: ready to go.",
+  "wrong": [
+   [
+    "Are you ready go?",
+    "Setelah kata sifat ready perlu to sebelum kata kerja: ready to go."
+   ],
+   [
+    "Are you ready to going?",
+    "Setelah to dipakai bentuk dasar (go), bukan V-ing (going)."
+   ],
+   [
+    "Are you ready for go?",
+    "For tidak bisa diikuti kata kerja dasar; yang benar ready to go."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Mudah menemukan makanan murah di Yogyakarta.",
+  "prompt": "It is easy ___ (find) cheap food in Yogyakarta.",
+  "hint": "kata sifat + ?",
+  "ans": "It is easy to find cheap food in Yogyakarta.",
+  "why": "Kata sifat (easy) diikuti to + V1: easy to find.",
+  "wrong": [
+   [
+    "It is easy find cheap food in Yogyakarta.",
+    "Setelah kata sifat easy perlu to sebelum kata kerja: easy to find."
+   ],
+   [
+    "It is easy to finding cheap food in Yogyakarta.",
+    "Setelah to dipakai bentuk dasar (find), bukan V-ing (finding)."
+   ],
+   [
+    "It is easy for find cheap food in Yogyakarta.",
+    "Kata sifat + kata kerja disambung dengan to, bukan for: easy to find."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "In Yogyakarta it is easy to find cheap food."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya pergi ke toko untuk membeli susu.",
+  "prompt": "I went to the shop ___ (buy) milk.",
+  "hint": "tujuan: untuk ...",
+  "ans": "I went to the shop to buy milk.",
+  "why": "Tujuan (\"untuk membeli\") dinyatakan dengan to + V1: to buy.",
+  "wrong": [
+   [
+    "I went to the shop for buy milk.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to buy."
+   ],
+   [
+    "I went to the shop for buying milk.",
+    "Tujuan seseorang melakukan sesuatu dinyatakan dengan to + V1 (to buy), bukan for + V-ing."
+   ],
+   [
+    "I went to the shop for to buy milk.",
+    "For dan to tidak dipakai bersamaan; cukup to buy."
+   ]
+  ],
+  "alt": [
+   "I went to the shop in order to buy milk."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Rina menelepon untuk menanyakan jadwalnya.",
+  "prompt": "Rina called ___ (ask) about the schedule.",
+  "hint": "tujuan: untuk ...",
+  "ans": "Rina called to ask about the schedule.",
+  "why": "Tujuan (\"untuk menanyakan\") dinyatakan dengan to + V1: to ask.",
+  "wrong": [
+   [
+    "Rina called for ask about the schedule.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to ask."
+   ],
+   [
+    "Rina called for asking about the schedule.",
+    "Tujuan seseorang melakukan sesuatu dinyatakan dengan to + V1 (to ask), bukan for + V-ing."
+   ],
+   [
+    "Rina called ask about the schedule.",
+    "Dua kata kerja tidak bisa berurutan begitu saja; tujuan dinyatakan dengan to: called to ask."
+   ]
+  ],
+  "alt": [
+   "Rina called in order to ask about the schedule."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Kami sedang menabung untuk membeli rumah.",
+  "prompt": "We are saving money ___ (buy) a house.",
+  "hint": "tujuan: untuk ...",
+  "ans": "We are saving money to buy a house.",
+  "why": "Tujuan (\"untuk membeli\") dinyatakan dengan to + V1: to buy.",
+  "wrong": [
+   [
+    "We are saving money for buy a house.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to buy."
+   ],
+   [
+    "We are saving money for to buy a house.",
+    "For dan to tidak dipakai bersamaan; cukup to buy."
+   ],
+   [
+    "We are saving money to buying a house.",
+    "Setelah to dipakai bentuk dasar (buy), bukan V-ing (buying)."
+   ]
+  ],
+  "alt": [
+   "We are saving money in order to buy a house."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Dia (pr) pindah ke Jakarta untuk mencari pekerjaan.",
+  "prompt": "She moved to Jakarta ___ (look) for a job.",
+  "hint": "tujuan: untuk ...",
+  "ans": "She moved to Jakarta to look for a job.",
+  "why": "Tujuan (\"untuk mencari\") dinyatakan dengan to + V1: to look for a job.",
+  "wrong": [
+   [
+    "She moved to Jakarta for look for a job.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to look."
+   ],
+   [
+    "She moved to Jakarta for looking for a job.",
+    "Tujuan seseorang melakukan sesuatu dinyatakan dengan to + V1 (to look), bukan for + V-ing."
+   ],
+   [
+    "She moved to Jakarta for to look for a job.",
+    "For dan to tidak dipakai bersamaan; cukup to look."
+   ]
+  ],
+  "alt": [
+   "She moved to Jakarta in order to look for a job."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya memakai aplikasi ini untuk belajar bahasa Inggris.",
+  "prompt": "I use this app ___ (learn) English.",
+  "hint": "tujuan: untuk ...",
+  "ans": "I use this app to learn English.",
+  "why": "Tujuan (\"untuk belajar\") dinyatakan dengan to + V1: to learn.",
+  "wrong": [
+   [
+    "I use this app for learn English.",
+    "For tidak bisa diikuti kata kerja dasar; pakai to learn (atau for learning)."
+   ],
+   [
+    "I use this app for to learn English.",
+    "For dan to tidak dipakai bersamaan; cukup to learn."
+   ],
+   [
+    "I use this app to learning English.",
+    "Setelah to dipakai bentuk dasar (learn), bukan V-ing (learning)."
+   ]
+  ],
+  "alt": [
+   "I use this app for learning English.",
+   "I use this app in order to learn English."
+  ]
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya ingin kamu datang ke pesta saya.",
+  "prompt": "I want ___ (you / come) to my party.",
+  "hint": "want + orang + ?",
+  "ans": "I want you to come to my party.",
+  "why": "Polanya want + orang + to + V1: want you to come.",
+  "wrong": [
+   [
+    "I want you come to my party.",
+    "Setelah want + orang, kata kerjanya perlu to: want you to come."
+   ],
+   [
+    "I want that you come to my party.",
+    "Want tidak diikuti that + kalimat; polanya want + orang + to + V1."
+   ],
+   [
+    "I want you to coming to my party.",
+    "Setelah to dipakai bentuk dasar (come), bukan V-ing (coming)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Ibu saya menyuruh saya membersihkan kamar saya.",
+  "prompt": "My mother told ___ (me / clean) my room.",
+  "hint": "tell + orang + ?",
+  "ans": "My mother told me to clean my room.",
+  "why": "Polanya tell + orang + to + V1: told me to clean.",
+  "wrong": [
+   [
+    "My mother told me clean my room.",
+    "Setelah told + orang, kata kerjanya perlu to: told me to clean."
+   ],
+   [
+    "My mother told me cleaning my room.",
+    "Tell + orang tidak diikuti V-ing; yang benar told me to clean."
+   ],
+   [
+    "My mother told to me clean my room.",
+    "Told langsung diikuti orangnya (me); to ditaruh di depan kata kerja: told me to clean."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Apakah Anda ingin saya mengirim filenya sekarang?",
+  "prompt": "Would you like ___ (I / send) the file now?",
+  "hint": "would like + orang + ?",
+  "ans": "Would you like me to send the file now?",
+  "why": "Polanya would like + orang (objek) + to + V1: me to send.",
+  "wrong": [
+   [
+    "Would you like I send the file now?",
+    "Setelah would you like dipakai objek + to + V1 (me to send), bukan subjek + kata kerja."
+   ],
+   [
+    "Would you like me send the file now?",
+    "Setelah would like + orang, kata kerjanya perlu to: me to send."
+   ],
+   [
+    "Would you like that I send the file now?",
+    "Would like tidak diikuti that + kalimat; polanya would like + orang + to + V1."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Guru itu meminta kami membuka buku kami.",
+  "prompt": "The teacher asked ___ (we / open) our books.",
+  "hint": "ask + orang + ?",
+  "ans": "The teacher asked us to open our books.",
+  "why": "Polanya ask + orang (objek) + to + V1: asked us to open.",
+  "wrong": [
+   [
+    "The teacher asked us open our books.",
+    "Setelah asked + orang, kata kerjanya perlu to: asked us to open."
+   ],
+   [
+    "The teacher asked we to open our books.",
+    "Setelah asked dipakai kata ganti objek (us), bukan we."
+   ],
+   [
+    "The teacher asked us to opening our books.",
+    "Setelah to dipakai bentuk dasar (open), bukan V-ing (opening)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving1",
+  "promptId": "Saya butuh kamu menandatangani formulir ini.",
+  "prompt": "I need ___ (you / sign) this form.",
+  "hint": "need + orang + ?",
+  "ans": "I need you to sign this form.",
+  "why": "Polanya need + orang + to + V1: need you to sign.",
+  "wrong": [
+   [
+    "I need you sign this form.",
+    "Setelah need + orang, kata kerjanya perlu to: need you to sign."
+   ],
+   [
+    "I need that you sign this form.",
+    "Need tidak diikuti that + kalimat; polanya need + orang + to + V1."
+   ],
+   [
+    "I need you to signing this form.",
+    "Setelah to dipakai bentuk dasar (sign), bukan V-ing (signing)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Anak-anak saya senang berenang di laut.",
+  "prompt": "My kids enjoy ___ (swim) in the sea.",
+  "hint": "setelah enjoy",
+  "ans": "My kids enjoy swimming in the sea.",
+  "why": "Enjoy diikuti V-ing: enjoy swimming.",
+  "wrong": [
+   [
+    "My kids enjoy to swim in the sea.",
+    "Enjoy tidak diikuti to + V1; yang benar enjoy + V-ing: swimming."
+   ],
+   [
+    "My kids enjoy swim in the sea.",
+    "Setelah enjoy, kata kerja berikutnya harus V-ing (swimming), bukan bentuk dasar."
+   ],
+   [
+    "My kids enjoy swiming in the sea.",
+    "Salah eja: swim berakhiran vokal + konsonan, jadi m digandakan: swimming."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Apakah kamu sudah selesai menulis laporannya?",
+  "prompt": "Have you finished ___ (write) the report yet?",
+  "hint": "setelah finish",
+  "ans": "Have you finished writing the report yet?",
+  "why": "Finish diikuti V-ing: finished writing.",
+  "wrong": [
+   [
+    "Have you finished to write the report yet?",
+    "Finish tidak diikuti to + V1; yang benar finish + V-ing: writing."
+   ],
+   [
+    "Have you finished write the report yet?",
+    "Setelah finished, kata kerja berikutnya harus V-ing (writing), bukan bentuk dasar."
+   ],
+   [
+    "Have you finished wrote the report yet?",
+    "Setelah finished dipakai V-ing (writing), bukan V2 (wrote)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Apakah Anda keberatan menunggu beberapa menit?",
+  "prompt": "Would you mind ___ (wait) for a few minutes?",
+  "hint": "setelah mind",
+  "ans": "Would you mind waiting for a few minutes?",
+  "why": "Mind diikuti V-ing: mind waiting.",
+  "wrong": [
+   [
+    "Would you mind to wait for a few minutes?",
+    "Mind tidak diikuti to + V1; yang benar mind + V-ing: waiting."
+   ],
+   [
+    "Would you mind wait for a few minutes?",
+    "Setelah mind, kata kerja berikutnya harus V-ing (waiting), bukan bentuk dasar."
+   ],
+   [
+    "Would you mind to waiting for a few minutes?",
+    "To + V-ing tidak dipakai di sini; cukup V-ing saja: waiting."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Saya menghindari makan makanan pedas di malam hari.",
+  "prompt": "I avoid ___ (eat) spicy food at night.",
+  "hint": "setelah avoid",
+  "ans": "I avoid eating spicy food at night.",
+  "why": "Avoid diikuti V-ing: avoid eating.",
+  "wrong": [
+   [
+    "I avoid to eat spicy food at night.",
+    "Avoid tidak diikuti to + V1; yang benar avoid + V-ing: eating."
+   ],
+   [
+    "I avoid eat spicy food at night.",
+    "Setelah avoid, kata kerja berikutnya harus V-ing (eating), bukan bentuk dasar."
+   ],
+   [
+    "I avoid to eating spicy food at night.",
+    "To + V-ing tidak dipakai di sini; cukup V-ing saja: eating."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "At night I avoid eating spicy food."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Anak laki-laki saya terus menanyakan pertanyaan yang sama.",
+  "prompt": "My son keeps ___ (ask) the same question.",
+  "hint": "terus-menerus: keep + ?",
+  "ans": "My son keeps asking the same question.",
+  "why": "Keep (terus-menerus) diikuti V-ing: keeps asking.",
+  "wrong": [
+   [
+    "My son keeps to ask the same question.",
+    "Keep tidak diikuti to + V1; yang benar keep + V-ing: asking."
+   ],
+   [
+    "My son keeps ask the same question.",
+    "Setelah keeps, kata kerja berikutnya harus V-ing (asking), bukan bentuk dasar."
+   ],
+   [
+    "My son keeps asked the same question.",
+    "Setelah keeps dipakai V-ing (asking), bukan V2 (asked)."
+   ]
+  ],
+  "alt": [
+   "My son keeps on asking the same question."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Rina menyarankan naik taksi ke bandara.",
+  "prompt": "Rina suggested ___ (take) a taxi to the airport.",
+  "hint": "setelah suggest",
+  "ans": "Rina suggested taking a taxi to the airport.",
+  "why": "Suggest diikuti V-ing: suggested taking.",
+  "wrong": [
+   [
+    "Rina suggested to take a taxi to the airport.",
+    "Suggest tidak diikuti to + V1; yang benar suggest + V-ing: taking."
+   ],
+   [
+    "Rina suggested take a taxi to the airport.",
+    "Setelah suggested, kata kerja berikutnya harus V-ing (taking), bukan bentuk dasar."
+   ],
+   [
+    "Rina suggested to taking a taxi to the airport.",
+    "To + V-ing tidak dipakai di sini; cukup V-ing saja: taking."
+   ]
+  ],
+  "alt": [
+   "Rina suggested we take a taxi to the airport.",
+   "Rina suggested that we take a taxi to the airport."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Kamu harus berlatih berbicara bahasa Inggris setiap hari.",
+  "prompt": "You should practice ___ (speak) English every day.",
+  "hint": "setelah practice",
+  "ans": "You should practice speaking English every day.",
+  "why": "Practice diikuti V-ing: practice speaking.",
+  "wrong": [
+   [
+    "You should practice to speak English every day.",
+    "Practice tidak diikuti to + V1; yang benar practice + V-ing: speaking."
+   ],
+   [
+    "You should practice speak English every day.",
+    "Setelah practice, kata kerja berikutnya harus V-ing (speaking), bukan bentuk dasar."
+   ],
+   [
+    "You should practice to speaking English every day.",
+    "To + V-ing tidak dipakai di sini; cukup V-ing saja: speaking."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every day you should practice speaking English."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Kami sedang mempertimbangkan untuk pindah ke Bali.",
+  "prompt": "We are considering ___ (move) to Bali.",
+  "hint": "setelah consider",
+  "ans": "We are considering moving to Bali.",
+  "why": "Consider diikuti V-ing: considering moving.",
+  "wrong": [
+   [
+    "We are considering to move to Bali.",
+    "Consider tidak diikuti to + V1; yang benar consider + V-ing: moving."
+   ],
+   [
+    "We are considering move to Bali.",
+    "Setelah considering, kata kerja berikutnya harus V-ing (moving), bukan bentuk dasar."
+   ],
+   [
+    "We are considering moveing to Bali.",
+    "Salah eja: huruf e di akhir move dibuang sebelum -ing, jadi moving."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Saya rindu tinggal dekat keluarga saya.",
+  "prompt": "I miss ___ (live) near my family.",
+  "hint": "setelah miss",
+  "ans": "I miss living near my family.",
+  "why": "Miss (rindu melakukan) diikuti V-ing: miss living.",
+  "wrong": [
+   [
+    "I miss to live near my family.",
+    "Miss tidak diikuti to + V1; yang benar miss + V-ing: living."
+   ],
+   [
+    "I miss live near my family.",
+    "Setelah miss, kata kerja berikutnya harus V-ing (living), bukan bentuk dasar."
+   ],
+   [
+    "I miss lived near my family.",
+    "Setelah miss dipakai V-ing (living), bukan V2 (lived)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Ayah saya berhenti minum kopi dua tahun yang lalu.",
+  "prompt": "My father gave up ___ (drink) coffee two years ago.",
+  "hint": "setelah give up",
+  "ans": "My father gave up drinking coffee two years ago.",
+  "why": "Give up (berhenti dari kebiasaan) diikuti V-ing: gave up drinking.",
+  "wrong": [
+   [
+    "My father gave up to drink coffee two years ago.",
+    "Give up tidak diikuti to + V1; yang benar give up + V-ing: drinking."
+   ],
+   [
+    "My father gave up drink coffee two years ago.",
+    "Setelah gave up, kata kerja berikutnya harus V-ing (drinking), bukan bentuk dasar."
+   ],
+   [
+    "My father gave up drank coffee two years ago.",
+    "Setelah gave up dipakai V-ing (drinking), bukan V2 (drank)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Two years ago my father gave up drinking coffee."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Saya tidak tahan duduk di tengah kemacetan berjam-jam.",
+  "prompt": "I can't stand ___ (sit) in traffic for hours.",
+  "hint": "setelah can't stand",
+  "ans": "I can't stand sitting in traffic for hours.",
+  "why": "Can't stand (tidak tahan) biasanya diikuti V-ing: can't stand sitting.",
+  "wrong": [
+   [
+    "I can't stand sit in traffic for hours.",
+    "Setelah can't stand, kata kerja berikutnya harus V-ing (sitting), bukan bentuk dasar."
+   ],
+   [
+    "I can't stand to sitting in traffic for hours.",
+    "To tidak diikuti V-ing; pakai sitting (atau to sit)."
+   ],
+   [
+    "I can't stand siting in traffic for hours.",
+    "Salah eja: sit berakhiran vokal + konsonan, jadi t digandakan: sitting."
+   ]
+  ],
+  "alt": [
+   "I can't stand to sit in traffic for hours."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Dimas menghabiskan dua jam bermain game setiap malam.",
+  "prompt": "Dimas spends two hours ___ (play) games every night.",
+  "hint": "spend + waktu + ?",
+  "ans": "Dimas spends two hours playing games every night.",
+  "why": "Spend + waktu diikuti V-ing: spends two hours playing.",
+  "wrong": [
+   [
+    "Dimas spends two hours to play games every night.",
+    "Spend + waktu tidak diikuti to + V1; yang benar spends two hours playing."
+   ],
+   [
+    "Dimas spends two hours play games every night.",
+    "Setelah spend + waktu, kata kerja berikutnya harus V-ing (playing), bukan bentuk dasar."
+   ],
+   [
+    "Dimas spends two hours for play games every night.",
+    "For tidak bisa diikuti kata kerja dasar; setelah spend + waktu langsung V-ing: playing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every night Dimas spends two hours playing games."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Sari tidak senang bangun pagi di akhir pekan.",
+  "prompt": "Sari does not enjoy ___ (get) up early on weekends.",
+  "hint": "setelah enjoy",
+  "ans": "Sari does not enjoy getting up early on weekends.",
+  "why": "Enjoy diikuti V-ing, juga dalam kalimat negatif: enjoy getting up.",
+  "wrong": [
+   [
+    "Sari does not enjoy to get up early on weekends.",
+    "Enjoy tidak diikuti to + V1; yang benar enjoy + V-ing: getting."
+   ],
+   [
+    "Sari does not enjoy get up early on weekends.",
+    "Setelah enjoy, kata kerja berikutnya harus V-ing (getting), bukan bentuk dasar."
+   ],
+   [
+    "Sari does not enjoy gets up early on weekends.",
+    "Setelah enjoy dipakai V-ing (getting), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": [
+   "Sari does not enjoy waking up early on weekends."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Tolong matikan lampu sebelum pergi.",
+  "prompt": "Please turn off the lights before ___ (leave).",
+  "hint": "setelah preposisi",
+  "ans": "Please turn off the lights before leaving.",
+  "why": "Before di sini preposisi, jadi kata kerjanya V-ing: before leaving.",
+  "wrong": [
+   [
+    "Please turn off the lights before leave.",
+    "Setelah preposisi before, kata kerja harus V-ing (leaving), bukan bentuk dasar."
+   ],
+   [
+    "Please turn off the lights before to leave.",
+    "Setelah preposisi before tidak dipakai to + V1; pakai V-ing: leaving."
+   ],
+   [
+    "Please turn off the lights before left.",
+    "Setelah preposisi before dipakai V-ing (leaving), bukan V2 (left)."
+   ]
+  ],
+  "alt": [
+   "Please turn off the lights before you leave."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Setelah membaca email itu, Dimas langsung menelepon bosnya.",
+  "prompt": "After ___ (read) the email, Dimas called his boss right away.",
+  "hint": "setelah preposisi",
+  "ans": "After reading the email, Dimas called his boss right away.",
+  "why": "After di sini preposisi, jadi kata kerjanya V-ing: after reading.",
+  "wrong": [
+   [
+    "After read the email, Dimas called his boss right away.",
+    "Setelah preposisi after, kata kerja harus V-ing (reading), bukan bentuk dasar."
+   ],
+   [
+    "After to read the email, Dimas called his boss right away.",
+    "Setelah preposisi after tidak dipakai to + V1; pakai V-ing: reading."
+   ],
+   [
+    "After reads the email, Dimas called his boss right away.",
+    "Setelah preposisi after dipakai V-ing (reading), bukan kata kerja ber-s (reads)."
+   ]
+  ],
+  "alt": [
+   "After he read the email, Dimas called his boss right away."
+  ],
+  "orders": [
+   "Dimas called his boss right away after reading the email."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Dia (lk) pergi tanpa berpamitan kepada siapa pun.",
+  "prompt": "He left without ___ (say) goodbye to anyone.",
+  "hint": "setelah preposisi",
+  "ans": "He left without saying goodbye to anyone.",
+  "why": "Without adalah preposisi, jadi kata kerjanya V-ing: without saying.",
+  "wrong": [
+   [
+    "He left without say goodbye to anyone.",
+    "Setelah preposisi without, kata kerja harus V-ing (saying), bukan bentuk dasar."
+   ],
+   [
+    "He left without to say goodbye to anyone.",
+    "Setelah preposisi without tidak dipakai to + V1; pakai V-ing: saying."
+   ],
+   [
+    "He left without said goodbye to anyone.",
+    "Setelah preposisi without dipakai V-ing (saying), bukan V2 (said)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Ibu saya pandai memasak makanan Padang.",
+  "prompt": "My mother is good at ___ (cook) Padang food.",
+  "hint": "setelah preposisi",
+  "ans": "My mother is good at cooking Padang food.",
+  "why": "At adalah preposisi, jadi kata kerjanya V-ing: good at cooking.",
+  "wrong": [
+   [
+    "My mother is good at cook Padang food.",
+    "Setelah preposisi at, kata kerja harus V-ing (cooking), bukan bentuk dasar."
+   ],
+   [
+    "My mother is good at to cook Padang food.",
+    "Setelah preposisi at tidak dipakai to + V1; pakai V-ing: cooking."
+   ],
+   [
+    "My mother is good at cooks Padang food.",
+    "Setelah preposisi at dipakai V-ing (cooking), bukan kata kerja ber-s (cooks)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Saya tertarik bergabung dengan klub fotografi itu.",
+  "prompt": "I am interested in ___ (join) the photography club.",
+  "hint": "setelah preposisi",
+  "ans": "I am interested in joining the photography club.",
+  "why": "In adalah preposisi, jadi kata kerjanya V-ing: interested in joining.",
+  "wrong": [
+   [
+    "I am interested in join the photography club.",
+    "Setelah preposisi in, kata kerja harus V-ing (joining), bukan bentuk dasar."
+   ],
+   [
+    "I am interested in to join the photography club.",
+    "Setelah preposisi in tidak dipakai to + V1; pakai V-ing: joining."
+   ],
+   [
+    "I am interested in joined the photography club.",
+    "Setelah preposisi in dipakai V-ing (joining), bukan V2 (joined)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Terima kasih sudah membantu saya kemarin.",
+  "prompt": "Thank you for ___ (help) me yesterday.",
+  "hint": "setelah preposisi",
+  "ans": "Thank you for helping me yesterday.",
+  "why": "For adalah preposisi, jadi kata kerjanya V-ing: thank you for helping.",
+  "wrong": [
+   [
+    "Thank you for help me yesterday.",
+    "Setelah preposisi for, kata kerja harus V-ing (helping), bukan bentuk dasar."
+   ],
+   [
+    "Thank you for to help me yesterday.",
+    "For dan to tidak dipakai bersamaan; setelah for pakai V-ing: helping."
+   ],
+   [
+    "Thank you for helped me yesterday.",
+    "Setelah preposisi for dipakai V-ing (helping), bukan V2 (helped), walaupun kejadiannya kemarin."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Ayo naik kereta saja daripada menyetir.",
+  "prompt": "Let's take the train instead of ___ (drive).",
+  "hint": "setelah preposisi",
+  "ans": "Let's take the train instead of driving.",
+  "why": "Instead of adalah preposisi, jadi kata kerjanya V-ing: instead of driving.",
+  "wrong": [
+   [
+    "Let's take the train instead of drive.",
+    "Setelah preposisi instead of, kata kerja harus V-ing (driving), bukan bentuk dasar."
+   ],
+   [
+    "Let's take the train instead of to drive.",
+    "Setelah preposisi instead of tidak dipakai to + V1; pakai V-ing: driving."
+   ],
+   [
+    "Let's take the train instead of driveing.",
+    "Salah eja: huruf e di akhir drive dibuang sebelum -ing, jadi driving."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Saya bosan mendengar alasan yang sama.",
+  "prompt": "I am tired of ___ (hear) the same excuses.",
+  "hint": "setelah preposisi",
+  "ans": "I am tired of hearing the same excuses.",
+  "why": "Of adalah preposisi, jadi kata kerjanya V-ing: tired of hearing.",
+  "wrong": [
+   [
+    "I am tired of hear the same excuses.",
+    "Setelah preposisi of, kata kerja harus V-ing (hearing), bukan bentuk dasar."
+   ],
+   [
+    "I am tired of to hear the same excuses.",
+    "Setelah preposisi of tidak dipakai to + V1; pakai V-ing: hearing."
+   ],
+   [
+    "I am tired of heard the same excuses.",
+    "Setelah preposisi of dipakai V-ing (hearing), bukan V2 (heard)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Kami sedang berpikir untuk membuka kafe kecil.",
+  "prompt": "We are thinking about ___ (open) a small cafe.",
+  "hint": "setelah preposisi",
+  "ans": "We are thinking about opening a small cafe.",
+  "why": "About adalah preposisi, jadi kata kerjanya V-ing: thinking about opening.",
+  "wrong": [
+   [
+    "We are thinking about open a small cafe.",
+    "Setelah preposisi about, kata kerja harus V-ing (opening), bukan bentuk dasar."
+   ],
+   [
+    "We are thinking about to open a small cafe.",
+    "Setelah preposisi about tidak dipakai to + V1; pakai V-ing: opening."
+   ],
+   [
+    "We are thinking about opened a small cafe.",
+    "Setelah preposisi about dipakai V-ing (opening), bukan V2 (opened)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving2",
+  "promptId": "Jalan kaki baik untuk kesehatanmu.",
+  "prompt": "___ (walk) is good for your health.",
+  "hint": "kata kerja sebagai subjek",
+  "ans": "Walking is good for your health.",
+  "why": "Kata kerja yang menjadi subjek memakai bentuk V-ing: Walking is good.",
+  "wrong": [
+   [
+    "Walk is good for your health.",
+    "Kata kerja dasar (walk) tidak bisa menjadi subjek; ubah menjadi V-ing: Walking."
+   ],
+   [
+    "To walking is good for your health.",
+    "To tidak diikuti V-ing; sebagai subjek cukup Walking."
+   ],
+   [
+    "Walks is good for your health.",
+    "Kata kerja ber-s tidak bisa menjadi subjek; pakai V-ing: Walking."
+   ]
+  ],
+  "alt": [
+   "To walk is good for your health."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Belajar bahasa baru membutuhkan waktu.",
+  "prompt": "___ (learn) a new language takes time.",
+  "hint": "kata kerja sebagai subjek",
+  "ans": "Learning a new language takes time.",
+  "why": "Kata kerja yang menjadi subjek memakai bentuk V-ing: Learning a new language.",
+  "wrong": [
+   [
+    "Learn a new language takes time.",
+    "Kata kerja dasar (learn) tidak bisa menjadi subjek; ubah menjadi V-ing: Learning."
+   ],
+   [
+    "To learning a new language takes time.",
+    "To tidak diikuti V-ing; sebagai subjek cukup Learning."
+   ],
+   [
+    "Learned a new language takes time.",
+    "V2 (learned) tidak bisa menjadi subjek; pakai V-ing: Learning."
+   ]
+  ],
+  "alt": [
+   "To learn a new language takes time."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Mencari tempat parkir di Jakarta bisa sangat sulit.",
+  "prompt": "___ (find) a parking spot in Jakarta can be very hard.",
+  "hint": "kata kerja sebagai subjek",
+  "ans": "Finding a parking spot in Jakarta can be very hard.",
+  "why": "Kata kerja yang menjadi subjek memakai bentuk V-ing: Finding a parking spot.",
+  "wrong": [
+   [
+    "Find a parking spot in Jakarta can be very hard.",
+    "Kata kerja dasar (find) tidak bisa menjadi subjek; ubah menjadi V-ing: Finding."
+   ],
+   [
+    "To finding a parking spot in Jakarta can be very hard.",
+    "To tidak diikuti V-ing; sebagai subjek cukup Finding."
+   ],
+   [
+    "Found a parking spot in Jakarta can be very hard.",
+    "V2 (found) tidak bisa menjadi subjek; pakai V-ing: Finding."
+   ]
+  ],
+  "alt": [
+   "To find a parking spot in Jakarta can be very hard."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Makan terlalu banyak gula tidak baik untukmu.",
+  "prompt": "___ (eat) too much sugar is bad for you.",
+  "hint": "kata kerja sebagai subjek",
+  "ans": "Eating too much sugar is bad for you.",
+  "why": "Kata kerja yang menjadi subjek memakai bentuk V-ing: Eating too much sugar.",
+  "wrong": [
+   [
+    "Eat too much sugar is bad for you.",
+    "Kata kerja dasar (eat) tidak bisa menjadi subjek; ubah menjadi V-ing: Eating."
+   ],
+   [
+    "Eats too much sugar is bad for you.",
+    "Kata kerja ber-s tidak bisa menjadi subjek; pakai V-ing: Eating."
+   ],
+   [
+    "To eating too much sugar is bad for you.",
+    "To tidak diikuti V-ing; sebagai subjek cukup Eating."
+   ]
+  ],
+  "alt": [
+   "To eat too much sugar is bad for you."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Kami pergi berbelanja di mal Sabtu lalu.",
+  "prompt": "We went ___ (shop) at the mall last Saturday.",
+  "hint": "go + kegiatan",
+  "ans": "We went shopping at the mall last Saturday.",
+  "why": "Go + kegiatan memakai V-ing: went shopping.",
+  "wrong": [
+   [
+    "We went shop at the mall last Saturday.",
+    "Setelah went untuk kegiatan dipakai V-ing (shopping), bukan bentuk dasar."
+   ],
+   [
+    "We went to shopping at the mall last Saturday.",
+    "Go + kegiatan tidak memakai to: went shopping."
+   ],
+   [
+    "We went shoping at the mall last Saturday.",
+    "Salah eja: shop berakhiran vokal + konsonan, jadi p digandakan: shopping."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last Saturday we went shopping at the mall."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Ayah saya pergi memancing setiap hari Minggu.",
+  "prompt": "My father goes ___ (fish) every Sunday.",
+  "hint": "go + kegiatan",
+  "ans": "My father goes fishing every Sunday.",
+  "why": "Go + kegiatan memakai V-ing: goes fishing.",
+  "wrong": [
+   [
+    "My father goes fish every Sunday.",
+    "Setelah goes untuk kegiatan dipakai V-ing (fishing), bukan bentuk dasar."
+   ],
+   [
+    "My father goes to fishing every Sunday.",
+    "Go + kegiatan tidak memakai to: goes fishing."
+   ],
+   [
+    "My father goes fishes every Sunday.",
+    "Yang diberi -s cukup goes; kegiatannya tetap V-ing: fishing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Every Sunday my father goes fishing."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Rina pergi joging di taman tadi pagi.",
+  "prompt": "Rina went ___ (jog) in the park this morning.",
+  "hint": "go + kegiatan",
+  "ans": "Rina went jogging in the park this morning.",
+  "why": "Go + kegiatan memakai V-ing: went jogging.",
+  "wrong": [
+   [
+    "Rina went jog in the park this morning.",
+    "Setelah went untuk kegiatan dipakai V-ing (jogging), bukan bentuk dasar."
+   ],
+   [
+    "Rina went to jogging in the park this morning.",
+    "Go + kegiatan tidak memakai to: went jogging."
+   ],
+   [
+    "Rina went jogged in the park this morning.",
+    "Yang berbentuk lampau cukup went; kegiatannya tetap V-ing: jogging."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This morning Rina went jogging in the park."
+  ]
+ },
+ {
+  "set": "ving2",
+  "promptId": "Kami sering pergi berkemah waktu saya masih kecil.",
+  "prompt": "We often went ___ (camp) when I was a child.",
+  "hint": "go + kegiatan",
+  "ans": "We often went camping when I was a child.",
+  "why": "Go + kegiatan memakai V-ing: went camping.",
+  "wrong": [
+   [
+    "We often went camp when I was a child.",
+    "Setelah went untuk kegiatan dipakai V-ing (camping), bukan bentuk dasar."
+   ],
+   [
+    "We often went to camping when I was a child.",
+    "Go + kegiatan tidak memakai to: went camping."
+   ],
+   [
+    "We often went camped when I was a child.",
+    "Yang berbentuk lampau cukup went; kegiatannya tetap V-ing: camping."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "When I was a child, we often went camping."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya menantikan bertemu dengan Anda minggu depan.",
+  "prompt": "I look forward ___ (meet) you next week.",
+  "hint": "look forward + ?",
+  "ans": "I look forward to meeting you next week.",
+  "why": "To pada look forward to adalah preposisi, jadi diikuti V-ing: to meeting.",
+  "wrong": [
+   [
+    "I look forward to meet you next week.",
+    "To di sini preposisi, bukan bagian dari to + V1; kata kerjanya harus V-ing: to meeting."
+   ],
+   [
+    "I look forward meeting you next week.",
+    "Look forward harus memakai to: look forward to meeting."
+   ],
+   [
+    "I look forward for meet you next week.",
+    "Pasangan look forward adalah to, bukan for, dan kata kerjanya V-ing: to meeting."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Kami menantikan kabar dari Anda segera.",
+  "prompt": "We are looking forward ___ (hear) from you soon.",
+  "hint": "look forward + ?",
+  "ans": "We are looking forward to hearing from you soon.",
+  "why": "To pada look forward to adalah preposisi, jadi diikuti V-ing: to hearing.",
+  "wrong": [
+   [
+    "We are looking forward to hear from you soon.",
+    "To di sini preposisi, bukan bagian dari to + V1; kata kerjanya harus V-ing: to hearing."
+   ],
+   [
+    "We are looking forward to heard from you soon.",
+    "Setelah preposisi to dipakai V-ing (hearing), bukan V2 (heard)."
+   ],
+   [
+    "We are looking forward for hearing from you soon.",
+    "Pasangan look forward adalah to, bukan for: looking forward to hearing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Anak-anak sangat menantikan pergi ke kebun binatang.",
+  "prompt": "The kids are looking forward to ___ (go) to the zoo.",
+  "hint": "to di sini preposisi",
+  "ans": "The kids are looking forward to going to the zoo.",
+  "why": "To pada look forward to adalah preposisi, jadi diikuti V-ing: to going.",
+  "wrong": [
+   [
+    "The kids are looking forward to go to the zoo.",
+    "To di sini preposisi, bukan bagian dari to + V1; kata kerjanya harus V-ing: going."
+   ],
+   [
+    "The kids are looking forward to went to the zoo.",
+    "Setelah preposisi to dipakai V-ing (going), bukan V2 (went)."
+   ],
+   [
+    "The kids are looking forward to goes to the zoo.",
+    "Setelah preposisi to dipakai V-ing (going), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya sudah terbiasa bangun jam lima pagi.",
+  "prompt": "I am used to ___ (get) up at five in the morning.",
+  "hint": "terbiasa: be used to + ?",
+  "ans": "I am used to getting up at five in the morning.",
+  "why": "Be used to (terbiasa) diikuti V-ing karena to di sini preposisi: am used to getting up.",
+  "wrong": [
+   [
+    "I am used to get up at five in the morning.",
+    "Am used to (terbiasa) diikuti V-ing; kata kerja dasar hanya untuk used to tanpa am (dulu biasa)."
+   ],
+   [
+    "I am used to got up at five in the morning.",
+    "Setelah am used to dipakai V-ing (getting), bukan V2 (got)."
+   ],
+   [
+    "I am used to gets up at five in the morning.",
+    "Setelah am used to dipakai V-ing (getting), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": [
+   "I am used to waking up at five in the morning."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Rina belum terbiasa memasak untuk keluarga besar.",
+  "prompt": "Rina is not used ___ (cook) for a big family yet.",
+  "hint": "terbiasa: be used + ?",
+  "ans": "Rina is not used to cooking for a big family yet.",
+  "why": "Be used to (terbiasa) diikuti V-ing: is not used to cooking.",
+  "wrong": [
+   [
+    "Rina is not used to cook for a big family yet.",
+    "Is used to (terbiasa) diikuti V-ing, bukan kata kerja dasar: to cooking."
+   ],
+   [
+    "Rina is not used cooking for a big family yet.",
+    "Be used harus memakai to: is not used to cooking."
+   ],
+   [
+    "Rina is not used to cooked for a big family yet.",
+    "Setelah preposisi to dipakai V-ing (cooking), bukan V2 (cooked)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Dulu saya tinggal di Surabaya waktu masih kecil.",
+  "prompt": "I used to ___ (live) in Surabaya when I was a child.",
+  "hint": "dulu biasa: used to + ?",
+  "ans": "I used to live in Surabaya when I was a child.",
+  "why": "Used to tanpa be (dulu biasa, sekarang tidak) diikuti kata kerja dasar: used to live.",
+  "wrong": [
+   [
+    "I used to living in Surabaya when I was a child.",
+    "Used to + V-ing hanya dipakai bersama be (am used to = terbiasa); untuk \"dulu\" pakai used to live."
+   ],
+   [
+    "I used to lived in Surabaya when I was a child.",
+    "Setelah used to dipakai kata kerja dasar (live); bentuk lampaunya sudah ada pada used."
+   ],
+   [
+    "I used to lives in Surabaya when I was a child.",
+    "Setelah used to dipakai kata kerja dasar (live), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "When I was a child, I used to live in Surabaya."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Dulu ayah saya biasa minum kopi, tapi sekarang dia minum teh.",
+  "prompt": "My father ___ (used to / is used to) drink coffee, but now he drinks tea.",
+  "hint": "dulu biasa, sekarang tidak",
+  "ans": "My father used to drink coffee, but now he drinks tea.",
+  "why": "Kebiasaan dulu yang sudah berhenti = used to + V1: used to drink.",
+  "wrong": [
+   [
+    "My father is used to drink coffee, but now he drinks tea.",
+    "Is used to berarti \"terbiasa\" dan harus diikuti V-ing; untuk \"dulu biasa\" pakai used to drink."
+   ],
+   [
+    "My father use to drink coffee, but now he drinks tea.",
+    "Dalam kalimat positif bentuknya used to (dengan -d), bukan use to."
+   ],
+   [
+    "My father was used to drink coffee, but now he drinks tea.",
+    "Was used to berarti \"dulu terbiasa\" dan diikuti V-ing; untuk kebiasaan dulu pakai used to drink."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Sekarang saya sudah terbiasa makan makanan pedas.",
+  "prompt": "I ___ (used to / am used to) eating spicy food now.",
+  "hint": "terbiasa (sekarang)",
+  "ans": "I am used to eating spicy food now.",
+  "why": "Terbiasa = be used to + V-ing: am used to eating.",
+  "wrong": [
+   [
+    "I used to eating spicy food now.",
+    "Used to tanpa am berarti \"dulu biasa\" dan diikuti kata kerja dasar, bukan eating."
+   ],
+   [
+    "I use to eating spicy food now.",
+    "\"Terbiasa\" perlu be dan used: am used to eating."
+   ],
+   [
+    "I am use to eating spicy food now.",
+    "Bentuknya used (dengan -d): am used to eating."
+   ]
+  ],
+  "alt": [
+   "I have gotten used to eating spicy food now.",
+   "I have got used to eating spicy food now."
+  ],
+  "orders": [
+   "Now I am used to eating spicy food."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Kamu akan segera terbiasa mengemudi di Jakarta.",
+  "prompt": "You will soon get used ___ (drive) in Jakarta.",
+  "hint": "menjadi terbiasa: get used + ?",
+  "ans": "You will soon get used to driving in Jakarta.",
+  "why": "Get used to (menjadi terbiasa) diikuti V-ing: get used to driving.",
+  "wrong": [
+   [
+    "You will soon get used to drive in Jakarta.",
+    "To pada get used to adalah preposisi; kata kerjanya harus V-ing: to driving."
+   ],
+   [
+    "You will soon get used driving in Jakarta.",
+    "Get used harus memakai to: get used to driving."
+   ],
+   [
+    "You will soon get used to drove in Jakarta.",
+    "Setelah preposisi to dipakai V-ing (driving), bukan V2 (drove)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Banyak karyawan keberatan memindahkan kantor ke Bekasi.",
+  "prompt": "Many employees object ___ (move) the office to Bekasi.",
+  "hint": "keberatan: object + ?",
+  "ans": "Many employees object to moving the office to Bekasi.",
+  "why": "To pada object to adalah preposisi, jadi diikuti V-ing: object to moving.",
+  "wrong": [
+   [
+    "Many employees object to move the office to Bekasi.",
+    "To pada object to adalah preposisi; kata kerjanya harus V-ing: to moving."
+   ],
+   [
+    "Many employees object moving the office to Bekasi.",
+    "Object (keberatan) harus memakai to: object to moving."
+   ],
+   [
+    "Many employees object for move the office to Bekasi.",
+    "Pasangan object adalah to, bukan for, dan kata kerjanya V-ing: to moving."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Rina bisa berbicara tiga bahasa dengan lancar.",
+  "prompt": "Rina can ___ (speak) three languages fluently.",
+  "hint": "setelah modal (can)",
+  "ans": "Rina can speak three languages fluently.",
+  "why": "Setelah modal (can) langsung kata kerja dasar tanpa to: can speak.",
+  "wrong": [
+   [
+    "Rina can to speak three languages fluently.",
+    "Setelah can langsung kata kerja dasar tanpa to: can speak."
+   ],
+   [
+    "Rina can speaks three languages fluently.",
+    "Setelah can kata kerjanya tidak diberi -s, walaupun subjeknya Rina."
+   ],
+   [
+    "Rina can speaking three languages fluently.",
+    "Setelah can dipakai kata kerja dasar (speak), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Kamu harus memakai helm saat mengendarai motor.",
+  "prompt": "You must ___ (wear) a helmet when you ride a motorcycle.",
+  "hint": "setelah modal (must)",
+  "ans": "You must wear a helmet when you ride a motorcycle.",
+  "why": "Setelah modal (must) langsung kata kerja dasar tanpa to: must wear.",
+  "wrong": [
+   [
+    "You must to wear a helmet when you ride a motorcycle.",
+    "Setelah must langsung kata kerja dasar tanpa to: must wear."
+   ],
+   [
+    "You must wearing a helmet when you ride a motorcycle.",
+    "Setelah must dipakai kata kerja dasar (wear), bukan V-ing."
+   ],
+   [
+    "You must wore a helmet when you ride a motorcycle.",
+    "Setelah must dipakai kata kerja dasar (wear), bukan V2 (wore)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Sebaiknya saya meneleponnya (lk) sekarang atau menunggu sampai besok?",
+  "prompt": "Should I ___ (call) him now or wait until tomorrow?",
+  "hint": "setelah modal (should)",
+  "ans": "Should I call him now or wait until tomorrow?",
+  "why": "Setelah modal (should) langsung kata kerja dasar tanpa to: should I call.",
+  "wrong": [
+   [
+    "Should I to call him now or wait until tomorrow?",
+    "Setelah should (juga dalam pertanyaan) langsung kata kerja dasar tanpa to: Should I call."
+   ],
+   [
+    "Should I calling him now or wait until tomorrow?",
+    "Setelah should dipakai kata kerja dasar (call), bukan V-ing."
+   ],
+   [
+    "Should I called him now or wait until tomorrow?",
+    "Setelah should dipakai kata kerja dasar (call), bukan V2 (called)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Dia (pr) tidak akan datang ke rapat besok.",
+  "prompt": "She will not ___ (come) to the meeting tomorrow.",
+  "hint": "setelah modal (will)",
+  "ans": "She will not come to the meeting tomorrow.",
+  "why": "Setelah modal (will not) langsung kata kerja dasar tanpa to: will not come.",
+  "wrong": [
+   [
+    "She will not to come to the meeting tomorrow.",
+    "Setelah will not langsung kata kerja dasar tanpa to: will not come."
+   ],
+   [
+    "She will not comes to the meeting tomorrow.",
+    "Setelah will kata kerjanya tidak diberi -s, walaupun subjeknya she."
+   ],
+   [
+    "She will not coming to the meeting tomorrow.",
+    "Setelah will not dipakai kata kerja dasar (come), bukan V-ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Tomorrow she will not come to the meeting."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Orang tua saya tidak mengizinkan saya keluar malam.",
+  "prompt": "My parents don't let me ___ (go) out at night.",
+  "hint": "let + orang + ?",
+  "ans": "My parents don't let me go out at night.",
+  "why": "Let + orang diikuti kata kerja dasar tanpa to: let me go.",
+  "wrong": [
+   [
+    "My parents don't let me to go out at night.",
+    "Let + orang tidak memakai to: let me go (berbeda dengan allow me to go)."
+   ],
+   [
+    "My parents don't let me going out at night.",
+    "Setelah let + orang dipakai kata kerja dasar (go), bukan V-ing."
+   ],
+   [
+    "My parents don't let me went out at night.",
+    "Setelah let + orang dipakai kata kerja dasar (go), bukan V2 (went)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Akhir film itu membuat saya menangis.",
+  "prompt": "The ending of the movie made me ___ (cry).",
+  "hint": "make + orang + ?",
+  "ans": "The ending of the movie made me cry.",
+  "why": "Make + orang diikuti kata kerja dasar tanpa to: made me cry.",
+  "wrong": [
+   [
+    "The ending of the movie made me to cry.",
+    "Make + orang tidak memakai to: made me cry."
+   ],
+   [
+    "The ending of the movie made me crying.",
+    "Setelah make + orang dipakai kata kerja dasar (cry), bukan V-ing."
+   ],
+   [
+    "The ending of the movie made me cried.",
+    "Yang berbentuk lampau cukup made; setelah me tetap kata kerja dasar: cry."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Bos kami memaksa kami bekerja Sabtu lalu.",
+  "prompt": "Our boss made us ___ (work) last Saturday.",
+  "hint": "make + orang + ?",
+  "ans": "Our boss made us work last Saturday.",
+  "why": "Make + orang (memaksa/menyuruh) diikuti kata kerja dasar tanpa to: made us work.",
+  "wrong": [
+   [
+    "Our boss made us to work last Saturday.",
+    "Make + orang tidak memakai to: made us work."
+   ],
+   [
+    "Our boss made us working last Saturday.",
+    "Setelah make + orang dipakai kata kerja dasar (work), bukan V-ing."
+   ],
+   [
+    "Our boss made us worked last Saturday.",
+    "Yang berbentuk lampau cukup made; setelah us tetap kata kerja dasar: work."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Last Saturday our boss made us work."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Sebaiknya kamu membawa payung karena mungkin akan hujan.",
+  "prompt": "You had better ___ (take) an umbrella because it might rain.",
+  "hint": "setelah had better",
+  "ans": "You had better take an umbrella because it might rain.",
+  "why": "Had better (sebaiknya) diikuti kata kerja dasar tanpa to: had better take.",
+  "wrong": [
+   [
+    "You had better to take an umbrella because it might rain.",
+    "Had better tidak memakai to: had better take."
+   ],
+   [
+    "You had better taking an umbrella because it might rain.",
+    "Setelah had better dipakai kata kerja dasar (take), bukan V-ing."
+   ],
+   [
+    "You had better took an umbrella because it might rain.",
+    "Walaupun ada had, setelah had better tetap kata kerja dasar (take), bukan V2."
+   ]
+  ],
+  "alt": [
+   "You had better bring an umbrella because it might rain."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya lebih suka tinggal di rumah saja malam ini.",
+  "prompt": "I would rather ___ (stay) home tonight.",
+  "hint": "setelah would rather",
+  "ans": "I would rather stay home tonight.",
+  "why": "Would rather (lebih suka) diikuti kata kerja dasar tanpa to: would rather stay.",
+  "wrong": [
+   [
+    "I would rather to stay home tonight.",
+    "Would rather tidak memakai to: would rather stay."
+   ],
+   [
+    "I would rather staying home tonight.",
+    "Setelah would rather dipakai kata kerja dasar (stay), bukan V-ing."
+   ],
+   [
+    "I would rather stayed home tonight.",
+    "Setelah would rather dipakai kata kerja dasar (stay), bukan V2 (stayed)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Tonight I would rather stay home."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Bisakah kamu membantu saya membawa kardus-kardus ini?",
+  "prompt": "Can you help me ___ (carry) these boxes?",
+  "hint": "help + orang + ?",
+  "ans": "Can you help me carry these boxes?",
+  "why": "Help + orang diikuti kata kerja dasar (boleh juga to + V1): help me carry.",
+  "wrong": [
+   [
+    "Can you help me carrying these boxes?",
+    "Help + orang tidak diikuti V-ing; pakai carry (atau to carry)."
+   ],
+   [
+    "Can you help me carried these boxes?",
+    "Setelah help + orang dipakai kata kerja dasar (carry), bukan V2."
+   ],
+   [
+    "Can you help me to carrying these boxes?",
+    "Setelah to dipakai kata kerja dasar, bukan V-ing: help me (to) carry."
+   ]
+  ],
+  "alt": [
+   "Can you help me to carry these boxes?"
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Dalam perjalanan ke Bogor, kami berhenti untuk membeli bensin.",
+  "prompt": "On the way to Bogor, we stopped ___ (buy) gas.",
+  "hint": "berhenti UNTUK melakukan",
+  "ans": "On the way to Bogor, we stopped to buy gas.",
+  "why": "Berhenti (dari perjalanan) untuk melakukan sesuatu = stop to + V1: stopped to buy.",
+  "wrong": [
+   [
+    "On the way to Bogor, we stopped buying gas.",
+    "Stopped buying berarti \"berhenti membeli\" (tidak membeli lagi), bukan \"berhenti untuk membeli\"."
+   ],
+   [
+    "On the way to Bogor, we stopped buy gas.",
+    "Dua kata kerja tidak bisa berurutan begitu saja; tujuan dinyatakan dengan to: stopped to buy."
+   ],
+   [
+    "On the way to Bogor, we stopped for buy gas.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to buy."
+   ]
+  ],
+  "alt": [
+   "On the way to Bogor, we stopped in order to buy gas."
+  ],
+  "orders": [
+   "We stopped to buy gas on the way to Bogor."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Dimas berhenti untuk menanyakan arah karena dia tersesat.",
+  "prompt": "Dimas stopped ___ (ask) for directions because he was lost.",
+  "hint": "berhenti UNTUK melakukan",
+  "ans": "Dimas stopped to ask for directions because he was lost.",
+  "why": "Berhenti untuk melakukan sesuatu = stop to + V1: stopped to ask.",
+  "wrong": [
+   [
+    "Dimas stopped asking for directions because he was lost.",
+    "Stopped asking berarti \"berhenti bertanya\" (tidak bertanya lagi), bukan \"berhenti untuk bertanya\"."
+   ],
+   [
+    "Dimas stopped ask for directions because he was lost.",
+    "Dua kata kerja tidak bisa berurutan begitu saja; tujuan dinyatakan dengan to: stopped to ask."
+   ],
+   [
+    "Dimas stopped to asking for directions because he was lost.",
+    "Setelah to (tujuan) dipakai kata kerja dasar (ask), bukan V-ing."
+   ]
+  ],
+  "alt": [
+   "Dimas stopped in order to ask for directions because he was lost."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Hujan akhirnya berhenti sekitar tengah hari.",
+  "prompt": "It finally stopped ___ (rain) around noon.",
+  "hint": "berhenti melakukan",
+  "ans": "It finally stopped raining around noon.",
+  "why": "Kegiatan yang berhenti dinyatakan dengan stop + V-ing: stopped raining.",
+  "wrong": [
+   [
+    "It finally stopped to rain around noon.",
+    "Stopped to rain berarti \"berhenti untuk hujan\" — tidak masuk akal; hujannya yang berhenti: stopped raining."
+   ],
+   [
+    "It finally stopped rain around noon.",
+    "Setelah stopped, kegiatan yang berhenti harus berbentuk V-ing: raining."
+   ],
+   [
+    "It finally stopped rained around noon.",
+    "Yang berbentuk lampau cukup stopped; kegiatan yang berhenti tetap V-ing: raining."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Around noon it finally stopped raining."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Tolong berhenti mengobrol dan dengarkan saya.",
+  "prompt": "Please stop ___ (talk) and listen to me.",
+  "hint": "berhenti melakukan",
+  "ans": "Please stop talking and listen to me.",
+  "why": "Berhenti melakukan sesuatu = stop + V-ing: stop talking.",
+  "wrong": [
+   [
+    "Please stop to talk and listen to me.",
+    "Stop to talk berarti \"berhenti untuk mengobrol\" — kebalikan dari yang diminta; pakai stop talking."
+   ],
+   [
+    "Please stop talk and listen to me.",
+    "Setelah stop, kegiatan yang dihentikan harus berbentuk V-ing: talking."
+   ],
+   [
+    "Please stop talked and listen to me.",
+    "Setelah stop dipakai V-ing (talking), bukan V2 (talked)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya harus ingat untuk membayar tagihan listrik besok.",
+  "prompt": "I must remember ___ (pay) the electricity bill tomorrow.",
+  "hint": "ingat UNTUK melakukan",
+  "ans": "I must remember to pay the electricity bill tomorrow.",
+  "why": "Ingat untuk melakukan sesuatu (belum dilakukan) = remember to + V1: remember to pay.",
+  "wrong": [
+   [
+    "I must remember paying the electricity bill tomorrow.",
+    "Remember paying berarti \"ingat pernah membayar\"; ini baru akan dilakukan besok, jadi to pay."
+   ],
+   [
+    "I must remember pay the electricity bill tomorrow.",
+    "Setelah remember perlu to sebelum kata kerja: remember to pay."
+   ],
+   [
+    "I must remember to paying the electricity bill tomorrow.",
+    "Setelah to dipakai kata kerja dasar (pay), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya ingat pernah bertemu dengannya (pr) di sebuah pernikahan tahun lalu.",
+  "prompt": "I remember ___ (meet) her at a wedding last year.",
+  "hint": "ingat PERNAH melakukan",
+  "ans": "I remember meeting her at a wedding last year.",
+  "why": "Ingat pernah melakukan sesuatu (kenangan) = remember + V-ing: remember meeting.",
+  "wrong": [
+   [
+    "I remember to meet her at a wedding last year.",
+    "Remember to meet berarti \"ingat untuk bertemu\" (belum terjadi); ini kenangan tahun lalu, jadi meeting."
+   ],
+   [
+    "I remember meet her at a wedding last year.",
+    "Setelah remember, kenangan dinyatakan dengan V-ing: remember meeting."
+   ],
+   [
+    "I remember met her at a wedding last year.",
+    "Setelah remember dipakai V-ing (meeting), bukan V2 (met)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Maaf, kemarin saya lupa membalas emailmu.",
+  "prompt": "Sorry, I forgot ___ (reply) to your email yesterday.",
+  "hint": "lupa UNTUK melakukan",
+  "ans": "Sorry, I forgot to reply to your email yesterday.",
+  "why": "Lupa melakukan sesuatu (jadi tidak dilakukan) = forget to + V1: forgot to reply.",
+  "wrong": [
+   [
+    "Sorry, I forgot replying to your email yesterday.",
+    "Forgot replying berarti \"lupa pernah membalas\"; di sini emailnya belum dibalas, jadi forgot to reply."
+   ],
+   [
+    "Sorry, I forgot reply to your email yesterday.",
+    "Setelah forgot perlu to sebelum kata kerja: forgot to reply."
+   ],
+   [
+    "Sorry, I forgot to replied to your email yesterday.",
+    "Setelah to dipakai kata kerja dasar (reply), bukan V2 (replied)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Sorry, yesterday I forgot to reply to your email."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Saya tidak akan pernah lupa saat melihat Borobudur untuk pertama kalinya.",
+  "prompt": "I will never forget ___ (see) Borobudur for the first time.",
+  "hint": "tidak lupa PERNAH melakukan",
+  "ans": "I will never forget seeing Borobudur for the first time.",
+  "why": "Kenangan yang tidak terlupakan = never forget + V-ing: never forget seeing.",
+  "wrong": [
+   [
+    "I will never forget to see Borobudur for the first time.",
+    "Forget to see berarti \"lupa untuk melihat\" (hal yang belum dilakukan); ini kenangan, jadi seeing."
+   ],
+   [
+    "I will never forget see Borobudur for the first time.",
+    "Setelah forget, kenangan dinyatakan dengan V-ing: forget seeing."
+   ],
+   [
+    "I will never forget saw Borobudur for the first time.",
+    "Setelah forget dipakai V-ing (seeing), bukan V2 (saw)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving3",
+  "promptId": "Rina sedang berusaha mencari pekerjaan baru tahun ini.",
+  "prompt": "Rina is trying ___ (find) a new job this year.",
+  "hint": "berusaha: try + ?",
+  "ans": "Rina is trying to find a new job this year.",
+  "why": "Berusaha melakukan sesuatu = try to + V1: is trying to find.",
+  "wrong": [
+   [
+    "Rina is trying finding a new job this year.",
+    "Try + V-ing berarti mencoba suatu cara; untuk \"berusaha\" pakai try to + V1: trying to find."
+   ],
+   [
+    "Rina is trying find a new job this year.",
+    "Setelah trying perlu to sebelum kata kerja: trying to find."
+   ],
+   [
+    "Rina is trying to finding a new job this year.",
+    "Setelah to dipakai kata kerja dasar (find), bukan V-ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "This year Rina is trying to find a new job."
+  ]
+ },
+ {
+  "set": "ving3",
+  "promptId": "Sup ini agak hambar. Coba tambahkan sedikit garam.",
+  "prompt": "This soup is a little bland. Try ___ (add) some salt.",
+  "hint": "mencoba suatu cara: try + ?",
+  "ans": "This soup is a little bland. Try adding some salt.",
+  "why": "Mencoba suatu cara untuk melihat hasilnya = try + V-ing: try adding.",
+  "wrong": [
+   [
+    "This soup is a little bland. Try add some salt.",
+    "Setelah try, kata kerja tidak bisa langsung bentuk dasar; untuk mencoba suatu cara pakai V-ing: adding."
+   ],
+   [
+    "This soup is a little bland. Try to adding some salt.",
+    "To tidak diikuti V-ing; untuk mencoba suatu cara cukup try adding."
+   ],
+   [
+    "This soup is a little bland. Try added some salt.",
+    "Setelah try dipakai V-ing (adding), bukan V2 (added)."
+   ]
+  ],
+  "alt": [
+   "This soup is a little bland. Try to add some salt."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Ada baiknya memeriksa kontraknya sekali lagi sebelum kita tanda tangan.",
+  "prompt": "It's worth ___ (check) the contract once more before we sign.",
+  "hint": "worth + ?",
+  "ans": "It's worth checking the contract once more before we sign.",
+  "why": "It's worth (ada baiknya / layak) diikuti V-ing: worth checking.",
+  "wrong": [
+   [
+    "It's worth to check the contract once more before we sign.",
+    "Worth tidak diikuti to + V1; yang benar worth checking."
+   ],
+   [
+    "It's worth check the contract once more before we sign.",
+    "Setelah worth, kata kerja harus V-ing (checking), bukan bentuk dasar."
+   ],
+   [
+    "It's worth to checking the contract once more before we sign.",
+    "Worth langsung diikuti V-ing tanpa to: worth checking."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kami kesulitan mencari ruang rapat yang kosong tadi pagi.",
+  "prompt": "We had trouble ___ (find) a free meeting room this morning.",
+  "hint": "have trouble + ?",
+  "ans": "We had trouble finding a free meeting room this morning.",
+  "why": "Have trouble (kesulitan) diikuti V-ing: had trouble finding.",
+  "wrong": [
+   [
+    "We had trouble to find a free meeting room this morning.",
+    "Have trouble tidak diikuti to + V1; yang benar had trouble finding."
+   ],
+   [
+    "We had trouble find a free meeting room this morning.",
+    "Setelah had trouble, kata kerja harus V-ing (finding), bukan bentuk dasar."
+   ],
+   [
+    "We had trouble found a free meeting room this morning.",
+    "Yang berbentuk lampau cukup had; setelah trouble tetap V-ing: finding."
+   ]
+  ],
+  "alt": [
+   "We had trouble in finding a free meeting room this morning."
+  ],
+  "orders": [
+   "This morning we had trouble finding a free meeting room."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Beberapa anggota tim kesulitan memahami sistem yang baru.",
+  "prompt": "Some team members have difficulty ___ (understand) the new system.",
+  "hint": "have difficulty + ?",
+  "ans": "Some team members have difficulty understanding the new system.",
+  "why": "Have difficulty (kesulitan) diikuti V-ing: have difficulty understanding.",
+  "wrong": [
+   [
+    "Some team members have difficulty to understand the new system.",
+    "Have difficulty tidak diikuti to + V1; yang benar have difficulty understanding."
+   ],
+   [
+    "Some team members have difficulty understand the new system.",
+    "Setelah have difficulty, kata kerja harus V-ing (understanding), bukan bentuk dasar."
+   ],
+   [
+    "Some team members have difficulty understood the new system.",
+    "Setelah have difficulty dipakai V-ing (understanding), bukan V2/V3 (understood)."
+   ]
+  ],
+  "alt": [
+   "Some team members have difficulty in understanding the new system."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Tidak ada gunanya memperdebatkannya sekarang; keputusannya sudah final.",
+  "prompt": "There's no point in ___ (argue) about it now; the decision is final.",
+  "hint": "no point in + ?",
+  "ans": "There's no point in arguing about it now; the decision is final.",
+  "why": "There's no point in (tidak ada gunanya) diikuti V-ing: no point in arguing.",
+  "wrong": [
+   [
+    "There's no point in argue about it now; the decision is final.",
+    "In adalah preposisi, jadi kata kerjanya harus V-ing (arguing), bukan bentuk dasar."
+   ],
+   [
+    "There's no point in to argue about it now; the decision is final.",
+    "Setelah preposisi in tidak dipakai to + V1; pakai V-ing: arguing."
+   ],
+   [
+    "There's no point in argued about it now; the decision is final.",
+    "Setelah preposisi in dipakai V-ing (arguing), bukan V2 (argued)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Sari sedang sibuk menyiapkan slide untuk presentasi besok.",
+  "prompt": "Sari is busy ___ (prepare) the slides for tomorrow's presentation.",
+  "hint": "busy + ?",
+  "ans": "Sari is busy preparing the slides for tomorrow's presentation.",
+  "why": "Be busy (sibuk melakukan) diikuti V-ing: is busy preparing.",
+  "wrong": [
+   [
+    "Sari is busy to prepare the slides for tomorrow's presentation.",
+    "Busy tidak diikuti to + V1; yang benar busy preparing."
+   ],
+   [
+    "Sari is busy prepare the slides for tomorrow's presentation.",
+    "Setelah busy, kata kerja harus V-ing (preparing), bukan bentuk dasar."
+   ],
+   [
+    "Sari is busy prepares the slides for tomorrow's presentation.",
+    "Kata kerja utamanya sudah is; setelah busy dipakai V-ing: preparing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kami berhasil menyelesaikan laporannya sebelum tenggat.",
+  "prompt": "We managed ___ (finish) the report before the deadline.",
+  "hint": "berhasil: manage + ?",
+  "ans": "We managed to finish the report before the deadline.",
+  "why": "Manage (berhasil) diikuti to + V1: managed to finish.",
+  "wrong": [
+   [
+    "We managed finishing the report before the deadline.",
+    "Manage tidak diikuti V-ing; yang benar managed to finish."
+   ],
+   [
+    "We managed finish the report before the deadline.",
+    "Setelah managed perlu to sebelum kata kerja: managed to finish."
+   ],
+   [
+    "We managed to finishing the report before the deadline.",
+    "Setelah to dipakai kata kerja dasar (finish), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Rapat hari Senin cenderung berlangsung lebih lama dari rencana.",
+  "prompt": "Monday meetings tend ___ (run) longer than planned.",
+  "hint": "cenderung: tend + ?",
+  "ans": "Monday meetings tend to run longer than planned.",
+  "why": "Tend (cenderung) diikuti to + V1: tend to run.",
+  "wrong": [
+   [
+    "Monday meetings tend running longer than planned.",
+    "Tend tidak diikuti V-ing; yang benar tend to run."
+   ],
+   [
+    "Monday meetings tend run longer than planned.",
+    "Setelah tend perlu to sebelum kata kerja: tend to run."
+   ],
+   [
+    "Monday meetings tend to running longer than planned.",
+    "Setelah to dipakai kata kerja dasar (run), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kita tidak sanggup kehilangan klien sebesar ini.",
+  "prompt": "We can't afford ___ (lose) a client this big.",
+  "hint": "can't afford + ?",
+  "ans": "We can't afford to lose a client this big.",
+  "why": "Afford diikuti to + V1: can't afford to lose.",
+  "wrong": [
+   [
+    "We can't afford lose a client this big.",
+    "Setelah afford perlu to sebelum kata kerja: afford to lose."
+   ],
+   [
+    "We can't afford to losing a client this big.",
+    "Setelah to dipakai kata kerja dasar (lose), bukan V-ing."
+   ],
+   [
+    "We can't afford to lost a client this big.",
+    "Setelah to dipakai kata kerja dasar (lose), bukan V2 (lost)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Setelah proyek ini, seluruh tim layak mendapat bonus.",
+  "prompt": "After this project, the whole team deserves ___ (get) a bonus.",
+  "hint": "layak: deserve + ?",
+  "ans": "After this project, the whole team deserves to get a bonus.",
+  "why": "Deserve (layak) diikuti to + V1: deserves to get.",
+  "wrong": [
+   [
+    "After this project, the whole team deserves get a bonus.",
+    "Setelah deserves perlu to sebelum kata kerja: deserves to get."
+   ],
+   [
+    "After this project, the whole team deserves to getting a bonus.",
+    "Setelah to dipakai kata kerja dasar (get), bukan V-ing."
+   ],
+   [
+    "After this project, the whole team deserves to got a bonus.",
+    "Setelah to dipakai kata kerja dasar (get), bukan V2 (got)."
+   ]
+  ],
+  "alt": [
+   "After this project, the whole team deserves to receive a bonus."
+  ],
+  "orders": [
+   "The whole team deserves to get a bonus after this project."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Dia (lk) pura-pura mengerti instruksinya, padahal dia sama sekali tidak paham.",
+  "prompt": "He pretended ___ (understand) the instructions, but he was completely lost.",
+  "hint": "pura-pura: pretend + ?",
+  "ans": "He pretended to understand the instructions, but he was completely lost.",
+  "why": "Pretend (pura-pura) diikuti to + V1: pretended to understand.",
+  "wrong": [
+   [
+    "He pretended understanding the instructions, but he was completely lost.",
+    "Pretend tidak diikuti V-ing; yang benar pretended to understand."
+   ],
+   [
+    "He pretended understand the instructions, but he was completely lost.",
+    "Setelah pretended perlu to sebelum kata kerja: pretended to understand."
+   ],
+   [
+    "He pretended to understood the instructions, but he was completely lost.",
+    "Setelah to dipakai kata kerja dasar (understand), bukan V2 (understood)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kami mengharapkan mereka membalas paling lambat hari Jumat.",
+  "prompt": "We expect ___ (they / reply) by Friday at the latest.",
+  "hint": "expect + orang + ?",
+  "ans": "We expect them to reply by Friday at the latest.",
+  "why": "Polanya expect + orang (objek) + to + V1: expect them to reply.",
+  "wrong": [
+   [
+    "We expect them reply by Friday at the latest.",
+    "Setelah expect + orang, kata kerjanya perlu to: expect them to reply."
+   ],
+   [
+    "We expect they to reply by Friday at the latest.",
+    "Sebelum to + V1 dipakai kata ganti objek (them), bukan they."
+   ],
+   [
+    "We expect them replying by Friday at the latest.",
+    "Expect + orang tidak diikuti V-ing; yang benar expect them to reply."
+   ]
+  ],
+  "alt": [
+   "We expect they will reply by Friday at the latest.",
+   "We expect that they will reply by Friday at the latest."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Perusahaan mengizinkan kami bekerja dari rumah setiap hari Jumat.",
+  "prompt": "The company allows ___ (we / work) from home on Fridays.",
+  "hint": "allow + orang + ?",
+  "ans": "The company allows us to work from home on Fridays.",
+  "why": "Polanya allow + orang (objek) + to + V1: allows us to work.",
+  "wrong": [
+   [
+    "The company allows us work from home on Fridays.",
+    "Allow + orang perlu to (berbeda dengan let): allows us to work."
+   ],
+   [
+    "The company allows us working from home on Fridays.",
+    "Allow + orang tidak diikuti V-ing; yang benar allows us to work."
+   ],
+   [
+    "The company allows we to work from home on Fridays.",
+    "Setelah allows dipakai kata ganti objek (us), bukan we."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "On Fridays the company allows us to work from home."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Manajemen memutuskan untuk menunda peluncurannya sampai bulan depan.",
+  "prompt": "Management decided ___ (postpone) the launch until next month.",
+  "hint": "setelah decide",
+  "ans": "Management decided to postpone the launch until next month.",
+  "why": "Decide diikuti to + V1: decided to postpone.",
+  "wrong": [
+   [
+    "Management decided postponing the launch until next month.",
+    "Decide tidak diikuti V-ing; yang benar decided to postpone."
+   ],
+   [
+    "Management decided postpone the launch until next month.",
+    "Setelah decided perlu to sebelum kata kerja: decided to postpone."
+   ],
+   [
+    "Management decided to postponing the launch until next month.",
+    "Setelah to dipakai kata kerja dasar (postpone), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Bu Sari menyarankan memindahkan rapatnya ke hari Kamis.",
+  "prompt": "Bu Sari suggested ___ (move) the meeting to Thursday.",
+  "hint": "setelah suggest",
+  "ans": "Bu Sari suggested moving the meeting to Thursday.",
+  "why": "Suggest diikuti V-ing: suggested moving.",
+  "wrong": [
+   [
+    "Bu Sari suggested to move the meeting to Thursday.",
+    "Suggest tidak diikuti to + V1; yang benar suggested moving."
+   ],
+   [
+    "Bu Sari suggested move the meeting to Thursday.",
+    "Setelah suggested, kata kerja harus V-ing (moving), bukan bentuk dasar."
+   ],
+   [
+    "Bu Sari suggested to moving the meeting to Thursday.",
+    "Suggest langsung diikuti V-ing tanpa to: suggested moving."
+   ]
+  ],
+  "alt": [
+   "Bu Sari suggested we move the meeting to Thursday.",
+   "Bu Sari suggested that we move the meeting to Thursday."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Saya menantikan bekerja sama dengan tim Anda dalam proyek ini.",
+  "prompt": "I look forward ___ (work) with your team on this project.",
+  "hint": "look forward + ?",
+  "ans": "I look forward to working with your team on this project.",
+  "why": "To pada look forward to adalah preposisi, jadi diikuti V-ing: to working.",
+  "wrong": [
+   [
+    "I look forward to work with your team on this project.",
+    "To di sini preposisi, bukan bagian dari to + V1; kata kerjanya harus V-ing: to working."
+   ],
+   [
+    "I look forward working with your team on this project.",
+    "Look forward harus memakai to: look forward to working."
+   ],
+   [
+    "I look forward for working with your team on this project.",
+    "Pasangan look forward adalah to, bukan for: look forward to working."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Sudahkah Anda mempertimbangkan untuk merekrut asisten paruh waktu?",
+  "prompt": "Have you considered ___ (hire) a part-time assistant?",
+  "hint": "setelah consider",
+  "ans": "Have you considered hiring a part-time assistant?",
+  "why": "Consider diikuti V-ing: considered hiring.",
+  "wrong": [
+   [
+    "Have you considered to hire a part-time assistant?",
+    "Consider tidak diikuti to + V1; yang benar considered hiring."
+   ],
+   [
+    "Have you considered hire a part-time assistant?",
+    "Setelah considered, kata kerja harus V-ing (hiring), bukan bentuk dasar."
+   ],
+   [
+    "Have you considered hired a part-time assistant?",
+    "Setelah considered dipakai V-ing (hiring), bukan V2/V3 (hired)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Selalu periksa lampirannya sebelum mengirim email ke klien.",
+  "prompt": "Always check the attachment before ___ (send) an email to a client.",
+  "hint": "setelah preposisi",
+  "ans": "Always check the attachment before sending an email to a client.",
+  "why": "Before di sini preposisi, jadi kata kerjanya V-ing: before sending.",
+  "wrong": [
+   [
+    "Always check the attachment before send an email to a client.",
+    "Setelah preposisi before, kata kerja harus V-ing (sending), bukan bentuk dasar."
+   ],
+   [
+    "Always check the attachment before to send an email to a client.",
+    "Setelah before tidak dipakai to + V1; pakai V-ing: before sending."
+   ],
+   [
+    "Always check the attachment before sent an email to a client.",
+    "Setelah preposisi before dipakai V-ing (sending), bukan V2 (sent)."
+   ]
+  ],
+  "alt": [
+   "Always check the attachment before you send an email to a client."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Klien itu setuju memperpanjang kontraknya satu tahun lagi.",
+  "prompt": "The client agreed ___ (extend) the contract for another year.",
+  "hint": "setelah agree",
+  "ans": "The client agreed to extend the contract for another year.",
+  "why": "Agree diikuti to + V1: agreed to extend.",
+  "wrong": [
+   [
+    "The client agreed extending the contract for another year.",
+    "Agree tidak diikuti V-ing; yang benar agreed to extend."
+   ],
+   [
+    "The client agreed extend the contract for another year.",
+    "Setelah agreed perlu to sebelum kata kerja: agreed to extend."
+   ],
+   [
+    "The client agreed to extended the contract for another year.",
+    "Setelah to dipakai kata kerja dasar (extend), bukan V2 (extended)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Manajer saya mengizinkan saya pulang lebih awal kemarin.",
+  "prompt": "My manager let me ___ (leave) early yesterday.",
+  "hint": "let + orang + ?",
+  "ans": "My manager let me leave early yesterday.",
+  "why": "Let + orang diikuti kata kerja dasar tanpa to: let me leave.",
+  "wrong": [
+   [
+    "My manager let me to leave early yesterday.",
+    "Let + orang tidak memakai to (berbeda dengan allow): let me leave."
+   ],
+   [
+    "My manager let me leaving early yesterday.",
+    "Setelah let + orang dipakai kata kerja dasar (leave), bukan V-ing."
+   ],
+   [
+    "My manager let me left early yesterday.",
+    "Walaupun kejadiannya kemarin, setelah let + orang tetap kata kerja dasar: leave."
+   ]
+  ],
+  "alt": [
+   "My manager let me go home early yesterday."
+  ],
+  "orders": [
+   "Yesterday my manager let me leave early."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Galat sistem itu membuat kami melewatkan tenggatnya.",
+  "prompt": "The system error made us ___ (miss) the deadline.",
+  "hint": "make + orang + ?",
+  "ans": "The system error made us miss the deadline.",
+  "why": "Make + orang diikuti kata kerja dasar tanpa to: made us miss.",
+  "wrong": [
+   [
+    "The system error made us to miss the deadline.",
+    "Make + orang tidak memakai to: made us miss."
+   ],
+   [
+    "The system error made us missing the deadline.",
+    "Setelah make + orang dipakai kata kerja dasar (miss), bukan V-ing."
+   ],
+   [
+    "The system error made us missed the deadline.",
+    "Yang berbentuk lampau cukup made; setelah us tetap kata kerja dasar: miss."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Sebaiknya kita mencadangkan datanya sebelum pembaruan sistem.",
+  "prompt": "We had better ___ (back) up the data before the system update.",
+  "hint": "setelah had better",
+  "ans": "We had better back up the data before the system update.",
+  "why": "Had better (sebaiknya) diikuti kata kerja dasar tanpa to: had better back up.",
+  "wrong": [
+   [
+    "We had better to back up the data before the system update.",
+    "Had better tidak memakai to: had better back up."
+   ],
+   [
+    "We had better backing up the data before the system update.",
+    "Setelah had better dipakai kata kerja dasar (back up), bukan V-ing."
+   ],
+   [
+    "We had better backed up the data before the system update.",
+    "Walaupun ada had, setelah had better tetap kata kerja dasar (back up), bukan V2/V3."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Before the system update we had better back up the data."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Dulu kami mengadakan rapat setiap hari, tapi sekarang hanya seminggu sekali.",
+  "prompt": "We used to ___ (hold) meetings every day, but now it's once a week.",
+  "hint": "dulu biasa: used to + ?",
+  "ans": "We used to hold meetings every day, but now it's once a week.",
+  "why": "Used to tanpa be (dulu biasa, sekarang tidak) diikuti kata kerja dasar: used to hold.",
+  "wrong": [
+   [
+    "We used to holding meetings every day, but now it's once a week.",
+    "Used to + V-ing hanya dipakai bersama be (are used to = terbiasa); untuk \"dulu\" pakai used to hold."
+   ],
+   [
+    "We used to held meetings every day, but now it's once a week.",
+    "Setelah used to dipakai kata kerja dasar (hold); bentuk lampaunya sudah ada pada used."
+   ],
+   [
+    "We used to holds meetings every day, but now it's once a week.",
+    "Setelah used to dipakai kata kerja dasar (hold), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": [
+   "We used to have meetings every day, but now it's once a week."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kami sudah terbiasa menerima permintaan mendadak dari klien ini.",
+  "prompt": "We are used to ___ (get) last-minute requests from this client.",
+  "hint": "terbiasa: be used to + ?",
+  "ans": "We are used to getting last-minute requests from this client.",
+  "why": "Be used to (terbiasa) diikuti V-ing karena to di sini preposisi: are used to getting.",
+  "wrong": [
+   [
+    "We are used to get last-minute requests from this client.",
+    "Are used to (terbiasa) diikuti V-ing; kata kerja dasar hanya untuk used to tanpa are (dulu biasa)."
+   ],
+   [
+    "We are used to got last-minute requests from this client.",
+    "Setelah are used to dipakai V-ing (getting), bukan V2 (got)."
+   ],
+   [
+    "We are used to gets last-minute requests from this client.",
+    "Setelah are used to dipakai V-ing (getting), bukan kata kerja ber-s."
+   ]
+  ],
+  "alt": [
+   "We are used to receiving last-minute requests from this client."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Tolong berhenti menyela saat orang lain sedang presentasi.",
+  "prompt": "Please stop ___ (interrupt) while others are presenting.",
+  "hint": "berhenti melakukan",
+  "ans": "Please stop interrupting while others are presenting.",
+  "why": "Berhenti melakukan sesuatu = stop + V-ing: stop interrupting.",
+  "wrong": [
+   [
+    "Please stop to interrupt while others are presenting.",
+    "Stop to interrupt berarti \"berhenti untuk menyela\" — kebalikan dari yang diminta; pakai stop interrupting."
+   ],
+   [
+    "Please stop interrupt while others are presenting.",
+    "Setelah stop, kegiatan yang dihentikan harus berbentuk V-ing: interrupting."
+   ],
+   [
+    "Please stop interrupted while others are presenting.",
+    "Setelah stop dipakai V-ing (interrupting), bukan V2 (interrupted)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Tolong ingat untuk melampirkan fakturnya saat Anda membalas email itu.",
+  "prompt": "Please remember ___ (attach) the invoice when you reply to that email.",
+  "hint": "ingat UNTUK melakukan",
+  "ans": "Please remember to attach the invoice when you reply to that email.",
+  "why": "Ingat untuk melakukan sesuatu (belum dilakukan) = remember to + V1: remember to attach.",
+  "wrong": [
+   [
+    "Please remember attaching the invoice when you reply to that email.",
+    "Remember attaching berarti \"ingat pernah melampirkan\"; ini hal yang harus dilakukan nanti, jadi to attach."
+   ],
+   [
+    "Please remember attach the invoice when you reply to that email.",
+    "Setelah remember perlu to sebelum kata kerja: remember to attach."
+   ],
+   [
+    "Please remember to attaching the invoice when you reply to that email.",
+    "Setelah to dipakai kata kerja dasar (attach), bukan V-ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Saya menelepon klien itu untuk mengonfirmasi jadwal pengiriman.",
+  "prompt": "I called the client ___ (confirm) the delivery schedule.",
+  "hint": "tujuan: untuk ...",
+  "ans": "I called the client to confirm the delivery schedule.",
+  "why": "Tujuan (\"untuk mengonfirmasi\") dinyatakan dengan to + V1: to confirm.",
+  "wrong": [
+   [
+    "I called the client for confirm the delivery schedule.",
+    "\"Untuk\" + kata kerja (tujuan) adalah to + V1, bukan for + V1: to confirm."
+   ],
+   [
+    "I called the client for confirming the delivery schedule.",
+    "Tujuan seseorang melakukan sesuatu dinyatakan dengan to + V1 (to confirm), bukan for + V-ing."
+   ],
+   [
+    "I called the client for to confirm the delivery schedule.",
+    "For dan to tidak dipakai bersamaan; cukup to confirm."
+   ]
+  ],
+  "alt": [
+   "I called the client in order to confirm the delivery schedule."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Direktur ingin kita mengirimkan proposalnya paling lambat hari Senin.",
+  "prompt": "The director wants ___ (we / submit) the proposal by Monday.",
+  "hint": "want + orang + ?",
+  "ans": "The director wants us to submit the proposal by Monday.",
+  "why": "Polanya want + orang (objek) + to + V1: wants us to submit.",
+  "wrong": [
+   [
+    "The director wants us submit the proposal by Monday.",
+    "Setelah want + orang, kata kerjanya perlu to: wants us to submit."
+   ],
+   [
+    "The director wants that we submit the proposal by Monday.",
+    "Want tidak diikuti that + kalimat; polanya want + orang + to + V1."
+   ],
+   [
+    "The director wants we to submit the proposal by Monday.",
+    "Setelah wants dipakai kata ganti objek (us), bukan we."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Menghadiri terlalu banyak rapat membuang waktu semua orang.",
+  "prompt": "___ (attend) too many meetings wastes everyone's time.",
+  "hint": "kata kerja sebagai subjek",
+  "ans": "Attending too many meetings wastes everyone's time.",
+  "why": "Kata kerja yang menjadi subjek memakai bentuk V-ing: Attending too many meetings.",
+  "wrong": [
+   [
+    "Attend too many meetings wastes everyone's time.",
+    "Kata kerja dasar (attend) tidak bisa menjadi subjek; ubah menjadi V-ing: Attending."
+   ],
+   [
+    "To attending too many meetings wastes everyone's time.",
+    "To tidak diikuti V-ing; sebagai subjek cukup Attending."
+   ],
+   [
+    "Attends too many meetings wastes everyone's time.",
+    "Kata kerja ber-s tidak bisa menjadi subjek; pakai V-ing: Attending."
+   ]
+  ],
+  "alt": [
+   "To attend too many meetings wastes everyone's time."
+  ]
+ },
+ {
+  "set": "ving4",
+  "promptId": "Kami menghabiskan sepanjang pagi membahas anggaran tahun depan.",
+  "prompt": "We spent the whole morning ___ (discuss) next year's budget.",
+  "hint": "spend + waktu + ?",
+  "ans": "We spent the whole morning discussing next year's budget.",
+  "why": "Spend + waktu diikuti V-ing: spent the whole morning discussing.",
+  "wrong": [
+   [
+    "We spent the whole morning to discuss next year's budget.",
+    "Spend + waktu tidak diikuti to + V1; yang benar spent the whole morning discussing."
+   ],
+   [
+    "We spent the whole morning discuss next year's budget.",
+    "Setelah spend + waktu, kata kerja harus V-ing (discussing), bukan bentuk dasar."
+   ],
+   [
+    "We spent the whole morning discussed next year's budget.",
+    "Yang berbentuk lampau cukup spent; setelah keterangan waktunya tetap V-ing: discussing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "ving4",
+  "promptId": "Saya mohon maaf karena tidak membalas pesan Anda lebih cepat.",
+  "prompt": "I apologize for not ___ (reply) to your message sooner.",
+  "hint": "setelah preposisi (for not)",
+  "ans": "I apologize for not replying to your message sooner.",
+  "why": "For adalah preposisi, jadi kata kerjanya V-ing, juga setelah not: for not replying.",
+  "wrong": [
+   [
+    "I apologize for not reply to your message sooner.",
+    "Setelah preposisi for (not), kata kerja harus V-ing (replying), bukan bentuk dasar."
+   ],
+   [
+    "I apologize for not to reply to your message sooner.",
+    "Setelah preposisi for tidak dipakai to + V1; pakai V-ing: for not replying."
+   ],
+   [
+    "I apologize for not replied to your message sooner.",
+    "Setelah preposisi for dipakai V-ing (replying), bukan V2 (replied)."
+   ]
+  ],
+  "alt": []
+ }
+]
