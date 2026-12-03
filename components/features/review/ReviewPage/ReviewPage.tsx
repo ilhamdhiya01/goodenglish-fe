@@ -3,14 +3,19 @@
 import classNames from "classnames";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
+import { LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
+import SwitchRow from "@/components/shared/patterns/switch-row";
 import TargetMark from "@/components/shared/patterns/target-mark";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import IconButton from "@/components/ui/icon-button";
 import Input from "@/components/ui/input";
 import PageHeading from "@/components/ui/page-heading";
 import Pill from "@/components/ui/pill";
+import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
@@ -119,6 +124,8 @@ const ReviewPage = React.memo(() => {
   const [typed, setTyped] = useState("");
   const [result, setResult] = useState<TypedResult | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
+  // Phones: "Sertakan kartu kesalahan" sits behind ⋯ in the head.
+  const [options, setOptions] = useState(false);
   // Reset saat kartu berganti atau mode flip dibalik (seperti rvRevealed versi lama).
   // Done during render (React's "reset state when a value changes" pattern)
   // instead of in an effect, so the old card never flashes revealed.
@@ -239,30 +246,37 @@ const ReviewPage = React.memo(() => {
   ).length;
 
   // Lupa / Ragu / Ingat: the same buttons for word and mistake cards.
+  // On a phone the three answers stay above the bottom nav (ActionBar);
+  // Lupa is outlined in red there, as in the phone mock.
   const answerButtons = (
-    /* On a phone the three answers stay above the bottom nav. */
-    <div className="grid grid-cols-3 gap-2 max-md:sticky max-md:bottom-[calc(76px+env(safe-area-inset-bottom))] max-md:-mx-1 max-md:bg-surface max-md:px-1 max-md:py-2">
-      {answers.map((a) => (
-        <Button
-          key={a.how}
-          variant={
-            a.how === "forgot"
-              ? "danger"
-              : a.how === "hard"
-                ? "outline"
-                : "green"
-          }
-          aria-keyshortcuts={a.key}
-          onClick={() => answer(a.how)}
-          className="min-h-[52px] flex-col gap-0 px-2 leading-5"
-        >
-          {a.title}
-          <span className="text-[12px] font-semibold tracking-normal normal-case">
-            {a.sub}
-          </span>
-        </Button>
-      ))}
-    </div>
+    <ActionBar>
+      <div className="grid grid-cols-3 gap-2">
+        {answers.map((a) => (
+          <Button
+            key={a.how}
+            variant={
+              a.how === "forgot"
+                ? "danger"
+                : a.how === "hard"
+                  ? "outline"
+                  : "green"
+            }
+            aria-keyshortcuts={a.key}
+            onClick={() => answer(a.how)}
+            className={classNames(
+              "min-h-[52px] flex-col gap-0 px-2 leading-5 max-md:min-h-14 max-md:rounded-lg",
+              a.how === "forgot" &&
+                "max-md:border-bad! max-md:bg-surface! max-md:text-bad!",
+            )}
+          >
+            {a.title}
+            <span className="text-[12px] font-semibold tracking-normal normal-case">
+              {a.sub}
+            </span>
+          </Button>
+        ))}
+      </div>
+    </ActionBar>
   );
   // Typed answer: one Lanjut that applies the rating the result gave, with
   // when the card comes back.
@@ -275,20 +289,22 @@ const ReviewPage = React.memo(() => {
         : `Muncul lagi ${DAY_FMT.format(dayToDate(T0 + gap))}`;
   };
   const continueButton = (
-    <div className="flex flex-col gap-2 max-md:sticky max-md:bottom-[calc(76px+env(safe-area-inset-bottom))] max-md:-mx-1 max-md:bg-surface max-md:px-1 max-md:py-2">
-      <Button
-        variant="green"
-        size="lg"
-        autoFocus
-        onClick={() => settle() && answer(typedHow)}
-        className="w-full"
-      >
-        Lanjut
-      </Button>
-      <span className="text-center text-[13px] font-medium text-ink-3">
-        {comesBack(typedHow)}
-      </span>
-    </div>
+    <ActionBar>
+      <div className="flex flex-col gap-2">
+        <Button
+          variant="green"
+          size="lg"
+          autoFocus
+          onClick={() => settle() && answer(typedHow)}
+          className="w-full"
+        >
+          Lanjut
+        </Button>
+        <span className="text-center text-[13px] font-medium text-ink-3 max-md:text-ink-2">
+          {comesBack(typedHow)}
+        </span>
+      </div>
+    </ActionBar>
   );
   const example = item?.it[4] || "";
   const target = item
@@ -298,33 +314,54 @@ const ReviewPage = React.memo(() => {
   // The English side of the card: the word, its speaker and /pron/.
   const english = item && (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink">
+      <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink max-md:text-4xl max-md:leading-[44px] flat:font-extrabold">
         {item.it[1]}
       </span>
       <SpeakButton text={item.it[1]} />
       {!!item.it[2] && (
-        <span className="text-[15px] font-medium text-ink-2">
+        <span className="text-[15px] font-medium text-ink-2 max-md:text-sm max-md:font-normal">
           /{item.it[2]}/
         </span>
       )}
     </div>
   );
   const meaning = item && (
-    <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink">
+    <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink flat:font-extrabold">
       {item.it[3]}
     </span>
+  );
+
+  const toVocab = (
+    <Button
+      variant="green"
+      onClick={() => router.push("/vocab")}
+      className="max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+    >
+      Ke Kosakata minggu ini →
+    </Button>
   );
 
   return (
     <section className="mx-auto flex w-full max-w-[640px] flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-baseline justify-between gap-3 max-md:items-center">
           <PageHeading>Ulang hari ini</PageHeading>
-          {left > 0 && (
-            <span className="text-sm font-semibold text-ink-2 tabular-nums">
-              {left} lagi
-            </span>
-          )}
+          <span className="flex items-center gap-0.5">
+            {left > 0 && (
+              <span className="text-sm font-semibold text-ink-2 tabular-nums max-md:text-[13px] max-md:font-bold">
+                {left} lagi
+              </span>
+            )}
+            <IconButton
+              aria-label="Opsi ulang"
+              aria-haspopup="dialog"
+              data-guide="kartu-kesalahan"
+              onClick={() => setOptions(true)}
+              className="md:hidden"
+            >
+              <LuEllipsis aria-hidden size={20} />
+            </IconButton>
+          </span>
         </div>
         {sessionTotal > 0 && (
           <div
@@ -333,7 +370,7 @@ const ReviewPage = React.memo(() => {
             aria-valuemin={0}
             aria-valuemax={sessionTotal}
             aria-valuenow={doneToday}
-            className="h-1 overflow-hidden rounded-full bg-empty"
+            className="h-1 overflow-hidden rounded-full bg-empty max-md:h-2 flat:bg-sunken"
           >
             <div
               className="h-full rounded-full bg-accent transition-[width] duration-300"
@@ -344,8 +381,15 @@ const ReviewPage = React.memo(() => {
       </div>
 
       {item && (
-        <Card pad="lg" className="gap-5">
-          <span className="text-[13px] font-medium text-ink-3">
+        <Card
+          pad="lg"
+          // Phones: a grey card until the answer is open (phone mock).
+          className={classNames(
+            "gap-5 max-md:gap-3",
+            !revealed && "max-md:border-transparent max-md:bg-sunken",
+          )}
+        >
+          <span className="text-[13px] font-medium text-ink-3 max-md:text-ink-2">
             {lvName} · minggu {item.w}
           </span>
           {revealed ? (
@@ -358,12 +402,12 @@ const ReviewPage = React.memo(() => {
                 <p
                   role="status"
                   className={classNames(
-                    "m-0 text-[15px] font-semibold",
+                    "m-0 text-[15px] font-semibold max-md:rounded-lg max-md:px-3.5 max-md:py-3 max-md:font-bold",
                     result === "bad"
-                      ? "text-bad"
+                      ? "text-bad max-md:bg-bad-bg"
                       : result === "near"
-                        ? "text-warn"
-                        : "text-ok",
+                        ? "text-warn max-md:bg-ok-bg max-md:text-ok"
+                        : "text-ok max-md:bg-ok-bg",
                   )}
                 >
                   {result === "ok"
@@ -516,14 +560,16 @@ const ReviewPage = React.memo(() => {
                   spellCheck={false}
                   aria-label={`Ketik kata Inggris untuk "${item.it[3]}"`}
                 />
-                <Button
-                  type="submit"
-                  variant="green"
-                  disabled={!typed.trim()}
-                  className="shrink-0"
-                >
-                  Cek
-                </Button>
+                <ActionBar>
+                  <Button
+                    type="submit"
+                    variant="green"
+                    disabled={!typed.trim()}
+                    className="shrink-0 max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+                  >
+                    Cek
+                  </Button>
+                </ActionBar>
               </form>
               <TextButton onClick={dontKnow} className="self-start">
                 Nggak tahu
@@ -535,16 +581,18 @@ const ReviewPage = React.memo(() => {
               <span className="text-sm font-medium text-ink-2">
                 Ucapkan artinya dan satu kalimat, lalu buka.
               </span>
-              <Button
-                variant="green"
-                size="lg"
-                aria-keyshortcuts="Space"
-                data-guide="buka-jawaban"
-                className="md:w-full"
-                onClick={() => setRevealed(true)}
-              >
-                Buka jawaban
-              </Button>
+              <ActionBar>
+                <Button
+                  variant="green"
+                  size="lg"
+                  aria-keyshortcuts="Space"
+                  data-guide="buka-jawaban"
+                  className="md:w-full"
+                  onClick={() => setRevealed(true)}
+                >
+                  Buka jawaban
+                </Button>
+              </ActionBar>
             </>
           )}
         </Card>
@@ -574,15 +622,25 @@ const ReviewPage = React.memo(() => {
       {!item && !mistake && (
         <Card
           tone="dashed"
-          className="items-center gap-3 px-6 py-9 text-center"
+          // Phones: a green box after a session (phone mock), its button in
+          // the bar at the bottom.
+          className={classNames(
+            "items-center gap-3 px-6 py-9 text-center max-md:items-start max-md:gap-1 max-md:px-[18px]! max-md:py-[18px]! max-md:text-left",
+            doneToday > 0 &&
+              "max-md:border-solid max-md:border-transparent max-md:bg-ok-bg",
+          )}
         >
           {/* Nothing due: proud after a session today, happy otherwise. */}
           {scheduled > 0 && (
-            <Jalak mood={doneToday > 0 ? "bangga" : "senang"} size={96} />
+            <Jalak
+              mood={doneToday > 0 ? "bangga" : "senang"}
+              size={96}
+              className="max-md:hidden"
+            />
           )}
           {doneToday > 0 ? (
             <>
-              <span className="text-xl font-bold text-ink">
+              <span className="text-xl font-bold text-ink flat:font-extrabold">
                 Selesai untuk hari ini
               </span>
               <span className="text-[15px] leading-[22px] text-ink-2">
@@ -599,20 +657,20 @@ const ReviewPage = React.memo(() => {
                 : "Belum ada kata terjadwal. Tandai 5 kata sebagai hafal hari ini, dan kata itu akan muncul di sini besok."}
             </span>
           )}
-          <Button variant="green" onClick={() => router.push("/vocab")}>
-            Ke Kosakata minggu ini →
-          </Button>
+          {/* Below the quiz it stays in the box: one bar at a time. */}
+          {quizOffered ? toVocab : <ActionBar>{toVocab}</ActionBar>}
         </Card>
       )}
 
-      {/* A setting, not part of the card: one row, the whole row toggles. */}
+      {/* A setting, not part of the card: one row, the whole row toggles.
+          Phones: in the head's ⋯ instead. */}
       <button
         type="button"
         role="switch"
         aria-checked={reviewOn}
         data-guide="kartu-kesalahan"
         onClick={() => setReviewOn(!reviewOn)}
-        className="flex w-full items-center justify-between gap-4 rounded-xl border-t border-line pt-4 text-left focus-ring"
+        className="flex w-full items-center justify-between gap-4 rounded-xl border-t border-line pt-4 text-left focus-ring max-md:hidden"
       >
         <span className="flex flex-col gap-0.5">
           <span className="text-[15px] font-semibold text-ink">
@@ -631,6 +689,17 @@ const ReviewPage = React.memo(() => {
           />
         </span>
       </button>
+      {options && (
+        <Sheet label="Opsi ulang" onClose={() => setOptions(false)}>
+          <SwitchRow
+            on={reviewOn}
+            title="Sertakan kartu kesalahan"
+            sub="Kalimat yang pernah kamu salah ikut diulang di sini."
+            onChange={setReviewOn}
+            className="mb-2"
+          />
+        </Sheet>
+      )}
     </section>
   );
 });

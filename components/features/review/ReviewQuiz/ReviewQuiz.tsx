@@ -4,6 +4,7 @@ import classNames from "classnames";
 import React, { useState } from "react";
 
 import AnswerOption from "@/components/shared/patterns/answer-option";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import SectionLabel from "@/components/ui/section-label";
@@ -93,11 +94,13 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
   };
 
   return (
-    <Card className="gap-3">
+    // Phones (mock HP): no box; the result in a tinted box and the next
+    // button in the bar at the bottom.
+    <Card plain className="gap-3">
       <SectionLabel>
         Kuis pengganti ulang · soal {i + 1} dari {qs.length}
       </SectionLabel>
-      <span className="text-[15px] leading-[22px] font-semibold text-ink">
+      <span className="text-[15px] leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] flat:font-extrabold">
         Mana kalimat yang benar?
       </span>
       <div className="flex flex-col gap-2.5">
@@ -122,7 +125,12 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
         ))}
       </div>
       {picked && (
-        <div className="flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-3.5">
+        <div
+          className={classNames(
+            "flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-3.5 max-md:gap-1 max-md:rounded-lg max-md:border-0 max-md:px-3.5 max-md:py-3",
+            picked === q.right ? "max-md:bg-ok-bg" : "max-md:bg-bad-bg",
+          )}
+        >
           <span
             role="status"
             className={classNames(
@@ -134,11 +142,19 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
             <SpeakButton size={28} icon={13} text={q.right} />
           </span>
           {!!q.why && (
-            <span className="text-sm leading-5 text-ink-2">{q.why}</span>
+            <span className="text-sm leading-5 text-ink-2 max-md:text-ink">
+              {q.why}
+            </span>
           )}
-          <Button variant="green" className="self-start" onClick={next}>
-            {i + 1 >= qs.length ? "Selesai" : "Soal berikutnya →"}
-          </Button>
+          <ActionBar>
+            <Button
+              variant="green"
+              className="self-start max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+              onClick={next}
+            >
+              {i + 1 >= qs.length ? "Selesai" : "Soal berikutnya →"}
+            </Button>
+          </ActionBar>
         </div>
       )}
     </Card>

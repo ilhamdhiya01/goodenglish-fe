@@ -139,6 +139,8 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "kartu-kesalahan",
         title: "Kartu kesalahan",
         text: "Nyalakan supaya kesalahan dari Buku kesalahanku ikut diulang di sini.",
+        phoneText:
+          "Di <b>⋯</b> ada <b>Sertakan kartu kesalahan</b>: nyalakan supaya kesalahan dari Buku kesalahanku ikut diulang di sini.",
       },
     ],
   },

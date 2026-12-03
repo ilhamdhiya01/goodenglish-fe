@@ -79,7 +79,7 @@ const TtsBootstrap = () => {
   const retry = () => void loadKokoro().catch(() => {});
   // Phones: full width above the bottom menu, as in the phone mock.
   const card =
-    "fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[min(380px,calc(100%-32px))] -translate-x-1/2 animate-[fade-in_150ms_var(--ease-lompat)] items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 shadow-overlay md:bottom-6 max-md:bottom-[calc(var(--nav-h)+16px)] max-md:w-[calc(100%-32px)] max-md:rounded-2xl max-md:py-3.5 flat:border";
+    "fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[min(380px,calc(100%-32px))] -translate-x-1/2 animate-[fade-in_150ms_var(--ease-lompat)] items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 shadow-overlay md:bottom-6 max-md:bottom-[calc(var(--nav-h)+var(--action-h,0px)+16px)] max-md:w-[calc(100%-32px)] max-md:rounded-2xl max-md:py-3.5 flat:border";
   const badge = (tone: "accent" | "ok", icon: React.ReactNode) => (
     <span
       aria-hidden

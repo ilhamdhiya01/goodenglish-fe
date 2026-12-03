@@ -73,6 +73,22 @@ export const clickAccountAction = async (page: Page, name: string) => {
     .click();
 };
 
+/** Ulang's "Sertakan kartu kesalahan" switch (phone: in the head's ⋯). */
+export const toggleReviewMistakes = async (page: Page) => {
+  if (!isPhone(page)) {
+    await page
+      .getByRole("switch", { name: /Sertakan kartu kesalahan/ })
+      .click();
+    return;
+  }
+  await page.getByRole("button", { name: "Opsi ulang" }).click();
+  await page
+    .getByRole("dialog", { name: "Opsi ulang" })
+    .getByRole("switch", { name: /Sertakan kartu kesalahan/ })
+    .click();
+  await page.keyboard.press("Escape");
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 

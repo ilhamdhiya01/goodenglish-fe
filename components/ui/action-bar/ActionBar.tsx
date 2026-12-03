@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface ActionBarProps {
   className?: string;
@@ -10,23 +11,36 @@ interface ActionBarProps {
 
 // The screen's main action(s), fixed to the bottom on phones: just above the
 // bottom menu, or at the screen edge on focus screens (FocusHeader). A spacer
-// as tall as the bar keeps the end of the page clear of it. From 700px the
+// as tall as the bar keeps the end of the page clear of it; it goes at the
+// end of <main> (wherever the bar is written, even inside a form's row), or
+// in place when there is no main. Its height is shared as --action-h, so
+// floating things (the voice download card, ↑) sit above it. From 700px the
 // bar adds nothing (display: contents), so its buttons sit where they did.
 const ActionBar = ({ className, children }: ActionBarProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
+  const [host, setHost] = useState<Element | null>(null);
 
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));
+    const root = document.documentElement.style;
+    const ro = new ResizeObserver(() => {
+      setHeight(el.offsetHeight);
+      setHost(el.closest("main"));
+      root.setProperty("--action-h", `${el.offsetHeight}px`);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      root.removeProperty("--action-h");
+    };
   }, []);
 
+  const spacer = <div aria-hidden className="md:hidden" style={{ height }} />;
   return (
     <>
-      <div aria-hidden className="md:hidden" style={{ height }} />
+      {host ? createPortal(spacer, host) : spacer}
       <div
         ref={ref}
         data-action-bar

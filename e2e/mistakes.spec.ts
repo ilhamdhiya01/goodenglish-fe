@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { openAiPanel, openApp } from "./support/app";
+import { openAiPanel, openApp, toggleReviewMistakes } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken, today } from "./support/mock-api";
 
@@ -98,9 +98,7 @@ test.describe("Ulang", () => {
   }) => {
     await openApp(page, "/review");
     await expect(page.getByText(/^Kalimat ini salah/)).toBeVisible();
-    await page
-      .getByRole("switch", { name: /Sertakan kartu kesalahan/ })
-      .click();
+    await toggleReviewMistakes(page);
     await expect(page.getByText(/^Kalimat ini salah/)).toHaveCount(0);
     await expect.poll(() => doc(api)?.reviewOn).toBe(false);
     // Nothing due and nothing reviewed: no tick, the 5-question quiz instead.
