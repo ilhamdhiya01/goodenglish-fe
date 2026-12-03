@@ -18,7 +18,8 @@ interface MenuRowProps {
 }
 
 // One full-width row of a phone list (Lainnya, Pengaturan): title, optional
-// second line, chevron; a line under each row except the last.
+// second line, chevron; a line under each row except the last. box-content:
+// 56px plus its padding, as the phone mock renders its rows.
 const MenuRow = ({
   title,
   sub,
@@ -30,7 +31,7 @@ const MenuRow = ({
   "aria-current": current,
 }: MenuRowProps) => {
   const cls = classNames(
-    "flex min-h-14 w-full cursor-pointer items-center gap-3 border-b-2 border-line py-2 text-left no-underline focus-ring last:border-b-0 disabled:cursor-not-allowed disabled:text-ink-3 flat:border-b",
+    "box-content! flex min-h-14 w-full cursor-pointer items-center gap-3 border-b-2 border-line py-2 text-left no-underline focus-ring last:border-b-0 disabled:cursor-not-allowed disabled:text-ink-3 flat:border-b",
     tone === "bad" ? "text-bad" : "text-ink",
   );
   const body = (

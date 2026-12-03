@@ -180,7 +180,7 @@ const GlobalSearch = React.memo(
                 onMouseEnter={() => setHi(i)}
                 onClick={() => pick(x)}
                 className={classNames(
-                  "flex w-full cursor-pointer items-center gap-3 border-t-2 border-line px-3.5 py-2.5 text-left max-md:min-h-14 max-md:border-t-0 max-md:border-b-2 max-md:px-0 max-md:py-2 flat:border-b",
+                  "flex w-full cursor-pointer items-center gap-3 border-t-2 border-line px-3.5 py-2.5 text-left max-md:box-content! max-md:min-h-14 max-md:border-t-0 max-md:border-b-2 max-md:px-0 max-md:py-2 flat:border-b",
                   // No keyboard highlight on a phone.
                   on
                     ? "bg-accent-tint max-md:bg-transparent"

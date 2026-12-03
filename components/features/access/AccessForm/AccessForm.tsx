@@ -115,7 +115,7 @@ const AccessForm = React.memo(() => {
           autoComplete="off"
           spellCheck={false}
           error={error || undefined}
-          className="font-mono max-md:min-h-14 max-md:rounded-lg max-md:px-4 max-md:text-[17px] max-md:tracking-[0.5px]"
+          className="font-mono max-md:min-h-[60px] max-md:rounded-lg max-md:px-4 max-md:text-[17px] max-md:tracking-[0.5px]"
         />
         <span className="text-[13px] leading-[18px] text-ink-2 md:hidden">
           {HINT}.

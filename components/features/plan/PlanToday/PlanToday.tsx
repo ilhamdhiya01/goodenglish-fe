@@ -202,7 +202,8 @@ const Row = ({
       </span>
     </>
   );
-  const cls = "flex min-h-[60px] w-full items-center gap-3.5 py-2 text-left";
+  const cls =
+    "box-content! flex min-h-[60px] w-full items-center gap-3.5 py-2 text-left";
   if (l.selesai)
     return (
       <div className={cls}>
