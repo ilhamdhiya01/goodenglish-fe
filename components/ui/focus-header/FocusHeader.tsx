@@ -20,7 +20,7 @@ const FocusHeader = ({ title, onBack, right, className }: FocusHeaderProps) => (
   <header
     data-focus-screen
     className={classNames(
-      "sticky top-0 z-20 -mx-4 -mt-4 flex h-14 items-center gap-1 border-b-2 border-line bg-surface pr-3 pl-1 md:hidden flat:border-b",
+      "sticky top-0 z-20 -mx-5 -mt-[18px] flex h-14 items-center gap-1 border-b-2 border-line bg-surface pr-3 pl-1 md:hidden flat:border-b",
       className,
     )}
   >

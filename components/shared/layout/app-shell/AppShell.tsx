@@ -309,7 +309,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
         <div aria-hidden className="retro-stripe" />
         <TopBar actions={actions} hasAi={hasAi} />
-        <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
+        <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
           {/* One h1 per page for screen readers; the visible titles are h2.
               main is a size container: pages pick one or two columns from
               the room they get (less while Tanya AI sits beside them). */}

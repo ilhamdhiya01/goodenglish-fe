@@ -102,7 +102,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
     <>
       <div
         data-vocab-toolbar
-        className="sticky top-[var(--shell-top,0px)] z-20 -mx-4 flex flex-col gap-2 border-b-2 border-line bg-paper px-4 py-3 notebook-lines md:-mx-2 md:px-2"
+        className="sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 border-b-2 border-line bg-paper px-5 py-3 notebook-lines md:-mx-2 md:px-2"
       >
         <div className="flex items-center gap-2">
           <Button

@@ -19,6 +19,20 @@ const langkah = (page: Page) =>
 const step = (page: Page, name: string) =>
   langkah(page).filter({ hasText: new RegExp(`^(\\d|✓)?${name}`) });
 
+const isPhone = (page: Page) => page.viewportSize()!.width < 700;
+/** Opens a step: its "Buka →"; on a phone the row itself, or the current
+ * step's button. */
+const openStep = (page: Page, name: string) =>
+  (isPhone(page)
+    ? step(page, name).getByRole("button").first()
+    : step(page, name).getByRole("button", { name: "Buka →" })
+  ).click();
+/** Phone: the duration and "Mulai ulang minggu ini" sit in Atur. */
+const atur = async (page: Page) => {
+  if (isPhone(page))
+    await page.getByRole("button", { name: "Atur hari ini" }).click();
+};
+
 // Every menu Rencana can use.
 const semua = {
   ...fullSession,
@@ -43,7 +57,7 @@ test.describe("tautan langkah dalam aplikasi", () => {
 
   test("Buka → membawa ?s= ke Skenario (rute statis)", async ({ page }) => {
     await at(page, WEDNESDAY);
-    await step(page, "Masuk").getByRole("button", { name: "Buka →" }).click();
+    await openStep(page, "Masuk");
     await expect(page).toHaveURL(/\/scenario\?s=smalltalk/);
     // The scenario picker (the page's only select).
     await expect(page.locator("main select")).toHaveValue("smalltalk");
@@ -60,13 +74,19 @@ test.describe("hari kerja", () => {
     api,
   }) => {
     await at(page, MONDAY);
-    await expect(page.getByText("Hari ini 0/6")).toBeVisible();
+    const phone = isPhone(page);
+    await expect(
+      page.getByText(phone ? "0 dari 6 langkah · 25 menit" : "Hari ini 0/6"),
+    ).toBeVisible();
     await expect(langkah(page)).toHaveCount(6);
     await expect(page.getByText("Selesai", { exact: true })).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Lanjut: Ulang →" }),
+      page.getByRole("button", {
+        name: phone ? "Mulai Ulang" : "Lanjut: Ulang →",
+      }),
     ).toBeVisible();
 
+    await atur(page);
     await page.getByRole("button", { name: "15 menit" }).click();
     await expect(langkah(page)).toHaveCount(4);
     await page.getByRole("button", { name: "40 menit" }).click();
@@ -139,7 +159,7 @@ test.describe("hari kerja", () => {
     // Thursday's "Pakai" is a short roleplay. A client-side move, not a
     // fresh load: the page must still see the query.
     await at(page, THURSDAY);
-    await step(page, "Pakai").getByRole("button", { name: "Buka →" }).click();
+    await openStep(page, "Pakai");
     await expect(page).toHaveURL(/\/scenario\/roleplay\/.+\?mode=pendek/);
     await expect(
       page.getByRole("button", { name: "Latihan pendek · 6 giliran" }),
@@ -151,10 +171,17 @@ test.describe("hari kerja", () => {
     api,
   }) => {
     await at(page, MONDAY);
-    await page.getByRole("button", { name: "Menu rencana" }).click();
-    await page
-      .getByRole("menuitem", { name: "Mulai ulang minggu ini" })
-      .click();
+    if (isPhone(page)) {
+      await atur(page);
+      await page
+        .getByRole("button", { name: "Mulai ulang minggu ini" })
+        .click();
+    } else {
+      await page.getByRole("button", { name: "Menu rencana" }).click();
+      await page
+        .getByRole("menuitem", { name: "Mulai ulang minggu ini" })
+        .click();
+    }
     await acceptConfirm(page, "Mulai ulang");
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))
@@ -195,7 +222,10 @@ test.describe("data lama", () => {
 
   test("hari lama tetap dihitung untuk streak", async ({ page }) => {
     await at(page, TUESDAY);
-    await expect(page.getByText(/Streak\s*1\s*hari/)).toBeVisible();
+    // The head is per screen width (phone / wider): the visible one.
+    await expect(
+      page.getByText(/Streak\s*1\s*hari/).filter({ visible: true }),
+    ).toBeVisible();
   });
 });
 

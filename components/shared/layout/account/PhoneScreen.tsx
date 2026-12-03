@@ -27,11 +27,11 @@ const PhoneScreen = ({
       aria-modal="true"
       aria-label={title}
       tabIndex={-1}
-      // px-4 pt-4: the room FocusHeader expects around it (as in main).
-      className="fixed inset-0 z-50 flex animate-[fade-in_150ms_var(--ease-lompat)] flex-col overflow-y-auto overscroll-contain bg-paper px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))] outline-none"
+      // px-5 pt-[18px]: the room FocusHeader expects around it (as in main).
+      className="fixed inset-0 z-50 flex animate-[fade-in_150ms_var(--ease-lompat)] flex-col overflow-y-auto overscroll-contain bg-paper px-5 pt-[18px] pb-[max(16px,env(safe-area-inset-bottom))] outline-none"
     >
       <FocusHeader title={title} onBack={onBack} />
-      <div className="flex flex-col gap-4 px-1 pt-[18px]">{children}</div>
+      <div className="flex flex-col gap-4 pt-[18px]">{children}</div>
     </div>,
     document.body,
   );

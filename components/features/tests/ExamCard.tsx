@@ -19,7 +19,14 @@ import { downloadCertificate } from "./certificate";
 
 // "Ujian akhir level" of the active level: locked (with what's missing),
 // ready, waiting 24 hours after a failed attempt, or passed.
-const ExamCard = ({ compact = false }: { compact?: boolean }) => {
+const ExamCard = ({
+  compact = false,
+  section,
+}: {
+  compact?: boolean;
+  /** On phones: a section of the page, not a box (Card section). */
+  section?: boolean;
+}) => {
   const { level, week, data, all, knownCount } = useShellData();
   const exam = useExamStore();
   const name = useAccessStore((s) => s.session?.label ?? "");
@@ -40,6 +47,7 @@ const ExamCard = ({ compact = false }: { compact?: boolean }) => {
   return (
     <Card
       tone={passed ? "done" : compact ? "line" : "note"}
+      section={section}
       className="gap-2.5"
     >
       <SectionLabel tone={passed ? "ok" : "green"}>

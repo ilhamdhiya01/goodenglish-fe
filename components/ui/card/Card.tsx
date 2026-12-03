@@ -31,11 +31,13 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   tone?:
     "ink" | "line" | "green" | "greenBg" | "redBg" | "dashed" | "done" | "note";
   pad?: "sm" | "md" | "lg";
+  /** On phones: no box, just a line above it (a section of the page). */
+  section?: boolean;
   children: React.ReactNode;
 }
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ tone, pad, className, children, ...rest }, ref) => (
+  ({ tone, pad, section, className, children, ...rest }, ref) => (
     <div
       ref={ref}
       className={classNames(
@@ -43,6 +45,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
         // Buku tulis: taped paper, or a pinned sticky note.
         pad !== "sm" && "paper-card",
         tone === "note" && "paper-note",
+        section &&
+          "max-md:rounded-none max-md:border-x-0 max-md:border-b-0 max-md:border-line max-md:bg-transparent max-md:px-0! max-md:pt-5! max-md:pb-0! max-md:shadow-none",
         className,
       )}
       {...rest}
