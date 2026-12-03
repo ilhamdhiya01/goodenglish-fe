@@ -4,6 +4,7 @@ import {
   globalSearchInput,
   markKnown,
   openApp,
+  pickVocabType,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -29,11 +30,7 @@ test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
   await toggleVocabMode(page, /Sembunyikan yang hafal/);
   await expect(page.getByText("adalah / berada")).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Jenis", exact: true }).click();
-  await page
-    .getByRole("dialog", { name: "Jenis kata" })
-    .getByRole("button", { name: /^Phrasal verb/ })
-    .click();
+  await pickVocabType(page, "Phrasal verb");
   await expect(
     page.locator("article").first().getByText("Phrasal verb"),
   ).toBeVisible();
@@ -42,6 +39,9 @@ test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
 test("kalimatku tersimpan ke progres", async ({ page, api }) => {
   await openApp(page, "/vocab");
   const card = page.locator("article").first();
+  // Phone: Kalimatku waits behind "Bentuk & catatan".
+  if (isPhone(page))
+    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "Kalimatku" }).click();
   const input = card.getByRole("textbox", { name: "Kalimatku" });
   await input.fill("I am happy today.");
@@ -143,13 +143,18 @@ for (const word of ["family", "otherwise"]) {
       }
       return out;
     });
+    // Under the sticky toolbar; phones have none, so under the top bar.
     const gap = () =>
       card.evaluate((el) => {
         const bar = document.querySelector<HTMLElement>(
           "[data-vocab-toolbar]",
         )!;
+        const above =
+          getComputedStyle(bar).position === "sticky"
+            ? bar
+            : document.querySelector("header[data-app-bar]")!;
         return (
-          el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom
+          el.getBoundingClientRect().top - above.getBoundingClientRect().bottom
         );
       });
     await expect.poll(gap, { timeout: 5000 }).toBeGreaterThanOrEqual(0);

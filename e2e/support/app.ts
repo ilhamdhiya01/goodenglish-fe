@@ -81,14 +81,45 @@ export const startQuickTest = async (page: Page) => {
   await page.getByRole("button", { name: /^Tes cepat/ }).click();
 };
 
-/** Turn a Kosakata mode on/off from the "Mode" sheet, then close it. */
+/** Turn a Kosakata mode on/off from the "Mode" sheet (phone: a switch in
+ * "Mode & jenis"), then close it. */
 export const toggleVocabMode = async (page: Page, name: RegExp) => {
-  await page.getByRole("button", { name: /^Mode · \d/ }).click();
-  await page
-    .getByRole("dialog", { name: "Mode belajar" })
-    .getByRole("button", { name })
-    .click();
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: "Mode & jenis" }).click();
+    await page
+      .getByRole("dialog", { name: "Mode & jenis" })
+      .getByRole("switch", { name })
+      .click();
+  } else {
+    await page.getByRole("button", { name: /^Mode · \d/ }).click();
+    await page
+      .getByRole("dialog", { name: "Mode belajar" })
+      .getByRole("button", { name })
+      .click();
+  }
   await page.keyboard.press("Escape");
+};
+
+/** Kosakata's word-type filter ("Phrasal verb", "Kataku (pribadi)"): the
+ * "Jenis kata" sheet; on a phone the pills in "Mode & jenis" ("Kataku"). */
+export const pickVocabType = async (page: Page, label: string) => {
+  if (isPhone(page)) {
+    const short = label.replace(" (pribadi)", "");
+    await page.getByRole("button", { name: "Mode & jenis" }).click();
+    await page
+      .getByRole("dialog", { name: "Mode & jenis" })
+      .getByRole("button", { name: new RegExp(`^(✓ )?${short} ·`) })
+      .click();
+    await page.keyboard.press("Escape");
+    return;
+  }
+  await page.getByRole("button", { name: "Jenis", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Jenis kata" })
+    .getByRole("button", {
+      name: new RegExp(`^${label.replace(/[()]/g, "\\$&")}`),
+    })
+    .click();
 };
 
 export const quizOptions = (page: Page): Locator =>

@@ -102,11 +102,16 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "mode-belajar",
         title: "Mode",
         text: "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, atau pakai mode tes.",
+        phoneTitle: "Mode & jenis",
+        phoneText:
+          "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, pakai mode tes, atau saring jenis kata.",
       },
       {
         el: "kalimatku",
         title: "Kalimatku",
         text: "Tulis kalimatmu sendiri dengan kata ini. Kalau Tanya AI aktif, kalimatnya bisa dicek, dan yang salah masuk Buku kesalahanku.",
+        phoneText:
+          "Di <b>Bentuk & catatan</b> ada <b>Kalimatku</b>: tulis kalimatmu sendiri dengan kata ini. Kalau Tanya AI aktif, kalimatnya bisa dicek, dan yang salah masuk Buku kesalahanku.",
       },
       {
         el: "tes-cepat",

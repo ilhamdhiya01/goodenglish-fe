@@ -71,6 +71,10 @@ const ModeRow = ({
   </button>
 );
 
+/** Test mode's name: what it hides depends on the direction. */
+export const quizTitleOf = (flip: boolean) =>
+  flip ? "Mode tes · sembunyikan kata Inggris" : "Mode tes · sembunyikan arti";
+
 // Kosakata controls: "Mode · N" (test mode, direction,
 // typing mode, hide known) and "Jenis" (word-type filter) in sheets, and a
 // line naming what is active. Sticks under the top bar while scrolling;
@@ -85,9 +89,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
   const ui = useVocabUiStore.getState;
   const [sheet, setSheet] = useState<"mode" | "type" | null>(null);
 
-  const quizTitle = flip
-    ? "Mode tes · sembunyikan kata Inggris"
-    : "Mode tes · sembunyikan arti";
+  const quizTitle = quizTitleOf(flip);
   const modeCount = [quiz, flip, hideKnown].filter(Boolean).length;
   const active = [
     quiz && quizTitle,
@@ -102,9 +104,14 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
     <>
       <div
         data-vocab-toolbar
-        className="sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 border-b-2 border-line bg-paper px-5 py-3 notebook-lines md:-mx-2 md:px-2"
+        // Phones: not a bar, just the line naming what's on (the controls
+        // are in the cover's "Mode & jenis").
+        className={classNames(
+          "sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 border-b-2 border-line bg-paper px-5 py-3 notebook-lines max-md:static max-md:mx-0 max-md:border-0 max-md:bg-transparent max-md:p-0 md:-mx-2 md:px-2",
+          active.length === 0 && "max-md:hidden",
+        )}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-md:hidden">
           <Button
             size="sm"
             variant="outline"
@@ -126,7 +133,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
           </Button>
         </div>
         {active.length > 0 && (
-          <span className="text-[13px] leading-[18px] font-semibold text-ink-2">
+          <span className="text-[13px] leading-[18px] font-semibold text-ink-2 max-md:font-extrabold">
             {active.join(" · ")}
           </span>
         )}

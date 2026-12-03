@@ -5,6 +5,7 @@ import { LuChevronDown } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import TenseIntro from "@/components/features/vocab/TenseIntro/TenseIntro";
+import VocabFilterSheet from "@/components/features/vocab/VocabFilterSheet";
 import VocabToolbar from "@/components/features/vocab/VocabToolbar/VocabToolbar";
 import WeekCover from "@/components/features/vocab/WeekCover/WeekCover";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
@@ -27,6 +28,7 @@ const VocabPage = React.memo(() => {
   const hideKnown = useVocabUiStore((s) => s.hideKnown);
   const focusKey = useVocabUiStore((s) => s.focusKey);
   const custom = useProgressStore((s) => s.custom);
+  const [filter, setFilter] = useState(false);
 
   const { plan, V } = data;
   const d = V[String(week)];
@@ -77,11 +79,19 @@ const VocabPage = React.memo(() => {
   return (
     <div className="grid items-start gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex min-w-0 flex-col gap-4">
-        <WeekCover data={data} />
+        <WeekCover data={data} onFilter={() => setFilter(true)} />
+        {filter && (
+          <VocabFilterSheet
+            counts={counts}
+            d={d}
+            onClose={() => setFilter(false)}
+          />
+        )}
 
-        {/* Below 1100px the tense focus folds into one row under the cover. */}
+        {/* Below 1100px the tense focus folds into one row under the cover
+            (phones: in "Mode & jenis"). */}
         {d && (
-          <details className="group rounded-xl border-2 border-line bg-surface @min-[56rem]:hidden">
+          <details className="group rounded-xl border-2 border-line bg-surface max-md:hidden @min-[56rem]:hidden">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-ink focus-ring">
               <span>
                 <span className="text-ink-2">Fokus tense · </span>
@@ -136,7 +146,7 @@ const VocabPage = React.memo(() => {
                 compare.length === 0 &&
                 (hideKnown ? (
                   <Card tone="greenBg" className="flex-row items-center gap-4">
-                    <Jalak mood="senang" />
+                    <Jalak mood="senang" className="max-md:hidden" />
                     <span className="text-[15px] font-semibold text-ink">
                       Semua item di filter ini sudah hafal. Lanjut ke minggu
                       berikutnya.
@@ -145,7 +155,9 @@ const VocabPage = React.memo(() => {
                 ) : (
                   <Card tone="dashed" className="items-center py-8 text-center">
                     {/* A type filter came up empty. */}
-                    {type !== "all" && <Jalak mood="berpikir" />}
+                    {type !== "all" && (
+                      <Jalak mood="berpikir" className="max-md:hidden" />
+                    )}
                     <span className="text-[15px] font-semibold text-ink-2">
                       {type === MINE_TYPE
                         ? "Belum ada kartu pribadi. Simpan kata dari Bacaan dengan “Simpan ke Ulang”."

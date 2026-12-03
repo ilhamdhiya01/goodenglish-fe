@@ -7,6 +7,7 @@ import {
   openAiPanel,
   openApp,
   openMore,
+  pickVocabType,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -236,13 +237,7 @@ test("rencana belum selesai: tanpa Jalak", async ({ page }) => {
 });
 
 // An empty card list: Jenis › Kataku (pribadi), with no personal cards yet.
-const emptyVocab = async (page: Page) => {
-  await page.getByRole("button", { name: "Jenis", exact: true }).click();
-  await page
-    .getByRole("dialog", { name: "Jenis kata" })
-    .getByRole("button", { name: /^Kataku \(pribadi\)/ })
-    .click();
-};
+const emptyVocab = (page: Page) => pickVocabType(page, "Kataku (pribadi)");
 
 test.describe("kosakata", () => {
   test("daftar kosong: berpikir", async ({ page }, info) => {
@@ -278,11 +273,7 @@ test.describe("kosakata", () => {
     test.setTimeout(120_000);
     await openApp(page, "/vocab");
     await toggleVocabMode(page, /Sembunyikan yang hafal/);
-    await page.getByRole("button", { name: "Jenis", exact: true }).click();
-    await page
-      .getByRole("dialog", { name: "Jenis kata" })
-      .getByRole("button", { name: /^Phrasal verb/ })
-      .click();
+    await pickVocabType(page, "Phrasal verb");
     const unmarked = page.locator("article").filter({
       has: page.getByRole("button", { name: "Tandai hafal", exact: true }),
     });

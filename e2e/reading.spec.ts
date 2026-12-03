@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 
-import { acceptConfirm, navLink, openApp } from "./support/app";
+import { acceptConfirm, navLink, openApp, pickVocabType } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
   adminSession,
@@ -187,11 +187,7 @@ test.describe("pelajar", () => {
     // In-app navigation: the mock doesn't keep saved progress across reloads.
     await navLink(page, "Kosakata").filter({ visible: true }).first().click();
     await expect(page).toHaveURL(/\/vocab/);
-    await page.getByRole("button", { name: "Jenis" }).click();
-    await page
-      .getByRole("dialog", { name: "Jenis kata" })
-      .getByRole("button", { name: /Kataku \(pribadi\)/ })
-      .click();
+    await pickVocabType(page, "Kataku (pribadi)");
     // The card renders its badges in two layouts; one is visible.
     await expect(
       page.getByText("Pribadi", { exact: true }).filter({ visible: true }),

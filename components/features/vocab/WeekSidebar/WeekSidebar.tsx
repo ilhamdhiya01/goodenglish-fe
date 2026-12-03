@@ -69,7 +69,9 @@ const WeekSidebar = React.memo(({ data, onPicked, bare }: Props) => {
               <span>
                 {n} · {title}
               </span>
-              <span className="text-xs leading-4 font-medium">{tense}</span>
+              <span className="text-xs leading-4 font-medium max-md:text-[13px] max-md:leading-[18px] max-md:font-normal max-md:text-ink-2">
+                {tense}
+              </span>
             </span>
           </ListItem>
         );

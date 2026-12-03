@@ -618,12 +618,29 @@ input::placeholder {
 }
 /* Kartu kertas yang bertumpuk ke bawah (daftar kata, langkah Rencana)
    diberi jarak lebih, supaya selotipnya tidak menempel ke kartu di
-   atasnya. Hanya tumpukan vertikal: kartu berjajar tetap sejajar. */
+   atasnya. Hanya tumpukan vertikal: kartu berjajar tetap sejajar.
+   md:paper-card = kartu yang di HP bukan kotak (Card section/plain). */
 [data-theme="buku"]
   :is(.flex-col, ol, ul)
   > :is(.paper-card, :has(> .paper-card))
   + :is(.paper-card, :has(> .paper-card)) {
   margin-top: 12px;
+}
+@media (width >= 43.75rem) {
+  [data-theme="buku"]
+    :is(.flex-col, ol, ul)
+    > :is(
+      .paper-card,
+      .md\:paper-card,
+      :has(> :is(.paper-card, .md\:paper-card))
+    )
+    + :is(
+      .paper-card,
+      .md\:paper-card,
+      :has(> :is(.paper-card, .md\:paper-card))
+    ) {
+    margin-top: 12px;
+  }
 }
 /* Kertas tempel (Fokus tense): pin merah, bukan selotip. */
 @utility paper-note {
