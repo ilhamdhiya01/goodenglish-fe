@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
+const DIST = ".next-e2e";
 
 // E2E runs against a production build with every backend call mocked in the
 // browser (e2e/support/mock-api.ts), so no backend is needed — locally or in
@@ -35,18 +36,29 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
       },
     },
+    {
+      // Only the visual guard (e2e/visual.spec.ts): the 700–1099px layout.
+      name: "tablet",
+      testMatch: /visual\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 820, height: 1180 },
+      },
+    },
   ],
+  // Local guard images for e2e/visual.spec.ts (machine-specific, not committed).
+  snapshotPathTemplate: "e2e/__visual__/{projectName}/{arg}{ext}",
   webServer: {
     // Same runtime as the Docker image: the standalone server, with public/
-    // and .next/static copied next to it (they aren't part of the bundle).
-    command:
-      "pnpm build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/ && node .next/standalone/server.js",
+    // and the static folder copied next to it (they aren't part of the bundle).
+    command: `pnpm build && cp -r public ${DIST}/standalone/ && cp -r ${DIST}/static ${DIST}/standalone/${DIST}/ && node ${DIST}/standalone/server.js`,
     url: `http://localhost:${PORT}/access`,
     env: {
       NEXT_PUBLIC_API_URL: "/api/v1",
       // Builds the /dev/ui primitive gallery so it can be checked too.
       NEXT_PUBLIC_DEV_UI: "1",
       PORT: String(PORT),
+      NEXT_DIST_DIR: DIST,
     },
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,

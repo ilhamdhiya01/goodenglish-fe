@@ -74,6 +74,8 @@ export const SCREENS: Screen[] = [
     mock: { progress: progressWithDue() },
     setup: async (page) => {
       await page.getByRole("button", { name: "Buka jawaban" }).click();
+      // The word notes load in their own chunk (useNotes), sometimes late.
+      await page.getByRole("button", { name: "Penjelasan lengkap" }).waitFor();
     },
   },
   { name: "review-kosong", path: "/review" },

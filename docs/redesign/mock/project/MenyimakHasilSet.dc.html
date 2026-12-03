@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Menyimak · hasil set</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e3e8ee">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border: 0; background: none; color: #2b3440; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+<span style="flex: 1; font-weight: 800; font-size: 16px">Hasil set · tahap 2</span></div><div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0; text-align: center"><span style="font-size: 28px; line-height: 36px; font-weight: 800">Akurasi 86%</span><span style="font-weight: 700; color: #5d6b7a">82 dari 95 kata benar</span></div>
+<div style="border-radius: 14px; background: #e2f5ea; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; color: #147a3b">Tahap 3 terbuka</span><span style="font-size: 14px; line-height: 20px">Akurasimu ≥ 80% di tahap ini.</span></div>
+<div style="display: flex; flex-direction: column"><div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid #e3e8ee"><span style="flex: 1; font-size: 14px; font-weight: 600">I usually take a bus to the office.</span><span style="font-size: 13px; font-weight: 700; color: #5d6b7a; flex: none">80%</span><button type="button" aria-label="Dengarkan" style="width: 44px; height: 44px; border: 0; background: none; color: #2f6fed; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6fed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button></div><div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid #e3e8ee"><span style="flex: 1; font-size: 14px; font-weight: 600">She's working from home today.</span><span style="font-size: 13px; font-weight: 700; color: #5d6b7a; flex: none">100%</span><button type="button" aria-label="Dengarkan" style="width: 44px; height: 44px; border: 0; background: none; color: #2f6fed; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6fed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button></div><div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid #e3e8ee"><span style="flex: 1; font-size: 14px; font-weight: 600">We had a meeting at nine.</span><span style="font-size: 13px; font-weight: 700; color: #5d6b7a; flex: none">100%</span><button type="button" aria-label="Dengarkan" style="width: 44px; height: 44px; border: 0; background: none; color: #2f6fed; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6fed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button></div></div>
+</div><div style="position: absolute; left: 0; right: 0; bottom: 0px; padding: 12px 20px 16px; background: #ffffff; border-top: 1px solid #e3e8ee; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 8px"><button type="button" style="flex: 1; height: 52px; border: 1px solid #e3e8ee; border-radius: 14px; background: #ffffff; color: #2b3440; font-weight: 800">Set baru</button><button type="button" style="flex: 1; height: 52px; border: 0; border-radius: 14px; background: #2f6fed; color: #ffffff; font-weight: 800">Lanjut ke tahap 3</button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

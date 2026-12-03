@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Dikte · mendengar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e3e8ee">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border: 0; background: none; color: #2b3440; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+<span style="flex: 1; font-weight: 800; font-size: 16px">Dikte · Tahap 2</span><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: #2356bd">Ganti tahap</a></div><div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #5d6b7a"><span>Kalimat 1 / 10</span><span>diputar ulang 2×</span></div><div style="height: 8px; border-radius: 4px; background: #f5f7f9; overflow: hidden"><div style="width: 10%; height: 8px; background: #2f6fed"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="position: relative; width: 176px; height: 176px; flex: none"><span class="ge-anim" aria-hidden="true" style="position: absolute; left: 44px; top: 44px; width: 88px; height: 88px; border-radius: 88px; box-sizing: border-box; border: 2px solid #2f6fed; animation: ge-ring 1.8s ease-out 0s infinite"></span><span class="ge-anim" aria-hidden="true" style="position: absolute; left: 44px; top: 44px; width: 88px; height: 88px; border-radius: 88px; box-sizing: border-box; border: 2px solid #2f6fed; animation: ge-ring 1.8s ease-out 0.9s infinite"></span><button type="button" aria-label="Putar lagi" style="position: absolute; left: 44px; top: 44px; width: 88px; height: 88px; border: 0; border-radius: 88px; background: #2f6fed; display: flex; align-items: center; justify-content: center; gap: 4px"><span class="ge-anim" style="width: 6px; height: 40.480000000000004px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0s infinite"></span><span class="ge-anim" style="width: 6px; height: 26.4px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.15s infinite"></span><span class="ge-anim" style="width: 6px; height: 33.44px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.3s infinite"></span><span class="ge-anim" style="width: 6px; height: 19.36px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.45s infinite"></span></button></div><span style="font-size: 13px; font-weight: 800; color: #2356bd">Sedang diputar</span><div style="display: flex; gap: 8px; padding-top: 8px"><button type="button" style="height: 48px; padding: 0 16px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font-weight: 700; ">Putar lagi</button><button type="button" style="height: 48px; padding: 0 16px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font-weight: 700; ">Pelan</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="dk" style="font-size: 13px; font-weight: 800; color: #5d6b7a">Tulis yang kamu dengar</label><input id="dk" type="text" placeholder="Tulis yang kamu dengar…" value="" style="height: 52px; padding: 0 14px; border: 1px solid #e3e8ee; border-radius: 12px; font: inherit; font-weight: 700; color: #2b3440; min-width: 0; width: 100%; box-sizing: border-box"><span style="font-size: 13px; line-height: 18px; color: #5d6b7a">Huruf besar, tanda baca, singkatan (I'm = I am) dan angka (5 = five) tidak dihitung salah.</span></div>
+</div><div style="position: absolute; left: 0; right: 0; bottom: 0px; padding: 12px 20px 16px; background: #ffffff; border-top: 1px solid #e3e8ee; display: flex; flex-direction: column; gap: 8px"><button type="button" style="height: 52px; border: 0; border-radius: 14px; background: #2f6fed; color: #ffffff; font-weight: 800; font-size: 16px; width: 100%">Periksa</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

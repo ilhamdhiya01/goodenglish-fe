@@ -15,6 +15,9 @@ const devApiProxy = process.env.DEV_API_PROXY?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // E2E builds into its own folder (playwright.config.ts), so a running
+  // `next dev` keeps its .next and doesn't break mid-session.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   allowedDevOrigins: devAllowedOrigins,
   experimental: {
     // The dev proxy (DEV_API_PROXY) gives up after 30 s without a response.

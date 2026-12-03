@@ -18,6 +18,8 @@
 
 # next.js
 /.next/
+/.next-e2e/
+/e2e/__visual__/
 /out/
 
 # production

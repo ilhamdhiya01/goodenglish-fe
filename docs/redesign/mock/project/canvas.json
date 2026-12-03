@@ -1,0 +1,1043 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T03:30:00Z"
+  },
+  "title": "GoodEnglish — Mock HP lebih ringkas",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "SekarangRencana.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sekarang · Rencana"
+    },
+    "SekarangKosakata.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sekarang · Kosakata"
+    },
+    "SekarangGrammar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sekarang · Grammar"
+    },
+    "Token.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Masukkan token"
+    },
+    "TokenSalah.dc.html": {
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Masukkan token · salah"
+    },
+    "Onboard1.dc.html": {
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Panduan awal · 1"
+    },
+    "Onboard2.dc.html": {
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Panduan awal · 2"
+    },
+    "Onboard7.dc.html": {
+      "x": 1880,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Panduan awal · 7 (pasang)"
+    },
+    "Onboard7iOS.dc.html": {
+      "x": 2350,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Panduan awal · 7 · iPhone"
+    },
+    "Lainnya.dc.html": {
+      "x": 2820,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Lainnya"
+    },
+    "Terbatas.dc.html": {
+      "x": 3290,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Token dengan ≤ 4 menu"
+    },
+    "Cari.dc.html": {
+      "x": 3760,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Cari kata"
+    },
+    "PilihLevel.dc.html": {
+      "x": 4230,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pilih level"
+    },
+    "Pengaturan.dc.html": {
+      "x": 0,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pengaturan"
+    },
+    "Tema.dc.html": {
+      "x": 470,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tema"
+    },
+    "Suara.dc.html": {
+      "x": 940,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Suara pengucap"
+    },
+    "SuaraUnduh.dc.html": {
+      "x": 1410,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Suara · belum siap"
+    },
+    "SuaraGagal.dc.html": {
+      "x": 1880,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Suara · gagal"
+    },
+    "ToastUnduh.dc.html": {
+      "x": 2350,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kartu unduh suara"
+    },
+    "ToastSiap.dc.html": {
+      "x": 2820,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kartu suara siap"
+    },
+    "ToastGagal.dc.html": {
+      "x": 3290,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kartu unduh gagal"
+    },
+    "PasangIOS.dc.html": {
+      "x": 3760,
+      "y": 2524,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Cara memasang di iPhone"
+    },
+    "Main.dc.html": {
+      "x": 0,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Rencana"
+    },
+    "Atur.dc.html": {
+      "x": 470,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Panel Atur"
+    },
+    "RencanaLanjut.dc.html": {
+      "x": 940,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Rencana · daftar lengkap"
+    },
+    "RencanaPakai.dc.html": {
+      "x": 1410,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Rencana · Pakai & ujian"
+    },
+    "RencanaCheckpoint.dc.html": {
+      "x": 1880,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Rencana · checkpoint (Sabtu–Senin)"
+    },
+    "RencanaSelesai.dc.html": {
+      "x": 2350,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Rencana · selesai hari ini"
+    },
+    "RencanaPasang.dc.html": {
+      "x": 2820,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ajakan pasang · hari kedua"
+    },
+    "RencanaPasangIOS.dc.html": {
+      "x": 3290,
+      "y": 3748,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ajakan pasang · iPhone"
+    },
+    "Kosakata.dc.html": {
+      "x": 0,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata"
+    },
+    "KosakataFilter.dc.html": {
+      "x": 470,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · Mode & jenis"
+    },
+    "KosakataMinggu.dc.html": {
+      "x": 940,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · pilih minggu"
+    },
+    "KosakataKartu.dc.html": {
+      "x": 1410,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · kartu dibuka"
+    },
+    "KosakataBukti.dc.html": {
+      "x": 1880,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · bukti hafal"
+    },
+    "KosakataKataku.dc.html": {
+      "x": 2350,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · ubah Kataku"
+    },
+    "KosakataTes.dc.html": {
+      "x": 2820,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · mode tes & bandingkan"
+    },
+    "KosakataKosong.dc.html": {
+      "x": 3290,
+      "y": 4972,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kosakata · kosong"
+    },
+    "Ulang.dc.html": {
+      "x": 0,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · Inggris → Indonesia"
+    },
+    "UlangJawaban.dc.html": {
+      "x": 470,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · jawaban"
+    },
+    "UlangKetik.dc.html": {
+      "x": 940,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · Indonesia → Inggris"
+    },
+    "UlangHampir.dc.html": {
+      "x": 1410,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · hampir benar"
+    },
+    "UlangLupa.dc.html": {
+      "x": 1880,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · belum tahu"
+    },
+    "UlangSalah.dc.html": {
+      "x": 2350,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · kartu kesalahan"
+    },
+    "UlangDikte.dc.html": {
+      "x": 2820,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · kartu dikte"
+    },
+    "UlangKuis.dc.html": {
+      "x": 3290,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · kuis pengganti"
+    },
+    "UlangSelesai.dc.html": {
+      "x": 3760,
+      "y": 6196,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ulang · selesai"
+    },
+    "Grammar.dc.html": {
+      "x": 0,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar"
+    },
+    "GrammarJebakan.dc.html": {
+      "x": 470,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Jebakan"
+    },
+    "GrammarLanjutan.dc.html": {
+      "x": 940,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · lipatan"
+    },
+    "GrammarLatihan.dc.html": {
+      "x": 1410,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · pilih set"
+    },
+    "LatihanSoal.dc.html": {
+      "x": 1880,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Latihan soal · tahap 1"
+    },
+    "SusunKata.dc.html": {
+      "x": 2350,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Latihan soal · tahap 2"
+    },
+    "KetikIsian.dc.html": {
+      "x": 2820,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Latihan soal · tahap 3"
+    },
+    "LatihanHasil.dc.html": {
+      "x": 3290,
+      "y": 7420,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Latihan soal · hasil"
+    },
+    "GTense.dc.html": {
+      "x": 0,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Memilih tense"
+    },
+    "GBeen.dc.html": {
+      "x": 470,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Was / Have / Been"
+    },
+    "GConj.dc.html": {
+      "x": 940,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Kata sambung"
+    },
+    "GIrr.dc.html": {
+      "x": 1410,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Kata kerja tak beraturan"
+    },
+    "GNum.dc.html": {
+      "x": 1880,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Angka"
+    },
+    "GPrep.dc.html": {
+      "x": 2350,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · In / On / At"
+    },
+    "GThit.dc.html": {
+      "x": 2820,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · This / It"
+    },
+    "GIstilah.dc.html": {
+      "x": 3290,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Istilah"
+    },
+    "GAsk.dc.html": {
+      "x": 3760,
+      "y": 8644,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Grammar · Bertanya"
+    },
+    "TesCepat.dc.html": {
+      "x": 0,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes cepat"
+    },
+    "TesCepatHasil.dc.html": {
+      "x": 470,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes cepat · hasil"
+    },
+    "TesSambutan.dc.html": {
+      "x": 940,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes penempatan · sambutan"
+    },
+    "TesSoal.dc.html": {
+      "x": 1410,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes · soal (pilih lalu Lanjut)"
+    },
+    "TesAntar.dc.html": {
+      "x": 1880,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes penempatan · antar level"
+    },
+    "TesHasil.dc.html": {
+      "x": 2350,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tes penempatan · hasil"
+    },
+    "UjianHasil.dc.html": {
+      "x": 2820,
+      "y": 9868,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Ujian level · hasil"
+    },
+    "Bacaan.dc.html": {
+      "x": 0,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan"
+    },
+    "BacaanTeks.dc.html": {
+      "x": 470,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · membaca"
+    },
+    "BacaanBuka.dc.html": {
+      "x": 940,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · kata dipilih"
+    },
+    "BacaanTersimpan.dc.html": {
+      "x": 1410,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · kata tersimpan"
+    },
+    "BacaanSoal.dc.html": {
+      "x": 1880,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · soal pilihan"
+    },
+    "BacaanSoalBS.dc.html": {
+      "x": 2350,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · soal benar/salah"
+    },
+    "BacaanSoalKata.dc.html": {
+      "x": 2820,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · soal cari kata (terakhir)"
+    },
+    "BacaanHasil.dc.html": {
+      "x": 3290,
+      "y": 11092,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bacaan · hasil"
+    },
+    "Menyimak.dc.html": {
+      "x": 0,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Menyimak · Dikte"
+    },
+    "Dikte.dc.html": {
+      "x": 470,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Dikte · mendengar"
+    },
+    "DikteHasil.dc.html": {
+      "x": 940,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Dikte · hasil kalimat"
+    },
+    "MenyimakHasilSet.dc.html": {
+      "x": 1410,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Menyimak · hasil set"
+    },
+    "MenyimakDengar.dc.html": {
+      "x": 1880,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Menyimak · Dengar & jawab"
+    },
+    "MenyimakDengarCek.dc.html": {
+      "x": 2350,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Dengar & jawab · setelah diperiksa"
+    },
+    "BunyiMirip.dc.html": {
+      "x": 2820,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bunyi mirip"
+    },
+    "BunyiHasil.dc.html": {
+      "x": 3290,
+      "y": 12316,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Bunyi mirip · hasil"
+    },
+    "Skenario.dc.html": {
+      "x": 0,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Skenario"
+    },
+    "SkenarioBawah.dc.html": {
+      "x": 470,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Skenario · bawah, mode Sembunyikan baris You"
+    },
+    "MainPeranSiap.dc.html": {
+      "x": 940,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Main peran · persiapan"
+    },
+    "MainPeranAtur.dc.html": {
+      "x": 1410,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Main peran · pengaturan"
+    },
+    "MainPeran.dc.html": {
+      "x": 1880,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Main peran · obrolan"
+    },
+    "MainPeranMisi.dc.html": {
+      "x": 2350,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Main peran · misi"
+    },
+    "MainPeranHasil.dc.html": {
+      "x": 2820,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Main peran · rangkuman"
+    },
+    "SkenarioRiwayat.dc.html": {
+      "x": 3290,
+      "y": 13540,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Riwayat main peran"
+    },
+    "Kesalahan.dc.html": {
+      "x": 0,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kesalahan umum · Baca"
+    },
+    "KesalahanKuis.dc.html": {
+      "x": 470,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kesalahan umum · Kuis"
+    },
+    "Punyaku.dc.html": {
+      "x": 940,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kesalahanku"
+    },
+    "PunyakuFilter.dc.html": {
+      "x": 1410,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Kesalahanku · filter"
+    },
+    "Pelafalan.dc.html": {
+      "x": 1880,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan"
+    },
+    "PelafalanEd.dc.html": {
+      "x": 2350,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan · Akhiran -ed"
+    },
+    "PelafalanTekanan.dc.html": {
+      "x": 2820,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan · Tekanan kata"
+    },
+    "PelafalanIntonasi.dc.html": {
+      "x": 3290,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan · Intonasi"
+    },
+    "PelafalanCepat.dc.html": {
+      "x": 3760,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan · Ucapan cepat"
+    },
+    "PelafalanMentok.dc.html": {
+      "x": 4230,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Pelafalan · Saat mentok"
+    },
+    "CheatSheet.dc.html": {
+      "x": 4700,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Cheat sheet"
+    },
+    "CheatIsi.dc.html": {
+      "x": 5170,
+      "y": 14764,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Cheat sheet · isi"
+    },
+    "Progres.dc.html": {
+      "x": 0,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Progres · Ringkasan"
+    },
+    "ProgresRincian.dc.html": {
+      "x": 470,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Progres · Rincian"
+    },
+    "ProgresRiwayat.dc.html": {
+      "x": 940,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Progres · Riwayat"
+    },
+    "TanyaAI.dc.html": {
+      "x": 1410,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tanya AI · menjawab"
+    },
+    "TanyaAIKosong.dc.html": {
+      "x": 1880,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tanya AI · kosong"
+    },
+    "TanyaAIRiwayat.dc.html": {
+      "x": 2350,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tanya AI · riwayat"
+    },
+    "TanyaAIHabis.dc.html": {
+      "x": 2820,
+      "y": 15988,
+      "w": 390,
+      "h": 844,
+      "title": "Usulan · Tanya AI · kuota habis"
+    }
+  },
+  "order": [
+    "SekarangRencana.dc.html",
+    "SekarangKosakata.dc.html",
+    "SekarangGrammar.dc.html",
+    "Token.dc.html",
+    "TokenSalah.dc.html",
+    "Onboard1.dc.html",
+    "Onboard2.dc.html",
+    "Onboard7.dc.html",
+    "Onboard7iOS.dc.html",
+    "Lainnya.dc.html",
+    "Terbatas.dc.html",
+    "Cari.dc.html",
+    "PilihLevel.dc.html",
+    "Pengaturan.dc.html",
+    "Tema.dc.html",
+    "Suara.dc.html",
+    "SuaraUnduh.dc.html",
+    "SuaraGagal.dc.html",
+    "ToastUnduh.dc.html",
+    "ToastSiap.dc.html",
+    "ToastGagal.dc.html",
+    "PasangIOS.dc.html",
+    "Main.dc.html",
+    "Atur.dc.html",
+    "RencanaLanjut.dc.html",
+    "RencanaPakai.dc.html",
+    "RencanaCheckpoint.dc.html",
+    "RencanaSelesai.dc.html",
+    "RencanaPasang.dc.html",
+    "RencanaPasangIOS.dc.html",
+    "Kosakata.dc.html",
+    "KosakataFilter.dc.html",
+    "KosakataMinggu.dc.html",
+    "KosakataKartu.dc.html",
+    "KosakataBukti.dc.html",
+    "KosakataKataku.dc.html",
+    "KosakataTes.dc.html",
+    "KosakataKosong.dc.html",
+    "Ulang.dc.html",
+    "UlangJawaban.dc.html",
+    "UlangKetik.dc.html",
+    "UlangHampir.dc.html",
+    "UlangLupa.dc.html",
+    "UlangSalah.dc.html",
+    "UlangDikte.dc.html",
+    "UlangKuis.dc.html",
+    "UlangSelesai.dc.html",
+    "Grammar.dc.html",
+    "GrammarJebakan.dc.html",
+    "GrammarLanjutan.dc.html",
+    "GrammarLatihan.dc.html",
+    "LatihanSoal.dc.html",
+    "SusunKata.dc.html",
+    "KetikIsian.dc.html",
+    "LatihanHasil.dc.html",
+    "GTense.dc.html",
+    "GBeen.dc.html",
+    "GConj.dc.html",
+    "GIrr.dc.html",
+    "GNum.dc.html",
+    "GPrep.dc.html",
+    "GThit.dc.html",
+    "GIstilah.dc.html",
+    "GAsk.dc.html",
+    "TesCepat.dc.html",
+    "TesCepatHasil.dc.html",
+    "TesSambutan.dc.html",
+    "TesSoal.dc.html",
+    "TesAntar.dc.html",
+    "TesHasil.dc.html",
+    "UjianHasil.dc.html",
+    "Bacaan.dc.html",
+    "BacaanTeks.dc.html",
+    "BacaanBuka.dc.html",
+    "BacaanTersimpan.dc.html",
+    "BacaanSoal.dc.html",
+    "BacaanSoalBS.dc.html",
+    "BacaanSoalKata.dc.html",
+    "BacaanHasil.dc.html",
+    "Menyimak.dc.html",
+    "Dikte.dc.html",
+    "DikteHasil.dc.html",
+    "MenyimakHasilSet.dc.html",
+    "MenyimakDengar.dc.html",
+    "MenyimakDengarCek.dc.html",
+    "BunyiMirip.dc.html",
+    "BunyiHasil.dc.html",
+    "Skenario.dc.html",
+    "SkenarioBawah.dc.html",
+    "MainPeranSiap.dc.html",
+    "MainPeranAtur.dc.html",
+    "MainPeran.dc.html",
+    "MainPeranMisi.dc.html",
+    "MainPeranHasil.dc.html",
+    "SkenarioRiwayat.dc.html",
+    "Kesalahan.dc.html",
+    "KesalahanKuis.dc.html",
+    "Punyaku.dc.html",
+    "PunyakuFilter.dc.html",
+    "Pelafalan.dc.html",
+    "PelafalanEd.dc.html",
+    "PelafalanTekanan.dc.html",
+    "PelafalanIntonasi.dc.html",
+    "PelafalanCepat.dc.html",
+    "PelafalanMentok.dc.html",
+    "CheatSheet.dc.html",
+    "CheatIsi.dc.html",
+    "Progres.dc.html",
+    "ProgresRincian.dc.html",
+    "ProgresRiwayat.dc.html",
+    "TanyaAI.dc.html",
+    "TanyaAIKosong.dc.html",
+    "TanyaAIRiwayat.dc.html",
+    "TanyaAIHabis.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Sekarang",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "p1": {
+      "x": 1410,
+      "y": 0,
+      "w": 420,
+      "fill": "blue",
+      "text": "Kenapa terasa ramai\n\n1. Sebelum sampai ke isi, ada 8–10 kontrol.\n2. Hampir semua elemen bergaris tebal dan berbayang, jadi semuanya terlihat sama penting.\n3. Tiap baris punya tombol sendiri.\n4. Detail lanjutan langsung tampil semua."
+    },
+    "p2": {
+      "x": 1880,
+      "y": 0,
+      "w": 420,
+      "fill": "green",
+      "text": "Prinsip usulan\n\n1. Satu tombol utama per layar.\n2. Pengaturan yang jarang dipakai masuk panel.\n3. Garis tepi hanya untuk kartu isi; daftar cukup garis pemisah.\n4. Detail dibuka saat diminta.\n5. Layar latihan tanpa menu bawah.\n6. Logika fitur tidak berubah."
+    },
+    "r0": {
+      "x": 0,
+      "y": 1040,
+      "text": "Kerangka",
+      "kind": "title1",
+      "maxW": 4620
+    },
+    "r1": {
+      "x": 0,
+      "y": 2264,
+      "text": "Pengaturan",
+      "kind": "title1",
+      "maxW": 4150
+    },
+    "r2": {
+      "x": 0,
+      "y": 3488,
+      "text": "Rencana",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r3": {
+      "x": 0,
+      "y": 4712,
+      "text": "Kosakata",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r4": {
+      "x": 0,
+      "y": 5936,
+      "text": "Ulang",
+      "kind": "title1",
+      "maxW": 4150
+    },
+    "r5": {
+      "x": 0,
+      "y": 7160,
+      "text": "Grammar",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r6": {
+      "x": 0,
+      "y": 8384,
+      "text": "Grammar · panduan khusus",
+      "kind": "title1",
+      "maxW": 4150
+    },
+    "r7": {
+      "x": 0,
+      "y": 9608,
+      "text": "Tes",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "r8": {
+      "x": 0,
+      "y": 10832,
+      "text": "Bacaan",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r9": {
+      "x": 0,
+      "y": 12056,
+      "text": "Menyimak",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r10": {
+      "x": 0,
+      "y": 13280,
+      "text": "Skenario & Main peran",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "r11": {
+      "x": 0,
+      "y": 14504,
+      "text": "Kesalahan umum · Pelafalan · Cheat sheet",
+      "kind": "title1",
+      "maxW": 5560
+    },
+    "r12": {
+      "x": 0,
+      "y": 15728,
+      "text": "Progres · Tanya AI",
+      "kind": "title1",
+      "maxW": 3210
+    }
+  },
+  "designSystems": []
+}
