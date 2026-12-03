@@ -23,19 +23,54 @@ export const globalSearchInput = async (page: Page): Promise<Locator> => {
 export const searchResults = (page: Page): Locator =>
   page.getByTestId("search-result");
 
-/** Account actions live in the ⋯ menu (computer) or "Lainnya" (phone). */
-export const clickAccountAction = async (page: Page, name: string) => {
+/** Phone Pengaturan rows that are named differently from the ⋯ menu. */
+const PHONE_ROW: Record<string, string> = {
+  "Pilih suara": "Suara pengucap",
+  "Install aplikasi": "Pasang aplikasi",
+};
+
+/** Phone: the "Lainnya" page (menus that don't fit the bottom nav). */
+export const openMore = async (page: Page): Promise<Locator> => {
+  await page.getByRole("button", { name: "Lainnya" }).click();
+  return page.getByRole("region", { name: "Lainnya" });
+};
+
+/** Phone: the Pengaturan screen, from Lainnya or the top bar's ⋯. */
+export const openSettings = async (page: Page): Promise<Locator> => {
   const more = page.getByRole("button", { name: "Lainnya" });
-  if (isPhone(page) && (await more.isVisible())) {
-    await more.click();
-    await page
-      .getByRole("dialog", { name: "Lainnya" })
-      .getByRole("button", { name })
+  if (await more.isVisible()) {
+    await (
+      await openMore(page)
+    )
+      .getByRole("button", { name: /^Pengaturan/ })
       .click();
+  } else {
+    await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
+  }
+  return page.getByRole("dialog", { name: "Pengaturan" });
+};
+
+/** Account actions live in the ⋯ menu (computer); on a phone in Pengaturan,
+ * opened from "Lainnya" (Tes penempatan sits in Lainnya itself) or, with
+ * four menus or fewer, from the top bar's ⋯. */
+export const clickAccountAction = async (page: Page, name: string) => {
+  if (!isPhone(page)) {
+    await page.getByRole("button", { name: "Menu akun" }).click();
+    await page.getByRole("menuitem", { name }).click();
     return;
   }
-  await page.getByRole("button", { name: "Menu akun" }).click();
-  await page.getByRole("menuitem", { name }).click();
+  if (
+    name === "Tes penempatan" &&
+    (await page.getByRole("button", { name: "Lainnya" }).isVisible())
+  ) {
+    await (await openMore(page)).getByRole("button", { name }).click();
+    return;
+  }
+  await (
+    await openSettings(page)
+  )
+    .getByRole("button", { name: new RegExp(`^${PHONE_ROW[name] ?? name}`) })
+    .click();
 };
 
 export const importInput = (page: Page): Locator =>

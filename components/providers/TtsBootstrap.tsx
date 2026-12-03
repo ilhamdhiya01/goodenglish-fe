@@ -2,7 +2,13 @@
 
 import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
-import { LuCircleCheck, LuRotateCcw, LuX } from "react-icons/lu";
+import {
+  LuCheck,
+  LuCircleCheck,
+  LuDownload,
+  LuRotateCcw,
+  LuX,
+} from "react-icons/lu";
 
 import Button from "@/components/ui/button";
 import IconButton from "@/components/ui/icon-button";
@@ -70,18 +76,35 @@ const TtsBootstrap = () => {
     };
   }, [status]);
 
+  const retry = () => void loadKokoro().catch(() => {});
+  // Phones: full width above the bottom menu, as in the phone mock.
   const card =
-    "fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[min(380px,calc(100%-32px))] -translate-x-1/2 animate-[fade-in_150ms_var(--ease-lompat)] items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 shadow-overlay md:bottom-6";
+    "fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[min(380px,calc(100%-32px))] -translate-x-1/2 animate-[fade-in_150ms_var(--ease-lompat)] items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 shadow-overlay md:bottom-6 max-md:bottom-[calc(var(--nav-h)+16px)] max-md:w-[calc(100%-32px)] max-md:rounded-2xl max-md:py-3.5 flat:border";
+  const badge = (tone: "accent" | "ok", icon: React.ReactNode) => (
+    <span
+      aria-hidden
+      className={classNames(
+        "flex size-9 shrink-0 items-center justify-center rounded-full md:hidden",
+        tone === "ok" ? "bg-ok-bg text-ok" : "bg-accent-tint text-accent",
+      )}
+    >
+      {icon}
+    </span>
+  );
 
   if (status === "loading" && shown && !hidden) {
     return (
       <div
         role="status"
-        className={classNames(card, "flex-col items-stretch gap-2")}
+        className={classNames(
+          card,
+          "flex-col items-stretch gap-2 max-md:gap-2.5",
+        )}
       >
         <div className="flex items-start gap-3">
+          {badge("accent", <LuDownload size={18} />)}
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-sm font-semibold text-ink">
+            <span className="text-sm font-semibold text-ink max-md:text-[15px] max-md:font-extrabold">
               Mengunduh suara AI…{" "}
               <span className="tabular-nums">{progress}%</span>
             </span>
@@ -104,8 +127,13 @@ const TtsBootstrap = () => {
   if (done) {
     return (
       <div role="status" className={card}>
-        <LuCircleCheck aria-hidden size={18} className="shrink-0 text-ok" />
-        <span className="text-sm font-semibold text-ink">
+        {badge("ok", <LuCheck size={18} />)}
+        <LuCircleCheck
+          aria-hidden
+          size={18}
+          className="shrink-0 text-ok max-md:hidden"
+        />
+        <span className="text-sm font-semibold text-ink max-md:text-[15px] max-md:font-extrabold">
           Suara AI siap dipakai.
         </span>
       </div>
@@ -113,19 +141,35 @@ const TtsBootstrap = () => {
   }
   if (status === "error" && autoLoad && !hidden) {
     return (
-      <div role="alert" className={card}>
-        <span className="min-w-0 flex-1 text-sm leading-5 font-semibold text-ink">
-          Suara AI gagal diunduh. Periksa koneksi internetmu.
+      <div
+        role="alert"
+        className={classNames(
+          card,
+          "max-md:flex-wrap max-md:gap-x-3 max-md:gap-y-2.5",
+        )}
+      >
+        <span className="min-w-0 flex-1 text-sm leading-5 font-semibold text-ink max-md:flex max-md:flex-col max-md:gap-0.5">
+          <span className="max-md:text-[15px] max-md:font-extrabold max-md:text-bad">
+            Suara AI gagal diunduh<span className="max-md:hidden">.</span>
+          </span>{" "}
+          <span className="max-md:text-[13px] max-md:leading-[18px] max-md:font-normal max-md:text-ink-2">
+            Periksa koneksi internetmu.
+          </span>
         </span>
+        {/* Phones: a full-width primary button under the text (mock). */}
         <Button
           size="sm"
-          className="shrink-0"
-          onClick={() => void loadKokoro().catch(() => {})}
+          className="shrink-0 max-md:order-last max-md:min-h-11 max-md:w-full max-md:rounded-md max-md:border-accent! max-md:bg-accent! max-md:font-extrabold max-md:text-on-accent!"
+          onClick={retry}
         >
-          <LuRotateCcw aria-hidden size={14} />
+          <LuRotateCcw aria-hidden size={14} className="max-md:hidden" />
           Coba lagi
         </Button>
-        <IconButton aria-label="Tutup" onClick={() => setHidden(true)}>
+        <IconButton
+          aria-label="Tutup"
+          onClick={() => setHidden(true)}
+          className="max-md:-my-2.5 max-md:-mr-2.5 max-md:self-start"
+        >
           <LuX aria-hidden size={16} />
         </IconButton>
       </div>

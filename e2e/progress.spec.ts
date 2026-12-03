@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { clickAccountAction, openApp } from "./support/app";
+import { clickAccountAction, openApp, openMore } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
   adminSession,
@@ -89,9 +89,9 @@ test.describe("pelajar", () => {
     const direct = nav.getByRole("link", { name: /^Progres/ });
     if (await direct.isVisible()) await direct.click();
     else {
-      await nav.getByRole("button", { name: "Lainnya" }).click();
-      await page
-        .getByRole("dialog", { name: "Lainnya" })
+      await (
+        await openMore(page)
+      )
         .getByRole("link", { name: "Progres" })
         .click();
     }

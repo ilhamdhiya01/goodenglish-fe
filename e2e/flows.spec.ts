@@ -34,7 +34,10 @@ test.describe("akses", () => {
 
     await input.fill("ge_salah");
     await submit.click();
-    await expect(page.getByText(/token/i).last()).toBeVisible();
+    // Visible only: the hint sits once per screen width (phone / wider).
+    await expect(
+      page.getByText(/token/i).filter({ visible: true }).last(),
+    ).toBeVisible();
     await expect(page).toHaveURL(/\/access/);
 
     await input.fill("ge_e2e");

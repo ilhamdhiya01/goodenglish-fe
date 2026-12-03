@@ -6,6 +6,7 @@ import {
   markKnown,
   openAiPanel,
   openApp,
+  openMore,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -52,16 +53,13 @@ test.describe("logo", () => {
     page,
   }, info) => {
     await openApp(page, "/plan");
+    // Phone (mock HP): the frame carries no logo, Lainnya neither; the name
+    // is on the token screen (the /access test below).
     if (isPhone(page)) {
-      await page.getByRole("button", { name: "Lainnya" }).click();
-      const sheet = page.getByRole("dialog", { name: "Lainnya" });
-      await expect(
-        sheet.getByText("GoodEnglish", { exact: true }),
-      ).toBeVisible();
-      await expect(
-        sheet.locator('img[src="/brand/logo-mark.svg"]'),
-      ).toHaveAttribute("alt", "");
-      await shot(sheet, info, "logo-lainnya");
+      const more = await openMore(page);
+      await expect(more.getByText("GoodEnglish", { exact: true })).toHaveCount(
+        0,
+      );
       return;
     }
     const home = page.getByRole("link", { name: "GoodEnglish", exact: true });

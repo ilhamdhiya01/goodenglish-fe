@@ -82,12 +82,14 @@ const GuideHost = () => {
       if (stopped) return;
       const still = !window.matchMedia("(prefers-reduced-motion: reduce)")
         .matches;
+      // Phones show the tour as a bottom sheet (globals.css).
+      const phone = window.matchMedia("(width < 43.75rem)").matches;
       tourDriver = driver({
         steps: steps.map(({ step, element }) => ({
           element,
           popover: {
-            title: step.title,
-            description: step.text,
+            title: (phone && step.phoneTitle) || step.title,
+            description: (phone && step.phoneText) || step.text,
             side: step.side,
           },
         })),
@@ -111,10 +113,31 @@ const GuideHost = () => {
             "aria-label",
             state.activeStep?.popover?.title ?? "Panduan",
           );
+          // Phones: progress as dots (the "2 dari 7" text stays for screen
+          // readers).
+          const dots = document.createElement("span");
+          dots.className = "ge-guide-dots";
+          dots.setAttribute("aria-hidden", "true");
+          steps.forEach((_, i) => {
+            const dot = document.createElement("span");
+            if (i === state.activeIndex) dot.className = "on";
+            dots.append(dot);
+          });
+          popover.wrapper.append(dots);
         },
-        onPopoverPositioned: (popover) => {
-          // driver.js lets the popover touch the screen edge: keep a gap.
+        onPopoverPositioned: (popover, { state }) => {
           const box = popover.wrapper;
+          if (phone) {
+            // The sheet moves to the top when the element starts where the
+            // sheet sits (the bottom nav).
+            const r = state.activeElement?.getBoundingClientRect();
+            box.classList.toggle(
+              "ge-guide-top",
+              !!r && r.top > window.innerHeight - box.offsetHeight,
+            );
+            return;
+          }
+          // driver.js lets the popover touch the screen edge: keep a gap.
           const r = box.getBoundingClientRect();
           const maxLeft = window.innerWidth - EDGE - r.width;
           const maxTop = window.innerHeight - EDGE - r.height;
