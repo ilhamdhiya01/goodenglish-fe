@@ -26,7 +26,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label={name ?? (typeof label === "string" ? label : "Progres")}
-          className="h-3.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track [border:var(--progress-border)_solid_var(--color-ink)]"
+          className="h-3.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track [border:var(--progress-border)_solid_var(--color-ink)] max-md:h-2 flat:bg-sunken"
         >
           <div
             className={classNames(

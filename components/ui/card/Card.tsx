@@ -2,7 +2,7 @@ import classNames from "classnames";
 import React, { forwardRef } from "react";
 import { tv } from "tailwind-variants";
 
-// 2px line with a thicker bottom edge. ink = the card whose turn it is
+// 2px line with a thicker bottom edge (1px, flat, on phones in Terang). ink = the card whose turn it is
 // (blue wash), done = finished / known, greenBg / redBg = right / wrong,
 // note = the tense focus card (a sticky note in Gelap/Retro).
 const card = tv({
@@ -20,7 +20,7 @@ const card = tv({
     },
     pad: {
       sm: "p-3",
-      md: "px-5 py-4",
+      md: "px-5 py-4 max-md:px-4",
       lg: "px-6 py-5 max-md:px-4 max-md:py-4",
     },
   },

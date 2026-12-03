@@ -38,6 +38,7 @@ const BottomNav = React.memo(
       <>
         <nav
           data-guide="menu-utama"
+          data-app-bar
           aria-label="Menu utama"
           className={classNames(
             "fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t-2 border-line bg-surface px-2 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))]",

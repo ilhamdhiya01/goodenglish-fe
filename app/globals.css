@@ -97,6 +97,7 @@
   --radius-full: 999px; /* pill, progres, tombol speaker */
 
   --shadow-overlay: 0 18px 40px rgba(30, 50, 90, 0.16); /* hanya dropdown, modal, lembar */
+  --shadow-raised: 0 1px 3px rgba(27, 34, 43, 0.12); /* tab aktif (Tabs) */
 
   /* Buka/tutup panel dan lembar (200ms). */
   --ease-lompat: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -134,6 +135,41 @@
 @media (min-width: 43.75rem) {
   :root {
     --bar-h: 76px;
+  }
+}
+/* HP dengan tema Terang (tanpa data-theme): datar seperti mock HP, garis
+   1px tanpa tepi bawah tebal. Gelap, Retro dan Buku tulis tetap tebal. */
+@media (width < 43.75rem) {
+  :root:not([data-theme]) {
+    --edge-offset: 0 0 0;
+    --edge-card-offset: 0 0 0;
+    --card-border: 1px;
+  }
+}
+/* HP: tinggi menu bawah (--nav-h) dan jarak bawah ActionBar. Layar fokus
+   (ada FocusHeader) tampil tanpa bar atas dan menu bawah, jadi ActionBar
+   turun ke tepi layar. */
+@media (width < 43.75rem) {
+  :root {
+    --nav-h: calc(68px + env(safe-area-inset-bottom));
+    --action-pb: 12px;
+  }
+  :root:has([data-focus-screen]) {
+    --nav-h: 0px;
+    --action-pb: max(16px, env(safe-area-inset-bottom));
+  }
+  :root:has([data-focus-screen]) [data-app-bar] {
+    display: none;
+  }
+}
+/* flat: = HP dengan tema Terang (blok di atas), untuk komponen dasar. :where()
+   menjaga bobotnya setara satu kelas, jadi hover:/focus:/disabled: tetap
+   menang, sama seperti max-md:. */
+@custom-variant flat {
+  @media (width < 43.75rem) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
   }
 }
 

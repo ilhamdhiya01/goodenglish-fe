@@ -35,13 +35,13 @@ const Pill = forwardRef<HTMLButtonElement, PillProps>(
       type={type}
       aria-pressed={on}
       className={classNames(
-        "hit-44 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 font-semibold focus-ring transition-colors disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken disabled:text-ink-3",
+        "hit-44 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 font-semibold focus-ring transition-colors disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken disabled:text-ink-3 flat:border",
         size === "sm"
           ? "min-h-[34px] px-3 text-[13px]"
-          : "min-h-[38px] px-4 text-sm",
+          : "min-h-[38px] px-4 text-sm max-md:min-h-10 max-md:px-3.5 max-md:font-bold",
         on
           ? "border-pill-on-line bg-pill-on text-on-pill-on"
-          : "border-control bg-surface text-ink hover:bg-sunken",
+          : "border-control bg-surface text-ink hover:bg-sunken flat:border-line",
         className,
       )}
       {...rest}

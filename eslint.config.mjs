@@ -58,6 +58,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Project additions:
+    ".next-e2e/**", // E2E build (playwright.config.ts)
     "coverage/**",
     "public/**",
     // Playwright output (pnpm e2e): bundled report and traces.

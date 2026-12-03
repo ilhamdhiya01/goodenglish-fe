@@ -18,12 +18,12 @@ const SectionLabel = forwardRef<HTMLSpanElement, SectionLabelProps>(
           ? "text-bad"
           : tone === "ok"
             ? "text-ok"
-            : "text-ink-3";
+            : "text-ink-3 flat:text-ink-2";
     return (
       <span
         ref={ref}
         className={classNames(
-          "font-label text-[13px] leading-5 [font-weight:var(--label-weight)] tracking-(--label-tracking) [text-transform:var(--label-case)]",
+          "font-label text-[13px] leading-5 [font-weight:var(--label-weight)] tracking-(--label-tracking) [text-transform:var(--label-case)] flat:font-extrabold",
           c,
           className,
         )}

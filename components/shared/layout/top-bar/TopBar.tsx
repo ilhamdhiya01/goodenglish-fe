@@ -30,7 +30,10 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
 
   return (
     <>
-      <header className="sticky top-(--stripe-h) z-30 flex h-(--bar-h) items-center gap-2 border-b-2 border-line bg-surface px-4 pt-[env(safe-area-inset-top)] notebook-lines md:hidden">
+      <header
+        data-app-bar
+        className="sticky top-(--stripe-h) z-30 flex h-(--bar-h) items-center gap-2 border-b-2 border-line bg-surface px-4 pt-[env(safe-area-inset-top)] notebook-lines md:hidden"
+      >
         <LevelPicker variant="phone" className="min-w-0 shrink" />
         <span className="flex-1" />
         <IconButton aria-label="Cari kata" onClick={() => setSearch(true)}>
