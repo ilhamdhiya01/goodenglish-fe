@@ -28,6 +28,9 @@ export interface GuideStep {
   phoneTitle?: string;
   phoneText?: string;
   side?: "top" | "right" | "bottom" | "left";
+  /** Adds the "bisa dipasang" box (with its action) when this device can
+   * install GoodEnglish. */
+  install?: true;
 }
 
 export interface GuideTour {
@@ -85,6 +88,7 @@ export const GUIDE_TOURS: GuideTour[] = [
         phoneTitle: "Pengaturan",
         phoneText:
           "Di <b>Pengaturan</b> kamu bisa ganti tema, pilih suara, dan mengekspor progres untuk cadangan. Panduan ini juga bisa dibuka lagi dari sana.",
+        install: true,
       },
     ],
   },

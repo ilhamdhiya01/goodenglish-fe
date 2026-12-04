@@ -11,6 +11,7 @@ import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
 import TtsBootstrap from "@/components/providers/TtsBootstrap";
 import ConnectionError from "@/components/shared/connection-error";
+import IosInstallSheet from "@/components/shared/install";
 import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { loadNotes } from "@/lib/content";
@@ -304,8 +305,10 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <GuideHost />
       <Sidebar className="hidden lg:flex" />
       <IconRail className="hidden md:flex lg:hidden" />
-      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only. */}
-      <div className="flex min-w-0 flex-col notebook-page">
+      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only.
+          Phone: at least the screen's height, so a short page's paper
+          doesn't stop halfway (wider, the grid row stretches it). */}
+      <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
         {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
         <div aria-hidden className="retro-stripe" />
         <TopBar actions={actions} hasAi={hasAi} />
@@ -325,6 +328,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <ScrollTopButton />
       {extras}
       <Tests.TestHost />
+      <IosInstallSheet />
       {hasAi && <AiChat />}
     </div>
   );

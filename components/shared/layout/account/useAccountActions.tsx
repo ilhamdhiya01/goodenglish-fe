@@ -24,7 +24,7 @@ import {
   importProgressFile,
 } from "@/lib/helpers/progress-export.helper";
 import { useLogout } from "@/lib/hooks/auth/useLogout";
-import { useInstallPrompt } from "@/lib/hooks/useInstallPrompt";
+import { useInstallOffer } from "@/lib/hooks/useInstallOffer";
 import { toast } from "@/lib/toast";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -52,18 +52,19 @@ export const useAccountActions = () => {
   const router = useRouter();
   const isAdmin = useAccessStore((s) => s.session?.role === "admin");
   const { handleLogout, isLoggingOut } = useLogout();
-  const { canInstall, install } = useInstallPrompt();
+  // The browser's install, or the iPhone / iPad steps.
+  const { way: installWay, offer: install } = useInstallOffer();
   const fileId = useId();
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
 
   const actions = (
     [
-      canInstall && {
+      !!installWay && {
         id: "install",
-        label: "Install aplikasi",
+        label: "Pasang aplikasi",
         icon: LuSmartphone,
-        onSelect: () => void install(),
+        onSelect: install,
       },
       {
         id: "export",

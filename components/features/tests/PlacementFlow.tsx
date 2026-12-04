@@ -8,6 +8,7 @@ import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
+import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import { levelName, LEVELS } from "@/const/levels.constant";
@@ -178,7 +179,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
         <>
           <FocusHeader title="Tes penempatan" />
           <div role="status" className="flex flex-col gap-4">
-            <h1 className="m-0 text-[22px] leading-7 font-extrabold text-ink">
+            <h1 className={PAGE_TITLE}>
               Hasil: {levelName(result.level)} · minggu {result.week}
             </h1>
             <span className="text-sm leading-5 text-ink-2">{note}</span>

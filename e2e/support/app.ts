@@ -26,7 +26,6 @@ export const searchResults = (page: Page): Locator =>
 /** Phone Pengaturan rows that are named differently from the ⋯ menu. */
 const PHONE_ROW: Record<string, string> = {
   "Pilih suara": "Suara pengucap",
-  "Install aplikasi": "Pasang aplikasi",
 };
 
 /** Phone: the "Lainnya" page (menus that don't fit the bottom nav). */

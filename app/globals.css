@@ -614,6 +614,14 @@ input::placeholder {
     &:nth-child(4n) {
       rotate: 0.4deg;
     }
+    /* HP: kartu yang memuat bar bawah (ActionBar) tetap lurus. Kotak yang
+       diputar menjadi acuan elemen fixed di dalamnya, jadi bar akan
+       menempel ke kartu, bukan ke bawah layar. */
+    @media (width < 43.75rem) {
+      &:has([data-action-bar]) {
+        rotate: none;
+      }
+    }
   }
 }
 /* Kartu kertas yang bertumpuk ke bawah (daftar kata, langkah Rencana)

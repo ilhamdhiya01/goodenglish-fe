@@ -12,7 +12,9 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
 import Lead from "@/components/ui/lead";
-import PageHeading from "@/components/ui/page-heading";
+import PageHeading, {
+  PAGE_TITLE,
+} from "@/components/ui/page-heading/PageHeading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
@@ -185,7 +187,7 @@ const ErrorsPage = React.memo(
             <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
               Kesalahan umum
             </span>
-            <span className="text-[22px] leading-7 font-extrabold text-ink">
+            <span className={PAGE_TITLE}>
               {LEVEL_OPTIONS.find(([id]) => id === lv)?.[1]}
               <LuChevronDown
                 aria-hidden

@@ -22,7 +22,6 @@ const GROUPS = [
   { label: "Bantuan & akun", ids: ["placement", "guide", "admin", "logout"] },
 ];
 const TITLE: Record<string, string> = {
-  install: "Pasang aplikasi",
   voice: "Suara pengucap",
 };
 const SUB: Record<string, string> = {

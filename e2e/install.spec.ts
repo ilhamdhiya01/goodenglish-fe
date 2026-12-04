@@ -1,0 +1,134 @@
+import type { Page } from "@playwright/test";
+
+import { GUIDE_TOURS } from "@/const/guide.constant";
+
+import { openApp, openSettings } from "./support/app";
+import { expect, test } from "./support/fixtures";
+import { today } from "./support/mock-api";
+
+// "Pasang aplikasi": Rencana's card from the second day, the row in
+// Pengaturan / the account menu, the box in the first-visit guide, and the
+// iPhone / iPad steps. Headless Chrome never offers its own install, so a
+// fake `beforeinstallprompt` stands in for it.
+
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+const isPhone = (page: Page) => page.viewportSize()!.width < 700;
+const card = (page: Page) =>
+  page.getByRole("region", { name: "Pasang GoodEnglish" }).filter({
+    visible: true,
+  });
+/** This device first opened Rencana `days` ago. */
+const firstDay = (page: Page, days: number) =>
+  page.addInitScript(
+    (first) => localStorage.setItem("ge-install-v1", JSON.stringify({ first })),
+    today() - days,
+  );
+const nudge = (page: Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem("ge-install-v1")!));
+
+test.describe("iPhone", () => {
+  test.use({ userAgent: IPHONE });
+  test.beforeEach(({ page }) =>
+    test.skip(!isPhone(page), "an iPhone is a phone"),
+  );
+
+  test("hari pertama: belum ada kartu, harinya dicatat", async ({ page }) => {
+    await openApp(page, "/plan");
+    await expect(page.locator("main")).toBeVisible();
+    await expect(card(page)).toHaveCount(0);
+    await expect.poll(() => nudge(page)).toEqual({ first: today() });
+  });
+
+  test("hari kedua: kartu, Cara memasang, Nanti saja", async ({ page }) => {
+    await firstDay(page, 1);
+    await openApp(page, "/plan");
+    await expect(card(page)).toContainText("Pasang GoodEnglish di HP-mu");
+    await card(page).getByRole("button", { name: "Cara memasang" }).click();
+    const sheet = page.getByRole("dialog", { name: "Pasang di iPhone" });
+    await expect(sheet.getByRole("listitem")).toHaveCount(4);
+    await expect(sheet).toContainText("di bawah layar");
+    await sheet.getByRole("button", { name: "Mengerti" }).click();
+    await expect(sheet).toHaveCount(0);
+
+    await card(page).getByRole("button", { name: "Nanti saja" }).click();
+    await expect(card(page)).toHaveCount(0);
+    expect(await nudge(page)).toEqual({ first: today() - 1, later: today() });
+  });
+
+  test("Pengaturan › Pasang aplikasi membuka langkahnya", async ({ page }) => {
+    await openApp(page, "/plan");
+    const settings = await openSettings(page);
+    await settings.getByRole("button", { name: /^Pasang aplikasi/ }).click();
+    await expect(
+      page.getByRole("dialog", { name: "Pasang di iPhone" }),
+    ).toBeVisible();
+  });
+
+  test.describe("panduan awal", () => {
+    test.use({ mock: { progress: { level: "pre" } } });
+
+    test("langkah terakhir: GoodEnglish bisa dipasang", async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem("ge-guide-e2e", "1"));
+      await openApp(page, "/plan");
+      const tour = page.locator(".driver-popover");
+      const steps = GUIDE_TOURS.find((t) => t.id === "awal")!.steps.length;
+      for (let i = 0; i < steps; i++) {
+        if (await tour.getByText("GoodEnglish bisa dipasang").isVisible())
+          break;
+        await tour.getByRole("button", { name: "Lanjut" }).click();
+      }
+      await expect(tour).toContainText("GoodEnglish bisa dipasang di HP-mu.");
+      await tour.getByRole("button", { name: "Cara memasang" }).click();
+      await expect(tour).toHaveCount(0);
+      await expect(
+        page.getByRole("dialog", { name: "Pasang di iPhone" }),
+      ).toBeVisible();
+    });
+  });
+});
+
+test.describe("Chrome", () => {
+  test("tanpa tawaran pasang dari browser: tidak ada ajakan", async ({
+    page,
+  }) => {
+    await firstDay(page, 3);
+    await openApp(page, "/plan");
+    await expect(page.locator("main")).toBeVisible();
+    await expect(card(page)).toHaveCount(0);
+  });
+
+  test("dengan tawaran browser: kartu Pasang memanggil dialog browser", async ({
+    page,
+  }) => {
+    await firstDay(page, 1);
+    await openApp(page, "/plan");
+    // What Chrome fires when the app can be installed.
+    await page.evaluate(() => {
+      const e = new Event("beforeinstallprompt") as Event & {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: string }>;
+      };
+      e.prompt = async () => {
+        (window as unknown as { prompted: boolean }).prompted = true;
+      };
+      e.userChoice = Promise.resolve({ outcome: "accepted" });
+      window.dispatchEvent(e);
+    });
+    await expect(card(page)).toContainText(
+      isPhone(page)
+        ? "Pasang GoodEnglish di HP-mu"
+        : "Pasang GoodEnglish sebagai aplikasi",
+    );
+    await card(page)
+      .getByRole("button", { name: "Pasang", exact: true })
+      .click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => (window as unknown as { prompted?: boolean }).prompted,
+        ),
+      )
+      .toBe(true);
+  });
+});

@@ -53,7 +53,11 @@ export const SCREENS: Screen[] = [
     name: "vocab-penjelasan",
     path: "/vocab",
     setup: async (page) => {
-      await page.getByRole("button", { name: "Penjelasan" }).first().click();
+      // Phone: the card's actions are behind "Bentuk & catatan".
+      const card = page.locator("article").first();
+      const more = card.getByRole("button", { name: "Bentuk & catatan" });
+      if (await more.isVisible()) await more.click();
+      await card.getByRole("button", { name: "Penjelasan" }).first().click();
       await expect(page.getByText("Memuat penjelasan…")).toHaveCount(0, {
         timeout: 15_000,
       });
@@ -101,7 +105,7 @@ export const SCREENS: Screen[] = [
     setup: async (page) => {
       const panel = await openAiPanel(page);
       await panel
-        .getByPlaceholder(/Tanya apa saja/)
+        .getByRole("textbox", { name: "Pertanyaan" })
         .fill("bedanya run out of sama run out apa?");
       await panel.getByRole("button", { name: "Kirim" }).click();
       await expect(

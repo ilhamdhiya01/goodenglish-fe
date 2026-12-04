@@ -435,8 +435,8 @@ const AiChat = React.memo(() => {
           <span className="truncate">{quotaText}</span>
         </span>
         {view === "chat" && !!quotaShort && (
+          // No title: the themes frame titled spans here (the wide pill).
           <span
-            title={quotaText}
             data-guide={phone ? "ai-kuota" : undefined}
             className="shrink-0 pr-1 text-[13px] font-bold text-ink-2 md:hidden"
           >

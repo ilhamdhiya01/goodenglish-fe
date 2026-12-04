@@ -13,7 +13,9 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
 import Lead from "@/components/ui/lead";
-import PageHeading from "@/components/ui/page-heading";
+import PageHeading, {
+  PAGE_TITLE,
+} from "@/components/ui/page-heading/PageHeading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
@@ -190,7 +192,7 @@ const ScenarioPage = React.memo(() => {
             {mine && cur.level === mine.lv ? " · levelmu" : ""}
           </span>
           {/* The ▾ rides on the title's line (also when it wraps). */}
-          <span className="text-[22px] leading-7 font-extrabold text-ink">
+          <span className={PAGE_TITLE}>
             {cur.title}
             <LuChevronDown
               aria-hidden

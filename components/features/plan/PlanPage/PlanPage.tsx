@@ -29,6 +29,7 @@ import { usePlanStore } from "@/stores/usePlanStore";
 
 import AturSheet from "../AturSheet";
 import CheckpointCard from "../CheckpointCard";
+import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanToday from "../PlanToday";
 
@@ -117,6 +118,7 @@ const PlanPage = React.memo(() => {
         onOpen={(l) => goTo(l, router.push)}
         onSkip={skip}
         onAtur={() => setAtur(true)}
+        notice={<InstallNudge />}
       />
       {atur && (
         <AturSheet
@@ -164,6 +166,8 @@ const PlanPage = React.memo(() => {
           </Menu>
         </div>
       </div>
+
+      <InstallNudge className="max-w-[560px] max-md:hidden" />
 
       <div className="flex flex-wrap items-end gap-4 max-md:hidden">
         <FieldLabel label="Pindah minggu" className="w-full max-w-[420px]">

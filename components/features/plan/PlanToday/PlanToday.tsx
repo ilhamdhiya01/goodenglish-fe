@@ -21,6 +21,8 @@ interface PlanTodayProps {
   onOpen: (l: StatusLangkah) => void;
   onSkip: (l: StatusLangkah) => void;
   onAtur: () => void;
+  /** Under the day's progress (the "Pasang GoodEnglish" card). */
+  notice?: React.ReactNode;
 }
 
 const judulOf = (l: StatusLangkah) =>
@@ -68,6 +70,7 @@ const PlanToday = ({
   onOpen,
   onSkip,
   onAtur,
+  notice,
 }: PlanTodayProps) => {
   const next = hari.berikutnya;
 
@@ -104,6 +107,7 @@ const PlanToday = ({
           name={`${hari.selesai} dari ${hari.jumlah} langkah hari ini`}
         />
       </div>
+      {notice}
 
       {!next && (
         <div className="flex flex-col gap-1 rounded-xl bg-ok-bg p-[18px]">
