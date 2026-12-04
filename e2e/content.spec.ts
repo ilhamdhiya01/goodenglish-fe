@@ -1,6 +1,11 @@
 import type { Page } from "@playwright/test";
 
-import { errorsPart, openApp, pickErrorsLevel } from "./support/app";
+import {
+  errorsPart,
+  openApp,
+  pickErrorsLevel,
+  pickPronSection,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken } from "./support/mock-api";
 
@@ -172,16 +177,13 @@ test.describe("pelafalan", () => {
       "Ucapan cepat",
       "Saat mentok",
     ]) {
-      await page.getByRole("button", { name: sec, exact: true }).click();
-      await expect(
-        page.getByRole("button", { name: sec, exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
+      await pickPronSection(page, sec);
       const before = (await spoken(page)).length;
       // The first speakable control in the section: a tile, a speaker
       // button or a "dengar …" action.
       await page
         .locator(
-          'main button:not([aria-pressed]):not([aria-label="Sembunyikan untuk hari ini"])',
+          'main button:not([aria-pressed]):not([aria-haspopup]):not([aria-label="Sembunyikan untuk hari ini"])',
         )
         .first()
         .click();
@@ -193,9 +195,7 @@ test.describe("pelafalan", () => {
 
   test("tekanan kata: huruf kapital tetap ada", async ({ page }) => {
     await openApp(page, "/pronunciation");
-    await page
-      .getByRole("button", { name: "Tekanan kata", exact: true })
-      .click();
+    await pickPronSection(page, "Tekanan kata");
     await expect(page.getByText(/[a-z][A-Z]{2,}/).first()).toBeVisible();
   });
 });

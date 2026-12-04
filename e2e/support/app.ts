@@ -189,6 +189,27 @@ export const mistakeFilters = async (
   if (phone) await page.keyboard.press("Escape");
 };
 
+/** A Pelafalan part: its pill wider; on a phone the title opens a sheet of
+ * them. Checks it is the one shown. */
+export const pickPronSection = async (page: Page, name: string) => {
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: /^Pelafalan ·/ }).click();
+    await page
+      .getByRole("dialog", { name: "Bagian Pelafalan" })
+      .getByRole("button", { name, exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: /^Pelafalan ·/ }),
+    ).toContainText(name);
+    return;
+  }
+  await page.getByRole("button", { name, exact: true }).click();
+  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 
