@@ -97,6 +97,7 @@ const MoreScreen = ({
           actions={actions}
           withPlacement={false}
           onClose={() => setSettings(false)}
+          onDone={onClose}
         />
       )}
     </section>

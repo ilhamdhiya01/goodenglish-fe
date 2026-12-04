@@ -44,11 +44,16 @@ const SettingsScreen = ({
   actions,
   withPlacement,
   onClose,
+  onDone = onClose,
 }: {
   actions: AccountAction[];
   /** Tes penempatan lives in Lainnya; here only when there is no Lainnya. */
   withPlacement: boolean;
+  /** Back (‹): to where it was opened from. */
   onClose: () => void;
+  /** An action was picked (Lihat panduan, Pasang aplikasi, …): back to the
+   * page itself, Lainnya included, so what it starts isn't hidden. */
+  onDone?: () => void;
 }) => {
   const [view, setView] = useState<"menu" | "theme" | "voice">("menu");
   const pref = useThemeStore((s) => s.pref);
@@ -97,7 +102,7 @@ const SettingsScreen = ({
                 onClick={() => {
                   if (a.id === "theme" || a.id === "voice")
                     return setView(a.id);
-                  onClose();
+                  onDone();
                   a.onSelect();
                 }}
               />

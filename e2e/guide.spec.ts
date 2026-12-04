@@ -93,3 +93,20 @@ test.describe("pelajar baru", () => {
     ).toBeVisible();
   });
 });
+
+// Phone: Pengaturan opens from Lainnya; "Lihat panduan" there goes back to the
+// page itself, Lainnya closed too, so the tour isn't hidden behind it.
+test.describe("HP: Lihat panduan dari Pengaturan", () => {
+  test.use({ mock: { progress: { level: "pre", guide: ALL_SEEN } } });
+
+  test("Lainnya ikut tertutup, turnya di atas halaman", async ({ page }) => {
+    test.skip(page.viewportSize()!.width >= 700, "phone only");
+    await openApp(page, "/plan");
+    await clickAccountAction(page, "Lihat panduan");
+    await expect(tour(page)).toBeVisible();
+    await expect(page.getByRole("region", { name: "Lainnya" })).toHaveCount(0);
+    await expect(page.getByRole("dialog", { name: "Pengaturan" })).toHaveCount(
+      0,
+    );
+  });
+});
