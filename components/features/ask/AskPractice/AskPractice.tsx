@@ -10,17 +10,23 @@ import AnswerOption, {
 } from "@/components/shared/patterns/answer-option/AnswerOption";
 import Correction from "@/components/shared/patterns/correction";
 import WordTile from "@/components/shared/patterns/word-tile";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import Input from "@/components/ui/input";
 import Pill from "@/components/ui/pill";
+import ProgressBar from "@/components/ui/progress-bar";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { PRACTICE_CATEGORY } from "@/const/mistake-categories.constant";
 import { topikDariSet } from "@/const/rencana.config";
 import { ASK_GEN } from "@/lib/content";
-import { noCue, type PracticeGen } from "@/lib/helpers/bank-practice.helper";
+import {
+  noCue,
+  practiceBegun,
+  type PracticeGen,
+} from "@/lib/helpers/bank-practice.helper";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type {
   AskQ,
@@ -67,7 +73,35 @@ interface Props {
   placeholder?: string;
   /** "Buku kesalahanku" category of wrong answers here. */
   mistakeCategory?: string;
+  /** On a phone screen of its own, opened by tapping a set (BankPractice):
+   * the set starts at once, the buttons go to the bar at the bottom, and
+   * Tutup / reset leave the screen (`setPlaying(false)`). */
+  bar?: { setPlaying: (on: boolean) => void };
 }
+
+/** A fresh set of 20 for one stage. Call it from click handlers only (Mulai,
+ * Generate, a stage, a set on the phone), never while rendering: the seed is
+ * the clock, so each call gives new questions. */
+export const newPracticeSession = (
+  G: PracticeGen,
+  rule: string,
+  stage: PracticeStage,
+  done: Record<string, 1>,
+): PracticeSession => ({
+  stage,
+  qs: G.make(rule, 20, Date.now() % 2147483647, done) as AskQ[],
+  i: 0,
+  picked: null,
+  ok: false,
+  typed: "",
+  built: [],
+  score: 0,
+  finished: false,
+});
+
+// Phones in the bar: the big main button.
+const BIG =
+  "max-md:min-h-13 max-md:w-full max-md:rounded-lg max-md:text-base max-md:font-extrabold";
 
 /** "Terakhir salah · akan muncul lagi" after one answer: a wrong answer is
  * (re)added last with what was answered and why; a right one takes the
@@ -132,7 +166,10 @@ const AskPractice = React.memo(
     stages: STAGES = ASK_STAGES,
     placeholder = "Ketik pertanyaannya, lalu Enter…",
     mistakeCategory = PRACTICE_CATEGORY.ask,
+    bar,
   }: Props) => {
+    const inBar = (n: React.ReactNode) =>
+      bar ? <ActionBar>{n}</ActionBar> : n;
     const level = useLevelStore((s) => s.level);
     const G: PracticeGen | null = gen === undefined ? ASK_GEN : gen;
     const stats = useAskPracticeStore((s) => s.stats);
@@ -149,30 +186,17 @@ const AskPractice = React.memo(
     const setP = (p: PracticeSession | null) => setSession(rule, stage, p);
     // Susun kata: id kartu yang sedang ditandai untuk diganti (klik kata di kotak jawaban).
     const [sel, setSel] = useState<number | null>(null);
-
-    if (!G) return null;
+    const begun = practiceBegun(P);
+    const finished = !!P?.finished;
     const R = stats[rule] || { done: {}, seen: 0, right: 0, wrong: 0 };
     const acc = R.seen ? Math.round((R.right / R.seen) * 100) : 0;
     // Accuracy of the stage on screen (counted since this was added).
     const st = R.byStage?.[stage];
     const stageAcc = st?.seen ? Math.round((st.right / st.seen) * 100) : null;
 
+    if (!G) return null;
     const start = (st: PracticeStage) => {
-      // start runs from click handlers only (Mulai / Generate / a stage), never
-      // while rendering, so a fresh seed each time is intended.
-      // eslint-disable-next-line react-hooks/purity
-      const qs = G.make(rule, 20, Date.now() % 2147483647, R.done) as AskQ[];
-      setSession(rule, st, {
-        stage: st,
-        qs,
-        i: 0,
-        picked: null,
-        ok: false,
-        typed: "",
-        built: [],
-        score: 0,
-        finished: false,
-      });
+      setSession(rule, st, newPracticeSession(G, rule, st, R.done));
       setSel(null);
     };
     // A set in progress is replaced by a new one: ask first.
@@ -306,9 +330,25 @@ const AskPractice = React.memo(
             : "dimmed";
 
     return (
-      <div className="flex flex-col gap-4 border-t-2 border-line pt-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-1">
+      <div
+        className={classNames(
+          "flex flex-col gap-4 border-t-2 border-line pt-5",
+          bar && "max-md:border-0 max-md:pt-0",
+        )}
+      >
+        <div
+          className={classNames(
+            "flex flex-wrap items-start justify-between gap-3",
+            // Phone screen: the set's numbers and reset show with the result.
+            bar && (finished ? "max-md:order-1" : "max-md:hidden"),
+          )}
+        >
+          <div
+            className={classNames(
+              "flex flex-col gap-1",
+              bar && "max-md:hidden",
+            )}
+          >
             <SectionLabel tone="green">
               Latihan tanpa batas · {ruleNo}
             </SectionLabel>
@@ -344,6 +384,7 @@ const AskPractice = React.memo(
                     if (!ok) return;
                     resetRule(rule);
                     setP(null);
+                    bar?.setPlaying(false);
                   })
                 }
               >
@@ -353,21 +394,54 @@ const AskPractice = React.memo(
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {STAGES.map(([id, label, desc]) => (
-            <Pill
-              key={id}
-              on={stage === id}
-              title={desc}
-              onClick={() => void switchStage(id)}
-            >
-              {label}
-            </Pill>
-          ))}
+        {/* Phones: the stages as pill tabs on a grey track; "1 · " stays
+            for screen readers. */}
+        <div
+          className={classNames(
+            "flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3 max-md:gap-1 max-md:rounded-lg max-md:bg-sunken max-md:p-1",
+            bar && finished && "max-md:hidden",
+          )}
+        >
+          {STAGES.map(([id, label, desc]) => {
+            const [no, name] = label.split(/ · (.*)/);
+            return (
+              <Pill
+                key={id}
+                on={stage === id}
+                title={desc}
+                // Phone screen: the tab already open does nothing (wider, it
+                // starts a new set, as before).
+                onClick={() => (!bar || id !== stage) && void switchStage(id)}
+                className={classNames(
+                  "max-md:min-h-11 max-md:justify-center max-md:rounded-[10px] max-md:border-0! max-md:px-1! max-md:text-sm max-md:whitespace-nowrap",
+                  stage === id
+                    ? "max-md:bg-surface max-md:font-extrabold max-md:text-ink max-md:shadow-raised"
+                    : "max-md:bg-transparent max-md:font-semibold max-md:text-ink-2",
+                )}
+              >
+                {name ? (
+                  <>
+                    <span className="max-md:sr-only">{no} · </span>
+                    {name}
+                  </>
+                ) : (
+                  label
+                )}
+              </Pill>
+            );
+          })}
         </div>
-        <span className="text-[14px] leading-[19px] text-ink-2">{hint}</span>
+        <span
+          className={classNames(
+            "text-[14px] leading-[19px] text-ink-2",
+            // Phone screen: until the first answer only.
+            bar && (begun || finished) && "max-md:hidden",
+          )}
+        >
+          {hint}
+        </span>
 
-        {!P && (
+        {!bar && !P && (
           <Button
             variant="green"
             className="self-start"
@@ -376,20 +450,32 @@ const AskPractice = React.memo(
             Mulai 20 soal
           </Button>
         )}
-
         {P && !P.finished && q && (
-          <div className="flex flex-col gap-4 rounded-xl border-2 border-line bg-sunken px-5 py-4.5">
-            <div className="flex flex-wrap justify-between gap-2.5 text-[13px] font-semibold text-ink-2">
-              <span>
-                Soal {P.i + 1} / {P.qs.length}
-              </span>
-              <span>benar {P.score}</span>
-            </div>
+          <div
+            className={classNames(
+              "flex flex-col gap-4 rounded-xl border-2 border-line bg-sunken px-5 py-4.5",
+              bar && "max-md:border-0 max-md:bg-transparent max-md:p-0",
+            )}
+          >
+            <ProgressBar
+              pct={(P.i / P.qs.length) * 100}
+              name={`Soal ${P.i + 1} dari ${P.qs.length}`}
+              className="md:hidden"
+            />
+            {/* Phone screen: "Soal 1 / 20" is in its header (BankPractice). */}
+            {!bar && (
+              <div className="flex flex-wrap justify-between gap-2.5 text-[13px] font-semibold text-ink-2">
+                <span>
+                  Soal {P.i + 1} / {P.qs.length}
+                </span>
+                <span>benar {P.score}</span>
+              </div>
+            )}
             <div className="flex flex-col gap-1.5">
-              <span className="text-[14px] font-semibold text-ink-2">
+              <span className="text-[14px] font-semibold text-ink-2 max-md:text-[13px] max-md:font-extrabold">
                 {q.hint}
               </span>
-              <span className="text-[22px] leading-[30px] font-semibold text-ink">
+              <span className="text-[22px] leading-[30px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] max-md:font-extrabold">
                 {shown?.main}
               </span>
               {!!shown?.sub && (
@@ -482,15 +568,18 @@ const AskPractice = React.memo(
                 </div>
                 {!answered && (
                   <div className="flex flex-wrap items-center gap-4">
-                    <Button
-                      variant="green"
-                      disabled={P.built.length < q.tokens.length}
-                      onClick={() =>
-                        answer(P.built.map((b) => b.t).join(" "), P.built)
-                      }
-                    >
-                      Periksa
-                    </Button>
+                    {inBar(
+                      <Button
+                        variant="green"
+                        disabled={P.built.length < q.tokens.length}
+                        onClick={() =>
+                          answer(P.built.map((b) => b.t).join(" "), P.built)
+                        }
+                        className={BIG}
+                      >
+                        Periksa
+                      </Button>,
+                    )}
                     {P.built.length > 0 && (
                       <TextButton
                         onClick={() => {
@@ -525,19 +614,28 @@ const AskPractice = React.memo(
                   placeholder={placeholder}
                   className="min-w-[240px] flex-1 bg-surface"
                 />
-                {!answered && (
-                  <Button
-                    variant="green"
-                    onClick={() => P.typed.trim() && answer(P.typed)}
-                  >
-                    Periksa
-                  </Button>
-                )}
+                {!answered &&
+                  inBar(
+                    <Button
+                      variant="green"
+                      onClick={() => P.typed.trim() && answer(P.typed)}
+                      className={BIG}
+                    >
+                      Periksa
+                    </Button>,
+                  )}
               </div>
             )}
 
             {answered && (
-              <div className="flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-3">
+              <div
+                className={classNames(
+                  "flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-3",
+                  bar &&
+                    "max-md:gap-1.5 max-md:rounded-lg max-md:border-0 max-md:px-3.5 max-md:py-3",
+                  bar && (P.ok ? "max-md:bg-ok-bg" : "max-md:bg-bad-bg"),
+                )}
+              >
                 <span
                   role="status"
                   className={classNames(
@@ -567,19 +665,34 @@ const AskPractice = React.memo(
                 <span className="text-[14px] leading-[19px] text-ink-2">
                   {q.why}
                 </span>
-                <Button variant="green" className="self-end" onClick={next}>
-                  {P.i >= P.qs.length - 1 ? "Lihat hasil" : "Soal berikutnya"}
-                </Button>
+                {inBar(
+                  <Button
+                    variant="green"
+                    className={classNames("self-end", BIG)}
+                    onClick={next}
+                  >
+                    {P.i >= P.qs.length - 1 ? "Lihat hasil" : "Soal berikutnya"}
+                  </Button>,
+                )}
               </div>
             )}
           </div>
         )}
 
         {P && P.finished && (
-          <Card tone="done" pad="lg" className="gap-3">
+          <Card
+            tone="done"
+            pad="lg"
+            plain={!!bar}
+            className={classNames(
+              "gap-3",
+              bar && "max-md:items-center max-md:text-center",
+            )}
+          >
             <Jalak
               mood={P.score / P.qs.length >= 0.8 ? "senang" : "biasa"}
               size={96}
+              className={classNames(bar && "max-md:hidden")}
             />
             <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {P.score} / {P.qs.length}{" "}
@@ -594,17 +707,32 @@ const AskPractice = React.memo(
                   ? "Cukup baik. Generate set baru dan coba lagi; soal yang salah akan muncul lagi."
                   : "Belum stabil. Baca ulang langkah-langkahnya, lalu generate set baru."}
             </span>
-            <div className="mt-1 flex flex-wrap gap-2.5">
-              <Button variant="green" onClick={() => start(P.stage)}>
-                Generate 20 soal baru
-              </Button>
-              <Button onClick={() => setP(null)}>Tutup</Button>
-            </div>
+            {inBar(
+              <div className="mt-1 flex flex-wrap gap-2.5 max-md:mt-0 max-md:grid max-md:grid-cols-2 max-md:gap-2">
+                <Button
+                  variant="green"
+                  onClick={() => start(P.stage)}
+                  className="max-md:min-h-13 max-md:rounded-lg max-md:font-extrabold"
+                >
+                  Generate 20 soal baru
+                </Button>
+                <Button
+                  onClick={() => {
+                    setP(null);
+                    bar?.setPlaying(false);
+                  }}
+                  className="max-md:order-first max-md:min-h-13 max-md:rounded-lg"
+                >
+                  Tutup
+                </Button>
+              </div>,
+            )}
           </Card>
         )}
 
-        {!!R.retry?.length && (
-          <div className="flex flex-col gap-2">
+        {/* Phone screen: with the result only. */}
+        {!!R.retry?.length && (!bar || finished) && (
+          <div className="flex flex-col gap-2 max-md:order-2">
             <SectionLabel tone="red">
               Terakhir salah · akan muncul lagi
             </SectionLabel>

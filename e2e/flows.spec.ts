@@ -11,6 +11,7 @@ import {
   openApp,
   quizOptions,
   searchResults,
+  startPractice,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -113,7 +114,7 @@ test.describe("grammar", () => {
     await openApp(page, "/grammar/thit");
     const feedback = page.getByText(/^(Benar\.|Kurang tepat\.)/).first();
 
-    await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
+    await startPractice(page);
     await expect(page.getByText("Soal 1 / 20").first()).toBeVisible();
     await page.getByTestId("practice-option").first().click();
     await expect(feedback).toBeVisible();

@@ -4,6 +4,7 @@ import {
   globalSearchInput,
   openAiPanel,
   openApp,
+  startPractice,
   startQuickTest,
   toggleVocabMode,
 } from "./app";
@@ -86,7 +87,7 @@ export const SCREENS: Screen[] = [
     name: "grammar-latihan",
     path: "/grammar/thit",
     setup: async (page) => {
-      await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
+      await startPractice(page);
       await page.getByTestId("practice-option").first().click();
     },
   },

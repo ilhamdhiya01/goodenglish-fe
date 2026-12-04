@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 
 import MenuRow from "@/components/shared/patterns/menu-row";
+import PhoneScreen from "@/components/ui/phone-screen";
 import SectionLabel from "@/components/ui/section-label";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
 import { KOKORO_SPEEDS, KOKORO_VOICES } from "@/lib/tts/kokoro.types";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useTtsStore } from "@/stores/useTtsStore";
 
-import PhoneScreen from "./PhoneScreen";
 import { ThemeFields, ThemePreview } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 import type { AccountAction } from "./useAccountActions";

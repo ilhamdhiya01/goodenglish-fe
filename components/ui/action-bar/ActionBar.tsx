@@ -12,8 +12,8 @@ interface ActionBarProps {
 // The screen's main action(s), fixed to the bottom on phones: just above the
 // bottom menu, or at the screen edge on focus screens (FocusHeader). A spacer
 // as tall as the bar keeps the end of the page clear of it; it goes at the
-// end of <main> (wherever the bar is written, even inside a form's row), or
-// in place when there is no main. Its height is shared as --action-h, so
+// end of <main> or of the phone screen (dialog) the bar is in, wherever the
+// bar is written (even inside a form's row), else in place. Its height is shared as --action-h, so
 // floating things (the voice download card, ↑) sit above it. From 700px the
 // bar adds nothing (display: contents), so its buttons sit where they did.
 const ActionBar = ({ className, children }: ActionBarProps) => {
@@ -27,7 +27,7 @@ const ActionBar = ({ className, children }: ActionBarProps) => {
     const root = document.documentElement.style;
     const ro = new ResizeObserver(() => {
       setHeight(el.offsetHeight);
-      setHost(el.closest("main"));
+      setHost(el.closest("main, [role=dialog]"));
       root.setProperty("--action-h", `${el.offsetHeight}px`);
     });
     ro.observe(el);

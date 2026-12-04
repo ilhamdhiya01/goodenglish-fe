@@ -1,7 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { openAiPanel, openApp, toggleReviewMistakes } from "./support/app";
+import {
+  openAiPanel,
+  openApp,
+  startPractice,
+  toggleReviewMistakes,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken, today } from "./support/mock-api";
 
@@ -357,7 +362,7 @@ test.describe("Punyaku", () => {
     api,
   }) => {
     await openApp(page, "/grammar/thit");
-    await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
+    await startPractice(page);
     for (let k = 0; k < 12; k++) {
       await page.getByTestId("practice-option").last().click();
       if (

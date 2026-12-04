@@ -8,6 +8,7 @@ import {
   openApp,
   openMore,
   pickVocabType,
+  startPractice,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -315,9 +316,7 @@ test("latihan 3 tahap: layar selesai sesuai akurasi", async ({
 }, info) => {
   test.setTimeout(120_000);
   await openApp(page, "/grammar/thit");
-  await page.getByRole("button", { name: /^1 · / }).click();
-  if (await page.getByRole("button", { name: "Mulai 20 soal" }).count())
-    await page.getByRole("button", { name: "Mulai 20 soal" }).click();
+  await startPractice(page);
   for (let i = 0; i < 20; i++) {
     await expect(page.getByText(`Soal ${i + 1} / 20`)).toBeVisible();
     await page.getByTestId("practice-option").first().click();

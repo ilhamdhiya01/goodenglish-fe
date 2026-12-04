@@ -74,7 +74,7 @@ const TenseGuide = React.memo(() => {
         reference={
           <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
             {tips.map(([h, b]) => (
-              <Card key={h} pad="lg" className="gap-2">
+              <Card key={h} pad="lg" section className="gap-2">
                 <span className="text-[15px] leading-[22px] font-semibold text-accent-edge">
                   {h}
                 </span>
@@ -87,7 +87,7 @@ const TenseGuide = React.memo(() => {
         }
       />
 
-      <Card tone="ink" className="gap-2">
+      <Card tone="ink" section className="gap-2">
         <SectionLabel tone="green">
           {core.length} tense ini dulu · paling sering dipakai saat ngobrol
         </SectionLabel>

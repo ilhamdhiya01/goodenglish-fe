@@ -89,6 +89,23 @@ export const toggleReviewMistakes = async (page: Page) => {
   await page.keyboard.press("Escape");
 };
 
+/** Grammar's Latihan soal, with a set running. Phone: the bar opens the
+ * sets and tapping one (the first, or `set`) starts it; wider: "Mulai 20
+ * soal" in the page. */
+export const startPractice = async (page: Page, set = 0) => {
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: /^Latihan soal · \d+ set/ }).click();
+    await page
+      .getByRole("dialog")
+      .locator("button")
+      .filter({ has: page.getByRole("progressbar") })
+      .nth(set)
+      .click();
+    return;
+  }
+  await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 

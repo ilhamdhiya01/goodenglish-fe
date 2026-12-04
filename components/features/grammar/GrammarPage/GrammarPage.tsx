@@ -1,13 +1,17 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 
 import { Ask } from "@/components/features/ask";
 import AuxGuide from "@/components/features/grammar/AuxGuide/AuxGuide";
 import BeenGuide from "@/components/features/grammar/BeenGuide/BeenGuide";
 import ConjGuide from "@/components/features/grammar/ConjGuide/ConjGuide";
 import Glossary from "@/components/features/grammar/Glossary/Glossary";
+import {
+  GrammarHead,
+  GrammarNavContext,
+} from "@/components/features/grammar/GrammarNav/GrammarNav";
 import IrrGuide from "@/components/features/grammar/IrrGuide/IrrGuide";
 import NumGuide from "@/components/features/grammar/NumGuide/NumGuide";
 import PrepGuide from "@/components/features/grammar/PrepGuide/PrepGuide";
@@ -16,7 +20,10 @@ import ThisItGuide from "@/components/features/grammar/ThisItGuide/ThisItGuide";
 import TopicGuide from "@/components/features/grammar/TopicGuide/TopicGuide";
 import ListItem from "@/components/shared/patterns/list-item";
 import FieldLabel from "@/components/ui/field-label";
+import PageHeading from "@/components/ui/page-heading";
+import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
+import Sheet from "@/components/ui/sheet";
 import { ART_DETAIL, ART_TABLE } from "@/const/articles.constant";
 import { COMP_DETAIL, COMP_TABLE } from "@/const/comparison.constant";
 import { COND_DETAIL, COND_TABLE } from "@/const/conditionals.constant";
@@ -61,59 +68,103 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
   const router = useRouter();
   const Body = SUB[sub];
   const current = GRAMMAR_SUBS.find((g) => g.id === sub);
+  // Phones: ▾ beside the title opens the sections as a sheet.
+  const [picking, setPicking] = useState(false);
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
-        {/* Phone: one select; wider screens: the list of sections. */}
-        <FieldLabel label="Bagian" className="lg:hidden">
-          <Select
-            value={sub}
-            aria-label={`Bagian: ${current?.label ?? ""}`}
-            onChange={(e) => router.push("/grammar/" + e.target.value)}
+    <GrammarNavContext.Provider
+      value={{
+        label: current?.label ?? "",
+        group: current?.group ?? "",
+        open: () => setPicking(true),
+      }}
+    >
+      <section className="group/grammar flex flex-col gap-5">
+        {/* Sections whose page has no GrammarDetail head get this one. */}
+        <div className="group-has-[[data-grammar-head]]/grammar:hidden md:hidden">
+          <GrammarHead
+            fallback
+            title={<PageHeading>{current?.label}</PageHeading>}
+          />
+        </div>
+        <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+          {/* Tablet: one select; wider screens: the list of sections. */}
+          <FieldLabel label="Bagian" className="max-md:hidden lg:hidden">
+            <Select
+              value={sub}
+              aria-label={`Bagian: ${current?.label ?? ""}`}
+              onChange={(e) => router.push("/grammar/" + e.target.value)}
+            >
+              {GRAMMAR_GROUPS.map((g) => (
+                <optgroup key={g} label={g}>
+                  {GRAMMAR_SUBS.filter((x) => x.group === g).map(
+                    ({ id, label }) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ),
+                  )}
+                </optgroup>
+              ))}
+            </Select>
+          </FieldLabel>
+          {/* Not sticky: the whole list is taller than a laptop screen. */}
+          <nav
+            aria-label="Bagian panduan grammar"
+            className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 lg:flex"
           >
             {GRAMMAR_GROUPS.map((g) => (
-              <optgroup key={g} label={g}>
+              <React.Fragment key={g}>
+                <span className="px-3 pt-3 pb-1 text-[13px] font-semibold text-ink-3 first:pt-1">
+                  {g}
+                </span>
                 {GRAMMAR_SUBS.filter((x) => x.group === g).map(
                   ({ id, label }) => (
-                    <option key={id} value={id}>
+                    <ListItem
+                      key={id}
+                      href={"/grammar/" + id}
+                      active={id === sub}
+                    >
                       {label}
-                    </option>
+                    </ListItem>
                   ),
                 )}
-              </optgroup>
+              </React.Fragment>
             ))}
-          </Select>
-        </FieldLabel>
-        {/* Not sticky: the whole list is taller than a laptop screen. */}
-        <nav
-          aria-label="Bagian panduan grammar"
-          className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 lg:flex"
-        >
-          {GRAMMAR_GROUPS.map((g) => (
-            <React.Fragment key={g}>
-              <span className="px-3 pt-3 pb-1 text-[13px] font-semibold text-ink-3 first:pt-1">
-                {g}
-              </span>
-              {GRAMMAR_SUBS.filter((x) => x.group === g).map(
-                ({ id, label }) => (
-                  <ListItem
-                    key={id}
-                    href={"/grammar/" + id}
-                    active={id === sub}
-                  >
-                    {label}
-                  </ListItem>
-                ),
-              )}
-            </React.Fragment>
-          ))}
-        </nav>
-        <div className="flex min-w-0 flex-col gap-5">
-          <Body />
+          </nav>
+          <div className="flex min-w-0 flex-col gap-5">
+            <Body />
+          </div>
         </div>
-      </div>
-    </section>
+        {picking && (
+          <Sheet label="Pilih bagian" onClose={() => setPicking(false)}>
+            <div className="flex flex-col gap-1 pb-1">
+              {GRAMMAR_GROUPS.map((g) => (
+                <React.Fragment key={g}>
+                  <SectionLabel className="pt-2 pb-1 first:pt-0">
+                    {g}
+                  </SectionLabel>
+                  {GRAMMAR_SUBS.filter((x) => x.group === g).map(
+                    ({ id, label }) => (
+                      <ListItem
+                        key={id}
+                        active={id === sub}
+                        onClick={() => {
+                          setPicking(false);
+                          router.push("/grammar/" + id);
+                        }}
+                      >
+                        {label}
+                      </ListItem>
+                    ),
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </Sheet>
+        )}
+      </section>
+    </GrammarNavContext.Provider>
   );
 });
 

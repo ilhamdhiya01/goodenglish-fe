@@ -108,7 +108,9 @@ const ConjGuide = React.memo(() => {
   return (
     <>
       <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading>Kata sambung menurut fungsinya</PageHeading>
+        <PageHeading className="max-md:hidden">
+          Kata sambung menurut fungsinya
+        </PageHeading>
         <Lead>
           Pilih kata sambung dari <b>apa yang mau kamu sampaikan</b>: menambah,
           membandingkan, memberi alasan, atau mengurutkan. Cukup kuasai satu per
@@ -117,7 +119,7 @@ const ConjGuide = React.memo(() => {
       </div>
 
       {level !== "beginner" && (
-        <Card pad="lg" className="gap-3">
+        <Card pad="lg" section className="gap-3">
           <div className="flex flex-col gap-1">
             <SectionLabel tone="green">
               Arti sama, pola beda · diikuti apa?
@@ -162,7 +164,7 @@ const ConjGuide = React.memo(() => {
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
         {groups.map((g) => (
-          <Card key={g.name}>
+          <Card key={g.name} section>
             <div className="flex flex-col gap-0.5">
               <span className="text-lg leading-6 font-semibold text-ink">
                 {g.name}
@@ -235,7 +237,7 @@ const ConjGuide = React.memo(() => {
         ))}
       </div>
 
-      <Card className="max-w-[760px] gap-2">
+      <Card section className="max-w-[760px] gap-2">
         <SectionLabel>Kesalahan yang sering terjadi</SectionLabel>
         <span className="text-sm leading-[22px] text-ink">
           <b>Although … but</b> <X /> → pakai salah satu saja:{" "}
@@ -264,7 +266,7 @@ const ConjGuide = React.memo(() => {
         </span>
       </Card>
 
-      <Card pad="lg" className="gap-3">
+      <Card pad="lg" section className="gap-3">
         <DrillGrid
           label="Latihan · gabungkan dua kalimat, ucapkan, lalu buka"
           rows={level === "beginner" ? CONJ_DRILL.slice(0, 2) : CONJ_DRILL}

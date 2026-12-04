@@ -100,11 +100,13 @@ const AskGuide = React.memo(() => {
   return (
     <>
       <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading>Cara bertanya: 4 rumus, 1 konsep</PageHeading>
+        <PageHeading className="max-md:hidden">
+          Cara bertanya: 4 rumus, 1 konsep
+        </PageHeading>
         <Lead>{D.intro}</Lead>
       </div>
 
-      <Card className="gap-3.5">
+      <Card section className="gap-3.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2.5">
           <SectionLabel tone="green">
             Cheat sheet · simpan di kepala
@@ -222,7 +224,7 @@ const AskGuide = React.memo(() => {
       </div>
 
       {R && (
-        <Card pad="lg" className="gap-5">
+        <Card pad="lg" section className="gap-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
               <SectionLabel tone="green">{R.no} · dibedah</SectionLabel>
@@ -308,7 +310,7 @@ const AskGuide = React.memo(() => {
         </Card>
       )}
 
-      <Card>
+      <Card section>
         <div className="flex flex-col gap-1">
           <span className="text-[17px] leading-[22px] font-semibold text-ink">
             Minta diulang atau diperjelas

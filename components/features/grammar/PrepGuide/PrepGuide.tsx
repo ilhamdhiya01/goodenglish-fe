@@ -25,7 +25,7 @@ const PrepGuide = React.memo(() => {
         d={PREP_DETAIL}
         practice
         reference={
-          <Card pad="lg" className="gap-4">
+          <Card pad="lg" section className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
                 Tabel ringkas · in, on, at
@@ -60,7 +60,7 @@ const PrepGuide = React.memo(() => {
           </Card>
         }
         pairs={
-          <Card pad="lg" className="gap-4">
+          <Card pad="lg" section className="gap-4">
             <SectionLabel tone="green">Sering tertukar</SectionLabel>
             <div className="grid gap-3 md:grid-cols-2">
               {PREP_PAIRS.map(([a, ai, b, bi], i) => (
