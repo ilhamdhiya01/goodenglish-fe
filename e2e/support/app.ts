@@ -106,6 +106,35 @@ export const startPractice = async (page: Page, set = 0) => {
   await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
 };
 
+/** Bacaan's 5 questions (3 options, Benar/Salah, the word), then "Periksa
+ * jawaban". Phone: one question per screen, "Soal berikutnya" between. */
+export const answerReadingQuiz = async (
+  page: Page,
+  option: RegExp,
+  trueFalse: "Benar" | "Salah",
+  word: string,
+) => {
+  if (isPhone(page)) {
+    const next = page.getByRole("button", { name: "Soal berikutnya" });
+    for (let i = 0; i < 3; i++) {
+      await page.getByRole("button", { name: option }).first().click();
+      await next.click();
+    }
+    await page.getByRole("button", { name: trueFalse, exact: true }).click();
+    await next.click();
+    await page.getByRole("textbox", { name: "Jawabanmu" }).fill(word);
+  } else {
+    for (let i = 0; i < 3; i++)
+      await page.getByRole("button", { name: option }).nth(i).click();
+    await page
+      .getByRole("button", { name: new RegExp(`${trueFalse}$`) })
+      .first()
+      .click();
+    await page.getByRole("textbox", { name: "Jawaban soal 5" }).fill(word);
+  }
+  await page.getByRole("button", { name: "Periksa jawaban" }).click();
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 

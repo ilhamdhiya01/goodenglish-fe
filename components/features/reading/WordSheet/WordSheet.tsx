@@ -19,6 +19,7 @@ import {
   type SaveWordResult,
 } from "@/lib/helpers/word-card.helper";
 import { useWordLookup } from "@/lib/hooks/reading/useReading";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { ReadingText } from "@/lib/types/reading.types";
 import type { Item } from "@/lib/types/vocab.types";
 import { useProgressStore } from "@/stores/useProgressStore";
@@ -96,6 +97,7 @@ const WordSheet = ({
 
   const knownBefore = useProgressStore((s) => !!(v && s.known[v.key]));
   const [saved, setSaved] = useState<SaveWordResult | null>(null);
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   const save = () => {
     const r = saveToReview(
@@ -116,25 +118,40 @@ const WordSheet = ({
   };
 
   return (
-    <Sheet label={`Arti kata "${tap.word}"`} onClose={onClose}>
-      <div className="flex flex-col gap-3 px-1 pb-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[28px] leading-9 font-bold wrap-anywhere text-ink">
-            {headword}
-          </span>
-          <SpeakButton text={headword} />
-        </div>
+    <Sheet label={`Arti kata "${tap.word}"`} onClose={onClose} untitled>
+      <div className="flex flex-col gap-3 px-1 pb-2 max-md:gap-2.5 max-md:px-0 max-md:pb-0">
+        {phone ? (
+          // Phone (mock HP): the pronunciation beside the word, sound right.
+          <div className="flex items-center justify-between gap-3">
+            <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+              <span className="text-2xl leading-[30px] font-extrabold wrap-anywhere text-ink">
+                {headword}
+              </span>
+              {!!pron && (
+                <span className="text-[13px] text-ink-2">/{pron}/</span>
+              )}
+            </span>
+            <SpeakButton text={headword} />
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-[28px] leading-9 font-bold wrap-anywhere text-ink">
+              {headword}
+            </span>
+            <SpeakButton text={headword} />
+          </div>
+        )}
         {headword.toLowerCase() !== tap.word.toLowerCase() && (
           <span className="text-[14px] font-semibold text-ink-2">
             Di teks: &quot;{tap.word}&quot;
           </span>
         )}
-        {!!pron && (
+        {!!pron && !phone && (
           <span className="text-[15px] font-medium text-ink-2">/{pron}/</span>
         )}
 
         {meaning ? (
-          <span className="text-lg leading-6 font-semibold text-ink">
+          <span className="text-lg leading-6 font-semibold text-ink max-md:text-base max-md:leading-[22px] max-md:font-bold">
             {meaning}
           </span>
         ) : lookup.isLoading ? (
@@ -153,14 +170,35 @@ const WordSheet = ({
           </div>
         ) : null}
         {!!source && (
-          <span className="text-[13px] font-semibold text-ink-2">{source}</span>
+          <span className="text-[13px] font-semibold text-ink-2 max-md:font-bold">
+            {source}
+          </span>
         )}
 
-        <p className="m-0 rounded-lg bg-sunken px-3 py-2 text-[15px] leading-[21px] font-medium text-ink-2">
+        <p className="m-0 rounded-lg bg-sunken px-3 py-2 text-[15px] leading-[21px] font-medium text-ink-2 max-md:rounded-[12px] max-md:py-2.5 max-md:text-sm max-md:leading-5 max-md:text-ink">
           {tap.sentence}
         </p>
 
-        {saved ? (
+        {phone && (saved || knownBefore) ? (
+          <div
+            role="status"
+            className="flex flex-col gap-0.5 rounded-lg bg-ok-bg px-3.5 py-3"
+          >
+            <span className="font-extrabold text-ok">
+              ✓{" "}
+              {!saved || saved.status === "already"
+                ? "Sudah ada di Ulang"
+                : "Disimpan"}
+            </span>
+            {saved?.status === "scheduled" && (
+              <span className="text-sm leading-5 text-ink">
+                {saved.created
+                  ? "Disimpan sebagai kartu pribadi. Muncul di Ulang besok."
+                  : "Ditandai hafal. Muncul di Ulang besok."}
+              </span>
+            )}
+          </div>
+        ) : saved ? (
           <span
             role="status"
             className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ok"
@@ -180,6 +218,7 @@ const WordSheet = ({
         ) : (
           <Button
             variant="green"
+            size={phone ? "lg" : "md"}
             className="self-start"
             disabled={!meaning}
             onClick={save}
