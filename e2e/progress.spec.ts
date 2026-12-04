@@ -18,6 +18,59 @@ import {
 const stat = (page: Page, label: string) =>
   page.getByText(label, { exact: true }).locator("xpath=..");
 
+const isPhone = (page: Page) => page.viewportSize()!.width < 700;
+const axeMain = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page })
+    .include("main")
+    .analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+};
+
+/** Phone (mock HP): the same report in Ringkasan / Rincian / Riwayat tabs. */
+const phoneTabs = async (page: Page) => {
+  const focus = page.getByRole("link", { name: /^Latih |^Betulkan |^Latih/ });
+  await expect(
+    page.getByRole("heading", { name: "Fokus minggu ini" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /^Kalender aktivitas/ }),
+  ).toBeVisible();
+  await expect(focus.first()).toHaveAttribute("href", "/grammar/tense");
+  await axeMain(page);
+
+  await page.getByRole("tab", { name: "Rincian" }).click();
+  for (const h of [
+    /^Akurasi per topik grammar/,
+    /^Kata hafal per minggu/,
+    /^Retensi Ulang/,
+    /^Menit belajar per skill/,
+  ])
+    await expect(page.getByRole("heading", { name: h })).toBeVisible();
+  // Lowest accuracy first, each row its practice link.
+  const topics = page.getByRole("link", { name: /^Latih .*% · \d+ soal$/ });
+  await expect(topics.first()).toHaveAccessibleName(
+    /^Latih Memilih tense\s*50% · 12 soal$/,
+  );
+  await expect(topics.first()).toHaveAttribute("href", "/grammar/tense");
+  await expect(topics.nth(1)).toContainText("90%");
+  await expect(
+    page.getByText("Minggu ini belum latihan menyimak."),
+  ).toBeVisible();
+  await axeMain(page);
+
+  await page.getByRole("tab", { name: "Riwayat" }).click();
+  await expect(
+    page
+      .getByRole("button", { name: /Pre-intermediate · minggu 1/ })
+      .or(page.getByText(/Pre-intermediate · minggu 1/).locator("xpath=../..")),
+  ).toContainText("Lolos");
+  await expect(page.getByText(/82% · lulus/)).toBeVisible();
+  await expect(
+    page.getByText(/Intermediate( ·)? minggu 5/).first(),
+  ).toBeVisible();
+  await axeMain(page);
+};
+
 test.describe("pelajar", () => {
   test.use({ mock: { session: progressSession, progress: progressDocs() } });
 
@@ -35,6 +88,10 @@ test.describe("pelajar", () => {
     await expect(stat(page, "kata hafal (semua level)")).toContainText("2");
     await expect(stat(page, "kartu jatuh tempo hari ini")).toContainText("1");
     await expect(page.getByText(/mulai dicatat sejak/)).toBeVisible();
+    if (isPhone(page)) {
+      await phoneTabs(page);
+      return;
+    }
     for (const h of [
       "Fokus minggu ini",
       "Kalender aktivitas",
