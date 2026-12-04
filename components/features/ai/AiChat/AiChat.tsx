@@ -36,7 +36,7 @@ import {
   useAiUsage,
 } from "@/lib/hooks/ai/useAiChat";
 import { useAiSuggestions } from "@/lib/hooks/ai/useAiSuggestions";
-import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { TOUCH_QUERY, useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { AiMessage } from "@/lib/types/ai.types";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { confirmDialog, useConfirmStore } from "@/stores/useConfirmStore";
@@ -61,7 +61,7 @@ const Bubble = React.memo(
     if (m.role === "user")
       return (
         <div className="flex justify-end">
-          <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me">
+          <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me max-md:max-w-[290px] max-md:rounded-[16px] max-md:font-bold">
             {m.text}
           </div>
         </div>
@@ -70,14 +70,15 @@ const Bubble = React.memo(
       <div
         className={classNames(
           "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px] wrap-anywhere",
+          // Phone (mock HP): an answer is plain text, a failed one a soft box.
           m.error
-            ? "border-bad-line bg-bad-bg text-ink"
-            : "border-line bg-surface text-ink",
+            ? "border-bad-line bg-bad-bg text-ink max-md:rounded-lg max-md:border-0 max-md:text-sm"
+            : "border-line bg-surface text-ink max-md:max-w-[330px] max-md:border-0 max-md:bg-transparent max-md:p-0",
         )}
       >
         {m.error ? (
           <div className="flex items-center gap-3">
-            <Jalak mood="sedih" size={48} />
+            <Jalak mood="sedih" size={48} className="max-md:hidden" />
             <div className="flex flex-col items-start gap-1.5">
               <AiText text={m.text} question={question} />
               {onRetry && (
@@ -99,7 +100,9 @@ const Bubble = React.memo(
           </>
         ) : (
           <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
-            {live && <Jalak mood="berpikir" size={48} />}
+            {live && (
+              <Jalak mood="berpikir" size={48} className="max-md:hidden" />
+            )}
             {busy ? "Sedang berpikir…" : "—"}
           </span>
         )}
@@ -144,7 +147,7 @@ const History = ({ currentId, onOpen, onDelete }: HistoryProps) => {
         <li
           key={c.id}
           className={classNames(
-            "flex items-center gap-2 border-b-2 py-1",
+            "flex items-center gap-2 border-b-2 py-1 max-md:min-h-[60px] max-md:py-0 flat:border-b",
             c.id === currentId ? "border-accent-line" : "border-line",
           )}
         >
@@ -155,17 +158,17 @@ const History = ({ currentId, onOpen, onDelete }: HistoryProps) => {
             // Plain block layout, not flex: some Safari versions don't lay a
             // <button> out as a flex box, and the long title then spills out
             // of the row instead of ending in "…".
-            className="block min-h-12 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md bg-transparent px-2 py-2 text-left focus-ring hover:bg-sunken"
+            className="block min-h-12 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md bg-transparent px-2 py-2 text-left focus-ring hover:bg-sunken max-md:px-0 max-md:hover:bg-transparent"
           >
             <span
               className={classNames(
-                "block w-full truncate text-[15px] font-semibold",
+                "block w-full truncate text-[15px] font-semibold max-md:font-bold",
                 c.id === currentId ? "text-accent-edge" : "text-ink",
               )}
             >
               {c.title}
             </span>
-            <span className="mt-0.5 block w-full truncate text-[13px] font-semibold text-ink-2">
+            <span className="mt-0.5 block w-full truncate text-[13px] font-semibold text-ink-2 max-md:font-normal">
               {formatDateTime(c.updatedAt)} · {c.messageCount} pesan
             </span>
           </button>
@@ -347,6 +350,26 @@ const AiChat = React.memo(() => {
     setDraft("");
   };
 
+  // Phone (mock HP): the quota as "Sisa n" in the header.
+  const phone = useMediaQuery("(width < 43.75rem)");
+  const touch = useMediaQuery(TOUCH_QUERY);
+  const quotaShort = !usage
+    ? ""
+    : usage.limit === null
+      ? "Tanpa batas"
+      : `Sisa ${Math.max(0, usage.limit - usage.used)}`;
+  // Phone: the field starts at one line and grows with the text, up to
+  // about four (then it scrolls), so a long sentence can be read before
+  // it is sent.
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "";
+    if (!phone) return;
+    const borders = el.offsetHeight - el.clientHeight;
+    el.style.height = `${el.scrollHeight + borders}px`;
+  }, [draft, phone, open, view]);
+
   const quotaText = !usage
     ? "Gemini"
     : usage.limit === null
@@ -388,23 +411,45 @@ const AiChat = React.memo(() => {
           height as the page's top bar (--bar-h), so both bottom lines meet
           in one straight line. */}
       <div aria-hidden className="retro-stripe" />
-      <header className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)]">
-        <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink">
+      <header className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)] max-md:gap-1 max-md:pr-2 flat:border-b">
+        {/* Phone (mock HP): back sits before the title. */}
+        {view === "history" && (
+          <IconButton
+            aria-label="Kembali"
+            title="Kembali"
+            onClick={() => setView("chat")}
+            disabled={busy}
+            className="-ml-3 md:hidden"
+          >
+            <LuChevronLeft aria-hidden size={22} className="text-ink" />
+          </IconButton>
+        )}
+        <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink max-md:text-[17px] max-md:font-extrabold">
           {view === "history" ? "Riwayat" : "Tanya AI"}
         </span>
         <span
           title={quotaText}
-          data-guide="ai-kuota"
-          className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 sm:inline-flex"
+          data-guide={phone ? undefined : "ai-kuota"}
+          className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 md:inline-flex"
         >
           <span className="truncate">{quotaText}</span>
         </span>
+        {view === "chat" && !!quotaShort && (
+          <span
+            title={quotaText}
+            data-guide={phone ? "ai-kuota" : undefined}
+            className="shrink-0 pr-1 text-[13px] font-bold text-ink-2 md:hidden"
+          >
+            {quotaShort}
+          </span>
+        )}
         {view === "history" ? (
           <IconButton
             aria-label="Kembali"
             title="Kembali"
             onClick={() => setView("chat")}
             disabled={busy}
+            className="max-md:hidden"
           >
             <LuChevronLeft aria-hidden size={18} />
           </IconButton>
@@ -449,17 +494,10 @@ const AiChat = React.memo(() => {
           <LuX aria-hidden size={18} />
         </IconButton>
       </header>
-      {/* The quota line moves under the header on narrow phones. */}
-      <span
-        data-guide="ai-kuota"
-        className="border-b-2 border-line px-4 py-1.5 text-[13px] font-semibold text-ink-2 sm:hidden"
-      >
-        {quotaText}
-      </span>
 
       <div
         ref={listRef}
-        className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
+        className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 max-md:gap-4 max-md:px-5 max-md:pt-[18px]"
       >
         {historyError && (
           <Card tone="redBg" pad="sm">
@@ -478,8 +516,8 @@ const AiChat = React.memo(() => {
         {view === "chat" && messages.length === 0 && (
           <div className="flex flex-col gap-3">
             {/* With the quota gone, the sad face on the quota card is enough. */}
-            {!quotaOut && <Jalak mood="bicara" />}
-            <p className="m-0 text-[15px] leading-[22px] text-ink-2">
+            {!quotaOut && <Jalak mood="bicara" className="max-md:hidden" />}
+            <p className="m-0 text-[15px] leading-[22px] text-ink-2 max-md:text-sm max-md:leading-5">
               Tanya apa saja soal bahasa Inggris dan materi GoodEnglish, atau
               tulis kalimat bahasa Inggrismu untuk dicek apakah sudah benar.
             </p>
@@ -489,7 +527,7 @@ const AiChat = React.memo(() => {
                   type="button"
                   key={q}
                   onClick={() => void ask(q)}
-                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken"
+                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken max-md:min-h-12 max-md:rounded-[12px] max-md:text-[15px] max-md:font-bold flat:border flat:border-line"
                 >
                   {q}
                 </button>
@@ -534,11 +572,11 @@ const AiChat = React.memo(() => {
       </div>
 
       {view === "chat" && (
-        <footer className="flex flex-col gap-2 border-t-2 border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+        <footer className="flex flex-col gap-2 border-t-2 border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] max-md:px-5 max-md:pb-[max(16px,env(safe-area-inset-bottom))] flat:border-t">
           {word && (
             <div className="flex">
-              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-accent-line bg-accent-tint py-0.5 pr-1 pl-2.5 text-[13px] font-semibold text-accent-edge">
-                <span className="truncate">
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-accent-line bg-accent-tint py-0.5 pr-1 pl-2.5 text-[13px] font-semibold text-accent-edge max-md:flex max-md:flex-1 max-md:rounded-[12px] max-md:border-0 max-md:bg-sunken max-md:py-1 max-md:pl-3 max-md:font-bold max-md:text-ink">
+                <span className="truncate max-md:flex-1">
                   {word.mistake ? "Kalimat" : "Kata"}: {word.word}
                 </span>
                 <SpeakButton nested size={26} icon={12} text={word.word} />
@@ -546,14 +584,20 @@ const AiChat = React.memo(() => {
                   type="button"
                   aria-label="Lepas kata"
                   onClick={clearWord}
-                  className="hit-44 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-transparent text-accent-edge focus-ring"
+                  className="hit-44 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-transparent text-accent-edge focus-ring max-md:size-11 max-md:text-ink-2"
                 >
-                  <LuX aria-hidden size={14} />
+                  <LuX aria-hidden size={phone ? 18 : 14} />
                 </button>
               </span>
             </div>
           )}
-          {quotaOut && (
+          {quotaOut && phone && (
+            <div className="rounded-lg bg-sunken px-3.5 py-3 text-sm leading-5 text-ink">
+              <b className="font-extrabold">Kuota hari ini habis.</b>{" "}
+              {accessErrorText("ai_quota_exceeded")}
+            </div>
+          )}
+          {quotaOut && !phone && (
             <Card tone="redBg" pad="sm" className="flex-row items-center gap-3">
               <Jalak mood="sedih" size={48} />
               <span className="flex flex-col gap-1">
@@ -564,24 +608,45 @@ const AiChat = React.memo(() => {
               </span>
             </Card>
           )}
-          <div className="flex items-end gap-2">
+          {/* Phone, quota gone: the box above says it, no field. */}
+          <div
+            className={classNames(
+              "flex items-end gap-2",
+              quotaOut && "max-md:hidden",
+            )}
+          >
             <textarea
               ref={inputRef}
               value={draft}
-              rows={2}
               maxLength={MAX_QUESTION}
               onChange={(e) => setDraft(e.target.value)}
+              // Enter sends, Shift+Enter is a new line; on a touch screen
+              // Enter is a new line and the button sends.
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey &&
+                  !touch &&
+                  !e.nativeEvent.isComposing
+                ) {
                   e.preventDefault();
                   send();
                 }
               }}
+              enterKeyHint={touch ? "enter" : "send"}
               aria-label="Pertanyaan"
               data-guide="ai-input"
               disabled={quotaOut}
-              placeholder="Tanya apa saja, atau tulis kalimatmu untuk dicek…"
-              className={classNames(FIELD_CLASS, "max-h-40 flex-1 resize-none")}
+              rows={phone ? 1 : 2}
+              placeholder={
+                phone
+                  ? "Tanya, atau tulis kalimatmu"
+                  : "Tanya apa saja, atau tulis kalimatmu untuk dicek…"
+              }
+              className={classNames(
+                FIELD_CLASS,
+                "max-h-40 flex-1 resize-none max-md:max-h-[118px] max-md:min-h-13 max-md:rounded-lg max-md:py-3.5 max-md:leading-[22px] max-md:font-normal",
+              )}
             />
             {/* Icon only, like a chat app: a paper plane to send, a square
                 to stop the answer that is still streaming. */}
@@ -591,7 +656,7 @@ const AiChat = React.memo(() => {
                 aria-label="Berhenti"
                 title="Berhenti"
                 onClick={stopAiAnswer}
-                className="h-13 w-13 shrink-0 px-0"
+                className="h-13 w-13 shrink-0 px-0 max-md:rounded-full! max-md:border-ink max-md:bg-ink max-md:text-surface"
               >
                 <LuSquare aria-hidden size={20} fill="currentColor" />
               </Button>
@@ -602,7 +667,7 @@ const AiChat = React.memo(() => {
                 title="Kirim (Enter)"
                 onClick={() => send()}
                 disabled={quotaOut || !draft.trim()}
-                className="h-13 w-13 shrink-0 px-0"
+                className="h-13 w-13 shrink-0 px-0 max-md:rounded-full!"
               >
                 <LuSendHorizontal aria-hidden size={24} />
               </Button>

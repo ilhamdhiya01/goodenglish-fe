@@ -29,7 +29,7 @@ import {
   type RoleplayError,
   type useRoleplaySession,
 } from "@/lib/hooks/roleplay/useRoleplaySession";
-import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { TOUCH_QUERY, useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { type SttLanguage, useSttLanguage } from "@/lib/hooks/useSttLanguage";
 import {
   extensionOf,
@@ -193,9 +193,16 @@ const RoleplayChat = ({
     await s.send(text);
   };
 
+  const touch = useMediaQuery(TOUCH_QUERY);
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    // Enter sends, Shift+Enter is a new line (same as Tanya AI).
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+    // Enter sends, Shift+Enter is a new line (same as Tanya AI); on a touch
+    // screen Enter is a new line and "Kirim" sends.
+    if (
+      e.key === "Enter" &&
+      !e.shiftKey &&
+      !touch &&
+      !e.nativeEvent.isComposing
+    ) {
       e.preventDefault();
       void send();
     }
@@ -543,6 +550,7 @@ const RoleplayChat = ({
                 maxLength={600}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={onKeyDown}
+                enterKeyHint={touch ? "enter" : "send"}
                 disabled={turnsUsedUp}
                 aria-label="Jawabanmu"
                 placeholder={
@@ -596,6 +604,7 @@ const RoleplayChat = ({
               maxLength={600}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={onKeyDown}
+              enterKeyHint={touch ? "enter" : "send"}
               disabled={turnsUsedUp}
               aria-label="Jawabanmu"
               placeholder={

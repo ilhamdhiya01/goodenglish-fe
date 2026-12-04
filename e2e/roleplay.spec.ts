@@ -372,3 +372,23 @@ test.describe("aksesibilitas", () => {
     await check("rangkuman");
   });
 });
+
+// A phone's keyboard has no Shift+Enter: there Enter is a new line and
+// "Kirim" sends.
+test.describe("layar sentuh", () => {
+  test.use({ mock: beginner, hasTouch: true, isMobile: true });
+
+  test("Enter = baris baru, Kirim yang mengirim", async ({ page }) => {
+    test.skip(page.viewportSize()!.width >= 700, "phone only");
+    await withoutMic(page);
+    await start(page);
+    const box = answerBox(page);
+    await expect(box).toHaveAttribute("enterkeyhint", "enter");
+    await box.fill("I want");
+    await box.press("Enter");
+    await box.pressSequentially("two lattes");
+    await expect(box).toHaveValue("I want\ntwo lattes");
+    await page.getByRole("button", { name: "Kirim" }).click();
+    await expect(page.getByText("Sure. Anything else?")).toBeVisible();
+  });
+});
