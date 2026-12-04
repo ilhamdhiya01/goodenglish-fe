@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { errorsPart, openApp, pickErrorsLevel } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken } from "./support/mock-api";
 
@@ -116,15 +116,43 @@ test.describe("kesalahan umum", () => {
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await page
-      .getByRole("combobox", { name: "Level", exact: true })
-      .selectOption("all");
+    await pickErrorsLevel(page, "Semua level");
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
+  });
+
+  test("ganti level di bar atas: kesalahan level itu", async ({ page }) => {
+    await openApp(page, "/errors");
+    // A quiz running on the old level goes back to Baca.
+    await errorsPart(page, /^Kuis · \d+/).click();
+    await expect(page.getByTestId("error-option").first()).toBeVisible();
+    await page.getByRole("button", { name: /pilih level$/ }).click();
+    await page
+      .getByRole("menuitemradio", { name: /Pemula/ })
+      .or(
+        page
+          .getByRole("dialog", { name: "Pilih level" })
+          .getByRole("button", { name: /Pemula/ }),
+      )
+      .click();
+    // Phone: the level is the page's title; wider: the Level select.
+    if (isPhone(page))
+      await expect(
+        page.getByRole("button", { name: /^Kesalahan umum/ }),
+      ).toHaveText(/Pemula/);
+    else
+      await expect(
+        page.getByRole("combobox", { name: "Level", exact: true }),
+      ).toHaveValue("beginner");
+    await expect(page.getByTestId("error-option")).toHaveCount(0);
+    await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
+      isPhone(page) ? "aria-selected" : "aria-pressed",
+      "true",
+    );
   });
 
   test("kuis: pilih jawaban, lihat alasan, lanjut", async ({ page }) => {
     await openApp(page, "/errors");
-    await page.getByRole("button", { name: /^Kuis · \d+ soal/ }).click();
+    await errorsPart(page, /^Kuis · \d+/).click();
     await page.getByTestId("error-option").first().click();
     await expect(page.getByRole("status")).toContainText(/Benar|Yang benar/);
     await expect(page.getByText(/benar \d+\/1 · soal 1\//)).toBeVisible();

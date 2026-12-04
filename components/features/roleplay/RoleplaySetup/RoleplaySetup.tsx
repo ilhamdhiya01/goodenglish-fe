@@ -1,7 +1,7 @@
-import classNames from "classnames";
 import React, { useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
+import ChoiceButton from "@/components/shared/patterns/choice-button";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import SwitchRow from "@/components/shared/patterns/switch-row";
 import WordTile from "@/components/shared/patterns/word-tile";
@@ -44,31 +44,6 @@ const quotaText = (u?: RoleplayUsage) =>
     : u.limit === null
       ? "Jatah sesi hari ini: tanpa batas."
       : `Sisa ${Math.max(0, u.limit - u.used)} dari ${u.limit} sesi hari ini. Sesi baru terhitung setelah kamu bicara 3 kali.`;
-
-// Phone settings sheet: one choice of a row, as a full-width button.
-const Choice = ({
-  on,
-  onClick,
-  children,
-}: {
-  on: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) => (
-  <button
-    type="button"
-    aria-pressed={on}
-    onClick={onClick}
-    className={classNames(
-      "min-h-12 flex-1 cursor-pointer rounded-[12px] border-2 px-2 font-bold focus-ring flat:border",
-      on
-        ? "border-accent-line bg-accent-tint text-accent-edge"
-        : "border-control bg-surface text-ink flat:border-line",
-    )}
-  >
-    {children}
-  </button>
-);
 
 // Before the session: the mission, both roles, a few key phrases and the
 // options (show the AI's words, voice speed). The speed is the same setting
@@ -202,15 +177,18 @@ const RoleplaySetup = ({
               <div className="flex flex-col gap-2">
                 <SectionLabel>Panjang sesi</SectionLabel>
                 <div className="flex gap-2">
-                  <Choice on={mode === "penuh"} onClick={() => onMode("penuh")}>
+                  <ChoiceButton
+                    on={mode === "penuh"}
+                    onClick={() => onMode("penuh")}
+                  >
                     Penuh · 12 giliran
-                  </Choice>
-                  <Choice
+                  </ChoiceButton>
+                  <ChoiceButton
                     on={mode === "pendek"}
                     onClick={() => onMode("pendek")}
                   >
                     Pendek · 6 giliran
-                  </Choice>
+                  </ChoiceButton>
                 </div>
               </div>
               <SwitchRow
@@ -224,13 +202,13 @@ const RoleplaySetup = ({
                 </SectionLabel>
                 <div className="grid grid-cols-2 gap-2">
                   {KOKORO_SPEEDS.map(([v, label]) => (
-                    <Choice
+                    <ChoiceButton
                       key={v}
                       on={speed === v}
                       onClick={() => setSpeed(v)}
                     >
                       {label}
-                    </Choice>
+                    </ChoiceButton>
                   ))}
                 </div>
               </div>

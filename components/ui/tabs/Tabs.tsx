@@ -6,6 +6,8 @@ import React, { useRef } from "react";
 export interface TabItem<T extends string> {
   id: T;
   label: React.ReactNode;
+  /** Target of a guide step (lib/guide). */
+  guide?: string;
 }
 
 interface TabsProps<T extends string> {
@@ -55,6 +57,7 @@ const Tabs = <T extends string>({
             key={t.id}
             type="button"
             role="tab"
+            data-guide={t.guide}
             aria-selected={on}
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(t.id)}

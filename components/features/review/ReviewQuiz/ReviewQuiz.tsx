@@ -28,20 +28,33 @@ import { usePlanStore } from "@/stores/usePlanStore";
 // Blok Ulang on a day with nothing due: 5 "mana yang benar" questions from
 // Buku kesalahanku (or Kesalahan umum when it's empty). Finishing them ticks
 // the block; opening the app alone never does.
+const build = (level: string): QuizQ[] =>
+  buildReviewQuiz(
+    useMistakeStore.getState().items,
+    VOCAB_ERRORS as ErrorGroup[],
+    level,
+    PILOT.b1QuizSize,
+  );
+
 const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
   const level = useLevelStore((s) => s.level);
-  const [qs] = useState<QuizQ[]>(() =>
-    buildReviewQuiz(
-      useMistakeStore.getState().items,
-      VOCAB_ERRORS as ErrorGroup[],
-      level,
-      PILOT.b1QuizSize,
-    ),
-  );
+  const [qs, setQs] = useState<QuizQ[]>(() => build(level));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [right, setRight] = useState(0);
   const [done, setDone] = useState(false);
+  // Another level picked (top bar): that level's questions, from the start.
+  // A finished quiz stays finished (the block is ticked).
+  const [shownLevel, setShownLevel] = useState(level);
+  if (shownLevel !== level) {
+    setShownLevel(level);
+    if (!done) {
+      setQs(build(level));
+      setI(0);
+      setPicked(null);
+      setRight(0);
+    }
+  }
   const q = qs[i];
 
   if (!qs.length) return null;

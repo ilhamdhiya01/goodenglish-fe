@@ -2,10 +2,12 @@
 
 import classNames from "classnames";
 import React, { useMemo, useState } from "react";
+import { LuChevronDown } from "react-icons/lu";
 
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import Correction from "@/components/shared/patterns/correction";
 import ListItem from "@/components/shared/patterns/list-item";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
@@ -14,7 +16,9 @@ import PageHeading from "@/components/ui/page-heading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
+import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
+import Tabs from "@/components/ui/tabs";
 import { LEVELS, LV_SHORT } from "@/const/levels.constant";
 import {
   ERROR_GROUP_CATEGORY,
@@ -23,6 +27,7 @@ import {
 } from "@/const/mistake-categories.constant";
 import { VOCAB_ERRORS } from "@/lib/content";
 import { speak } from "@/lib/helpers/speech.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { ErrorGroup } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { useLevelStore } from "@/stores/useLevelStore";
@@ -37,6 +42,11 @@ interface ErrQ {
   why: string;
   opts: [string, string];
 }
+
+const LEVEL_OPTIONS: [string, string][] = [
+  ["all", "Semua level"],
+  ...LEVELS.map((l) => [l[0], l[1]] as [string, string]),
+];
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -55,6 +65,15 @@ const ErrorsPage = React.memo(
     const level = useLevelStore((s) => s.level);
     const [lv, setLv] = useState<string>(level);
     const [mode, setModeState] = useState<Mode>(initialMode);
+    // Another level picked (top bar): follow it, as a fresh visit would. A
+    // running quiz goes back to Baca (its questions were the old level's),
+    // as picking a level here does; Punyaku is every level, it stays.
+    const [shownLevel, setShownLevel] = useState(level);
+    if (shownLevel !== level) {
+      setShownLevel(level);
+      setLv(level);
+      if (mode === "quiz") setModeState("read");
+    }
     const mineCount = useMistakeStore(
       (s) => s.items.filter((m) => m.status === "active").length,
     );
@@ -125,6 +144,156 @@ const ErrorsPage = React.memo(
 
     const catId = (cat: string) =>
       "kat-" + cat.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const pickLevel = (v: string) => {
+      setLv(v);
+      setMode("read");
+    };
+    const options = q?.opts.map((o, k) => (
+      <AnswerOption
+        key={o}
+        letter={"AB"[k]}
+        data-testid="error-option"
+        disabled={!!picked}
+        onClick={() => choose(o)}
+        state={
+          !picked
+            ? "idle"
+            : o === q.right
+              ? "correct"
+              : o === picked
+                ? "wrong"
+                : "dimmed"
+        }
+      >
+        {o}
+      </AnswerOption>
+    ));
+
+    // Phone (mock HP): the level is the page's title (a sheet), the three
+    // parts are tabs, Baca is rows and the quiz's button sits in the bar.
+    const phone = useMediaQuery("(width < 43.75rem)");
+    const [levelSheet, setLevelSheet] = useState(false);
+    if (phone)
+      return (
+        <section className="flex flex-col gap-3">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setLevelSheet(true)}
+            className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
+          >
+            <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
+              Kesalahan umum
+            </span>
+            <span className="text-[22px] leading-7 font-extrabold text-ink">
+              {LEVEL_OPTIONS.find(([id]) => id === lv)?.[1]}
+              <LuChevronDown
+                aria-hidden
+                size={20}
+                className="ml-1.5 inline align-[-2px] text-ink-2"
+              />
+            </span>
+          </button>
+          <Tabs
+            label="Bagian Kesalahan umum"
+            value={mode}
+            onChange={(m) => (m === "quiz" ? start() : setMode(m))}
+            items={[
+              { id: "read", label: "Baca" },
+              { id: "quiz", label: `Kuis · ${pool.length}` },
+              { id: "mine", label: `Punyaku · ${mineCount}`, guide: "punyaku" },
+            ]}
+          />
+
+          {mode === "mine" && <MyMistakes />}
+
+          {mode === "quiz" && q && (
+            <>
+              <div className="flex justify-between gap-2 text-[13px] font-bold text-ink-2">
+                <span>Mana yang benar?</span>
+                <span className="tabular-nums">
+                  benar {score.ok}/{score.n} · soal {(i % order.length) + 1}/
+                  {order.length}
+                </span>
+              </div>
+              <div className="flex flex-col gap-2.5">{options}</div>
+              {picked && (
+                <>
+                  <div
+                    role="status"
+                    className={classNames(
+                      "flex flex-col gap-0.5 rounded-lg px-3.5 py-3",
+                      picked === q.right ? "bg-ok-bg" : "bg-bad-bg",
+                    )}
+                  >
+                    <span
+                      className={classNames(
+                        "flex items-center justify-between gap-2 font-extrabold",
+                        picked === q.right ? "text-ok" : "text-bad",
+                      )}
+                    >
+                      {picked === q.right
+                        ? "✓ Benar."
+                        : "✕ Yang benar: " + q.right}
+                      {picked !== q.right && (
+                        <SpeakButton size={28} icon={13} text={q.right} />
+                      )}
+                    </span>
+                    {!!q.why && (
+                      <span className="text-sm leading-5 text-ink">
+                        {q.why}
+                      </span>
+                    )}
+                  </div>
+                  <ActionBar>
+                    <Button variant="green" size="lg" onClick={next}>
+                      Soal berikutnya →
+                    </Button>
+                  </ActionBar>
+                </>
+              )}
+            </>
+          )}
+
+          {mode === "read" &&
+            groups.map((g) => (
+              <div
+                key={g.cat}
+                id={catId(g.cat)}
+                className="flex scroll-mt-[calc(var(--shell-top,0px)+16px)] flex-col"
+              >
+                <SectionLabel>{g.cat}</SectionLabel>
+                {g.items.map(([wrong, right, why], k) => (
+                  <Correction
+                    key={k}
+                    wrong={wrong}
+                    right={right}
+                    speak={right.split(" / ")[0]}
+                    why={why || undefined}
+                    className="border-b-2 border-line py-3 flat:border-b"
+                  />
+                ))}
+              </div>
+            ))}
+
+          {levelSheet && (
+            <Sheet label="Level" onClose={() => setLevelSheet(false)}>
+              {LEVEL_OPTIONS.map(([id, name]) => (
+                <ListItem
+                  key={id}
+                  active={id === lv}
+                  onClick={() => {
+                    pickLevel(id);
+                    setLevelSheet(false);
+                  }}
+                >
+                  {name}
+                </ListItem>
+              ))}
+            </Sheet>
+          )}
+        </section>
+      );
 
     return (
       <section className="flex flex-col gap-5">
@@ -145,20 +314,12 @@ const ErrorsPage = React.memo(
               mode === "mine" && "invisible",
             )}
           >
-            <Select
-              value={lv}
-              onChange={(e) => {
-                setLv(e.target.value);
-                setMode("read");
-              }}
-            >
-              {[["all", "Semua level"] as [string, string]]
-                .concat(LEVELS.map((l) => [l[0], l[1]] as [string, string]))
-                .map(([lvId, name]) => (
-                  <option key={lvId} value={lvId}>
-                    {name}
-                  </option>
-                ))}
+            <Select value={lv} onChange={(e) => pickLevel(e.target.value)}>
+              {LEVEL_OPTIONS.map(([lvId, name]) => (
+                <option key={lvId} value={lvId}>
+                  {name}
+                </option>
+              ))}
             </Select>
           </FieldLabel>
           <div className="flex flex-wrap gap-2">
@@ -192,28 +353,7 @@ const ErrorsPage = React.memo(
             <span className="text-[15px] font-medium text-ink-2">
               Mana yang benar? Ucapkan dulu dalam hati, lalu pilih.
             </span>
-            <div className="grid gap-2.5 md:grid-cols-2">
-              {q.opts.map((o, k) => (
-                <AnswerOption
-                  key={o}
-                  letter={"AB"[k]}
-                  data-testid="error-option"
-                  disabled={!!picked}
-                  onClick={() => choose(o)}
-                  state={
-                    !picked
-                      ? "idle"
-                      : o === q.right
-                        ? "correct"
-                        : o === picked
-                          ? "wrong"
-                          : "dimmed"
-                  }
-                >
-                  {o}
-                </AnswerOption>
-              ))}
-            </div>
+            <div className="grid gap-2.5 md:grid-cols-2">{options}</div>
             {picked && (
               <div className="flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-3.5">
                 <span

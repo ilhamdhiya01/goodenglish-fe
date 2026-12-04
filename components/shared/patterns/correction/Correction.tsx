@@ -25,7 +25,7 @@ const Correction = ({
   why,
   className,
 }: CorrectionProps) => (
-  <div className={classNames("flex flex-col gap-1", className)}>
+  <div className={classNames("flex flex-col gap-1 max-md:gap-0.5", className)}>
     {wrong != null && (
       <div className="flex items-baseline gap-2 text-[15px] leading-[22px]">
         <span
@@ -51,7 +51,14 @@ const Correction = ({
         <span className="sr-only">Benar: </span>
         {right}
       </span>
-      {speak && <SpeakButton text={speak} size={30} icon={14} />}
+      {speak && (
+        <SpeakButton
+          text={speak}
+          size={30}
+          icon={14}
+          className="max-md:size-11!"
+        />
+      )}
     </div>
     {why != null && (
       <span className="pl-6 text-[14px] leading-[19px] font-medium text-ink-2 max-md:pl-0 max-md:text-[13px] max-md:leading-[18px] max-md:font-normal">

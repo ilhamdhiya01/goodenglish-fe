@@ -147,6 +147,48 @@ export const roleplaySettings = async (
   await page.keyboard.press("Escape");
 };
 
+/** Kesalahan umum's parts (Baca, Kuis, Punyaku): tabs on a phone. */
+export const errorsPart = (page: Page, name: RegExp): Locator =>
+  page.getByRole(isPhone(page) ? "tab" : "button", { name });
+
+/** Kesalahan umum's level: a select wider, the title's sheet on a phone. */
+export const pickErrorsLevel = async (page: Page, name: string) => {
+  if (!isPhone(page)) {
+    const value = name === "Semua level" ? "all" : undefined;
+    await page
+      .getByRole("combobox", { name: "Level", exact: true })
+      .selectOption(value ?? { label: name });
+    return;
+  }
+  await page.getByRole("button", { name: /^Kesalahan umum/ }).click();
+  await page
+    .getByRole("dialog", { name: "Level" })
+    .getByRole("button", { name })
+    .click();
+};
+
+/** Punyaku's filters: in the page wider, in the "Filter" sheet on a phone
+ * (closed again after `set`). Status by its wide-screen label. */
+export const mistakeFilters = async (
+  page: Page,
+  set: (f: {
+    scope: Page | Locator;
+    status: (label: "Aktif" | "Diarsipkan") => Promise<unknown>;
+  }) => Promise<unknown>,
+) => {
+  const phone = isPhone(page);
+  if (phone) await page.getByRole("button", { name: "Filter" }).click();
+  const scope = phone ? page.getByRole("dialog", { name: "Filter" }) : page;
+  await set({
+    scope,
+    status: (label) =>
+      phone
+        ? scope.getByRole("button", { name: label }).click()
+        : scope.getByLabel("Status").selectOption({ label }),
+  });
+  if (phone) await page.keyboard.press("Escape");
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 

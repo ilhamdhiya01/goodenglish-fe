@@ -2,6 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import {
+  errorsPart,
+  mistakeFilters,
   openAiPanel,
   openApp,
   startPractice,
@@ -291,9 +293,7 @@ test.describe("Punyaku", () => {
       api,
     }) => {
       await openApp(page, "/errors?bagian=punyaku");
-      await expect(
-        page.getByText("1 kesalahan", { exact: true }),
-      ).toBeVisible();
+      await expect(page.getByText(/^1 kesalahan( · \w+)?$/)).toBeVisible();
 
       // A wrong sentence typed in the chat is corrected but never recorded.
       const panel = await openAiPanel(page);
@@ -305,13 +305,11 @@ test.describe("Punyaku", () => {
       // The hidden check never shows in the chat.
       await expect(panel.getByText(/is_correct|<<<CEK/)).toHaveCount(0);
       await page.keyboard.press("Escape");
-      await expect(
-        page.getByText("1 kesalahan", { exact: true }),
-      ).toBeVisible();
+      await expect(page.getByText(/^1 kesalahan( · \w+)?$/)).toBeVisible();
       expect(doc(api)).toBeUndefined();
 
       // Kuis Kesalahan umum: answer until one is wrong.
-      await page.getByRole("button", { name: /^Kuis/ }).click();
+      await errorsPart(page, /^Kuis/).click();
       for (let k = 0; k < 12; k++) {
         await page.getByTestId("error-option").first().click();
         if (await page.getByText(/^✕ Yang benar:/).isVisible()) break;
@@ -321,28 +319,24 @@ test.describe("Punyaku", () => {
         .poll(() => doc(api)?.items.map((m) => m.source))
         .toContain("Kuis Kesalahan umum");
 
-      await page.getByRole("button", { name: /^Punyaku/ }).click();
+      await errorsPart(page, /^Punyaku/).click();
       await expect(page).toHaveURL(/bagian=punyaku/);
-      await expect(
-        page.getByText("2 kesalahan", { exact: true }),
-      ).toBeVisible();
+      await expect(page.getByText(/^2 kesalahan( · \w+)?$/)).toBeVisible();
       await expect(page.getByText("Kategori terbanyak")).toBeVisible();
       await axe(page, "punyaku");
 
-      await page.getByLabel("Sumber").selectOption("Tanya AI");
-      await expect(
-        page.getByText("1 kesalahan", { exact: true }),
-      ).toBeVisible();
+      await mistakeFilters(page, ({ scope }) =>
+        scope.getByLabel("Sumber").selectOption("Tanya AI"),
+      );
+      await expect(page.getByText(/^1 kesalahan( · \w+)?$/)).toBeVisible();
       await page.getByRole("button", { name: "Arsipkan" }).click();
-      await expect(
-        page.getByText("0 kesalahan", { exact: true }),
-      ).toBeVisible();
+      await expect(page.getByText(/^0 kesalahan( · \w+)?$/)).toBeVisible();
       await expect
         .poll(
           () => doc(api)?.items.find((m) => m.source === "Tanya AI")?.status,
         )
         .toBe("archived");
-      await page.getByLabel("Status").selectOption("archived");
+      await mistakeFilters(page, ({ status }) => status("Diarsipkan"));
       await expect(page.getByText("She goes home.")).toBeVisible();
 
       // Same sheet as Ulang; the full Cheat sheet is one more tap.
