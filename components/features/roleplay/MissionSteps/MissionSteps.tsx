@@ -19,22 +19,24 @@ const MissionSteps = ({ steps, done, className }: MissionStepsProps) => (
     {steps.map((s, i) => {
       const ok = done.includes(i);
       return (
-        <li key={i} className="flex items-start gap-2.5">
+        <li key={i} className="flex items-start gap-2.5 max-md:items-center">
           <span
             aria-hidden
             className={classNames(
-              "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold",
+              "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold max-md:font-extrabold flat:border",
               ok
                 ? "border-ok-line bg-ok-bg text-ok"
-                : "border-control bg-surface text-ink-3",
+                : "border-control bg-surface text-ink-3 max-md:text-ink flat:border-line",
             )}
           >
             {ok ? "✓" : i + 1}
           </span>
           <span
             className={classNames(
-              "pt-0.5 text-[14px] leading-5",
-              ok ? "font-semibold text-ink" : "font-medium text-ink-2",
+              "pt-0.5 text-[14px] leading-5 max-md:pt-0",
+              ok
+                ? "font-semibold text-ink"
+                : "font-medium text-ink-2 max-md:font-normal max-md:text-ink",
             )}
           >
             {s.id}

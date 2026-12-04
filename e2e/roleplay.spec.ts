@@ -1,13 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { openApp, roleplaySettings } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { roleplaySession, spoken } from "./support/mock-api";
 
 // "Main peran": voice roleplay with the AI inside Skenario. Headless Chromium
 // can't hear, so the microphone is either removed (Firefox-like: type mode)
 // or replaced by a fake recogniser that "hears" a fixed sentence.
+
+const isPhone = (page: Page) => page.viewportSize()!.width < 700;
 
 const beginner = { session: roleplaySession, progress: { level: "beginner" } };
 
@@ -52,13 +54,17 @@ test.describe("dengan izin Main peran", () => {
     await expect(
       page.getByRole("list", { name: "Langkah misi" }),
     ).toBeVisible();
-    await expect(
-      page.getByText(/^Sisa 3 dari 3 sesi hari ini\./),
-    ).toBeVisible();
-    // Pemula: the AI's words are shown by default.
-    await expect(
-      page.getByRole("button", { name: "Tampilkan teks ucapan AI" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText(/^Sisa 3 dari 3 sesi hari ini/)).toBeVisible();
+    // Pemula: the AI's words are shown by default (phone: a switch).
+    await roleplaySettings(page, (s) =>
+      isPhone(page)
+        ? expect(
+            s.getByRole("switch", { name: "Tampilkan teks ucapan AI" }),
+          ).toHaveAttribute("aria-checked", "true")
+        : expect(
+            s.getByRole("button", { name: "Tampilkan teks ucapan AI" }),
+          ).toHaveAttribute("aria-pressed", "true"),
+    );
   });
 
   test("latihan pendek dari Rencana: 6 giliran, dilaporkan saat selesai", async ({
@@ -67,9 +73,11 @@ test.describe("dengan izin Main peran", () => {
   }) => {
     await withoutMic(page);
     await openApp(page, "/scenario/roleplay/order?mode=pendek");
-    await expect(
-      page.getByRole("button", { name: "Latihan pendek · 6 giliran" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await roleplaySettings(page, (s) =>
+      expect(
+        s.getByRole("button", { name: /pendek · 6 giliran$/i }),
+      ).toHaveAttribute("aria-pressed", "true"),
+    );
     await page.getByRole("button", { name: "Mulai main peran" }).click();
     await expect
       .poll(
@@ -83,7 +91,10 @@ test.describe("dengan izin Main peran", () => {
     await answerBox(page).fill("I want two latte");
     await page.getByRole("button", { name: "Kirim" }).click();
     await expect(
-      page.getByText("Giliran 1/6").filter({ visible: true }).first(),
+      page
+        .getByText(/^Giliran 1 ?\/ ?6$/)
+        .filter({ visible: true })
+        .first(),
     ).toBeVisible();
     await answerBox(page).fill("How much is it?");
     await answerBox(page).press("Enter");
@@ -101,9 +112,11 @@ test.describe("dengan izin Main peran", () => {
   }) => {
     await withoutMic(page);
     await openApp(page, "/scenario/roleplay/order");
-    await expect(
-      page.getByText(/Browser ini belum bisa merekam suara/).first(),
-    ).toBeVisible();
+    await roleplaySettings(page, (s) =>
+      expect(
+        s.getByText(/Browser ini belum bisa merekam suara/).first(),
+      ).toBeVisible(),
+    );
     await page.getByRole("button", { name: "Mulai main peran" }).click();
 
     await expect(page.getByText("Hi! What can I get for you?")).toBeVisible();
@@ -118,9 +131,12 @@ test.describe("dengan izin Main peran", () => {
     await page.getByRole("button", { name: "Kirim" }).click();
     await expect(page.getByText("Sure. Anything else?")).toBeVisible();
     await expect(page.getByText("(selesai)")).toHaveCount(1);
-    // Shown in the composer on phones and in the side panel on desktop.
+    // Shown in the header on phones and in the side panel on desktop.
     await expect(
-      page.getByText("Giliran 1/12").filter({ visible: true }).first(),
+      page
+        .getByText(/^Giliran 1 ?\/ ?12$/)
+        .filter({ visible: true })
+        .first(),
     ).toBeVisible();
 
     // "Bantu aku": a suggestion fills the answer box.
@@ -132,8 +148,9 @@ test.describe("dengan izin Main peran", () => {
 
     // The mission is complete: straight to the summary.
     await expect(page.getByText("✓ Misi tercapai")).toBeVisible();
+    // Phone: also the start of "Lebih natural" (the sentence it improves).
     await expect(
-      page.getByText("I want two lattes", { exact: true }),
+      page.getByText("I want two lattes", { exact: true }).first(),
     ).toBeVisible();
     await expect(page.getByText("Lebih natural")).toBeVisible();
     await expect(page.getByText(/\d+ giliran bicara/)).toBeVisible();
@@ -165,7 +182,11 @@ test.describe("dengan izin Main peran", () => {
       level: "beginner",
     });
 
-    await page.getByRole("button", { name: "Riwayat main peran" }).click();
+    // Phone: a link under the bar's buttons.
+    await page
+      .getByRole("button", { name: "Riwayat main peran" })
+      .or(page.getByRole("link", { name: "Riwayat main peran" }))
+      .click();
     await expect(page).toHaveURL(/\/scenario\/history/);
     await expect(page.getByText("Memesan di kafe")).toBeVisible();
   });

@@ -135,6 +135,18 @@ export const answerReadingQuiz = async (
   await page.getByRole("button", { name: "Periksa jawaban" }).click();
 };
 
+/** Main peran's setup options: in the page wider, behind "Pengaturan" (a
+ * sheet) on a phone. Runs `check` with them in view, then closes it. */
+export const roleplaySettings = async (
+  page: Page,
+  check: (scope: Page | Locator) => Promise<void>,
+) => {
+  if (!isPhone(page)) return check(page);
+  await page.getByRole("button", { name: /^Pengaturan/ }).click();
+  await check(page.getByRole("dialog", { name: "Pengaturan" }));
+  await page.keyboard.press("Escape");
+};
+
 export const importInput = (page: Page): Locator =>
   page.locator('input[type="file"][accept*="json"]');
 

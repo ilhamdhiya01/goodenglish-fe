@@ -5,14 +5,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import FocusHeader from "@/components/ui/focus-header";
 import Lead from "@/components/ui/lead";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
+import TextButton from "@/components/ui/text-button";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
 import { useRoleplaySession } from "@/lib/hooks/roleplay/useRoleplaySession";
 import { useRoleplayUsage } from "@/lib/hooks/roleplay/useRoleplayUsage";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useOnline } from "@/lib/hooks/useOnline";
 import { useRecorderSupported } from "@/lib/hooks/useVoiceRecorder";
 import type { RoleplayMode } from "@/lib/types/roleplay.types";
@@ -20,6 +24,7 @@ import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
+import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useTtsStore } from "@/stores/useTtsStore";
 
@@ -80,6 +85,22 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
 
   // Leaving mid-conversation loses it: ask first.
   const unsaved = rp.phase === "talking" && rp.userTurns > 0;
+  const phone = useMediaQuery("(width < 43.75rem)");
+  const toScenario = () => router.push(ROUTES.SCENARIO);
+  // Phone back during the talk: same question as leaving the page.
+  const leaveTalk = async () => {
+    if (
+      unsaved &&
+      !(await confirmDialog({
+        title: "Keluar dari main peran?",
+        message: "Percakapan ini belum dirangkum dan tidak disimpan.",
+        confirmLabel: "Keluar",
+        tone: "danger",
+      }))
+    )
+      return;
+    toScenario();
+  };
   useEffect(() => {
     if (!unsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -113,8 +134,36 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
   }
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex max-w-[760px] flex-col gap-1.5">
+    <section className="flex flex-col gap-5 max-md:gap-3.5">
+      {/* Phone (mock HP): each phase is a screen with its own header. */}
+      {rp.phase === "talking" ? (
+        <FocusHeader
+          title={scenario.title}
+          onBack={() => void leaveTalk()}
+          right={
+            <>
+              <span className="shrink-0 text-[13px] font-bold text-ink-2 tabular-nums">
+                Giliran {rp.userTurns} / {rp.maxTurns}
+              </span>
+              <TextButton
+                disabled={rp.pending !== null}
+                onClick={() => void rp.end()}
+                className="ml-1.5 min-h-11 shrink-0"
+              >
+                {rp.pending === "finish" ? "Merangkum…" : "Selesai"}
+              </TextButton>
+            </>
+          }
+          className="max-md:mb-1"
+        />
+      ) : (
+        <FocusHeader
+          title={`${rp.phase === "summary" ? "Rangkuman" : "Main peran"} · ${scenario.title}`}
+          onBack={toScenario}
+          className="max-md:mb-1"
+        />
+      )}
+      <div className="flex max-w-[760px] flex-col gap-1.5 max-md:hidden">
         {rp.phase === "setup" && <BackLink />}
         <SectionLabel tone="green">Main peran · {scenario.where}</SectionLabel>
         <PageHeading>{scenario.title}</PageHeading>
@@ -178,17 +227,43 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
           steps={scenario.roleplay.steps}
           transcript={rp.transcript}
           actions={
-            <>
-              <Button variant="green" onClick={rp.reset}>
-                Ulangi skenario ini
-              </Button>
-              <Button onClick={() => router.push(ROUTES.SCENARIO)}>
-                Coba skenario lain
-              </Button>
-              <Button onClick={() => router.push(ROUTES.ROLEPLAY_HISTORY)}>
-                Riwayat main peran
-              </Button>
-            </>
+            phone ? (
+              <ActionBar>
+                <div className="flex gap-2">
+                  <Button
+                    size="lg"
+                    className="flex-1 px-2 text-[15px]"
+                    onClick={toScenario}
+                  >
+                    Coba skenario lain
+                  </Button>
+                  <Button
+                    variant="green"
+                    size="lg"
+                    className="flex-1 px-2 text-[15px]"
+                    onClick={rp.reset}
+                  >
+                    Ulangi skenario ini
+                  </Button>
+                </div>
+                <Link
+                  href={ROUTES.ROLEPLAY_HISTORY}
+                  className="flex min-h-9 items-center self-center text-sm font-bold text-ink underline focus-ring"
+                >
+                  Riwayat main peran
+                </Link>
+              </ActionBar>
+            ) : (
+              <>
+                <Button variant="green" onClick={rp.reset}>
+                  Ulangi skenario ini
+                </Button>
+                <Button onClick={toScenario}>Coba skenario lain</Button>
+                <Button onClick={() => router.push(ROUTES.ROLEPLAY_HISTORY)}>
+                  Riwayat main peran
+                </Button>
+              </>
+            )
           }
         />
       )}

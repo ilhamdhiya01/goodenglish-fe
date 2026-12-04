@@ -1,6 +1,11 @@
 import type { Page } from "@playwright/test";
 
-import { acceptConfirm, markKnown, openApp } from "./support/app";
+import {
+  acceptConfirm,
+  markKnown,
+  openApp,
+  roleplaySettings,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { ALL_MENUS, checkpointLulus, fullSession } from "./support/mock-api";
 
@@ -59,8 +64,12 @@ test.describe("tautan langkah dalam aplikasi", () => {
     await at(page, WEDNESDAY);
     await openStep(page, "Masuk");
     await expect(page).toHaveURL(/\/scenario\?s=smalltalk/);
-    // The scenario picker (the page's only select).
-    await expect(page.locator("main select")).toHaveValue("smalltalk");
+    // The scenario picker (the page's only select); phone: its title.
+    if ((page.viewportSize()?.width ?? 1280) < 700)
+      await expect(
+        page.getByRole("button", { name: /Small talk sebelum meeting/ }),
+      ).toBeVisible();
+    else await expect(page.locator("main select")).toHaveValue("smalltalk");
   });
 });
 
@@ -161,9 +170,11 @@ test.describe("hari kerja", () => {
     await at(page, THURSDAY);
     await openStep(page, "Pakai");
     await expect(page).toHaveURL(/\/scenario\/roleplay\/.+\?mode=pendek/);
-    await expect(
-      page.getByRole("button", { name: "Latihan pendek · 6 giliran" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await roleplaySettings(page, (s) =>
+      expect(
+        s.getByRole("button", { name: /pendek · 6 giliran$/i }),
+      ).toHaveAttribute("aria-pressed", "true"),
+    );
   });
 
   test("Mulai ulang minggu ini: tanpa menghapus streak dan riwayat", async ({

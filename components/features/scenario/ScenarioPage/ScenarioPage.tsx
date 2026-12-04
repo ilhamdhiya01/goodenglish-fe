@@ -3,10 +3,12 @@
 import classNames from "classnames";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
+import { LuChevronDown, LuPlay } from "react-icons/lu";
 
 import { Roleplay } from "@/components/features/roleplay";
 import ListItem from "@/components/shared/patterns/list-item";
 import WordTile from "@/components/shared/patterns/word-tile";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
@@ -15,11 +17,13 @@ import PageHeading from "@/components/ui/page-heading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
+import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
 import { speak, speakAll } from "@/lib/helpers/speech.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type { Scenario } from "@/lib/types/scenario.types";
 import { ROUTES } from "@/routes";
@@ -32,6 +36,9 @@ const SC = VOCAB_SCEN as Scenario[];
 // person (Small talk sebelum meeting: A, You).
 const learnerRole = (lines: Scenario["lines"]) =>
   lines.some((l) => l[0] === "You") ? "You" : "A";
+// Phone (mock HP): key phrases as round chips; the practice toggles as big.
+const CHIP = "min-h-10 rounded-full text-sm";
+const PILL = "max-md:min-h-10 max-md:px-3.5 max-md:text-sm max-md:font-bold";
 
 // Halaman Skenario: daftar skenario per level, dialog 8–12 baris sebagai
 // gelembung (lawan bicara kiri, "You" kanan), frasa kunci, variasi jawaban.
@@ -56,6 +63,14 @@ const ScenarioPage = React.memo(() => {
   const [showId, setShowId] = useState(true);
   const [showEn, setShowEn] = useState(true);
   const [revealed, setRevealed] = useState<Record<number, 1>>({});
+  // Another level picked (top bar): open that level's first scenario, as a
+  // fresh visit would. Reset during render, so no frame shows the old one.
+  const [shownLevel, setShownLevel] = useState(level);
+  if (shownLevel !== level) {
+    setShownLevel(level);
+    setId((SC.find((x) => x.level === level) || SC[0])?.id ?? id);
+    setRevealed({});
+  }
 
   const cur = SC.find((x) => x.id === id) ||
     SC[0] || { id: "", level: "", title: "", where: "", lines: [] };
@@ -75,6 +90,259 @@ const ScenarioPage = React.memo(() => {
     setId(sid);
     setRevealed({});
   };
+  const phone = useMediaQuery("(width < 43.75rem)");
+  const [picking, setPicking] = useState(false);
+
+  const playAll = () =>
+    void speakAll(cur.lines.map((l) => l[1])).then((sampaiHabis) => {
+      if (sampaiHabis)
+        laporAktivitas("dialog_diputar", { data: { scenarioId: cur.id } });
+    });
+  const reveal = (i: number) => {
+    setRevealed((r) => ({ ...r, [i]: 1 }));
+    // Rencana: a line answered in "jawab sendiri".
+    if (solo && !revealed[i])
+      laporAktivitas("dialog_dijawab", {
+        data: { scenarioId: cur.id, baris: i },
+      });
+  };
+
+  const toggles = (
+    <div data-guide="cara-berlatih" className="flex flex-wrap gap-2">
+      <Pill
+        size="sm"
+        check
+        on={showId}
+        className={PILL}
+        onClick={() => setShowId(!showId)}
+      >
+        Terjemahan
+      </Pill>
+      <Pill
+        size="sm"
+        check
+        on={!showEn && !solo}
+        className={PILL}
+        onClick={() => {
+          setShowEn(!showEn);
+          setRevealed({});
+          setSolo(false);
+        }}
+      >
+        Sembunyikan baris &quot;You&quot;
+      </Pill>
+      <Pill
+        size="sm"
+        check
+        on={solo}
+        className={PILL}
+        title="Baris lawan bicara diputar, kamu jawab sendiri, lalu buka"
+        onClick={() => {
+          setSolo(!solo);
+          setShowEn(solo);
+          setRevealed({});
+        }}
+      >
+        Jawab sendiri
+      </Pill>
+    </div>
+  );
+
+  // A hidden line of the learner's: hear the other person, then open it.
+  const hiddenLine = (i: number) => {
+    const prev = i > 0 ? cur.lines[i - 1] : null;
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        {solo && prev && !isYou(prev[0]) && (
+          <button
+            type="button"
+            onClick={() => speak(prev[1])}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-transparent px-1 text-[14px] font-semibold text-ink focus-ring"
+          >
+            <SpeakButton nested size={28} icon={13} text={prev[1]} />
+            dengar lawan bicara
+          </button>
+        )}
+        <TextButton onClick={() => reveal(i)}>
+          {solo
+            ? "Jawab dengan suaramu, lalu buka"
+            : "Coba ucapkan dulu, lalu klik"}
+        </TextButton>
+      </div>
+    );
+  };
+
+  if (phone) {
+    const mine = byLevel[0];
+    const levelName =
+      (LEVELS.find((l) => l[0] === cur.level) || [])[1] || cur.level;
+    return (
+      <section className="flex flex-col gap-3">
+        {/* The scenario's title opens the list (mock HP). */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setPicking(true)}
+          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
+        >
+          <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
+            Skenario · {String(levelName)}
+            {mine && cur.level === mine.lv ? " · levelmu" : ""}
+          </span>
+          {/* The ▾ rides on the title's line (also when it wraps). */}
+          <span className="text-[22px] leading-7 font-extrabold text-ink">
+            {cur.title}
+            <LuChevronDown
+              aria-hidden
+              size={20}
+              className="ml-1.5 inline align-[-2px] text-ink-2"
+            />
+          </span>
+        </button>
+        <span className="text-sm leading-5 text-ink-2">{cur.where}</span>
+        {toggles}
+
+        <ol
+          aria-label="Dialog"
+          className="m-0 flex list-none flex-col gap-3 p-0"
+        >
+          {cur.lines.map((l, i) => {
+            const you = isYou(l[0]);
+            const hidden = (!showEn || solo) && you && !revealed[i];
+            return (
+              <li
+                key={i}
+                className={classNames(
+                  "flex max-w-[300px] flex-col gap-0.5",
+                  you ? "items-end self-end" : "items-start self-start",
+                )}
+              >
+                <span className="text-xs font-bold text-ink-2">
+                  {l[0]}
+                  {you ? " · giliranmu" : ""}
+                </span>
+                <div
+                  className={classNames(
+                    "flex items-center gap-1 rounded-[16px] py-2 pr-1.5 pl-3.5",
+                    you ? "bg-accent-tint" : "bg-sunken",
+                  )}
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    {hidden ? (
+                      hiddenLine(i)
+                    ) : (
+                      <span className="font-bold text-ink">{l[1]}</span>
+                    )}
+                    {showId && (!hidden || !solo) && (
+                      <span className="text-[13px] leading-[18px] text-ink-2">
+                        {l[2]}
+                      </span>
+                    )}
+                  </div>
+                  <SpeakButton text={l[1]} size={44} />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        {key && (
+          <>
+            <div className="flex flex-col gap-2">
+              <SectionLabel>
+                Frasa kunci · pakai ulang di situasi lain
+              </SectionLabel>
+              <div className="flex flex-wrap gap-2">
+                {key.phrases.map(([en]) => (
+                  <WordTile
+                    key={en}
+                    title={`Dengarkan "${en}"`}
+                    className={CHIP}
+                    onClick={() => speak(en)}
+                  >
+                    {en}
+                  </WordTile>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col">
+              <SectionLabel>Variasi · Dia / Kamu</SectionLabel>
+              {key.variants.flatMap(([they, you], i) =>
+                [
+                  ["Dia", they],
+                  ["Kamu", you],
+                ].map(([who, text]) => (
+                  <button
+                    key={`${i}-${who}`}
+                    type="button"
+                    onClick={() => speak(text)}
+                    className="flex w-full cursor-pointer justify-between gap-2 border-b-2 border-line py-2.5 text-left focus-ring flat:border-b"
+                  >
+                    <span className="font-extrabold text-ink">{who}</span>
+                    <span className="text-right font-bold text-accent-edge">
+                      {text}
+                    </span>
+                  </button>
+                )),
+              )}
+            </div>
+          </>
+        )}
+
+        {canRoleplay && <Roleplay.RoleplayRecent />}
+
+        <ActionBar>
+          <div className="flex gap-2">
+            <Button
+              variant={canRoleplay && cur.roleplay ? "outline" : "green"}
+              size="lg"
+              className="flex-1"
+              onClick={playAll}
+            >
+              <LuPlay aria-hidden size={18} />
+              Putar semua
+            </Button>
+            {canRoleplay && cur.roleplay && (
+              <Button
+                variant="green"
+                size="lg"
+                className="flex-1"
+                data-guide="main-peran"
+                onClick={() => router.push(ROUTES.roleplay(cur.id))}
+              >
+                Main peran
+              </Button>
+            )}
+          </div>
+        </ActionBar>
+
+        {picking && (
+          <Sheet label="Pilih skenario" onClose={() => setPicking(false)}>
+            {byLevel.map((g, gi) => (
+              <div key={g.lv} className="flex flex-col">
+                <SectionLabel className="pt-2">
+                  {String(g.name)}
+                  {gi === 0 ? " · levelmu" : ""}
+                </SectionLabel>
+                {g.items.map((x) => (
+                  <ListItem
+                    key={x.id}
+                    active={x.id === cur.id}
+                    onClick={() => {
+                      pick(x.id);
+                      setPicking(false);
+                    }}
+                  >
+                    {x.title}
+                  </ListItem>
+                ))}
+              </div>
+            ))}
+          </Sheet>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section className="flex flex-col gap-5">
@@ -145,16 +413,7 @@ const ScenarioPage = React.memo(() => {
                 <Button
                   variant={canRoleplay ? "outline" : "green"}
                   size="sm"
-                  onClick={() =>
-                    void speakAll(cur.lines.map((l) => l[1])).then(
-                      (sampaiHabis) => {
-                        if (sampaiHabis)
-                          laporAktivitas("dialog_diputar", {
-                            data: { scenarioId: cur.id },
-                          });
-                      },
-                    )
-                  }
+                  onClick={playAll}
                 >
                   Putar semua
                 </Button>
@@ -170,41 +429,7 @@ const ScenarioPage = React.memo(() => {
                 )}
               </div>
             </div>
-            <div data-guide="cara-berlatih" className="flex flex-wrap gap-2">
-              <Pill
-                size="sm"
-                check
-                on={showId}
-                onClick={() => setShowId(!showId)}
-              >
-                Terjemahan
-              </Pill>
-              <Pill
-                size="sm"
-                check
-                on={!showEn && !solo}
-                onClick={() => {
-                  setShowEn(!showEn);
-                  setRevealed({});
-                  setSolo(false);
-                }}
-              >
-                Sembunyikan baris &quot;You&quot;
-              </Pill>
-              <Pill
-                size="sm"
-                check
-                on={solo}
-                title="Baris lawan bicara diputar, kamu jawab sendiri, lalu buka"
-                onClick={() => {
-                  setSolo(!solo);
-                  setShowEn(solo);
-                  setRevealed({});
-                }}
-              >
-                Jawab sendiri
-              </Pill>
-            </div>
+            {toggles}
           </Card>
 
           <ol
@@ -214,7 +439,6 @@ const ScenarioPage = React.memo(() => {
             {cur.lines.map((l, i) => {
               const you = isYou(l[0]);
               const hidden = (!showEn || solo) && you && !revealed[i];
-              const prev = i > 0 ? cur.lines[i - 1] : null;
               return (
                 <li
                   key={i}
@@ -243,39 +467,7 @@ const ScenarioPage = React.memo(() => {
                           {l[1]}
                         </span>
                       )}
-                      {hidden && (
-                        <div className="flex flex-wrap items-center gap-3">
-                          {solo && prev && !isYou(prev[0]) && (
-                            <button
-                              type="button"
-                              onClick={() => speak(prev[1])}
-                              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-transparent px-1 text-[14px] font-semibold text-ink focus-ring"
-                            >
-                              <SpeakButton
-                                nested
-                                size={28}
-                                icon={13}
-                                text={prev[1]}
-                              />
-                              dengar lawan bicara
-                            </button>
-                          )}
-                          <TextButton
-                            onClick={() => {
-                              setRevealed((r) => ({ ...r, [i]: 1 }));
-                              // Rencana: a line answered in "jawab sendiri".
-                              if (solo && !revealed[i])
-                                laporAktivitas("dialog_dijawab", {
-                                  data: { scenarioId: cur.id, baris: i },
-                                });
-                            }}
-                          >
-                            {solo
-                              ? "Jawab dengan suaramu, lalu buka"
-                              : "Coba ucapkan dulu, lalu klik"}
-                          </TextButton>
-                        </div>
-                      )}
+                      {hidden && hiddenLine(i)}
                       {showId && (!hidden || !solo) && (
                         <span className="text-[14px] leading-[19px] text-ink-2">
                           {l[2]}

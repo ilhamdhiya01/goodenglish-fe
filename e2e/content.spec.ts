@@ -14,14 +14,18 @@ test.describe("skenario", () => {
     page,
   }) => {
     await openApp(page, "/scenario");
-    const title = page.locator("span.text-xl").first();
+    // Phone (mock HP): the title is the button that opens the list.
+    const title = isPhone(page)
+      ? page.getByRole("button", { name: /^Skenario ·/ })
+      : page.locator("span.text-xl").first();
     const before = await title.textContent();
     if (isPhone(page)) {
-      const select = page.getByRole("combobox", { name: "Skenario" });
-      const values = await select
-        .locator("option")
-        .evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value));
-      await select.selectOption(values[1]);
+      await title.click();
+      await page
+        .getByRole("dialog", { name: "Pilih skenario" })
+        .locator("button:not([aria-current]):not([aria-label])")
+        .first()
+        .click();
     } else {
       await page
         .getByRole("navigation", { name: "Daftar skenario" })
@@ -43,6 +47,26 @@ test.describe("skenario", () => {
       .first()
       .click();
     await expect.poll(async () => (await spoken(page)).length).toBe(n + 1);
+  });
+
+  test("ganti level: skenario ikut berganti tanpa muat ulang", async ({
+    page,
+  }) => {
+    await openApp(page, "/scenario");
+    const title = isPhone(page)
+      ? page.getByRole("button", { name: /^Skenario ·/ })
+      : page.locator("span.text-xl").first();
+    await expect(title).toContainText("Daily standup");
+    await page.getByRole("button", { name: /pilih level$/ }).click();
+    await page
+      .getByRole("menuitemradio", { name: /Pemula/ })
+      .or(
+        page
+          .getByRole("dialog", { name: "Pilih level" })
+          .getByRole("button", { name: /Pemula/ }),
+      )
+      .click();
+    await expect(title).toContainText("Kenalan pertama kali");
   });
 
   test("sembunyikan baris You lalu buka satu", async ({ page }) => {
@@ -74,9 +98,12 @@ test.describe("skenario", () => {
     // Key-phrase tiles are titled 'Dengarkan "…"'.
     await page.locator('button[title^="Dengarkan \\""]').first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await page
-      .getByRole("table")
-      .getByRole("button", { name: "Dengarkan" })
+    // Phone: each variant is a row that speaks when tapped.
+    await (
+      isPhone(page)
+        ? page.getByRole("button", { name: /^Kamu / })
+        : page.getByRole("table").getByRole("button", { name: "Dengarkan" })
+    )
       .first()
       .click();
     await expect.poll(async () => (await spoken(page)).length).toBe(2);
