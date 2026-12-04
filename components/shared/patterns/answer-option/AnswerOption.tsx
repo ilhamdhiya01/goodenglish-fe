@@ -18,7 +18,7 @@ interface AnswerOptionProps extends Omit<
 }
 
 const TONE: Record<AnswerState, string> = {
-  idle: "border-control bg-surface text-ink [--edge:var(--color-control)] hover:bg-sunken",
+  idle: "border-control bg-surface text-ink [--edge:var(--color-control)] hover:bg-sunken flat:border-line",
   correct: "border-ok-line bg-ok-bg text-ink [--edge:var(--color-ok-line)]",
   wrong:
     "border-bad-line bg-bad-bg text-ink [--edge:var(--color-bad-line)] animate-[nudge_240ms_ease-in-out]",
@@ -45,7 +45,7 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
       ref={ref}
       type={type}
       className={classNames(
-        "flex w-full cursor-pointer flex-col gap-1.5 rounded-lg border-2 px-3.5 py-3 text-left text-[15px] leading-[22px] font-semibold edge focus-ring transition-colors disabled:cursor-default",
+        "group flex w-full cursor-pointer flex-col gap-1.5 rounded-lg border-2 px-3.5 py-3 text-left text-[15px] leading-[22px] font-semibold edge focus-ring transition-colors disabled:cursor-default max-md:min-h-14 max-md:justify-center max-md:py-2.5 max-md:font-bold flat:border",
         state === "idle" && "press",
         TONE[state],
         className,
@@ -55,7 +55,14 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
       <span className="flex w-full items-center gap-3">
         <span
           aria-hidden
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-xs font-bold text-ink-2"
+          className={classNames(
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-xs font-bold text-ink-2 max-md:rounded-full max-md:text-[13px] max-md:font-extrabold flat:border flat:text-ink",
+            // Phone, Terang: the letter takes the answer's color (a test's
+            // pick is aria-pressed).
+            state === "correct" && "flat:border-ok-line flat:text-ok",
+            state === "wrong" && "flat:border-bad-line flat:text-bad",
+            "flat:group-aria-pressed:border-accent-line flat:group-aria-pressed:text-accent-edge",
+          )}
         >
           {letter}
         </span>

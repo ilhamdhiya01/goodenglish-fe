@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Tes penempatan · sambutan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800">Mulai dari level yang pas</h1>
+<span style="font-size: 14px; line-height: 20px; color: #5d6b7a">Ikuti tes penempatan singkat: 10 soal per level (kosakata, grammar, dan menyimak), ± 3 menit per level. Siapkan suara (speaker atau earphone).</span>
+<div style="border-radius: 14px; background: #f5f7f9; padding: 12px 14px; font-size: 14px; line-height: 20px">Tes dimulai dari level paling dasar. Kalau jawabanmu ≥ 70% benar, kamu lanjut ke 10 soal level berikutnya; kalau tidak, tes selesai. Tes ini tidak menandai kata apa pun sebagai hafal.</div>
+<div style="flex: 1"></div><button type="button" style="height: 52px; border: 0; border-radius: 14px; background: #2f6fed; color: #ffffff; font-weight: 800; font-size: 16px; width: 100%">Mulai tes</button><button type="button" style="height: 48px; border: 1px solid #e3e8ee; border-radius: 14px; background: #ffffff; color: #2b3440; font-weight: 800">Pilih level sendiri</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -8,11 +8,13 @@ import Input from "@/components/ui/input";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
+import Sheet from "@/components/ui/sheet";
 import TextButton from "@/components/ui/text-button";
 import { TYPES } from "@/const/vocab-types.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { guessType } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { CustomWord, FormState, PlanRow } from "@/lib/types/vocab.types";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useProgressStore } from "@/stores/useProgressStore";
@@ -32,6 +34,7 @@ const WordForm = React.memo(
 
     const form = useVocabUiStore((s) => s.form) as FormState;
     const formErr = useVocabUiStore((s) => s.formErr);
+    const phone = useMediaQuery("(width < 43.75rem)");
     const ui = useVocabUiStore.getState;
 
     const setF = (patch: Partial<FormState>, clearErr = false) => {
@@ -108,17 +111,14 @@ const WordForm = React.memo(
 
     const fGuess = form.type || (form.en ? guessType(form.en) : "w");
 
-    return (
-      <div className="flex flex-col gap-3 rounded-xl border-2 border-accent-line bg-accent-wash px-4.5 py-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2.5">
-          <SectionLabel tone="green">
-            Kataku ·{" "}
-            {form.editKey
-              ? "Ubah kata"
-              : "Tambah kata ke minggu " + (form.week || week)}
-          </SectionLabel>
-          <TextButton onClick={() => ui().closeForm()}>Batal</TextButton>
-        </div>
+    const title =
+      "Kataku · " +
+      (form.editKey
+        ? "Ubah kata"
+        : "Tambah kata ke minggu " + (form.week || week));
+    // The same fields: in a sheet on phones (mock HP), in the page wider.
+    const body = (
+      <>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5">
           <FieldLabel label="Kata / frasa (Inggris) *">
             <Input
@@ -186,7 +186,11 @@ const WordForm = React.memo(
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="green" onClick={submit}>
+          <Button
+            variant="green"
+            onClick={submit}
+            className="max-md:min-h-13 max-md:w-full max-md:text-base max-md:font-extrabold"
+          >
             Simpan
           </Button>
           {formErr && (
@@ -198,6 +202,22 @@ const WordForm = React.memo(
             Tersimpan di akunmu; ikut Ekspor progres.
           </span>
         </div>
+      </>
+    );
+
+    if (phone)
+      return (
+        <Sheet label={title} onClose={() => ui().closeForm()}>
+          <div className="flex flex-col gap-3 pb-1">{body}</div>
+        </Sheet>
+      );
+    return (
+      <div className="flex flex-col gap-3 rounded-xl border-2 border-accent-line bg-accent-wash px-4.5 py-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2.5">
+          <SectionLabel tone="green">{title}</SectionLabel>
+          <TextButton onClick={() => ui().closeForm()}>Batal</TextButton>
+        </div>
+        {body}
       </div>
     );
   },

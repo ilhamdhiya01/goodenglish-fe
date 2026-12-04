@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 import { LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
@@ -27,8 +27,11 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
+import AturSheet from "../AturSheet";
 import CheckpointCard from "../CheckpointCard";
+import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
+import PlanToday from "../PlanToday";
 
 // A read-only count shaped like a Pill ("Hari ini 2/4", "Streak 5 hari").
 const Stat = ({ children }: { children: React.ReactNode }) => (
@@ -73,7 +76,8 @@ const goTo = (l: StatusLangkah, push: (href: string) => void) => {
 
 // Rencana: today's steps (from the activity log, never from opening a
 // page), the duration, streak, the weekly checkpoint (Saturday–Monday) and
-// the end-of-level exam as a recommendation.
+// the end-of-level exam as a recommendation. Phones get their own top part
+// (PlanToday, with the controls in AturSheet); the rest is shared.
 const PlanPage = React.memo(() => {
   const router = useRouter();
   const { data, level } = useShellData();
@@ -87,10 +91,48 @@ const PlanPage = React.memo(() => {
   const pakai = hari.langkah.find((l) => l.aksi === "pakai_kalimat");
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
+  const [atur, setAtur] = useState(false);
+
+  const restart = () =>
+    void confirmDialog({
+      title: "Mulai ulang minggu ini?",
+      message:
+        "Checkpoint minggu ini dihitung lagi dari hari ini. Streak dan riwayat tidak dihapus.",
+      confirmLabel: "Mulai ulang",
+    }).then((ok) => ok && setMinggu(kunci, { mulai: T, lulus: undefined }));
+  const skip = (l: StatusLangkah) =>
+    laporAktivitas("langkah_dilewati", { data: { langkah: l.id } });
 
   return (
     <section className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <PlanToday
+        label={[
+          NAMA_HARI[hari.hari],
+          `Minggu ${minggu.minggu}`,
+          ...(row?.[2] ? [row[2]] : []),
+        ].join(" · ")}
+        title={row?.[1] ?? `Minggu ${minggu.minggu}`}
+        hari={hari}
+        durasi={durasi}
+        streak={streak}
+        onOpen={(l) => goTo(l, router.push)}
+        onSkip={skip}
+        onAtur={() => setAtur(true)}
+        notice={<InstallNudge />}
+      />
+      {atur && (
+        <AturSheet
+          durasi={durasi}
+          onDurasi={setDurasi}
+          akhirPekan={hari.akhirPekan}
+          minggu={minggu.minggu}
+          plan={plan}
+          onMinggu={setWeek}
+          onRestart={restart}
+          onClose={() => setAtur(false)}
+        />
+      )}
+      <div className="flex flex-wrap items-start justify-between gap-3 max-md:hidden">
         <div className="flex max-w-[760px] min-w-0 flex-col gap-1.5">
           <SectionLabel>
             {NAMA_HARI[hari.hari]} · Minggu {minggu.minggu}
@@ -120,26 +162,14 @@ const PlanPage = React.memo(() => {
               </IconButton>
             )}
           >
-            <Menu.Item
-              onSelect={() =>
-                void confirmDialog({
-                  title: "Mulai ulang minggu ini?",
-                  message:
-                    "Checkpoint minggu ini dihitung lagi dari hari ini. Streak dan riwayat tidak dihapus.",
-                  confirmLabel: "Mulai ulang",
-                }).then(
-                  (ok) =>
-                    ok && setMinggu(kunci, { mulai: T, lulus: undefined }),
-                )
-              }
-            >
-              Mulai ulang minggu ini
-            </Menu.Item>
+            <Menu.Item onSelect={restart}>Mulai ulang minggu ini</Menu.Item>
           </Menu>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-end gap-4">
+      <InstallNudge className="max-w-[560px] max-md:hidden" />
+
+      <div className="flex flex-wrap items-end gap-4 max-md:hidden">
         <FieldLabel label="Pindah minggu" className="w-full max-w-[420px]">
           <Select
             value={minggu.minggu}
@@ -169,7 +199,10 @@ const PlanPage = React.memo(() => {
       </div>
 
       {!next ? (
-        <Card tone="greenBg" className="flex-row items-center gap-4">
+        <Card
+          tone="greenBg"
+          className="flex-row items-center gap-4 max-md:hidden"
+        >
           <Jalak mood="bangga" />
           <span className="text-[15px] leading-[22px] font-semibold text-ink">
             Selesai untuk hari ini. Sampai besok.
@@ -179,7 +212,7 @@ const PlanPage = React.memo(() => {
         <Button
           variant="green"
           size="lg"
-          className="self-start"
+          className="self-start max-md:hidden"
           onClick={() => goTo(next, router.push)}
         >
           Lanjut: {next.judul} →
@@ -191,7 +224,7 @@ const PlanPage = React.memo(() => {
           <ol
             data-guide="langkah-hari-ini"
             aria-label="Langkah hari ini"
-            className="m-0 flex list-none flex-col gap-3 p-0"
+            className="m-0 flex list-none flex-col gap-3 p-0 max-md:hidden"
           >
             {hari.langkah.map((l, i) => {
               const state = l.selesai ? "done" : l === next ? "now" : "next";
@@ -249,13 +282,7 @@ const PlanPage = React.memo(() => {
                           </Link>
                         )}
                         {l.bolehLewati && (
-                          <TextButton
-                            onClick={() =>
-                              laporAktivitas("langkah_dilewati", {
-                                data: { langkah: l.id },
-                              })
-                            }
-                          >
+                          <TextButton onClick={() => skip(l)}>
                             Semua kata minggu ini sudah ditandai · lewati
                           </TextButton>
                         )}
@@ -282,7 +309,7 @@ const PlanPage = React.memo(() => {
               onPindah={() => setWeek(minggu.minggu + 1)}
             />
           )}
-          <Tests.ExamCard />
+          <Tests.ExamCard section />
         </div>
       </div>
     </section>

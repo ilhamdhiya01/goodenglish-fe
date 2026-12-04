@@ -264,3 +264,9 @@ export const bankGen = (bank: BankItem[]): PracticeGen => {
     },
   };
 };
+
+/** A set counts as in progress once something in it was answered (opening
+ * a set by mistake leaves no trace). */
+export const practiceBegun = (
+  P?: { finished: boolean; i: number; picked: string | null } | null,
+): boolean => !!P && !P.finished && (P.i > 0 || P.picked !== null);

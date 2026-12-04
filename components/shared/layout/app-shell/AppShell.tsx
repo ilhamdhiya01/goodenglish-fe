@@ -11,6 +11,7 @@ import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
 import TtsBootstrap from "@/components/providers/TtsBootstrap";
 import ConnectionError from "@/components/shared/connection-error";
+import IosInstallSheet from "@/components/shared/install";
 import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { loadNotes } from "@/lib/content";
@@ -304,12 +305,14 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <GuideHost />
       <Sidebar className="hidden lg:flex" />
       <IconRail className="hidden md:flex lg:hidden" />
-      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only. */}
-      <div className="flex min-w-0 flex-col notebook-page">
+      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only.
+          Phone: at least the screen's height, so a short page's paper
+          doesn't stop halfway (wider, the grid row stretches it). */}
+      <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
         {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
         <div aria-hidden className="retro-stripe" />
         <TopBar actions={actions} hasAi={hasAi} />
-        <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
+        <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
           {/* One h1 per page for screen readers; the visible titles are h2.
               main is a size container: pages pick one or two columns from
               the room they get (less while Tanya AI sits beside them). */}
@@ -325,6 +328,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <ScrollTopButton />
       {extras}
       <Tests.TestHost />
+      <IosInstallSheet />
       {hasAi && <AiChat />}
     </div>
   );

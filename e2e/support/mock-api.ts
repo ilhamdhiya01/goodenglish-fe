@@ -37,13 +37,17 @@ export const limitedSession: SessionData = {
   expiresAt: null,
 };
 
+/** "Now" for the mock data; E2E_NOW (an ISO date) pins it for visual runs. */
+export const now = () =>
+  process.env.E2E_NOW ? Date.parse(process.env.E2E_NOW) : Date.now();
+
 /** Same epoch-day number the app uses (lib/helpers/storage.helper.ts). */
 // The app's learning day: the token's time zone (default Asia/Jakarta).
 export const today = () => {
   const [y, m, d] = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jakarta",
   })
-    .format(Date.now())
+    .format(now())
     .split("-")
     .map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
@@ -178,9 +182,9 @@ export const readingText = (id: string, week = 1, o: object = {}) => ({
   wordCount: 19,
   warnings: [],
   createdBy: "Admin",
-  publishedAt: new Date().toISOString(),
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
+  publishedAt: new Date(now()).toISOString(),
+  createdAt: new Date(now()).toISOString(),
+  updatedAt: new Date(now()).toISOString(),
   ...o,
 });
 
@@ -224,9 +228,9 @@ export const listenItem = (id: string, week = 1, o: object = {}) => ({
   ],
   wordCount: 70,
   createdBy: "Admin",
-  publishedAt: new Date().toISOString(),
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
+  publishedAt: new Date(now()).toISOString(),
+  createdAt: new Date(now()).toISOString(),
+  updatedAt: new Date(now()).toISOString(),
   ...o,
 });
 
@@ -250,9 +254,9 @@ const ADMIN_TOKENS = (["active", "revoked", "expired"] as const).map(
     activeDevices: i === 0 ? 1 : 0,
     status,
     expiresAt: null,
-    revokedAt: status === "revoked" ? new Date().toISOString() : null,
-    lastUsedAt: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
+    revokedAt: status === "revoked" ? new Date(now()).toISOString() : null,
+    lastUsedAt: new Date(now()).toISOString(),
+    createdAt: new Date(now()).toISOString(),
   }),
 );
 
@@ -333,7 +337,7 @@ const CONVERSATIONS = [
   {
     id: "c1",
     title: "run out of vs run out",
-    updatedAt: new Date().toISOString(),
+    updatedAt: new Date(now()).toISOString(),
     messageCount: 4,
   },
 ];
@@ -385,8 +389,8 @@ export const installMockApi = async (
       lemma: "go",
       meaningId: "pergi",
       pron: "went",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      createdAt: new Date(now()).toISOString(),
+      updatedAt: new Date(now()).toISOString(),
     },
   ];
 
@@ -852,7 +856,7 @@ export const installMockApi = async (
     }
     if (path === "/admin/learners/overview" && method === "GET") {
       const ago = (days: number) =>
-        new Date(Date.now() - days * 86400000).toISOString();
+        new Date(now() - days * 86400000).toISOString();
       const base = {
         status: "active",
         levels: ["pre"],
@@ -903,7 +907,7 @@ export const installMockApi = async (
         srsCount: 80,
         ownSentenceCount: 4,
         customWordCount: 1,
-        lastProgressAt: new Date().toISOString(),
+        lastProgressAt: new Date(now()).toISOString(),
         sessions: [],
         roleplayWeeks: [
           { weekStart: "2026-11-16", sessions: 2, minutes: 13 },

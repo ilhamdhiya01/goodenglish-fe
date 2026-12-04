@@ -68,15 +68,17 @@ describe("GrammarDetail", () => {
     expect(fold.getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByText("Langkah lanjut")).toBeNull();
     fireEvent.click(fold);
-    expect(screen.getByText("Langkah lanjut")).toBeTruthy();
+    // A step's number and title are written twice: the phone's fold row and
+    // the wider screens' card (CSS shows one).
+    expect(screen.getAllByText("Langkah lanjut").length).toBeGreaterThan(0);
     expect(screen.getByText("She was sick.")).toBeTruthy();
-    expect(screen.getByText("3")).toBeTruthy();
+    expect(screen.getAllByText("3").length).toBeGreaterThan(0);
   });
 
   it("opens the advanced part for Menengah and up", () => {
     useLevelStore.setState({ level: "inter" });
     render(<GrammarDetail d={d} />);
-    expect(screen.getByText("Langkah lanjut")).toBeTruthy();
+    expect(screen.getAllByText("Langkah lanjut").length).toBeGreaterThan(0);
   });
 
   it("folds the quick drill away", () => {

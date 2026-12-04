@@ -64,10 +64,7 @@
     "page-has-heading-one": 1
   },
   "mobile/admin-tokens": {},
-  "mobile/cheatsheet": {
-    "heading-order": 1,
-    "scrollable-region-focusable": 11
-  },
+  "mobile/cheatsheet": {},
   "mobile/dev-ui": {},
   "mobile/dev-ui-buta-warna": {},
   "mobile/errors": {},

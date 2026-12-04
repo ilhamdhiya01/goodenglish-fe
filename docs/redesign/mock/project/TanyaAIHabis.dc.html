@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Tanya AI · kuota habis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e3e8ee"><span style="flex: 1; font-weight: 800; font-size: 17px">Tanya AI</span><span style="font-size: 13px; font-weight: 700; color: #5d6b7a; flex: none">Sisa 0</span><button type="button" aria-label="Menu Tanya AI" style="width: 44px; height: 44px; border: 0; background: none; color: #5d6b7a; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5d6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="19" cy="12" r="1.4"></circle></svg></button><button type="button" aria-label="Tutup" style="width: 44px; height: 44px; border: 0; background: none; color: #5d6b7a; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5d6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button></div><div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="align-self: flex-end; max-width: 290px; border-radius: 16px; background: #e8f0ff; padding: 10px 14px; font-weight: 700">Kenapa pakai does?</div>
+<div style="max-width: 330px">Karena subjeknya he/she/it, kata bantunya does.</div>
+<div style="border-radius: 14px; background: #fdecea; padding: 10px 14px; display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 14px; line-height: 20px"><b style="color: #b3261e">Jawaban terputus.</b> AI sedang tidak bisa menjawab.</span><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: #2356bd">Coba lagi</a></div>
+</div><div style="position: absolute; left: 0; right: 0; bottom: 0px; padding: 12px 20px 16px; background: #ffffff; border-top: 1px solid #e3e8ee; display: flex; flex-direction: column; gap: 8px"><div style="border-radius: 14px; background: #f5f7f9; padding: 12px 14px; font-size: 14px; line-height: 20px"><b>Kuota hari ini habis.</b> Bisa bertanya lagi besok.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

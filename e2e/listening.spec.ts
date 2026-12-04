@@ -8,6 +8,10 @@ import { adminSession, listeningSession, spoken } from "./support/mock-api";
 // "Menyimak": dictation, listen & answer, minimal pairs, and the admin bank.
 // Headless runs make no sound; window.__spoken tells the test what was played.
 
+// Phone: the big round button and the one under it share the name.
+const putar = (page: Page) =>
+  page.getByRole("button", { name: "Putar", exact: true }).first();
+
 const lastSpoken = async (page: Page) => {
   const s = await spoken(page);
   return s[s.length - 1];
@@ -43,8 +47,10 @@ test.describe("pelajar", () => {
     const box = page.getByRole("textbox", { name: "Tulis yang kamu dengar" });
 
     for (let i = 0; i < 10; i++) {
-      await expect(page.getByText(`KALIMAT ${i + 1}/10`)).toBeVisible();
-      await page.getByRole("button", { name: "Putar", exact: true }).click();
+      await expect(
+        page.getByText(new RegExp(`kalimat ${i + 1} ?/ ?10$`, "i")),
+      ).toBeVisible();
+      await putar(page).click();
       const text = await lastSpoken(page);
       const words = text.split(" ");
       if (i < 2) {
@@ -81,7 +87,7 @@ test.describe("pelajar", () => {
     }
 
     await expect(page.getByText(/Hasil set · tahap 1/)).toBeVisible();
-    await expect(page.getByText(/Tahap 2 sekarang terbuka/)).toBeVisible();
+    await expect(page.getByText(/Tahap 2 (sekarang )?terbuka/)).toBeVisible();
     await expect(page.getByText(/9 dari 10 kalimat sempurna/)).toBeVisible();
 
     await expect
@@ -120,7 +126,7 @@ test.describe("pelajar", () => {
       await expect(
         page.getByText(/Hello, the train leaves at ten/),
       ).toHaveCount(0);
-      await page.getByRole("button", { name: "Putar", exact: true }).click();
+      await putar(page).click();
       expect(await spoken(page)).toEqual(
         expect.arrayContaining([expect.stringMatching(/^Hello, the train/)]),
       );
@@ -157,14 +163,14 @@ test.describe("pelajar", () => {
     await openApp(page, "/listening/bunyi");
     await page.getByRole("button", { name: "Mulai tahap 1" }).click();
     for (let i = 0; i < 20; i++) {
-      await expect(page.getByText(`soal ${i + 1}/20`)).toBeVisible();
-      if (i === 0)
-        await page.getByRole("button", { name: "Putar", exact: true }).click();
+      await expect(
+        page.getByText(new RegExp(`soal ${i + 1} ?/ ?20$`, "i")),
+      ).toBeVisible();
+      if (i === 0) await putar(page).click();
       const said = /^Say (\w+) again\.$/.exec(await lastSpoken(page))![1];
-      const options = page.locator("button[class*='rounded-lg']", {
-        has: page.locator("span.text-lg"),
-      });
-      const texts = await options.locator("span.text-lg").allTextContents();
+      const texts = await page
+        .locator("button[data-word]")
+        .evaluateAll((els) => els.map((e) => e.getAttribute("data-word")!));
       // The first 8 wrong on purpose, so some sounds need work.
       const choice = i < 8 ? texts.find((t) => t !== said)! : said;
       await page.getByRole("button", { name: choice, exact: true }).click();
@@ -203,7 +209,7 @@ test.describe("aksesibilitas", () => {
       await openApp(page, `/listening/${tab}`);
       await check(`${tab} awal`);
       await page.getByRole("button", { name: "Mulai tahap 1" }).click();
-      await page.getByRole("button", { name: "Putar", exact: true }).click();
+      await putar(page).click();
       await check(`${tab} soal`);
     }
   });

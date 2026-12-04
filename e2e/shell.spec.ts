@@ -1,4 +1,9 @@
-import { clickAccountAction, openApp } from "./support/app";
+import {
+  clickAccountAction,
+  openApp,
+  openMore,
+  openSettings,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { limitedSession } from "./support/mock-api";
 
@@ -26,9 +31,8 @@ test("delapan menu tercapai dan yang aktif ditandai", async ({ page }) => {
     const direct = nav.getByRole("link", { name: new RegExp(`^${name}`) });
     if (await direct.isVisible()) continue;
     expect(phone, `${name} tidak terlihat di navigasi`).toBe(true);
-    await nav.getByRole("button", { name: "Lainnya" }).click();
-    const sheet = page.getByRole("dialog", { name: "Lainnya" });
-    await expect(sheet.getByRole("link", { name })).toBeVisible();
+    const more = await openMore(page);
+    await expect(more.getByRole("link", { name })).toBeVisible();
     await page.keyboard.press("Escape");
   }
   await expect(nav.getByRole("link", { name: /^Rencana/ })).toHaveAttribute(
@@ -37,14 +41,15 @@ test("delapan menu tercapai dan yang aktif ditandai", async ({ page }) => {
   );
 });
 
-test("aksi akun ada di menu ⋯ atau lembar Lainnya", async ({ page }) => {
+test("aksi akun ada di menu ⋯ atau di Pengaturan (HP)", async ({ page }) => {
   await openApp(page, "/plan");
   const phone = isPhone(page.viewportSize()!.width);
   if (phone) {
-    await page.getByRole("button", { name: "Lainnya" }).click();
-    const sheet = page.getByRole("dialog", { name: "Lainnya" });
+    const settings = await openSettings(page);
     for (const name of ["Ekspor progres", "Impor progres", "Keluar"]) {
-      await expect(sheet.getByRole("button", { name })).toBeVisible();
+      await expect(
+        settings.getByRole("button", { name: new RegExp(`^${name}`) }),
+      ).toBeVisible();
     }
   } else {
     await page.getByRole("button", { name: "Menu akun" }).click();
@@ -92,6 +97,13 @@ test("baris Hari ini: tidak di Rencana, bisa disembunyikan untuk hari ini", asyn
   ).toBeVisible();
 
   await page.goto("/vocab");
+  // Phone: a small chip in the top bar, to Rencana; it has no hide button.
+  if (isPhone(page.viewportSize()!.width)) {
+    await expect(
+      page.getByRole("link", { name: /^Hari ini \d+\/\d+\s*, buka Rencana$/ }),
+    ).toBeVisible();
+    return;
+  }
   const line = page.getByText(/^Hari ini \d+\/\d+$/);
   await expect(line).toBeVisible();
   await page
@@ -127,6 +139,28 @@ test("Tanya AI: tombol di bar atas membuka panel, Esc menutupnya", async ({
   await expect(panel).toHaveCount(0);
 });
 
+test("HP: Pengaturan berisi Tema dan Suara sebagai layar sendiri", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "phone screens");
+  await openApp(page, "/plan");
+  const settings = await openSettings(page);
+  const rows = settings.getByRole("button");
+  // Kembali, then the groups in the mock's order.
+  await expect(rows.nth(1)).toHaveText(/^Tema/);
+  await expect(rows.nth(2)).toHaveText(/^Suara pengucap/);
+  await settings.getByRole("button", { name: /^Tema/ }).click();
+  const theme = page.getByRole("dialog", { name: "Tema" });
+  await theme.getByRole("radio", { name: "Gelap" }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "gelap");
+  await theme.getByRole("button", { name: "Kembali" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Pengaturan" }).getByText("Gelap"),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test.describe("token terbatas", () => {
   test.use({ mock: { session: limitedSession } });
 
@@ -139,5 +173,12 @@ test.describe("token terbatas", () => {
     await expect(page.getByRole("button", { name: "Lainnya" })).toHaveCount(0);
     await clickAccountAction(page, "Impor progres");
     await expect(page.getByRole("button", { name: "Tanya AI" })).toHaveCount(0);
+    // Phone: no Lainnya, so Tes penempatan is in Pengaturan.
+    if (isPhone(page.viewportSize()!.width))
+      await expect(
+        (await openSettings(page)).getByRole("button", {
+          name: "Tes penempatan",
+        }),
+      ).toBeVisible();
   });
 });

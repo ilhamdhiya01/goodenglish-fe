@@ -80,7 +80,7 @@ const PakaiKalimat = ({
   };
 
   return (
-    <Card id="pakai" className="scroll-mt-24 gap-3">
+    <Card id="pakai" section className="scroll-mt-24 gap-3">
       <SectionLabel tone="green">
         Pakai · {Math.min(sudah, n)}/{n} kalimat hari ini
       </SectionLabel>
@@ -104,7 +104,7 @@ const PakaiKalimat = ({
       ))}
       <Button
         variant="green"
-        className="self-start"
+        className="self-start max-md:w-full"
         disabled={busy || isi.length === 0}
         onClick={() => void cek()}
       >

@@ -178,7 +178,7 @@ const BeenGuide = React.memo(() => {
         d={WHB_DETAIL}
         practice
         reference={
-          <Card pad="lg" className="gap-4">
+          <Card pad="lg" section className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
                 Garis waktu · dari kiri (dulu) ke kanan (sekarang)
@@ -193,7 +193,7 @@ const BeenGuide = React.memo(() => {
         }
         stepExtra={{ 1: <HaveTable /> }}
         pairs={
-          <Card pad="lg" className="gap-4">
+          <Card pad="lg" section className="gap-4">
             <SectionLabel tone="green">
               Sering tertukar · beda satu kata, beda arti
             </SectionLabel>

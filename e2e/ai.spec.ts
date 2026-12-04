@@ -36,6 +36,26 @@ test("HP: panel layar penuh", async ({ page }) => {
   expect(box.width).toBe(page.viewportSize()!.width);
 });
 
+test("HP: kolom tanya ikut tinggi teks, sampai ±4 baris", async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 700, "phone only");
+  await openApp(page, "/vocab");
+  const box = (await openAiPanel(page)).getByRole("textbox", {
+    name: "Pertanyaan",
+  });
+  const height = async () => (await box.boundingBox())!.height;
+  expect(await height()).toBe(52);
+  await box.fill("I want to check this sentence: yesterday I go to the market");
+  const two = await height();
+  expect(two).toBeGreaterThan(52);
+  await box.fill("A long sentence to check. ".repeat(12));
+  const capped = await height();
+  expect(capped).toBeGreaterThan(two);
+  expect(capped).toBeLessThanOrEqual(118);
+  // Emptied again: back to one line.
+  await box.fill("");
+  expect(await height()).toBe(52);
+});
+
 test("riwayat: buka, hapus dengan konfirmasi", async ({ page }) => {
   await openApp(page, "/plan");
   const panel = await openAiPanel(page);
@@ -75,11 +95,11 @@ test("percakapan baru mengosongkan obrolan", async ({ page }) => {
 
 test("dibuka dari kartu kata: chip Kata ikut", async ({ page }) => {
   await openApp(page, "/vocab");
-  await page
-    .locator("article")
-    .first()
-    .getByRole("button", { name: "tanya AI" })
-    .click();
+  const card = page.locator("article").first();
+  // Phone (Kosakata's mock): the card's actions are behind "Bentuk & catatan".
+  if ((page.viewportSize()?.width ?? 1280) < 700)
+    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
+  await card.getByRole("button", { name: "tanya AI" }).click();
   const panel = page.getByRole("dialog", { name: "Tanya AI" });
   await expect(panel.getByText("Kata: be")).toBeVisible();
 });
@@ -152,4 +172,26 @@ test("pesan dengan kata sangat panjang (URL) dipatah, obrolan tidak bergeser ke 
     };
   });
   expect(fits).toEqual({ inside: true, noSideScroll: true });
+});
+
+// A phone's keyboard has no Shift+Enter: there Enter is a new line and the
+// send button sends.
+test.describe("layar sentuh", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("Enter = baris baru, Kirim yang mengirim", async ({ page }) => {
+    test.skip(page.viewportSize()!.width >= 700, "phone only");
+    await openApp(page, "/vocab");
+    const panel = await openAiPanel(page);
+    const box = panel.getByRole("textbox", { name: "Pertanyaan" });
+    await expect(box).toHaveAttribute("enterkeyhint", "enter");
+    await box.fill("Baris satu");
+    await box.press("Enter");
+    await box.pressSequentially("baris dua");
+    await expect(box).toHaveValue("Baris satu\nbaris dua");
+    // Not sent: sending empties the field.
+    await panel.getByRole("button", { name: "Kirim" }).click();
+    await expect(box).toHaveValue("");
+    await expect(panel.getByText(/Baris satu/)).toBeVisible();
+  });
 });

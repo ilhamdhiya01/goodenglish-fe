@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { openApp, roleplaySettings } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { roleplaySession } from "./support/mock-api";
 
@@ -24,7 +24,9 @@ const answerBox = (page: Page) =>
 
 const start = async (page: Page) => {
   await openApp(page, "/scenario/roleplay/order");
-  await expect(page.getByText(/dituliskan apa adanya/)).toBeVisible();
+  await roleplaySettings(page, (s) =>
+    expect(s.getByText(/dituliskan apa adanya/)).toBeVisible(),
+  );
   await page.getByRole("button", { name: "Mulai main peran" }).click();
   await expect(page.getByText("Hi! What can I get for you?")).toBeVisible();
 };

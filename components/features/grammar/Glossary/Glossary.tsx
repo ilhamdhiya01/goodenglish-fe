@@ -16,14 +16,16 @@ const Glossary = React.memo(() => {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading>Istilah dan singkatan dalam rumus</PageHeading>
+        <PageHeading className="max-md:hidden">
+          Istilah dan singkatan dalam rumus
+        </PageHeading>
         <Lead>
           Rumus seperti <b>S + V1 + O</b> muncul di semua sub-tab. Baca bagian
           ini sekali supaya setiap rumus langsung terbaca sebagai kalimat.
         </Lead>
       </div>
 
-      <Card pad="lg" className="gap-4">
+      <Card pad="lg" section className="gap-4">
         <SectionLabel tone="green">
           Satu kalimat, dipotong per bagian
         </SectionLabel>

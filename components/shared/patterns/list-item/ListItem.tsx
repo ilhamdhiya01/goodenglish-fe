@@ -28,9 +28,10 @@ const ListItem = ({
   children,
 }: ListItemProps) => {
   const cls = classNames(
-    "flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-md border-2 px-3 py-2 text-left text-sm leading-5 font-semibold no-underline focus-ring transition-colors",
+    // Phones (lists in sheets): 56px rows, bold, no frame on the active one.
+    "flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-md border-2 px-3 py-2 text-left text-sm leading-5 font-semibold no-underline focus-ring transition-colors max-md:min-h-14 max-md:py-1.5 max-md:text-[15px] max-md:font-extrabold",
     active
-      ? "border-active-line bg-active text-on-active"
+      ? "border-active-line bg-active text-on-active flat:border-transparent"
       : classNames(
           "border-transparent hover:bg-sunken",
           muted ? "text-ink-3" : "text-ink",
@@ -43,7 +44,7 @@ const ListItem = ({
       {trailing != null && (
         <span
           className={classNames(
-            "shrink-0 text-xs font-semibold tabular-nums",
+            "shrink-0 text-xs font-semibold tabular-nums max-md:text-[13px] max-md:font-bold max-md:text-ink-2",
             active ? "text-on-active" : "text-ink-3",
           )}
         >

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Suara pengucap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e3e8ee">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border: 0; background: none; color: #2b3440; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+<span style="flex: 1; font-weight: 800; font-size: 16px">Suara pengucap</span></div><div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="sv" style="font-size: 13px; font-weight: 800; color: #5d6b7a">Suara</label><div style="position: relative"><select id="sv" style="width: 100%; height: 52px; padding: 0 44px 0 14px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font: inherit; font-weight: 700; appearance: none"><option>Heart · wanita · US</option></select><span style="position: absolute; right: 14px; top: 17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5d6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 800; color: #5d6b7a">Kecepatan bicara</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button type="button" aria-pressed="false" style="flex: 1; height: 48px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font-weight: 700">Pelan</button><button type="button" aria-pressed="false" style="flex: 1; height: 48px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font-weight: 700">Agak pelan</button><button type="button" aria-pressed="true" style="flex: 1; height: 48px; border: 1px solid #b9cdf7; border-radius: 12px; background: #e8f0ff; color: #2356bd; font-weight: 700">Normal</button><button type="button" aria-pressed="false" style="flex: 1; height: 48px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; color: #2b3440; font-weight: 700">Cepat</button></div></div>
+<div style="border-radius: 18px; background: #e8f0ff; padding: 8px 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="position: relative; width: 144px; height: 144px; flex: none"><span class="ge-anim" aria-hidden="true" style="position: absolute; left: 36px; top: 36px; width: 72px; height: 72px; border-radius: 72px; box-sizing: border-box; border: 2px solid #2f6fed; animation: ge-ring 1.8s ease-out 0s infinite"></span><span class="ge-anim" aria-hidden="true" style="position: absolute; left: 36px; top: 36px; width: 72px; height: 72px; border-radius: 72px; box-sizing: border-box; border: 2px solid #2f6fed; animation: ge-ring 1.8s ease-out 0.9s infinite"></span><button type="button" aria-label="Putar contoh lagi" style="position: absolute; left: 36px; top: 36px; width: 72px; height: 72px; border: 0; border-radius: 72px; background: #2f6fed; display: flex; align-items: center; justify-content: center; gap: 4px"><span class="ge-anim" style="width: 5px; height: 33.120000000000005px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0s infinite"></span><span class="ge-anim" style="width: 5px; height: 21.599999999999998px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.15s infinite"></span><span class="ge-anim" style="width: 5px; height: 27.36px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.3s infinite"></span><span class="ge-anim" style="width: 5px; height: 15.84px; border-radius: 4px; background: #ffffff; animation: ge-bar 0.9s ease-in-out 0.45s infinite"></span></button></div>
+<span style="font-size: 13px; font-weight: 800; color: #2356bd">Sedang memutar contoh</span>
+<span style="font-size: 18px; line-height: 26px; font-weight: 800; text-align: center">Hi! Let's practice English together.</span>
+<span style="font-size: 13px; color: #5d6b7a; font-weight: 600">Heart · wanita · US · kecepatan normal</span>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#147a3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg><span style="font-size: 13px; line-height: 18px; color: #5d6b7a"><b style="color: #147a3b">Siap dipakai.</b> Suara dibuat langsung di HP-mu. Diunduh sekali (± 90 MB), lalu tersimpan.</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

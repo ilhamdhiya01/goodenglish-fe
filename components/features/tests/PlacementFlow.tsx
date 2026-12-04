@@ -3,13 +3,18 @@
 import React, { useEffect, useMemo, useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
+import MenuRow from "@/components/shared/patterns/menu-row";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import FocusHeader from "@/components/ui/focus-header";
+import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import { levelName, LEVELS } from "@/const/levels.constant";
 import { unlockedLevels } from "@/lib/helpers/exam.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
+import { stopSpeaking } from "@/lib/helpers/speech.helper";
 import {
   pctOf,
   placementGoesUp,
@@ -18,6 +23,7 @@ import {
   scoreSections,
   totalOf,
 } from "@/lib/helpers/test-engine.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import {
   SECTION_LABEL,
   type SectionId,
@@ -26,6 +32,7 @@ import {
 } from "@/lib/types/exam.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { useAccessStore } from "@/stores/useAccessStore";
+import { confirmDialog } from "@/stores/useConfirmStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 
@@ -33,6 +40,7 @@ import TestRunner from "./TestRunner";
 import { useGrammarGens, useListenItems } from "./useTestContent";
 
 const weeksOf = (l: LevelId) => levelData(l, []).plan.length;
+const META = "shrink-0 text-[13px] font-bold text-ink-2";
 const ORDER = LEVELS.map((l) => l[0] as LevelId);
 
 // Tes penempatan: level by level from the lowest one the token allows (4
@@ -64,6 +72,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
   // so the test doesn't look like it restarted.
   const [passed, setPassed] = useState(false);
   const level = allowed[step];
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   // Questions for the level being tested.
   useEffect(() => {
@@ -146,6 +155,102 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
           current: result.level,
         });
     const canStartHere = choices.includes(result.level);
+    const note = !canStartHere
+      ? `Hasil ini sebagai gambaran saja: level ${levelName(result.level)} terbuka setelah lulus ujian akhir level sebelumnya.`
+      : result.week > 1
+        ? "Kamu sudah menguasai sebagian besar level ini, jadi mulai dari pertengahannya."
+        : "Mulai dari awal level ini supaya fondasinya kuat.";
+    const pickLevel = (
+      <Card className="gap-2">
+        <SectionLabel>Pilih level</SectionLabel>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
+          {choices.map((l) => (
+            <Pill key={l} onClick={() => start(l, 1)}>
+              {levelName(l)}
+            </Pill>
+          ))}
+        </div>
+      </Card>
+    );
+    // Phone: no back here, the result needs a choice (it sets the start
+    // level); the buttons are in the bar.
+    if (phone)
+      return (
+        <>
+          <FocusHeader title="Tes penempatan" />
+          <div role="status" className="flex flex-col gap-4">
+            <h1 className={PAGE_TITLE}>
+              Hasil: {levelName(result.level)} · minggu {result.week}
+            </h1>
+            <span className="text-sm leading-5 text-ink-2">{note}</span>
+          </div>
+          <div className="flex flex-col">
+            <SectionLabel>Per level</SectionLabel>
+            {(Object.keys(perLevel) as LevelId[]).map((l) => {
+              const t = totalOf(perLevel[l]!);
+              return (
+                <MenuRow
+                  key={l}
+                  title={levelName(l)}
+                  sub={placementGoesUp(perLevel[l]!) ? "lolos" : undefined}
+                  trailing={
+                    <span className={META}>
+                      {t.right}/{t.total}
+                    </span>
+                  }
+                />
+              );
+            })}
+          </div>
+          {parts.length > 1 && (
+            <div className="flex flex-col">
+              <SectionLabel>Paling kuat / perlu dilatih</SectionLabel>
+              <MenuRow
+                title={SECTION_LABEL[parts[0]]}
+                trailing={<span className={META}>paling kuat</span>}
+              />
+              <MenuRow
+                title={SECTION_LABEL[parts.at(-1)!]}
+                trailing={<span className={META}>perlu dilatih</span>}
+              />
+            </div>
+          )}
+          {choosing ? (
+            pickLevel
+          ) : (
+            <ActionBar>
+              <div className="flex gap-2">
+                <Button
+                  size="lg"
+                  className="flex-1"
+                  onClick={() => setChoosing(true)}
+                >
+                  Pilih lain
+                </Button>
+                {canStartHere ? (
+                  <Button
+                    variant="green"
+                    size="lg"
+                    className="flex-1"
+                    onClick={() => start(result.level, result.week)}
+                  >
+                    Mulai di sini
+                  </Button>
+                ) : (
+                  <Button
+                    variant="green"
+                    size="lg"
+                    className="flex-1"
+                    onClick={onClose}
+                  >
+                    Tutup
+                  </Button>
+                )}
+              </div>
+            </ActionBar>
+          )}
+        </>
+      );
     return (
       <div className="flex flex-col gap-4">
         <Card
@@ -160,13 +265,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
             <span className="text-2xl font-bold text-ink">
               {levelName(result.level)} · minggu {result.week}
             </span>
-            <span className="text-sm leading-5 text-ink-2">
-              {!canStartHere
-                ? `Hasil ini sebagai gambaran saja: level ${levelName(result.level)} terbuka setelah lulus ujian akhir level sebelumnya.`
-                : result.week > 1
-                  ? "Kamu sudah menguasai sebagian besar level ini, jadi mulai dari pertengahannya."
-                  : "Mulai dari awal level ini supaya fondasinya kuat."}
-            </span>
+            <span className="text-sm leading-5 text-ink-2">{note}</span>
           </div>
         </Card>
         <Card className="gap-2">
@@ -189,20 +288,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
           )}
         </Card>
         {choosing ? (
-          <Card className="gap-2">
-            <SectionLabel>Pilih level</SectionLabel>
-            <div
-              className="flex flex-wrap gap-2"
-              role="group"
-              aria-label="Level"
-            >
-              {choices.map((l) => (
-                <Pill key={l} onClick={() => start(l, 1)}>
-                  {levelName(l)}
-                </Pill>
-              ))}
-            </div>
-          </Card>
+          pickLevel
         ) : (
           <div className="flex flex-wrap gap-3">
             {canStartHere ? (
@@ -227,6 +313,65 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
   if (passed && level) {
     const t = totalOf(perLevel[level]!);
     const next = allowed[step + 1];
+    const goOn = () => {
+      setPassed(false);
+      setStep(step + 1);
+    };
+    const showResult = () => {
+      setPassed(false);
+      finish(perLevel);
+    };
+    if (phone)
+      return (
+        <>
+          {/* Back leaves the test, as ✕ does on its questions. */}
+          <FocusHeader
+            title="Tes penempatan"
+            onBack={async () => {
+              const ok = await confirmDialog({
+                title: "Keluar dari tes?",
+                message: "Jawabanmu di tes ini tidak disimpan.",
+                confirmLabel: "Keluar",
+                tone: "danger",
+              });
+              if (ok) {
+                stopSpeaking();
+                onClose();
+              }
+            }}
+          />
+          <div
+            role="status"
+            className="flex flex-col items-center gap-0.5 py-3 text-center"
+          >
+            <span className="text-[28px] leading-9 font-extrabold text-ink">
+              Level {levelName(level)} lolos
+            </span>
+            <span className="font-bold text-ink-2">
+              {t.right} dari {t.total} benar
+            </span>
+          </div>
+          <span className="text-sm leading-5 text-ink-2">
+            Jawabanmu ≥ 70% benar. Lanjut ke 10 soal {levelName(next)} untuk
+            melihat apakah levelmu lebih tinggi, atau lihat hasilnya sekarang.
+          </span>
+          <ActionBar>
+            <div className="flex gap-2">
+              <Button size="lg" className="flex-1" onClick={showResult}>
+                Lihat hasil sekarang
+              </Button>
+              <Button
+                variant="green"
+                size="lg"
+                className="flex-1"
+                onClick={goOn}
+              >
+                Lanjut ke {levelName(next)}
+              </Button>
+            </div>
+          </ActionBar>
+        </>
+      );
     return (
       <div className="flex flex-col gap-4">
         <Card
@@ -250,23 +395,10 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
           </div>
         </Card>
         <div className="flex flex-wrap gap-3">
-          <Button
-            variant="green"
-            onClick={() => {
-              setPassed(false);
-              setStep(step + 1);
-            }}
-          >
+          <Button variant="green" onClick={goOn}>
             Lanjut ke {levelName(next)}
           </Button>
-          <Button
-            onClick={() => {
-              setPassed(false);
-              finish(perLevel);
-            }}
-          >
-            Lihat hasil sekarang
-          </Button>
+          <Button onClick={showResult}>Lihat hasil sekarang</Button>
         </div>
       </div>
     );

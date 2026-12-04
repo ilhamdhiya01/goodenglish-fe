@@ -54,28 +54,34 @@ const pick = (id: string) => {
   useQuizStore.getState().close();
 };
 
+// Phones (the level sheet): name and "412/480 hafal" on one line, then the
+// bar, or the lock note moved under it; the description is left out.
 const LevelBody = ({ s, locked }: { s: LevelStat; locked?: boolean }) => (
   <span className="flex w-full flex-col gap-1.5">
     {locked && (
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-2">
-        <LuLock aria-hidden size={13} />
+      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-2 max-md:order-last max-md:text-[13px] max-md:font-medium">
+        <LuLock aria-hidden size={13} className="max-md:hidden" />
         Lulus ujian akhir level sebelumnya dulu
       </span>
     )}
     <span className="flex items-baseline justify-between gap-3">
-      <span>{s.name}</span>
-      <span className="text-xs font-semibold text-ink-2 tabular-nums">
+      <span className="max-md:font-extrabold max-md:text-ink">{s.name}</span>
+      <span className="text-xs font-semibold text-ink-2 tabular-nums max-md:text-[13px] max-md:font-bold">
         {s.tot ? `${s.kn}/${s.tot}` : "segera"}
+        {s.tot > 0 && <span className="md:hidden"> hafal</span>}
       </span>
     </span>
-    <span className="text-[13px] leading-[18px] font-medium text-ink-2">
+    <span className="text-[13px] leading-[18px] font-medium text-ink-2 max-md:hidden">
       {s.desc}
     </span>
     {s.tot > 0 && (
       <ProgressBar
         pct={(s.kn / s.tot) * 100}
         name={`${s.name}: ${s.kn} dari ${s.tot} hafal`}
-        className="[&>[role=progressbar]]:h-1.5"
+        className={classNames(
+          "[&>[role=progressbar]]:h-1.5",
+          locked && "max-md:hidden",
+        )}
       />
     )}
   </span>
@@ -106,9 +112,9 @@ const LevelPicker = React.memo(
     const triggerCls = classNames(
       "inline-flex max-w-full min-w-0 press cursor-pointer items-center justify-between border-2 border-control bg-surface text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
       // Phone: as small as the search and Tanya AI buttons beside it, with
-      // a 44px touch area.
+      // a 44px touch area; in Terang just the words, like the icons.
       variant === "phone"
-        ? "hit-44 min-h-9 gap-1.5 rounded-md px-3"
+        ? "hit-44 min-h-9 gap-1.5 rounded-md px-3 max-md:text-[15px] max-md:font-bold flat:border-0 flat:bg-transparent flat:px-0"
         : "min-h-11 gap-2 rounded-lg px-3.5",
       variant === "sidebar" && "w-full",
     );
@@ -129,7 +135,14 @@ const LevelPicker = React.memo(
             <span className="sr-only">, pilih level</span>
           </span>
         )}
-        <LuChevronDown aria-hidden size={16} className="shrink-0" />
+        <LuChevronDown
+          aria-hidden
+          size={16}
+          className={classNames(
+            "shrink-0",
+            variant === "phone" && "text-ink-2",
+          )}
+        />
       </>
     );
 
@@ -158,7 +171,7 @@ const LevelPicker = React.memo(
                     setSheet(false);
                   }}
                   className={classNames(
-                    "flex cursor-pointer rounded-lg border-2 px-3.5 py-3 text-left text-[15px] font-semibold focus-ring",
+                    "flex min-h-14 cursor-pointer items-center rounded-lg border-2 px-3.5 py-3 text-left text-[15px] font-semibold focus-ring flat:border",
                     s.id === level
                       ? "border-accent-line bg-accent-tint text-accent-edge"
                       : "border-line text-ink hover:bg-sunken",

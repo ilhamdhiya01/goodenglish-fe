@@ -68,7 +68,7 @@ const Logo = ({
       {mark}
       <span
         className={classNames(
-          "font-display leading-none [font-weight:var(--display-weight)] tracking-[-0.02em] whitespace-nowrap",
+          "font-display leading-none [font-weight:var(--display-weight)] tracking-[-0.02em] whitespace-nowrap flat:font-extrabold",
           onDark ? "text-on-accent" : "text-ink",
         )}
         style={{ fontSize: `calc(${s.text}px * var(--logo-scale, 1))` }}

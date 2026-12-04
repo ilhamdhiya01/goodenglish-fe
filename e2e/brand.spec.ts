@@ -6,6 +6,9 @@ import {
   markKnown,
   openAiPanel,
   openApp,
+  openMore,
+  pickVocabType,
+  startPractice,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -52,16 +55,13 @@ test.describe("logo", () => {
     page,
   }, info) => {
     await openApp(page, "/plan");
+    // Phone (mock HP): the frame carries no logo, Lainnya neither; the name
+    // is on the token screen (the /access test below).
     if (isPhone(page)) {
-      await page.getByRole("button", { name: "Lainnya" }).click();
-      const sheet = page.getByRole("dialog", { name: "Lainnya" });
-      await expect(
-        sheet.getByText("GoodEnglish", { exact: true }),
-      ).toBeVisible();
-      await expect(
-        sheet.locator('img[src="/brand/logo-mark.svg"]'),
-      ).toHaveAttribute("alt", "");
-      await shot(sheet, info, "logo-lainnya");
+      const more = await openMore(page);
+      await expect(more.getByText("GoodEnglish", { exact: true })).toHaveCount(
+        0,
+      );
       return;
     }
     const home = page.getByRole("link", { name: "GoodEnglish", exact: true });
@@ -238,13 +238,7 @@ test("rencana belum selesai: tanpa Jalak", async ({ page }) => {
 });
 
 // An empty card list: Jenis › Kataku (pribadi), with no personal cards yet.
-const emptyVocab = async (page: Page) => {
-  await page.getByRole("button", { name: "Jenis", exact: true }).click();
-  await page
-    .getByRole("dialog", { name: "Jenis kata" })
-    .getByRole("button", { name: /^Kataku \(pribadi\)/ })
-    .click();
-};
+const emptyVocab = (page: Page) => pickVocabType(page, "Kataku (pribadi)");
 
 test.describe("kosakata", () => {
   test("daftar kosong: berpikir", async ({ page }, info) => {
@@ -280,11 +274,7 @@ test.describe("kosakata", () => {
     test.setTimeout(120_000);
     await openApp(page, "/vocab");
     await toggleVocabMode(page, /Sembunyikan yang hafal/);
-    await page.getByRole("button", { name: "Jenis", exact: true }).click();
-    await page
-      .getByRole("dialog", { name: "Jenis kata" })
-      .getByRole("button", { name: /^Phrasal verb/ })
-      .click();
+    await pickVocabType(page, "Phrasal verb");
     const unmarked = page.locator("article").filter({
       has: page.getByRole("button", { name: "Tandai hafal", exact: true }),
     });
@@ -315,6 +305,11 @@ test.describe("kosakata", () => {
     const score = Number(
       (await dialog.getByText(/^\d+ \/ 20$/).textContent())!.split(" ")[0],
     );
+    // Phone (mock HP): the result has no Jalak.
+    if (isPhone(page)) {
+      await expect(jalak(dialog)).toHaveCount(0);
+      return;
+    }
     await expectMood(dialog, score >= 16 ? "senang" : "biasa");
     await expect(jalak(dialog)).toHaveAttribute("width", "96");
     await shot(dialog, info, "tes-cepat-hasil");
@@ -326,9 +321,7 @@ test("latihan 3 tahap: layar selesai sesuai akurasi", async ({
 }, info) => {
   test.setTimeout(120_000);
   await openApp(page, "/grammar/thit");
-  await page.getByRole("button", { name: /^1 · / }).click();
-  if (await page.getByRole("button", { name: "Mulai 20 soal" }).count())
-    await page.getByRole("button", { name: "Mulai 20 soal" }).click();
+  await startPractice(page);
   for (let i = 0; i < 20; i++) {
     await expect(page.getByText(`Soal ${i + 1} / 20`)).toBeVisible();
     await page.getByTestId("practice-option").first().click();
@@ -425,6 +418,8 @@ test.describe("tanya AI", () => {
     test.use({ mock: { aiUsage: { used: 20, limit: 20 } } });
 
     test("sedih di kartu kuota", async ({ page }, info) => {
+      // Phone (mock HP): a plain note without Jalak, checked in flows.spec.
+      test.skip(isPhone(page), "desktop only");
       await openApp(page, "/plan");
       const panel = await openAiPanel(page);
       const card = panel.getByText("Kuota hari ini habis").locator("../..");

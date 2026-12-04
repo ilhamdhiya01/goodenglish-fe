@@ -12,3 +12,7 @@ export const useMediaQuery = (query: string) =>
     () => typeof window !== "undefined" && !!window.matchMedia?.(query).matches,
     () => false,
   );
+
+/** A touch screen as the main pointer (phones, tablets): there Enter in a
+ * chat box makes a new line, as the keyboard says; the send button sends. */
+export const TOUCH_QUERY = "(pointer: coarse)";

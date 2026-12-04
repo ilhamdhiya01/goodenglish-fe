@@ -2,7 +2,7 @@
 
 import type { Driver } from "driver.js";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import {
   markSeen,
@@ -12,6 +12,8 @@ import {
   tourById,
   visibleSteps,
 } from "@/lib/guide/guide";
+import { useInstallOffer } from "@/lib/hooks/useInstallOffer";
+import type { InstallWay } from "@/lib/install/install";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
@@ -35,6 +37,53 @@ const enabled = () => {
 // A modal of the app (dialog, sheet, confirm, test) is open: wait.
 const modalOpen = () => !!document.querySelector("[aria-modal='true']");
 
+const PHONE_ICON =
+  '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
+
+/** "GoodEnglish bisa dipasang" for a step with `install`, its link doing the
+ * install (or showing the iPhone steps) after the tour closes. */
+const installBox = (way: InstallWay, phone: boolean, act: () => void) => {
+  const box = document.createElement("div");
+  box.className =
+    "mt-3 flex items-start gap-3 rounded-[14px] bg-sunken px-3.5 py-3 text-sm leading-5 text-ink";
+  const icon = document.createElement("span");
+  icon.className = "shrink-0 pt-0.5 text-accent";
+  icon.innerHTML = PHONE_ICON;
+  const body = document.createElement("span");
+  body.className = "flex flex-col";
+  const text = document.createElement("span");
+  const bold = document.createElement("b");
+  bold.textContent = phone
+    ? "GoodEnglish bisa dipasang di HP-mu."
+    : "GoodEnglish bisa dipasang sebagai aplikasi.";
+  text.append(
+    bold,
+    phone
+      ? " Bisa dibuka langsung dari layar utama, seperti aplikasi biasa."
+      : " Bisa dibuka langsung dari desktop, di jendelanya sendiri.",
+  );
+  const row = document.createElement("span");
+  row.className = "flex flex-wrap items-center gap-x-3";
+  const link = document.createElement("button");
+  link.type = "button";
+  link.className =
+    "min-h-11 cursor-pointer bg-transparent p-0 font-extrabold text-accent-edge underline focus-ring";
+  link.textContent = way === "ios" ? "Cara memasang" : "Pasang sekarang";
+  link.addEventListener("click", act);
+  const hint = document.createElement("span");
+  hint.className = "text-[13px] text-ink-2";
+  hint.textContent =
+    way === "ios"
+      ? "lewat Safari, 4 langkah"
+      : phone
+        ? "atau nanti dari Pengaturan"
+        : "atau nanti dari menu akun";
+  row.append(link, hint);
+  body.append(text, row);
+  box.append(icon, body);
+  return box;
+};
+
 // Panduan: shows the tour that fits (first visit, this page, the Tanya AI
 // panel) once, and remembers it in the token's `guide` progress doc. Mounted
 // by AppShell once progress is loaded. The library loads only when a tour
@@ -44,6 +93,12 @@ const GuideHost = () => {
   const aiOpen = useAiChatStore((s) => s.open);
   const testOpen = useTestRunStore((s) => s.run !== null);
   const replay = useGuideStore((s) => s.replay);
+  // Read when a step renders, so the effect needn't restart the tour.
+  const install = useInstallOffer();
+  const installRef = useRef(install);
+  useEffect(() => {
+    installRef.current = install;
+  });
 
   useEffect(() => {
     if (testOpen || !enabled()) return;
@@ -82,12 +137,14 @@ const GuideHost = () => {
       if (stopped) return;
       const still = !window.matchMedia("(prefers-reduced-motion: reduce)")
         .matches;
+      // Phones show the tour as a bottom sheet (globals.css).
+      const phone = window.matchMedia("(width < 43.75rem)").matches;
       tourDriver = driver({
         steps: steps.map(({ step, element }) => ({
           element,
           popover: {
-            title: step.title,
-            description: step.text,
+            title: (phone && step.phoneTitle) || step.title,
+            description: (phone && step.phoneText) || step.text,
             side: step.side,
           },
         })),
@@ -111,10 +168,39 @@ const GuideHost = () => {
             "aria-label",
             state.activeStep?.popover?.title ?? "Panduan",
           );
+          // Phones: progress as dots (the "2 dari 7" text stays for screen
+          // readers).
+          const dots = document.createElement("span");
+          dots.className = "ge-guide-dots";
+          dots.setAttribute("aria-hidden", "true");
+          steps.forEach((_, i) => {
+            const dot = document.createElement("span");
+            if (i === state.activeIndex) dot.className = "on";
+            dots.append(dot);
+          });
+          popover.wrapper.append(dots);
+          const { way, offer } = installRef.current;
+          if (way && steps[state.activeIndex ?? -1]?.step.install)
+            popover.description.append(
+              installBox(way, phone, () => {
+                tourDriver?.destroy();
+                offer();
+              }),
+            );
         },
-        onPopoverPositioned: (popover) => {
-          // driver.js lets the popover touch the screen edge: keep a gap.
+        onPopoverPositioned: (popover, { state }) => {
           const box = popover.wrapper;
+          if (phone) {
+            // The sheet moves to the top when the element starts where the
+            // sheet sits (the bottom nav).
+            const r = state.activeElement?.getBoundingClientRect();
+            box.classList.toggle(
+              "ge-guide-top",
+              !!r && r.top > window.innerHeight - box.offsetHeight,
+            );
+            return;
+          }
+          // driver.js lets the popover touch the screen edge: keep a gap.
           const r = box.getBoundingClientRect();
           const maxLeft = window.innerWidth - EDGE - r.width;
           const maxTop = window.innerHeight - EDGE - r.height;

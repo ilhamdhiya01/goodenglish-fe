@@ -24,7 +24,7 @@ const AuxGuide = React.memo(() => {
         d={BEDO}
         practice
         pairs={
-          <Card pad="lg" className="gap-4">
+          <Card pad="lg" section className="gap-4">
             <div className="flex flex-col gap-1">
               <SectionLabel tone="green">
                 Satu kata kerja, enam bentuk · di sini do / does / did muncul

@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 
 import { Patterns } from "@/components/shared/patterns";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
+import FocusHeader from "@/components/ui/focus-header";
 import IconButton from "@/components/ui/icon-button";
 import Input from "@/components/ui/input";
 import Lead from "@/components/ui/lead";
@@ -18,6 +20,7 @@ import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
+import Tabs from "@/components/ui/tabs";
 import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
 import { TYPES } from "@/const/vocab-types.constant";
@@ -60,6 +63,7 @@ const UiGallery = () => {
   const [answer, setAnswer] = useState<string | null>(null);
   const [built, setBuilt] = useState<number[]>([]);
   const [week, setWeek] = useState(3);
+  const [tab, setTab] = useState<"arti" | "kalimat" | "bentuk">("arti");
 
   return (
     <main className="mx-auto flex max-w-[960px] flex-col gap-8 px-4 py-8 md:px-8">
@@ -351,6 +355,35 @@ const UiGallery = () => {
           <span className="text-sm text-ink-2">Dipilih: {picked}</span>
         )}
       </Section>
+
+      {/* Phones only, so the tablet and desktop gallery stays the same. */}
+      <section aria-label="Khusus HP" className="flex flex-col gap-3 md:hidden">
+        <FocusHeader
+          title="FocusHeader · Set 1"
+          onBack={() => setPicked("Kembali")}
+          right={
+            <span className="text-[13px] font-bold text-ink-2">4 / 20</span>
+          }
+        />
+        <h2 className="m-0 text-base leading-[22px] font-semibold">
+          Tabs · ActionBar (HP)
+        </h2>
+        <Tabs
+          label="Contoh tab"
+          items={[
+            { id: "arti", label: "Arti" },
+            { id: "kalimat", label: "Kalimat" },
+            { id: "bentuk", label: "Bentuk" },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
+        <ActionBar>
+          <Button variant="green" size="lg">
+            Mulai
+          </Button>
+        </ActionBar>
+      </section>
 
       {modal && (
         <Modal label="Contoh modal" onClose={() => setModal(false)}>

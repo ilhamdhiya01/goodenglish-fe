@@ -1,17 +1,28 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import classNames from "classnames";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 
 import Jalak from "@/components/brand/Jalak";
 import AnswerOption from "@/components/shared/patterns/answer-option";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import PlayPulse from "@/components/ui/play-pulse";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
+import TextButton from "@/components/ui/text-button";
 import { mulberry, shuffle } from "@/lib/helpers/bank-practice.helper";
 import { contrastVoice } from "@/lib/helpers/listening.helper";
-import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
+import {
+  speak,
+  speakAll,
+  speakingText,
+  stopSpeaking,
+  subscribeSpeaking,
+} from "@/lib/helpers/speech.helper";
 import { useListeningItems } from "@/lib/hooks/listening/useListening";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
 import type { ListeningItem } from "@/lib/types/listening.types";
 import type { LevelId } from "@/lib/types/session.types";
@@ -27,6 +38,8 @@ const ITEMS_PER_SET = 2;
 const MAX_PLAYS_STAGE3 = 2;
 const SLOW = 0.6;
 const LETTERS = ["A", "B", "C", "D"];
+const PICKED =
+  "border-accent-line! bg-accent-tint! text-accent-edge! flat:text-ink!";
 
 const STAGES = [
   { n: 1, label: "Agak pelan", desc: "Suara agak pelan, putar ulang sesukamu" },
@@ -57,6 +70,14 @@ const ListenAnswerTab = () => {
   const [plays, setPlays] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
   const [outcome, setOutcome] = useState<{ unlocked: boolean } | null>(null);
+  const phone = useMediaQuery("(width < 43.75rem)");
+  // One of the current item's lines is being read aloud.
+  const lines = set?.[k]?.lines;
+  const playing = useSyncExternalStore(
+    subscribeSpeaking,
+    () => !!lines?.some((l) => l.text === speakingText()),
+    () => false,
+  );
 
   const available = useMemo(
     () => (items ?? []).filter((i) => i.week <= week),
@@ -177,19 +198,22 @@ const ListenAnswerTab = () => {
           current={stage}
           onPick={setStage}
         />
-        <Card className="gap-3">
-          <span className="text-sm leading-5 text-ink-2">
+        <Card plain className="gap-3">
+          <span className="text-sm leading-5 text-ink-2 max-md:text-[13px] max-md:leading-[18px]">
             Dengarkan percakapan atau pengumuman singkat, lalu jawab 3 soal.
             Teksnya baru muncul setelah kamu menjawab. {available.length} soal
             tersedia untuk minggu 1–{week}.
           </span>
-          <Button
-            variant="green"
-            className="self-start"
-            onClick={() => start(stage)}
-          >
-            Mulai tahap {stage}
-          </Button>
+          <ActionBar>
+            <Button
+              variant="green"
+              size={phone ? "lg" : "md"}
+              className="self-start"
+              onClick={() => start(stage)}
+            >
+              Mulai tahap {stage}
+            </Button>
+          </ActionBar>
         </Card>
       </div>
     );
@@ -205,12 +229,159 @@ const ListenAnswerTab = () => {
         unlocked={outcome.unlocked}
         onAgain={() => start(stage)}
         onNext={outcome.unlocked ? () => start(stage + 1) : undefined}
+        onBack={() => setSet(null)}
       />
     );
   }
 
   if (!cur) return null;
   const allAnswered = cur.questions.every((_, i) => answers[i] !== undefined);
+
+  // Phone (mock HP): in the page with its tabs; after checking, each
+  // question keeps only the answer given, with why.
+  if (phone)
+    return (
+      <div data-listen-running className="flex flex-col gap-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] font-extrabold text-accent-edge">
+            Tahap {stage} · soal {k + 1}/{set.length} ·{" "}
+            {cur.type === "dialog" ? "percakapan" : "pengumuman / pesan"}
+          </span>
+          <TextButton
+            className="min-h-11 shrink-0"
+            onClick={() => setSet(null)}
+          >
+            Ganti tahap
+          </TextButton>
+        </div>
+        {!checked && (
+          <div className="flex flex-col gap-2.5 rounded-[18px] bg-accent-tint p-4">
+            <span className="text-xl leading-[26px] font-extrabold text-ink">
+              {cur.title}
+            </span>
+            <div className="flex items-center gap-3">
+              <span className="flex size-22 shrink-0 items-center justify-center">
+                <PlayPulse
+                  playing={playing}
+                  label={plays ? "Putar lagi" : "Putar"}
+                  onClick={() => play(false)}
+                  size={44}
+                />
+              </span>
+              <div className="flex gap-2">
+                <Button disabled={limitReached} onClick={() => play(false)}>
+                  {plays ? "Putar lagi" : "Putar"}
+                </Button>
+                <Button
+                  disabled={limitReached || !plays}
+                  onClick={() => play(true)}
+                >
+                  Pelan
+                </Button>
+              </div>
+            </div>
+            {stage === 3 && (
+              <span className="text-[13px] font-semibold text-ink-2">
+                Sisa putar: {Math.max(0, MAX_PLAYS_STAGE3 - plays)}
+              </span>
+            )}
+          </div>
+        )}
+        {cur.questions.map((q, qi) => {
+          const right = answers[qi] === q.answerIndex;
+          return (
+            <div key={qi} className="flex flex-col gap-2.5">
+              <span className="text-[17px] leading-6 font-extrabold text-ink">
+                {qi + 1}. {q.question}
+              </span>
+              {q.options.map((o, oi) => {
+                const picked = answers[qi] === oi;
+                if (checked && !picked) return null;
+                return (
+                  <AnswerOption
+                    key={oi}
+                    letter={LETTERS[oi]}
+                    state={!checked ? "idle" : right ? "correct" : "wrong"}
+                    aria-pressed={picked}
+                    disabled={checked}
+                    className={!checked && picked ? PICKED : undefined}
+                    onClick={() => setAnswers((a) => ({ ...a, [qi]: oi }))}
+                  >
+                    {o}
+                  </AnswerOption>
+                );
+              })}
+              {checked && (
+                <div
+                  className={classNames(
+                    "flex flex-col gap-0.5 rounded-lg px-3.5 py-3",
+                    right ? "bg-ok-bg" : "bg-bad-bg",
+                  )}
+                >
+                  <span
+                    className={classNames(
+                      "font-extrabold",
+                      right ? "text-ok" : "text-bad",
+                    )}
+                  >
+                    {right ? "✓ Benar." : "✕ Kurang tepat."}
+                  </span>
+                  <span className="text-sm leading-5 text-ink">
+                    {!right && `Jawabannya: ${q.options[q.answerIndex]}. `}
+                    {q.explanationId}
+                  </span>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {!checked ? (
+          <>
+            <span className="text-[13px] leading-[18px] text-ink-2">
+              Ada {cur.questions.length} soal. Jawab semuanya, lalu periksa.
+            </span>
+            <ActionBar>
+              <Button
+                variant="green"
+                size="lg"
+                disabled={!allAnswered}
+                onClick={checkAnswers}
+              >
+                Periksa jawaban
+              </Button>
+            </ActionBar>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-col">
+              <SectionLabel>Transkrip · {cur.title}</SectionLabel>
+              {cur.lines.map((l, li) => (
+                <div
+                  key={li}
+                  className="flex items-center justify-between gap-2"
+                >
+                  <span className="font-bold text-ink">
+                    {cur.type === "dialog" && `${l.speaker}: `}
+                    {l.text}
+                  </span>
+                  <SpeakButton
+                    text={l.text}
+                    size={44}
+                    onClick={() => speak(l.text, { voice: voiceOf(l.speaker) })}
+                  />
+                </div>
+              ))}
+            </div>
+            <ActionBar>
+              <Button variant="green" size="lg" onClick={next}>
+                {k + 1 < set.length ? "Soal berikutnya" : "Lihat hasil"}
+              </Button>
+            </ActionBar>
+          </>
+        )}
+      </div>
+    );
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -261,11 +432,7 @@ const ListenAnswerTab = () => {
                     state={state}
                     aria-pressed={picked}
                     disabled={checked}
-                    className={
-                      !checked && picked
-                        ? "border-accent-line! bg-accent-tint! text-accent-edge!"
-                        : undefined
-                    }
+                    className={!checked && picked ? PICKED : undefined}
                     onClick={() => setAnswers((a) => ({ ...a, [qi]: oi }))}
                   >
                     {o}

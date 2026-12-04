@@ -11,10 +11,12 @@ import {
   LuSquare,
 } from "react-icons/lu";
 
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
 import Input from "@/components/ui/input";
+import PlayPulse from "@/components/ui/play-pulse";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
@@ -27,6 +29,7 @@ import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
 import type { SrsAnswer } from "@/lib/helpers/srs.helper";
 import { judgeTyped } from "@/lib/helpers/typed-answer.helper";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
+import { useSpeaking } from "@/lib/hooks/useSpeaking";
 import {
   extensionOf,
   type RecordedClip,
@@ -225,6 +228,7 @@ const MistakeReviewCard = ({
   const stopping = stopAsked && recording;
   const listen = m.source === "Dikte" || m.category === "menyimak";
   const [plays, setPlays] = useState(0);
+  const playing = useSpeaking(m.correct);
   const play = (slow: boolean) => {
     speak(m.correct, slow ? { speed: SLOW } : undefined);
     setPlays((n) => n + 1);
@@ -293,8 +297,15 @@ const MistakeReviewCard = ({
   );
 
   return (
-    <Card pad="lg" className="gap-5">
-      <span className="text-[13px] font-medium text-ink-3">
+    <Card
+      pad="lg"
+      // Phones: a grey card until it's checked (phone mock).
+      className={classNames(
+        "gap-5 max-md:gap-3",
+        !revealed && "max-md:border-transparent max-md:bg-sunken",
+      )}
+    >
+      <span className="text-[13px] font-medium text-ink-3 max-md:text-ink-2">
         Kesalahan{listen ? ` · ${cat.label}` : ""} · dari {m.source}
         {m.count > 1 ? `, ${m.count} kali` : ""}
       </span>
@@ -316,12 +327,12 @@ const MistakeReviewCard = ({
           <p
             role="status"
             className={classNames(
-              "m-0 text-[15px] font-semibold",
+              "m-0 text-[15px] font-semibold max-md:rounded-lg max-md:px-3.5 max-md:py-3 max-md:font-bold",
               result === "bad"
-                ? "text-bad"
+                ? "text-bad max-md:bg-bad-bg"
                 : result === "near"
-                  ? "text-warn"
-                  : "text-ok",
+                  ? "text-warn max-md:bg-ok-bg max-md:text-ok"
+                  : "text-ok max-md:bg-ok-bg",
             )}
           >
             {listen ? (
@@ -359,20 +370,22 @@ const MistakeReviewCard = ({
             </TextButton>
           )}
           {/* On a phone Lanjut stays above the bottom nav. */}
-          <div className="flex flex-col gap-2 max-md:sticky max-md:bottom-[calc(76px+env(safe-area-inset-bottom))] max-md:-mx-1 max-md:bg-surface max-md:px-1 max-md:py-2">
-            <Button
-              variant="green"
-              size="lg"
-              autoFocus
-              onClick={() => settle() && grade()}
-              className="w-full"
-            >
-              Lanjut
-            </Button>
-            <span className="text-center text-[13px] font-medium text-ink-3">
-              {comesBack(how)}
-            </span>
-          </div>
+          <ActionBar>
+            <div className="flex flex-col gap-2">
+              <Button
+                variant="green"
+                size="lg"
+                autoFocus
+                onClick={() => settle() && grade()}
+                className="w-full"
+              >
+                Lanjut
+              </Button>
+              <span className="text-center text-[13px] font-medium text-ink-3 max-md:text-ink-2">
+                {comesBack(how)}
+              </span>
+            </div>
+          </ActionBar>
         </>
       ) : (
         <>
@@ -381,8 +394,21 @@ const MistakeReviewCard = ({
               <span className="text-sm font-medium text-ink-2">
                 Dengarkan, lalu tulis kalimatnya.
               </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <Button variant="green" onClick={() => play(false)}>
+              {/* Phones: a big play button that shows it is playing. */}
+              <span className="self-center md:hidden">
+                <PlayPulse
+                  playing={playing}
+                  label={plays ? "Putar lagi" : "Putar"}
+                  onClick={() => play(false)}
+                  idleSize={64}
+                />
+              </span>
+              <div className="flex flex-wrap items-center gap-2 max-md:justify-center">
+                <Button
+                  variant="green"
+                  onClick={() => play(false)}
+                  className="max-md:hidden"
+                >
                   <LuPlay aria-hidden size={16} />
                   {plays ? "Putar lagi" : "Putar"}
                 </Button>
@@ -394,7 +420,7 @@ const MistakeReviewCard = ({
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <span className="text-[13px] font-semibold text-bad">
+              <span className="text-[13px] font-semibold text-bad flat:font-extrabold">
                 {shown !== m.wrong
                   ? anyMarked
                     ? "Jawabanmu terakhir masih salah di bagian yang ditandai"
@@ -403,7 +429,7 @@ const MistakeReviewCard = ({
                     ? "Kalimat ini salah di bagian yang ditandai"
                     : "Kalimat ini salah"}
               </span>
-              <p className="m-0 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
+              <p className="m-0 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink max-md:text-[22px] max-md:leading-8 flat:font-extrabold">
                 <Marked parts={marked} />
               </p>
               {!!meaning && (
@@ -464,7 +490,7 @@ const MistakeReviewCard = ({
                     }
                   }}
                   className={classNames(
-                    "h-11 w-11 shrink-0",
+                    "h-11 w-11 shrink-0 max-md:size-13! flat:border flat:border-line!",
                     recording && "border-bad-line! bg-bad-bg! text-bad!",
                   )}
                 >
@@ -481,14 +507,16 @@ const MistakeReviewCard = ({
                   )}
                 </IconButton>
               )}
-              <Button
-                type="submit"
-                variant="green"
-                disabled={!typed.trim() || busy || recording || arming}
-                className="shrink-0"
-              >
-                Cek
-              </Button>
+              <ActionBar>
+                <Button
+                  type="submit"
+                  variant="green"
+                  disabled={!typed.trim() || busy || recording || arming}
+                  className="shrink-0 max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+                >
+                  Cek
+                </Button>
+              </ActionBar>
             </div>
             {arming && (
               <span

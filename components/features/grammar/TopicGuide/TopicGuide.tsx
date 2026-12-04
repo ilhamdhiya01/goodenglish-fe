@@ -27,7 +27,7 @@ const TopicGuide = React.memo(
           d={d}
           practice
           reference={
-            <Card pad="lg" className="gap-4">
+            <Card pad="lg" section className="gap-4">
               <div className="flex flex-col gap-1">
                 <SectionLabel tone="green">{table.title}</SectionLabel>
                 <span className="text-sm leading-5 text-pretty text-ink-2">

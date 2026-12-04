@@ -23,6 +23,10 @@ const halfOfPre = () => {
 const runner = (page: Page) =>
   page.getByRole("dialog", { name: /Tes penempatan|Ujian akhir level/ });
 
+/** The placement result: a label wider, the heading on a phone. */
+const placementResult = (page: Page) =>
+  page.getByText(/^(Hasil tes penempatan|Hasil: .*)$/);
+
 /** Answer the current question with anything, then go on. */
 const answerAny = async (page: Page) => {
   const d = runner(page);
@@ -81,7 +85,7 @@ test.describe("pelajar baru", () => {
     // Dictation questions play their sentence.
     let played = false;
     for (let i = 0; i < 45; i++) {
-      if (await page.getByText("Hasil tes penempatan").isVisible()) break;
+      if (await placementResult(page).isVisible()) break;
       // A level passed: its score, then on to the next level.
       const onward = page.getByRole("button", { name: /^Lanjut ke / });
       if (await onward.isVisible()) {
@@ -96,7 +100,7 @@ test.describe("pelajar baru", () => {
       }
       await answerAny(page);
     }
-    await expect(page.getByText("Hasil tes penempatan")).toBeVisible();
+    await expect(placementResult(page)).toBeVisible();
     await expect(page.getByText(/Pemula · minggu 1/)).toBeVisible();
     expect(played).toBe(true);
     await axe(page, "hasil");

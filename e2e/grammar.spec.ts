@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { openApp, startPractice } from "./support/app";
 import { expect, test } from "./support/fixtures";
 
 // Panduan grammar after the redesign: section navigation, the bank of
@@ -11,10 +11,16 @@ const isPhone = (page: Page) => page.viewportSize()!.width < 700;
 const feedback = (page: Page) =>
   page.getByText(/^(Benar\.|Kurang tepat\.)/).first();
 
-test("pindah bagian lewat daftar (atau Select di HP)", async ({ page }) => {
+test("pindah bagian lewat daftar (di HP: ▾ di samping judul)", async ({
+  page,
+}) => {
   await openApp(page, "/grammar/istilah");
   if (isPhone(page)) {
-    await page.getByRole("combobox", { name: /Bagian/ }).selectOption("tense");
+    await page.getByRole("button", { name: "Pilih bagian" }).click();
+    await page
+      .getByRole("dialog", { name: "Pilih bagian" })
+      .getByRole("button", { name: "Memilih tense" })
+      .click();
   } else {
     await page
       .getByRole("navigation", { name: "Bagian panduan grammar" })
@@ -40,6 +46,19 @@ test("garis waktu Was / Have / Been berlabel", async ({ page }) => {
 
 test("bank soal: pilih set lain", async ({ page }) => {
   await openApp(page, "/grammar/thit");
+  // Phone: tapping a set opens its questions; back, and it is in the list.
+  if (isPhone(page)) {
+    await startPractice(page, 1);
+    const screen = page.getByRole("dialog");
+    await expect(
+      screen.getByRole("heading", { name: /^SET 2 · / }),
+    ).toBeVisible();
+    await expect(screen.getByText("Soal 1 / 20")).toBeVisible();
+    await screen.getByRole("button", { name: "Kembali" }).click();
+    // Nothing answered: the set isn't marked as in progress.
+    await expect(screen.getByText(/^Lanjut · soal/)).toHaveCount(0);
+    return;
+  }
   const sets = page.locator("button[aria-pressed]").filter({
     has: page.getByRole("progressbar"),
   });
@@ -78,9 +97,12 @@ for (const [stage, pill] of [
   }) => {
     test.setTimeout(120_000);
     await openApp(page, "/grammar/thit");
+    // Phone: tapping the set starts it (stage 1), then the tab switches;
+    // wider: the stage first, then "Mulai 20 soal" if nothing runs yet.
+    if (isPhone(page)) await startPractice(page);
     await page.getByRole("button", { name: pill }).click();
-    if (await page.getByRole("button", { name: "Mulai 20 soal" }).count())
-      await page.getByRole("button", { name: "Mulai 20 soal" }).click();
+    const mulai = page.getByRole("button", { name: "Mulai 20 soal" });
+    if (!isPhone(page) && (await mulai.count())) await mulai.click();
     for (let i = 0; i < 20; i++) {
       await expect(page.getByText(`Soal ${i + 1} / 20`)).toBeVisible();
       await answerOne(page, stage);

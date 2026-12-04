@@ -24,7 +24,13 @@ export interface GuideStep {
   title: string;
   /** Plain text; <b> is allowed. */
   text: string;
+  /** Title and text on a phone, where what they name sits elsewhere. */
+  phoneTitle?: string;
+  phoneText?: string;
   side?: "top" | "right" | "bottom" | "left";
+  /** Adds the "bisa dipasang" box (with its action) when this device can
+   * install GoodEnglish. */
+  install?: true;
 }
 
 export interface GuideTour {
@@ -44,16 +50,22 @@ export const GUIDE_TOURS: GuideTour[] = [
       {
         title: "Selamat datang di GoodEnglish",
         text: "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi dari menu akun › <b>Lihat panduan</b>.",
+        phoneText:
+          "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi dari <b>Pengaturan</b>.",
       },
       {
         el: "langkah-hari-ini",
         title: "Langkah hari ini",
         text: "Mulai dari sini setiap hari. Kerjakan langkahnya berurutan; tombol <b>Buka</b> membawamu ke latihannya.",
+        phoneText:
+          "Mulai dari sini setiap hari. Kerjakan langkahnya berurutan; tombol birunya membawamu ke latihan berikutnya.",
       },
       {
         el: "durasi",
         title: "Berapa lama hari ini?",
         text: "Pilih 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
+        phoneText:
+          "Di <b>Atur</b> kamu bisa memilih 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
       },
       {
         title: "Ritme satu minggu",
@@ -73,6 +85,10 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "menu-akun",
         title: "Menu akun",
         text: "Ganti tema, pilih suara, dan <b>Ekspor progres</b> untuk cadangan. Panduan ini juga bisa dibuka lagi dari sini.",
+        phoneTitle: "Pengaturan",
+        phoneText:
+          "Di <b>Pengaturan</b> kamu bisa ganti tema, pilih suara, dan mengekspor progres untuk cadangan. Panduan ini juga bisa dibuka lagi dari sana.",
+        install: true,
       },
     ],
   },
@@ -90,11 +106,16 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "mode-belajar",
         title: "Mode",
         text: "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, atau pakai mode tes.",
+        phoneTitle: "Mode & jenis",
+        phoneText:
+          "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, pakai mode tes, atau saring jenis kata.",
       },
       {
         el: "kalimatku",
         title: "Kalimatku",
         text: "Tulis kalimatmu sendiri dengan kata ini. Kalau Tanya AI aktif, kalimatnya bisa dicek, dan yang salah masuk Buku kesalahanku.",
+        phoneText:
+          "Di <b>Bentuk & catatan</b> ada <b>Kalimatku</b>: tulis kalimatmu sendiri dengan kata ini. Kalau Tanya AI aktif, kalimatnya bisa dicek, dan yang salah masuk Buku kesalahanku.",
       },
       {
         el: "tes-cepat",
@@ -122,6 +143,8 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "kartu-kesalahan",
         title: "Kartu kesalahan",
         text: "Nyalakan supaya kesalahan dari Buku kesalahanku ikut diulang di sini.",
+        phoneText:
+          "Di <b>⋯</b> ada <b>Sertakan kartu kesalahan</b>: nyalakan supaya kesalahan dari Buku kesalahanku ikut diulang di sini.",
       },
     ],
   },

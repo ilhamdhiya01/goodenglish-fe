@@ -1,6 +1,11 @@
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import {
+  errorsPart,
+  openApp,
+  pickErrorsLevel,
+  pickPronSection,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken } from "./support/mock-api";
 
@@ -14,14 +19,18 @@ test.describe("skenario", () => {
     page,
   }) => {
     await openApp(page, "/scenario");
-    const title = page.locator("span.text-xl").first();
+    // Phone (mock HP): the title is the button that opens the list.
+    const title = isPhone(page)
+      ? page.getByRole("button", { name: /^Skenario ·/ })
+      : page.locator("span.text-xl").first();
     const before = await title.textContent();
     if (isPhone(page)) {
-      const select = page.getByRole("combobox", { name: "Skenario" });
-      const values = await select
-        .locator("option")
-        .evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value));
-      await select.selectOption(values[1]);
+      await title.click();
+      await page
+        .getByRole("dialog", { name: "Pilih skenario" })
+        .locator("button:not([aria-current]):not([aria-label])")
+        .first()
+        .click();
     } else {
       await page
         .getByRole("navigation", { name: "Daftar skenario" })
@@ -43,6 +52,26 @@ test.describe("skenario", () => {
       .first()
       .click();
     await expect.poll(async () => (await spoken(page)).length).toBe(n + 1);
+  });
+
+  test("ganti level: skenario ikut berganti tanpa muat ulang", async ({
+    page,
+  }) => {
+    await openApp(page, "/scenario");
+    const title = isPhone(page)
+      ? page.getByRole("button", { name: /^Skenario ·/ })
+      : page.locator("span.text-xl").first();
+    await expect(title).toContainText("Daily standup");
+    await page.getByRole("button", { name: /pilih level$/ }).click();
+    await page
+      .getByRole("menuitemradio", { name: /Pemula/ })
+      .or(
+        page
+          .getByRole("dialog", { name: "Pilih level" })
+          .getByRole("button", { name: /Pemula/ }),
+      )
+      .click();
+    await expect(title).toContainText("Kenalan pertama kali");
   });
 
   test("sembunyikan baris You lalu buka satu", async ({ page }) => {
@@ -74,9 +103,12 @@ test.describe("skenario", () => {
     // Key-phrase tiles are titled 'Dengarkan "…"'.
     await page.locator('button[title^="Dengarkan \\""]').first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await page
-      .getByRole("table")
-      .getByRole("button", { name: "Dengarkan" })
+    // Phone: each variant is a row that speaks when tapped.
+    await (
+      isPhone(page)
+        ? page.getByRole("button", { name: /^Kamu / })
+        : page.getByRole("table").getByRole("button", { name: "Dengarkan" })
+    )
       .first()
       .click();
     await expect.poll(async () => (await spoken(page)).length).toBe(2);
@@ -89,15 +121,43 @@ test.describe("kesalahan umum", () => {
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await page
-      .getByRole("combobox", { name: "Level", exact: true })
-      .selectOption("all");
+    await pickErrorsLevel(page, "Semua level");
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
+  });
+
+  test("ganti level di bar atas: kesalahan level itu", async ({ page }) => {
+    await openApp(page, "/errors");
+    // A quiz running on the old level goes back to Baca.
+    await errorsPart(page, /^Kuis · \d+/).click();
+    await expect(page.getByTestId("error-option").first()).toBeVisible();
+    await page.getByRole("button", { name: /pilih level$/ }).click();
+    await page
+      .getByRole("menuitemradio", { name: /Pemula/ })
+      .or(
+        page
+          .getByRole("dialog", { name: "Pilih level" })
+          .getByRole("button", { name: /Pemula/ }),
+      )
+      .click();
+    // Phone: the level is the page's title; wider: the Level select.
+    if (isPhone(page))
+      await expect(
+        page.getByRole("button", { name: /^Kesalahan umum/ }),
+      ).toHaveText(/Pemula/);
+    else
+      await expect(
+        page.getByRole("combobox", { name: "Level", exact: true }),
+      ).toHaveValue("beginner");
+    await expect(page.getByTestId("error-option")).toHaveCount(0);
+    await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
+      isPhone(page) ? "aria-selected" : "aria-pressed",
+      "true",
+    );
   });
 
   test("kuis: pilih jawaban, lihat alasan, lanjut", async ({ page }) => {
     await openApp(page, "/errors");
-    await page.getByRole("button", { name: /^Kuis · \d+ soal/ }).click();
+    await errorsPart(page, /^Kuis · \d+/).click();
     await page.getByTestId("error-option").first().click();
     await expect(page.getByRole("status")).toContainText(/Benar|Yang benar/);
     await expect(page.getByText(/benar \d+\/1 · soal 1\//)).toBeVisible();
@@ -117,16 +177,13 @@ test.describe("pelafalan", () => {
       "Ucapan cepat",
       "Saat mentok",
     ]) {
-      await page.getByRole("button", { name: sec, exact: true }).click();
-      await expect(
-        page.getByRole("button", { name: sec, exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
+      await pickPronSection(page, sec);
       const before = (await spoken(page)).length;
       // The first speakable control in the section: a tile, a speaker
       // button or a "dengar …" action.
       await page
         .locator(
-          'main button:not([aria-pressed]):not([aria-label="Sembunyikan untuk hari ini"])',
+          'main button:not([aria-pressed]):not([aria-haspopup]):not([aria-label="Sembunyikan untuk hari ini"])',
         )
         .first()
         .click();
@@ -138,9 +195,7 @@ test.describe("pelafalan", () => {
 
   test("tekanan kata: huruf kapital tetap ada", async ({ page }) => {
     await openApp(page, "/pronunciation");
-    await page
-      .getByRole("button", { name: "Tekanan kata", exact: true })
-      .click();
+    await pickPronSection(page, "Tekanan kata");
     await expect(page.getByText(/[a-z][A-Z]{2,}/).first()).toBeVisible();
   });
 });
@@ -151,9 +206,13 @@ test.describe("cheat sheet", () => {
   }) => {
     await openApp(page, "/cheatsheet");
     if (isPhone(page)) {
-      const select = page.getByRole("combobox", { name: "Isi" });
-      const last = await select.locator("option").last().getAttribute("value");
-      await select.selectOption(last!);
+      // Phone (mock HP): "Isi · …" opens the parts in a sheet.
+      await page.getByRole("button", { name: /^Isi ·/ }).click();
+      await page
+        .getByRole("dialog", { name: "Isi" })
+        .getByRole("button")
+        .last()
+        .click();
     } else {
       await page
         .getByRole("navigation", { name: "Isi cheat sheet" })

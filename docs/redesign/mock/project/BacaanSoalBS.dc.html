@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan · Bacaan · soal benar/salah</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2356bd}a:hover{color:#2b3440}
+button{font: inherit}
+@keyframes ge-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
+@keyframes ge-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ge-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ge-anim{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #2b3440; font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e3e8ee">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border: 0; background: none; color: #2b3440; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+<span style="flex: 1; font-weight: 800; font-size: 16px">Soal pemahaman</span><span style="font-size: 13px; font-weight: 700; color: #5d6b7a; flex: none">Soal 4 / 5</span></div><div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px"><div style="height: 8px; border-radius: 4px; background: #f5f7f9; overflow: hidden"><div style="width: 80%; height: 8px; background: #2f6fed"></div></div><span style="font-size: 18px; line-height: 26px; font-weight: 800">Stargazing needs an expensive telescope.</span><div style="display: flex; gap: 10px"><button type="button" style="flex: 1; min-height: 88px; padding: 12px; border: 1px solid #e3e8ee; border-radius: 16px; background: #ffffff; color: #2b3440; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span style="font-size: 18px; font-weight: 800">Benar</span></button><button type="button" style="flex: 1; min-height: 88px; padding: 12px; border: 1px solid #e3e8ee; border-radius: 16px; background: #ffffff; color: #2b3440; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span style="font-size: 18px; font-weight: 800">Salah</span></button></div><span style="font-size: 13px; line-height: 18px; color: #5d6b7a">Jawaban dinilai sekaligus setelah soal terakhir.</span><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: #2356bd">Lihat teksnya lagi</a></div><div style="position: absolute; left: 0; right: 0; bottom: 0px; padding: 12px 20px 16px; background: #ffffff; border-top: 1px solid #e3e8ee; display: flex; flex-direction: column; gap: 8px"><button type="button" style="height: 52px; border: 0; border-radius: 14px; background: #2f6fed; color: #ffffff; font-weight: 800; font-size: 16px; width: 100%">Soal berikutnya</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

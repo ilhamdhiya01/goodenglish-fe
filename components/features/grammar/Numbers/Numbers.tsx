@@ -59,7 +59,7 @@ const Numbers = React.memo(() => {
         </span>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
-        <Card pad="lg" className="gap-3">
+        <Card pad="lg" section className="gap-3">
           <SectionLabel tone="green">
             1 · Cardinal numbers (angka kardinal)
           </SectionLabel>
@@ -91,7 +91,7 @@ const Numbers = React.memo(() => {
             </div>
           </div>
         </Card>
-        <Card pad="lg" className="gap-3">
+        <Card pad="lg" section className="gap-3">
           <SectionLabel tone="green">
             2 · Ordinal numbers (angka ordinal)
           </SectionLabel>

@@ -26,14 +26,18 @@ const SearchScreen = ({ onClose }: { onClose: () => void }) => {
       aria-modal="true"
       aria-label="Cari kata"
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex animate-[fade-in_150ms_var(--ease-lompat)] flex-col gap-3 bg-paper pt-[max(12px,env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)] outline-none"
+      className="fixed inset-0 z-50 flex animate-[fade-in_150ms_var(--ease-lompat)] flex-col bg-paper pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] outline-none"
     >
       <GlobalSearch
         variant="screen"
         onPicked={onClose}
         before={
-          <IconButton aria-label="Tutup pencarian" onClick={onClose}>
-            <LuChevronLeft aria-hidden size={20} />
+          <IconButton
+            aria-label="Tutup pencarian"
+            onClick={onClose}
+            className="max-md:text-ink"
+          >
+            <LuChevronLeft aria-hidden size={22} />
           </IconButton>
         }
       />

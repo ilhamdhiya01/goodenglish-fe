@@ -97,6 +97,7 @@
   --radius-full: 999px; /* pill, progres, tombol speaker */
 
   --shadow-overlay: 0 18px 40px rgba(30, 50, 90, 0.16); /* hanya dropdown, modal, lembar */
+  --shadow-raised: 0 1px 3px rgba(27, 34, 43, 0.12); /* tab aktif (Tabs) */
 
   /* Buka/tutup panel dan lembar (200ms). */
   --ease-lompat: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -106,13 +107,13 @@
   --breakpoint-lg: 68.75rem;
 }
 
-/* Tinggi bar atas yang menempel (--bar-h): 58px di HP, 76px mulai 700px.
+/* Tinggi bar atas yang menempel (--bar-h): 56px di HP, 76px mulai 700px.
    Di Retro strip cetak (--stripe-h) menempel di atasnya. Bagian sticky di
    halaman (toolbar, daftar isi) memakai --shell-top, jumlah keduanya,
    supaya tidak tertutup. Ditaruh di :root agar ikut terbaca di portal dan
    dialog. */
 :root {
-  --bar-h: calc(58px + env(safe-area-inset-top));
+  --bar-h: calc(56px + env(safe-area-inset-top));
   --stripe-h: 0px;
   --shell-top: calc(var(--bar-h) + var(--stripe-h));
   /* Bentuk tepi bawah kontrol dan kartu (lihat @utility edge). Warnanya
@@ -134,6 +135,41 @@
 @media (min-width: 43.75rem) {
   :root {
     --bar-h: 76px;
+  }
+}
+/* HP dengan tema Terang (tanpa data-theme): datar seperti mock HP, garis
+   1px tanpa tepi bawah tebal. Gelap, Retro dan Buku tulis tetap tebal. */
+@media (width < 43.75rem) {
+  :root:not([data-theme]) {
+    --edge-offset: 0 0 0;
+    --edge-card-offset: 0 0 0;
+    --card-border: 1px;
+  }
+}
+/* HP: tinggi menu bawah (--nav-h) dan jarak bawah ActionBar. Layar fokus
+   (ada FocusHeader) tampil tanpa bar atas dan menu bawah, jadi ActionBar
+   turun ke tepi layar. */
+@media (width < 43.75rem) {
+  :root {
+    --nav-h: calc(68px + env(safe-area-inset-bottom));
+    --action-pb: 12px;
+  }
+  :root:has([data-focus-screen]) {
+    --nav-h: 0px;
+    --action-pb: max(16px, env(safe-area-inset-bottom));
+  }
+  :root:has([data-focus-screen]) [data-app-bar] {
+    display: none;
+  }
+}
+/* flat: = HP dengan tema Terang (blok di atas), untuk komponen dasar. :where()
+   menjaga bobotnya setara satu kelas, jadi hover:/focus:/disabled: tetap
+   menang, sama seperti max-md:. */
+@custom-variant flat {
+  @media (width < 43.75rem) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
   }
 }
 
@@ -578,16 +614,41 @@ input::placeholder {
     &:nth-child(4n) {
       rotate: 0.4deg;
     }
+    /* HP: kartu yang memuat bar bawah (ActionBar) tetap lurus. Kotak yang
+       diputar menjadi acuan elemen fixed di dalamnya, jadi bar akan
+       menempel ke kartu, bukan ke bawah layar. */
+    @media (width < 43.75rem) {
+      &:has([data-action-bar]) {
+        rotate: none;
+      }
+    }
   }
 }
 /* Kartu kertas yang bertumpuk ke bawah (daftar kata, langkah Rencana)
    diberi jarak lebih, supaya selotipnya tidak menempel ke kartu di
-   atasnya. Hanya tumpukan vertikal: kartu berjajar tetap sejajar. */
+   atasnya. Hanya tumpukan vertikal: kartu berjajar tetap sejajar.
+   md:paper-card = kartu yang di HP bukan kotak (Card section/plain). */
 [data-theme="buku"]
   :is(.flex-col, ol, ul)
   > :is(.paper-card, :has(> .paper-card))
   + :is(.paper-card, :has(> .paper-card)) {
   margin-top: 12px;
+}
+@media (width >= 43.75rem) {
+  [data-theme="buku"]
+    :is(.flex-col, ol, ul)
+    > :is(
+      .paper-card,
+      .md\:paper-card,
+      :has(> :is(.paper-card, .md\:paper-card))
+    )
+    + :is(
+      .paper-card,
+      .md\:paper-card,
+      :has(> :is(.paper-card, .md\:paper-card))
+    ) {
+    margin-top: 12px;
+  }
 }
 /* Kertas tempel (Fokus tense): pin merah, bukan selotip. */
 @utility paper-note {
@@ -715,6 +776,125 @@ input::placeholder {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+/* HP: panduan jadi lembar bawah selebar layar (mock Panduan awal): titik
+   progres dan "Lewati panduan" di atas, lalu judul, teks, Kembali + Lanjut.
+   GuideHost memindahkannya ke atas bila elemen yang ditunjuk ada di bawah.
+   !important mengalahkan posisi yang ditulis driver.js di atribut style. */
+.ge-guide-dots {
+  display: none;
+}
+@media (width < 43.75rem) {
+  .driver-popover.ge-guide {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: auto;
+    max-width: none;
+    padding: 74px 20px max(24px, env(safe-area-inset-bottom));
+    border-width: var(--card-border) 0 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -8px 24px rgba(27, 34, 43, 0.18);
+  }
+  .driver-popover.ge-guide.ge-guide-top {
+    inset: 0 0 auto 0 !important;
+    padding-top: calc(74px + env(safe-area-inset-top));
+    padding-bottom: 24px;
+    border-width: 0 0 var(--card-border);
+    border-radius: 0 0 22px 22px;
+  }
+  .ge-guide-top .driver-popover-close-btn,
+  .ge-guide-top .ge-guide-dots {
+    top: calc(18px + env(safe-area-inset-top));
+  }
+  .ge-guide .driver-popover-title {
+    padding-right: 0;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .ge-guide .driver-popover-description {
+    margin-top: 12px;
+  }
+  .ge-guide-dots {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    display: flex;
+    height: 44px;
+    align-items: center;
+    gap: 6px;
+  }
+  .ge-guide-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-line);
+  }
+  .ge-guide-dots .on {
+    width: 18px;
+    background: var(--color-accent);
+  }
+  .ge-guide .driver-popover-close-btn {
+    top: 18px;
+    right: 20px;
+    width: auto;
+    height: 44px;
+    font-size: 0;
+  }
+  .ge-guide .driver-popover-close-btn::after {
+    content: "Lewati panduan";
+    color: var(--color-ink-2);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  /* "2 dari 7" stays for screen readers; the dots show it. */
+  .ge-guide .driver-popover-progress-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ge-guide .driver-popover-footer {
+    margin-top: 16px;
+  }
+  .ge-guide .driver-popover-navigation-btns {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+  }
+  .ge-guide .driver-popover-navigation-btns button + button {
+    margin-inline-start: 0;
+  }
+  /* First step: no "Kembali" at all, as in the mock. */
+  .ge-guide .driver-popover-prev-btn.driver-popover-btn-disabled {
+    display: none;
+  }
+  .ge-guide .driver-popover-footer-btn {
+    min-height: 48px;
+    justify-content: center;
+    padding: 0 18px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .ge-guide .driver-popover-footer .driver-popover-next-btn {
+    flex: 1;
+    font-weight: 800;
+  }
+  :root:not([data-theme]) .ge-guide .driver-popover-title {
+    font-weight: 800;
+  }
+  :root:not([data-theme]) .ge-guide .driver-popover-footer-btn {
+    border-width: 1px;
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+  :root:not([data-theme])
+    .ge-guide
+    .driver-popover-footer
+    .driver-popover-next-btn {
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
 /* Tombol "Hafal" di kartu kata: stempel hijau yang miring. */
 @utility stamp {
   [data-theme="buku"] & {
@@ -780,6 +960,28 @@ input::placeholder {
 @keyframes mark-sweep {
   from {
     background-size: 0% 8px;
+  }
+}
+
+/* Suara sedang diputar (PlayPulse): cincin melebar dan memudar, batang
+   naik-turun. */
+@keyframes play-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes play-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
   }
 }
 

@@ -166,7 +166,10 @@ const Example = ({
   );
 
 // The word card's two grid cells: content (left) and actions (right).
+// Phones (mock HP): "Sebelum ditandai hafal", the meaning large, then `ask`
+// over the field or microphone, the hint, and a full-width Cek.
 const Layout = ({
+  ask,
   head,
   id,
   ex,
@@ -177,6 +180,8 @@ const Layout = ({
   message,
   actions,
 }: Pick<Props, "id" | "ex" | "target" | "exId"> & {
+  /** Phones: the line over the field ("Ketik kata Inggrisnya"). */
+  ask: string;
   head: React.ReactNode;
   proved: boolean;
   fill?: string;
@@ -185,10 +190,16 @@ const Layout = ({
 }) => (
   <>
     <div className="flex min-w-0 flex-col gap-1.5 md:gap-2">
+      <span className="text-[13px] font-extrabold text-accent-edge max-md:-order-2 md:hidden">
+        Sebelum ditandai hafal
+      </span>
+      <span className="pt-1 text-[13px] font-extrabold text-ink-2 md:hidden">
+        {ask}
+      </span>
       <div className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1">
         {head}
       </div>
-      <p className="m-0 text-[15px] leading-[22px] font-semibold text-pretty text-ink">
+      <p className="m-0 text-[15px] leading-[22px] font-semibold text-pretty text-ink max-md:-order-1 max-md:text-[22px] max-md:leading-7 max-md:font-extrabold">
         {id}
       </p>
       <Example ex={ex} target={target} proved={proved} fill={fill} />
@@ -197,11 +208,18 @@ const Layout = ({
           {exId}
         </span>
       )}
-      <div role="status" className="min-h-[18px]">
+      <div
+        role="status"
+        className={classNames(
+          "min-h-[18px]",
+          proved &&
+            "max-md:rounded-lg max-md:bg-ok-bg max-md:px-3.5 max-md:py-3",
+        )}
+      >
         {message}
       </div>
     </div>
-    <div className="flex flex-row-reverse items-center justify-between gap-2 md:col-start-2 md:row-start-1 md:flex-col md:items-stretch">
+    <div className="flex flex-row-reverse items-center justify-between gap-2 md:col-start-2 md:row-start-1 md:flex-col md:items-stretch max-md:[&>button:first-child]:min-h-13 max-md:[&>button:first-child]:text-base max-md:[&>button:first-child]:font-extrabold">
       {actions}
     </div>
   </>
@@ -269,6 +287,7 @@ const TypeProof = ({
   return (
     <Layout
       {...props}
+      ask={phrase ? "Ketik ungkapan Inggrisnya" : "Ketik kata Inggrisnya"}
       head={
         <form
           className="w-full max-w-[420px]"
@@ -495,6 +514,11 @@ const SayProof = (props: Props) => {
   return (
     <Layout
       {...props}
+      ask={
+        /\s/.test(en.trim())
+          ? "Ucapkan ungkapan Inggrisnya"
+          : "Ucapkan kata Inggrisnya"
+      }
       head={passed || failed ? <Shown en={en} /> : <Covered />}
       proved={passed}
       message={

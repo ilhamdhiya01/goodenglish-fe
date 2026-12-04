@@ -26,7 +26,7 @@ const ScrollTopButton = React.memo(() => {
       aria-hidden={!show}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={classNames(
-        "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(84px+env(safe-area-inset-bottom))] z-20 transition-opacity duration-200 md:bottom-6",
+        "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(var(--nav-h)+var(--action-h,0px)+16px)] z-20 transition-opacity duration-200 md:bottom-6",
         show ? "opacity-100" : "pointer-events-none opacity-0",
       )}
     >

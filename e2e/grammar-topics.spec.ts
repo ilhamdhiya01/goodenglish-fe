@@ -1,4 +1,4 @@
-import { openApp } from "./support/app";
+import { openApp, startPractice } from "./support/app";
 import { expect, test } from "./support/fixtures";
 
 // The seven topics added to Panduan grammar: each page shows its lookup
@@ -20,7 +20,7 @@ for (const [sub, table] of TOPICS) {
     await openApp(page, `/grammar/${sub}`);
     await expect(page.getByText(table)).toBeVisible();
     await expect(page.getByText(/^Penjelasan · \d+ langkah$/)).toBeVisible();
-    await page.getByRole("button", { name: "Mulai 20 soal" }).click();
+    await startPractice(page);
     await expect(page.getByText("Soal 1 / 20")).toBeVisible();
     await expect(page.getByTestId("practice-option")).toHaveCount(4);
   });

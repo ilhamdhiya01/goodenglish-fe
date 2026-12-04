@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import { FIELD_CLASS } from "@/components/ui/input/Input";
@@ -34,13 +35,16 @@ const CheckpointCard = ({
   const pas = kata >= RENCANA.ringkasanMin && kata <= RENCANA.ringkasanMax;
 
   return (
-    <Card tone={cp.lulus ? "done" : "line"} className="gap-3">
+    <Card tone={cp.lulus ? "done" : "line"} section className="gap-3">
       <SectionLabel tone={cp.lulus ? "ok" : "green"}>
         Checkpoint minggu ini · minggu {minggu}
       </SectionLabel>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {cp.syarat.map((s) => (
-          <li key={s.id} className="flex items-start gap-2.5">
+          <li
+            key={s.id}
+            className="flex items-start gap-2.5 max-md:items-center max-md:border-b-2 max-md:border-line max-md:py-2 flat:border-b"
+          >
             <span
               aria-hidden
               className={`mt-0.5 w-5 shrink-0 text-center font-bold ${s.ok ? "text-ok" : "text-ink-3"}`}
@@ -61,12 +65,21 @@ const CheckpointCard = ({
               {!s.ok && (
                 <Link
                   href={s.tautan}
-                  className="self-start text-[13px] font-semibold text-accent-edge focus-ring hover:underline"
+                  className="self-start text-[13px] font-semibold text-accent-edge focus-ring hover:underline max-md:hidden"
                 >
                   Kerjakan →
                 </Link>
               )}
             </span>
+            {/* Phones: on the right of the row. */}
+            {!s.ok && (
+              <Link
+                href={s.tautan}
+                className="ml-auto flex min-h-11 shrink-0 items-center text-sm font-bold text-link underline decoration-link-line decoration-2 underline-offset-[3px] focus-ring md:hidden"
+              >
+                Kerjakan →
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -94,19 +107,21 @@ const CheckpointCard = ({
           >
             {kata} kata
           </span>
-          <Button
-            className="self-start"
-            disabled={!pas}
-            onClick={() => {
-              laporAktivitas("ringkasan_tugas", {
-                jumlah: kata,
-                data: { teks: teks.trim().slice(0, 1200) },
-              });
-              setTeks("");
-            }}
-          >
-            Simpan ringkasan
-          </Button>
+          <ActionBar>
+            <Button
+              className="self-start max-md:w-full"
+              disabled={!pas}
+              onClick={() => {
+                laporAktivitas("ringkasan_tugas", {
+                  jumlah: kata,
+                  data: { teks: teks.trim().slice(0, 1200) },
+                });
+                setTeks("");
+              }}
+            >
+              Simpan ringkasan
+            </Button>
+          </ActionBar>
         </div>
       )}
 

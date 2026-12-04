@@ -1,6 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 
-import { acceptConfirm, navLink, openApp } from "./support/app";
+import {
+  acceptConfirm,
+  answerReadingQuiz,
+  navLink,
+  openApp,
+  pickVocabType,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
   adminSession,
@@ -24,24 +30,15 @@ test.describe("pelajar", () => {
     await page
       .getByRole("button", { name: /Selesai membaca · jawab 5 soal/ })
       .click();
-    const answerWrong = async () => {
-      for (let i = 0; i < 3; i++)
-        await page
-          .getByRole("button", { name: /Wrong 1/ })
-          .nth(i)
-          .click();
-      await page
-        .getByRole("button", { name: /Salah$/ })
-        .first()
-        .click();
-      await page.getByRole("textbox", { name: "Jawaban soal 5" }).fill("rain");
-      await page.getByRole("button", { name: "Periksa jawaban" }).click();
-    };
+    const answerWrong = () =>
+      answerReadingQuiz(page, /Wrong 1/, "Salah", "rain");
+    // The label is upper case wider (theme), as written on a phone.
+    const notDone = page.getByText(/^belum selesai$/i);
     await answerWrong();
-    await expect(page.getByText("BELUM SELESAI")).toBeVisible();
+    await expect(notDone).toBeVisible();
     await page.getByRole("button", { name: "Ulangi soal (sekali)" }).click();
     await answerWrong();
-    await expect(page.getByText("BELUM SELESAI")).toBeVisible();
+    await expect(notDone).toBeVisible();
     // The one retry is used: only "Baca lagi" now.
     await expect(
       page.getByRole("button", { name: "Ulangi soal (sekali)" }),
@@ -110,7 +107,7 @@ test.describe("pelajar", () => {
       .toEqual({ st: 0, due: today() + 1 });
 
     await page.getByRole("button", { name: "quokka", exact: true }).click();
-    await expect(sheet.getByText("Sudah ada di Ulang.")).toBeVisible();
+    await expect(sheet.getByText(/Sudah ada di Ulang/)).toBeVisible();
     await page.keyboard.press("Escape");
     expect(
       api.reading.filter((c) => c.call === "POST /reading/lookup"),
@@ -150,18 +147,12 @@ test.describe("pelajar", () => {
     await page
       .getByRole("button", { name: /Selesai membaca · jawab 5 soal/ })
       .click();
-    const check = page.getByRole("button", { name: "Periksa jawaban" });
-    await expect(check).toBeDisabled();
-    for (let i = 0; i < 3; i++) {
-      await page.getByRole("button", { name: /Right/ }).nth(i).click();
-    }
-    await page
-      .getByRole("button", { name: /Benar$/ })
-      .first()
-      .click();
-    await page.getByRole("textbox", { name: "Jawaban soal 5" }).fill("Puddles");
-    await check.click();
-    await expect(page.getByText("Skor 5/5")).toBeVisible();
+    // Phone: one question at a time, each to be answered before the next.
+    await expect(
+      page.getByRole("button", { name: /^(Periksa jawaban|Soal berikutnya)$/ }),
+    ).toBeDisabled();
+    await answerReadingQuiz(page, /Right/, "Benar", "Puddles");
+    await expect(page.getByText(/^Skor 5 ?\/ ?5$/)).toBeVisible();
     await expect(page.getByText(/1 kata disimpan ke Ulang/)).toBeVisible();
     await expect(page.getByText("Penjelasan 1.")).toBeVisible();
 
@@ -187,11 +178,7 @@ test.describe("pelajar", () => {
     // In-app navigation: the mock doesn't keep saved progress across reloads.
     await navLink(page, "Kosakata").filter({ visible: true }).first().click();
     await expect(page).toHaveURL(/\/vocab/);
-    await page.getByRole("button", { name: "Jenis" }).click();
-    await page
-      .getByRole("dialog", { name: "Jenis kata" })
-      .getByRole("button", { name: /Kataku \(pribadi\)/ })
-      .click();
+    await pickVocabType(page, "Kataku (pribadi)");
     // The card renders its badges in two layouts; one is visible.
     await expect(
       page.getByText("Pribadi", { exact: true }).filter({ visible: true }),
@@ -268,18 +255,24 @@ test.describe("bacaan harian", () => {
     await openApp(page, "/reading");
     const daily = page.getByRole("heading", { name: /Bacaan harian/ });
     await expect(daily).toBeVisible();
-    const links = page.getByRole("link", { name: /Hari ini|Kemarin|Teks A/ });
-    await expect(links.nth(0)).toContainText("Hari ini");
-    await expect(links.nth(0)).toContainText("Today's whales");
-    await expect(links.nth(1)).toContainText("Kemarin");
-    await expect(links.nth(2)).toContainText("Teks A");
+    // In main: the phone top bar has a "Hari ini 2/5" chip too.
+    const links = page
+      .getByRole("main")
+      .getByRole("link", { name: /Hari ini|Kemarin|Teks A/ });
+    // Phone: today's text is a card, its link "Mulai membaca" named fully.
+    await expect(links.nth(0)).toHaveAccessibleName(/Hari ini/);
+    await expect(links.nth(0)).toHaveAccessibleName(/Today's whales/);
+    await expect(links.nth(1)).toHaveAccessibleName(/Kemarin/);
+    await expect(links.nth(2)).toHaveAccessibleName(/Teks A/);
     const { violations } = await new AxeBuilder({ page })
       .include("main")
       .analyze();
     expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 
     await links.nth(0).click();
-    await expect(page.getByText(/bacaan harian · Hari ini/)).toBeVisible();
+    await expect(
+      page.getByText(/bacaan harian · hari ini/i).filter({ visible: true }),
+    ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Today's whales", level: 2 }),
     ).toBeVisible();

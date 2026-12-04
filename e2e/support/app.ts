@@ -23,19 +23,190 @@ export const globalSearchInput = async (page: Page): Promise<Locator> => {
 export const searchResults = (page: Page): Locator =>
   page.getByTestId("search-result");
 
-/** Account actions live in the ⋯ menu (computer) or "Lainnya" (phone). */
-export const clickAccountAction = async (page: Page, name: string) => {
+/** Phone Pengaturan rows that are named differently from the ⋯ menu. */
+const PHONE_ROW: Record<string, string> = {
+  "Pilih suara": "Suara pengucap",
+};
+
+/** Phone: the "Lainnya" page (menus that don't fit the bottom nav). */
+export const openMore = async (page: Page): Promise<Locator> => {
+  await page.getByRole("button", { name: "Lainnya" }).click();
+  return page.getByRole("region", { name: "Lainnya" });
+};
+
+/** Phone: the Pengaturan screen, from Lainnya or the top bar's ⋯. */
+export const openSettings = async (page: Page): Promise<Locator> => {
   const more = page.getByRole("button", { name: "Lainnya" });
-  if (isPhone(page) && (await more.isVisible())) {
-    await more.click();
+  if (await more.isVisible()) {
+    await (
+      await openMore(page)
+    )
+      .getByRole("button", { name: /^Pengaturan/ })
+      .click();
+  } else {
+    await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
+  }
+  return page.getByRole("dialog", { name: "Pengaturan" });
+};
+
+/** Account actions live in the ⋯ menu (computer); on a phone in Pengaturan,
+ * opened from "Lainnya" (Tes penempatan sits in Lainnya itself) or, with
+ * four menus or fewer, from the top bar's ⋯. */
+export const clickAccountAction = async (page: Page, name: string) => {
+  if (!isPhone(page)) {
+    await page.getByRole("button", { name: "Menu akun" }).click();
+    await page.getByRole("menuitem", { name }).click();
+    return;
+  }
+  if (
+    name === "Tes penempatan" &&
+    (await page.getByRole("button", { name: "Lainnya" }).isVisible())
+  ) {
+    await (await openMore(page)).getByRole("button", { name }).click();
+    return;
+  }
+  await (
+    await openSettings(page)
+  )
+    .getByRole("button", { name: new RegExp(`^${PHONE_ROW[name] ?? name}`) })
+    .click();
+};
+
+/** Ulang's "Sertakan kartu kesalahan" switch (phone: in the head's ⋯). */
+export const toggleReviewMistakes = async (page: Page) => {
+  if (!isPhone(page)) {
     await page
-      .getByRole("dialog", { name: "Lainnya" })
-      .getByRole("button", { name })
+      .getByRole("switch", { name: /Sertakan kartu kesalahan/ })
       .click();
     return;
   }
-  await page.getByRole("button", { name: "Menu akun" }).click();
-  await page.getByRole("menuitem", { name }).click();
+  await page.getByRole("button", { name: "Opsi ulang" }).click();
+  await page
+    .getByRole("dialog", { name: "Opsi ulang" })
+    .getByRole("switch", { name: /Sertakan kartu kesalahan/ })
+    .click();
+  await page.keyboard.press("Escape");
+};
+
+/** Grammar's Latihan soal, with a set running. Phone: the bar opens the
+ * sets and tapping one (the first, or `set`) starts it; wider: "Mulai 20
+ * soal" in the page. */
+export const startPractice = async (page: Page, set = 0) => {
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: /^Latihan soal · \d+ set/ }).click();
+    await page
+      .getByRole("dialog")
+      .locator("button")
+      .filter({ has: page.getByRole("progressbar") })
+      .nth(set)
+      .click();
+    return;
+  }
+  await page.getByRole("button", { name: "Mulai 20 soal" }).first().click();
+};
+
+/** Bacaan's 5 questions (3 options, Benar/Salah, the word), then "Periksa
+ * jawaban". Phone: one question per screen, "Soal berikutnya" between. */
+export const answerReadingQuiz = async (
+  page: Page,
+  option: RegExp,
+  trueFalse: "Benar" | "Salah",
+  word: string,
+) => {
+  if (isPhone(page)) {
+    const next = page.getByRole("button", { name: "Soal berikutnya" });
+    for (let i = 0; i < 3; i++) {
+      await page.getByRole("button", { name: option }).first().click();
+      await next.click();
+    }
+    await page.getByRole("button", { name: trueFalse, exact: true }).click();
+    await next.click();
+    await page.getByRole("textbox", { name: "Jawabanmu" }).fill(word);
+  } else {
+    for (let i = 0; i < 3; i++)
+      await page.getByRole("button", { name: option }).nth(i).click();
+    await page
+      .getByRole("button", { name: new RegExp(`${trueFalse}$`) })
+      .first()
+      .click();
+    await page.getByRole("textbox", { name: "Jawaban soal 5" }).fill(word);
+  }
+  await page.getByRole("button", { name: "Periksa jawaban" }).click();
+};
+
+/** Main peran's setup options: in the page wider, behind "Pengaturan" (a
+ * sheet) on a phone. Runs `check` with them in view, then closes it. */
+export const roleplaySettings = async (
+  page: Page,
+  check: (scope: Page | Locator) => Promise<void>,
+) => {
+  if (!isPhone(page)) return check(page);
+  await page.getByRole("button", { name: /^Pengaturan/ }).click();
+  await check(page.getByRole("dialog", { name: "Pengaturan" }));
+  await page.keyboard.press("Escape");
+};
+
+/** Kesalahan umum's parts (Baca, Kuis, Punyaku): tabs on a phone. */
+export const errorsPart = (page: Page, name: RegExp): Locator =>
+  page.getByRole(isPhone(page) ? "tab" : "button", { name });
+
+/** Kesalahan umum's level: a select wider, the title's sheet on a phone. */
+export const pickErrorsLevel = async (page: Page, name: string) => {
+  if (!isPhone(page)) {
+    const value = name === "Semua level" ? "all" : undefined;
+    await page
+      .getByRole("combobox", { name: "Level", exact: true })
+      .selectOption(value ?? { label: name });
+    return;
+  }
+  await page.getByRole("button", { name: /^Kesalahan umum/ }).click();
+  await page
+    .getByRole("dialog", { name: "Level" })
+    .getByRole("button", { name })
+    .click();
+};
+
+/** Punyaku's filters: in the page wider, in the "Filter" sheet on a phone
+ * (closed again after `set`). Status by its wide-screen label. */
+export const mistakeFilters = async (
+  page: Page,
+  set: (f: {
+    scope: Page | Locator;
+    status: (label: "Aktif" | "Diarsipkan") => Promise<unknown>;
+  }) => Promise<unknown>,
+) => {
+  const phone = isPhone(page);
+  if (phone) await page.getByRole("button", { name: "Filter" }).click();
+  const scope = phone ? page.getByRole("dialog", { name: "Filter" }) : page;
+  await set({
+    scope,
+    status: (label) =>
+      phone
+        ? scope.getByRole("button", { name: label }).click()
+        : scope.getByLabel("Status").selectOption({ label }),
+  });
+  if (phone) await page.keyboard.press("Escape");
+};
+
+/** A Pelafalan part: its pill wider; on a phone the title opens a sheet of
+ * them. Checks it is the one shown. */
+export const pickPronSection = async (page: Page, name: string) => {
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: /^Pelafalan ·/ }).click();
+    await page
+      .getByRole("dialog", { name: "Bagian Pelafalan" })
+      .getByRole("button", { name, exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: /^Pelafalan ·/ }),
+    ).toContainText(name);
+    return;
+  }
+  await page.getByRole("button", { name, exact: true }).click();
+  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 };
 
 export const importInput = (page: Page): Locator =>
@@ -46,14 +217,45 @@ export const startQuickTest = async (page: Page) => {
   await page.getByRole("button", { name: /^Tes cepat/ }).click();
 };
 
-/** Turn a Kosakata mode on/off from the "Mode" sheet, then close it. */
+/** Turn a Kosakata mode on/off from the "Mode" sheet (phone: a switch in
+ * "Mode & jenis"), then close it. */
 export const toggleVocabMode = async (page: Page, name: RegExp) => {
-  await page.getByRole("button", { name: /^Mode · \d/ }).click();
-  await page
-    .getByRole("dialog", { name: "Mode belajar" })
-    .getByRole("button", { name })
-    .click();
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: "Mode & jenis" }).click();
+    await page
+      .getByRole("dialog", { name: "Mode & jenis" })
+      .getByRole("switch", { name })
+      .click();
+  } else {
+    await page.getByRole("button", { name: /^Mode · \d/ }).click();
+    await page
+      .getByRole("dialog", { name: "Mode belajar" })
+      .getByRole("button", { name })
+      .click();
+  }
   await page.keyboard.press("Escape");
+};
+
+/** Kosakata's word-type filter ("Phrasal verb", "Kataku (pribadi)"): the
+ * "Jenis kata" sheet; on a phone the pills in "Mode & jenis" ("Kataku"). */
+export const pickVocabType = async (page: Page, label: string) => {
+  if (isPhone(page)) {
+    const short = label.replace(" (pribadi)", "");
+    await page.getByRole("button", { name: "Mode & jenis" }).click();
+    await page
+      .getByRole("dialog", { name: "Mode & jenis" })
+      .getByRole("button", { name: new RegExp(`^(✓ )?${short} ·`) })
+      .click();
+    await page.keyboard.press("Escape");
+    return;
+  }
+  await page.getByRole("button", { name: "Jenis", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Jenis kata" })
+    .getByRole("button", {
+      name: new RegExp(`^${label.replace(/[()]/g, "\\$&")}`),
+    })
+    .click();
 };
 
 export const quizOptions = (page: Page): Locator =>
