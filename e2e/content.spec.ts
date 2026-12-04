@@ -206,9 +206,13 @@ test.describe("cheat sheet", () => {
   }) => {
     await openApp(page, "/cheatsheet");
     if (isPhone(page)) {
-      const select = page.getByRole("combobox", { name: "Isi" });
-      const last = await select.locator("option").last().getAttribute("value");
-      await select.selectOption(last!);
+      // Phone (mock HP): "Isi · …" opens the parts in a sheet.
+      await page.getByRole("button", { name: /^Isi ·/ }).click();
+      await page
+        .getByRole("dialog", { name: "Isi" })
+        .getByRole("button")
+        .last()
+        .click();
     } else {
       await page
         .getByRole("navigation", { name: "Isi cheat sheet" })
