@@ -418,6 +418,8 @@ test.describe("tanya AI", () => {
     test.use({ mock: { aiUsage: { used: 20, limit: 20 } } });
 
     test("sedih di kartu kuota", async ({ page }, info) => {
+      // Phone (mock HP): a plain note without Jalak, checked in flows.spec.
+      test.skip(isPhone(page), "desktop only");
       await openApp(page, "/plan");
       const panel = await openAiPanel(page);
       const card = panel.getByText("Kuota hari ini habis").locator("../..");

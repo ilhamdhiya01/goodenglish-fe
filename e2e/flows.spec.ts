@@ -147,8 +147,9 @@ test.describe("tanya AI", () => {
   test("kirim pertanyaan, jawaban mengalir masuk", async ({ page, api }) => {
     await openApp(page, "/plan");
     const panel = await openAiPanel(page);
+    // By its name: the placeholder differs on a phone.
     await panel
-      .getByPlaceholder(/Tanya apa saja/)
+      .getByRole("textbox", { name: "Pertanyaan" })
       .fill("kalau used to artinya apa?");
     await panel.getByRole("button", { name: "Kirim" }).click();
     await expect(
@@ -165,10 +166,16 @@ test.describe("tanya AI", () => {
       const panel = await openAiPanel(page);
       await expect(panel.getByText("Kuota hari ini habis")).toBeVisible();
       await expect(panel.getByText(/habis/i).first()).toBeVisible();
-      await expect(
-        panel.getByRole("textbox", { name: "Pertanyaan" }),
-      ).toBeDisabled();
-      await expect(panel.getByRole("button", { name: "Kirim" })).toBeDisabled();
+      const box = panel.getByRole("textbox", { name: "Pertanyaan" });
+      const send = panel.getByRole("button", { name: "Kirim" });
+      if (page.viewportSize()!.width < 700) {
+        // Phone (mock HP): the quota note takes the field's place.
+        await expect(box).toBeHidden();
+        await expect(send).toBeHidden();
+      } else {
+        await expect(box).toBeDisabled();
+        await expect(send).toBeDisabled();
+      }
     });
   });
 });
