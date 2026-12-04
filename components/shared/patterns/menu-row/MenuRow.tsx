@@ -7,7 +7,8 @@ interface MenuRowProps {
   title: React.ReactNode;
   /** Second line ("Tema, suara, ekspor & impor progres"). */
   sub?: React.ReactNode;
-  /** Navigates; otherwise a button. */
+  /** Navigates; otherwise a button, or plain text without onClick (a
+   * result's figures). */
   href?: string;
   onClick?: () => void;
   /** Right side; a chevron by default, `null` for none. */
@@ -31,8 +32,9 @@ const MenuRow = ({
   "aria-current": current,
 }: MenuRowProps) => {
   const cls = classNames(
-    "box-content! flex min-h-14 w-full cursor-pointer items-center gap-3 border-b-2 border-line py-2 text-left no-underline focus-ring last:border-b-0 disabled:cursor-not-allowed disabled:text-ink-3 flat:border-b",
+    "box-content! flex min-h-14 w-full items-center gap-3 border-b-2 border-line py-2 text-left no-underline focus-ring last:border-b-0 disabled:cursor-not-allowed disabled:text-ink-3 flat:border-b",
     tone === "bad" ? "text-bad" : "text-ink",
+    (href || onClick) && "cursor-pointer",
   );
   const body = (
     <>
@@ -56,6 +58,7 @@ const MenuRow = ({
         {body}
       </Link>
     );
+  if (!onClick) return <div className={cls}>{body}</div>;
   return (
     <button type="button" onClick={onClick} disabled={disabled} className={cls}>
       {body}

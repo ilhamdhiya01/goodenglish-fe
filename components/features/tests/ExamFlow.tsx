@@ -4,8 +4,11 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
+import MenuRow from "@/components/shared/patterns/menu-row";
+import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import FocusHeader from "@/components/ui/focus-header";
 import SectionLabel from "@/components/ui/section-label";
 import { levelName } from "@/const/levels.constant";
 import { PRACTICE_CATEGORY } from "@/const/mistake-categories.constant";
@@ -21,6 +24,7 @@ import {
   sectionsBelow,
   totalOf,
 } from "@/lib/helpers/test-engine.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import {
   type ExamAttempt,
   SECTION_LABEL,
@@ -125,6 +129,7 @@ const ExamFlow = ({
   const listenItems = useListenItems();
   const [qs, setQs] = useState<TestQuestion[] | null>(null);
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   useEffect(() => {
     if (!gens) return;
@@ -168,6 +173,101 @@ const ExamFlow = ({
         current: level,
       }).includes(up);
     const weak = sectionsBelow(attempt.sections);
+    const verdict = `${attempt.passed ? "Lulus" : "Belum lulus"} · ${attempt.pct}%`;
+    const note = attempt.passed
+      ? "Sertifikatmu sudah siap diunduh."
+      : "Syarat lulus: total ≥ 75% dan tiap bagian ≥ 60%. Kamu bisa mengulang setelah 24 jam.";
+    const sections = Object.keys(attempt.sections) as SectionId[];
+    if (phone)
+      return (
+        <>
+          <FocusHeader
+            title={`Ujian akhir level · ${levelName(level)}`}
+            onBack={onClose}
+          />
+          <div
+            role="status"
+            className="flex flex-col items-center gap-0.5 py-3 text-center"
+          >
+            <span className="text-[28px] leading-9 font-extrabold text-ink">
+              {verdict}
+            </span>
+            <span className="font-bold text-ink-2">{note}</span>
+          </div>
+          <div className="flex flex-col">
+            <SectionLabel>Skor per bagian</SectionLabel>
+            {sections.map((k) => (
+              <MenuRow
+                key={k}
+                title={SECTION_LABEL[k]}
+                sub={weak.includes(k) ? "di bawah 60%" : undefined}
+                trailing={
+                  <span
+                    className={
+                      weak.includes(k)
+                        ? "shrink-0 text-[13px] font-extrabold text-bad"
+                        : "shrink-0 text-[13px] font-bold text-ink-2"
+                    }
+                  >
+                    {attempt.sections[k]!.right}/{attempt.sections[k]!.total}
+                  </span>
+                }
+              />
+            ))}
+          </div>
+          {attempt.passed ? (
+            <div className="flex flex-col">
+              <SectionLabel>Sertifikat</SectionLabel>
+              <MenuRow
+                title="Unduh sertifikat (gambar)"
+                onClick={() => downloadCertificate(attempt, name)}
+              />
+              <MenuRow
+                title="Cetak / simpan PDF"
+                onClick={() => printCertificate(attempt, name)}
+              />
+              {up &&
+                (canUp ? (
+                  <MenuRow
+                    title={`Pindah ke ${levelName(up)}`}
+                    onClick={() => {
+                      useLevelStore.getState().setLevel(up);
+                      onClose();
+                    }}
+                  />
+                ) : (
+                  <MenuRow
+                    title={`Minta admin membuka level ${levelName(up)}.`}
+                    trailing={null}
+                  />
+                ))}
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-col">
+                <SectionLabel>Latihan yang disarankan</SectionLabel>
+                {(weak.length ? weak : sections).map((k) => (
+                  <MenuRow
+                    key={k}
+                    href={PRACTICE_LINK[k][0]}
+                    onClick={onClose}
+                    title={PRACTICE_LINK[k][1]}
+                    sub={SECTION_LABEL[k]}
+                  />
+                ))}
+              </div>
+              <span className="text-[13px] leading-[18px] text-ink-2">
+                Jawaban yang salah sudah masuk ke Buku kesalahanku.
+              </span>
+            </>
+          )}
+          <ActionBar>
+            <Button variant="green" size="lg" onClick={onClose}>
+              Tutup
+            </Button>
+          </ActionBar>
+        </>
+      );
     return (
       <div className="flex flex-col gap-4">
         <Card
@@ -184,19 +284,13 @@ const ExamFlow = ({
             <SectionLabel tone={attempt.passed ? "ok" : "muted"}>
               Ujian akhir level · {levelName(level)}
             </SectionLabel>
-            <span className="text-2xl font-bold text-ink">
-              {attempt.passed ? "Lulus" : "Belum lulus"} · {attempt.pct}%
-            </span>
-            <span className="text-sm leading-5 text-ink-2">
-              {attempt.passed
-                ? "Sertifikatmu sudah siap diunduh."
-                : "Syarat lulus: total ≥ 75% dan tiap bagian ≥ 60%. Kamu bisa mengulang setelah 24 jam."}
-            </span>
+            <span className="text-2xl font-bold text-ink">{verdict}</span>
+            <span className="text-sm leading-5 text-ink-2">{note}</span>
           </div>
         </Card>
         <Card className="gap-2">
           <SectionLabel>Skor per bagian</SectionLabel>
-          {(Object.keys(attempt.sections) as SectionId[]).map((k) => (
+          {sections.map((k) => (
             <span key={k} className="text-sm font-semibold text-ink">
               {SECTION_LABEL[k]}: {attempt.sections[k]!.right}/
               {attempt.sections[k]!.total} ({pctOf(attempt.sections[k]!)}%)
@@ -236,10 +330,7 @@ const ExamFlow = ({
         ) : (
           <Card className="gap-2">
             <SectionLabel>Latihan yang disarankan</SectionLabel>
-            {(weak.length
-              ? weak
-              : (Object.keys(attempt.sections) as SectionId[])
-            ).map((k) => (
+            {(weak.length ? weak : sections).map((k) => (
               <Link
                 key={k}
                 href={PRACTICE_LINK[k][0]}

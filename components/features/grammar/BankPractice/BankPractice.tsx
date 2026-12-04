@@ -213,6 +213,9 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
               )
             }
             onBack={() => (playing ? setPlaying(false) : setOpen(false))}
+            scrollKey={
+              playing && P ? `${set}-${P.stage}-${P.i}-${P.finished}` : ""
+            }
           >
             {playing ? (
               practice

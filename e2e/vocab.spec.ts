@@ -108,7 +108,8 @@ test("tes cepat di dialog: Esc menutup, 20 soal sampai hasil", async ({
   }
   await expect(dialog.getByText(/^\d+ \/ 20$/)).toBeVisible();
   const wrong = dialog.getByText("Yang salah");
-  if (await wrong.count())
+  // Phone (mock HP): the list gives each word with its meaning only.
+  if ((await wrong.count()) && !isPhone(page))
     await expect(dialog.getByText(/^Salah:/).first()).toBeAttached();
   // The score is logged to the plan.
   await expect.poll(() => api.lastPut("plan")).toBeTruthy();

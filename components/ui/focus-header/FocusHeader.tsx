@@ -6,7 +6,8 @@ import IconButton from "../icon-button";
 
 interface FocusHeaderProps {
   title: React.ReactNode;
-  onBack: () => void;
+  /** None on a test's questions: it is left from the ✕ on the right. */
+  onBack?: () => void;
   /** Right side: "Soal 4 / 20", a menu. */
   right?: React.ReactNode;
   className?: string;
@@ -24,13 +25,17 @@ const FocusHeader = ({ title, onBack, right, className }: FocusHeaderProps) => (
       className,
     )}
   >
-    <IconButton
-      aria-label="Kembali"
-      onClick={onBack}
-      className="max-md:text-ink"
-    >
-      <LuChevronLeft size={22} aria-hidden />
-    </IconButton>
+    {onBack ? (
+      <IconButton
+        aria-label="Kembali"
+        onClick={onBack}
+        className="max-md:text-ink"
+      >
+        <LuChevronLeft size={22} aria-hidden />
+      </IconButton>
+    ) : (
+      <span className="w-3" />
+    )}
     <h2 className="m-0 min-w-0 flex-1 truncate text-base leading-[22px] font-extrabold text-ink">
       {title}
     </h2>

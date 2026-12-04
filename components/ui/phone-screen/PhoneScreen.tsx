@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import FocusHeader from "@/components/ui/focus-header";
@@ -12,16 +12,22 @@ const PhoneScreen = ({
   title,
   onBack,
   right,
+  scrollKey,
   children,
 }: {
   title: string;
   onBack: () => void;
   /** Right side of the header ("Soal 4 / 20"). */
   right?: React.ReactNode;
+  /** Back to the top when it changes (the next question). */
+  scrollKey?: string | number;
   children: React.ReactNode;
 }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   useDialog(boxRef, onBack);
+  useEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = 0;
+  }, [scrollKey]);
 
   return createPortal(
     <div

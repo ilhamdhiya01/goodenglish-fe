@@ -305,6 +305,11 @@ test.describe("kosakata", () => {
     const score = Number(
       (await dialog.getByText(/^\d+ \/ 20$/).textContent())!.split(" ")[0],
     );
+    // Phone (mock HP): the result has no Jalak.
+    if (isPhone(page)) {
+      await expect(jalak(dialog)).toHaveCount(0);
+      return;
+    }
     await expectMood(dialog, score >= 16 ? "senang" : "biasa");
     await expect(jalak(dialog)).toHaveAttribute("width", "96");
     await shot(dialog, info, "tes-cepat-hasil");

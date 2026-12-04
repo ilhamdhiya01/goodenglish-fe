@@ -17,7 +17,8 @@ import { useTtsStore } from "@/stores/useTtsStore";
 import type { Gens } from "./useTestContent";
 
 const LETTERS = ["A", "B", "C", "D"];
-const PICKED = "border-accent-line! bg-accent-tint! text-accent-edge!";
+const PICKED =
+  "border-accent-line! bg-accent-tint! text-accent-edge! flat:text-ink!";
 const SLOW = 0.6;
 
 interface Props {
@@ -38,7 +39,7 @@ const Choices = ({
   value: TestAnswer;
   onChange: (v: string) => void;
 }) => (
-  <div className="grid gap-2 md:grid-cols-2">
+  <div className="grid gap-2 max-md:gap-2.5 md:grid-cols-2">
     {options.map((o, i) => (
       <AnswerOption
         key={o}
@@ -88,9 +89,11 @@ const Typed = ({
 );
 
 const Prompt = ({ ask, main }: { ask: string; main: React.ReactNode }) => (
-  <div className="flex flex-col gap-1.5">
-    <span className="text-sm font-semibold text-ink-2">{ask}</span>
-    <div className="text-2xl leading-8 font-bold wrap-anywhere text-ink md:text-[28px] md:leading-9">
+  <div className="flex flex-col gap-1.5 max-md:gap-0.5">
+    <span className="text-sm font-semibold text-ink-2 max-md:text-[13px] max-md:font-extrabold">
+      {ask}
+    </span>
+    <div className="text-[30px] leading-[38px] font-extrabold wrap-anywhere text-ink md:text-[28px] md:leading-9 md:font-bold">
       {main}
     </div>
   </div>
