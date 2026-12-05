@@ -985,6 +985,27 @@ input::placeholder {
   }
 }
 
+/* Tombol speaker (SpeakButton). Diputar: dua gelombang suara menyala
+   bergantian. Menyiapkan: sedikit pudar dan berkedip pelan. */
+@keyframes speak-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes speak-prep {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 /* Jalak muncul: naik 6px sambil memudar masuk, sekali. */
 @keyframes jalak-in {
   from {

@@ -158,7 +158,7 @@ const UiGallery = () => {
           <MoreIcon />
         </IconButton>
         <SpeakButton text="look forward to" />
-        <SpeakButton text="run out of" size={28} icon={14} />
+        <SpeakButton text="run out of" size="sm" />
       </Section>
 
       <Section title="TypeBadge · SectionLabel">

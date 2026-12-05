@@ -51,14 +51,7 @@ const Correction = ({
         <span className="sr-only">Benar: </span>
         {right}
       </span>
-      {speak && (
-        <SpeakButton
-          text={speak}
-          size={30}
-          icon={14}
-          className="max-md:size-11!"
-        />
-      )}
+      {speak && <SpeakButton phoneLg text={speak} size="sm" />}
     </div>
     {why != null && (
       <span className="pl-6 text-[14px] leading-[19px] font-medium text-ink-2 max-md:pl-0 max-md:text-[13px] max-md:leading-[18px] max-md:font-normal">

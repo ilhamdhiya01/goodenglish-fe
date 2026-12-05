@@ -15,7 +15,7 @@ const Ex = ({ en, id }: { en: string; id: string }) => {
         <span className="text-base leading-[22px] font-semibold text-ink">
           {en}
         </span>
-        <SpeakButton size={28} icon={13} text={en} />
+        <SpeakButton size="sm" text={en} />
       </div>
       <span className="text-[13px] text-ink-2">{id}</span>
     </div>

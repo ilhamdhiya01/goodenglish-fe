@@ -21,6 +21,7 @@ import { PRON_SECS } from "@/const/pronunciation.constant";
 import { idOf, VOCAB_PRON } from "@/lib/content";
 import { speak } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { useSpeaking } from "@/lib/hooks/useSpeaking";
 
 const clean = (s: string) =>
   s
@@ -28,11 +29,16 @@ const clean = (s: string) =>
     .replace(/\(.*?\)/g, "")
     .trim();
 
-const Speaker = ({ size = 13 }: { size?: number }) => (
-  <span aria-hidden className="inline-flex text-accent">
-    <SpeakerIcon size={size} />
-  </span>
-);
+// The speaker inside a tile or row that reads `text` when pressed: its waves
+// move while that text plays, like SpeakButton's.
+const Speaker = ({ size = 13, text }: { size?: number; text: string }) => {
+  const playing = useSpeaking(text);
+  return (
+    <span aria-hidden className="inline-flex text-accent">
+      <SpeakerIcon size={size} playing={playing} />
+    </span>
+  );
+};
 
 // "phoTOgraphy": the capitalised syllable is the stressed one (the hint
 // above says so). It keeps its capitals and also gets the target band.
@@ -128,7 +134,7 @@ const PhonePron = ({
                     className="min-h-12 flex-1 justify-between text-left"
                   >
                     <span className="min-w-0">{a}</span>
-                    <Speaker size={16} />
+                    <Speaker size={16} text={a} />
                   </WordTile>
                   <WordTile
                     used
@@ -137,7 +143,7 @@ const PhonePron = ({
                     className="min-h-12 flex-1 justify-between text-left"
                   >
                     <span className="min-w-0">{b}</span>
-                    <Speaker size={16} />
+                    <Speaker size={16} text={clean(b)} />
                   </WordTile>
                 </div>
               ))}
@@ -186,7 +192,7 @@ const PhonePron = ({
                 {e.ex.map((w) => (
                   <WordTile key={w} onClick={() => speak(w)}>
                     {w}
-                    <Speaker size={16} />
+                    <Speaker size={16} text={w} />
                   </WordTile>
                 ))}
               </div>
@@ -220,7 +226,7 @@ const PhonePron = ({
                     onClick={() => speak(clean(w).toLowerCase())}
                   >
                     <Stressed w={w} />
-                    <Speaker size={16} />
+                    <Speaker size={16} text={clean(w).toLowerCase()} />
                   </WordTile>
                 ))}
               </div>
@@ -260,7 +266,12 @@ const PhonePron = ({
                       </span>
                     )}
                   </span>
-                  <Speaker size={18} />
+                  <Speaker
+                    size={18}
+                    text={clean(t)
+                      .toLowerCase()
+                      .replace(/^\w/, (c) => c.toUpperCase())}
+                  />
                 </button>
               ))}
             </div>
@@ -286,7 +297,7 @@ const PhonePron = ({
                 >
                   <span className="flex w-full items-center justify-between gap-2">
                     <span className="font-extrabold text-ink">{full}</span>
-                    <Speaker size={18} />
+                    <Speaker size={18} text={ex} />
                   </span>
                   <span className="text-sm text-ink-2">
                     terdengar: {fast} · {pron}
@@ -327,7 +338,7 @@ const PhonePron = ({
                       </span>
                       <span className="text-sm text-ink">{ex}</span>
                     </span>
-                    <Speaker size={18} />
+                    <Speaker size={18} text={ex} />
                   </button>
                 ))}
               </div>
@@ -440,7 +451,7 @@ const PronPage = React.memo(
                           className="col-start-1 text-left"
                         >
                           <span className="min-w-0 flex-1">{a}</span>
-                          <Speaker />
+                          <Speaker text={a} />
                         </WordTile>
                         {/* Contrast words are real words, not mistakes: dashed,
                           without a ✕ (the data marks real slips with ✗). */}
@@ -451,7 +462,7 @@ const PronPage = React.memo(
                           className="col-start-2 text-left"
                         >
                           <span className="min-w-0 flex-1">{b}</span>
-                          <Speaker />
+                          <Speaker text={clean(b)} />
                         </WordTile>
                       </div>
                     ))}
@@ -515,7 +526,7 @@ const PronPage = React.memo(
                     {e.ex.map((w) => (
                       <WordTile key={w} onClick={() => speak(w)}>
                         {w}
-                        <Speaker />
+                        <Speaker text={w} />
                       </WordTile>
                     ))}
                   </div>
@@ -550,7 +561,7 @@ const PronPage = React.memo(
                       onClick={() => speak(clean(w).toLowerCase())}
                     >
                       <Stressed w={w} />
-                      <Speaker />
+                      <Speaker text={clean(w).toLowerCase()} />
                     </WordTile>
                   ))}
                 </div>
@@ -589,7 +600,11 @@ const PronPage = React.memo(
                         className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm bg-transparent p-0 text-left text-[15px] leading-[22px] font-semibold text-ink focus-ring hover:text-accent-edge"
                       >
                         {t}
-                        <Speaker />
+                        <Speaker
+                          text={clean(t)
+                            .toLowerCase()
+                            .replace(/^\w/, (c) => c.toUpperCase())}
+                        />
                       </button>
                       {!!note && (
                         <span className="text-[13px] text-ink-2">→ {note}</span>
@@ -634,7 +649,7 @@ const PronPage = React.memo(
                           </span>
                           <span className="text-[13px] text-ink-2">{pron}</span>
                           <span className="ml-auto">
-                            <Speaker />
+                            <Speaker text={ex} />
                           </span>
                         </div>
                         {fast !== full && (
@@ -688,7 +703,7 @@ const PronPage = React.memo(
                           </span>
                           <span className="text-[13px] text-ink-2">{id}</span>
                           <span className="ml-auto">
-                            <Speaker />
+                            <Speaker text={ex} />
                           </span>
                         </div>
                         <span className="text-[15px] leading-[22px] font-semibold text-ink">

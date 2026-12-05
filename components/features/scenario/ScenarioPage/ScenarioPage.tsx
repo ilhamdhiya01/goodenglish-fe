@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
-import { LuChevronDown, LuPlay } from "react-icons/lu";
+import { LuChevronDown, LuPause, LuPlay } from "react-icons/lu";
 
 import { Roleplay } from "@/components/features/roleplay";
 import ListItem from "@/components/shared/patterns/list-item";
@@ -24,7 +24,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
-import { speak, speakAll } from "@/lib/helpers/speech.helper";
+import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type { Scenario } from "@/lib/types/scenario.types";
@@ -95,11 +95,21 @@ const ScenarioPage = React.memo(() => {
   const phone = useMediaQuery("(width < 43.75rem)");
   const [picking, setPicking] = useState(false);
 
-  const playAll = () =>
+  // "Putar semua" becomes "Jeda" while the dialogue plays.
+  const [playing, setPlaying] = useState(false);
+  const playAll = () => {
+    if (playing) {
+      stopSpeaking();
+      setPlaying(false);
+      return;
+    }
+    setPlaying(true);
     void speakAll(cur.lines.map((l) => l[1])).then((sampaiHabis) => {
+      setPlaying(false);
       if (sampaiHabis)
         laporAktivitas("dialog_diputar", { data: { scenarioId: cur.id } });
     });
+  };
   const reveal = (i: number) => {
     setRevealed((r) => ({ ...r, [i]: 1 }));
     // Rencana: a line answered in "jawab sendiri".
@@ -161,7 +171,7 @@ const ScenarioPage = React.memo(() => {
             onClick={() => speak(prev[1])}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-transparent px-1 text-[14px] font-semibold text-ink focus-ring"
           >
-            <SpeakButton nested size={28} icon={13} text={prev[1]} />
+            <SpeakButton nested size="sm" text={prev[1]} />
             dengar lawan bicara
           </button>
         )}
@@ -241,7 +251,7 @@ const ScenarioPage = React.memo(() => {
                       </span>
                     )}
                   </div>
-                  <SpeakButton text={l[1]} size={44} />
+                  <SpeakButton text={l[1]} size="lg" />
                 </div>
               </li>
             );
@@ -301,8 +311,12 @@ const ScenarioPage = React.memo(() => {
               className="flex-1"
               onClick={playAll}
             >
-              <LuPlay aria-hidden size={18} />
-              Putar semua
+              {playing ? (
+                <LuPause aria-hidden size={18} />
+              ) : (
+                <LuPlay aria-hidden size={18} />
+              )}
+              {playing ? "Jeda" : "Putar semua"}
             </Button>
             {canRoleplay && cur.roleplay && (
               <Button
@@ -417,7 +431,12 @@ const ScenarioPage = React.memo(() => {
                   size="sm"
                   onClick={playAll}
                 >
-                  Putar semua
+                  {playing ? (
+                    <LuPause aria-hidden size={14} />
+                  ) : (
+                    <LuPlay aria-hidden size={14} />
+                  )}
+                  {playing ? "Jeda" : "Putar semua"}
                 </Button>
                 {canRoleplay && cur.roleplay && (
                   <Button
@@ -542,13 +561,13 @@ const ScenarioPage = React.memo(() => {
                         <td className="py-2.5 pr-3">
                           <span className="flex items-start gap-2 text-[15px] leading-5 text-ink-2">
                             <span className="min-w-0 flex-1">{they}</span>
-                            <SpeakButton size={28} icon={13} text={they} />
+                            <SpeakButton size="sm" text={they} />
                           </span>
                         </td>
                         <td className="py-2.5">
                           <span className="flex items-start gap-2 text-[15px] leading-5 font-semibold text-ink">
                             <span className="min-w-0 flex-1">{you}</span>
-                            <SpeakButton size={28} icon={13} text={you} />
+                            <SpeakButton size="sm" text={you} />
                           </span>
                         </td>
                       </tr>

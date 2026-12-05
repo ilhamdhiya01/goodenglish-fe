@@ -10,7 +10,6 @@ import Card from "@/components/ui/card";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import { DETAIL, DO_DRILL, DO_ROWS } from "@/const/grammar.constant";
-import { speak } from "@/lib/helpers/speech.helper";
 
 // One quick drill for the tab: the be-or-do rows, then the do / does / did ones.
 const BEDO = { ...DETAIL.bedo, drill: [...DETAIL.bedo.drill, ...DO_DRILL] };
@@ -49,9 +48,7 @@ const AuxGuide = React.memo(() => {
                     <span className="text-right text-[13px] font-semibold text-ink-2">
                       {tense}
                     </span>
-                    <SpeakButton
-                      onClick={() => speak(sent.replace(/<\/?b>/g, ""))}
-                    />
+                    <SpeakButton text={sent.replace(/<\/?b>/g, "")} />
                   </div>
                 </div>
               ))}

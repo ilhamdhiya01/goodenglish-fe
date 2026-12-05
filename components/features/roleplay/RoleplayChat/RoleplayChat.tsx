@@ -427,9 +427,7 @@ const RoleplayChat = ({
                       {l.text}
                     </span>
                   )}
-                  {ai && (
-                    <SpeakButton text={l.text} className="max-md:size-11!" />
-                  )}
+                  {ai && <SpeakButton phoneLg text={l.text} />}
                 </div>
               </li>
             );
@@ -484,7 +482,7 @@ const RoleplayChat = ({
                 >
                   {g.en}
                 </WordTile>
-                <SpeakButton text={g.en} size={30} icon={14} />
+                <SpeakButton text={g.en} size="sm" />
                 <span className="text-[14px] text-ink-2">{g.id}</span>
               </div>
             ))}

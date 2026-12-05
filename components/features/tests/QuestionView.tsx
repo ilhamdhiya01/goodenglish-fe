@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { LuPlay, LuSnail } from "react-icons/lu";
 
+import { PlayToggle } from "@/components/features/listening/PlayButtons/PlayButtons";
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import WordTile from "@/components/shared/patterns/word-tile";
-import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
@@ -228,14 +227,8 @@ export const orderText = (
 
 const PlayButtons = ({ onPlay }: { onPlay: (slow: boolean) => void }) => (
   <div className="flex flex-wrap gap-2">
-    <Button variant="green" onClick={() => onPlay(false)}>
-      <LuPlay aria-hidden size={16} />
-      Putar
-    </Button>
-    <Button onClick={() => onPlay(true)}>
-      <LuSnail aria-hidden size={16} />
-      Pelan
-    </Button>
+    <PlayToggle variant="green" onPlay={() => onPlay(false)} label="Putar" />
+    <PlayToggle slow onPlay={() => onPlay(true)} label="Pelan" />
   </div>
 );
 

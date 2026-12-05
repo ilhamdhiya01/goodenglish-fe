@@ -579,7 +579,7 @@ const AiChat = React.memo(() => {
                 <span className="truncate max-md:flex-1">
                   {word.mistake ? "Kalimat" : "Kata"}: {word.word}
                 </span>
-                <SpeakButton nested size={26} icon={12} text={word.word} />
+                <SpeakButton nested size="sm" text={word.word} />
                 <button
                   type="button"
                   aria-label="Lepas kata"

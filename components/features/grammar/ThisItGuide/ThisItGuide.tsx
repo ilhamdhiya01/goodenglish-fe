@@ -11,7 +11,6 @@ import {
   THIT_SHORT,
   THIT_TABLE,
 } from "@/const/this-it.constant";
-import { speak } from "@/lib/helpers/speech.helper";
 
 const Say = ({ en, className }: { en: string; className?: string }) => {
   return (
@@ -24,7 +23,7 @@ const Say = ({ en, className }: { en: string; className?: string }) => {
       >
         {en}
       </span>
-      <SpeakButton size={28} icon={13} onClick={() => speak(en)} />
+      <SpeakButton size="sm" text={en} />
     </div>
   );
 };

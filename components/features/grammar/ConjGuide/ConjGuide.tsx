@@ -152,7 +152,7 @@ const ConjGuide = React.memo(() => {
                       <span className="text-[15px] leading-[22px] font-semibold text-ink">
                         {x}
                       </span>
-                      <SpeakButton size={28} icon={13} text={x} />
+                      <SpeakButton size="sm" text={x} />
                     </div>
                   </div>
                 ))}
@@ -186,8 +186,7 @@ const ConjGuide = React.memo(() => {
                     {CONJ_JOIN[g.name][2]}
                   </span>
                   <SpeakButton
-                    size={28}
-                    icon={13}
+                    size="sm"
                     text={CONJ_JOIN[g.name][2].split(" / ")[0]}
                   />
                 </div>

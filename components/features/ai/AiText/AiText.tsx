@@ -71,8 +71,7 @@ const withVoice = (text: string): React.ReactNode[] => {
         {en && (
           <SpeakButton
             text={en}
-            size={20}
-            icon={11}
+            size="inline"
             title={`Dengarkan: ${en}`}
             // Centred on the text and no taller than a line, so lines with
             // a speaker keep the same spacing as the rest.

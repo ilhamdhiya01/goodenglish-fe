@@ -121,6 +121,18 @@ const Paragraph = ({
 }) => {
   const [tr, setTr] = useState(false);
   const sentences = useMemo(() => splitSentences(en), [en]);
+  // "Putar" becomes "Jeda" while this paragraph plays.
+  const [playing, setPlaying] = useState(false);
+  const play = async () => {
+    if (playing) {
+      stopSpeaking();
+      setPlaying(false);
+      return;
+    }
+    setPlaying(true);
+    await speakAll(sentences);
+    setPlaying(false);
+  };
   return (
     <div className="flex flex-col gap-2 max-md:gap-0">
       <p className="m-0 text-[17px] leading-[28px] font-medium text-ink md:text-lg md:leading-8">
@@ -139,11 +151,15 @@ const Paragraph = ({
           size="sm"
           variant="outline"
           className={PARA_BTN}
-          aria-label={`Putar paragraf ${n}`}
-          onClick={() => void speakAll(sentences)}
+          aria-label={`${playing ? "Jeda" : "Putar"} paragraf ${n}`}
+          onClick={() => void play()}
         >
-          <LuPlay aria-hidden size={14} />
-          Putar
+          {playing ? (
+            <LuPause aria-hidden size={14} />
+          ) : (
+            <LuPlay aria-hidden size={14} />
+          )}
+          {playing ? "Jeda" : "Putar"}
         </Button>
         <Button
           size="sm"

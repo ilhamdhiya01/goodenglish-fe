@@ -119,7 +119,7 @@ const PhoneSummary = ({
             </span>
             <span className="flex items-center justify-between gap-2">
               <span className="font-extrabold text-ink">{c.corrected}</span>
-              <SpeakButton text={c.corrected} size={44} />
+              <SpeakButton text={c.corrected} size="lg" />
             </span>
             <span className="text-[13px] leading-[18px] text-ink-2">
               {c.explanation} · {categoryTitle(c.category)}
@@ -140,7 +140,7 @@ const PhoneSummary = ({
             <span className="text-sm text-ink-2">{n.original}</span>
             <span className="flex items-center justify-between gap-2">
               <span className="font-bold text-ink">→ {n.natural}</span>
-              <SpeakButton text={n.natural} size={44} />
+              <SpeakButton text={n.natural} size="lg" />
             </span>
           </div>
         ))
@@ -274,7 +274,7 @@ const WideSummary = ({
               <span className="flex items-center gap-2 text-[15px] leading-[22px] font-semibold text-ink">
                 <span aria-hidden>→</span>
                 <span className="min-w-0">{n.natural}</span>
-                <SpeakButton text={n.natural} size={30} icon={14} />
+                <SpeakButton text={n.natural} size="sm" />
               </span>
             </div>
           ))

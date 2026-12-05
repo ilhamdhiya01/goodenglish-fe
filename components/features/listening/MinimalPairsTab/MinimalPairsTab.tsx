@@ -47,6 +47,11 @@ const STAGES = [
 
 // "Menyimak › Bunyi mirip": hear one word of a minimal pair (ship / sip),
 // pick which one it was. Results per sound, with a way back to Pelafalan.
+// The speaker on a word button: its waves move while that word plays.
+const PairSpeaker = ({ text }: { text: string }) => (
+  <SpeakerIcon size={18} playing={useSpeaking(text)} />
+);
+
 const MinimalPairsTab = () => {
   const { level, week } = useShellData();
   const listening = useListeningStore();
@@ -336,7 +341,7 @@ const MinimalPairsTab = () => {
                 >
                   {w}
                   <span className="text-accent">
-                    <SpeakerIcon size={18} />
+                    <PairSpeaker text={carrierText(w, stage)} />
                   </span>
                 </Button>
               ))}

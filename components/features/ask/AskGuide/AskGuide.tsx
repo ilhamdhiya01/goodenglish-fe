@@ -14,7 +14,6 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { idOf, VOCAB_ASK } from "@/lib/content";
-import { speak } from "@/lib/helpers/speech.helper";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
 
 const speakable = (b: string) =>
@@ -42,7 +41,7 @@ const Pair = ({ a, b, size = 14 }: { a: string; b: string; size?: number }) => {
       >
         {b}
       </span>
-      <SpeakButton size={28} icon={13} onClick={() => speak(speakable(b))} />
+      <SpeakButton size="sm" text={speakable(b)} />
       {!!tr && (
         <span className="col-span-full -mt-0.5 text-[13px] text-ink-2">
           {tr}
@@ -144,7 +143,7 @@ const AskGuide = React.memo(() => {
                   <span className="text-[13px] text-ink-2">{idOf(ex)}</span>
                 </div>
               </button>
-              <SpeakButton size={28} icon={13} text={ex} />
+              <SpeakButton size="sm" text={ex} />
             </div>
           ))}
         </div>
@@ -329,7 +328,7 @@ const AskGuide = React.memo(() => {
               <span className="text-base leading-[22px] font-semibold text-ink">
                 {en}
               </span>
-              <SpeakButton size={28} icon={13} text={en} />
+              <SpeakButton size="sm" text={en} />
             </div>
             <span className="text-[13px] text-ink-2">{id}</span>
           </div>

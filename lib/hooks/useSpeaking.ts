@@ -21,3 +21,17 @@ export const usePreparing = (text?: string) =>
     () => !!text && preparingText() === text,
     () => false,
   );
+
+/** The voice right now, whatever the text: "playing", "preparing" or null.
+ * For play buttons that start a whole dialogue (several texts). */
+export const useVoicePhase = (): "playing" | "preparing" | null =>
+  useSyncExternalStore(
+    subscribeSpeaking,
+    () =>
+      speakingText() !== null
+        ? "playing"
+        : preparingText() !== null
+          ? "preparing"
+          : null,
+    () => null,
+  );

@@ -61,7 +61,7 @@ const DrillGrid = React.memo(({ rows, showIds = false, label }: Props) => {
                     <span className="text-base leading-[22px] font-semibold text-ink">
                       {a}
                     </span>
-                    <SpeakButton nested size={28} icon={13} text={a} />
+                    <SpeakButton nested size="sm" text={a} />
                   </span>
                   {showIds && !!idOf(a) && (
                     <span className="-mt-0.5 text-[13px] text-ink-2">

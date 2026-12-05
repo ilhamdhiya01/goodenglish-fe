@@ -12,7 +12,6 @@ import {
   PREP_PAIRS,
   PREP_TABLE,
 } from "@/const/prepositions.constant";
-import { speak } from "@/lib/helpers/speech.helper";
 
 const COLS = ["IN", "ON", "AT"];
 
@@ -77,11 +76,7 @@ const PrepGuide = React.memo(() => {
                         <span className="text-base leading-[22px] font-semibold text-ink">
                           {en}
                         </span>
-                        <SpeakButton
-                          size={28}
-                          icon={13}
-                          onClick={() => speak(en)}
-                        />
+                        <SpeakButton size="sm" text={en} />
                       </div>
                       <span className="text-[13px] text-ink-2">{id}</span>
                     </div>

@@ -24,8 +24,7 @@ const Ex = ({ en, id }: { en: string; id: string }) => (
         {en}
       </span>
       <SpeakButton
-        size={28}
-        icon={13}
+        size="sm"
         text={en}
         className="max-md:absolute max-md:top-1/2 max-md:right-0 max-md:-translate-y-1/2"
       />

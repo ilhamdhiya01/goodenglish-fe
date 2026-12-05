@@ -3,14 +3,9 @@
 import type { AxiosError } from "axios";
 import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
-import {
-  LuLoaderCircle,
-  LuMic,
-  LuPlay,
-  LuSnail,
-  LuSquare,
-} from "react-icons/lu";
+import { LuLoaderCircle, LuMic, LuSquare } from "react-icons/lu";
 
+import { PlayToggle } from "@/components/features/listening/PlayButtons/PlayButtons";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -404,18 +399,18 @@ const MistakeReviewCard = ({
                 />
               </span>
               <div className="flex flex-wrap items-center gap-2 max-md:justify-center">
-                <Button
+                <PlayToggle
                   variant="green"
-                  onClick={() => play(false)}
+                  onPlay={() => play(false)}
+                  label={plays ? "Putar lagi" : "Putar"}
                   className="max-md:hidden"
-                >
-                  <LuPlay aria-hidden size={16} />
-                  {plays ? "Putar lagi" : "Putar"}
-                </Button>
-                <Button disabled={!plays} onClick={() => play(true)}>
-                  <LuSnail aria-hidden size={16} />
-                  Pelan
-                </Button>
+                />
+                <PlayToggle
+                  slow
+                  disabled={!plays}
+                  onPlay={() => play(true)}
+                  label="Pelan"
+                />
               </div>
             </div>
           ) : (

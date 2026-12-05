@@ -121,7 +121,7 @@ const MistakeCard = ({ m, phone }: { m: MistakeRecord; phone: boolean }) => {
             <span className="sr-only">Yang benar: </span>
             {m.correct}
           </span>
-          <SpeakButton text={m.correct} size={44} />
+          <SpeakButton text={m.correct} size="lg" />
         </span>
         {!!m.explanation_id && (
           <span className="text-[13px] leading-[18px] text-ink-2">
@@ -175,7 +175,7 @@ const MistakeCard = ({ m, phone }: { m: MistakeRecord; phone: boolean }) => {
           </span>
           <span className="sr-only">Yang benar: </span>
           <span className="min-w-0 flex-1">{m.correct}</span>
-          <SpeakButton size={30} icon={14} text={m.correct} />
+          <SpeakButton size="sm" text={m.correct} />
         </span>
       </div>
       {!!m.explanation_id && (

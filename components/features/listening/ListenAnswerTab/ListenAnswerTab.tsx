@@ -366,7 +366,7 @@ const ListenAnswerTab = () => {
                   </span>
                   <SpeakButton
                     text={l.text}
-                    size={44}
+                    size="lg"
                     onClick={() => speak(l.text, { voice: voiceOf(l.speaker) })}
                   />
                 </div>
@@ -481,8 +481,7 @@ const ListenAnswerTab = () => {
                   </span>
                   <SpeakButton
                     text={l.text}
-                    size={30}
-                    icon={14}
+                    size="sm"
                     onClick={() => speak(l.text, { voice: voiceOf(l.speaker) })}
                   />
                 </li>

@@ -5,7 +5,6 @@ import React from "react";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import { idOf, VOCAB_ASK } from "@/lib/content";
-import { speak } from "@/lib/helpers/speech.helper";
 
 interface AuxRow {
   fam: string;
@@ -52,11 +51,7 @@ const AuxList = React.memo(() => {
                 <span className="text-[15px] leading-[22px] font-semibold text-ink">
                   {a.ex}
                 </span>
-                <SpeakButton
-                  size={28}
-                  icon={13}
-                  onClick={() => speak(a.ex.split("→").pop()!.trim())}
-                />
+                <SpeakButton size="sm" text={a.ex.split("→").pop()!.trim()} />
               </span>
               {(() => {
                 const [x, y] = a.ex.split("→").map((s) => s.trim());

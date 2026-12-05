@@ -17,7 +17,6 @@ import {
 } from "@/const/grammar.constant";
 import { idOf } from "@/lib/content";
 import { formulaOf } from "@/lib/helpers/grammar-detail.helper";
-import { speak } from "@/lib/helpers/speech.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
 import type { Tense } from "@/lib/types/vocab.types";
 
@@ -189,11 +188,7 @@ const TenseGuide = React.memo(() => {
                           <span className="text-[15px] leading-[22px] font-semibold text-ink">
                             {e}
                           </span>
-                          <SpeakButton
-                            size={28}
-                            icon={13}
-                            onClick={() => speak(e)}
-                          />
+                          <SpeakButton size="sm" text={e} />
                         </div>
                         {!!(idOf(e) || t.exId[i]) && (
                           <span className="text-[13px] text-ink-2">

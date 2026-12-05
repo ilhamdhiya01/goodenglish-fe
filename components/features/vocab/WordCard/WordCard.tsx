@@ -22,7 +22,6 @@ import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
 import { hasNote, idOf, noteOf } from "@/lib/content";
 import { isCompare } from "@/lib/helpers/level-data.helper";
-import { speak } from "@/lib/helpers/speech.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
 import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
@@ -95,8 +94,9 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const ing = vf?.ing || "";
   const same = !!vf?.same;
   const forms = vf ? formsLine(en, vf) : "";
-  const speakForms = () =>
-    speak(!v ? en : same ? en : [en, strip(v[0]), strip(v[1])].join(", "));
+  // What "Dengarkan bentuknya" reads: the word, then its V2 and V3.
+  const formsSpoken =
+    !v || same ? en : [en, strip(v[0]), strip(v[1])].join(", ");
 
   const showOwn = open || !!own;
   const hasOwn = !!own;
@@ -340,8 +340,9 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 </span>
                 {/* Phones: a round speaker at the right end of the row. */}
                 <SpeakButton
+                  phoneLg
                   text={en}
-                  className="max-md:order-last max-md:ml-auto max-md:size-11! flat:bg-speak!"
+                  className="max-md:order-last max-md:ml-auto"
                 />
                 {!!pron && (
                   <span className="text-sm font-medium text-ink-2 max-md:text-[13px] max-md:font-normal">
@@ -368,9 +369,8 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   {!!ing && <span>· -ing: {ing}</span>}
                 </div>
                 <SpeakButton
-                  size={28}
-                  icon={13}
-                  onClick={speakForms}
+                  size="sm"
+                  text={formsSpoken}
                   title="Dengarkan bentuknya"
                 />
               </div>
@@ -526,7 +526,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                             <span className="text-[15px] leading-[22px] font-semibold text-ink">
                               {e}
                             </span>
-                            <SpeakButton size={28} icon={13} text={e} />
+                            <SpeakButton size="sm" text={e} />
                             {!!i2 && i2 !== idOf(e) && (
                               <span className="text-xs font-semibold text-ink-2">
                                 {i2}

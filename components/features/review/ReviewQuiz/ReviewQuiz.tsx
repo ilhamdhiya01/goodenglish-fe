@@ -152,7 +152,7 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
             )}
           >
             {picked === q.right ? "✓ Benar." : "✕ Yang benar: " + q.right}
-            <SpeakButton size={28} icon={13} text={q.right} />
+            <SpeakButton size="sm" text={q.right} />
           </span>
           {!!q.why && (
             <span className="text-sm leading-5 text-ink-2 max-md:text-ink">

@@ -236,8 +236,7 @@ const DictationTab = () => {
               </span>
               <SpeakButton
                 text={d.sentence.text}
-                size={30}
-                icon={14}
+                size="sm"
                 className="max-md:order-2"
               />
             </li>
@@ -260,7 +259,7 @@ const DictationTab = () => {
           </span>
         )}
       </div>
-      <SpeakButton text={cur.text} size={30} icon={14} />
+      <SpeakButton text={cur.text} size="sm" />
     </div>
   );
   const hint = (

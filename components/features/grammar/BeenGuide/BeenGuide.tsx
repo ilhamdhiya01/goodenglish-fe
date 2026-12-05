@@ -16,7 +16,6 @@ import {
   WHB_TIMELINE,
   WHB_TIMELINE_ADV,
 } from "@/const/was-have-been.constant";
-import { speak } from "@/lib/helpers/speech.helper";
 
 // Satu jalur garis waktu: sumbu, penanda "titik lampau" (putus-putus) dan
 // "sekarang" (garis tegas), lalu batang dari → sampai. Batang yang menyentuh
@@ -89,7 +88,7 @@ const Timeline = ({
               <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 {ex}
               </span>
-              <SpeakButton size={28} icon={13} onClick={() => speak(ex)} />
+              <SpeakButton size="sm" text={ex} />
             </div>
           </div>
         </div>
@@ -135,7 +134,7 @@ const HaveTable = () => (
             <span className="text-[15px] leading-[22px] font-semibold text-ink">
               {s}
             </span>
-            <SpeakButton size={28} icon={13} onClick={() => speak(s)} />
+            <SpeakButton size="sm" text={s} />
           </div>
         ))}
       </div>
@@ -159,7 +158,7 @@ const Pairs = ({ rows }: { rows: typeof WHB_PAIRS }) => (
               <span className="text-base leading-[22px] font-semibold text-ink">
                 {en}
               </span>
-              <SpeakButton size={28} icon={13} onClick={() => speak(en)} />
+              <SpeakButton size="sm" text={en} />
             </div>
             <span className="text-[13px] text-ink-2">{id}</span>
           </div>

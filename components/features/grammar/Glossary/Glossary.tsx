@@ -9,7 +9,6 @@ import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import { ANATOMY, TERMS } from "@/const/glossary.constant";
-import { speak } from "@/lib/helpers/speech.helper";
 
 // Sub-tab "Istilah": anatomi satu kalimat + daftar istilah (S, V1, Aux, …).
 const Glossary = React.memo(() => {
@@ -72,11 +71,7 @@ const Glossary = React.memo(() => {
               <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 <Rich text={ex} />
               </span>
-              <SpeakButton
-                size={28}
-                icon={13}
-                onClick={() => speak(ex.replace(/<\/?b>/g, ""))}
-              />
+              <SpeakButton size="sm" text={ex.replace(/<\/?b>/g, "")} />
             </div>
           </div>
         ))}

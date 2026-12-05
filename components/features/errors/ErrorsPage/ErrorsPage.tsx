@@ -238,7 +238,7 @@ const ErrorsPage = React.memo(
                         ? "✓ Benar."
                         : "✕ Yang benar: " + q.right}
                       {picked !== q.right && (
-                        <SpeakButton size={28} icon={13} text={q.right} />
+                        <SpeakButton size="sm" text={q.right} />
                       )}
                     </span>
                     {!!q.why && (
@@ -366,7 +366,7 @@ const ErrorsPage = React.memo(
                   )}
                 >
                   {picked === q.right ? "✓ Benar." : "✕ Yang benar: " + q.right}
-                  <SpeakButton size={28} icon={13} text={q.right} />
+                  <SpeakButton size="sm" text={q.right} />
                 </span>
                 {!!q.why && (
                   <span className="text-sm leading-5 text-ink-2">{q.why}</span>

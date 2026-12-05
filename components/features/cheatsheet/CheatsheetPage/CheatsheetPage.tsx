@@ -252,7 +252,7 @@ export const Block = ({ b, ruleNo }: { b: CheatBlock; ruleNo: number }) => {
               <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 {p}
               </span>
-              <SpeakButton size={28} icon={13} text={p.replace(/…/g, "")} />
+              <SpeakButton size="sm" text={p.replace(/…/g, "")} />
             </div>
           ))}
         </div>
