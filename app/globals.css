@@ -39,6 +39,15 @@
   --color-accent: #2f6fed; /* isi tombol utama, progres, minggu aktif; teks putih 4.5:1 */
   --color-accent-edge: #2356bd; /* tepi bawah tombol biru, teks biru di atas tint */
   --color-accent-tint: #e8f0ff; /* latar item aktif */
+  --color-orb: #e8f0ff; /* dasar bola suara (PlayPulse), sama dengan mock Menyimak */
+  /* Orbit pilih tahap Menyimak (nilai persis dari mock): isi bola
+     terkunci, latar panah dan bola netral, tepi bawah panah dan garis
+     putus-putus, tepi gelap bola depan, angka di atas bola berwarna. */
+  --color-orbit-well: #f5f7f9;
+  --color-orbit-raise: #ffffff;
+  --color-orbit-edge: #c9d2dc;
+  --color-orbit-accent-edge: #2356bd;
+  --color-orbit-on: #ffffff;
   --color-accent-line: #b9cdf7; /* garis item aktif */
   --color-accent-mark: #d3e1ff; /* garis bawah tebal pada kata target */
   --color-accent-wash: #f5f8ff; /* isi kartu yang sedang giliran (Card ink) */
@@ -197,6 +206,12 @@
   --color-accent: #5ccb8f;
   --color-accent-edge: #5ccb8f;
   --color-accent-tint: #1f2c47;
+  --color-orb: #22352b;
+  --color-orbit-well: #171b22;
+  --color-orbit-raise: #262c35;
+  --color-orbit-edge: #4a5364;
+  --color-orbit-accent-edge: #3f9c6a;
+  --color-orbit-on: #0e1116;
   --color-accent-line: #4c6ab0;
   --color-accent-mark: #8fb0ff;
   --color-accent-wash: #1f2c47;
@@ -284,6 +299,12 @@
   --color-accent: #1f6b43;
   --color-accent-edge: #1f6b43;
   --color-accent-tint: #e6eefb;
+  --color-orb: #e3efe6;
+  --color-orbit-well: #f1ebda;
+  --color-orbit-raise: #fffef8;
+  --color-orbit-edge: #a99f88;
+  --color-orbit-accent-edge: #164d30;
+  --color-orbit-on: #ffffff;
   --color-accent-line: #9db4e6;
   --color-accent-mark: #2f4e9e;
   --color-accent-wash: #e6eefb;
@@ -375,6 +396,12 @@
   --color-accent: #b03e1a;
   --color-accent-edge: #9a3416;
   --color-accent-tint: #d7e8e4;
+  --color-orb: #f2cf6b;
+  --color-orbit-well: #eaddbf;
+  --color-orbit-raise: #fbf5e6;
+  --color-orbit-edge: #2b1d14;
+  --color-orbit-accent-edge: #7d2b12;
+  --color-orbit-on: #ffffff;
   --color-accent-line: #1f6f6b;
   --color-accent-mark: #1f6f6b;
   --color-accent-wash: #d7e8e4;
@@ -929,6 +956,78 @@ input::placeholder {
     display: block;
   }
 }
+/* Bola suara (PlayPulse): gradasi dari --color-orb tiap tema dengan
+   sorotan putih di kiri atas, pendar tipis, dan bayangan kecil di bawahnya
+   (persis mock Menyimak). */
+@utility pulse-orb {
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in srgb, var(--color-orb), white 65%) 0,
+    var(--color-orb) 52%,
+    color-mix(in srgb, var(--color-orb), var(--color-accent) 26%) 100%
+  );
+  box-shadow:
+    0 0 16px 2px color-mix(in srgb, var(--color-accent) 12%, transparent),
+    inset 0 -6px 12px color-mix(in srgb, var(--color-accent) 14%, transparent);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 24%;
+    right: 24%;
+    top: calc(100% + 2px);
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(20 30 50 / 0.18),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+/* Bola tahap di orbit Menyimak (persis mock): gradasi dari --ball (hijau =
+   nilai baik, peringatan = kurang) dan bayangan jatuh. orb-ball-raise =
+   bola yang belum dicoba, orb-ball-accent = lapisan warna tema saat bola
+   yang belum dicoba ada di depan. */
+@utility orb-ball {
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in srgb, var(--ball), white 55%) 0,
+    var(--ball) 48%,
+    color-mix(in srgb, var(--ball), black 22%) 100%
+  );
+  box-shadow:
+    0 12px 14px -8px rgb(20 30 50 / 0.38),
+    0 2px 4px rgb(20 30 50 / 0.14),
+    inset 0 -5px 9px rgb(20 30 50 / 0.1),
+    inset 0 2px 3px rgb(255 255 255 / 0.5);
+}
+@utility orb-ball-raise {
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in srgb, var(--color-orbit-raise), white 55%) 0,
+    var(--color-orbit-raise) 42%,
+    color-mix(in srgb, var(--color-orbit-raise), var(--color-ink) 16%) 100%
+  );
+  box-shadow:
+    0 12px 14px -8px rgb(20 30 50 / 0.38),
+    0 2px 4px rgb(20 30 50 / 0.14),
+    inset 0 -5px 9px rgb(20 30 50 / 0.1),
+    inset 0 2px 3px rgb(255 255 255 / 0.5);
+}
+@utility orb-ball-accent {
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in srgb, var(--color-accent), white 50%) 0,
+    var(--color-accent) 46%,
+    var(--color-orbit-accent-edge) 100%
+  );
+  box-shadow:
+    0 16px 20px -8px
+      color-mix(in srgb, var(--color-orbit-accent-edge) 70%, transparent),
+    inset 0 -6px 10px rgb(0 0 0 / 0.16),
+    inset 0 2px 4px rgb(255 255 255 / 0.4);
+}
 /* Cincin fokus keyboard yang sama untuk semua kontrol. */
 @utility focus-ring {
   &:focus-visible {
@@ -963,15 +1062,15 @@ input::placeholder {
   }
 }
 
-/* Suara sedang diputar (PlayPulse): cincin melebar dan memudar, batang
-   naik-turun. */
+/* Suara sedang diputar (PlayPulse): cincin tipis melebar sedikit dan
+   memudar, batang naik-turun. */
 @keyframes play-ring {
   from {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.7;
   }
   to {
-    transform: scale(2);
+    transform: scale(1.4);
     opacity: 0;
   }
 }
@@ -994,6 +1093,16 @@ input::placeholder {
   }
   50% {
     opacity: 1;
+  }
+}
+/* Tombol siput (putar pelan): siputnya bergeser pelan saat diputar. */
+@keyframes speak-crawl {
+  0%,
+  100% {
+    transform: translateX(-1.5px);
+  }
+  50% {
+    transform: translateX(1.5px);
   }
 }
 @keyframes speak-prep {

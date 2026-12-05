@@ -8,13 +8,14 @@ import AnswerOption from "@/components/shared/patterns/answer-option";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import FocusHeader from "@/components/ui/focus-header";
 import PlayPulse from "@/components/ui/play-pulse";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
-import TextButton from "@/components/ui/text-button";
 import { mulberry, shuffle } from "@/lib/helpers/bank-practice.helper";
-import { contrastVoice } from "@/lib/helpers/listening.helper";
+import { contrastVoice, lastStageScores } from "@/lib/helpers/listening.helper";
 import {
+  preparingText,
   speak,
   speakAll,
   speakingText,
@@ -29,9 +30,9 @@ import type { LevelId } from "@/lib/types/session.types";
 import { unlockedStage, useListeningStore } from "@/stores/useListeningStore";
 import { useTtsStore } from "@/stores/useTtsStore";
 
-import PlayButtons from "../PlayButtons";
+import ListenDeck, { VoiceStage } from "../ListenDeck";
 import SetResult from "../SetResult";
-import StagePicker from "../StagePicker";
+import StageOrbit from "../StageOrbit";
 
 // Up to 2 items (6 questions) per set, so 80% can be reached with one slip.
 const ITEMS_PER_SET = 2;
@@ -66,6 +67,8 @@ const ListenAnswerTab = () => {
   const [set, setSet] = useState<ListeningItem[] | null>(null);
   const [k, setK] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  // Wider screens show one question at a time.
+  const [qi, setQi] = useState(0);
   const [checked, setChecked] = useState(false);
   const [plays, setPlays] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
@@ -76,6 +79,11 @@ const ListenAnswerTab = () => {
   const playing = useSyncExternalStore(
     subscribeSpeaking,
     () => !!lines?.some((l) => l.text === speakingText()),
+    () => false,
+  );
+  const preparing = useSyncExternalStore(
+    subscribeSpeaking,
+    () => !!lines?.some((l) => l.text === preparingText()),
     () => false,
   );
 
@@ -98,6 +106,7 @@ const ListenAnswerTab = () => {
     setStage(st);
     setSet([...fresh, ...old].slice(0, ITEMS_PER_SET));
     setK(0);
+    setQi(0);
     setAnswers({});
     setChecked(false);
     setPlays(0);
@@ -141,6 +150,7 @@ const ListenAnswerTab = () => {
     stopSpeaking();
     if (k + 1 < set.length) {
       setK(k + 1);
+      setQi(0);
       setAnswers({});
       setChecked(false);
       setPlays(0);
@@ -191,31 +201,15 @@ const ListenAnswerTab = () => {
 
   if (!set) {
     return (
-      <div className="flex flex-col gap-4">
-        <StagePicker
-          stages={STAGES}
-          unlocked={unlocked}
-          current={stage}
-          onPick={setStage}
-        />
-        <Card plain className="gap-3">
-          <span className="text-sm leading-5 text-ink-2 max-md:text-[13px] max-md:leading-[18px]">
-            Dengarkan percakapan atau pengumuman singkat, lalu jawab 3 soal.
-            Teksnya baru muncul setelah kamu menjawab. {available.length} soal
-            tersedia untuk minggu 1–{week}.
-          </span>
-          <ActionBar>
-            <Button
-              variant="green"
-              size={phone ? "lg" : "md"}
-              className="self-start"
-              onClick={() => start(stage)}
-            >
-              Mulai tahap {stage}
-            </Button>
-          </ActionBar>
-        </Card>
-      </div>
+      <StageOrbit
+        stages={STAGES}
+        unlocked={unlocked}
+        current={stage}
+        scores={lastStageScores(listening.results, "dengar")}
+        meta={`${available.length} soal tersedia · minggu 1–${week}`}
+        onPick={setStage}
+        onStart={start}
+      />
     );
   }
 
@@ -242,49 +236,46 @@ const ListenAnswerTab = () => {
   if (phone)
     return (
       <div data-listen-running className="flex flex-col gap-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-extrabold text-accent-edge">
-            Tahap {stage} · soal {k + 1}/{set.length} ·{" "}
-            {cur.type === "dialog" ? "percakapan" : "pengumuman / pesan"}
-          </span>
-          <TextButton
-            className="min-h-11 shrink-0"
-            onClick={() => setSet(null)}
-          >
-            Ganti tahap
-          </TextButton>
-        </div>
+        <FocusHeader
+          title={`Dengar & jawab · Tahap ${stage}`}
+          onBack={() => setSet(null)}
+          right={
+            <span className="shrink-0 text-[13px] font-bold text-ink-2">
+              Soal {k + 1} / {set.length}
+            </span>
+          }
+          className="max-md:mb-0.5"
+        />
         {!checked && (
-          <div className="flex flex-col gap-2.5 rounded-[18px] bg-accent-tint p-4">
-            <span className="text-xl leading-[26px] font-extrabold text-ink">
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-center text-xl leading-[26px] font-extrabold text-ink">
               {cur.title}
             </span>
-            <div className="flex items-center gap-3">
-              <span className="flex size-22 shrink-0 items-center justify-center">
-                <PlayPulse
-                  playing={playing}
-                  label={plays ? "Putar lagi" : "Putar"}
-                  onClick={() => play(false)}
-                  size={44}
-                />
-              </span>
-              <div className="flex gap-2">
-                <Button disabled={limitReached} onClick={() => play(false)}>
-                  {plays ? "Putar lagi" : "Putar"}
-                </Button>
-                <Button
-                  disabled={limitReached || !plays}
-                  onClick={() => play(true)}
-                >
-                  Pelan
-                </Button>
-              </div>
-            </div>
+            <span className="flex size-28 items-center justify-center">
+              <PlayPulse
+                playing={playing}
+                preparing={preparing}
+                label={plays ? "Putar lagi" : "Putar"}
+                onClick={() => play(false)}
+                size={72}
+              />
+            </span>
             {stage === 3 && (
               <span className="text-[13px] font-semibold text-ink-2">
                 Sisa putar: {Math.max(0, MAX_PLAYS_STAGE3 - plays)}
               </span>
             )}
+            <div className="flex gap-2 pt-1">
+              <Button disabled={limitReached} onClick={() => play(false)}>
+                {plays ? "Putar lagi" : "Putar"}
+              </Button>
+              <Button
+                disabled={limitReached || !plays}
+                onClick={() => play(true)}
+              >
+                Pelan
+              </Button>
+            </div>
           </div>
         )}
         {cur.questions.map((q, qi) => {
@@ -382,118 +373,161 @@ const ListenAnswerTab = () => {
       </div>
     );
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionLabel tone="green">
-          Tahap {stage} · soal {k + 1}/{set.length} ·{" "}
-          {cur.type === "dialog" ? "percakapan" : "pengumuman / pesan"}
-        </SectionLabel>
-        <Button size="sm" onClick={() => setSet(null)}>
-          Ganti tahap
-        </Button>
-      </div>
-      <Card pad="lg" className="gap-3">
-        <PlayButtons
-          plays={plays}
-          disabled={limitReached}
-          onPlay={() => play(false)}
-          onSlow={() => play(true)}
-        />
-        {stage === 3 && !checked && (
-          <span className="text-[13px] font-semibold text-ink-2">
-            Sisa putar: {Math.max(0, MAX_PLAYS_STAGE3 - plays)}
-          </span>
-        )}
-      </Card>
+  const kind = cur.type === "dialog" ? "Percakapan" : "Pengumuman / pesan";
+  const q = cur.questions[qi];
+  const last = qi + 1 >= cur.questions.length;
 
-      <ol className="m-0 flex list-none flex-col gap-4 p-0">
-        {cur.questions.map((q, qi) => (
-          <li key={qi} className="flex flex-col gap-2">
-            <span className="text-[15px] leading-[21px] font-semibold text-ink">
+  // Wider screens (mock Menyimak): voice on the left, one question at a time
+  // on the right; after checking, every question with why, then the text.
+  return (
+    <ListenDeck
+      label={`Tahap ${stage} · soal ${k + 1}/${set.length} · ${kind.toLowerCase()}`}
+      count={
+        !checked ? `Pertanyaan ${qi + 1} / ${cur.questions.length}` : undefined
+      }
+      onChangeStage={() => setSet(null)}
+      stage={
+        <VoiceStage
+          playing={playing}
+          preparing={preparing}
+          label={plays ? "Putar lagi" : "Putar"}
+          onPlay={() => play(false)}
+          status={
+            stage === 3 && !checked
+              ? `${kind} · sisa putar ${Math.max(0, MAX_PLAYS_STAGE3 - plays)}`
+              : kind
+          }
+        >
+          <Button
+            variant="green"
+            disabled={limitReached}
+            onClick={() => play(false)}
+          >
+            {plays ? "Dengar lagi" : "Putar"}
+          </Button>
+          <Button disabled={limitReached || !plays} onClick={() => play(true)}>
+            Lebih pelan
+          </Button>
+        </VoiceStage>
+      }
+      sheetClassName={checked ? undefined : "justify-center"}
+      sheet={
+        !checked ? (
+          <>
+            <span className="text-[21px] leading-7 font-extrabold text-ink">
               {qi + 1}. {q.question}
             </span>
-            <div className="grid gap-2 md:grid-cols-2">
+            <div className="grid gap-2.5 xl:grid-cols-2">
               {q.options.map((o, oi) => {
                 const picked = answers[qi] === oi;
-                // Before checking, a pick is only "selected" (blue), never
-                // shown as right or wrong.
-                const state = !checked
-                  ? "idle"
-                  : oi === q.answerIndex
-                    ? "correct"
-                    : picked
-                      ? "wrong"
-                      : "dimmed";
                 return (
                   <AnswerOption
                     key={oi}
                     letter={LETTERS[oi]}
-                    state={state}
                     aria-pressed={picked}
-                    disabled={checked}
-                    className={!checked && picked ? PICKED : undefined}
+                    className={picked ? PICKED : undefined}
                     onClick={() => setAnswers((a) => ({ ...a, [qi]: oi }))}
                   >
                     {o}
-                    {!checked && picked && (
-                      <span className="sr-only"> (dipilih)</span>
-                    )}
+                    {picked && <span className="sr-only"> (dipilih)</span>}
                   </AnswerOption>
                 );
               })}
             </div>
-            {checked && (
-              <span className="text-[14px] leading-[19px] font-medium text-ink-2">
-                {answers[qi] === q.answerIndex
-                  ? "✓ Benar. "
-                  : "✕ Kurang tepat. "}
-                {q.explanationId}
-              </span>
+            {last ? (
+              <Button
+                variant="green"
+                size="lg"
+                disabled={!allAnswered}
+                onClick={checkAnswers}
+              >
+                Periksa jawaban
+              </Button>
+            ) : (
+              <Button
+                variant="green"
+                size="lg"
+                disabled={answers[qi] === undefined}
+                onClick={() => setQi(qi + 1)}
+              >
+                Lanjut
+              </Button>
             )}
-          </li>
-        ))}
-      </ol>
-
-      {!checked ? (
-        <Button
-          variant="green"
-          className="self-start"
-          disabled={!allAnswered}
-          onClick={checkAnswers}
-        >
-          Periksa jawaban
-        </Button>
-      ) : (
-        <>
-          <Card className="gap-2">
-            <SectionLabel>Transkrip · {cur.title}</SectionLabel>
-            <ol className="m-0 flex list-none flex-col gap-2 p-0">
-              {cur.lines.map((l, li) => (
-                <li key={li} className="flex items-start gap-2">
-                  {cur.type === "dialog" && (
-                    <span className="w-5 shrink-0 pt-0.5 text-[13px] font-bold text-ink-3">
-                      {l.speaker}
+          </>
+        ) : (
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
+            {cur.questions.map((cq, ci) => (
+              <li key={ci} className="flex flex-col gap-2">
+                <span className="text-[15px] leading-[21px] font-semibold text-ink">
+                  {ci + 1}. {cq.question}
+                </span>
+                <div className="grid gap-2 xl:grid-cols-2">
+                  {cq.options.map((o, oi) => (
+                    <AnswerOption
+                      key={oi}
+                      letter={LETTERS[oi]}
+                      disabled
+                      state={
+                        oi === cq.answerIndex
+                          ? "correct"
+                          : answers[ci] === oi
+                            ? "wrong"
+                            : "dimmed"
+                      }
+                    >
+                      {o}
+                    </AnswerOption>
+                  ))}
+                </div>
+                <span className="text-[14px] leading-[19px] font-medium text-ink-2">
+                  {answers[ci] === cq.answerIndex
+                    ? "✓ Benar. "
+                    : "✕ Kurang tepat. "}
+                  {cq.explanationId}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      foot={
+        !checked ? (
+          <span className="text-center text-[13px] font-medium text-ink-3">
+            Teks percakapan tampil setelah kamu menjawab.
+          </span>
+        ) : (
+          <>
+            <Card className="gap-2">
+              <SectionLabel>Transkrip · {cur.title}</SectionLabel>
+              <ol className="m-0 flex list-none flex-col gap-2 p-0">
+                {cur.lines.map((l, li) => (
+                  <li key={li} className="flex items-start gap-2">
+                    {cur.type === "dialog" && (
+                      <span className="w-5 shrink-0 pt-0.5 text-[13px] font-bold text-ink-3">
+                        {l.speaker}
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1 text-[15px] leading-[21px] font-semibold text-ink">
+                      {l.text}
                     </span>
-                  )}
-                  <span className="min-w-0 flex-1 text-[15px] leading-[21px] font-semibold text-ink">
-                    {l.text}
-                  </span>
-                  <SpeakButton
-                    text={l.text}
-                    size="sm"
-                    onClick={() => speak(l.text, { voice: voiceOf(l.speaker) })}
-                  />
-                </li>
-              ))}
-            </ol>
-          </Card>
-          <Button variant="green" className="self-start" onClick={next}>
-            {k + 1 < set.length ? "Soal berikutnya" : "Lihat hasil"}
-          </Button>
-        </>
-      )}
-    </div>
+                    <SpeakButton
+                      text={l.text}
+                      size="sm"
+                      onClick={() =>
+                        speak(l.text, { voice: voiceOf(l.speaker) })
+                      }
+                    />
+                  </li>
+                ))}
+              </ol>
+            </Card>
+            <Button variant="green" className="self-start" onClick={next}>
+              {k + 1 < set.length ? "Soal berikutnya" : "Lihat hasil"}
+            </Button>
+          </>
+        )
+      }
+    />
   );
 };
 

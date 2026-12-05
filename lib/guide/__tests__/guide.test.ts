@@ -98,3 +98,35 @@ describe("visibleSteps", () => {
     expect(steps[2].element).toBe(shownNav);
   });
 });
+
+// Pilihan B: the first-visit tour ends on today's first step, and "Mulai"
+// opens it; that page's own tour then takes over.
+describe("tur awal › Mulai dari sini", () => {
+  const el = (name: string) => {
+    const e = document.createElement("div");
+    e.dataset.guide = name;
+    e.dataset.shown = "1";
+    return e;
+  };
+  const isShown = (e: Element) => (e as HTMLElement).dataset.shown === "1";
+
+  it("ends on the plan's first step, which the last button presses", () => {
+    const last = tourById("awal").steps.at(-1)!;
+    expect(last.el).toBe("langkah-pertama");
+    expect(last.title).toBe("Mulai dari sini");
+    expect(last.go).toBe(true);
+  });
+
+  it("with no step left today it isn't shown, and the tour ends on the account menu", () => {
+    const root = document.createElement("div");
+    root.append(el("menu-akun"));
+    const steps = visibleSteps(tourById("awal"), root, isShown)!;
+    expect(steps.at(-1)!.step.title).toBe("Menu akun");
+    expect(steps.some((s) => s.step.go)).toBe(false);
+  });
+
+  it("only the closing step presses its element", () => {
+    const goSteps = GUIDE_TOURS.flatMap((t) => t.steps).filter((s) => s.go);
+    expect(goSteps).toHaveLength(1);
+  });
+});

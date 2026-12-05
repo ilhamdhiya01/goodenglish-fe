@@ -6,12 +6,10 @@ import React, { useId, useMemo, useRef, useState } from "react";
 import WordMarks from "@/components/shared/patterns/word-marks";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
-import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
 import { FIELD_CLASS, FIELD_PHONE } from "@/components/ui/input/Input";
 import PlayPulse from "@/components/ui/play-pulse";
 import ProgressBar from "@/components/ui/progress-bar";
-import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { VOCAB_SCEN } from "@/lib/content";
@@ -26,21 +24,22 @@ import {
   type DictationSentence,
   dictationSpeed,
   type DictationStage,
+  lastStageScores,
   pickDictation,
   STAGE_RULES,
 } from "@/lib/helpers/listening.helper";
 import { speak, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
-import { useSpeaking } from "@/lib/hooks/useSpeaking";
+import { usePreparing, useSpeaking } from "@/lib/hooks/useSpeaking";
 import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { unlockedStage, useListeningStore } from "@/stores/useListeningStore";
 import { addMistake } from "@/stores/useMistakeStore";
 
-import PlayButtons from "../PlayButtons";
+import ListenDeck, { VoiceStage } from "../ListenDeck";
 import SetResult from "../SetResult";
-import StagePicker from "../StagePicker";
+import StageOrbit from "../StageOrbit";
 
 const STAGES = [
   { n: 1, label: "Pendek", desc: STAGE_RULES[1] },
@@ -76,6 +75,7 @@ const DictationTab = () => {
   // Phone: a screen of its own while a set runs (mock HP).
   const phone = useMediaQuery("(width < 43.75rem)");
   const playing = useSpeaking(set?.[i]?.text);
+  const preparing = usePreparing(set?.[i]?.text);
   const formId = useId();
 
   const pool = useMemo(
@@ -171,31 +171,15 @@ const DictationTab = () => {
 
   if (!set) {
     return (
-      <div className="flex flex-col gap-4">
-        <StagePicker
-          stages={STAGES}
-          unlocked={unlocked}
-          current={stage}
-          onPick={(n) => setStage(n as DictationStage)}
-        />
-        <Card plain className="gap-3">
-          <span className="text-sm leading-5 text-ink-2 max-md:text-[13px] max-md:leading-[18px]">
-            {DICTATION_PER_SET} kalimat dari contoh Kosakata minggu 1–{week} dan
-            dialog Skenario levelmu. Dengarkan, lalu tulis persis yang kamu
-            dengar. Boleh diputar ulang sesukamu.
-          </span>
-          <ActionBar>
-            <Button
-              variant="green"
-              size={phone ? "lg" : "md"}
-              className="self-start"
-              onClick={() => start(stage)}
-            >
-              Mulai tahap {stage}
-            </Button>
-          </ActionBar>
-        </Card>
-      </div>
+      <StageOrbit
+        stages={STAGES}
+        unlocked={unlocked}
+        current={stage}
+        scores={lastStageScores(listening.results, "dikte")}
+        meta={`${DICTATION_PER_SET} kalimat per set`}
+        onPick={(n) => setStage(n as DictationStage)}
+        onStart={(n) => start(n as DictationStage)}
+      />
     );
   }
 
@@ -418,93 +402,129 @@ const DictationTab = () => {
       </div>
     );
 
+  // Wider screens (mock Menyimak): voice on the left, the answer as a chat
+  // on the right (what you typed, then the marking), the field below.
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionLabel tone="green">
-          Tahap {stage} · kalimat {i + 1}/{set.length}
-        </SectionLabel>
-        <Button size="sm" onClick={() => setSet(null)}>
-          Ganti tahap
-        </Button>
-      </div>
-      <Card pad="lg" className="gap-4">
-        <PlayButtons
-          plays={plays}
+    <ListenDeck
+      label={`Tahap ${stage} · kalimat ${i + 1}/${set.length}`}
+      count={!check && plays > 1 ? `diputar ulang ${plays - 1}×` : undefined}
+      onChangeStage={() => setSet(null)}
+      stage={
+        <VoiceStage
+          playing={playing}
+          preparing={preparing}
+          label={plays ? "Putar lagi" : "Putar"}
           onPlay={() => play(false)}
-          onSlow={() => play(true)}
-        />
-        <form
-          className="flex flex-col gap-2 sm:flex-row"
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
+          status={
+            plays ? "Tekan untuk mendengar lagi" : "Tekan untuk mendengar"
+          }
         >
-          <input
-            ref={boxRef}
-            value={typed}
-            onChange={(e) => setTyped(e.target.value)}
-            readOnly={!!check}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            aria-label="Tulis yang kamu dengar"
-            placeholder={plays ? "Tulis yang kamu dengar…" : "Tekan Putar dulu"}
-            className={classNames(FIELD_CLASS, "flex-1")}
-          />
-          <Button
-            type="submit"
-            variant="green"
-            disabled={!typed.trim() || !!check}
-          >
-            Periksa
+          <Button variant="green" onClick={() => play(false)}>
+            {plays ? "Dengar lagi" : "Putar"}
           </Button>
-        </form>
-
-        {check && (
-          <div className="flex flex-col gap-3" role="status">
-            <div className="flex items-baseline gap-2">
+          <Button disabled={!plays} onClick={() => play(true)}>
+            Lebih pelan
+          </Button>
+        </VoiceStage>
+      }
+      sheetClassName={check ? "justify-end" : "items-center justify-center"}
+      sheet={
+        !check ? (
+          <span className="text-sm font-semibold text-ink-3">
+            Jawabanmu muncul di sini
+          </span>
+        ) : (
+          <>
+            <div className="flex max-w-[86%] flex-col items-start gap-2 self-end rounded-[18px] rounded-br-md bg-accent px-4 py-3 text-on-accent">
+              <span className="text-[17px] leading-6 font-bold">{typed}</span>
               <span
                 className={classNames(
-                  "text-xl font-bold tabular-nums",
-                  check.score === 100 ? "text-ok" : "text-ink",
+                  "rounded-full bg-surface px-3 py-0.5 text-[13px] font-extrabold",
+                  check.score === 100 ? "text-ok" : "text-warn",
                 )}
               >
-                {check.score}%
-              </span>
-              <span className="text-[13px] font-semibold text-ink-2">
-                {check.correct} dari {check.total} kata benar
+                {check.score === 100 ? "Tepat" : "Ada yang keliru"}
               </span>
             </div>
-            {/* Before the one retry (pilot urutan 7) only where the mistakes
-                are is shown, not the sentence. */}
-            <WordMarks marks={check.marks} hideAnswer={hidden} />
-            {hidden ? hint : answer}
-            <div className="flex flex-wrap gap-2">
-              {hidden ? (
-                <>
-                  <Button variant="green" onClick={retry}>
-                    Coba lagi
+            <div
+              role="status"
+              className="flex max-w-[92%] flex-col gap-3 self-start rounded-[18px] rounded-bl-md border-2 border-line bg-surface px-4 py-3 flat:border"
+            >
+              <div className="flex items-baseline gap-2">
+                <span
+                  className={classNames(
+                    "text-xl font-bold tabular-nums",
+                    check.score === 100 ? "text-ok" : "text-ink",
+                  )}
+                >
+                  {check.score}%
+                </span>
+                <span className="text-[13px] font-semibold text-ink-2">
+                  {check.correct} dari {check.total} kata benar
+                </span>
+              </div>
+              {/* Before the one retry (pilot urutan 7) only where the
+                  mistakes are is shown, not the sentence. */}
+              <WordMarks marks={check.marks} hideAnswer={hidden} />
+              {hidden ? hint : answer}
+              <div className="flex flex-wrap gap-2">
+                {hidden ? (
+                  <>
+                    <Button variant="green" onClick={retry}>
+                      Coba lagi
+                    </Button>
+                    <Button onClick={() => setRetried(true)}>
+                      Lihat jawaban
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="green" onClick={next}>
+                    {i + 1 < set.length ? "Lanjut" : "Lihat hasil"}
                   </Button>
-                  <Button onClick={() => setRetried(true)}>
-                    Lihat jawaban
-                  </Button>
-                </>
-              ) : (
-                <Button variant="green" onClick={next}>
-                  {i + 1 < set.length ? "Lanjut" : "Lihat hasil"}
-                </Button>
-              )}
+                )}
+              </div>
             </div>
-          </div>
-        )}
-      </Card>
-      <span className="text-[13px] font-medium text-ink-3">
-        Huruf besar, tanda baca, singkatan (I&apos;m = I am) dan angka (5 =
-        five) tidak dihitung salah.
-      </span>
-    </div>
+          </>
+        )
+      }
+      foot={
+        <>
+          <form
+            className="flex flex-col gap-2 sm:flex-row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            <input
+              ref={boxRef}
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              readOnly={!!check}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              aria-label="Tulis yang kamu dengar"
+              placeholder={
+                plays ? "Tulis yang kamu dengar…" : "Tekan Putar dulu"
+              }
+              className={classNames(FIELD_CLASS, "flex-1")}
+            />
+            <Button
+              type="submit"
+              variant="green"
+              disabled={!typed.trim() || !!check}
+            >
+              Periksa
+            </Button>
+          </form>
+          <span className="text-center text-[13px] font-medium text-ink-3">
+            Huruf besar, tanda baca, singkatan (I&apos;m = I am) dan angka (5 =
+            five) tidak dihitung salah.
+          </span>
+        </>
+      }
+    />
   );
 };
 

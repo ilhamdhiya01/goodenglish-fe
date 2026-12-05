@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Ask } from "@/components/features/ask";
 import AuxGuide from "@/components/features/grammar/AuxGuide/AuxGuide";
@@ -70,6 +70,23 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
   const current = GRAMMAR_SUBS.find((g) => g.id === sub);
   // Phones: ▾ beside the title opens the sections as a sheet.
   const [picking, setPicking] = useState(false);
+  // The list scrolls on its own: keep the open section in sight.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const cur = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !cur) return;
+    // Where the row sits inside the list's own scroll.
+    const top =
+      cur.getBoundingClientRect().top -
+      nav.getBoundingClientRect().top +
+      nav.scrollTop;
+    if (
+      top < nav.scrollTop ||
+      top + cur.offsetHeight > nav.scrollTop + nav.clientHeight
+    )
+      nav.scrollTop = top - nav.clientHeight / 2 + cur.offsetHeight / 2;
+  }, [sub]);
 
   return (
     <GrammarNavContext.Provider
@@ -108,10 +125,13 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
               ))}
             </Select>
           </FieldLabel>
-          {/* Not sticky: the whole list is taller than a laptop screen. */}
+          {/* Sticky under the top bar. The whole list is taller than a
+              laptop screen, so it is capped to the screen and scrolls on
+              its own. */}
           <nav
+            ref={navRef}
             aria-label="Bagian panduan grammar"
-            className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 lg:flex"
+            className="sticky top-[calc(var(--shell-top)+24px)] hidden max-h-[calc(100dvh-var(--shell-top)-48px)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 border-line bg-surface p-2 lg:flex"
           >
             {GRAMMAR_GROUPS.map((g) => (
               <React.Fragment key={g}>

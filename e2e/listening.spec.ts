@@ -89,6 +89,13 @@ test.describe("pelajar", () => {
     await expect(page.getByText(/Hasil set · tahap 1/)).toBeVisible();
     await expect(page.getByText(/Tahap 2 (sekarang )?terbuka/)).toBeVisible();
     await expect(page.getByText(/9 dari 10 kalimat sempurna/)).toBeVisible();
+    // Back on the stages, stage 1 shows its last score.
+    await page
+      .getByRole("button", {
+        name: test.info().project.name === "mobile" ? "Kembali" : "Ganti tahap",
+      })
+      .click();
+    await expect(page.getByText(/^terakhir \d+%$/)).toBeVisible();
 
     await expect
       .poll(
@@ -130,11 +137,23 @@ test.describe("pelajar", () => {
       expect(await spoken(page)).toEqual(
         expect.arrayContaining([expect.stringMatching(/^Hello, the train/)]),
       );
+      // Phones list every question; wider screens show one at a time.
+      const wide = test.info().project.name !== "mobile";
+      if (!wide && k === 0) {
+        await expect(
+          page.getByRole("heading", { name: "Dengar & jawab · Tahap 1" }),
+        ).toBeVisible();
+        await expect(page.getByRole("link", { name: "Dikte" })).toBeHidden();
+      }
       await expect(
-        page.getByRole("button", { name: "Periksa jawaban" }),
+        page.getByRole("button", {
+          name: wide ? "Lanjut" : "Periksa jawaban",
+        }),
       ).toBeDisabled();
-      await page.getByRole("button", { name: "At ten" }).click();
-      await page.getByRole("button", { name: "Two" }).click();
+      for (const pick of ["At ten", "Two"]) {
+        await page.getByRole("button", { name: pick }).click();
+        if (wide) await page.getByRole("button", { name: "Lanjut" }).click();
+      }
       await page.getByRole("button", { name: "B", exact: true }).click();
       await page.getByRole("button", { name: "Periksa jawaban" }).click();
       await expect(page.getByText(/Transkrip/)).toBeVisible();
@@ -174,6 +193,13 @@ test.describe("pelajar", () => {
       // The first 8 wrong on purpose, so some sounds need work.
       const choice = i < 8 ? texts.find((t) => t !== said)! : said;
       await page.getByRole("button", { name: choice, exact: true }).click();
+      if (i === 0) {
+        await page.getByRole("button", { name: "Dengar bedanya" }).click();
+        const [a, b] = texts;
+        await expect
+          .poll(async () => (await spoken(page)).slice(-2))
+          .toEqual([`Say ${a} again.`, `Say ${b} again.`]);
+      }
       await page
         .getByRole("button", { name: i < 19 ? "Lanjut" : "Lihat hasil" })
         .click();

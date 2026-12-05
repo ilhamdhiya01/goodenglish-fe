@@ -111,6 +111,7 @@ const GuideHost = () => {
     let starting = false;
     let frame = 0;
     let tourDriver: Driver | undefined;
+    let shownSteps: ReturnType<typeof visibleSteps> = null;
     // The first element may come later (Bantuan once Main peran starts, the
     // first word card in Ulang): watch the page until it's there.
     const watch = new MutationObserver(() => {
@@ -133,6 +134,7 @@ const GuideHost = () => {
       starting = true;
       watch.disconnect();
       clearTimeout(giveUp);
+      shownSteps = steps;
       const { driver } = await import("driver.js");
       if (stopped) return;
       const still = !window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -146,6 +148,14 @@ const GuideHost = () => {
             title: (phone && step.phoneTitle) || step.title,
             description: (phone && step.phoneText) || step.text,
             side: step.side,
+            // "Mulai" ends the tour (seen), then presses the element.
+            ...(step.go && {
+              doneBtnText: "Mulai",
+              onNextClick: (el, _step, { driver }) => {
+                driver.destroy();
+                (el as HTMLElement | undefined)?.click();
+              },
+            }),
           },
         })),
         popoverClass: "ge-guide",
@@ -227,6 +237,14 @@ const GuideHost = () => {
     void attempt();
 
     return () => {
+      // Left while on the closing step (its highlighted button pressed, so
+      // the page changed): that's finishing the tour, not cutting it off.
+      // Otherwise it would show again over the next page's own tour.
+      if (
+        tourDriver?.isActive() &&
+        shownSteps?.[tourDriver.getActiveIndex() ?? -1]?.step.go
+      )
+        markSeen(tour);
       stopped = true;
       watch.disconnect();
       cancelAnimationFrame(frame);

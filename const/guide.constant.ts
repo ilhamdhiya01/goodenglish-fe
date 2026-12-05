@@ -31,6 +31,9 @@ export interface GuideStep {
   /** Adds the "bisa dipasang" box (with its action) when this device can
    * install GoodEnglish. */
   install?: true;
+  /** The tour's last button ("Mulai") presses the element: the tour ends
+   * and the learner lands where it leads, whose own tour then shows. */
+  go?: true;
 }
 
 export interface GuideTour {
@@ -89,6 +92,13 @@ export const GUIDE_TOURS: GuideTour[] = [
         phoneText:
           "Di <b>Pengaturan</b> kamu bisa ganti tema, pilih suara, dan mengekspor progres untuk cadangan. Panduan ini juga bisa dibuka lagi dari sana.",
         install: true,
+      },
+      {
+        // Today's first step. Left out once the day is done (no button).
+        el: "langkah-pertama",
+        title: "Mulai dari sini",
+        text: "Tekan tombol ini untuk langkah pertamamu hari ini. Tiap menu yang baru kamu buka akan menunjukkan panduan singkatnya sendiri.",
+        go: true,
       },
     ],
   },

@@ -121,3 +121,28 @@ export const resultsBySound = (
     })
     .filter((s) => s.total > 0)
     .sort((a, b) => a.right / a.total - b.right / b.total);
+
+/**
+ * Each word as [shared start, the part that differs, shared end], to mark
+ * the letters that make the two sound different (ship / sheep → sh·i·p).
+ */
+export const diffParts = (
+  a: string,
+  b: string,
+): [[string, string, string], [string, string, string]] => {
+  let p = 0;
+  while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  let s = 0;
+  while (
+    s < a.length - p &&
+    s < b.length - p &&
+    a[a.length - 1 - s] === b[b.length - 1 - s]
+  )
+    s++;
+  const cut = (w: string): [string, string, string] => [
+    w.slice(0, p),
+    w.slice(p, w.length - s),
+    w.slice(w.length - s),
+  ];
+  return [cut(a), cut(b)];
+};

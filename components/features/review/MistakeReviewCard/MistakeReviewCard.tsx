@@ -5,7 +5,10 @@ import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
 import { LuLoaderCircle, LuMic, LuSquare } from "react-icons/lu";
 
-import { PlayToggle } from "@/components/features/listening/PlayButtons/PlayButtons";
+import {
+  PlayToggle,
+  RoundPlayButtons,
+} from "@/components/features/listening/PlayButtons/PlayButtons";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -398,18 +401,20 @@ const MistakeReviewCard = ({
                   idleSize={64}
                 />
               </span>
-              <div className="flex flex-wrap items-center gap-2 max-md:justify-center">
-                <PlayToggle
-                  variant="green"
-                  onPlay={() => play(false)}
-                  label={plays ? "Putar lagi" : "Putar"}
-                  className="max-md:hidden"
-                />
+              <div className="flex flex-wrap items-center gap-2 max-md:justify-center md:hidden">
                 <PlayToggle
                   slow
                   disabled={!plays}
                   onPlay={() => play(true)}
                   label="Pelan"
+                />
+              </div>
+              {/* Desktop: the round speaker and slow buttons. */}
+              <div className="max-md:hidden">
+                <RoundPlayButtons
+                  onPlay={() => play(false)}
+                  onSlow={() => play(true)}
+                  slowDisabled={!plays}
                 />
               </div>
             </div>

@@ -1,78 +1,110 @@
+import classNames from "classnames";
 import React from "react";
-import { LuPlay } from "react-icons/lu";
+
+interface PulseOrbProps {
+  /** Diameter of the ball. */
+  size: number;
+  /** Bars move and two thin rings pulse out. */
+  playing?: boolean;
+  /** Fades and blinks slowly while the voice is being made. */
+  preparing?: boolean;
+  className?: string;
+}
 
 interface PlayPulseProps {
   /** Its sound is playing now. */
   playing: boolean;
+  /** Its sound is being prepared (the first play of a sentence). */
+  preparing?: boolean;
   /** Accessible name ("Putar contoh", "Putar contoh lagi"). */
   label: string;
   onClick: () => void;
-  /** Circle while playing; the rings take twice this. */
+  /** Ball while playing. */
   size?: number;
-  /** Circle while idle. */
+  /** Ball while idle. */
   idleSize?: number;
 }
 
 const BARS = [0.46, 0.3, 0.38, 0.22];
 
-// Big round play button. While its sound plays it turns blue with moving
-// bars and two rings pulsing out, so it is clear something is playing.
-// Reduced motion stops the movement (globals.css).
-const PlayPulse = ({
+/** The voice ball, for show only: pale, four dots when still, moving bars
+ * and two thin rings while playing. The core look of every big play button. */
+export const PulseOrb = ({
+  size,
   playing,
-  label,
-  onClick,
-  size = 72,
-  idleSize = size,
-}: PlayPulseProps) => {
-  if (!playing)
-    return (
-      <button
-        type="button"
-        aria-label={label}
-        onClick={onClick}
-        className="flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-surface text-ink-2 focus-ring hover:bg-sunken flat:border"
-        style={{ width: idleSize, height: idleSize }}
-      >
-        <LuPlay aria-hidden size={Math.round(idleSize * 0.375)} />
-      </button>
-    );
-
+  preparing,
+  className,
+}: PulseOrbProps) => {
+  // Sizes as in the mock: 96px → 7px bars, 88 → 7, 56 → 5.
+  const w = Math.max(5, Math.round(size / 13));
   return (
     <span
-      className="relative flex shrink-0 items-center justify-center"
-      style={{ width: size * 2, height: size * 2 }}
+      aria-hidden
+      className={classNames(
+        "relative flex shrink-0 items-center justify-center",
+        className,
+      )}
+      style={{ width: size, height: size }}
     >
-      {[0, 0.9].map((delay) => (
-        <span
-          key={delay}
-          aria-hidden
-          className="absolute animate-[play-ring_1.8s_ease-out_infinite] rounded-full border-2 border-accent"
-          style={{ width: size, height: size, animationDelay: `${delay}s` }}
-        />
-      ))}
-      <button
-        type="button"
-        aria-label={label}
-        onClick={onClick}
-        className="relative flex cursor-pointer items-center justify-center rounded-full bg-accent focus-ring"
-        style={{ width: size, height: size, gap: Math.max(3, size / 18) }}
+      {playing &&
+        [0, 1.1].map((delay) => (
+          <span
+            key={delay}
+            data-ring
+            className="absolute inset-0 animate-[play-ring_2.2s_ease-out_infinite] rounded-full border-[1.5px] border-accent/35"
+            style={{ animationDelay: `${delay}s` }}
+          />
+        ))}
+      <span
+        className={classNames(
+          "pulse-orb relative flex size-full items-center justify-center rounded-full",
+          preparing && "animate-[speak-prep_1s_ease-in-out_infinite]",
+        )}
+        style={{ gap: Math.max(4, Math.round(size / 18)) }}
       >
         {BARS.map((h, i) => (
           <span
             key={h}
-            aria-hidden
-            className="animate-[play-bar_0.9s_ease-in-out_infinite] rounded-full bg-on-accent"
+            data-mark
+            className={classNames(
+              "rounded-full bg-accent transition-[height] duration-200",
+              playing && "animate-[play-bar_0.9s_ease-in-out_infinite]",
+            )}
             style={{
-              width: Math.max(4, Math.round(size / 14)),
-              height: size * h,
-              animationDelay: `${i * 0.15}s`,
+              width: w,
+              height: playing ? Math.round(size * h) : Math.round(w * 1.7),
+              animationDelay: playing ? `${i * 0.15}s` : undefined,
             }}
           />
         ))}
-      </button>
+      </span>
     </span>
   );
 };
+
+// Big round play button: the voice ball. Reduced motion stops the movement
+// (globals.css).
+const PlayPulse = ({
+  playing,
+  preparing,
+  label,
+  onClick,
+  size = 72,
+  idleSize = size,
+}: PlayPulseProps) => (
+  <button
+    type="button"
+    aria-label={label}
+    onClick={onClick}
+    data-state={playing ? "playing" : preparing ? "preparing" : "idle"}
+    className="shrink-0 cursor-pointer rounded-full focus-ring transition-transform active:scale-95"
+  >
+    <PulseOrb
+      size={playing ? size : idleSize}
+      playing={playing}
+      preparing={preparing && !playing}
+    />
+  </button>
+);
 
 export default PlayPulse;

@@ -7,6 +7,7 @@ import { GUIDE_TOURS } from "@/const/guide.constant";
 
 import { clickAccountAction, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
+import { progressWithDue } from "./support/mock-api";
 
 const ALL_SEEN = Object.fromEntries(GUIDE_TOURS.map((t) => [t.id, t.version]));
 
@@ -108,5 +109,62 @@ test.describe("HP: Lihat panduan dari Pengaturan", () => {
     await expect(page.getByRole("dialog", { name: "Pengaturan" })).toHaveCount(
       0,
     );
+  });
+});
+
+// Pilihan B: the first-visit tour ends on today's first step (Ulang here,
+// with cards due), and that page's own tour takes over.
+test.describe("tur awal › Mulai dari sini", () => {
+  test.use({ mock: { progress: progressWithDue() } });
+
+  const lastTitle = (page: Page) =>
+    tour(page).getByText("Mulai dari sini", { exact: true });
+  const toLastStep = async (page: Page) => {
+    await openApp(page, "/plan");
+    await expect(
+      tour(page).getByText("Selamat datang di GoodEnglish"),
+    ).toBeVisible();
+    // By the title: "Langkah hari ini" also says "Mulai dari sini setiap hari".
+    for (let i = 0; i < 10; i++) {
+      if (await lastTitle(page).isVisible()) return;
+      await tour(page).getByRole("button", { name: "Lanjut" }).click();
+    }
+    await expect(lastTitle(page)).toBeVisible();
+  };
+
+  test("Mulai membuka langkah pertama, lalu turnya sendiri", async ({
+    page,
+    api,
+  }) => {
+    await toLastStep(page);
+    await tour(page)
+      .getByRole("button", { name: "Mulai", exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/review$/);
+    await expect(tour(page).getByText("Ingat dulu, baru buka")).toBeVisible();
+    await expect(tour(page).getByText("Selamat datang")).toHaveCount(0);
+    await expect.poll(() => api.lastPut("guide")).toEqual({ awal: 1 });
+  });
+
+  test("menekan tombol yang disorot sama saja", async ({ page, api }) => {
+    await toLastStep(page);
+    await page
+      .locator('[data-guide="langkah-pertama"]')
+      .filter({ visible: true })
+      .click();
+    await expect(page).toHaveURL(/\/review$/);
+    await expect(tour(page).getByText("Ingat dulu, baru buka")).toBeVisible();
+    await expect(lastTitle(page)).toHaveCount(0);
+    await expect
+      .poll(() => (api.lastPut("guide") as { awal?: number })?.awal)
+      .toBe(1);
+  });
+
+  test("Lewati di langkah terakhir tetap di Rencana", async ({ page, api }) => {
+    await toLastStep(page);
+    await tour(page).getByRole("button", { name: "Lewati panduan" }).click();
+    await expect(tour(page)).toHaveCount(0);
+    await expect(page).toHaveURL(/\/plan$/);
+    await expect.poll(() => api.lastPut("guide")).toEqual({ awal: 1 });
   });
 });

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildPairQuestions,
   carrierText,
+  diffParts,
   resultsBySound,
   soundGroups,
 } from "../minimal-pairs.helper";
@@ -60,6 +61,37 @@ describe("resultsBySound", () => {
     expect(r.map((s) => [s.sound, s.right, s.total, s.needsWork])).toEqual([
       ["th", 1, 3, true],
       ["v · f", 2, 2, false],
+    ]);
+  });
+});
+
+describe("diffParts", () => {
+  it("splits each word into the shared start, the part that differs, and the shared end", () => {
+    expect(diffParts("ship", "sheep")).toEqual([
+      ["sh", "i", "p"],
+      ["sh", "ee", "p"],
+    ]);
+  });
+  it("differs at the start", () => {
+    expect(diffParts("vine", "wine")).toEqual([
+      ["", "v", "ine"],
+      ["", "w", "ine"],
+    ]);
+  });
+  it("differs at the end", () => {
+    expect(diffParts("leave", "leaf")).toEqual([
+      ["lea", "ve", ""],
+      ["lea", "f", ""],
+    ]);
+  });
+  it("one word holds the other: the extra letters differ", () => {
+    expect(diffParts("buzz", "bus")).toEqual([
+      ["bu", "zz", ""],
+      ["bu", "s", ""],
+    ]);
+    expect(diffParts("think", "sink")).toEqual([
+      ["", "th", "ink"],
+      ["", "s", "ink"],
     ]);
   });
 });

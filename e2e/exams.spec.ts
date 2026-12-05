@@ -92,7 +92,11 @@ test.describe("pelajar baru", () => {
         await onward.click();
         continue;
       }
-      const put = runner(page).getByRole("button", { name: "Putar" });
+      // Exact: on desktop "Putar pelan" sits beside it.
+      const put = runner(page).getByRole("button", {
+        name: "Putar",
+        exact: true,
+      });
       if (!played && (await put.isVisible())) {
         await put.click();
         await expect.poll(() => spoken(page)).not.toEqual([]);

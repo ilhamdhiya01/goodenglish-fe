@@ -213,6 +213,7 @@ const PlanPage = React.memo(() => {
           variant="green"
           size="lg"
           className="self-start max-md:hidden"
+          data-guide="langkah-pertama"
           onClick={() => goTo(next, router.push)}
         >
           Lanjut: {next.judul} →

@@ -4,7 +4,6 @@ import classNames from "classnames";
 import Link from "next/link";
 import React, { useMemo, useState } from "react";
 
-import AnswerOption from "@/components/shared/patterns/answer-option";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
@@ -13,7 +12,7 @@ import FocusHeader from "@/components/ui/focus-header";
 import PlayPulse from "@/components/ui/play-pulse";
 import ProgressBar from "@/components/ui/progress-bar";
 import SectionLabel from "@/components/ui/section-label";
-import SpeakerIcon from "@/components/ui/speaker-icon";
+import { lastStageScores } from "@/lib/helpers/listening.helper";
 import {
   buildPairQuestions,
   carrierText,
@@ -22,15 +21,16 @@ import {
   resultsBySound,
   soundGroups,
 } from "@/lib/helpers/minimal-pairs.helper";
-import { speak, stopSpeaking } from "@/lib/helpers/speech.helper";
+import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
-import { useSpeaking } from "@/lib/hooks/useSpeaking";
+import { usePreparing, useSpeaking } from "@/lib/hooks/useSpeaking";
 import { unlockedStage, useListeningStore } from "@/stores/useListeningStore";
 
-import PlayButtons from "../PlayButtons";
+import ListenDeck, { VoiceStage } from "../ListenDeck";
 import SetResult from "../SetResult";
-import StagePicker from "../StagePicker";
+import StageOrbit from "../StageOrbit";
+import WordPair from "../WordPair";
 
 const PER_SET = 20;
 const SLOW = 0.6;
@@ -47,11 +47,6 @@ const STAGES = [
 
 // "Menyimak › Bunyi mirip": hear one word of a minimal pair (ship / sip),
 // pick which one it was. Results per sound, with a way back to Pelafalan.
-// The speaker on a word button: its waves move while that word plays.
-const PairSpeaker = ({ text }: { text: string }) => (
-  <SpeakerIcon size={18} playing={useSpeaking(text)} />
-);
-
 const MinimalPairsTab = () => {
   const { level, week } = useShellData();
   const listening = useListeningStore();
@@ -71,6 +66,9 @@ const MinimalPairsTab = () => {
   const playing = useSpeaking(
     qs?.[i] ? carrierText(qs[i].answer, stage) : undefined,
   );
+  const preparing = usePreparing(
+    qs?.[i] ? carrierText(qs[i].answer, stage) : undefined,
+  );
 
   const start = (st: number) => {
     stopSpeaking();
@@ -84,6 +82,15 @@ const MinimalPairsTab = () => {
   };
 
   const cur = qs?.[i];
+  const say = (w: string) => carrierText(w, stage);
+  // Both words, one after the other, in the order shown.
+  const hearBoth = () => {
+    if (!cur) return;
+    void speakAll(
+      cur.options.map((w) => ({ text: say(w), speed: PAIR_SPEED[stage] })),
+    );
+  };
+  const hear = (w: string) => speak(say(w), { speed: PAIR_SPEED[stage] });
   const play = (slow: boolean, q = cur) => {
     if (!q) return;
     speak(carrierText(q.answer, stage), {
@@ -127,31 +134,15 @@ const MinimalPairsTab = () => {
 
   if (!qs) {
     return (
-      <div className="flex flex-col gap-4">
-        <StagePicker
-          stages={STAGES}
-          unlocked={unlocked}
-          current={stage}
-          onPick={setStage}
-        />
-        <Card plain className="gap-3">
-          <span className="text-sm leading-5 text-ink-2 max-md:text-[13px] max-md:leading-[18px]">
-            {PER_SET} soal dari {groups.length} bunyi yang sering tertukar (mis.
-            ship / sip, think / sink). Dengarkan, lalu pilih kata yang kamu
-            dengar.
-          </span>
-          <ActionBar>
-            <Button
-              variant="green"
-              size={phone ? "lg" : "md"}
-              className="self-start"
-              onClick={() => start(stage)}
-            >
-              Mulai tahap {stage}
-            </Button>
-          </ActionBar>
-        </Card>
-      </div>
+      <StageOrbit
+        stages={STAGES}
+        unlocked={unlocked}
+        current={stage}
+        scores={lastStageScores(listening.results, "bunyi")}
+        meta={`${PER_SET} soal per set`}
+        onPick={setStage}
+        onStart={start}
+      />
     );
   }
 
@@ -243,6 +234,11 @@ const MinimalPairsTab = () => {
   }
 
   if (!cur) return null;
+  const verdict =
+    picked === cur.answer
+      ? `Tepat, yang diputar ${cur.answer}.`
+      : `Yang diputar ${cur.answer}, bukan ${picked}.`;
+  const sym = groups.find((g) => g.name === cur.sound)?.sym;
 
   if (phone)
     return (
@@ -283,69 +279,20 @@ const MinimalPairsTab = () => {
           <span className="text-[13px] font-extrabold text-ink-2">
             Kata mana yang kamu dengar?
           </span>
-          <div className="flex gap-2.5">
-            {cur.options.map((w) => {
-              const state = !picked
-                ? "idle"
-                : w === cur.answer
-                  ? "correct"
-                  : w === picked
-                    ? "wrong"
-                    : "dimmed";
-              return (
-                <button
-                  key={w}
-                  type="button"
-                  data-word={w}
-                  disabled={!plays || !!picked}
-                  onClick={() => choose(w)}
-                  className={classNames(
-                    "flex min-h-[88px] flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-[16px] border-2 p-3 text-ink focus-ring disabled:cursor-default flat:border",
-                    state === "correct"
-                      ? "border-ok-line bg-ok-bg"
-                      : state === "wrong"
-                        ? "border-bad-line bg-bad-bg"
-                        : "border-control bg-surface flat:border-line",
-                    state === "dimmed" && "text-ink-3",
-                  )}
-                >
-                  <span className="text-[22px] font-extrabold">{w}</span>
-                  {state === "correct" && (
-                    <span className="text-xs font-extrabold text-ok">
-                      Benar
-                    </span>
-                  )}
-                  {state === "wrong" && (
-                    <span className="text-xs font-extrabold text-bad">
-                      Pilihanmu
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          <WordPair
+            words={cur.options}
+            answer={cur.answer}
+            picked={picked}
+            disabled={!plays}
+            sayText={say}
+            onPick={choose}
+            onHear={hear}
+          />
         </div>
         {picked && (
-          <div className="flex flex-col gap-2" role="status">
-            <span className="text-[13px] font-extrabold text-ink-2">
-              Bandingkan bunyinya
-            </span>
-            <div className="flex gap-2">
-              {[cur.pair.a, cur.pair.b].map((w) => (
-                <Button
-                  key={w}
-                  className="flex-1 justify-between!"
-                  onClick={() =>
-                    speak(carrierText(w, stage), { speed: PAIR_SPEED[stage] })
-                  }
-                >
-                  {w}
-                  <span className="text-accent">
-                    <PairSpeaker text={carrierText(w, stage)} />
-                  </span>
-                </Button>
-              ))}
-            </div>
+          <div className="flex flex-col gap-3" role="status">
+            <span className="font-bold text-ink">{verdict}</span>
+            <Button onClick={hearBoth}>Dengar bedanya</Button>
             <ActionBar>
               <Button variant="green" size="lg" onClick={next}>
                 {i + 1 < qs.length ? "Lanjut" : "Lihat hasil"}
@@ -356,70 +303,79 @@ const MinimalPairsTab = () => {
       </div>
     );
 
+  // Wider screens (mock Menyimak): voice on the left, the two words on the
+  // right. After answering, the replay buttons give way to "Dengar
+  // bedanya" and "Lanjut" in the same place.
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionLabel tone="green">
-          Tahap {stage} · soal {i + 1}/{qs.length}
-        </SectionLabel>
-        <Button size="sm" onClick={() => setQs(null)}>
-          Ganti tahap
-        </Button>
-      </div>
-      <Card pad="lg" className="gap-4">
-        <PlayButtons
-          plays={plays}
+    <ListenDeck
+      label={`Tahap ${stage} · soal ${i + 1}/${qs.length}`}
+      onChangeStage={() => setQs(null)}
+      stage={
+        <VoiceStage
+          playing={playing}
+          preparing={preparing}
+          label={plays ? "Putar lagi" : "Putar"}
           onPlay={() => play(false)}
-          onSlow={() => play(true)}
-        />
-        <span className="text-sm font-semibold text-ink-2">
-          Kata mana yang kamu dengar?
-        </span>
-        <div className="grid grid-cols-2 gap-3">
-          {cur.options.map((w, oi) => (
-            <AnswerOption
-              key={w}
-              data-word={w}
-              letter={oi ? "B" : "A"}
-              disabled={!plays || !!picked}
-              state={
-                !picked
-                  ? "idle"
-                  : w === cur.answer
-                    ? "correct"
-                    : w === picked
-                      ? "wrong"
-                      : "dimmed"
-              }
-              onClick={() => choose(w)}
-            >
-              <span className="text-lg">{w}</span>
-            </AnswerOption>
-          ))}
-        </div>
-        {picked && (
-          <div className="flex flex-wrap items-center gap-2" role="status">
-            <span className="text-sm font-semibold text-ink-2">
-              Bandingkan:
-            </span>
-            {[cur.pair.a, cur.pair.b].map((w) => (
-              <Button
-                key={w}
-                size="sm"
-                onClick={() =>
-                  speak(carrierText(w, stage), { speed: PAIR_SPEED[stage] })
-                }
-              >
-                {w}
+          status={
+            picked
+              ? say(cur.answer)
+              : stage >= 3
+                ? "Satu kata"
+                : "Say ___ again."
+          }
+        >
+          {!picked ? (
+            <>
+              <Button variant="green" onClick={() => play(false)}>
+                {plays ? "Dengar lagi" : "Putar"}
               </Button>
-            ))}
-            <Button variant="green" className="ml-auto" onClick={next}>
-              {i + 1 < qs.length ? "Lanjut" : "Lihat hasil"}
-            </Button>
-          </div>
-        )}
-      </Card>
-    </div>
+              <Button disabled={!plays} onClick={() => play(true)}>
+                Lebih pelan
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button onClick={hearBoth}>Dengar bedanya</Button>
+              <Button variant="green" onClick={next}>
+                {i + 1 < qs.length ? "Lanjut" : "Lihat hasil"}
+              </Button>
+            </>
+          )}
+        </VoiceStage>
+      }
+      sheetClassName="justify-center"
+      sheet={
+        <>
+          <span className="text-[21px] leading-7 font-extrabold text-ink">
+            Kata mana yang kamu dengar?
+          </span>
+          <WordPair
+            words={cur.options}
+            answer={cur.answer}
+            picked={picked}
+            disabled={!plays}
+            sayText={say}
+            onPick={choose}
+            onHear={hear}
+          />
+          {picked && (
+            <div role="status" className="flex flex-col gap-0.5">
+              <span className="text-base font-bold text-ink">{verdict}</span>
+              {sym && (
+                <span className="text-[13px] font-semibold text-ink-2">
+                  Bunyi {sym}
+                </span>
+              )}
+            </div>
+          )}
+        </>
+      }
+      foot={
+        <span className="text-center text-[13px] font-medium text-ink-3">
+          Garis bawah menandai huruf yang membedakan bunyinya.
+        </span>
+      }
+    />
   );
 };
 

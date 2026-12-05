@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import React, { forwardRef } from "react";
+import { LuSnail } from "react-icons/lu";
 
 import { speak } from "@/lib/helpers/speech.helper";
 import { usePreparing, useSpeaking } from "@/lib/hooks/useSpeaking";
@@ -9,8 +10,9 @@ import { usePreparing, useSpeaking } from "@/lib/hooks/useSpeaking";
 import SpeakerIcon from "../speaker-icon";
 
 /** sm: example rows and lists; md: the default; lg: next to a headword;
- * inline: inside a line of text (Tanya AI's answers). */
-export type SpeakSize = "sm" | "md" | "lg" | "inline";
+ * xl: the main play button of a listening exercise (desktop); inline:
+ * inside a line of text (Tanya AI's answers). */
+export type SpeakSize = "sm" | "md" | "lg" | "xl" | "inline";
 
 // [circle, icon] in px. The sizes are the component's, not the caller's, so
 // every speaker in the app is one of these four.
@@ -19,6 +21,7 @@ const SIZES: Record<SpeakSize, [number, number]> = {
   sm: [28, 13],
   md: [36, 16],
   lg: [44, 20],
+  xl: [64, 28],
 };
 
 interface SpeakButtonProps extends Omit<
@@ -33,6 +36,11 @@ interface SpeakButtonProps extends Omit<
   speaks?: string;
   /** On a phone the circle is the large one (a thumb-sized target). */
   phoneLg?: boolean;
+  /** A snail instead of the speaker: the slow replay. */
+  slow?: boolean;
+  /** What the voice is doing for this button, when the caller knows better
+   * than the text (the same sentence has a normal and a slow button). */
+  state?: "idle" | "preparing" | "playing";
   /** Inside another <button>: render a <span role="button"> instead (nested
    * buttons are invalid HTML) and keep the click from reaching the parent. */
   nested?: boolean;
@@ -48,6 +56,7 @@ const IDLE =
   "bg-speak text-on-speak hover:bg-speak-hover [border:var(--speak-border)_solid_var(--color-ink)]";
 const PLAYING = "bg-accent text-on-accent";
 const PREPARING = "animate-[speak-prep_1s_ease-in-out_infinite]";
+const DISABLED = "disabled:cursor-not-allowed disabled:opacity-40";
 
 const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(
   (
@@ -56,6 +65,8 @@ const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(
       text,
       speaks,
       phoneLg,
+      slow,
+      state,
       nested,
       title = "Dengarkan",
       className,
@@ -66,16 +77,30 @@ const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(
     ref,
   ) => {
     const spoken = text ?? speaks;
-    const playing = useSpeaking(spoken);
+    const speaking = useSpeaking(spoken);
     // The AI voice takes a moment for a new sentence.
-    const preparing = usePreparing(spoken);
+    const making = usePreparing(spoken);
+    const playing = state ? state === "playing" : speaking;
+    const preparing = state ? state === "preparing" : making;
     const [box, icon] = SIZES[size];
     const cls = classNames(
       BASE,
       playing ? PLAYING : IDLE,
       preparing && PREPARING,
+      DISABLED,
       phoneLg && "max-md:size-11!",
       className,
+    );
+    const glyph = slow ? (
+      <LuSnail
+        aria-hidden
+        size={icon}
+        className={classNames(
+          playing && "animate-[speak-crawl_1.2s_ease-in-out_infinite]",
+        )}
+      />
+    ) : (
+      <SpeakerIcon size={icon} playing={playing} />
     );
     const shared = {
       title,
@@ -102,7 +127,7 @@ const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(
           }}
           {...shared}
         >
-          <SpeakerIcon size={icon} playing={playing} />
+          {glyph}
         </span>
       );
     }
@@ -115,7 +140,7 @@ const SpeakButton = forwardRef<HTMLButtonElement, SpeakButtonProps>(
         {...shared}
         {...rest}
       >
-        <SpeakerIcon size={icon} playing={playing} />
+        {glyph}
       </button>
     );
   },

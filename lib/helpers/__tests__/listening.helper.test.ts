@@ -10,6 +10,7 @@ import {
   dictationMeaning,
   dictationPool,
   dictationSpeed,
+  lastStageScores,
   pickDictation,
   pickListeningQuestions,
   pickListenItem,
@@ -162,5 +163,46 @@ describe("Dikte of the active week first (pilot urutan 7)", () => {
         .map((x) => x.id)
         .sort(),
     ).toEqual(["n1", "n2"]);
+  });
+});
+
+describe("lastStageScores", () => {
+  const r = (
+    tab: "dikte" | "dengar" | "bunyi",
+    stage: number,
+    score: number,
+    total: number,
+    date: string,
+  ) => ({
+    id: date,
+    date,
+    tab,
+    stage,
+    score,
+    total,
+    questions: 10,
+    level: "pre",
+    week: 1,
+  });
+
+  it("gives the newest result of each stage of one tab, as a percent", () => {
+    const got = lastStageScores(
+      [
+        r("dikte", 1, 6, 10, "2026-12-01T00:00:00Z"),
+        r("dikte", 1, 9, 10, "2026-12-03T00:00:00Z"),
+        r("dikte", 2, 13, 20, "2026-12-02T00:00:00Z"),
+        r("bunyi", 3, 20, 20, "2026-12-04T00:00:00Z"),
+      ],
+      "dikte",
+    );
+    expect(got).toEqual({ 1: 90, 2: 65, 3: null });
+  });
+
+  it("is null for every stage when nothing was done", () => {
+    expect(lastStageScores([], "dengar")).toEqual({
+      1: null,
+      2: null,
+      3: null,
+    });
   });
 });

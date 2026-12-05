@@ -24,44 +24,47 @@ const BODY: Record<ListeningTab, React.ComponentType> = {
 
 // "Menyimak": listening practice in three tabs, following the active level
 // and week. `tab` is validated by app/(main)/listening/[tab]/page.tsx.
-// Phone: a running set hides the page head (data-listen-running), a focus
-// screen (FocusHeader) the tabs too.
+// A running set (data-listen-running) hides the page head on phones and the
+// line under the title on wider screens; a phone focus screen (FocusHeader)
+// hides the tabs too.
 const ListeningPage = ({ tab }: { tab: ListeningTab }) => {
   const { level, week } = useShellData();
   const levelName = (LEVELS.find((l) => l[0] === level) || [])[1] || level;
   const Body = BODY[tab];
   return (
     <section className="group/listen flex flex-col gap-5 max-md:gap-4">
-      <div className="flex max-w-[760px] flex-col gap-1.5 max-md:gap-0.5 max-md:group-has-[[data-listen-running]]/listen:hidden">
-        <SectionLabel
-          tone="green"
-          className="max-md:leading-[22px] max-md:font-semibold! max-md:text-ink-2"
-        >
-          {String(levelName)} · minggu {week}
-        </SectionLabel>
-        <PageHeading>Menyimak</PageHeading>
-        <Lead className="max-md:hidden">
-          Latih telinga memahami bahasa Inggris yang diucapkan. Soal diambil
-          dari minggu ini dan minggu-minggu sebelumnya. Tahap berikutnya terbuka
-          kalau akurasimu ≥ 80%.
-        </Lead>
-      </div>
-      <nav
-        aria-label="Bagian Menyimak"
-        className="flex gap-2 overflow-x-auto pb-1 max-md:gap-1 max-md:rounded-lg max-md:bg-sunken max-md:p-1 max-md:group-has-[[data-focus-screen]]/listen:hidden"
-      >
-        {LISTENING_TABS.map((t) => (
-          <Link
-            key={t.id}
-            href={ROUTES.listeningTab(t.id)}
-            aria-current={t.id === tab ? "page" : undefined}
-            onClick={stopSpeaking}
-            className="hit-44 inline-flex min-h-[38px] shrink-0 items-center rounded-full border-2 border-control bg-surface px-4 text-sm font-semibold whitespace-nowrap text-ink focus-ring hover:bg-sunken aria-[current=page]:border-accent-line aria-[current=page]:bg-accent-tint aria-[current=page]:text-accent-edge max-md:h-11 max-md:flex-1 max-md:justify-center max-md:rounded-[10px] max-md:border-0 max-md:bg-transparent max-md:px-1.5 max-md:text-ink-2 max-md:hover:bg-transparent max-md:aria-[current=page]:bg-surface max-md:aria-[current=page]:font-extrabold max-md:aria-[current=page]:text-ink max-md:aria-[current=page]:shadow-raised"
+      {/* Wider screens: title left, tabs right; the line under the title
+          hides while a set runs, so the practice panel fits the screen. */}
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 max-md:flex-col max-md:items-stretch max-md:gap-4">
+        <div className="flex max-w-[760px] flex-col gap-1.5 max-md:gap-0.5 max-md:group-has-[[data-listen-running]]/listen:hidden">
+          <SectionLabel
+            tone="green"
+            className="max-md:leading-[22px] max-md:font-semibold! max-md:text-ink-2"
           >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+            {String(levelName)} · minggu {week}
+          </SectionLabel>
+          <PageHeading>Menyimak</PageHeading>
+          <Lead className="max-md:hidden md:group-has-[[data-listen-running]]/listen:hidden">
+            Latih telinga memahami bahasa Inggris yang diucapkan.
+          </Lead>
+        </div>
+        <nav
+          aria-label="Bagian Menyimak"
+          className="flex gap-1 overflow-x-auto rounded-[14px] bg-sunken p-1 max-md:rounded-lg max-md:group-has-[[data-focus-screen]]/listen:hidden"
+        >
+          {LISTENING_TABS.map((t) => (
+            <Link
+              key={t.id}
+              href={ROUTES.listeningTab(t.id)}
+              aria-current={t.id === tab ? "page" : undefined}
+              onClick={stopSpeaking}
+              className="hit-44 inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-[10px] px-4 text-sm font-semibold whitespace-nowrap text-ink-2 focus-ring hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:font-extrabold aria-[current=page]:text-ink aria-[current=page]:shadow-raised max-md:h-11 max-md:flex-1 max-md:px-1.5"
+            >
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
       {/* Remount per tab and per level/week so a running set starts clean. */}
       <Body key={`${tab}-${level}-${week}`} />
     </section>

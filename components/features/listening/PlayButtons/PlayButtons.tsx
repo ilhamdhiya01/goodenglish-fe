@@ -5,6 +5,7 @@ import React, { useId } from "react";
 import { LuPause, LuPlay, LuSnail } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
+import SpeakButton from "@/components/ui/speak-button";
 import { stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useVoicePhase } from "@/lib/hooks/useSpeaking";
 
@@ -66,35 +67,49 @@ export const PlayToggle = ({
   );
 };
 
-interface PlayButtonsProps {
+/** Desktop: one round button of PlayButtons. Pressing it again replays the
+ * sentence from the start (no pause: the sentences are a few seconds). */
+const RoundPlay = ({
+  slow,
+  onPlay,
+  disabled,
+}: {
+  slow?: boolean;
+  onPlay: () => void;
+  disabled?: boolean;
+}) => {
+  const id = useId();
+  const phase = useVoicePhase();
+  return (
+    <SpeakButton
+      size={slow ? "lg" : "xl"}
+      slow={slow}
+      title={slow ? "Putar pelan" : "Putar"}
+      state={(owner === id && phase) || "idle"}
+      disabled={disabled}
+      onClick={() => {
+        owner = id;
+        onPlay();
+      }}
+    />
+  );
+};
+
+/** Desktop: the large speaker and the slow one, the same round buttons as
+ * every other speaker in the app. */
+export const RoundPlayButtons = ({
+  onPlay,
+  onSlow,
+  slowDisabled,
+  disabled,
+}: {
   onPlay: () => void;
   onSlow: () => void;
-  /** Plays so far (0 = not played yet). */
-  plays: number;
+  slowDisabled?: boolean;
   disabled?: boolean;
-}
-
-// "Putar" (and "Putar lagi" after the first time) plus "Pelan".
-const PlayButtons = ({ onPlay, onSlow, plays, disabled }: PlayButtonsProps) => (
-  <div className="flex flex-wrap items-center gap-2">
-    <PlayToggle
-      variant="green"
-      disabled={disabled}
-      onPlay={onPlay}
-      label={plays ? "Putar lagi" : "Putar"}
-    />
-    <PlayToggle
-      slow
-      disabled={disabled || !plays}
-      onPlay={onSlow}
-      label="Pelan"
-    />
-    {plays > 1 && (
-      <span className="text-[13px] font-semibold text-ink-3 tabular-nums">
-        diputar ulang {plays - 1}×
-      </span>
-    )}
+}) => (
+  <div className="flex items-center gap-4">
+    <RoundPlay onPlay={onPlay} disabled={disabled} />
+    <RoundPlay slow onPlay={onSlow} disabled={disabled || slowDisabled} />
   </div>
 );
-
-export default PlayButtons;

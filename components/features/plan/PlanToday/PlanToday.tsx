@@ -144,6 +144,7 @@ const PlanToday = ({
                   variant="green"
                   size="lg"
                   className="w-full"
+                  data-guide="langkah-pertama"
                   onClick={() => onOpen(l)}
                 >
                   Mulai {l.judul}

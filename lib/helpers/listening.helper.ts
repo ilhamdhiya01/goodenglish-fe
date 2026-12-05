@@ -1,7 +1,11 @@
 import { idOf } from "@/lib/content";
 import { mulberry, shuffle } from "@/lib/helpers/bank-practice.helper";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
-import type { ListeningItem } from "@/lib/types/listening.types";
+import type {
+  ListeningItem,
+  ListeningResult,
+  ListeningTab,
+} from "@/lib/types/listening.types";
 import type { Scenario } from "@/lib/types/scenario.types";
 
 // "Menyimak": the question pools. Dictation sentences come from the course
@@ -243,4 +247,22 @@ export const contrastVoice = (voice: string): string => {
   const female = voice[1] === "f";
   if (uk) return female ? "bm_george" : "bf_emma";
   return female ? "am_michael" : "af_heart";
+};
+
+/** Newest accuracy (%) of each stage of one tab; null when never done. */
+export const lastStageScores = (
+  results: ListeningResult[],
+  tab: ListeningTab,
+): Record<1 | 2 | 3, number | null> => {
+  const out: Record<1 | 2 | 3, number | null> = { 1: null, 2: null, 3: null };
+  const seen = new Set<number>();
+  [...results]
+    .filter((r) => r.tab === tab && r.total > 0)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .forEach((r) => {
+      if (seen.has(r.stage) || !(r.stage in out)) return;
+      seen.add(r.stage);
+      out[r.stage as 1 | 2 | 3] = Math.round((r.score / r.total) * 100);
+    });
+  return out;
 };

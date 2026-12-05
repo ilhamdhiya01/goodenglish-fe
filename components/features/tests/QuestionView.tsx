@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 
-import { PlayToggle } from "@/components/features/listening/PlayButtons/PlayButtons";
+import {
+  PlayToggle,
+  RoundPlayButtons,
+} from "@/components/features/listening/PlayButtons/PlayButtons";
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import WordTile from "@/components/shared/patterns/word-tile";
 import Input from "@/components/ui/input";
@@ -225,11 +228,20 @@ export const orderText = (
     .join(" ");
 };
 
+// Phones: text buttons. Desktop: the round speaker and slow buttons.
 const PlayButtons = ({ onPlay }: { onPlay: (slow: boolean) => void }) => (
-  <div className="flex flex-wrap gap-2">
-    <PlayToggle variant="green" onPlay={() => onPlay(false)} label="Putar" />
-    <PlayToggle slow onPlay={() => onPlay(true)} label="Pelan" />
-  </div>
+  <>
+    <div className="flex flex-wrap gap-2 md:hidden">
+      <PlayToggle variant="green" onPlay={() => onPlay(false)} label="Putar" />
+      <PlayToggle slow onPlay={() => onPlay(true)} label="Pelan" />
+    </div>
+    <div className="max-md:hidden">
+      <RoundPlayButtons
+        onPlay={() => onPlay(false)}
+        onSlow={() => onPlay(true)}
+      />
+    </div>
+  </>
 );
 
 // One test question. No right/wrong shown: it's a test.

@@ -1,13 +1,13 @@
+import classNames from "classnames";
 import React from "react";
 
-import Jalak from "@/components/brand/Jalak";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
-import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
-import SectionLabel from "@/components/ui/section-label";
 import { PASS_RATE } from "@/lib/helpers/listening.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+
+import ListenDeck from "../ListenDeck";
 
 interface SetResultProps {
   /** Accuracy units: words right (Dikte) or answers right. */
@@ -27,7 +27,8 @@ interface SetResultProps {
   children?: React.ReactNode;
 }
 
-// End of a set, in the style of the grammar practice result.
+// End of a set. Phones: a focus screen of its own (unchanged); wider
+// screens: the practice panel.
 const SetResult = ({
   score,
   total,
@@ -103,44 +104,80 @@ const SetResult = ({
       </div>
     );
 
+  // Wider screens (mock Menyimak): the score on the left with the buttons
+  // under it, what was played on the right.
   return (
-    <div className="flex flex-col gap-4">
-      <Card
-        tone="done"
-        pad="lg"
-        className="flex-row items-start gap-4"
-        role="status"
-      >
-        <Jalak
-          mood={rate >= PASS_RATE ? "senang" : "biasa"}
-          className="shrink-0"
-        />
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <SectionLabel tone={rate >= PASS_RATE ? "ok" : "muted"}>
-            Hasil set · tahap {stage}
-          </SectionLabel>
-          <span className="text-2xl font-bold text-ink tabular-nums">
-            Akurasi {pct}%
+    <ListenDeck
+      label={title ?? `Hasil set · tahap ${stage}`}
+      count="Selesai"
+      onChangeStage={onBack}
+      stage={
+        <div
+          role="status"
+          className="flex flex-col items-center gap-2 text-center"
+        >
+          {/* Nothing listed on the right (Dengar & jawab): the tag goes on
+              top and the result stands alone in the middle. */}
+          {unlocked && !children && <OpenedTag stage={stage} />}
+          <span className="flex flex-col items-center">
+            <span className="text-[13px] font-bold text-ink-2">Akurasi </span>
+            <span
+              className={classNames(
+                "text-[64px] leading-none font-black tracking-tight tabular-nums",
+                rate >= PASS_RATE ? "text-ok" : "text-ink",
+              )}
+            >
+              {pct}%
+            </span>
           </span>
           {detail && (
             <span className="text-sm font-semibold text-ink-2">{detail}</span>
           )}
-          <span className="text-sm leading-5 text-ink-2">{note}</span>
+          {/* When a stage opens, the tag on the right says it (as on phones). */}
+          {!unlocked && (
+            <span className="max-w-[320px] text-sm leading-5 text-ink-2">
+              {note}
+            </span>
+          )}
+          <div className="mt-2 flex flex-wrap justify-center gap-2.5">
+            <Button variant={onNext ? "outline" : "green"} onClick={onAgain}>
+              Set baru
+            </Button>
+            {onNext && (
+              <Button variant="green" onClick={onNext}>
+                Lanjut ke tahap {stage + 1}
+              </Button>
+            )}
+          </div>
         </div>
-      </Card>
-      {children}
-      <div className="flex flex-wrap gap-3">
-        <Button variant={onNext ? "outline" : "green"} onClick={onAgain}>
-          Set baru
-        </Button>
-        {onNext && (
-          <Button variant="green" onClick={onNext}>
-            Lanjut ke tahap {stage + 1}
-          </Button>
-        )}
-      </div>
-    </div>
+      }
+      sheet={
+        children ? (
+          <>
+            {unlocked && <OpenedTag stage={stage} className="self-start" />}
+            {children}
+          </>
+        ) : undefined
+      }
+    />
   );
 };
+
+const OpenedTag = ({
+  stage,
+  className,
+}: {
+  stage: number;
+  className?: string;
+}) => (
+  <span
+    className={classNames(
+      "rounded-full bg-ok-bg px-3 py-1 text-[13px] font-extrabold text-ok",
+      className,
+    )}
+  >
+    Tahap {stage + 1} terbuka
+  </span>
+);
 
 export default SetResult;
