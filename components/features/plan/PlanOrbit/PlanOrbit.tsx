@@ -1,0 +1,178 @@
+"use client";
+
+import Link from "next/link";
+import React, { useState } from "react";
+import type { IconType } from "react-icons";
+import {
+  LuBookOpen,
+  LuCheck,
+  LuCirclePlus,
+  LuHeadphones,
+  LuMessagesSquare,
+  LuNewspaper,
+  LuPencil,
+  LuPuzzle,
+  LuRotateCcw,
+} from "react-icons/lu";
+
+import Logo from "@/components/brand/Logo";
+import Button from "@/components/ui/button";
+import OrbitArrow from "@/components/ui/orbit/OrbitArrow";
+import OrbitRing from "@/components/ui/orbit/OrbitRing";
+import TextButton from "@/components/ui/text-button";
+import type { LangkahId } from "@/const/rencana.config";
+import type { HasilHari, StatusLangkah } from "@/lib/rencana/evaluasi";
+
+// Each step: its icon and its pastel (the ball's colour until it's done).
+const LOOK: Record<LangkahId, { icon: IconType; ball: string }> = {
+  ulang: { icon: LuRotateCcw, ball: "#d97757" },
+  kata: { icon: LuBookOpen, ball: "#8fa8d9" },
+  masuk: { icon: LuNewspaper, ball: "#c9a6d6" },
+  bentuk: { icon: LuPuzzle, ball: "#e2b35c" },
+  pakai: { icon: LuPencil, ball: "#7fb89a" },
+  lancar: { icon: LuHeadphones, ball: "#e48fa6" },
+  ekstra_masuk: { icon: LuCirclePlus, ball: "#7fbcc4" },
+  ekstra_main_peran: { icon: LuMessagesSquare, ball: "#e8a06a" },
+};
+
+const titleOf = (l: StatusLangkah) =>
+  `${l.judul}${l.progres && !l.selesai ? ` · ${l.progres.n}/${l.progres.dari}` : ""}`;
+
+interface PlanOrbitProps {
+  hari: HasilHari;
+  onOpen: (l: StatusLangkah) => void;
+  onSkip: (l: StatusLangkah) => void;
+}
+
+// Rencana ≥700px: today's steps ride an oval around Jalak; the chosen one
+// is in front (at first, the next step to do), with its text, its
+// alternative and "Buka" under the oval. Done steps are green with a ✓.
+// Remount it (key) when the steps change.
+const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
+  const steps = hari.langkah;
+  const nextAt = Math.max(0, steps.indexOf(hari.berikutnya!));
+  const [cur, setCur] = useState(nextAt);
+
+  const n = steps.length;
+  const l = steps[Math.min(cur, n - 1)];
+  if (!l) return null;
+
+  return (
+    <div className="flex flex-col">
+      <OrbitRing
+        label="Langkah hari ini"
+        data-guide="langkah-hari-ini"
+        current={Math.min(cur, n - 1)}
+        onPick={setCur}
+        core={
+          <span className="relative block">
+            <Logo
+              variant="mark"
+              size="lg"
+              className="animate-[logo-float_3.4s_ease-in-out_infinite]"
+            />
+            <span
+              aria-hidden
+              className="absolute top-[calc(100%-2px)] right-[26%] left-[26%] h-2 animate-[logo-shadow_3.4s_ease-in-out_infinite] rounded-[50%] bg-[radial-gradient(closest-side,rgb(20_30_50/.26),transparent)]"
+            />
+          </span>
+        }
+        geometry={{
+          width: "min(100%, 460px)",
+          height: 150,
+          margin: "26px auto 66px",
+          small: 26,
+          big: 54,
+          font: [13, 8],
+          tilt: 0.5,
+          coreTop: "46%",
+          labels: "front",
+          labelClass: "mt-2.5 text-[11.5px]",
+        }}
+        items={steps.map((s) => {
+          const { icon: Icon, ball } = LOOK[s.id];
+          return {
+            key: s.id,
+            ariaLabel: `${titleOf(s)}${s.selesai ? ", selesai" : ""}`,
+            className: (front) =>
+              `orb-ball text-white ${front ? "orb-ring!" : ""}`,
+            style: {
+              "--ball": s.selesai ? "var(--color-ok)" : ball,
+            } as React.CSSProperties,
+            children: () =>
+              s.selesai ? (
+                <LuCheck aria-hidden className="size-[46%]" />
+              ) : (
+                <Icon aria-hidden className="size-[46%]" />
+              ),
+            label: s.judul,
+          };
+        })}
+      />
+
+      <div className="mx-auto flex w-full max-w-[600px] items-center gap-3.5">
+        <OrbitArrow
+          label="Langkah sebelumnya"
+          phone={false}
+          onClick={() => setCur((cur - 1 + n) % n)}
+        >
+          ‹
+        </OrbitArrow>
+        <div
+          aria-live="polite"
+          className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center"
+        >
+          <span className="text-[15.5px] font-extrabold text-ink">
+            {titleOf(l)}
+          </span>
+          <span className="min-h-[1.5em] text-[12.5px] leading-normal font-medium text-ink-2">
+            {l.isi}
+          </span>
+          {!l.selesai && (l.alternatif || l.bolehLewati) && (
+            <span className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+              {l.alternatif && (
+                <Link
+                  href={l.alternatif.tautan}
+                  className="text-[12.5px] font-semibold text-accent-edge focus-ring hover:underline"
+                >
+                  {l.alternatif.judul} →
+                </Link>
+              )}
+              {l.bolehLewati && (
+                <TextButton onClick={() => onSkip(l)}>
+                  Semua kata minggu ini sudah ditandai · lewati
+                </TextButton>
+              )}
+            </span>
+          )}
+        </div>
+        <OrbitArrow
+          label="Langkah berikutnya"
+          phone={false}
+          onClick={() => setCur((cur + 1) % n)}
+        >
+          ›
+        </OrbitArrow>
+      </div>
+
+      <div className="mt-4 flex justify-center">
+        {l.selesai ? (
+          <span className="inline-flex min-h-10 items-center gap-1.5 text-[13.5px] font-bold text-ok">
+            <LuCheck aria-hidden size={16} />
+            Selesai
+          </span>
+        ) : (
+          <Button
+            variant="dark"
+            className="min-w-[180px]"
+            onClick={() => onOpen(l)}
+          >
+            Buka
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default PlanOrbit;

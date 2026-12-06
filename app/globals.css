@@ -1149,3 +1149,39 @@ input::placeholder {
     scroll-behavior: auto !important;
   }
 }
+
+/* Bola orbit yang sedang di depan (Rencana, Menyimak desktop): celah tipis
+   warna latar, cincin warna bolanya, pendar lembut. */
+@utility orb-ring {
+  box-shadow:
+    0 0 0 2.5px var(--color-paper),
+    0 0 0 4.5px color-mix(in srgb, var(--ball, var(--color-accent)) 85%, white),
+    0 0 16px 4px
+      color-mix(in srgb, var(--ball, var(--color-accent)) 30%, transparent),
+    0 10px 14px -8px
+      color-mix(in srgb, var(--ball, var(--color-accent)) 70%, transparent),
+    inset 0 2px 3px rgb(255 255 255 / 0.5) !important;
+}
+
+/* Jalak di tengah orbit Rencana melayang pelan, bayangannya ikut mengecil.
+   Aturan prefers-reduced-motion global menghentikannya. */
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes logo-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.7;
+  }
+}

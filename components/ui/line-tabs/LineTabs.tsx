@@ -22,6 +22,8 @@ interface LineTabsProps<T extends string> {
   onChange?: (id: T) => void;
   /** At the right end of the row (a small control or note). */
   aside?: React.ReactNode;
+  /** Links: called as one is followed (e.g. stop the speech). */
+  onNavigate?: () => void;
   className?: string;
 }
 
@@ -43,6 +45,7 @@ const LineTabs = <T extends string>({
   value,
   onChange,
   aside,
+  onNavigate,
   className,
 }: LineTabsProps<T>) => {
   const listRef = useRef<HTMLDivElement>(null);
@@ -72,6 +75,7 @@ const LineTabs = <T extends string>({
           href={t.href!}
           data-guide={t.guide}
           aria-current={t.id === value ? "page" : undefined}
+          onClick={onNavigate}
           className={tabCls(t.id === value)}
         >
           {t.label}

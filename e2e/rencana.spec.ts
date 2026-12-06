@@ -19,19 +19,34 @@ const THURSDAY = "2026-11-19T09:00:00";
 const SATURDAY = "2026-11-14T09:00:00";
 const dayOf = (iso: string) => Math.floor(Date.parse(iso) / 86400000);
 
-const langkah = (page: Page) =>
-  page.getByRole("list", { name: "Langkah hari ini" }).locator(":scope > li");
-const step = (page: Page, name: string) =>
-  langkah(page).filter({ hasText: new RegExp(`^(\\d|✓)?${name}`) });
-
 const isPhone = (page: Page) => page.viewportSize()!.width < 700;
-/** Opens a step: its "Buka →"; on a phone the row itself, or the current
- * step's button. */
-const openStep = (page: Page, name: string) =>
-  (isPhone(page)
-    ? step(page, name).getByRole("button").first()
-    : step(page, name).getByRole("button", { name: "Buka →" })
-  ).click();
+// Phones: the "Langkah hari ini" list. Wider: the steps are the balls
+// (radios) of the orbit, named "Kata · 2/6" or "Ulang, selesai".
+const orbit = (page: Page) =>
+  page.getByRole("radiogroup", { name: "Langkah hari ini" });
+const langkah = (page: Page) =>
+  isPhone(page)
+    ? page
+        .getByRole("list", { name: "Langkah hari ini" })
+        .locator(":scope > li")
+    : orbit(page).getByRole("radio");
+const step = (page: Page, name: string) =>
+  isPhone(page)
+    ? langkah(page).filter({ hasText: new RegExp(`^(\\d|✓)?${name}`) })
+    : orbit(page).getByRole("radio", { name: new RegExp(`^${name}`) });
+/** The step shows this (its progress, or "selesai"). */
+const expectStep = (page: Page, name: string, text: string) =>
+  isPhone(page)
+    ? expect(step(page, name)).toContainText(text)
+    : expect(step(page, name)).toHaveAccessibleName(new RegExp(text, "i"));
+/** Opens a step: on a phone the row itself; wider, turn the orbit to it
+ * and press "Buka". */
+const openStep = async (page: Page, name: string) => {
+  if (isPhone(page))
+    return step(page, name).getByRole("button").first().click();
+  await step(page, name).click();
+  await page.getByRole("button", { name: "Buka", exact: true }).click();
+};
 /** Phone: the duration and "Mulai ulang minggu ini" sit in Atur. */
 const atur = async (page: Page) => {
   if (isPhone(page))
@@ -121,7 +136,7 @@ test.describe("hari kerja", () => {
     // One call for the three sentences.
     await expect.poll(() => api.checks.length).toBe(1);
     await expect(page.getByText("I went to the office.")).toBeVisible();
-    await expect(step(page, "Pakai").getByText("Selesai")).toBeVisible();
+    await expectStep(page, "Pakai", "Selesai");
     await expect
       .poll(() => api.laporan.filter((l) => l.jenis === "kalimat_dicek").length)
       .toBe(3);
@@ -138,14 +153,14 @@ test.describe("hari kerja", () => {
     page,
   }) => {
     await at(page, MONDAY);
-    await expect(step(page, "Kata")).toContainText("0/6");
+    await expectStep(page, "Kata", "0/6");
     await page.goto("/vocab");
     await markKnown(page.locator("article").first());
     await page
       .getByRole("link", { name: /^Rencana/ })
       .first()
       .click();
-    await expect(step(page, "Kata")).toContainText("1/6");
+    await expectStep(page, "Kata", "1/6");
     // In-app navigation (a reload would re-read the fixed mock progress).
     await page
       .getByRole("link", { name: /^Kosakata/ })
@@ -161,7 +176,7 @@ test.describe("hari kerja", () => {
       .getByRole("link", { name: /^Rencana/ })
       .first()
       .click();
-    await expect(step(page, "Kata")).toContainText("0/6");
+    await expectStep(page, "Kata", "0/6");
   });
 
   test("Buka → dalam aplikasi membawa ?mode=pendek ke Main peran", async ({

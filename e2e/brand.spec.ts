@@ -217,15 +217,21 @@ test.describe("rencana", () => {
   test("hari selesai dan checkpoint lulus: bangga", async ({ page }, info) => {
     await page.clock.install({ time: new Date(SATURDAY) });
     await openApp(page, "/plan");
-    const done = page
-      .getByText("Selesai untuk hari ini. Sampai besok.")
-      .locator("..");
     const passed = page
       .getByText("Lulus. Kamu siap ke minggu berikutnya.")
       .locator("..");
-    await expectMood(done, "bangga");
     await expectMood(passed, "bangga");
-    await expect(jalak(page)).toHaveCount(2);
+    // Phone (mock HP): the day's end is a plain green note, no Jalak.
+    if (isPhone(page)) {
+      await expect(page.getByText("Selesai untuk hari ini.")).toBeVisible();
+      await expect(jalak(page)).toHaveCount(1);
+    } else {
+      const done = page
+        .getByText("Selesai untuk hari ini. Sampai besok.")
+        .locator("..");
+      await expectMood(done, "bangga");
+      await expect(jalak(page)).toHaveCount(2);
+    }
     await shot(page, info, "rencana-selesai");
   });
 });
