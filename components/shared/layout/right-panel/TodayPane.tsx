@@ -4,29 +4,53 @@ import classNames from "classnames";
 import Link from "next/link";
 import React from "react";
 import {
-  LuAlignLeft,
   LuBookOpen,
   LuHeadphones,
-  LuMessageSquare,
+  LuLock,
+  LuMessagesSquare,
+  LuPuzzle,
 } from "react-icons/lu";
 
 import { CheckpointTail } from "@/components/features/plan/CheckpointCard/CheckpointCard";
 import { Tests } from "@/components/features/tests";
-import type { CheckpointId } from "@/const/rencana.config";
+import { levelName } from "@/const/levels.constant";
+import { type CheckpointId, RENCANA } from "@/const/rencana.config";
+import {
+  EXAM_OPEN_KNOWN,
+  EXAM_OPEN_LAST_WEEK_KNOWN,
+  examOpen,
+  passedAttempt,
+} from "@/lib/helpers/exam.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
+import type { StatusSyarat } from "@/lib/rencana/evaluasi";
 import { useRencana } from "@/lib/rencana/useRencana";
+import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 
 import { useNavItems } from "../nav/useNavItems";
 
-// Each requirement as a ball with the icon of its menu (the orbit balls'
-// look, orb-ball), in the pastel of that menu.
+// Each requirement as a ball with its icon (the orbit balls' look,
+// orb-ball), in the pastel of the matching Rencana step.
 const MARK: Record<CheckpointId, { icon: typeof LuBookOpen; ball: string }> = {
   kosakata: { icon: LuBookOpen, ball: "#8fa8d9" },
-  grammar: { icon: LuAlignLeft, ball: "#e2b35c" },
+  grammar: { icon: LuPuzzle, ball: "#e2b35c" },
   menyimak: { icon: LuHeadphones, ball: "#e48fa6" },
-  tugas: { icon: LuMessageSquare, ball: "#e8a06a" },
+  tugas: { icon: LuMessagesSquare, ball: "#e8a06a" },
 };
+
+// One short line per requirement (the full rule is the row's tooltip).
+const SHORT: Record<CheckpointId, string> = {
+  kosakata: `Tes cepat minimal ${Math.round(RENCANA.tesCepatLulus * 20)}/20`,
+  grammar: `Tahap ketik minimal ${Math.round(RENCANA.grammarKetikAkurasi * 100)}%`,
+  menyimak: `Satu set Dikte minimal ${Math.round(RENCANA.dikteLulus * 100)}%`,
+  tugas: "Main peran + ringkasan",
+};
+
+/** On the right of a row: "belum", or what passed it ("87%", "17/20"). */
+const statusOf = (s: StatusSyarat) =>
+  !s.ok
+    ? "belum"
+    : (s.ket.match(/\d+%/)?.[0] ?? s.ket.match(/\d+\/\d+/)?.[0] ?? "lulus");
 
 const Label = ({ children }: { children: React.ReactNode }) => (
   <h3 className="m-0 flex justify-between text-[10.5px] font-extrabold tracking-[0.06em] text-ink-3 uppercase">
@@ -58,6 +82,79 @@ const Stat = ({
     </Link>
   ) : (
     <span className="flex flex-col">{inner}</span>
+  );
+};
+
+// "Ujian akhir level": while locked, a grey lock ball, "Masih terkunci", and
+// the share of words known on a bar towards the target; once open, waiting
+// or passed, the exam card's own text and buttons.
+const ExamPart = () => {
+  const { level, week, data, all, knownCount } = useShellData();
+  const exam = useExamStore();
+  const lastWeek = data.plan.length;
+  const open = examOpen({
+    known: knownCount,
+    total: all.length,
+    week,
+    lastWeek,
+  });
+  const locked = !open && !passedAttempt(exam, level);
+  const pct = all.length ? Math.round((knownCount / all.length) * 100) : 0;
+  const target = Math.round(EXAM_OPEN_KNOWN * 100);
+  return (
+    <section
+      aria-labelledby="panel-exam"
+      className="flex flex-col gap-3 px-4 pt-5 pb-4"
+    >
+      <Label>
+        <span id="panel-exam">Ujian akhir level · {levelName(level)}</span>
+      </Label>
+      {locked ? (
+        <div className="flex gap-3 px-0">
+          <span
+            aria-hidden
+            style={{ "--ball": "#b9b5a8" } as React.CSSProperties}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-white orb-ball"
+          >
+            <LuLock size={15} />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col gap-px">
+            <span className="text-[13.5px] leading-tight font-bold text-ink">
+              Masih terkunci
+            </span>
+            <span className="text-[12px] leading-snug font-medium text-ink-2">
+              Terbuka saat {target}% kata level ini hafal, atau di minggu{" "}
+              {lastWeek} bila sudah{" "}
+              {Math.round(EXAM_OPEN_LAST_WEEK_KNOWN * 100)}% hafal.
+            </span>
+            <span
+              role="progressbar"
+              aria-label="Kata level ini yang sudah hafal"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={pct}
+              className="relative mt-2.5 h-[5px] rounded-full bg-empty"
+            >
+              <span
+                className="absolute inset-y-0 left-0 min-w-[5px] rounded-full bg-accent"
+                style={{ width: `${pct}%` }}
+              />
+              <span
+                aria-hidden
+                className="absolute -top-[3px] -bottom-[3px] w-0.5 rounded-sm bg-ink-3"
+                style={{ left: `${target}%` }}
+              />
+            </span>
+            <span className="mt-1 flex justify-between text-[11px] font-semibold text-ink-3">
+              <span>{pct}% hafal</span>
+              <span>target {target}%</span>
+            </span>
+          </span>
+        </div>
+      ) : (
+        <Tests.ExamCard bare />
+      )}
+    </section>
   );
 };
 
@@ -108,40 +205,40 @@ const TodayPane = () => {
               <li key={s.id}>
                 <Link
                   href={s.tautan}
-                  title={s.ket}
-                  className="group flex items-center gap-2.5 rounded-md px-2 py-2 text-ink no-underline focus-ring hover:bg-sunken"
+                  title={`${s.isi} · ${s.ket}`}
+                  className="group flex items-center gap-3 rounded-md px-2 py-2.5 text-ink no-underline focus-ring hover:bg-sunken"
                 >
                   <span
                     aria-hidden
                     style={{ "--ball": ball } as React.CSSProperties}
-                    className="relative flex size-8 shrink-0 items-center justify-center rounded-full text-white orb-ball"
+                    className="relative flex size-9 shrink-0 items-center justify-center rounded-full text-white orb-ball"
                   >
-                    <Icon size={15} />
+                    <Icon size={16} />
                     {s.ok && (
-                      <span className="absolute -right-1 -bottom-1 flex size-3.5 items-center justify-center rounded-full bg-ok text-[9px] font-black text-white ring-2 ring-chrome">
+                      <span className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-ok text-[10px] font-black text-white ring-2 ring-chrome">
                         ✓
                       </span>
                     )}
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-[13px] leading-tight font-bold">
+                  <span className="flex min-w-0 flex-1 flex-col gap-px">
+                    <span className="text-[13.5px] leading-tight font-bold">
                       {s.judul}
                       {s.wajib ? " (wajib)" : ""}
                       <span className="sr-only">
                         {s.ok ? ": terpenuhi" : ": belum"}
                       </span>
                     </span>
-                    <span className="text-[11.5px] leading-snug font-medium text-ink-2">
-                      {s.isi}
+                    <span className="text-[12px] leading-snug font-medium text-ink-2">
+                      {SHORT[s.id]}
                     </span>
                   </span>
                   <span
                     className={classNames(
-                      "shrink-0 text-[11.5px] font-bold",
+                      "shrink-0 text-[12px] font-bold",
                       s.ok ? "text-ok" : "text-ink-3",
                     )}
                   >
-                    {s.ok ? "lulus" : "belum"}
+                    {statusOf(s)}
                   </span>
                   <span aria-hidden className="font-extrabold text-ink-3">
                     ›
@@ -162,9 +259,7 @@ const TodayPane = () => {
         )}
       </section>
 
-      <section className="px-4 pt-5 pb-4">
-        <Tests.ExamCard bare />
-      </section>
+      <ExamPart />
 
       <div className="mt-auto grid grid-cols-3 gap-2 border-t border-line px-4 py-3.5">
         <Stat label="Streak" value={`${streak} hari`} />
