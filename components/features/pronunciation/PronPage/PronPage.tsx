@@ -8,11 +8,9 @@ import ListItem from "@/components/shared/patterns/list-item";
 import TargetMark from "@/components/shared/patterns/target-mark";
 import WordTile from "@/components/shared/patterns/word-tile";
 import Card from "@/components/ui/card";
-import Lead from "@/components/ui/lead";
-import PageHeading, {
-  PAGE_TITLE,
-} from "@/components/ui/page-heading/PageHeading";
-import Pill from "@/components/ui/pill";
+import LineTabs from "@/components/ui/line-tabs";
+import PageHead from "@/components/ui/page-head";
+import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
 import SectionLabel from "@/components/ui/section-label";
 import Sheet from "@/components/ui/sheet";
 import SpeakerIcon from "@/components/ui/speaker-icon";
@@ -382,24 +380,25 @@ const PronPage = React.memo(
 
     return (
       <section className="flex flex-col gap-[22px]">
-        <div className="flex max-w-[760px] flex-col gap-1.5">
-          <PageHeading>Pelafalan &amp; ucapan cepat</PageHeading>
-          <Lead>
-            Kosakata benar tapi terdengar kaku biasanya karena tiga hal: bunyi
-            yang tertukar, tekanan di suku kata yang salah, dan tidak menyambung
-            kata. Latih dengan menekan <b>dengar</b>, lalu ulangi keras-keras
-            (shadowing).
-          </Lead>
-        </div>
+        <PageHead
+          title="Pelafalan & ucapan cepat"
+          lead={
+            <>
+              Kosakata benar tapi terdengar kaku biasanya karena tiga hal: bunyi
+              yang tertukar, tekanan di suku kata yang salah, dan tidak
+              menyambung kata. Latih dengan menekan <b>dengar</b>, lalu ulangi
+              keras-keras (shadowing).
+            </>
+          }
+        />
 
         <div className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap gap-2">
-            {PRON_SECS.map(([id, label]) => (
-              <Pill key={id} on={sec === id} onClick={() => setSec(id)}>
-                {label}
-              </Pill>
-            ))}
-          </div>
+          <LineTabs
+            label="Bagian Pelafalan"
+            value={sec}
+            onChange={setSec}
+            items={PRON_SECS.map(([id, label]) => ({ id, label }))}
+          />
           {sec === "sounds" && (
             <Hint>
               Kolom kiri = bunyi target, kolom kanan = pasangan pembandingnya (✗
