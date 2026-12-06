@@ -252,6 +252,7 @@ const TodayPane = () => {
         {cp.tampil && (
           <div className="flex flex-col gap-3">
             <CheckpointTail
+              noMissingLine
               cp={cp}
               adaBerikutnya={minggu.minggu < weeks}
               onPindah={() => setWeek(minggu.minggu + 1)}

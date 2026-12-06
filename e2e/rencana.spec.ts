@@ -320,11 +320,27 @@ test.describe("checkpoint", () => {
       await at(page, SATURDAY);
       await expect(langkah(page)).toHaveCount(1);
       await expect(page.getByText(/^Checkpoint minggu/)).toBeVisible();
-      await expect(
-        page.getByText(
-          "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",
-        ),
-      ).toBeVisible();
+      const missing = page.getByText(
+        "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",
+      );
+      if (isPhone(page)) await expect(missing).toBeVisible();
+      else {
+        // The right panel: each requirement says "belum" itself, no extra
+        // line repeating them.
+        await expect(missing).toHaveCount(0);
+        const panel = page.getByRole("complementary", {
+          name: "Panel samping",
+        });
+        for (const name of [
+          /^Kosakata/,
+          /^Grammar/,
+          /^Menyimak/,
+          /^Tugas nyata/,
+        ])
+          await expect(panel.getByRole("link", { name })).toContainText(
+            "belum",
+          );
+      }
     });
   });
 

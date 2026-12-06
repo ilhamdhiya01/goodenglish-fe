@@ -97,10 +97,13 @@ export const CheckpointTail = ({
   cp,
   adaBerikutnya,
   onPindah,
+  noMissingLine,
 }: {
   cp: HasilCheckpoint;
   adaBerikutnya: boolean;
   onPindah: () => void;
+  /** Leave out "Belum lulus: …" (the right panel's rows already say it). */
+  noMissingLine?: boolean;
 }) => {
   const [teks, setTeks] = useState("");
   const kata = hitungKata(teks);
@@ -162,10 +165,12 @@ export const CheckpointTail = ({
           )}
         </div>
       ) : (
-        <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
-          Belum lulus: {cp.kurang.join(", ")}. Boleh diulang besok, atau tetap
-          lanjut.
-        </span>
+        !noMissingLine && (
+          <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
+            Belum lulus: {cp.kurang.join(", ")}. Boleh diulang besok, atau tetap
+            lanjut.
+          </span>
+        )
       )}
     </>
   );
