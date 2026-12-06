@@ -359,7 +359,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
           <RightPanel
             hasPlan={hasPlan}
             hasAi={hasAi}
-            className="sticky top-(--shell-top) z-20"
+            className="sticky top-(--frame-top) z-20"
           />
         )}
       </div>
@@ -368,7 +368,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         <RightPanel
           hasPlan={hasPlan}
           hasAi={hasAi}
-          className="fixed top-(--shell-top) right-0 bottom-0 z-40 h-auto! w-[340px] shadow-overlay"
+          className="fixed top-(--frame-top) right-0 bottom-0 z-40 h-auto! w-[340px] shadow-overlay"
         />
       )}
       <BottomNav actions={actions} className="md:hidden" />

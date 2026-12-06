@@ -29,7 +29,7 @@ interface LineTabsProps<T extends string> {
 
 const tabCls = (on: boolean) =>
   classNames(
-    "-mb-px flex items-center border-b-2 py-2 text-[13.5px] whitespace-nowrap no-underline focus-ring transition-colors",
+    "flex items-center border-b-2 py-2 text-[13.5px] whitespace-nowrap no-underline focus-ring transition-colors",
     on
       ? "border-accent font-extrabold text-ink"
       : "border-transparent font-semibold text-ink-2 hover:text-ink",
@@ -66,7 +66,7 @@ const LineTabs = <T extends string>({
   const row = classNames(
     // One height with or without a control at the end, so what follows
     // sits at the same place on every page.
-    "flex min-w-0 items-end gap-x-5 overflow-x-auto",
+    "flex min-w-0 items-end gap-x-5 overflow-x-auto overflow-y-hidden",
     !aside && "h-10 border-b border-line",
   );
   const list = links ? (

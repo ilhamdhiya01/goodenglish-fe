@@ -17,7 +17,7 @@ const IconRail = React.memo(({ className }: { className?: string }) => {
     <aside
       aria-label="Navigasi"
       className={classNames(
-        "sticky top-(--shell-top) z-20 h-[calc(100dvh-var(--shell-top))] flex-col items-center border-r border-line bg-chrome pt-3.5 pb-5",
+        "sticky top-(--frame-top) z-20 h-[calc(100dvh-var(--frame-top))] flex-col items-center border-r border-line bg-chrome pt-3.5 pb-5",
         className,
       )}
     >

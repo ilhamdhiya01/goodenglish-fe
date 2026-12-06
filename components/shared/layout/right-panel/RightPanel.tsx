@@ -43,7 +43,7 @@ const RightPanel = React.memo(
       <aside
         aria-label="Panel samping"
         className={classNames(
-          "flex h-[calc(100dvh-var(--shell-top))] flex-col overflow-hidden border-l border-line bg-chrome",
+          "flex h-[calc(100dvh-var(--frame-top))] flex-col overflow-hidden border-l border-line bg-chrome",
           className,
         )}
       >

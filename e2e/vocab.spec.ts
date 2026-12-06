@@ -35,7 +35,9 @@ test("arah Indo → Inggris: arti jadi judul kartu", async ({ page }) => {
   }
   const card = page.locator("article").first();
   await expect(card.getByText("adalah / berada")).toHaveClass(/text-xl/);
-  await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
+  // Phone: named in the line under the controls (wider: the flags show it).
+  if (isPhone(page))
+    await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
 });
 
 test("desktop: jenis kata jadi tab, arah kartu di ujung barisnya", async ({

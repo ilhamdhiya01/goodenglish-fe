@@ -35,7 +35,10 @@ const PageTabs = React.memo(({ className }: { className?: string }) => {
     <nav
       aria-label="Tab halaman"
       className={classNames(
-        "flex min-w-0 overflow-x-auto border-b border-line bg-chrome",
+        // Sticks under the bar; scrolls only sideways. The bottom line is an
+        // inset shadow, so the open tab's paper can cover it without
+        // reaching past the row.
+        "sticky top-(--frame-top) z-20 flex h-(--tabs-h) min-w-0 overflow-x-auto overflow-y-hidden bg-chrome shadow-[inset_0_-1px_0_var(--color-line)]",
         className,
       )}
     >
@@ -48,7 +51,7 @@ const PageTabs = React.memo(({ className }: { className?: string }) => {
           <span
             key={t.id}
             className={classNames(
-              "-mb-px flex shrink-0 items-center",
+              "flex shrink-0 items-center",
               on
                 ? "bg-paper shadow-[inset_0_2px_0_var(--color-accent)]"
                 : "text-ink-2 hover:text-ink",

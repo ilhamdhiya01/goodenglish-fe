@@ -6,6 +6,7 @@ import { LuCheck } from "react-icons/lu";
 
 import WordForm from "@/components/features/vocab/WordForm/WordForm";
 import Button from "@/components/ui/button";
+import Flag from "@/components/ui/flag";
 import LineTabs from "@/components/ui/line-tabs";
 import Sheet from "@/components/ui/sheet";
 import { TYPES } from "@/const/vocab-types.constant";
@@ -152,15 +153,20 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
                       key={String(f)}
                       type="button"
                       aria-pressed={flip === f}
+                      // Flags show the direction; the name says it in words.
+                      aria-label={f ? "Indo → Inggris" : "Inggris → Indo"}
+                      title={f ? "Indo → Inggris" : "Inggris → Indo"}
                       onClick={() => ui().setFlip(f)}
                       className={classNames(
-                        "cursor-pointer rounded-md px-2.5 py-1 text-[12px] font-bold whitespace-nowrap focus-ring transition-colors",
+                        "flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold focus-ring transition-colors",
                         flip === f
                           ? "bg-surface text-ink shadow-raised"
-                          : "text-ink-2 hover:text-ink",
+                          : "text-ink-3 opacity-60 grayscale-[.4] hover:opacity-100",
                       )}
                     >
-                      {f ? "Indo → Inggris" : "Inggris → Indo"}
+                      <Flag code={f ? "id" : "gb"} />
+                      <span aria-hidden>→</span>
+                      <Flag code={f ? "gb" : "id"} />
                     </button>
                   ))}
                 </span>

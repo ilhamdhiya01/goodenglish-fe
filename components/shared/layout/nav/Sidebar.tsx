@@ -19,7 +19,7 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
     <aside
       aria-label="Navigasi"
       className={classNames(
-        "sticky top-(--shell-top) z-20 h-[calc(100dvh-var(--shell-top))] flex-col border-r border-line bg-chrome px-2.5 py-3.5",
+        "sticky top-(--frame-top) z-20 h-[calc(100dvh-var(--frame-top))] flex-col border-r border-line bg-chrome px-2.5 py-3.5",
         className,
       )}
     >

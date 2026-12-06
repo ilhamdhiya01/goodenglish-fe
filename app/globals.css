@@ -128,7 +128,11 @@
 :root {
   --bar-h: calc(56px + env(safe-area-inset-top));
   --stripe-h: 0px;
-  --shell-top: calc(var(--bar-h) + var(--stripe-h));
+  /* The frame (sidebar, rail, right panel) sticks under the bar; the page's
+     own sticky parts also under the page tabs (≥700px, --tabs-h). */
+  --frame-top: calc(var(--bar-h) + var(--stripe-h));
+  --tabs-h: 0px;
+  --shell-top: calc(var(--frame-top) + var(--tabs-h));
   /* Bentuk tepi bawah kontrol dan kartu (lihat @utility edge). Warnanya
      dibaca di elemen lewat --edge, kecuali tema memaksa --edge-color. */
   --edge-offset: inset 0 -2px 0;
@@ -148,6 +152,7 @@
 @media (min-width: 43.75rem) {
   :root {
     --bar-h: 56px;
+    --tabs-h: 40px;
   }
 }
 /* Tema Terang (tanpa data-theme): datar, garis 1px tanpa tepi bawah tebal,
