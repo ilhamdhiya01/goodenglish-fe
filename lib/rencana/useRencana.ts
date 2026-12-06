@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { type Durasi, RENCANA, TOPIK_BAWAAN } from "@/const/rencana.config";
 import { VOCAB_SCEN } from "@/lib/content";
 import { streakOf } from "@/lib/helpers/streak.helper";
+import { roleplayKeys } from "@/lib/hooks/roleplay/useRoleplayUsage";
 import { useToday } from "@/lib/hooks/useToday";
 import {
   evaluasiCheckpoint,
@@ -31,7 +32,6 @@ export const skenarioBergilir = (level: string, week: number) => {
 
 export const rencanaKeys = {
   peta: (level: string) => ["rencana", "minggu", level] as const,
-  usage: ["rencana", "roleplay-usage"] as const,
 };
 
 /**
@@ -67,7 +67,9 @@ export const useRencana = () => {
 
   const punyaMainPeran = menus.includes("roleplay");
   const usage = useQuery({
-    queryKey: rencanaKeys.usage,
+    // The Main peran pages' own key: one cache entry for the day's quota,
+    // so starting a session there (it refreshes this key) shows here too.
+    queryKey: roleplayKeys.usage,
     queryFn: getRoleplayUsage,
     select: (r) => r.data,
     enabled: punyaMainPeran,
