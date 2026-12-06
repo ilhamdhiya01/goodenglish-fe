@@ -33,9 +33,7 @@ const PageHead = ({
   >
     <div className="flex min-w-0 flex-col gap-0.5">
       {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
-      <h2 className={classNames(PAGE_TITLE, "md:text-[23px] md:leading-tight")}>
-        {title}
-      </h2>
+      <h2 className={PAGE_TITLE}>{title}</h2>
       {lead && (
         <p className="m-0 mt-0.5 text-[13px] leading-5 font-medium text-ink-2">
           {lead}
