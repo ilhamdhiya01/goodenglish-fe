@@ -7,18 +7,22 @@ import { LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import { Tests } from "@/components/features/tests";
+import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
+import LineTabs from "@/components/ui/line-tabs";
 import Menu from "@/components/ui/menu";
 import PageHead from "@/components/ui/page-head";
 import { NAMA_HARI, RENCANA } from "@/const/rencana.config";
+import { dayToDate } from "@/lib/helpers/streak.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
 import type { StatusLangkah } from "@/lib/rencana/evaluasi";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import { useRencana } from "@/lib/rencana/useRencana";
 import type { LevelId } from "@/lib/types/session.types";
+import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
@@ -29,6 +33,24 @@ import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanOrbit from "../PlanOrbit";
 import PlanToday from "../PlanToday";
+
+/** "Selamat pagi" … "Selamat malam" for the hour of the day. */
+export const greeting = (h: number) =>
+  h < 11
+    ? "Selamat pagi"
+    : h < 15
+      ? "Selamat siang"
+      : h < 18
+        ? "Selamat sore"
+        : "Selamat malam";
+
+// "Senin, 7 Des" for a day number (days are UTC midnights, see dayToDate).
+const DAY_FMT = new Intl.DateTimeFormat("id-ID", {
+  weekday: "long",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 
 const goTo = (l: StatusLangkah, push: (href: string) => void) => {
   if (l.tautan.startsWith("#")) {
@@ -60,6 +82,10 @@ const PlanPage = React.memo(() => {
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
   const [atur, setAtur] = useState(false);
   const phone = useMediaQuery("(width < 43.75rem)");
+  const [view, setView] = useState<"hari" | "minggu" | "progres">("hari");
+  const hasProgress = useAccessStore(
+    (s) => !!s.session?.menus.includes("progress"),
+  );
 
   const restart = () =>
     void confirmDialog({
@@ -103,9 +129,13 @@ const PlanPage = React.memo(() => {
       {!phone && (
         <>
           <PageHead
-            eyebrow={`${NAMA_HARI[hari.hari]} · Minggu ${minggu.minggu}`}
-            title={row?.[1] ?? `Minggu ${minggu.minggu}`}
-            lead={[row?.[2], `${hari.jumlah} langkah, ${durasi} menit hari ini`]
+            title={greeting(new Date().getHours())}
+            lead={[
+              DAY_FMT.format(dayToDate(T)),
+              `Minggu ${minggu.minggu}`,
+              row?.[1],
+              `${hari.jumlah} langkah, ${durasi} menit hari ini.`,
+            ]
               .filter(Boolean)
               .join(" · ")}
             actions={
@@ -150,54 +180,96 @@ const PlanPage = React.memo(() => {
             }
           />
 
-          {!hari.akhirPekan && (
-            <fieldset
-              data-guide="durasi"
-              className="m-0 flex min-w-0 flex-wrap items-center justify-end gap-3 border-0 p-0"
-            >
-              <legend className="float-left p-0 text-[12.5px] font-semibold text-ink-2">
-                Berapa lama hari ini?
-              </legend>
-              <span className="flex rounded-lg bg-sunken p-[3px]">
-                {RENCANA.durasi.map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    aria-pressed={durasi === d}
-                    onClick={() => setDurasi(d)}
-                    className={classNames(
-                      "cursor-pointer rounded-md px-3 py-1 text-[12.5px] font-bold focus-ring transition-colors",
-                      durasi === d
-                        ? "bg-surface text-ink shadow-raised"
-                        : "text-ink-2 hover:text-ink",
-                    )}
-                  >
-                    {d} menit
-                  </button>
-                ))}
-              </span>
-            </fieldset>
-          )}
-
-          <InstallNudge className="max-w-[560px]" />
-
-          {!next && (
-            <Card tone="greenBg" className="flex-row items-center gap-4">
-              <Jalak mood="bangga" />
-              <span className="text-[15px] leading-[22px] font-semibold text-ink">
-                Selesai untuk hari ini. Sampai besok.
-              </span>
-            </Card>
-          )}
-
-          <PlanOrbit
-            // Other steps (a new day, another duration): start again at
-            // the next one.
-            key={hari.langkah.map((l) => l.id).join()}
-            hari={hari}
-            onOpen={(l) => goTo(l, router.push)}
-            onSkip={skip}
+          {/* Hari ini / Minggu ini / Progres (its own page); the duration at
+              the row's end (not on weekends). */}
+          <LineTabs
+            label="Bagian Rencana"
+            value={view}
+            onChange={(v) =>
+              v === "progres" ? router.push("/progress") : setView(v)
+            }
+            items={[
+              { id: "hari", label: "Hari ini" },
+              { id: "minggu", label: "Minggu ini" },
+              ...(hasProgress
+                ? [{ id: "progres" as const, label: "Progres" }]
+                : []),
+            ]}
+            aside={
+              !hari.akhirPekan && (
+                <span
+                  role="group"
+                  aria-label="Berapa lama hari ini?"
+                  data-guide="durasi"
+                  className="flex rounded-lg bg-sunken p-[3px]"
+                >
+                  {RENCANA.durasi.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      aria-label={`${d} menit`}
+                      aria-pressed={durasi === d}
+                      onClick={() => setDurasi(d)}
+                      className={classNames(
+                        "cursor-pointer rounded-md px-3 py-1 text-[12.5px] font-bold focus-ring transition-colors",
+                        durasi === d
+                          ? "bg-surface text-ink shadow-raised"
+                          : "text-ink-2 hover:text-ink",
+                      )}
+                    >
+                      {d} mnt
+                    </button>
+                  ))}
+                </span>
+              )
+            }
           />
+
+          {view === "minggu" && (
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
+                <span className="text-[16px] font-bold text-ink">
+                  Minggu {minggu.minggu} · {row?.[1]}
+                </span>
+                {row?.[2] && (
+                  <span className="text-[13px] font-medium text-ink-2">
+                    Fokus tense: <b className="text-ink">{row[2]}</b>
+                    {row[3] && (
+                      <>
+                        {" "}
+                        · Kata sambung: <b className="text-ink">{row[3]}</b>
+                      </>
+                    )}
+                  </span>
+                )}
+              </div>
+              <WeekSidebar data={data} bare />
+            </div>
+          )}
+
+          {view === "hari" && (
+            <>
+              <InstallNudge className="max-w-[560px]" />
+
+              {!next && (
+                <Card tone="greenBg" className="flex-row items-center gap-4">
+                  <Jalak mood="bangga" />
+                  <span className="text-[15px] leading-[22px] font-semibold text-ink">
+                    Selesai untuk hari ini. Sampai besok.
+                  </span>
+                </Card>
+              )}
+
+              <PlanOrbit
+                // Other steps (a new day, another duration): start again at
+                // the next one.
+                key={hari.langkah.map((l) => l.id).join()}
+                hari={hari}
+                onOpen={(l) => goTo(l, router.push)}
+                onSkip={skip}
+              />
+            </>
+          )}
         </>
       )}
 

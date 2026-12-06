@@ -217,6 +217,36 @@ test.describe("hari kerja", () => {
   });
 });
 
+test.describe("kepala desktop", () => {
+  test.use({
+    mock: {
+      session: { ...semua, menus: [...semua.menus, "progress" as const] },
+      progress: { level: "pre", weeks: { pre: "1" } },
+    },
+  });
+
+  test("desktop: sapaan, baris tanggal, tab Minggu ini dan Progres", async ({
+    page,
+  }) => {
+    test.skip(isPhone(page), "desktop head");
+    await at(page, MONDAY);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Selamat pagi" }),
+    ).toBeVisible();
+    await expect(page.getByText(/^Senin, 16 Nov · Minggu 1 · /)).toBeVisible();
+    const tabs = page.getByRole("tablist", { name: "Bagian Rencana" });
+    await tabs.getByRole("tab", { name: "Minggu ini" }).click();
+    await expect(langkah(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("navigation", { name: "Daftar minggu" }),
+    ).toBeVisible();
+    await tabs.getByRole("tab", { name: "Hari ini" }).click();
+    await expect(langkah(page)).toHaveCount(6);
+    await tabs.getByRole("tab", { name: "Progres" }).click();
+    await expect(page).toHaveURL(/\/progress/);
+  });
+});
+
 test.describe("menu mati", () => {
   test.use({
     mock: {
