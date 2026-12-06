@@ -6,7 +6,7 @@
 // and Jalak in /brand, so the offline message on /access has its picture.
 
 // v2: drops the old /icons files from v1.
-const CACHE = "ge-static-v2";
+const CACHE = "ge-static-v3"; // v3: Jalak and the logo in 3D
 // Each deploy brings new hashed chunks; keep the cache from growing forever.
 const MAX_ENTRIES = 300;
 
