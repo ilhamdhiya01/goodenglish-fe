@@ -18,11 +18,14 @@ interface Props {
   onPicked?: () => void;
   /** Hide the "Rencana belajar" label (the sheet has its own title). */
   bare?: boolean;
+  /** Leave out the open week (it is shown above the list) and name the
+   * list "Pindah minggu" (Rencana's "Minggu ini"). */
+  others?: boolean;
 }
 
 // "Rencana belajar": the weeks of this level with known / total per week.
 // The open week is the active row; weeks without material yet are muted.
-const WeekSidebar = React.memo(({ data, onPicked, bare }: Props) => {
+const WeekSidebar = React.memo(({ data, onPicked, bare, others }: Props) => {
   const level = useLevelStore((s) => s.level);
   const week = useLevelStore((s) => s.week);
   const setWeek = useLevelStore((s) => s.setWeek);
@@ -31,13 +34,17 @@ const WeekSidebar = React.memo(({ data, onPicked, bare }: Props) => {
   const { plan, V } = data;
 
   return (
-    <nav aria-label="Daftar minggu" className="flex flex-col gap-1">
+    <nav
+      aria-label={others ? "Pindah minggu" : "Daftar minggu"}
+      className="flex flex-col gap-1"
+    >
       {!bare && (
         <SectionLabel className="px-1 pb-1.5">
           Rencana belajar · {levelName(level)}
         </SectionLabel>
       )}
       {plan.map(([n, title, tense]) => {
+        if (others && n === week) return null;
         const wd = V[String(n)];
         const ready = !!wd;
         const kn = ready

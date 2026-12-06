@@ -242,11 +242,23 @@ test.describe("kepala desktop", () => {
     ).toBeVisible();
     await expect(page.getByText(/^Senin, 16 Nov · Minggu 1 · /)).toBeVisible();
     const tabs = page.getByRole("tablist", { name: "Bagian Rencana" });
+    // "⋯" holds only "Mulai ulang"; weeks are changed in "Minggu ini".
+    await page.getByRole("button", { name: "Menu rencana" }).click();
+    await expect(page.getByRole("menuitemradio")).toHaveCount(0);
+    await expect(
+      page.getByRole("menuitem", { name: "Mulai ulang minggu ini" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
     await tabs.getByRole("tab", { name: "Minggu ini" }).click();
     await expect(langkah(page)).toHaveCount(0);
-    await expect(
-      page.getByRole("navigation", { name: "Daftar minggu" }),
-    ).toBeVisible();
+    // The open week sits on top; the list holds only the other weeks.
+    const weeks = page.getByRole("navigation", { name: "Pindah minggu" });
+    await expect(weeks.getByRole("button", { name: /^1 · / })).toHaveCount(0);
+    await weeks.getByRole("button", { name: /^2 · / }).click();
+    await expect(page.getByText(/^Senin, 16 Nov · Minggu 2 · /)).toBeVisible();
+    await expect(weeks.getByRole("button", { name: /^1 · / })).toBeVisible();
+    await expect(weeks.getByRole("button", { name: /^2 · / })).toHaveCount(0);
     await tabs.getByRole("tab", { name: "Hari ini" }).click();
     await expect(langkah(page)).toHaveCount(6);
     await tabs.getByRole("tab", { name: "Progres" }).click();

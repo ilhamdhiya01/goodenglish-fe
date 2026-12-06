@@ -180,16 +180,7 @@ const PlanPage = React.memo(() => {
                     </IconButton>
                   )}
                 >
-                  {plan.map(([w, title]) => (
-                    <Menu.Item
-                      key={w}
-                      selected={w === minggu.minggu}
-                      onSelect={() => setWeek(w)}
-                    >
-                      Minggu {w} · {title}
-                    </Menu.Item>
-                  ))}
-                  <Menu.Separator />
+                  {/* Weeks are changed in the "Minggu ini" tab. */}
                   <Menu.Item onSelect={restart}>
                     Mulai ulang minggu ini
                   </Menu.Item>
@@ -261,7 +252,12 @@ const PlanPage = React.memo(() => {
                   </span>
                 )}
               </div>
-              <WeekSidebar data={data} bare />
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[10.5px] font-extrabold tracking-[0.06em] text-ink-3 uppercase">
+                  Pindah minggu
+                </span>
+                <WeekSidebar data={data} bare others />
+              </div>
             </div>
           )}
 
