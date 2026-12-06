@@ -69,7 +69,7 @@ const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
             <Logo
               variant="mark"
               size="lg"
-              className="animate-[logo-float_3.4s_ease-in-out_infinite]"
+              className="animate-[logo-float_3.4s_ease-in-out_infinite] [&_img]:size-[76px]"
             />
             <span
               aria-hidden
@@ -163,8 +163,9 @@ const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
           </span>
         ) : (
           <Button
+            // Ink, as in the mock: the page's own "Lanjut" stays the accent.
             variant="dark"
-            className="min-w-[180px]"
+            className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2!"
             onClick={() => onOpen(l)}
           >
             Buka

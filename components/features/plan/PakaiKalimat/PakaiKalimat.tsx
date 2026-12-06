@@ -80,7 +80,12 @@ const PakaiKalimat = ({
   };
 
   return (
-    <Card id="pakai" section className="scroll-mt-24 gap-3">
+    // Wider: a part of the page under the orbit, not a box.
+    <Card
+      id="pakai"
+      section
+      className="scroll-mt-24 gap-3 md:rounded-none md:border-x-0 md:border-b-0 md:bg-transparent md:px-0 md:pt-5 md:pb-0 md:shadow-none"
+    >
       <SectionLabel tone="green">
         Pakai · {Math.min(sudah, n)}/{n} kalimat hari ini
       </SectionLabel>

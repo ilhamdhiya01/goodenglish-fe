@@ -137,14 +137,15 @@ const OrbitRing = ({
     >
       <span
         aria-hidden
-        className="absolute inset-0 rounded-[50%] border-2 border-line"
+        // Desktop Terang: a hairline oval, as in the mock.
+        className="absolute inset-0 rounded-[50%] border-2 border-line md:flat:border"
         style={{
           maskImage: "linear-gradient(to bottom, rgb(0 0 0 / .3), #000 65%)",
         }}
       />
       <span
         aria-hidden
-        className="absolute inset-0 rounded-[50%] border-2 border-accent opacity-60"
+        className="absolute inset-0 rounded-[50%] border-2 border-accent opacity-60 md:flat:border-[1.5px]"
         style={{
           maskImage: "linear-gradient(to bottom, transparent 50%, #000)",
         }}
