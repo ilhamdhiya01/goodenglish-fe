@@ -84,8 +84,8 @@ export const quizTitleOf = (flip: boolean) =>
   flip ? "Mode tes · sembunyikan kata Inggris" : "Mode tes · sembunyikan arti";
 
 // Kosakata controls (≥700px): the word types as tabs, the card direction and
-// "Mode · N" (test mode, direction, hide known, in a sheet) at the row's
-// end, and a line naming what is active. Sticks under the top bar while scrolling;
+// "Mode · N" (test mode, hide known, in a sheet) at the row's end, and a
+// line naming what is active. Sticks under the top bar while scrolling;
 // the Kataku edit form stays outside the sticky part so it never covers the
 // screen. New words are added by an admin (Admin › Kosakata), not here.
 const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
@@ -99,10 +99,12 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
   const phone = useMediaQuery("(width < 43.75rem)");
 
   const quizTitle = quizTitleOf(flip);
-  const modeCount = [quiz, flip, hideKnown].filter(Boolean).length;
+  // The direction has its own control at the row's end (wider screens).
+  const modeCount = [quiz, hideKnown].filter(Boolean).length;
   const active = [
     quiz && quizTitle,
-    flip && "Indo → Inggris",
+    // Phones name the direction here; wider, its control shows it.
+    phone && flip && "Indo → Inggris",
     hideKnown && "Sembunyikan yang hafal",
     type === MINE_TYPE
       ? "Kataku (pribadi) · semua minggu"
@@ -190,12 +192,6 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
               on={quiz}
               title={quizTitle}
               onClick={() => ui().setQuiz(!quiz)}
-            />
-            <ModeRow
-              on={flip}
-              title={flip ? "Indo → Inggris" : "Inggris → Indo"}
-              hint="Balik arah: arti Indonesia jadi judul, kata Inggris di bawah. Melatih mengeluarkan kata saat bicara."
-              onClick={() => ui().setFlip(!flip)}
             />
             <ModeRow
               on={hideKnown}

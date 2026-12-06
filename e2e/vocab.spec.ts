@@ -17,7 +17,22 @@ const isPhone = (page: Page) => page.viewportSize()!.width < 700;
 
 test("arah Indo → Inggris: arti jadi judul kartu", async ({ page }) => {
   await openApp(page, "/vocab");
-  await toggleVocabMode(page, /Inggris → Indo/);
+  // Phone: a switch in "Mode & jenis". Wider: only at the end of the tab
+  // row, not in the Mode sheet as well.
+  if (isPhone(page)) await toggleVocabMode(page, /Inggris → Indo/);
+  else {
+    await page.getByRole("button", { name: /^Mode · \d/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Mode belajar" });
+    await expect(sheet.getByRole("button", { name: /Mode tes/ })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: /Inggris/ })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await page
+      .getByRole("group", { name: "Arah kartu" })
+      .getByRole("button", { name: "Indo → Inggris" })
+      .click();
+    // The count is of the sheet's modes only.
+    await expect(page.getByRole("button", { name: "Mode · 0" })).toBeVisible();
+  }
   const card = page.locator("article").first();
   await expect(card.getByText("adalah / berada")).toHaveClass(/text-xl/);
   await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
