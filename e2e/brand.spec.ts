@@ -389,7 +389,9 @@ test.describe("tanya AI", () => {
   test("kosong: bicara; menunggu jawaban: berpikir", async ({ page }, info) => {
     await openApp(page, "/plan");
     const panel = await openAiPanel(page);
-    await expectMood(panel, "bicara");
+    // The empty chat: Jalak talking, drawn with depth (Jalak3D).
+    await expect(panel.locator('svg[data-jalak-3d="bicara"]')).toHaveCount(1);
+    await expect(jalak(panel)).toHaveCount(0);
     await shot(panel, info, "ai-kosong");
 
     let release = () => {};
