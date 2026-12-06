@@ -150,7 +150,7 @@ test.describe("kesalahan umum", () => {
       ).toHaveValue("beginner");
     await expect(page.getByTestId("error-option")).toHaveCount(0);
     await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
-      isPhone(page) ? "aria-selected" : "aria-pressed",
+      "aria-selected",
       "true",
     );
   });
@@ -183,7 +183,7 @@ test.describe("pelafalan", () => {
       // button or a "dengar …" action.
       await page
         .locator(
-          'main button:not([aria-pressed]):not([aria-haspopup]):not([aria-label="Sembunyikan untuk hari ini"])',
+          'main button:not([aria-pressed]):not([aria-haspopup]):not([role="tab"])',
         )
         .first()
         .click();

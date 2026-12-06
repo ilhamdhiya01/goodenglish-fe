@@ -148,7 +148,7 @@ export const roleplaySettings = async (
 
 /** Kesalahan umum's parts (Baca, Kuis, Punyaku): tabs on a phone. */
 export const errorsPart = (page: Page, name: RegExp): Locator =>
-  page.getByRole(isPhone(page) ? "tab" : "button", { name });
+  page.getByRole("tab", { name });
 
 /** Kesalahan umum's level: a select wider, the title's sheet on a phone. */
 export const pickErrorsLevel = async (page: Page, name: string) => {
@@ -202,11 +202,12 @@ export const pickPronSection = async (page: Page, name: string) => {
     ).toContainText(name);
     return;
   }
-  await page.getByRole("button", { name, exact: true }).click();
-  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  // Wider: a tab of the "Bagian Pelafalan" row.
+  const tab = page
+    .getByRole("tablist", { name: "Bagian Pelafalan" })
+    .getByRole("tab", { name, exact: true });
+  await tab.click();
+  await expect(tab).toHaveAttribute("aria-selected", "true");
 };
 
 export const importInput = (page: Page): Locator =>

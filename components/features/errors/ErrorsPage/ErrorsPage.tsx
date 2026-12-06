@@ -10,12 +10,9 @@ import ListItem from "@/components/shared/patterns/list-item";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import FieldLabel from "@/components/ui/field-label";
-import Lead from "@/components/ui/lead";
-import PageHeading, {
-  PAGE_TITLE,
-} from "@/components/ui/page-heading/PageHeading";
-import Pill from "@/components/ui/pill";
+import LineTabs from "@/components/ui/line-tabs";
+import PageHead from "@/components/ui/page-head";
+import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import Sheet from "@/components/ui/sheet";
@@ -299,47 +296,46 @@ const ErrorsPage = React.memo(
 
     return (
       <section className="flex flex-col gap-5">
-        <div className="flex max-w-[760px] flex-col gap-1.5">
-          <PageHeading>Kesalahan umum penutur Indonesia</PageHeading>
-          <Lead>
-            Pola salah yang muncul karena struktur bahasa Indonesia terbawa.
-            Baca yang benar keras-keras sampai yang salah terdengar aneh, lalu
-            uji diri dengan kuis &quot;mana yang benar&quot;.
-          </Lead>
-        </div>
+        <PageHead
+          title="Kesalahan umum penutur Indonesia"
+          lead={
+            <>
+              Pola salah yang muncul karena struktur bahasa Indonesia terbawa.
+              Baca yang benar keras-keras sampai yang salah terdengar aneh, lalu
+              uji diri dengan kuis &quot;mana yang benar&quot;.
+            </>
+          }
+        />
 
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <FieldLabel
-            label="Level"
-            className={classNames(
-              "w-full max-w-[260px]",
-              mode === "mine" && "invisible",
-            )}
-          >
-            <Select value={lv} onChange={(e) => pickLevel(e.target.value)}>
+        {/* The three parts as tabs; the level at the row's end (Punyaku
+            follows the top bar's level, so it hides there). */}
+        <LineTabs
+          label="Bagian Kesalahan umum"
+          value={mode}
+          onChange={(m) => (m === "quiz" ? start() : setMode(m))}
+          items={[
+            { id: "read", label: "Baca" },
+            { id: "quiz", label: `Kuis · ${pool.length} soal` },
+            { id: "mine", label: `Punyaku · ${mineCount}`, guide: "punyaku" },
+          ]}
+          aside={
+            <Select
+              aria-label="Level"
+              value={lv}
+              onChange={(e) => pickLevel(e.target.value)}
+              className={classNames(
+                "min-h-9! py-1! text-[12.5px]!",
+                mode === "mine" && "invisible",
+              )}
+            >
               {LEVEL_OPTIONS.map(([lvId, name]) => (
                 <option key={lvId} value={lvId}>
                   {name}
                 </option>
               ))}
             </Select>
-          </FieldLabel>
-          <div className="flex flex-wrap gap-2">
-            <Pill on={mode === "read"} onClick={() => setMode("read")}>
-              Baca
-            </Pill>
-            <Pill on={mode === "quiz"} onClick={start}>
-              Kuis · {pool.length} soal
-            </Pill>
-            <Pill
-              on={mode === "mine"}
-              data-guide="punyaku"
-              onClick={() => setMode("mine")}
-            >
-              Punyaku · {mineCount}
-            </Pill>
-          </div>
-        </div>
+          }
+        />
 
         {mode === "mine" && <MyMistakes />}
 
@@ -380,7 +376,25 @@ const ErrorsPage = React.memo(
         )}
 
         {mode === "read" && (
-          <div className="grid items-start gap-5 @min-[56rem]:grid-cols-[minmax(0,1fr)_280px]">
+          // ≥1100px: the categories as a list on the left (like Grammar).
+          <div className="grid items-start gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-7">
+            <nav
+              aria-label="Kategori"
+              className="hidden flex-col gap-0.5 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex lg:max-h-[calc(100dvh-var(--shell-top)-48px)] lg:overflow-y-auto"
+            >
+              <span className="px-3 pb-1 text-[11px] font-bold text-ink-3">
+                {groups.length} kategori
+              </span>
+              {groups.map((g) => (
+                <ListItem
+                  key={g.cat}
+                  href={"#" + catId(g.cat)}
+                  trailing={g.items.length}
+                >
+                  {g.cat}
+                </ListItem>
+              ))}
+            </nav>
             <div className="flex min-w-0 flex-col gap-4">
               {groups.map((g) => (
                 <Card
@@ -410,23 +424,6 @@ const ErrorsPage = React.memo(
                 </Card>
               ))}
             </div>
-            <nav
-              aria-label="Kategori"
-              className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 @min-[56rem]:sticky @min-[56rem]:top-[calc(var(--shell-top)+24px)] @min-[56rem]:flex"
-            >
-              <SectionLabel className="px-3 pt-1.5 pb-1">
-                {groups.length} kategori
-              </SectionLabel>
-              {groups.map((g) => (
-                <ListItem
-                  key={g.cat}
-                  href={"#" + catId(g.cat)}
-                  trailing={g.items.length}
-                >
-                  {g.cat}
-                </ListItem>
-              ))}
-            </nav>
           </div>
         )}
       </section>
