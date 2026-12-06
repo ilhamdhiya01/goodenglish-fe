@@ -85,7 +85,12 @@ const WeekCover = React.memo(({ data, onFilter }: Props) => {
       : startQuiz(all, "all");
 
   return (
-    <Card pad="lg" plain className="gap-3 max-md:gap-2">
+    // Wider (three-column layout): the page's head, no box.
+    <Card
+      pad="lg"
+      plain
+      className="gap-3 max-md:gap-2 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3 max-md:flex-nowrap max-md:items-end max-md:justify-start max-md:gap-1">
         <div className="flex min-w-0 flex-col gap-1 max-md:gap-0.5">
           <SectionLabel>
@@ -93,7 +98,7 @@ const WeekCover = React.memo(({ data, onFilter }: Props) => {
             <span className="max-md:hidden"> · {levelName(level)}</span>
             {d ? ` · ${items.length} item` : " · segera"}
           </SectionLabel>
-          <h2 className="m-0 font-display text-2xl leading-[30px] [font-weight:var(--display-weight)] tracking-[-0.02em] text-ink max-md:text-[22px] max-md:leading-7 md:text-[30px] md:leading-9 flat:font-extrabold flat:tracking-normal">
+          <h2 className="m-0 font-display text-2xl leading-[30px] [font-weight:var(--display-weight)] tracking-[-0.02em] text-ink max-md:text-[22px] max-md:leading-7 md:text-[23px] md:leading-tight flat:font-extrabold flat:tracking-normal">
             {d?.title || pl[1]}
           </h2>
         </div>

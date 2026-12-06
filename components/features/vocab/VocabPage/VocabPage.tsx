@@ -20,8 +20,10 @@ import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
 const FIRST_CARDS = 40;
 const MORE_CARDS = 60;
 
-// Halaman Kosakata: sampul minggu (dengan Tes cepat) + toolbar + daftar kartu;
-// di layar lebar kolom kanan berisi fokus tense, kata sambung, dan daftar minggu.
+// Halaman Kosakata: sampul minggu (dengan Tes cepat) + toolbar + daftar kartu
+// (≥700px baris tanpa kotak). Fokus tense dan daftar minggu: kolom kanan
+// bila isi halaman cukup lebar, kalau tidak baris "Fokus tense" dan tombol
+// "Minggu ▾".
 const VocabPage = React.memo(() => {
   const { level, week, data, known } = useShellData();
   const type = useVocabUiStore((s) => s.type);
@@ -112,7 +114,7 @@ const VocabPage = React.memo(() => {
         {(d || type === MINE_TYPE) && (
           <>
             <VocabToolbar counts={counts} plan={plan} data={data} />
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 md:gap-0">
               {list.slice(0, limit).map((x) => {
                 const ik = itemKey(level, x.w, x.it[0], x.it[1]);
                 return (

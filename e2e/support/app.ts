@@ -237,7 +237,7 @@ export const toggleVocabMode = async (page: Page, name: RegExp) => {
 };
 
 /** Kosakata's word-type filter ("Phrasal verb", "Kataku (pribadi)"): the
- * "Jenis kata" sheet; on a phone the pills in "Mode & jenis" ("Kataku"). */
+ * "Jenis kata" tabs; on a phone the pills in "Mode & jenis" ("Kataku"). */
 export const pickVocabType = async (page: Page, label: string) => {
   if (isPhone(page)) {
     const short = label.replace(" (pribadi)", "");
@@ -249,10 +249,10 @@ export const pickVocabType = async (page: Page, label: string) => {
     await page.keyboard.press("Escape");
     return;
   }
-  await page.getByRole("button", { name: "Jenis", exact: true }).click();
+  // Wider: a tab of the "Jenis kata" row.
   await page
-    .getByRole("dialog", { name: "Jenis kata" })
-    .getByRole("button", {
+    .getByRole("tablist", { name: "Jenis kata" })
+    .getByRole("tab", {
       name: new RegExp(`^${label.replace(/[()]/g, "\\$&")}`),
     })
     .click();

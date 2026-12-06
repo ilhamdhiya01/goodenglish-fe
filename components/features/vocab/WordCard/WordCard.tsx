@@ -280,11 +280,13 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
       ref={ref}
       className={classNames(
         "paper-card grid gap-3 rounded-xl [border-width:var(--card-border)] p-4 edge-card transition-colors duration-300 md:grid-cols-[minmax(0,1fr)_auto] md:px-5",
+        // Wider (three-column layout): a row of the list, not a box.
+        "md:rounded-md md:border-x-0 md:border-t-0 md:px-3 md:shadow-none",
         focused || proving
           ? "border-accent bg-surface [--edge:var(--color-accent)]"
           : kn
             ? "border-line bg-sunken"
-            : "border-line bg-surface",
+            : "border-line bg-surface md:bg-transparent",
       )}
     >
       {proving ? (

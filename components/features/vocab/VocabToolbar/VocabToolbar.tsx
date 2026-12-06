@@ -6,10 +6,11 @@ import { LuCheck } from "react-icons/lu";
 
 import WordForm from "@/components/features/vocab/WordForm/WordForm";
 import Button from "@/components/ui/button";
-import Pill from "@/components/ui/pill";
+import LineTabs from "@/components/ui/line-tabs";
 import Sheet from "@/components/ui/sheet";
 import { TYPES } from "@/const/vocab-types.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { PlanRow } from "@/lib/types/vocab.types";
 import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
 
@@ -71,13 +72,20 @@ const ModeRow = ({
   </button>
 );
 
+/** "Semua", each word type, then the learner's own cards. */
+const TYPE_TABS: [string, string][] = [
+  ["all", "Semua"],
+  ...Object.keys(TYPES).map((k) => [k, TYPES[k].label] as [string, string]),
+  [MINE_TYPE, "Kataku (pribadi)"],
+];
+
 /** Test mode's name: what it hides depends on the direction. */
 export const quizTitleOf = (flip: boolean) =>
   flip ? "Mode tes · sembunyikan kata Inggris" : "Mode tes · sembunyikan arti";
 
-// Kosakata controls: "Mode · N" (test mode, direction,
-// typing mode, hide known) and "Jenis" (word-type filter) in sheets, and a
-// line naming what is active. Sticks under the top bar while scrolling;
+// Kosakata controls (≥700px): the word types as tabs, the card direction and
+// "Mode · N" (test mode, direction, hide known, in a sheet) at the row's
+// end, and a line naming what is active. Sticks under the top bar while scrolling;
 // the Kataku edit form stays outside the sticky part so it never covers the
 // screen. New words are added by an admin (Admin › Kosakata), not here.
 const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
@@ -87,7 +95,8 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
   const flip = useVocabUiStore((s) => s.flip);
   const form = useVocabUiStore((s) => s.form);
   const ui = useVocabUiStore.getState;
-  const [sheet, setSheet] = useState<"mode" | "type" | null>(null);
+  const [sheet, setSheet] = useState<"mode" | null>(null);
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   const quizTitle = quizTitleOf(flip);
   const modeCount = [quiz, flip, hideKnown].filter(Boolean).length;
@@ -107,31 +116,66 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
         // Phones: not a bar, just the line naming what's on (the controls
         // are in the cover's "Mode & jenis").
         className={classNames(
-          "sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 border-b-2 border-line bg-paper px-5 py-3 notebook-lines max-md:static max-md:mx-0 max-md:border-0 max-md:bg-transparent max-md:p-0 md:-mx-2 md:px-2",
+          "sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 bg-paper px-5 pt-1 pb-2 notebook-lines max-md:static max-md:mx-0 max-md:border-0 max-md:bg-transparent max-md:p-0 md:-mx-2 md:px-2",
           active.length === 0 && "max-md:hidden",
         )}
       >
-        <div className="flex items-center gap-2 max-md:hidden">
-          <Button
-            size="sm"
-            variant="outline"
-            aria-haspopup="dialog"
-            data-guide="mode-belajar"
-            onClick={() => setSheet("mode")}
-            className="min-h-11 shrink-0"
-          >
-            Mode · {modeCount}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            aria-haspopup="dialog"
-            onClick={() => setSheet("type")}
-            className="min-h-11 shrink-0"
-          >
-            Jenis
-          </Button>
-        </div>
+        {/* Wider: the word types as tabs; at the end of the row the card
+            direction and the other modes. */}
+        {!phone && (
+          <LineTabs
+            label="Jenis kata"
+            value={type}
+            onChange={(k) => ui().setType(k)}
+            items={TYPE_TABS.map(([k, label]) => ({
+              id: k,
+              label: (
+                <>
+                  {label}
+                  <span className="ml-1.5 text-[11px] font-semibold text-ink-3 tabular-nums">
+                    {counts[k] || 0}
+                  </span>
+                </>
+              ),
+            }))}
+            aside={
+              <span className="flex items-center gap-2">
+                <span
+                  role="group"
+                  aria-label="Arah kartu"
+                  className="flex rounded-lg bg-sunken p-[3px]"
+                >
+                  {[false, true].map((f) => (
+                    <button
+                      key={String(f)}
+                      type="button"
+                      aria-pressed={flip === f}
+                      onClick={() => ui().setFlip(f)}
+                      className={classNames(
+                        "cursor-pointer rounded-md px-2.5 py-1 text-[12px] font-bold whitespace-nowrap focus-ring transition-colors",
+                        flip === f
+                          ? "bg-surface text-ink shadow-raised"
+                          : "text-ink-2 hover:text-ink",
+                      )}
+                    >
+                      {f ? "Indo → Inggris" : "Inggris → Indo"}
+                    </button>
+                  ))}
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-haspopup="dialog"
+                  data-guide="mode-belajar"
+                  onClick={() => setSheet("mode")}
+                  className="shrink-0"
+                >
+                  Mode · {modeCount}
+                </Button>
+              </span>
+            }
+          />
+        )}
         {active.length > 0 && (
           <span className="text-[13px] leading-[18px] font-semibold text-ink-2 max-md:font-extrabold">
             {active.join(" · ")}
@@ -158,35 +202,6 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
               title="Sembunyikan yang hafal"
               onClick={() => ui().setHideKnown(!hideKnown)}
             />
-          </div>
-        </Sheet>
-      )}
-
-      {sheet === "type" && (
-        <Sheet label="Jenis kata" onClose={() => setSheet(null)}>
-          <div className="flex flex-wrap gap-2 pb-2">
-            {([["all", "Semua"]] as [string, string][])
-              .concat(
-                Object.keys(TYPES).map(
-                  (k) => [k, TYPES[k].label] as [string, string],
-                ),
-                [[MINE_TYPE, "Kataku (pribadi)"]],
-              )
-              .map(([k, label]) => (
-                <Pill
-                  key={k}
-                  on={type === k}
-                  onClick={() => {
-                    ui().setType(k);
-                    setSheet(null);
-                  }}
-                >
-                  {label}
-                  <span className="text-xs font-semibold tabular-nums">
-                    {counts[k] || 0}
-                  </span>
-                </Pill>
-              ))}
           </div>
         </Sheet>
       )}

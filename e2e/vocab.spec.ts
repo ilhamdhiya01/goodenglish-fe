@@ -23,6 +23,30 @@ test("arah Indo → Inggris: arti jadi judul kartu", async ({ page }) => {
   await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
 });
 
+test("desktop: jenis kata jadi tab, arah kartu di ujung barisnya", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  test.skip(isPhone(page), "desktop row");
+  const types = page.getByRole("tablist", { name: "Jenis kata" });
+  await expect(types.getByRole("tab", { name: /^Semua/ })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const dir = page.getByRole("group", { name: "Arah kartu" });
+  await dir.getByRole("button", { name: "Indo → Inggris" }).click();
+  await expect(
+    dir.getByRole("button", { name: "Indo → Inggris" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.locator("article").first().getByText("adalah / berada"),
+  ).toHaveClass(/text-xl/);
+  await types.getByRole("tab", { name: /^Phrasal verb/ }).click();
+  await expect(
+    page.locator("article").first().getByText("Phrasal verb"),
+  ).toBeVisible();
+});
+
 test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
   await openApp(page, "/vocab");
   await markKnown(page.locator("article").first());
