@@ -107,9 +107,13 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
     // Phones name the direction here; wider, its control shows it.
     phone && flip && "Indo → Inggris",
     hideKnown && "Sembunyikan yang hafal",
+    // Wider, the word type is the tab that is on; Kataku still says it
+    // spans every week.
     type === MINE_TYPE
-      ? "Kataku (pribadi) · semua minggu"
-      : type !== "all" && TYPES[type]?.label,
+      ? phone
+        ? "Kataku (pribadi) · semua minggu"
+        : "semua minggu"
+      : phone && type !== "all" && TYPES[type]?.label,
   ].filter(Boolean) as string[];
 
   return (
@@ -119,7 +123,10 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
         // Phones: not a bar, just the line naming what's on (the controls
         // are in the cover's "Mode & jenis").
         className={classNames(
-          "sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 bg-paper px-5 pt-1 pb-2 notebook-lines max-md:static max-md:mx-0 max-md:border-0 max-md:bg-transparent max-md:p-0 md:-mx-2 md:px-2",
+          "sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex flex-col gap-2 bg-paper px-5 pt-1 pb-2 notebook-lines max-md:static max-md:mx-0 max-md:border-0 max-md:bg-transparent max-md:p-0",
+          // Wider: room above (under the page tabs) and below, and a soft
+          // shadow so the cards passing under it don't look cut off.
+          "md:-mx-2 md:px-2 md:pt-3 md:pb-3 md:shadow-[0_10px_12px_-12px_rgb(31_30_29/0.28)]",
           active.length === 0 && "max-md:hidden",
         )}
       >
