@@ -313,7 +313,7 @@ const CheatsheetPage = React.memo(() => {
   let ruleNo = 0;
   return (
     // Flex on phones so the sticky select is bounded by the whole page, not a grid row.
-    <section className="flex flex-col gap-5 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start">
+    <section className="flex flex-col gap-5 lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-7">
       {/* Phone (mock HP): the page's head and an "Isi" button that stays
           under the top bar and opens the parts in a sheet. */}
       {phone && (
@@ -370,7 +370,7 @@ const CheatsheetPage = React.memo(() => {
       </label>
       <nav
         aria-label="Isi cheat sheet"
-        className="hidden max-h-[calc(100dvh-var(--shell-top)-48px)] flex-col gap-1 overflow-y-auto rounded-xl border-2 border-line bg-surface p-2 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
+        className="hidden max-h-[calc(100dvh-var(--shell-top)-48px)] flex-col gap-0.5 overflow-y-auto lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
       >
         {CHEAT_SECTIONS.map((s, i) => (
           <ListItem
