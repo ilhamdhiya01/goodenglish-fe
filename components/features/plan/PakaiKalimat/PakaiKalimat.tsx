@@ -143,7 +143,7 @@ const PakaiKalimat = ({
         ))}
         <Button
           variant="dark"
-          className="mt-1 min-w-[180px] self-center border-ink! bg-ink! text-paper! hover:bg-ink-2! disabled:border-line! disabled:bg-sunken! disabled:text-ink-3!"
+          className="mt-1 min-w-[180px] self-center"
           disabled={busy || isi.length === 0}
           onClick={() => void cek()}
         >

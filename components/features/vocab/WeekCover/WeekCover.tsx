@@ -133,7 +133,7 @@ const WeekCover = React.memo(({ data, onFilter }: Props) => {
         {/* Phones: an outline button (the page has no other main action);
             where its questions come from is in "Mode & jenis". */}
         <Button
-          variant="green"
+          variant="cta"
           data-guide="tes-cepat"
           onClick={start}
           className="max-md:flex-1 max-md:rounded-md max-md:border-line! max-md:bg-surface! max-md:text-ink!"

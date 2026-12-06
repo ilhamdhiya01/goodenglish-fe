@@ -236,11 +236,10 @@ const StageOrbit = ({
         {!phone && (
           <div className="mt-4 flex flex-col items-center gap-2.5">
             <Button
-              // Ink, like Rencana's "Buka".
               variant="dark"
               disabled={locked}
               aria-label={`Mulai tahap ${current}`}
-              className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2! disabled:border-line! disabled:bg-sunken! disabled:text-ink-3!"
+              className="min-w-[180px]"
               onClick={() => !locked && onStart(current)}
             >
               Mulai

@@ -155,7 +155,7 @@ const PlanPage = React.memo(() => {
               <>
                 {next && (
                   <Button
-                    variant="green"
+                    variant="cta"
                     data-guide="langkah-pertama"
                     // A step done on this page: turn the orbit to it.
                     onClick={() =>

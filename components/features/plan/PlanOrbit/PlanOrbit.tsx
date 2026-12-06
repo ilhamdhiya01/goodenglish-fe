@@ -187,9 +187,8 @@ const PlanOrbit = ({
             </span>
           ) : (
             <Button
-              // Ink, as in the mock: the page's own "Lanjut" stays the accent.
               variant="dark"
-              className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2!"
+              className="min-w-[180px]"
               onClick={() => onOpen(l)}
             >
               Buka
