@@ -106,7 +106,7 @@ const VocabPage = React.memo(() => {
               />
             </summary>
             <div className="flex flex-col gap-3 px-3 pb-3">
-              <TenseIntro d={d} />
+              <TenseIntro d={d} compact />
             </div>
           </details>
         )}
@@ -176,9 +176,9 @@ const VocabPage = React.memo(() => {
         aria-label="Minggu ini"
         className="paper-scroll hidden flex-col gap-4 @min-[56rem]:sticky @min-[56rem]:top-[calc(var(--shell-top)+24px)] @min-[56rem]:flex @min-[56rem]:max-h-[calc(100dvh-var(--shell-top)-48px)] @min-[56rem]:overflow-y-auto @min-[56rem]:pb-2"
       >
-        {d && <TenseIntro d={d} />}
-        <Card className="gap-1">
-          <WeekSidebar data={data} />
+        {d && <TenseIntro d={d} compact />}
+        <Card pad="sm" className="gap-1">
+          <WeekSidebar data={data} compact />
         </Card>
       </aside>
     </div>
