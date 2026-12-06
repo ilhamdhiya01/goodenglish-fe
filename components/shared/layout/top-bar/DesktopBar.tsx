@@ -7,10 +7,12 @@ import { LuCircleHelp, LuPanelLeft, LuPanelRight } from "react-icons/lu";
 
 import Logo from "@/components/brand/Logo";
 import IconButton from "@/components/ui/icon-button";
+import { levelName } from "@/const/levels.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
+import { useLevelStore } from "@/stores/useLevelStore";
 import { useShellStore } from "@/stores/useShellStore";
 
 import AccountMenu from "../account/AccountMenu";
@@ -25,7 +27,8 @@ interface DesktopBarProps {
 }
 
 // ≥700px: one bar across the whole frame (three-column layout). Left: the
-// sidebar toggle (≥1100px), the logo and where you are ("/ Halaman");
+// sidebar toggle (≥1100px), the logo and where you are ("/ Level /
+// Halaman");
 // middle: search; right: level, the right panel toggle, guide, account
 // menu.
 const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
@@ -43,6 +46,7 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
     if (wide) useShellStore.getState().setRightOpen(!rightOpen);
     else useShellStore.getState().setOverlayOpen(!overlayOpen);
   };
+  const level = useLevelStore((s) => s.level);
   const page = NAV.find((n) => isActivePath(pathname, n.path))?.label;
 
   return (
@@ -66,20 +70,29 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
           <Logo size="sm" className="max-lg:hidden" />
           <Logo variant="mark" size="sm" className="lg:hidden" />
         </Link>
-        {/* Where you are; the level is the picker on the right. */}
-        {page && (
-          <nav
-            aria-label="Jejak halaman"
-            className="flex min-w-0 items-center gap-2 text-[13px] font-semibold whitespace-nowrap max-lg:hidden"
-          >
-            <span aria-hidden className="text-ink-3">
-              /
-            </span>
-            <span aria-current="page" className="truncate text-ink">
-              {page}
-            </span>
-          </nav>
-        )}
+        {/* Where you are: the level, then the page. The level gives way
+            first when the bar is short. */}
+        <nav
+          aria-label="Jejak halaman"
+          className="flex min-w-0 items-center gap-2 text-[13px] font-semibold whitespace-nowrap max-lg:hidden"
+        >
+          <span aria-hidden className="text-ink-3">
+            /
+          </span>
+          <span className="min-w-0 truncate text-ink-2">
+            {levelName(level)}
+          </span>
+          {page && (
+            <>
+              <span aria-hidden className="text-ink-3">
+                /
+              </span>
+              <span aria-current="page" className="shrink-0 text-ink">
+                {page}
+              </span>
+            </>
+          )}
+        </nav>
       </div>
       <GlobalSearch />
       <div className="flex min-w-0 items-center justify-end gap-2">

@@ -157,6 +157,48 @@ test("tab halaman: satu per menu yang dibuka, kembali ke halaman terakhirnya, bi
   await expect(tabs.getByRole("link")).toHaveCount(1);
 });
 
+test("desktop: bar atas penuh berisi logo, jejak halaman, cari, level, panduan dan menu akun", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const bar = page.getByRole("banner");
+  await expect(
+    bar.getByRole("link", { name: "GoodEnglish", exact: true }),
+  ).toHaveAttribute("href", "/plan");
+  const crumb = bar.getByRole("navigation", { name: "Jejak halaman" });
+  await expect(crumb).toContainText("Pre-intermediate");
+  await expect(crumb).toContainText("Kosakata");
+  await expect(
+    bar.getByRole("combobox", { name: "Cari kata di semua level" }),
+  ).toBeVisible();
+  await expect(bar.getByRole("button", { name: /pilih level$/ })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Panduan" })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Menu akun" })).toBeVisible();
+  await page.goto("/grammar");
+  await expect(crumb).toContainText("Grammar");
+});
+
+test("desktop: menu samping bisa diciutkan jadi rel ikon, dan diingat", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const side = page.getByRole("complementary", { name: "Navigasi" });
+  const width = async () => (await side.boundingBox())!.width;
+  expect(await width()).toBeGreaterThan(180);
+  await page.getByRole("button", { name: "Ciutkan menu samping" }).click();
+  await expect.poll(width).toBeLessThan(90);
+  // Still every menu, named by its icon's label.
+  const nav = page.getByRole("navigation", { name: "Menu utama" });
+  await expect(nav.getByRole("link", { name: /^Kosakata/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
+  expect(await width()).toBeLessThan(90);
+  await page.getByRole("button", { name: "Lebarkan menu samping" }).click();
+  await expect.poll(width).toBeGreaterThan(180);
+});
+
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await openApp(page, "/vocab");
   // aria-hidden while invisible, so not found by role until it shows.

@@ -188,12 +188,13 @@ const TodayPane = () => {
           </span>
         </Label>
         <div aria-hidden className="flex gap-1">
-          {cp.syarat.map((s) => (
+          {/* Fills from the left: how many passed, not which ones. */}
+          {cp.syarat.map((s, i) => (
             <i
               key={s.id}
               className={classNames(
                 "h-[5px] flex-1 rounded-full",
-                s.ok ? "bg-ok" : "bg-empty",
+                i < ok ? "bg-ok" : "bg-empty",
               )}
             />
           ))}
