@@ -61,6 +61,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
 
   const quiz = useVocabUiStore((s) => s.quiz);
   const flip = useVocabUiStore((s) => s.flip);
+  const typeTab = useVocabUiStore((s) => s.type);
   const revealed = useVocabUiStore((s) => !!s.revealed[k]);
   const ui = useVocabUiStore.getState;
 
@@ -94,6 +95,9 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const ing = vf?.ing || "";
   const same = !!vf?.same;
   const forms = vf ? formsLine(en, vf) : "";
+  // Hidden in "sembunyikan kata Inggris" so the answer doesn't show.
+  const hasForms = !!forms && !(flip && hidden);
+  const hasSyn = !!syn && syn !== "—";
   // What "Dengarkan bentuknya" reads: the word, then its V2 and V3.
   const formsSpoken =
     !v || same ? en : [en, strip(v[0]), strip(v[1])].join(", ");
@@ -229,9 +233,13 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const badges = (
     <>
       {/* Phones: plain text after the pronunciation ("· kata dasar"). */}
+      {/* Wider: dropped while its type's tab is open (the tab says it). */}
       <TypeBadge
         type={t}
-        className="max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:text-[13px] max-md:font-normal max-md:text-ink-2 max-md:lowercase max-md:before:content-['·_']"
+        className={classNames(
+          "max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:text-[13px] max-md:font-normal max-md:text-ink-2 max-md:lowercase max-md:before:content-['·_']",
+          typeTab === t && "md:hidden",
+        )}
       />
       {isMine && (
         <span className="rounded-sm border-2 border-dashed border-accent-line px-2 text-xs leading-4 font-semibold text-accent-edge">
@@ -279,13 +287,14 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
     <article
       ref={ref}
       className={classNames(
-        "paper-card grid gap-3 rounded-xl [border-width:var(--card-border)] p-4 edge-card transition-colors duration-300 md:grid-cols-[minmax(0,1fr)_auto] md:px-5",
-        // Wider (three-column layout): a row of the list, not a box.
-        "md:rounded-md md:border-x-0 md:border-t-0 md:px-3 md:shadow-none",
+        "paper-card grid gap-3 rounded-xl [border-width:var(--card-border)] p-4 edge-card transition-colors duration-300",
+        // Wider (three-column layout): a row of the list, not a box; Hafal
+        // sits at the top right (mock "Kosakata ringkas").
+        "md:relative md:block md:rounded-md md:border-x-0 md:border-t-0 md:px-1 md:py-4 md:shadow-none",
         focused || proving
           ? "border-accent bg-surface [--edge:var(--color-accent)]"
           : kn
-            ? "border-line bg-sunken"
+            ? "border-line bg-sunken md:bg-transparent"
             : "border-line bg-surface md:bg-transparent",
       )}
     >
@@ -305,10 +314,10 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
         />
       ) : (
         <>
-          <div className="flex min-w-0 flex-col gap-1.5 md:gap-2">
+          <div className="flex min-w-0 flex-col gap-1.5 md:gap-1">
             {flip && (
               <>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 md:pr-44">
                   <span
                     className={classNames(
                       "font-display text-xl leading-[26px] [font-weight:var(--display-weight)] wrap-anywhere",
@@ -326,7 +335,12 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               </>
             )}
             {(!flip || !hidden) && (
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 max-md:gap-x-1.5">
+              <div
+                className={classNames(
+                  "flex flex-wrap items-center gap-x-2.5 gap-y-1 max-md:gap-x-1.5",
+                  !flip && "md:pr-44",
+                )}
+              >
                 <span
                   className={classNames(
                     "wrap-anywhere",
@@ -344,21 +358,21 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 <SpeakButton
                   phoneLg
                   text={en}
-                  className="max-md:order-last max-md:ml-auto"
+                  className="max-md:order-last max-md:ml-auto md:size-[30px]!"
                 />
                 {!!pron && (
-                  <span className="text-sm font-medium text-ink-2 max-md:text-[13px] max-md:font-normal">
+                  <span className="text-sm font-medium text-ink-2 max-md:text-[13px] max-md:font-normal md:text-[13px] md:text-ink-3">
                     /{pron}/
                   </span>
                 )}
                 {!flip && badges}
               </div>
             )}
-            {/* Disembunyikan di mode tes "sembunyikan kata Inggris" supaya jawabannya tidak bocor. */}
-            {!!forms && !(flip && hidden) && (
+            {/* Wider: in one muted line with "Lebih natural", further down. */}
+            {hasForms && (
               <div
                 className={classNames(
-                  "flex items-center gap-2 text-[13px] font-semibold text-ink-2",
+                  "flex items-center gap-2 text-[13px] font-semibold text-ink-2 md:hidden",
                   phoneMore,
                 )}
               >
@@ -384,19 +398,24 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 its translation in one grey box (the same elements, laid
                 out again, so no text is there twice). */}
             {(!flip || !hidden) && (
-              <p className="m-0 text-[15px] leading-[22px] text-pretty text-ink max-md:contents">
+              <p className="m-0 contents text-[15px] leading-[22px] text-pretty text-ink">
                 {!flip && !hidden && (
                   <>
-                    <b className="bg-hi px-(--hi-pad) font-semibold max-md:block max-md:text-base max-md:font-bold">
+                    <b
+                      className={classNames(
+                        "block bg-hi px-(--hi-pad) font-semibold max-md:text-base max-md:font-bold md:w-fit md:font-bold",
+                        kn && "md:text-ink-2",
+                      )}
+                    >
                       {id}
                     </b>
-                    {ex && <span className="max-md:hidden"> · </span>}
+                    {ex && <span className="hidden"> · </span>}
                   </>
                 )}
                 {ex && (
                   <span
                     className={classNames(
-                      "max-md:block max-md:rounded-t-md max-md:bg-sunken max-md:px-3 max-md:pt-3",
+                      "max-md:block max-md:rounded-t-md max-md:bg-sunken max-md:px-3 max-md:pt-3 md:text-sm md:leading-[1.55]",
                       exId && !hidden
                         ? "max-md:pb-0.5"
                         : "max-md:rounded-b-md max-md:pb-3",
@@ -408,20 +427,51 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               </p>
             )}
             {!hidden && !!ex && !!exId && (
-              <span className="-mt-1 text-sm leading-5 text-pretty text-ink-2 max-md:-mt-1.5 max-md:rounded-b-md max-md:bg-sunken max-md:px-3 max-md:pb-3 max-md:text-[13px] max-md:leading-[18px]">
+              <span className="-mt-1 text-sm leading-5 text-pretty text-ink-2 max-md:-mt-1.5 max-md:rounded-b-md max-md:bg-sunken max-md:px-3 max-md:pb-3 max-md:text-[13px] max-md:leading-[18px] md:text-[13.5px]">
                 {exId}
               </span>
             )}
-            {!!syn && syn !== "—" && (
-              <span className={classNames("text-sm text-ink-2", phoneMore)}>
+            {hasSyn && (
+              <span
+                className={classNames(
+                  "text-sm text-ink-2 md:hidden",
+                  phoneMore,
+                )}
+              >
                 <span className="font-semibold text-ink">Lebih natural: </span>
                 {syn}
               </span>
             )}
+            {/* Wider: forms and "Lebih natural" as one muted line. */}
+            {(hasForms || hasSyn) && (
+              <div className="hidden flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] leading-5 font-medium text-ink-3 md:flex">
+                {hasForms && (
+                  <>
+                    <b className="font-bold text-ink-2">
+                      {v?.[2] ? "Irregular" : "Regular"}
+                    </b>
+                    <span>{forms}</span>
+                    {same && <span>V1 = V2 = V3</span>}
+                    {!!ing && <span>· -ing: {ing}</span>}
+                    <SpeakButton
+                      size="sm"
+                      text={formsSpoken}
+                      title="Dengarkan bentuknya"
+                    />
+                  </>
+                )}
+                {hasForms && hasSyn && <span aria-hidden>·</span>}
+                {hasSyn && (
+                  <span>
+                    <b className="font-bold text-ink-2">Lebih natural:</b> {syn}
+                  </span>
+                )}
+              </div>
+            )}
 
             <div
               className={classNames(
-                "flex flex-wrap items-center gap-x-4 gap-y-1.5",
+                "flex flex-wrap items-center gap-x-4 gap-y-1.5 md:mt-1.5",
                 phoneMore,
               )}
             >
@@ -475,7 +525,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 </>
               )}
               {kn && srs && (
-                <span className="text-xs font-semibold text-ink-2">
+                <span className="text-xs font-semibold text-ink-2 md:hidden">
                   {srs.due <= T0
                     ? "ulang hari ini"
                     : "ulang dalam " + (srs.due - T0) + " hari"}
@@ -492,18 +542,30 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               <div
                 className={classNames(
                   "flex flex-col gap-4 rounded-lg border-2 border-line bg-sunken p-4 max-md:rounded-none max-md:border-x-0 max-md:border-b-0 max-md:bg-transparent max-md:px-0 max-md:pb-0 flat:border-t",
+                  // Wider: a grid, the labels on the left, the text right.
+                  "md:mt-2.5 md:grid md:grid-cols-[110px_minmax(0,1fr)] md:gap-x-3.5 md:gap-y-2.5 md:border-0! md:px-4 md:py-3.5",
                   phoneMore,
                 )}
               >
-                <div className="flex flex-col gap-1">
-                  <SectionLabel tone="green">Inti</SectionLabel>
-                  <span className="text-[15px] leading-[22px] text-pretty text-ink">
+                <div className="flex flex-col gap-1 md:contents">
+                  <SectionLabel
+                    tone="green"
+                    className="md:pt-0.5 md:text-[11px] md:leading-5 md:tracking-[.05em] md:text-ink-3 md:uppercase"
+                  >
+                    Inti
+                  </SectionLabel>
+                  <span className="text-[15px] leading-[22px] text-pretty text-ink md:text-[13.5px] md:leading-[1.6]">
                     {note.core}
                   </span>
                 </div>
                 {!!note.forms?.length && (
-                  <div className="flex flex-col gap-1">
-                    <SectionLabel tone="green">Bentuk</SectionLabel>
+                  <div className="flex flex-col gap-1 md:contents">
+                    <SectionLabel
+                      tone="green"
+                      className="md:pt-0.5 md:text-[11px] md:leading-5 md:tracking-[.05em] md:text-ink-3 md:uppercase"
+                    >
+                      Bentuk
+                    </SectionLabel>
                     <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
                       {note.forms.map(([a, b], i) => (
                         <div key={i} className="contents">
@@ -519,13 +581,18 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   </div>
                 )}
                 {!!note.use?.length && (
-                  <div className="flex flex-col gap-1">
-                    <SectionLabel tone="green">Kapan dipakai</SectionLabel>
+                  <div className="flex flex-col gap-1 md:contents">
+                    <SectionLabel
+                      tone="green"
+                      className="md:pt-0.5 md:text-[11px] md:leading-5 md:tracking-[.05em] md:text-ink-3 md:uppercase"
+                    >
+                      Kapan dipakai
+                    </SectionLabel>
                     <div className="flex flex-col gap-2">
                       {note.use.map(([e, i2], i) => (
                         <div key={i} className="flex flex-col gap-0.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[15px] leading-[22px] font-semibold text-ink">
+                            <span className="text-[15px] leading-[22px] font-semibold text-ink md:text-[13.5px]">
                               {e}
                             </span>
                             <SpeakButton size="sm" text={e} />
@@ -546,8 +613,13 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   </div>
                 )}
                 {!!note.traps?.length && (
-                  <div className="flex flex-col gap-1.5">
-                    <SectionLabel tone="red">Jebakan umum</SectionLabel>
+                  <div className="flex flex-col gap-1.5 md:contents">
+                    <SectionLabel
+                      tone="red"
+                      className="md:pt-0.5 md:text-[11px] md:leading-5 md:tracking-[.05em] md:text-ink-3 md:uppercase"
+                    >
+                      Jebakan umum
+                    </SectionLabel>
                     <div className="flex flex-col gap-3">
                       {note.traps.map(([bad, good, why], i) =>
                         good ? (
@@ -572,13 +644,17 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   </div>
                 )}
                 {!!note.see?.length && (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <SectionLabel>Lihat juga</SectionLabel>
-                    {note.see.map((s) => (
-                      <Pill key={s} size="sm" onClick={() => jumpToWord(s)}>
-                        {s}
-                      </Pill>
-                    ))}
+                  <div className="flex flex-wrap items-center gap-2 md:contents">
+                    <SectionLabel className="md:pt-0.5 md:text-[11px] md:leading-5 md:tracking-[.05em] md:text-ink-3 md:uppercase">
+                      Lihat juga
+                    </SectionLabel>
+                    <span className="flex flex-wrap items-center gap-2 max-md:contents">
+                      {note.see.map((s) => (
+                        <Pill key={s} size="sm" onClick={() => jumpToWord(s)}>
+                          {s}
+                        </Pill>
+                      ))}
+                    </span>
                   </div>
                 )}
               </div>
@@ -664,8 +740,9 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
           </div>
 
           {/* Phones: "Bentuk & catatan" on the left, Hafal on the right.
-              Wider screens: Hafal alone in the right column. */}
-          <div className="flex items-center justify-between gap-3 md:col-start-2 md:row-start-1 md:block">
+              Wider screens: Hafal alone at the top right; once known it is
+              green text with when the word comes back. */}
+          <div className="flex items-center justify-between gap-3 md:absolute md:top-[13px] md:right-1 md:gap-1.5">
             {!hidden && (
               <button
                 type="button"
@@ -707,13 +784,22 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   toggleKnown(k);
                 }}
                 className={classNames(
-                  "whitespace-nowrap max-md:ml-auto max-md:min-h-11 max-md:px-4",
-                  kn && "stamp",
+                  "whitespace-nowrap max-md:ml-auto max-md:min-h-11 max-md:px-4 md:text-[13px] md:font-bold",
+                  kn &&
+                    "stamp md:gap-1 md:border-transparent! md:bg-transparent! md:px-0 md:text-ok! md:shadow-none!",
                 )}
               >
                 {kn && <LuCheck aria-hidden size={16} />}
                 {kn ? "Hafal" : "Tandai hafal"}
               </Button>
+            )}
+            {kn && srs && (
+              <span className="hidden text-[12.5px] font-semibold whitespace-nowrap text-ink-3 md:inline">
+                ·{" "}
+                {srs.due <= T0
+                  ? "ulang hari ini"
+                  : `ulang ${srs.due - T0} hari`}
+              </span>
             )}
           </div>
         </>
