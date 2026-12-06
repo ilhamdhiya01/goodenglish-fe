@@ -255,11 +255,12 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   );
 
   // Dashed "look first" button that reveals the hidden half of the card.
+  // Wider: as wide as its words, clear of Hafal at the row's top right.
   const revealLink = (label: string) => (
     <button
       type="button"
       onClick={() => ui().reveal(k)}
-      className="min-h-11 w-full cursor-pointer rounded-lg border-2 border-dashed border-control bg-transparent px-3.5 py-2 text-left text-sm font-semibold text-accent-edge focus-ring hover:bg-sunken"
+      className="min-h-11 w-full cursor-pointer rounded-lg border-2 border-dashed border-control bg-transparent px-3.5 py-2 text-left text-sm font-semibold text-accent-edge focus-ring hover:bg-sunken md:mt-1 md:w-fit"
     >
       {label}
     </button>
