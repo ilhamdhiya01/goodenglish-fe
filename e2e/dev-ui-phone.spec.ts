@@ -11,8 +11,8 @@ const css = (l: Locator, prop: string) =>
 const height = async (l: Locator) => (await l.boundingBox())!.height;
 // The edge shadow is still drawn, with zero offset: nothing shows.
 const NO_SHADOW = /^(none|rgba?\([^)]*\) 0px 0px 0px 0px)$/;
-const LINE = "rgb(227, 232, 238)";
-const ACCENT = "rgb(47, 111, 237)";
+const LINE = "rgb(230, 227, 216)";
+const ACCENT = "rgb(181, 83, 47)";
 
 const open = async (page: Page, theme?: string) => {
   await page.goto("/dev/ui");
@@ -43,7 +43,7 @@ test("Terang: tombol, kartu dan kolom datar seperti mock", async ({ page }) => {
   expect(await css(md, "border-top-left-radius")).toBe("12px");
   const outline = page.getByRole("button", { name: "Outline" });
   expect(await css(outline, "border-top-color")).toBe(LINE);
-  expect(await css(outline, "color")).toBe("rgb(43, 52, 64)");
+  expect(await css(outline, "color")).toBe("rgb(31, 30, 29)");
   const off = page.getByRole("button", { name: "Nonaktif" }).first();
   expect(await css(off, "border-top-color")).toBe(LINE);
 

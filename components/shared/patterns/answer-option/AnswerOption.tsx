@@ -57,7 +57,7 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
           aria-hidden
           className={classNames(
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-xs font-bold text-ink-2 max-md:rounded-full max-md:text-[13px] max-md:font-extrabold flat:border flat:text-ink",
-            // Phone, Terang: the letter takes the answer's color (a test's
+            // Terang: the letter takes the answer's color (a test's
             // pick is aria-pressed).
             state === "correct" && "flat:border-ok-line flat:text-ok",
             state === "wrong" && "flat:border-bad-line flat:text-bad",

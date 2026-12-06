@@ -154,13 +154,13 @@ test.describe("logo", () => {
       ]);
       expect(
         await page.locator('meta[name="theme-color"]').getAttribute("content"),
-      ).toBe("#2f6fed");
+      ).toBe("#f3f1ea");
 
       const manifest = await (
         await request.get("/manifest.webmanifest")
       ).json();
-      expect(manifest.theme_color).toBe("#2f6fed");
-      expect(manifest.background_color).toBe("#ffffff");
+      expect(manifest.theme_color).toBe("#f3f1ea");
+      expect(manifest.background_color).toBe("#fdfcf9");
       expect(manifest.icons.map((i: { purpose: string }) => i.purpose)).toEqual(
         ["any", "any", "maskable"],
       );

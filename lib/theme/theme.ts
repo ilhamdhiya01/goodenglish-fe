@@ -23,8 +23,8 @@ export const THEME_OPTIONS: Record<
 > = {
   terang: {
     label: "Terang",
-    hint: "Putih bersih dengan aksen biru.",
-    swatch: ["#ffffff", "#2b3440", "#2f6fed"],
+    hint: "Krem hangat dengan aksen terakota.",
+    swatch: ["#fdfcf9", "#1f1e1d", "#b5532f"],
   },
   gelap: {
     label: "Gelap",
@@ -44,13 +44,13 @@ export const THEME_OPTIONS: Record<
   sistem: {
     label: "Ikuti sistem",
     hint: "Gelap atau Terang, mengikuti pengaturan perangkatmu.",
-    swatch: ["#ffffff", "#13161b", "#7da6ff"],
+    swatch: ["#fdfcf9", "#13161b", "#7da6ff"],
   },
 };
 
-// The phone's status bar, per theme (its paper or accent).
+// The phone's status bar, per theme (its paper, or Terang's frame cream).
 export const THEME_COLOR: Record<Theme, string> = {
-  terang: "#2f6fed",
+  terang: "#f3f1ea",
   gelap: "#13161b",
   retro: "#f3e9d2",
   buku: "#fffef8",

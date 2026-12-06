@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "driver.js/dist/driver.css";
 
+/* Tema Terang "hangat": isi krem terang, bingkai (bar atas, sidebar, panel
+   kanan) krem sedikit lebih gelap, satu aksen terakota. Hijau dan merah
+   hanya berarti benar dan salah. */
 /* Tema "Lompat · biru laut": putih bersih, satu aksen biru, kontrol tebal
    bertepi bawah. Hijau dan merah hanya berarti benar dan salah. */
 @theme {
@@ -13,20 +16,21 @@
   --font-label: var(--font-sans);
 
   /* Permukaan */
-  --color-paper: #ffffff; /* latar halaman */
+  --color-paper: #fdfcf9; /* latar halaman */
   --color-surface: #ffffff; /* kartu, panel, modal */
-  --color-sunken: #f5f7f9; /* kartu selesai/hafal, kolom cari, kotak "Ingat lagi" */
-  --color-chip: #eef1f4; /* chip jenis kata, kotak contoh di jawaban AI */
+  --color-chrome: #f3f1ea; /* bingkai layout desktop: bar atas, sidebar, panel kanan */
+  --color-sunken: #f0eee6; /* kartu selesai/hafal, kolom cari, kotak "Ingat lagi" */
+  --color-chip: #ebe8df; /* chip jenis kata, kotak contoh di jawaban AI */
 
   /* Teks */
-  --color-ink: #2b3440; /* 12.6:1 di putih */
-  --color-ink-2: #5d6b7a; /* 5.5:1 di putih */
-  --color-ink-3: #647282; /* 4.6:1 di sunken; jangan di bawah 12px */
+  --color-ink: #1f1e1d; /* 12.6:1 di putih */
+  --color-ink-2: #5f5e58; /* 5.5:1 di putih */
+  --color-ink-3: #6e6c65; /* 4.6:1 di sunken; jangan di bawah 12px */
 
   /* Garis */
-  --color-line: #e3e8ee; /* garis kartu dan pemisah (dekoratif) */
-  --color-control: #8592a1; /* garis input, tombol outline, pill, kotak centang (≥3:1) */
-  --color-track: #e9edf1; /* rel ProgressBar */
+  --color-line: #e6e3d8; /* garis kartu dan pemisah (dekoratif) */
+  --color-control: #8d897e; /* garis input, tombol outline, pill, kotak centang (≥3:1) */
+  --color-track: #e9e5da; /* rel ProgressBar */
   /* Bagian kosong yang tetap harus terlihat di atas kartu (kotak 0 blok,
      sisa rel akurasi). Di Gelap/Retro/Buku tulis track = warna kartu. */
   --color-empty: var(--color-track);
@@ -36,33 +40,33 @@
   --color-heat-3: var(--color-accent-edge);
 
   /* Aksen */
-  --color-accent: #2f6fed; /* isi tombol utama, progres, minggu aktif; teks putih 4.5:1 */
-  --color-accent-edge: #2356bd; /* tepi bawah tombol biru, teks biru di atas tint */
-  --color-accent-tint: #e8f0ff; /* latar item aktif */
-  --color-orb: #e8f0ff; /* dasar bola suara (PlayPulse), sama dengan mock Menyimak */
+  --color-accent: #b5532f; /* isi tombol utama, progres, minggu aktif; teks putih 4.5:1 */
+  --color-accent-edge: #9a4426; /* tepi bawah tombol biru, teks biru di atas tint */
+  --color-accent-tint: #f7e8e0; /* latar item aktif */
+  --color-orb: #f7e8e0; /* dasar bola suara (PlayPulse), sama dengan mock Menyimak */
   /* Orbit pilih tahap Menyimak (nilai persis dari mock): isi bola
      terkunci, latar panah dan bola netral, tepi bawah panah dan garis
      putus-putus, tepi gelap bola depan, angka di atas bola berwarna. */
-  --color-orbit-well: #f5f7f9;
+  --color-orbit-well: #f0eee6;
   --color-orbit-raise: #ffffff;
-  --color-orbit-edge: #c9d2dc;
-  --color-orbit-accent-edge: #2356bd;
+  --color-orbit-edge: #d6d2c6;
+  --color-orbit-accent-edge: #9a4426;
   --color-orbit-on: #ffffff;
-  --color-accent-line: #b9cdf7; /* garis item aktif */
-  --color-accent-mark: #d3e1ff; /* garis bawah tebal pada kata target */
-  --color-accent-wash: #f5f8ff; /* isi kartu yang sedang giliran (Card ink) */
+  --color-accent-line: #e6bba8; /* garis item aktif */
+  --color-accent-mark: #f0d3c5; /* garis bawah tebal pada kata target */
+  --color-accent-wash: #fbf4ef; /* isi kartu yang sedang giliran (Card ink) */
   --color-on-accent: #ffffff; /* teks di atas accent dan bad */
-  --color-accent-on-dark: #7da6ff; /* "English" pada logo di latar gelap/biru */
+  --color-accent-on-dark: #f0a585; /* "English" pada logo di latar gelap/biru */
 
   /* Semantik */
-  --color-ok: #147a3b; /* teks/ikon benar; 4.8:1 di ok-bg */
-  --color-ok-bg: #e2f5ea;
-  --color-ok-line: #7fcb9c;
-  --color-bad: #bd342a; /* teks/ikon salah, isi tombol Lupa/hapus; putih 5.7:1 */
-  --color-bad-edge: #962a22;
-  --color-bad-bg: #fdebe8;
+  --color-ok: #2f6b49; /* teks/ikon benar; 4.8:1 di ok-bg */
+  --color-ok-bg: #e3f0e6;
+  --color-ok-line: #93c4a6;
+  --color-bad: #b3382c; /* teks/ikon salah, isi tombol Lupa/hapus; putih 5.7:1 */
+  --color-bad-edge: #8f2c23;
+  --color-bad-bg: #fbe9e5;
   --color-bad-line: #eba59c;
-  --color-warn: #9a5a00; /* teks "Hampir" (nyaris benar); 5.5:1 di putih, 5.1:1 di sunken */
+  --color-warn: #8a5300; /* teks "Hampir" (nyaris benar); 5.5:1 di putih, 5.1:1 di sunken */
 
   /* Peran komponen (tema Gelap/Retro mengubahnya; di Terang = nilai di atas) */
   --color-link: var(--color-accent-edge); /* tautan dan TextButton */
@@ -146,13 +150,23 @@
     --bar-h: 76px;
   }
 }
-/* HP dengan tema Terang (tanpa data-theme): datar seperti mock HP, garis
-   1px tanpa tepi bawah tebal. Gelap, Retro dan Buku tulis tetap tebal. */
-@media (width < 43.75rem) {
+/* Tema Terang (tanpa data-theme): datar, garis 1px tanpa tepi bawah tebal,
+   di HP maupun desktop. Gelap, Retro dan Buku tulis tetap tebal. */
+:root:not([data-theme]) {
+  --edge-offset: 0 0 0;
+  --edge-card-offset: 0 0 0;
+  --card-border: 1px;
+}
+/* Terang di desktop/tablet (layout tiga kolom): sudut kecil dan huruf Plus
+   Jakarta Sans. HP tetap Nunito dan sudut lama. */
+@media (min-width: 43.75rem) {
   :root:not([data-theme]) {
-    --edge-offset: 0 0 0;
-    --edge-card-offset: 0 0 0;
-    --card-border: 1px;
+    --font-sans:
+      var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    --radius-sm: 5px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 10px;
   }
 }
 /* HP: tinggi menu bawah (--nav-h) dan jarak bawah ActionBar. Layar fokus
@@ -171,14 +185,12 @@
     display: none;
   }
 }
-/* flat: = HP dengan tema Terang (blok di atas), untuk komponen dasar. :where()
-   menjaga bobotnya setara satu kelas, jadi hover:/focus:/disabled: tetap
-   menang, sama seperti max-md:. */
+/* flat: = tema Terang (blok di atas) di semua lebar, untuk komponen dasar:
+   garis 1px dan tombol rata. :where() menjaga bobotnya setara satu kelas,
+   jadi hover:/focus:/disabled: tetap menang. */
 @custom-variant flat {
-  @media (width < 43.75rem) {
-    &:where(:root:not([data-theme]) *) {
-      @slot;
-    }
+  &:where(:root:not([data-theme]) *) {
+    @slot;
   }
 }
 
@@ -191,6 +203,7 @@
   color-scheme: dark;
   --color-paper: #13161b;
   --color-surface: #1e232b;
+  --color-chrome: #1e232b;
   --color-sunken: #262c35;
   --color-chip: #262c35;
   --color-ink: #e7eaf0;
@@ -284,6 +297,7 @@
 :root[data-theme="buku"] {
   --color-paper: #fffef8;
   --color-surface: #fffef8;
+  --color-chrome: #fffef8;
   --color-sunken: #f1ebda;
   --color-chip: #f1ebda;
   --color-ink: #26303c;
@@ -381,6 +395,7 @@
   --logo-scale: 0.73;
   --color-paper: #f3e9d2;
   --color-surface: #fbf5e6;
+  --color-chrome: #fbf5e6;
   --color-sunken: #eaddbf;
   --color-chip: #eaddbf;
   --color-ink: #2b1d14;

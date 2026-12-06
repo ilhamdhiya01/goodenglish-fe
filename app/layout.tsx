@@ -7,6 +7,7 @@ import {
   IBM_Plex_Mono,
   Nunito,
   Patrick_Hand,
+  Plus_Jakarta_Sans,
   Shrikhand,
   Space_Mono,
 } from "next/font/google";
@@ -30,11 +31,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Colors the installed app's title bar / Android status bar (--color-accent).
+// Colors the installed app's title bar / Android status bar (Terang's frame
+// cream, --color-chrome; lib/theme/theme.ts updates it per theme).
 // viewportFit "cover" lets env(safe-area-inset-*) report the iPhone notch and
 // home bar, which the fixed bottom controls pad around.
 export const viewport: Viewport = {
-  themeColor: "#2f6fed",
+  themeColor: "#f3f1ea",
   viewportFit: "cover",
 };
 
@@ -45,6 +47,15 @@ const nunito = Nunito({
   subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
   variable: "--font-nunito",
+  display: "swap",
+});
+
+// Terang on desktop/tablet (--font-sans in globals.css at ≥700px); phones
+// keep Nunito.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -105,7 +116,7 @@ const RootLayout = ({
   <html
     lang="id"
     translate="no"
-    className={`notranslate ${nunito.variable} ${plexMono.variable} ${shrikhand.variable} ${spaceMono.variable} ${dmSans.variable} ${caveat.variable} ${patrickHand.variable}`}
+    className={`notranslate ${nunito.variable} ${jakarta.variable} ${plexMono.variable} ${shrikhand.variable} ${spaceMono.variable} ${dmSans.variable} ${caveat.variable} ${patrickHand.variable}`}
     // THEME_SCRIPT sets data-theme before React hydrates.
     suppressHydrationWarning
   >

@@ -3,7 +3,7 @@ import React, { forwardRef } from "react";
 import { tv } from "tailwind-variants";
 
 // Chunky button: 2px line with a thicker bottom edge that flattens when
-// pressed; flat (1px, no edge) on phones in Terang. dark / green / accent
+// pressed; flat (1px, no edge) in Terang. dark / green / accent
 // are all the primary (blue) button — use at most one per screen.
 const PRIMARY =
   "border-accent-edge bg-accent text-on-accent [--edge:var(--color-accent-edge)] hover:bg-accent-edge flat:border-accent";
