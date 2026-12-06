@@ -88,16 +88,16 @@ const LevelBody = ({ s, locked }: { s: LevelStat; locked?: boolean }) => (
 );
 
 interface LevelPickerProps {
-  /** sidebar: bottom of the sidebar, opens upward · bar: top row (tablet)
-   * · phone: top bar, opens a sheet. */
-  variant?: "sidebar" | "bar" | "phone";
+  /** bar: the desktop/tablet frame bar, opens a menu · phone: top bar,
+   * opens a sheet. */
+  variant?: "bar" | "phone";
   className?: string;
 }
 
 // Pemilih level: one button ("Pemula · Minggu 3 ▾") that opens the four
 // levels with their description and known / total, as before.
 const LevelPicker = React.memo(
-  ({ variant = "sidebar", className }: LevelPickerProps) => {
+  ({ variant = "bar", className }: LevelPickerProps) => {
     const level = useLevelStore((s) => s.level);
     const week = useLevelStore((s) => s.week);
     const stats = useLevelStats();
@@ -105,36 +105,22 @@ const LevelPicker = React.memo(
     const open = useUnlockedLevels();
     const [sheet, setSheet] = useState(false);
 
-    const label =
-      variant === "phone"
-        ? `${levelName(level)} · M${week}`
-        : `${levelName(level)} · Minggu ${week}`;
+    const label = `${levelName(level)} · M${week}`;
     const triggerCls = classNames(
       "inline-flex max-w-full min-w-0 press cursor-pointer items-center justify-between border-2 border-control bg-surface text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
       // Phone: as small as the search and Tanya AI buttons beside it, with
       // a 44px touch area; in Terang just the words, like the icons.
       variant === "phone"
         ? "hit-44 min-h-9 gap-1.5 rounded-md px-3 max-md:text-[15px] max-md:font-bold flat:border-0 flat:bg-transparent flat:px-0"
-        : "min-h-11 gap-2 rounded-lg px-3.5",
-      variant === "sidebar" && "w-full",
+        : // The frame bar: just the words, like the icons beside it.
+          "min-h-9 gap-1.5 rounded-md border-transparent! bg-transparent! px-2.5 text-[13px] text-ink-2 shadow-none! hover:bg-sunken! hover:text-ink",
     );
     const body = (
       <>
-        {variant === "sidebar" ? (
-          // Two lines: long level names don't fit the 250px sidebar.
-          <span className="flex min-w-0 flex-col py-1.5 text-left leading-5">
-            <span>{levelName(level)}</span>
-            <span className="text-[13px] font-semibold text-ink-2">
-              Minggu {week}
-              <span className="sr-only">, pilih level</span>
-            </span>
-          </span>
-        ) : (
-          <span className="truncate">
-            {label}
-            <span className="sr-only">, pilih level</span>
-          </span>
-        )}
+        <span className="truncate">
+          {label}
+          <span className="sr-only">, pilih level</span>
+        </span>
         <LuChevronDown
           aria-hidden
           size={16}
@@ -190,9 +176,9 @@ const LevelPicker = React.memo(
     return (
       <Menu
         label="Pilih level"
-        side={variant === "sidebar" ? "top" : "bottom"}
-        align={variant === "sidebar" ? "start" : "end"}
-        className={classNames(variant === "sidebar" && "w-full", className)}
+        side="bottom"
+        align="end"
+        className={className}
         button={(p) => (
           <button
             type="button"

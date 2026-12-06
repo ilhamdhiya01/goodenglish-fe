@@ -18,6 +18,7 @@ import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import TextButton from "@/components/ui/text-button";
 import { NAMA_HARI, RENCANA } from "@/const/rencana.config";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
 import type { StatusLangkah } from "@/lib/rencana/evaluasi";
 import { laporAktivitas } from "@/lib/rencana/lapor";
@@ -32,13 +33,6 @@ import CheckpointCard from "../CheckpointCard";
 import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanToday from "../PlanToday";
-
-// A read-only count shaped like a Pill ("Hari ini 2/4", "Streak 5 hari").
-const Stat = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full border-2 border-line bg-surface px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink-2">
-    {children}
-  </span>
-);
 
 // Number bubble of a step: ✓ when done, filled blue when it's its turn.
 const StepNo = ({
@@ -76,7 +70,8 @@ const goTo = (l: StatusLangkah, push: (href: string) => void) => {
 
 // Rencana: today's steps (from the activity log, never from opening a
 // page), the duration, streak, the weekly checkpoint (Saturday–Monday) and
-// the end-of-level exam as a recommendation. Phones get their own top part
+// the end-of-level exam as a recommendation (the last two in the right
+// panel on wider screens). Phones get their own top part
 // (PlanToday, with the controls in AturSheet); the rest is shared.
 const PlanPage = React.memo(() => {
   const router = useRouter();
@@ -92,6 +87,7 @@ const PlanPage = React.memo(() => {
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
   const [atur, setAtur] = useState(false);
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   const restart = () =>
     void confirmDialog({
@@ -144,16 +140,9 @@ const PlanPage = React.memo(() => {
             <span className="text-sm font-semibold text-ink-2">{row[2]}</span>
           )}
         </div>
+        {/* Today's count and the streak are at the foot of the right
+            panel. */}
         <div className="flex items-center gap-2">
-          <Stat>
-            Hari ini{" "}
-            <b className="text-ink tabular-nums">
-              {hari.selesai}/{hari.jumlah}
-            </b>
-          </Stat>
-          <Stat>
-            Streak <b className="text-ink tabular-nums">{streak}</b> hari
-          </Stat>
           <Menu
             label="Menu rencana"
             button={(p) => (
@@ -301,17 +290,20 @@ const PlanPage = React.memo(() => {
           )}
         </div>
 
-        <div className="flex flex-col gap-4">
-          {checkpoint.tampil && (
-            <CheckpointCard
-              cp={checkpoint}
-              minggu={minggu.minggu}
-              adaBerikutnya={minggu.minggu < plan.length}
-              onPindah={() => setWeek(minggu.minggu + 1)}
-            />
-          )}
-          <Tests.ExamCard section />
-        </div>
+        {/* Wider screens: in the right panel (RightPanel › Hari ini). */}
+        {phone && (
+          <div className="flex flex-col gap-4">
+            {checkpoint.tampil && (
+              <CheckpointCard
+                cp={checkpoint}
+                minggu={minggu.minggu}
+                adaBerikutnya={minggu.minggu < plan.length}
+                onPindah={() => setWeek(minggu.minggu + 1)}
+              />
+            )}
+            <Tests.ExamCard section />
+          </div>
+        )}
       </div>
     </section>
   );

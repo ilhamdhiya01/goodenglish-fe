@@ -77,9 +77,10 @@ test("kalimatku tersimpan ke progres", async ({ page, api }) => {
 
 test("daftar minggu: pilih minggu 2", async ({ page }) => {
   await openApp(page, "/vocab");
-  if (isPhone(page)) {
-    await page.getByRole("button", { name: "Minggu", exact: true }).click();
-  }
+  // Phones, and the page between the sidebar and the right panel: the
+  // list is behind "Minggu".
+  const open = page.getByRole("button", { name: "Minggu", exact: true });
+  if (await open.isVisible()) await open.click();
   const weeks = page.getByRole("navigation", { name: "Daftar minggu" });
   await weeks.getByRole("button", { name: /^2 · / }).click();
   await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText(

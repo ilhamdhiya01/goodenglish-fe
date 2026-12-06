@@ -85,34 +85,46 @@ test("pemilih level membuka keempat level dan mengganti level", async ({
   ).toBeVisible();
 });
 
-test("baris Hari ini: tidak di Rencana, bisa disembunyikan untuk hari ini", async ({
+test("Hari ini: chip di HP; di layar lebar angka di panel kanan menuju langkah berikutnya", async ({
   page,
 }) => {
-  await openApp(page, "/plan");
-  const hide = page.getByRole("button", { name: "Sembunyikan untuk hari ini" });
-  await expect(hide).toHaveCount(0);
-  // The full day is on the page itself.
-  await expect(
-    page.getByRole("list", { name: "Langkah hari ini" }),
-  ).toBeVisible();
-
-  await page.goto("/vocab");
-  // Phone: a small chip in the top bar, to Rencana; it has no hide button.
+  await openApp(page, "/vocab");
   if (isPhone(page.viewportSize()!.width)) {
     await expect(
       page.getByRole("link", { name: /^Hari ini \d+\/\d+\s*, buka Rencana$/ }),
     ).toBeVisible();
     return;
   }
-  const line = page.getByText(/^Hari ini \d+\/\d+$/);
-  await expect(line).toBeVisible();
-  await page
-    .getByRole("button", { name: "Sembunyikan untuk hari ini" })
+  const panel = page.getByRole("complementary", { name: "Panel samping" });
+  await panel
+    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah$/ })
     .click();
-  await expect(line).toHaveCount(0);
+  // The day's first step is Ulang.
+  await expect(page).toHaveURL(/\/review/);
+});
+
+test("panel kanan: Hari ini berisi checkpoint dan ujian; bisa disembunyikan dan diingat", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const panel = page.getByRole("complementary", { name: "Panel samping" });
+  await expect(panel.getByRole("tab", { name: "Hari ini" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(panel.getByText(/^Checkpoint minggu \d+$/)).toBeVisible();
+  // Only the requirements of the menus this token has.
+  for (const name of [/^Kosakata/, /^Grammar/])
+    await expect(panel.getByRole("link", { name })).toBeVisible();
+  await expect(panel.getByText(/^Ujian akhir level · /)).toBeVisible();
+  await page.getByRole("button", { name: "Sembunyikan panel kanan" }).click();
+  await expect(panel).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
-  await expect(hide).toHaveCount(0);
+  await expect(panel).toHaveCount(0);
+  await page.getByRole("button", { name: "Tampilkan panel kanan" }).click();
+  await expect(panel).toBeVisible();
 });
 
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {

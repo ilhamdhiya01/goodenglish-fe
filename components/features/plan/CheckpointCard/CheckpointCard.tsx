@@ -30,10 +30,6 @@ const CheckpointCard = ({
   adaBerikutnya: boolean;
   onPindah: () => void;
 }) => {
-  const [teks, setTeks] = useState("");
-  const kata = hitungKata(teks);
-  const pas = kata >= RENCANA.ringkasanMin && kata <= RENCANA.ringkasanMax;
-
   return (
     <Card tone={cp.lulus ? "done" : "line"} section className="gap-3">
       <SectionLabel tone={cp.lulus ? "ok" : "green"}>
@@ -84,6 +80,34 @@ const CheckpointCard = ({
         ))}
       </ul>
 
+      <CheckpointTail
+        cp={cp}
+        adaBerikutnya={adaBerikutnya}
+        onPindah={onPindah}
+      />
+    </Card>
+  );
+};
+
+/** The Saturday–Monday part under the four requirements: the summary of
+ * the real task when it is due, then passed (with "Pindah ke minggu
+ * berikutnya") or what is missing. Shared by the phone's CheckpointCard
+ * and the desktop right panel. */
+export const CheckpointTail = ({
+  cp,
+  adaBerikutnya,
+  onPindah,
+}: {
+  cp: HasilCheckpoint;
+  adaBerikutnya: boolean;
+  onPindah: () => void;
+}) => {
+  const [teks, setTeks] = useState("");
+  const kata = hitungKata(teks);
+  const pas = kata >= RENCANA.ringkasanMin && kata <= RENCANA.ringkasanMax;
+
+  return (
+    <>
       {cp.perluRingkasan && (
         <div className="flex flex-col gap-2 border-t-2 border-line pt-3">
           <label
@@ -143,7 +167,7 @@ const CheckpointCard = ({
           lanjut.
         </span>
       )}
-    </Card>
+    </>
   );
 };
 

@@ -71,7 +71,7 @@
   /* Peran komponen (tema Gelap/Retro mengubahnya; di Terang = nilai di atas) */
   --color-link: var(--color-accent-edge); /* tautan dan TextButton */
   --color-link-line: var(--color-accent-line); /* garis bawah tautan */
-  --color-nav-active: var(--color-sunken); /* menu aktif di sidebar */
+  --color-nav-active: #e8e5da; /* menu aktif di sidebar (di atas warna bingkai) */
   --color-nav-active-line: var(--color-line);
   --color-nav-icon: var(--color-accent); /* ikon menu aktif */
   --color-active: var(--color-accent-tint); /* baris daftar aktif (ListItem) */
@@ -120,7 +120,7 @@
   --breakpoint-lg: 68.75rem;
 }
 
-/* Tinggi bar atas yang menempel (--bar-h): 56px di HP, 76px mulai 700px.
+/* Tinggi bar atas yang menempel (--bar-h): 56px, di HP ditambah ruang notch.
    Di Retro strip cetak (--stripe-h) menempel di atasnya. Bagian sticky di
    halaman (toolbar, daftar isi) memakai --shell-top, jumlah keduanya,
    supaya tidak tertutup. Ditaruh di :root agar ikut terbaca di portal dan
@@ -147,7 +147,7 @@
 }
 @media (min-width: 43.75rem) {
   :root {
-    --bar-h: 76px;
+    --bar-h: 56px;
   }
 }
 /* Tema Terang (tanpa data-theme): datar, garis 1px tanpa tepi bawah tebal,

@@ -85,7 +85,9 @@ test.describe("hari kerja", () => {
     await at(page, MONDAY);
     const phone = isPhone(page);
     await expect(
-      page.getByText(phone ? "0 dari 6 langkah · 25 menit" : "Hari ini 0/6"),
+      phone
+        ? page.getByText("0 dari 6 langkah · 25 menit")
+        : page.getByRole("link", { name: /^Hari ini\s*0\/6 langkah$/ }),
     ).toBeVisible();
     await expect(langkah(page)).toHaveCount(6);
     await expect(page.getByText("Selesai", { exact: true })).toHaveCount(0);
@@ -253,7 +255,7 @@ test.describe("checkpoint", () => {
     }) => {
       await at(page, SATURDAY);
       await expect(langkah(page)).toHaveCount(1);
-      await expect(page.getByText(/Checkpoint minggu ini/)).toBeVisible();
+      await expect(page.getByText(/^Checkpoint minggu/)).toBeVisible();
       await expect(
         page.getByText(
           "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",

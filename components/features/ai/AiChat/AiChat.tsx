@@ -411,7 +411,7 @@ const AiChat = React.memo(() => {
           height as the page's top bar (--bar-h), so both bottom lines meet
           in one straight line. */}
       <div aria-hidden className="retro-stripe" />
-      <header className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)] max-md:gap-1 max-md:pr-2 flat:border-b">
+      <div className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)] max-md:gap-1 max-md:pr-2 flat:border-b">
         {/* Phone (mock HP): back sits before the title. */}
         {view === "history" && (
           <IconButton
@@ -493,7 +493,7 @@ const AiChat = React.memo(() => {
         >
           <LuX aria-hidden size={18} />
         </IconButton>
-      </header>
+      </div>
 
       <div
         ref={listRef}

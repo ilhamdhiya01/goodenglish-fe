@@ -101,8 +101,15 @@ const Table = ({ b }: { b: TableBlock }) => {
   // right versions.
   const isRight = (c: number) =>
     b.wrong != null && c !== b.wrong && !!b.en?.includes(c);
+  // May scroll sideways in a narrow column: focusable, so the arrow keys
+  // can scroll it too.
   return (
-    <div className="overflow-x-auto rounded-lg border-2 border-line">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={`Tabel: ${b.head.join(", ")}`}
+      className="overflow-x-auto rounded-lg border-2 border-line focus-ring"
+    >
       <table className="w-full min-w-[560px] border-collapse text-left text-[14px] leading-5">
         <thead>
           <tr>
