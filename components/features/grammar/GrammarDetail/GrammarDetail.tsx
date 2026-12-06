@@ -171,8 +171,10 @@ const Fold = ({
   </Card>
 );
 
+// "Lompat ke": an underlined row like the layout's tabs (they jump down the
+// page, so none is marked).
 const JUMP =
-  "rounded-full border-2 border-line bg-surface px-3 py-1 text-[14px] font-semibold text-accent-edge focus-ring hover:bg-sunken";
+  "-mb-px border-b-2 border-transparent py-2 text-[13.5px] font-semibold whitespace-nowrap text-ink-2 no-underline focus-ring hover:border-line hover:text-ink";
 
 interface Props {
   d: Detail;
@@ -232,7 +234,7 @@ const GrammarDetail = React.memo(
           />
           <nav
             aria-label="Lompat ke"
-            className="flex flex-wrap gap-2 max-md:hidden"
+            className="flex gap-5 overflow-x-auto border-b border-line max-md:hidden"
           >
             <a href="#penjelasan" className={JUMP}>
               Penjelasan

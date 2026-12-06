@@ -104,7 +104,7 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
             title={<PageHeading>{current?.label}</PageHeading>}
           />
         </div>
-        <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+        <div className="grid items-start gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-7">
           {/* Tablet: one select; wider screens: the list of sections. */}
           <FieldLabel label="Bagian" className="max-md:hidden lg:hidden">
             <Select
@@ -131,11 +131,11 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
           <nav
             ref={navRef}
             aria-label="Bagian panduan grammar"
-            className="sticky top-[calc(var(--shell-top)+24px)] hidden max-h-[calc(100dvh-var(--shell-top)-48px)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 border-line bg-surface p-2 lg:flex"
+            className="sticky top-[calc(var(--shell-top)+24px)] hidden max-h-[calc(100dvh-var(--shell-top)-48px)] flex-col gap-0.5 overflow-y-auto overscroll-contain lg:flex"
           >
             {GRAMMAR_GROUPS.map((g) => (
               <React.Fragment key={g}>
-                <span className="px-3 pt-3 pb-1 text-[13px] font-semibold text-ink-3 first:pt-1">
+                <span className="px-3 pt-3 pb-1 text-[11px] font-bold text-ink-3 first:pt-0">
                   {g}
                 </span>
                 {GRAMMAR_SUBS.filter((x) => x.group === g).map(
