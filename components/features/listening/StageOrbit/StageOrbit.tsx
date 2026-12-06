@@ -178,11 +178,10 @@ const StageOrbit = ({
         >
           <OrbitArrow
             label="Tahap sebelumnya"
+            dir="prev"
             phone={phone}
             onClick={() => onPick(wrap(current - 1))}
-          >
-            ‹
-          </OrbitArrow>
+          />
           <div
             aria-live="polite"
             className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center"
@@ -226,11 +225,10 @@ const StageOrbit = ({
           </div>
           <OrbitArrow
             label="Tahap berikutnya"
+            dir="next"
             phone={phone}
             onClick={() => onPick(wrap(current + 1))}
-          >
-            ›
-          </OrbitArrow>
+          />
         </div>
 
         {!phone && (

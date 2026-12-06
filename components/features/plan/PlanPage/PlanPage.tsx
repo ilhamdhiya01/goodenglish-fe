@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { LuEllipsis } from "react-icons/lu";
+import { LuChevronRight, LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import { Tests } from "@/components/features/tests";
@@ -164,7 +164,14 @@ const PlanPage = React.memo(() => {
                         : goTo(next, router.push)
                     }
                   >
-                    Lanjut: {next.judul} →
+                    {/* "Mulai" until a step is done, then "Lanjut". */}
+                    {hari.selesai === 0 ? "Mulai" : "Lanjut"}: {next.judul}
+                    <LuChevronRight
+                      aria-hidden
+                      size={18}
+                      strokeWidth={2.5}
+                      className="-mr-1"
+                    />
                   </Button>
                 )}
                 <Menu

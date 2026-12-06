@@ -134,11 +134,10 @@ const PlanOrbit = ({
       <div className="mx-auto flex w-full max-w-[600px] items-center gap-3.5">
         <OrbitArrow
           label="Langkah sebelumnya"
+          dir="prev"
           phone={false}
           onClick={() => setCur((cur - 1 + n) % n)}
-        >
-          ‹
-        </OrbitArrow>
+        />
         <div
           aria-live="polite"
           className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center"
@@ -169,11 +168,10 @@ const PlanOrbit = ({
         </div>
         <OrbitArrow
           label="Langkah berikutnya"
+          dir="next"
           phone={false}
           onClick={() => setCur((cur + 1) % n)}
-        >
-          ›
-        </OrbitArrow>
+        />
       </div>
 
       {pakai && l.aksi === "pakai_kalimat" ? (

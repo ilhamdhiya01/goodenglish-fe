@@ -108,7 +108,8 @@ test.describe("hari kerja", () => {
     await expect(page.getByText("Selesai", { exact: true })).toHaveCount(0);
     await expect(
       page.getByRole("button", {
-        name: phone ? "Mulai Ulang" : "Lanjut: Ulang →",
+        // Wider: "Mulai" while nothing is done yet, then "Lanjut".
+        name: phone ? "Mulai Ulang" : "Mulai: Ulang",
       }),
     ).toBeVisible();
 

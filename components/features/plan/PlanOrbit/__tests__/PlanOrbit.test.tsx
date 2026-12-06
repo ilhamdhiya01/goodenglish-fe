@@ -99,4 +99,13 @@ describe("PlanOrbit", () => {
     expect(screen.getByText("Formulir kalimat")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Buka" })).toBeNull();
   });
+
+  it("the ‹ › buttons are chevron icons, named by their label", () => {
+    render(<Orbit />);
+    for (const name of ["Langkah sebelumnya", "Langkah berikutnya"]) {
+      const b = screen.getByRole("button", { name });
+      expect(b.querySelector("svg")).not.toBeNull();
+      expect(b.textContent).toBe("");
+    }
+  });
 });
