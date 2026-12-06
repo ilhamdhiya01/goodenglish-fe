@@ -1,4 +1,4 @@
-import { openApp } from "./support/app";
+import { openAiPanel, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { DUE_KEYS, progressWithDue } from "./support/mock-api";
 
@@ -58,8 +58,7 @@ test.describe("ulang: pintasan keyboard", () => {
 
   test("pintasan diam saat panel Tanya AI terbuka", async ({ page, api }) => {
     await openApp(page, "/review");
-    await page.getByRole("button", { name: "Tanya AI" }).click();
-    await expect(page.getByRole("dialog", { name: "Tanya AI" })).toBeVisible();
+    await expect(await openAiPanel(page)).toBeVisible();
     await page.locator("body").press("Space");
     await page.locator("body").press("3");
     await page.waitForTimeout(1000);

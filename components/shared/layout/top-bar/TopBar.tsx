@@ -39,7 +39,7 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
           <IconButton aria-label="Cari kata" onClick={() => setSearch(true)}>
             <LuSearch aria-hidden size={22} />
           </IconButton>
-          {hasAi && <AskAiButton compact />}
+          {hasAi && <AskAiButton />}
           {fitsBottom && (
             <IconButton
               data-guide="menu-akun"

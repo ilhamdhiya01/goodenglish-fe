@@ -261,13 +261,30 @@ export const pickVocabType = async (page: Page, label: string) => {
 export const quizOptions = (page: Page): Locator =>
   page.getByTestId("quiz-option");
 
+/** Tanya AI: full screen on phones (a dialog), a tab of the right panel
+ * on wider screens (a region). */
+export const aiPanel = (page: Page): Locator =>
+  page
+    .getByRole("dialog", { name: "Tanya AI" })
+    .or(page.getByRole("region", { name: "Tanya AI" }));
+
 export const openAiPanel = async (page: Page) => {
-  // The top bar's button; word cards carry a "Tanya AI" link too.
-  await page
-    .getByRole("button", { name: "Tanya AI", exact: true })
-    .first()
-    .click();
-  return page.getByRole("dialog", { name: "Tanya AI" });
+  // Phone: the top bar's button. Wider: the right panel's tab (word cards
+  // carry a "Tanya AI" link too).
+  if (page.viewportSize()!.width < 700)
+    await page
+      .getByRole("button", { name: "Tanya AI", exact: true })
+      .first()
+      .click();
+  else await page.getByRole("tab", { name: "Tanya AI" }).click();
+  return aiPanel(page);
+};
+
+/** Leaves Tanya AI: Escape closes the phone's dialog; wider, back to the
+ * right panel's "Hari ini" tab. */
+export const closeAiPanel = async (page: Page) => {
+  if (page.viewportSize()!.width < 700) await page.keyboard.press("Escape");
+  else await page.getByRole("tab", { name: "Hari ini" }).click();
 };
 
 export const navLink = (page: Page, name: string | RegExp): Locator =>

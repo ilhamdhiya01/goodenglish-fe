@@ -174,6 +174,12 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     start(progress);
   }, [session, progress, ready, legacy, start]);
 
+  // ≥700px Tanya AI lives in the right panel: whatever opens it (a word
+  // card's "Tanya AI") shows its tab.
+  useEffect(() => {
+    if (aiOpen && !phone) useShellStore.getState().showTab("ai");
+  }, [aiOpen, phone]);
+
   // Routes this token may not open bounce to its first allowed menu; the
   // admin dashboard lives outside this shell.
   useEffect(() => {
@@ -288,9 +294,10 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   // before the redirect effect above runs.
   const menuAllowed = !!session?.menus.includes(menuOfPath(pathname));
   const hasAi = !!session?.menus.includes("ai");
-  // The right panel's "Hari ini" reads Rencana; without it there is
-  // nothing to show yet (Tanya AI joins the panel later).
-  const hasPanel = !!session?.menus.includes("plan");
+  // The right panel: "Hari ini" reads Rencana, plus Tanya AI. A token with
+  // neither has no panel (and no toggle for it).
+  const hasPlan = !!session?.menus.includes("plan");
+  const hasPanel = hasPlan || hasAi;
   const column = hasPanel && wide && rightOpen;
 
   if (!ready || !menuAllowed) {
@@ -306,20 +313,14 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     // globals.css. ≥700px: the frame's bar across the top, then sidebar (or
     // icon rail) | page. The page scrolls the document; the side columns
     // stick under the bar.
-    <div
-      className={classNames(
-        "min-h-dvh",
-        // ≥1100px the open Tanya AI panel sits beside the page: make room.
-        aiOpen && hasAi && "lg:pr-[400px]",
-      )}
-    >
+    <div className="min-h-dvh">
       <TtsBootstrap />
       <RencanaWriter />
       <ActivityTracker />
       <GuideHost />
       {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
       <div aria-hidden className="retro-stripe" />
-      <DesktopBar actions={actions} hasAi={hasAi} hasPanel={hasPanel} />
+      <DesktopBar actions={actions} hasPanel={hasPanel} />
       <div
         className={classNames(
           "md:grid",
@@ -352,18 +353,29 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
             {children}
           </main>
         </div>
-        {column && <RightPanel className="sticky top-(--shell-top) z-20" />}
+        {column && (
+          <RightPanel
+            hasPlan={hasPlan}
+            hasAi={hasAi}
+            className="sticky top-(--shell-top) z-20"
+          />
+        )}
       </div>
       {/* 700–1099px: the panel floats over the page until closed. */}
       {hasPanel && !wide && !phone && overlayOpen && (
-        <RightPanel className="fixed top-(--shell-top) right-0 bottom-0 z-40 h-auto! w-[300px] shadow-overlay" />
+        <RightPanel
+          hasPlan={hasPlan}
+          hasAi={hasAi}
+          className="fixed top-(--shell-top) right-0 bottom-0 z-40 h-auto! w-[300px] shadow-overlay"
+        />
       )}
       <BottomNav actions={actions} className="md:hidden" />
       <ScrollTopButton />
       {extras}
       <Tests.TestHost />
       <IosInstallSheet />
-      {hasAi && <AiChat />}
+      {/* Phones: Tanya AI as a full-screen dialog (wider: the panel's tab). */}
+      {hasAi && phone && <AiChat />}
     </div>
   );
 });

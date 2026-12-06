@@ -1,5 +1,6 @@
 import {
   clickAccountAction,
+  openAiPanel,
   openApp,
   openMore,
   openSettings,
@@ -138,17 +139,21 @@ test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 });
 
-test("Tanya AI: tombol di bar atas membuka panel, Esc menutupnya", async ({
+test("Tanya AI: tombol di bar atas HP / tab di panel kanan", async ({
   page,
 }) => {
   await openApp(page, "/plan");
-  await page.getByRole("button", { name: "Tanya AI" }).click();
-  const panel = page.getByRole("dialog", { name: "Tanya AI" });
+  const panel = await openAiPanel(page);
   await expect(panel).toBeVisible();
-  // The panel still overlays the top bar until stage 9 makes it push the
-  // page aside; then the same button will close it too.
-  await page.keyboard.press("Escape");
-  await expect(panel).toHaveCount(0);
+  // Phone: a full-screen dialog that Escape closes. Wider: a tab of the
+  // right panel, with no top-bar button of its own.
+  if (isPhone(page.viewportSize()!.width)) {
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  } else
+    await expect(
+      page.getByRole("banner").getByRole("button", { name: "Tanya AI" }),
+    ).toHaveCount(0);
 });
 
 test("HP: Pengaturan berisi Tema dan Suara sebagai layar sendiri", async ({
@@ -185,6 +190,7 @@ test.describe("token terbatas", () => {
     await expect(page.getByRole("button", { name: "Lainnya" })).toHaveCount(0);
     await clickAccountAction(page, "Impor progres");
     await expect(page.getByRole("button", { name: "Tanya AI" })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Tanya AI" })).toHaveCount(0);
     // Phone: no Lainnya, so Tes penempatan is in Pengaturan.
     if (isPhone(page.viewportSize()!.width))
       await expect(

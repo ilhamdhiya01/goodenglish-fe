@@ -2,6 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import {
+  aiPanel,
+  closeAiPanel,
   errorsPart,
   mistakeFilters,
   openAiPanel,
@@ -162,7 +164,7 @@ test.describe("Ulang: Tanya AI soal ini", () => {
     await box.press("Enter");
     await ask.click();
 
-    const panel = page.getByRole("dialog", { name: "Tanya AI" });
+    const panel = aiPanel(page);
     await expect(panel.getByText("Kalimat: She goes to school.")).toBeVisible();
     await panel
       .getByRole("button", { name: "Apa yang salah di kartu ini?" })
@@ -304,7 +306,7 @@ test.describe("Punyaku", () => {
       await expect(panel.getByText(/Hampir benar/)).toBeVisible();
       // The hidden check never shows in the chat.
       await expect(panel.getByText(/is_correct|<<<CEK/)).toHaveCount(0);
-      await page.keyboard.press("Escape");
+      await closeAiPanel(page);
       await expect(page.getByText(/^1 kesalahan( · \w+)?$/)).toBeVisible();
       expect(doc(api)).toBeUndefined();
 

@@ -41,10 +41,6 @@ import type { AiMessage } from "@/lib/types/ai.types";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { confirmDialog, useConfirmStore } from "@/stores/useConfirmStore";
 
-// Wide screens: the panel sits beside the page and pushes it aside (see
-// AppShell); narrower ones get a drawer / full screen over the page.
-export const AI_PUSH_QUERY = "(min-width: 68.75rem)";
-
 interface BubbleProps {
   m: AiMessage;
   busy: boolean;
@@ -226,8 +222,12 @@ const lastTopicBefore = (messages: AiMessage[], i: number) => {
   return undefined;
 };
 
-const AiChat = React.memo(() => {
+// Phones: a full-screen dialog over the page. ≥700px (docked): the "Tanya
+// AI" tab of the right panel (AppShell › RightPanel), which the panel's
+// tabs open and close.
+const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
   const open = useAiChatStore((s) => s.open);
+  const shown = open || docked;
   const messages = useAiChatStore((s) => s.messages);
   const word = useAiChatStore((s) => s.word);
   const busy = useAiChatStore((s) => s.busy);
@@ -247,7 +247,7 @@ const AiChat = React.memo(() => {
   // Distance from the bottom to restore once an older page is put in above.
   const keepFromBottom = useRef<number | null>(null);
   const [historyError, setHistoryError] = useState("");
-  const usage = useAiUsage(open);
+  const usage = useAiUsage(shown);
   // From the page in view and the words this learner keeps forgetting.
   const pageIdeas = useAiSuggestions();
 
@@ -291,19 +291,17 @@ const AiChat = React.memo(() => {
   // Opened from a word card: send its sentence for checking right away
   // ("cek AI"), or get ready for a question about it ("tanya AI").
   useEffect(() => {
-    if (!open || !pending) return;
+    if (!shown || !pending) return;
     const p = takePending();
     if (p?.text) void ask(p.text, p.mistake);
     else inputRef.current?.focus();
-  }, [open, pending, takePending, ask]);
+  }, [shown, pending, takePending, ask]);
 
-  // Escape or any press outside the panel closes it. A document listener
-  // rather than a backdrop, so that same press still reaches the page — e.g.
-  // another word card's "tanya AI" closes the panel and reopens it on that
-  // word in one click.
-  const push = useMediaQuery(AI_PUSH_QUERY);
+  // Phone: Escape or any press outside the panel closes it. A document
+  // listener rather than a backdrop, so that same press still reaches the
+  // page. Docked, the panel stays until its tab is left.
   useEffect(() => {
-    if (!open) return;
+    if (!open || docked) return;
     // A confirm dialog opened from the panel ("Hapus percakapan ini?") sits
     // outside it in the DOM: pressing its buttons or Escape answers the
     // dialog and must not close the panel too.
@@ -314,11 +312,9 @@ const AiChat = React.memo(() => {
       e.key === "Escape" && !asking() && !touring() && setOpen(false);
     const onPointer = (e: PointerEvent) => {
       const t = e.target as Element;
-      // The top bar's "Tanya AI" button toggles the panel itself, and beside
-      // the page (push mode) the page stays usable while it's open.
-      // So do the guide tour's popover and overlay (they sit outside it).
+      // The top bar's "Tanya AI" button toggles the panel itself; so do the
+      // guide tour's popover and overlay (they sit outside it).
       if (
-        push ||
         asking() ||
         t.closest?.("[data-ai-trigger], .driver-popover, .driver-overlay")
       )
@@ -331,7 +327,7 @@ const AiChat = React.memo(() => {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [open, setOpen, push]);
+  }, [open, docked, setOpen]);
 
   // Keep the newest message (and the streaming answer) in view. An older
   // page put in above keeps the learner where they were reading instead.
@@ -342,7 +338,7 @@ const AiChat = React.memo(() => {
       el.scrollTop = el.scrollHeight - keepFromBottom.current;
       keepFromBottom.current = null;
     } else el.scrollTop = el.scrollHeight;
-  }, [messages, open]);
+  }, [messages, shown]);
 
   const send = (text = draft) => {
     if (!text.trim() || busy) return;
@@ -368,7 +364,7 @@ const AiChat = React.memo(() => {
     if (!phone) return;
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
-  }, [draft, phone, open, view]);
+  }, [draft, phone, shown, view]);
 
   const quotaText = !usage
     ? "Gemini"
@@ -394,24 +390,31 @@ const AiChat = React.memo(() => {
   // tomorrow (history can still be opened).
   const quotaOut = !!usage && usage.limit !== null && usage.used >= usage.limit;
 
-  if (!open) return null;
+  if (!shown) return null;
+  const Root = docked ? "section" : "aside";
   return (
-    <aside
+    <Root
       ref={panelRef}
-      role="dialog"
+      role={docked ? undefined : "dialog"}
       aria-label="Tanya AI"
-      className={classNames(
-        "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface md:w-[400px] md:border-l-2 md:border-line",
-        // Over the page below 1100px; beside it (no shadow) above.
-        !push && "md:shadow-overlay",
-        push && "z-30",
-      )}
+      className={
+        docked
+          ? "flex h-full min-h-0 flex-col"
+          : "fixed inset-0 z-50 flex w-full flex-col bg-surface"
+      }
     >
       {/* Retro only: same stripe as above the page bar. Below it, the same
           height as the page's top bar (--bar-h), so both bottom lines meet
           in one straight line. */}
-      <div aria-hidden className="retro-stripe" />
-      <div className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)] max-md:gap-1 max-md:pr-2 flat:border-b">
+      {!docked && <div aria-hidden className="retro-stripe" />}
+      <div
+        className={classNames(
+          "flex shrink-0 items-center gap-2 ai-head px-4 max-md:gap-1 max-md:pr-2",
+          docked
+            ? "min-h-11 border-b border-line py-1.5"
+            : "h-(--bar-h) border-b-2 border-line pt-[env(safe-area-inset-top)] flat:border-b",
+        )}
+      >
         {/* Phone (mock HP): back sits before the title. */}
         {view === "history" && (
           <IconButton
@@ -424,8 +427,16 @@ const AiChat = React.memo(() => {
             <LuChevronLeft aria-hidden size={22} className="text-ink" />
           </IconButton>
         )}
-        <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink max-md:text-[17px] max-md:font-extrabold">
-          {view === "history" ? "Riwayat" : "Tanya AI"}
+        {/* Docked, the panel's tab names it; only "Riwayat" is said. */}
+        <span
+          className={classNames(
+            "flex-1 font-bold whitespace-nowrap text-ink",
+            docked
+              ? "text-[13.5px]"
+              : "text-xl leading-[26px] max-md:text-[17px] max-md:font-extrabold",
+          )}
+        >
+          {view === "history" ? "Riwayat" : docked ? "" : "Tanya AI"}
         </span>
         <span
           title={quotaText}
@@ -486,13 +497,15 @@ const AiChat = React.memo(() => {
             </Menu.Item>
           </Menu>
         )}
-        <IconButton
-          aria-label="Tutup"
-          title="Tutup"
-          onClick={() => setOpen(false)}
-        >
-          <LuX aria-hidden size={18} />
-        </IconButton>
+        {!docked && (
+          <IconButton
+            aria-label="Tutup"
+            title="Tutup"
+            onClick={() => setOpen(false)}
+          >
+            <LuX aria-hidden size={18} />
+          </IconButton>
+        )}
       </div>
 
       <div
@@ -675,7 +688,7 @@ const AiChat = React.memo(() => {
           </div>
         </footer>
       )}
-    </aside>
+    </Root>
   );
 });
 
