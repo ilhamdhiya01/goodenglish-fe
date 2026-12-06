@@ -1185,3 +1185,11 @@ input::placeholder {
     opacity: 0.7;
   }
 }
+
+/* Orbit Rencana saat durasi diganti: Jalak berdenyut sekali (gerak bolanya
+   dihitung OrbitRing). */
+@keyframes logo-burp {
+  35% {
+    transform: scale(1.14);
+  }
+}

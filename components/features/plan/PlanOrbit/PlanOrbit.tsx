@@ -15,7 +15,7 @@ import {
   LuRotateCcw,
 } from "react-icons/lu";
 
-import Logo from "@/components/brand/Logo";
+import Jalak3D from "@/components/brand/Jalak3D";
 import Button from "@/components/ui/button";
 import OrbitArrow from "@/components/ui/orbit/OrbitArrow";
 import OrbitRing from "@/components/ui/orbit/OrbitRing";
@@ -47,11 +47,17 @@ interface PlanOrbitProps {
 // Rencana ≥700px: today's steps ride an oval around Jalak; the chosen one
 // is in front (at first, the next step to do), with its text, its
 // alternative and "Buka" under the oval. Done steps are green with a ✓.
-// Remount it (key) when the steps change.
 const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
   const steps = hari.langkah;
   const nextAt = Math.max(0, steps.indexOf(hari.berikutnya!));
   const [cur, setCur] = useState(nextAt);
+  // Other steps (a new day, another duration): back to the next one.
+  const ids = steps.map((x) => x.id).join();
+  const [seenIds, setSeenIds] = useState(ids);
+  if (ids !== seenIds) {
+    setSeenIds(ids);
+    setCur(nextAt);
+  }
 
   const n = steps.length;
   const l = steps[Math.min(cur, n - 1)];
@@ -61,15 +67,20 @@ const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
     <div className="flex flex-col">
       <OrbitRing
         label="Langkah hari ini"
+        animateItems
         data-guide="langkah-hari-ini"
         current={Math.min(cur, n - 1)}
         onPick={setCur}
         core={
-          <span className="relative block">
-            <Logo
-              variant="mark"
-              size="lg"
-              className="animate-[logo-float_3.4s_ease-in-out_infinite] [&_img]:size-[76px]"
+          // Remounted when the steps change, so Jalak pulses once as balls
+          // go in and out.
+          <span
+            key={ids}
+            className="relative block animate-[logo-burp_.5s_cubic-bezier(.3,1.6,.5,1)]"
+          >
+            <Jalak3D
+              size={78}
+              className="block animate-[logo-float_3.4s_ease-in-out_infinite]"
             />
             <span
               aria-hidden

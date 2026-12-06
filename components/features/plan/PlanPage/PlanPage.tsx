@@ -261,9 +261,6 @@ const PlanPage = React.memo(() => {
               )}
 
               <PlanOrbit
-                // Other steps (a new day, another duration): start again at
-                // the next one.
-                key={hari.langkah.map((l) => l.id).join()}
                 hari={hari}
                 onOpen={(l) => goTo(l, router.push)}
                 onSkip={skip}
