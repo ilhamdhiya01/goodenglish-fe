@@ -64,8 +64,10 @@ const LineTabs = <T extends string>({
   };
 
   const row = classNames(
+    // One height with or without a control at the end, so what follows
+    // sits at the same place on every page.
     "flex min-w-0 items-end gap-x-5 overflow-x-auto",
-    !aside && "border-b border-line",
+    !aside && "h-10 border-b border-line",
   );
   const list = links ? (
     <nav aria-label={label} className={row}>
@@ -114,7 +116,7 @@ const LineTabs = <T extends string>({
   return (
     <div
       className={classNames(
-        "flex items-end justify-between gap-4 border-b border-line",
+        "flex h-10 items-end justify-between gap-4 border-b border-line",
         className,
       )}
     >

@@ -9,7 +9,6 @@ import Card from "@/components/ui/card";
 import OrbitArrow from "@/components/ui/orbit/OrbitArrow";
 import OrbitRing from "@/components/ui/orbit/OrbitRing";
 import { PulseOrb } from "@/components/ui/play-pulse/PlayPulse";
-import SectionLabel from "@/components/ui/section-label";
 import { PASS_RATE } from "@/lib/helpers/listening.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
@@ -54,7 +53,7 @@ const StageOrbit = ({
   const score = scores[current] ?? null;
   const good = (s: number) => s >= PASS_RATE * 100;
   // Wider screens: no box, the same size and place as Rencana's orbit.
-  const [small, big, core] = phone ? [35, 56, 56] : [24, 54, 56];
+  const [small, big, core] = phone ? [35, 56, 56] : [26, 54, 56];
   const Box = phone ? Card : "div";
 
   return (
@@ -68,25 +67,18 @@ const StageOrbit = ({
           phone && "min-h-[calc(100dvh-420px)] justify-center",
         )}
       >
-        <div
-          className={classNames(
-            "flex items-center",
-            phone ? "justify-center" : "justify-between",
-          )}
-        >
-          {!phone && <SectionLabel>Pilih tahap</SectionLabel>}
-          <span
-            className={classNames(
-              "font-bold text-ink-2",
-              phone ? "text-[13px]" : "text-[12px]",
-            )}
-          >
-            {meta}
-          </span>
-        </div>
+        {/* Wider: nothing above the oval (it sits where Rencana's does);
+            the set's size is under the button. */}
+        {phone && (
+          <div className="flex items-center justify-center">
+            <span className="text-[13px] font-bold text-ink-2">{meta}</span>
+          </div>
+        )}
 
         <OrbitRing
           label="Tahap"
+          // Wider: as on Rencana, the balls come out of the core.
+          animateItems={!phone}
           current={current - 1}
           onPick={(i) => onPick(i + 1)}
           core={<PulseOrb size={core} playing />}
@@ -180,8 +172,8 @@ const StageOrbit = ({
 
         <div
           className={classNames(
-            "mx-auto flex w-full max-w-[620px] items-center",
-            phone ? "gap-2.5" : "gap-3.5",
+            "mx-auto flex w-full items-center",
+            phone ? "max-w-[620px] gap-2.5" : "max-w-[600px] gap-3.5",
           )}
         >
           <OrbitArrow
@@ -208,7 +200,7 @@ const StageOrbit = ({
                 "block leading-normal font-semibold text-ink-2",
                 phone
                   ? "min-h-[3em] text-[13.5px]"
-                  : "min-h-[3em] text-[12.5px] lg:min-h-[1.5em]",
+                  : "min-h-[1.5em] text-[12.5px] font-medium",
               )}
             >
               {locked ? (
@@ -242,16 +234,19 @@ const StageOrbit = ({
         </div>
 
         {!phone && (
-          <Button
-            variant="green"
-            size="lg"
-            disabled={locked}
-            aria-label={`Mulai tahap ${current}`}
-            className="mt-5 min-w-[180px] self-center"
-            onClick={() => !locked && onStart(current)}
-          >
-            Mulai
-          </Button>
+          <div className="mt-4 flex flex-col items-center gap-2.5">
+            <Button
+              // Ink, like Rencana's "Buka".
+              variant="dark"
+              disabled={locked}
+              aria-label={`Mulai tahap ${current}`}
+              className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2! disabled:border-line! disabled:bg-sunken! disabled:text-ink-3!"
+              onClick={() => !locked && onStart(current)}
+            >
+              Mulai
+            </Button>
+            <span className="text-[12px] font-semibold text-ink-3">{meta}</span>
+          </div>
         )}
       </Box>
       {/* Phones: the start bar at the bottom. Outside the centered box, so

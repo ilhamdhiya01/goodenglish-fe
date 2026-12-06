@@ -36,7 +36,9 @@ const PageHead = ({
       {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
       <h2 className={PAGE_TITLE}>{title}</h2>
       {lead && (
-        <p className="m-0 mt-0.5 text-[13px] leading-5 font-medium text-ink-2">
+        // Room for two lines whatever the text, so the head is one height
+        // on every page.
+        <p className="m-0 mt-0.5 line-clamp-2 text-[13px] leading-5 font-medium text-ink-2 md:min-h-10">
           {lead}
         </p>
       )}
