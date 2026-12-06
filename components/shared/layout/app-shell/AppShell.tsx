@@ -372,7 +372,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         />
       )}
       <BottomNav actions={actions} className="md:hidden" />
-      <ScrollTopButton />
+      <ScrollTopButton panel={column} />
       {extras}
       <Tests.TestHost />
       <IosInstallSheet />

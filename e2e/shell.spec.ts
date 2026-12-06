@@ -202,10 +202,19 @@ test("desktop: menu samping bisa diciutkan jadi rel ikon, dan diingat", async ({
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await openApp(page, "/vocab");
   // aria-hidden while invisible, so not found by role until it shows.
-  const top = page.locator('button[aria-label="Kembali ke atas"]');
+  const top = page.locator('button[aria-label="Kembali ke atas"]:visible');
   await expect(top).toHaveCSS("opacity", "0");
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 3));
   await expect(top).toHaveCSS("opacity", "1");
+  // Wider: at the page's right edge, not over the right panel.
+  if (!isPhone(page.viewportSize()!.width)) {
+    const panel = page.getByRole("complementary", { name: "Panel samping" });
+    if (await panel.isVisible()) {
+      const b = (await top.boundingBox())!;
+      const p = (await panel.boundingBox())!;
+      expect(b.x + b.width).toBeLessThan(p.x);
+    }
+  }
   await top.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 });
