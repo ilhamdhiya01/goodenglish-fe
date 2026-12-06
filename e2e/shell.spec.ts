@@ -128,6 +128,35 @@ test("panel kanan: Hari ini berisi checkpoint dan ujian; bisa disembunyikan dan 
   await expect(panel).toBeVisible();
 });
 
+test("tab halaman: satu per menu yang dibuka, kembali ke halaman terakhirnya, bisa dibuang", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const tabs = page.getByRole("navigation", { name: "Tab halaman" });
+  await expect(tabs.getByRole("link")).toHaveCount(1);
+  // The only tab can't be dropped.
+  await expect(tabs.getByRole("button")).toHaveCount(0);
+  const nav = page.getByRole("navigation", { name: "Menu utama" });
+  await nav.getByRole("link", { name: /^Grammar/ }).click();
+  await expect(tabs.getByRole("link")).toHaveCount(2);
+  await expect(tabs.getByRole("link", { name: "Grammar" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  // /grammar opens its first section.
+  await expect(page).toHaveURL(/\/grammar\/\w+/);
+  const grammarUrl = page.url();
+  await tabs.getByRole("link", { name: "Rencana" }).click();
+  await expect(page).toHaveURL(/\/plan/);
+  await tabs.getByRole("link", { name: "Grammar" }).click();
+  await expect(page).toHaveURL(grammarUrl);
+  // Dropping the open tab shows its neighbour.
+  await tabs.getByRole("button", { name: "Buang tab Grammar" }).click();
+  await expect(page).toHaveURL(/\/plan/);
+  await expect(tabs.getByRole("link")).toHaveCount(1);
+});
+
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await openApp(page, "/vocab");
   // aria-hidden while invisible, so not found by role until it shows.

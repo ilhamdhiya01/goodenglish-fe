@@ -56,6 +56,7 @@ import ImportPrompt from "../import-prompt";
 import BottomNav from "../nav/BottomNav";
 import IconRail from "../nav/IconRail";
 import Sidebar from "../nav/Sidebar";
+import PageTabs from "../page-tabs/PageTabs";
 import RightPanel from "../right-panel/RightPanel";
 import ScrollTopButton from "../scroll-top-button";
 import TopBar from "../top-bar";
@@ -342,6 +343,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
             doesn't stop halfway (wider, the grid row stretches it). */}
         <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
           <TopBar actions={actions} hasAi={hasAi} />
+          <PageTabs className="max-md:hidden" />
           <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
             {/* One h1 per page for screen readers; the visible titles are h2.
                 main is a size container: pages pick one or two columns from
