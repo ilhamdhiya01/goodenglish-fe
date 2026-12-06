@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
 
-import { gearClick } from "@/lib/sound/gear";
+import { gearClick, warmGear } from "@/lib/sound/gear";
 
 export interface OrbitItem {
   key: string;
@@ -220,6 +220,29 @@ const OrbitRing = ({
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [current, count]);
+
+  // Ready the gear sound in idle time, once the page has had a press or a
+  // key (browsers only let audio start after one), so the first turn
+  // doesn't stutter while Web Audio starts up.
+  useEffect(() => {
+    // Safari has no requestIdleCallback.
+    const idle = (f: () => void) =>
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(f, { timeout: 2000 })
+        : setTimeout(f, 300);
+    if (navigator.userActivation?.hasBeenActive) {
+      idle(warmGear);
+      return;
+    }
+    const once = () => idle(warmGear);
+    const opts = { capture: true, once: true } as const;
+    window.addEventListener("pointerdown", once, opts);
+    window.addEventListener("keydown", once, opts);
+    return () => {
+      window.removeEventListener("pointerdown", once, opts);
+      window.removeEventListener("keydown", once, opts);
+    };
+  }, []);
 
   // Keys move the choice; focus follows it (roving tab stop).
   useEffect(() => {

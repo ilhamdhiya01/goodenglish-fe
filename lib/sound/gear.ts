@@ -8,7 +8,7 @@ const VOLUME = 0.4;
 let ctx: AudioContext | null = null;
 let noiseBuf: AudioBuffer | null = null;
 
-const audio = (): AudioContext | null => {
+const make = (): AudioContext | null => {
   if (typeof window === "undefined") return null;
   const Ctx =
     window.AudioContext ??
@@ -16,8 +16,13 @@ const audio = (): AudioContext | null => {
       .webkitAudioContext;
   if (!Ctx) return null;
   ctx ??= new Ctx();
-  if (ctx.state === "suspended") void ctx.resume();
   return ctx;
+};
+
+const audio = (): AudioContext | null => {
+  const c = make();
+  if (c?.state === "suspended") void c.resume();
+  return c;
 };
 
 const noise = (c: AudioContext) => {
@@ -28,6 +33,14 @@ const noise = (c: AudioContext) => {
     for (let i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
   }
   return noiseBuf;
+};
+
+/** Makes the audio context and the noise ahead, silently: making them on
+ * the first click costs ~85ms on a slow phone, a stutter right as the orbit
+ * starts to turn. Call it in idle time; the click then only resumes it. */
+export const warmGear = () => {
+  const c = make();
+  if (c) noise(c);
 };
 
 /** One tooth of the gear; `land` = the clack when it stops. */
