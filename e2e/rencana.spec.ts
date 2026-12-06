@@ -128,6 +128,8 @@ test.describe("hari kerja", () => {
 
   test("Pakai: tiga kalimat dicek AI sekaligus", async ({ page, api }) => {
     await at(page, MONDAY);
+    // Wider: the form shows while the Pakai ball is in front of the orbit.
+    if (!isPhone(page)) await step(page, "Pakai").click();
     const pakai = page.locator("#pakai");
     await pakai.getByLabel("Kalimat 1").fill("I goed to the office.");
     await pakai.getByLabel("Kalimat 2").fill("She likes coffee.");
@@ -143,10 +145,15 @@ test.describe("hari kerja", () => {
 
     // The results come back from the log after a reload.
     await page.reload();
+    if (!isPhone(page)) await step(page, "Pakai").click();
     await expect(
       page.locator("#pakai").getByText("I went to the office."),
     ).toBeVisible();
-    await expect(page.locator("#pakai")).toContainText("3/3 kalimat");
+    // Phones: the count is in the form's own heading; wider, the step is
+    // marked done in the orbit.
+    if (isPhone(page))
+      await expect(page.locator("#pakai")).toContainText("3/3 kalimat");
+    else await expectStep(page, "Pakai", "selesai");
   });
 
   test("Kata: hitungan naik saat menandai, turun saat dibatalkan", async ({

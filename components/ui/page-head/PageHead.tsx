@@ -27,11 +27,12 @@ const PageHead = ({
 }: PageHeadProps) => (
   <div
     className={classNames(
-      "flex flex-wrap items-end justify-between gap-x-4 gap-y-3",
+      // The text gives way (wraps) before the actions drop under it.
+      "flex items-end justify-between gap-x-4 gap-y-3",
       className,
     )}
   >
-    <div className="flex min-w-0 flex-col gap-0.5">
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
       <h2 className={PAGE_TITLE}>{title}</h2>
       {lead && (

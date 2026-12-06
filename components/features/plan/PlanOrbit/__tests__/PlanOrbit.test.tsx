@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import React from "react";
+import React, { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { HasilHari, StatusLangkah } from "@/lib/rencana/evaluasi";
@@ -36,10 +36,28 @@ const hari = {
   jumlah: 3,
 } as unknown as HasilHari;
 
+const Orbit = (p: {
+  onOpen?: (l: StatusLangkah) => void;
+  pakai?: React.ReactNode;
+  h?: HasilHari;
+}) => {
+  const [cur, setCur] = useState<StatusLangkah["id"] | null>(null);
+  return (
+    <PlanOrbit
+      hari={p.h ?? hari}
+      current={cur}
+      onPick={setCur}
+      pakai={p.pakai}
+      onOpen={p.onOpen ?? (() => {})}
+      onSkip={() => {}}
+    />
+  );
+};
+
 describe("PlanOrbit", () => {
   it("puts the next step in front, with its progress and Buka", () => {
     const onOpen = vi.fn();
-    render(<PlanOrbit hari={hari} onOpen={onOpen} onSkip={() => {}} />);
+    render(<Orbit onOpen={onOpen} />);
     const group = screen.getByRole("radiogroup", { name: "Langkah hari ini" });
     expect(group).toBeInTheDocument();
     expect(screen.getAllByRole("radio")).toHaveLength(3);
@@ -55,7 +73,7 @@ describe("PlanOrbit", () => {
   });
 
   it("the arrows turn to another step; a done step says Selesai", () => {
-    render(<PlanOrbit hari={hari} onOpen={() => {}} onSkip={() => {}} />);
+    render(<Orbit />);
     fireEvent.click(screen.getByRole("button", { name: "Langkah berikutnya" }));
     expect(screen.getByRole("radio", { name: "Masuk" })).toHaveAttribute(
       "aria-checked",
@@ -66,6 +84,19 @@ describe("PlanOrbit", () => {
     ).toHaveAttribute("href", "/listening/dikte");
     fireEvent.click(screen.getByRole("radio", { name: "Ulang, selesai" }));
     expect(screen.getByText("Selesai")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Buka" })).toBeNull();
+  });
+
+  it("the sentence step shows its form in place of Buka", () => {
+    const pakai = step("pakai", "Pakai", { aksi: "pakai_kalimat" });
+    const h = {
+      langkah: [ulang, kata, pakai],
+      berikutnya: kata,
+    } as unknown as HasilHari;
+    render(<Orbit h={h} pakai={<div>Formulir kalimat</div>} />);
+    expect(screen.queryByText("Formulir kalimat")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Pakai" }));
+    expect(screen.getByText("Formulir kalimat")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Buka" })).toBeNull();
   });
 });

@@ -28,7 +28,11 @@ const PakaiKalimat = ({
   level,
   sudah,
   T,
+  inline,
 }: {
+  /** Under the orbit's Pakai step (≥700px): no box or heading of its own
+   * (the step names it), one-line fields that grow with the sentence. */
+  inline?: boolean;
   level: LevelId;
   /** Sentences already checked today. */
   sudah: number;
@@ -79,42 +83,8 @@ const PakaiKalimat = ({
     }
   };
 
-  return (
-    // Wider: a part of the page under the orbit, not a box.
-    <Card
-      id="pakai"
-      section
-      className="scroll-mt-24 gap-3 md:rounded-none md:border-x-0 md:border-b-0 md:bg-transparent md:px-0 md:pt-5 md:pb-0 md:shadow-none"
-    >
-      <SectionLabel tone="green">
-        Pakai · {Math.min(sudah, n)}/{n} kalimat hari ini
-      </SectionLabel>
-      <span className="text-[14px] leading-[19px] text-ink-2">
-        Tulis kalimatmu sendiri dalam bahasa Inggris, bebas tentang apa saja
-        (pakai kata minggu ini kalau bisa). Ketiganya dicek sekaligus.
-      </span>
-      {teks.map((t, i) => (
-        <textarea
-          key={i}
-          aria-label={`Kalimat ${i + 1}`}
-          rows={2}
-          maxLength={300}
-          value={t}
-          placeholder={`Kalimat ${i + 1}`}
-          onChange={(e) =>
-            setTeks((cur) => cur.map((x, j) => (j === i ? e.target.value : x)))
-          }
-          className={`${FIELD_CLASS} min-h-12 resize-y`}
-        />
-      ))}
-      <Button
-        variant="green"
-        className="self-start max-md:w-full"
-        disabled={busy || isi.length === 0}
-        onClick={() => void cek()}
-      >
-        {busy ? "Mengecek…" : "Cek dengan AI"}
-      </Button>
+  const results = (
+    <>
       {error && (
         <span role="alert" className="text-sm font-semibold text-bad">
           {error}
@@ -138,6 +108,81 @@ const PakaiKalimat = ({
           )}
         </div>
       )}
+    </>
+  );
+  const setAt = (i: number, v: string) =>
+    setTeks((cur) => cur.map((x, j) => (j === i ? v : x)));
+
+  if (inline)
+    return (
+      <div
+        id="pakai"
+        className="mx-auto flex w-full max-w-[520px] scroll-mt-24 flex-col gap-2 text-left"
+      >
+        {teks.map((t, i) => (
+          <label
+            key={i}
+            className="flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3 py-2 focus-within:border-ink-3"
+          >
+            <span
+              aria-hidden
+              className="w-3 pt-px text-[12px] leading-[22px] font-bold text-ink-3 tabular-nums"
+            >
+              {i + 1}
+            </span>
+            <textarea
+              aria-label={`Kalimat ${i + 1}`}
+              rows={1}
+              maxLength={300}
+              value={t}
+              placeholder={`Kalimat ${i + 1} dalam bahasa Inggris`}
+              onChange={(e) => setAt(i, e.target.value)}
+              className="field-sizing-content max-h-28 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[13.5px] leading-[22px] text-ink outline-none placeholder:text-ink-3"
+            />
+          </label>
+        ))}
+        <Button
+          variant="dark"
+          className="mt-1 min-w-[180px] self-center border-ink! bg-ink! text-paper! hover:bg-ink-2! disabled:border-line! disabled:bg-sunken! disabled:text-ink-3!"
+          disabled={busy || isi.length === 0}
+          onClick={() => void cek()}
+        >
+          {busy ? "Mengecek…" : "Cek dengan AI"}
+        </Button>
+        {results}
+      </div>
+    );
+
+  return (
+    <Card id="pakai" section className="scroll-mt-24 gap-3">
+      <SectionLabel tone="green">
+        Pakai · {Math.min(sudah, n)}/{n} kalimat hari ini
+      </SectionLabel>
+      <span className="text-[14px] leading-[19px] text-ink-2">
+        Tulis kalimatmu sendiri dalam bahasa Inggris, bebas tentang apa saja
+        (pakai kata minggu ini kalau bisa). Ketiganya dicek sekaligus.
+      </span>
+      {teks.map((t, i) => (
+        <textarea
+          key={i}
+          aria-label={`Kalimat ${i + 1}`}
+          rows={2}
+          maxLength={300}
+          value={t}
+          placeholder={`Kalimat ${i + 1}`}
+          onChange={(e) => setAt(i, e.target.value)}
+          className={`${FIELD_CLASS} min-h-12 resize-y`}
+        />
+      ))}
+      <Button
+        variant="green"
+        className="self-start max-md:w-full"
+        disabled={busy || isi.length === 0}
+        onClick={() => void cek()}
+      >
+        {busy ? "Mengecek…" : "Cek dengan AI"}
+      </Button>
+      {results}
     </Card>
   );
 };

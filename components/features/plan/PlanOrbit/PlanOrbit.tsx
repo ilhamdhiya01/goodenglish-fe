@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React from "react";
 import type { IconType } from "react-icons";
 import {
   LuBookOpen,
@@ -40,25 +40,35 @@ const titleOf = (l: StatusLangkah) =>
 
 interface PlanOrbitProps {
   hari: HasilHari;
+  /** The step in front; null = the next one to do. */
+  current: LangkahId | null;
+  onPick: (id: LangkahId) => void;
+  /** The sentence form, shown in place of "Buka" while the Pakai
+   * (sentences) step is in front. */
+  pakai?: React.ReactNode;
   onOpen: (l: StatusLangkah) => void;
   onSkip: (l: StatusLangkah) => void;
 }
 
 // Rencana ≥700px: today's steps ride an oval around Jalak; the chosen one
 // is in front (at first, the next step to do), with its text, its
-// alternative and "Buka" under the oval. Done steps are green with a ✓.
-const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
+// alternative and "Buka" under the oval (for the sentence step: the form
+// itself). Done steps are green with a ✓.
+const PlanOrbit = ({
+  hari,
+  current,
+  onPick,
+  pakai,
+  onOpen,
+  onSkip,
+}: PlanOrbitProps) => {
   const steps = hari.langkah;
   const nextAt = Math.max(0, steps.indexOf(hari.berikutnya!));
-  const [cur, setCur] = useState(nextAt);
-  // Other steps (a new day, another duration): back to the next one.
+  const at = steps.findIndex((x) => x.id === current);
+  const cur = at >= 0 ? at : nextAt;
+  const setCur = (i: number) => onPick(steps[i].id);
+  // Jalak pulses once when the steps change.
   const ids = steps.map((x) => x.id).join();
-  const [seenIds, setSeenIds] = useState(ids);
-  if (ids !== seenIds) {
-    setSeenIds(ids);
-    setCur(nextAt);
-  }
-
   const n = steps.length;
   const l = steps[Math.min(cur, n - 1)];
   if (!l) return null;
@@ -166,23 +176,27 @@ const PlanOrbit = ({ hari, onOpen, onSkip }: PlanOrbitProps) => {
         </OrbitArrow>
       </div>
 
-      <div className="mt-4 flex justify-center">
-        {l.selesai ? (
-          <span className="inline-flex min-h-10 items-center gap-1.5 text-[13.5px] font-bold text-ok">
-            <LuCheck aria-hidden size={16} />
-            Selesai
-          </span>
-        ) : (
-          <Button
-            // Ink, as in the mock: the page's own "Lanjut" stays the accent.
-            variant="dark"
-            className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2!"
-            onClick={() => onOpen(l)}
-          >
-            Buka
-          </Button>
-        )}
-      </div>
+      {pakai && l.aksi === "pakai_kalimat" ? (
+        <div className="mt-4">{pakai}</div>
+      ) : (
+        <div className="mt-4 flex justify-center">
+          {l.selesai ? (
+            <span className="inline-flex min-h-10 items-center gap-1.5 text-[13.5px] font-bold text-ok">
+              <LuCheck aria-hidden size={16} />
+              Selesai
+            </span>
+          ) : (
+            <Button
+              // Ink, as in the mock: the page's own "Lanjut" stays the accent.
+              variant="dark"
+              className="min-w-[180px] border-ink! bg-ink! text-paper! hover:bg-ink-2!"
+              onClick={() => onOpen(l)}
+            >
+              Buka
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

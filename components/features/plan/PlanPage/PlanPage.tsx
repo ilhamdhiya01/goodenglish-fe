@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
@@ -14,7 +14,7 @@ import IconButton from "@/components/ui/icon-button";
 import LineTabs from "@/components/ui/line-tabs";
 import Menu from "@/components/ui/menu";
 import PageHead from "@/components/ui/page-head";
-import { NAMA_HARI, RENCANA } from "@/const/rencana.config";
+import { type LangkahId, NAMA_HARI, RENCANA } from "@/const/rencana.config";
 import { dayToDate } from "@/lib/helpers/streak.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
@@ -83,6 +83,19 @@ const PlanPage = React.memo(() => {
   const [atur, setAtur] = useState(false);
   const phone = useMediaQuery("(width < 43.75rem)");
   const [view, setView] = useState<"hari" | "minggu" | "progres">("hari");
+  // The step in front of the orbit (null = the next one). "/plan#pakai"
+  // (the right panel's "Hari ini") turns it to the sentence step.
+  const [stepId, setStepId] = useState<LangkahId | null>(() =>
+    typeof window !== "undefined" && window.location.hash === "#pakai"
+      ? "pakai"
+      : null,
+  );
+  useEffect(() => {
+    const onHash = () =>
+      window.location.hash === "#pakai" && setStepId("pakai");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const hasProgress = useAccessStore(
     (s) => !!s.session?.menus.includes("progress"),
   );
@@ -144,7 +157,12 @@ const PlanPage = React.memo(() => {
                   <Button
                     variant="green"
                     data-guide="langkah-pertama"
-                    onClick={() => goTo(next, router.push)}
+                    // A step done on this page: turn the orbit to it.
+                    onClick={() =>
+                      next.tautan.startsWith("#")
+                        ? setStepId(next.id)
+                        : goTo(next, router.push)
+                    }
                   >
                     Lanjut: {next.judul} →
                   </Button>
@@ -262,6 +280,18 @@ const PlanPage = React.memo(() => {
 
               <PlanOrbit
                 hari={hari}
+                current={stepId}
+                onPick={setStepId}
+                pakai={
+                  pakai && (
+                    <PakaiKalimat
+                      inline
+                      level={level as LevelId}
+                      sudah={pakaiSudah}
+                      T={T}
+                    />
+                  )
+                }
                 onOpen={(l) => goTo(l, router.push)}
                 onSkip={skip}
               />
@@ -274,7 +304,7 @@ const PlanPage = React.memo(() => {
         <div className="flex flex-col gap-4">
           {/* Stays after the step is done, so the results remain visible
               and more sentences can be checked. */}
-          {pakai && (
+          {phone && pakai && (
             <PakaiKalimat level={level as LevelId} sudah={pakaiSudah} T={T} />
           )}
         </div>
