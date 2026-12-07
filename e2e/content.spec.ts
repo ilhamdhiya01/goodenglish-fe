@@ -1,11 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import {
-  errorsPart,
-  openApp,
-  pickErrorsLevel,
-  pickPronSection,
-} from "./support/app";
+import { errorsPart, openApp, pickPronSection } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken } from "./support/mock-api";
 
@@ -116,13 +111,17 @@ test.describe("skenario", () => {
 });
 
 test.describe("kesalahan umum", () => {
-  test("baca: koreksi bisa diucapkan, filter level", async ({ page }) => {
+  test("baca: koreksi bisa diucapkan, tanpa pemilih level sendiri", async ({
+    page,
+  }) => {
     await openApp(page, "/errors");
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await pickErrorsLevel(page, "Semua level");
-    await expect(page.getByText(/^Salah:/).first()).toBeAttached();
+    // The level is picked only in the top bar.
+    await expect(
+      page.getByRole("combobox", { name: "Level", exact: true }),
+    ).toHaveCount(0);
   });
 
   test("ganti level di bar atas: kesalahan level itu", async ({ page }) => {
@@ -139,18 +138,11 @@ test.describe("kesalahan umum", () => {
           .getByRole("button", { name: /Pemula/ }),
       )
       .click();
-    // Phone: the level is the page's title; wider: the Level select.
-    if (isPhone(page))
-      await expect(
-        page.getByRole("button", { name: /^Kesalahan umum/ }),
-      ).toHaveText(/Pemula/);
-    else
-      await expect(
-        page.getByRole("combobox", { name: "Level", exact: true }),
-      ).toHaveValue("beginner");
+    // The page names the level (phone: over the title; wider: in the lead).
+    await expect(page.locator("main").getByText(/^Pemula/)).toBeVisible();
     await expect(page.getByTestId("error-option")).toHaveCount(0);
     await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
-      isPhone(page) ? "aria-selected" : "aria-pressed",
+      "aria-selected",
       "true",
     );
   });
@@ -183,7 +175,7 @@ test.describe("pelafalan", () => {
       // button or a "dengar …" action.
       await page
         .locator(
-          'main button:not([aria-pressed]):not([aria-haspopup]):not([aria-label="Sembunyikan untuk hari ini"])',
+          'main button:not([aria-pressed]):not([aria-haspopup]):not([role="tab"])',
         )
         .first()
         .click();
@@ -201,7 +193,7 @@ test.describe("pelafalan", () => {
 });
 
 test.describe("cheat sheet", () => {
-  test("daftar isi melompat ke bagian, contoh bisa diucapkan", async ({
+  test("satu bagian per layar, baris kesalahan menaut ke aturannya, pencarian", async ({
     page,
   }) => {
     await openApp(page, "/cheatsheet");
@@ -210,22 +202,34 @@ test.describe("cheat sheet", () => {
       await page.getByRole("button", { name: /^Isi ·/ }).click();
       await page
         .getByRole("dialog", { name: "Isi" })
-        .getByRole("button")
-        .last()
+        .getByRole("button", { name: /Kesalahan yang sering/ })
         .click();
     } else {
       await page
         .getByRole("navigation", { name: "Isi cheat sheet" })
-        .getByRole("button")
-        .last()
+        .getByRole("button", { name: /Kesalahan yang sering/ })
         .click();
     }
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(500);
+    await expect(page).toHaveURL(/#kesalahan$/);
+    // Only the picked section is on the page.
+    await expect(page.locator("#aturan-dasar")).toHaveCount(0);
+
+    await page.getByRole("link", { name: "Aturan dasar →" }).first().click();
+    await expect(page).toHaveURL(/#aturan-dasar\/setelah-be$/);
+    await expect(
+      page.locator('[id="aturan-dasar/setelah-be"]'),
+    ).toBeInViewport();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect
       .poll(async () => (await spoken(page)).length)
       .toBeGreaterThan(0);
+
+    await page
+      .getByRole("searchbox", { name: "Cari di cheat sheet" })
+      .fill("until now");
+    await expect(
+      page.getByRole("heading", { name: /hasil untuk/ }),
+    ).toBeVisible();
+    await expect(page.getByText(/Masih sampai sekarang → still/)).toBeVisible();
   });
 });

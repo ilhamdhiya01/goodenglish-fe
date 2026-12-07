@@ -86,7 +86,18 @@ export const SCREENS: Screen[] = [
   { name: "review-kosong", path: "/review" },
   { name: "scenario", path: "/scenario" },
   { name: "errors", path: "/errors" },
-  { name: "grammar-tense", path: "/grammar/tense" },
+  {
+    name: "grammar-tense",
+    path: "/grammar/tense",
+    // The practice sets load a moment after the page (wider screens; the
+    // visual guard measures the page's height).
+    setup: async (page) => {
+      if (page.viewportSize()!.width < 700) return;
+      await expect(
+        page.getByText(/^Latihan tanpa batas/i).first(),
+      ).toBeVisible();
+    },
+  },
   {
     name: "grammar-latihan",
     path: "/grammar/thit",

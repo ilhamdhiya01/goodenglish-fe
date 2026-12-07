@@ -81,6 +81,10 @@ const PAIRS: [string, string, number][] = [
   ["ink-3", "field", 4.5],
   ["ink", "turn", 4.5],
   ["on-step", "step", 4.5],
+  // Bingkai layout desktop (bar atas, sidebar, panel kanan).
+  ["ink", "chrome", 4.5],
+  ["ink-2", "chrome", 4.5],
+  ["ink-3", "chrome", 4.5],
 ];
 
 describe("theme contrast", () => {

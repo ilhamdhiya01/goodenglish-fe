@@ -228,8 +228,39 @@ export const dayOf = (ms: number, tz: string = timeZone) => {
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
 };
 
+// Development only (never in a production build): open any page with
+// ?hari=senin (… minggu) to make "today" the nearest such weekday, e.g. to
+// see the weekday Rencana on a weekend. It stays for the tab until
+// ?hari=off. Reports sent meanwhile are filed under that day.
+const DEV_DAYS = [
+  "minggu",
+  "senin",
+  "selasa",
+  "rabu",
+  "kamis",
+  "jumat",
+  "sabtu",
+];
+const DEV_DAY_KEY = "dev:hari";
+const devDay = (T: number) => {
+  if (process.env.NODE_ENV === "production" || typeof window === "undefined")
+    return T;
+  try {
+    const q = new URLSearchParams(window.location.search).get("hari");
+    if (q === "off") sessionStorage.removeItem(DEV_DAY_KEY);
+    else if (q && DEV_DAYS.includes(q)) sessionStorage.setItem(DEV_DAY_KEY, q);
+    const want = DEV_DAYS.indexOf(sessionStorage.getItem(DEV_DAY_KEY) ?? "");
+    if (want < 0) return T;
+    const now = new Date(T * 86_400_000).getUTCDay();
+    // The nearest one: 3 days back to 3 days ahead.
+    return T + (((want - now + 10) % 7) - 3);
+  } catch {
+    return T;
+  }
+};
+
 /** Day number of today — used by the SRS schedule, daily checklist and log. */
-export const today = () => dayOf(Date.now());
+export const today = () => devDay(dayOf(Date.now()));
 
 /** Unique key of a word: the historical 'pre' level has no prefix. The type
  * segment separates same-spelled words of different types. */

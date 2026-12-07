@@ -1,4 +1,4 @@
-import { openApp } from "./support/app";
+import { openAiPanel, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { DUE_KEYS, progressWithDue } from "./support/mock-api";
 
@@ -58,8 +58,7 @@ test.describe("ulang: pintasan keyboard", () => {
 
   test("pintasan diam saat panel Tanya AI terbuka", async ({ page, api }) => {
     await openApp(page, "/review");
-    await page.getByRole("button", { name: "Tanya AI" }).click();
-    await expect(page.getByRole("dialog", { name: "Tanya AI" })).toBeVisible();
+    await expect(await openAiPanel(page)).toBeVisible();
     await page.locator("body").press("Space");
     await page.locator("body").press("3");
     await page.waitForTimeout(1000);
@@ -71,10 +70,12 @@ test.describe("ulang: pintasan keyboard", () => {
     api,
   }) => {
     await openApp(page, "/plan");
+    // A ball of the orbit ("…, selesai" once done).
     const ulang = page
-      .getByRole("list", { name: "Langkah hari ini" })
-      .locator("li", { hasText: "Ulang" });
-    await expect(ulang.getByText("Selesai")).toHaveCount(0);
+      .getByRole("radiogroup", { name: "Langkah hari ini" })
+      .getByRole("radio", { name: /^Ulang/ });
+    const done = () => expect(ulang).toHaveAccessibleName(/selesai$/);
+    await expect(ulang).not.toHaveAccessibleName(/selesai$/);
     await page.goto("/review");
     for (let i = 0; i < DUE_KEYS.length; i++) {
       await page.getByRole("button", { name: "Buka jawaban" }).click();
@@ -88,6 +89,6 @@ test.describe("ulang: pintasan keyboard", () => {
       .getByRole("link", { name: /^Rencana/ })
       .first()
       .click();
-    await expect(ulang.getByText("Selesai")).toBeVisible();
+    await done();
   });
 });

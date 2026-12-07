@@ -232,6 +232,7 @@ test.describe("token terbatas", () => {
     await expect(navLink(page, /Kosakata/).first()).toBeVisible();
     await expect(navLink(page, /Skenario/)).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Tanya AI" })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Tanya AI" })).toHaveCount(0);
     await page.goto("/scenario");
     await expect(page).toHaveURL(/\/plan/);
   });

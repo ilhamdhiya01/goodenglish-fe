@@ -1,30 +1,33 @@
 import type { Page } from "@playwright/test";
 
-import { acceptConfirm, openAiPanel, openApp } from "./support/app";
+import { acceptConfirm, aiPanel, openAiPanel, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 
-// Tanya AI after the redesign: beside the page on wide screens, full screen
-// on phones; history, delete, new conversation, opening from a word card.
+// Tanya AI: a tab of the right panel on wide screens, full screen on
+// phones; history, delete, new conversation, opening from a word card.
 
 const isDesktop = (page: Page) => page.viewportSize()!.width >= 1100;
 
-test("desktop: panel menggeser isi, halaman tetap bisa dipakai", async ({
+test("desktop: Tanya AI jadi tab di panel kanan, halaman tetap bisa dipakai", async ({
   page,
 }) => {
-  test.skip(!isDesktop(page), "push layout is ≥1100px only");
+  test.skip(!isDesktop(page), "the right panel is a column ≥1100px");
   await openApp(page, "/vocab");
   const panel = await openAiPanel(page);
+  const side = page.getByRole("complementary", { name: "Panel samping" });
+  await expect(side.getByRole("tab", { name: "Tanya AI" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   const box = (await panel.boundingBox())!;
   const main = (await page.locator("main").boundingBox())!;
   expect(main.x + main.width).toBeLessThanOrEqual(box.x + 1);
 
-  // A press on the page doesn't close it; the top-bar button does.
+  // A press on the page or Escape doesn't close it; the other tab does.
   await page.getByRole("heading", { level: 2 }).first().click();
+  await page.keyboard.press("Escape");
   await expect(panel).toBeVisible();
-  await page
-    .getByRole("button", { name: "Tanya AI", exact: true })
-    .first()
-    .click();
+  await side.getByRole("tab", { name: "Hari ini" }).click();
   await expect(panel).toHaveCount(0);
 });
 
@@ -100,7 +103,7 @@ test("dibuka dari kartu kata: chip Kata ikut", async ({ page }) => {
   if ((page.viewportSize()?.width ?? 1280) < 700)
     await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "tanya AI" }).click();
-  const panel = page.getByRole("dialog", { name: "Tanya AI" });
+  const panel = aiPanel(page);
   await expect(panel.getByText("Kata: be")).toBeVisible();
 });
 

@@ -46,6 +46,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# markdown (except README.md)
+# markdown (except README.md and the context notes for Claude)
 *.md
 !README.md
+!docs/CONTEXT-CLAUDE.md

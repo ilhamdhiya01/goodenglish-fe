@@ -154,13 +154,13 @@ test.describe("logo", () => {
       ]);
       expect(
         await page.locator('meta[name="theme-color"]').getAttribute("content"),
-      ).toBe("#2f6fed");
+      ).toBe("#f3f1ea");
 
       const manifest = await (
         await request.get("/manifest.webmanifest")
       ).json();
-      expect(manifest.theme_color).toBe("#2f6fed");
-      expect(manifest.background_color).toBe("#ffffff");
+      expect(manifest.theme_color).toBe("#f3f1ea");
+      expect(manifest.background_color).toBe("#fdfcf9");
       expect(manifest.icons.map((i: { purpose: string }) => i.purpose)).toEqual(
         ["any", "any", "maskable"],
       );
@@ -217,14 +217,15 @@ test.describe("rencana", () => {
   test("hari selesai dan checkpoint lulus: bangga", async ({ page }, info) => {
     await page.clock.install({ time: new Date(SATURDAY) });
     await openApp(page, "/plan");
-    const done = page
-      .getByText("Selesai untuk hari ini. Sampai besok.")
-      .locator("..");
     const passed = page
       .getByText("Lulus. Kamu siap ke minggu berikutnya.")
       .locator("..");
-    await expectMood(done, "bangga");
     await expectMood(passed, "bangga");
+    // The day's end: Jalak proud too (every screen width).
+    const done = page
+      .getByText("Selesai untuk hari ini. Sampai besok.")
+      .locator("..");
+    await expectMood(done, "bangga");
     await expect(jalak(page)).toHaveCount(2);
     await shot(page, info, "rencana-selesai");
   });
@@ -383,7 +384,9 @@ test.describe("tanya AI", () => {
   test("kosong: bicara; menunggu jawaban: berpikir", async ({ page }, info) => {
     await openApp(page, "/plan");
     const panel = await openAiPanel(page);
-    await expectMood(panel, "bicara");
+    // The empty chat: Jalak talking, drawn with depth (Jalak3D).
+    await expect(panel.locator('svg[data-jalak-3d="bicara"]')).toHaveCount(1);
+    await expect(jalak(panel)).toHaveCount(0);
     await shot(panel, info, "ai-kosong");
 
     let release = () => {};

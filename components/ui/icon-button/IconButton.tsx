@@ -2,7 +2,7 @@ import classNames from "classnames";
 import React, { forwardRef } from "react";
 
 // 38px square icon button with the chunky bottom edge; touch area 44px.
-// On phones it is 44px, and in Terang just the icon (no frame).
+// On phones it is 44px; in Terang it is just the icon (no frame).
 // Always give it an aria-label (or a title) — the icon alone has no name.
 interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;

@@ -17,10 +17,70 @@ const isPhone = (page: Page) => page.viewportSize()!.width < 700;
 
 test("arah Indo → Inggris: arti jadi judul kartu", async ({ page }) => {
   await openApp(page, "/vocab");
-  await toggleVocabMode(page, /Inggris → Indo/);
+  // Phone: a switch in "Mode & jenis". Wider: only at the end of the tab
+  // row, not in the Mode sheet as well.
+  if (isPhone(page)) await toggleVocabMode(page, /Inggris → Indo/);
+  else {
+    await page.getByRole("button", { name: /^Mode · \d/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Mode belajar" });
+    await expect(sheet.getByRole("button", { name: /Mode tes/ })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: /Inggris/ })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await page
+      .getByRole("group", { name: "Arah kartu" })
+      .getByRole("button", { name: "Indo → Inggris" })
+      .click();
+    // The count is of the sheet's modes only.
+    await expect(page.getByRole("button", { name: "Mode · 0" })).toBeVisible();
+  }
   const card = page.locator("article").first();
   await expect(card.getByText("adalah / berada")).toHaveClass(/text-xl/);
-  await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
+  // Phone: named in the line under the controls (wider: the flags show it).
+  if (isPhone(page))
+    await expect(page.getByText(/Indo → Inggris/).first()).toBeVisible();
+});
+
+test("desktop: jenis kata jadi tab, arah kartu di ujung barisnya", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  test.skip(isPhone(page), "desktop row");
+  const types = page.getByRole("tablist", { name: "Jenis kata" });
+  await expect(types.getByRole("tab", { name: /^Semua/ })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const dir = page.getByRole("group", { name: "Arah kartu" });
+  await dir.getByRole("button", { name: "Indo → Inggris" }).click();
+  await expect(
+    dir.getByRole("button", { name: "Indo → Inggris" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.locator("article").first().getByText("adalah / berada"),
+  ).toHaveClass(/text-xl/);
+  await types.getByRole("tab", { name: /^Phrasal verb/ }).click();
+  await expect(page.getByText("adalah / berada")).toHaveCount(0);
+  // The open tab already says the type: the rows drop their badge.
+  const badge = page.locator("article").first().getByText("Phrasal verb");
+  await expect(badge).toHaveCount(1);
+  await expect(badge).toBeHidden();
+});
+
+test("desktop: kata hafal jadi teks hijau dengan jadwal ulang", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  test.skip(isPhone(page), "desktop row");
+  const card = page.locator("article").first();
+  await markKnown(card);
+  // No black button and no grey block: a green word, then when it comes back.
+  await expect(
+    card.getByRole("button", { name: "Hafal", exact: true }),
+  ).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(card.getByText(/^· ulang (hari ini|\d+ hari)$/)).toBeVisible();
+  await expect(card).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  // The head counts it in its one line.
+  await expect(page.getByText("1 hafal", { exact: true })).toBeVisible();
 });
 
 test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
@@ -31,9 +91,13 @@ test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
   await expect(page.getByText("adalah / berada")).toHaveCount(0);
 
   await pickVocabType(page, "Phrasal verb");
-  await expect(
-    page.locator("article").first().getByText("Phrasal verb"),
-  ).toBeVisible();
+  const badge = page.locator("article").first().getByText("Phrasal verb");
+  // Wider: the open tab says the type, the rows don't repeat it.
+  if (isPhone(page)) await expect(badge).toBeVisible();
+  else {
+    await expect(badge).toHaveCount(1);
+    await expect(badge).toBeHidden();
+  }
 });
 
 test("kalimatku tersimpan ke progres", async ({ page, api }) => {
@@ -77,9 +141,10 @@ test("kalimatku tersimpan ke progres", async ({ page, api }) => {
 
 test("daftar minggu: pilih minggu 2", async ({ page }) => {
   await openApp(page, "/vocab");
-  if (isPhone(page)) {
-    await page.getByRole("button", { name: "Minggu", exact: true }).click();
-  }
+  // Phones, and the page between the sidebar and the right panel: the
+  // list is behind "Minggu" (wider: the week in the line under the title).
+  const open = page.getByRole("button", { name: /^Minggu( \d+)?$/ });
+  if (await open.isVisible()) await open.click();
   const weeks = page.getByRole("navigation", { name: "Daftar minggu" });
   await weeks.getByRole("button", { name: /^2 · / }).click();
   await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText(

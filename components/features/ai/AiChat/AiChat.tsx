@@ -3,6 +3,7 @@
 import classNames from "classnames";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  LuArrowUp,
   LuBookOpen,
   LuChevronLeft,
   LuEllipsis,
@@ -16,6 +17,7 @@ import {
 } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
+import Jalak3D from "@/components/brand/Jalak3D";
 import AiText from "@/components/features/ai/AiText";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -41,10 +43,6 @@ import type { AiMessage } from "@/lib/types/ai.types";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { confirmDialog, useConfirmStore } from "@/stores/useConfirmStore";
 
-// Wide screens: the panel sits beside the page and pushes it aside (see
-// AppShell); narrower ones get a drawer / full screen over the page.
-export const AI_PUSH_QUERY = "(min-width: 68.75rem)";
-
 interface BubbleProps {
   m: AiMessage;
   busy: boolean;
@@ -54,26 +52,40 @@ interface BubbleProps {
   question?: string;
   /** "Coba lagi" on a failed reply (the last one only). */
   onRetry?: () => void;
+  /** In the right panel (mock): my message on a soft tint, the answer as
+   * plain text beside a small Jalak. */
+  docked?: boolean;
 }
 
 const Bubble = React.memo(
-  ({ m, busy, live, question, onRetry }: BubbleProps) => {
+  ({ m, busy, live, question, onRetry, docked }: BubbleProps) => {
     if (m.role === "user")
       return (
         <div className="flex justify-end">
-          <div className="max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me max-md:max-w-[290px] max-md:rounded-[16px] max-md:font-bold">
+          <div
+            className={
+              docked
+                ? "max-w-[88%] rounded-[14px] rounded-br-[4px] bg-accent-tint px-3 py-2 text-[13px] leading-normal font-semibold wrap-anywhere whitespace-pre-wrap text-ink"
+                : "max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me max-md:max-w-[290px] max-md:rounded-[16px] max-md:font-bold"
+            }
+          >
             {m.text}
           </div>
         </div>
       );
-    return (
+    const plain = docked && !m.error;
+    const body = (
       <div
         className={classNames(
-          "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px] wrap-anywhere",
+          "wrap-anywhere",
+          plain
+            ? "min-w-0 flex-1 text-[13px] leading-[1.6] text-ink"
+            : "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px]",
           // Phone (mock HP): an answer is plain text, a failed one a soft box.
-          m.error
-            ? "border-bad-line bg-bad-bg text-ink max-md:rounded-lg max-md:border-0 max-md:text-sm"
-            : "border-line bg-surface text-ink max-md:max-w-[330px] max-md:border-0 max-md:bg-transparent max-md:p-0",
+          !plain &&
+            (m.error
+              ? "border-bad-line bg-bad-bg text-ink max-md:rounded-lg max-md:border-0 max-md:text-sm md:border md:text-[13px]"
+              : "border-line bg-surface text-ink max-md:max-w-[330px] max-md:border-0 max-md:bg-transparent max-md:p-0"),
         )}
       >
         {m.error ? (
@@ -107,6 +119,14 @@ const Bubble = React.memo(
           </span>
         )}
       </div>
+    );
+    return plain ? (
+      <div className="flex items-start gap-2">
+        <Jalak3D size={22} className="mt-px shrink-0" />
+        {body}
+      </div>
+    ) : (
+      body
     );
   },
 );
@@ -226,8 +246,12 @@ const lastTopicBefore = (messages: AiMessage[], i: number) => {
   return undefined;
 };
 
-const AiChat = React.memo(() => {
+// Phones: a full-screen dialog over the page. ≥700px (docked): the "Tanya
+// AI" tab of the right panel (AppShell › RightPanel), which the panel's
+// tabs open and close.
+const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
   const open = useAiChatStore((s) => s.open);
+  const shown = open || docked;
   const messages = useAiChatStore((s) => s.messages);
   const word = useAiChatStore((s) => s.word);
   const busy = useAiChatStore((s) => s.busy);
@@ -247,7 +271,7 @@ const AiChat = React.memo(() => {
   // Distance from the bottom to restore once an older page is put in above.
   const keepFromBottom = useRef<number | null>(null);
   const [historyError, setHistoryError] = useState("");
-  const usage = useAiUsage(open);
+  const usage = useAiUsage(shown);
   // From the page in view and the words this learner keeps forgetting.
   const pageIdeas = useAiSuggestions();
 
@@ -291,19 +315,17 @@ const AiChat = React.memo(() => {
   // Opened from a word card: send its sentence for checking right away
   // ("cek AI"), or get ready for a question about it ("tanya AI").
   useEffect(() => {
-    if (!open || !pending) return;
+    if (!shown || !pending) return;
     const p = takePending();
     if (p?.text) void ask(p.text, p.mistake);
     else inputRef.current?.focus();
-  }, [open, pending, takePending, ask]);
+  }, [shown, pending, takePending, ask]);
 
-  // Escape or any press outside the panel closes it. A document listener
-  // rather than a backdrop, so that same press still reaches the page — e.g.
-  // another word card's "tanya AI" closes the panel and reopens it on that
-  // word in one click.
-  const push = useMediaQuery(AI_PUSH_QUERY);
+  // Phone: Escape or any press outside the panel closes it. A document
+  // listener rather than a backdrop, so that same press still reaches the
+  // page. Docked, the panel stays until its tab is left.
   useEffect(() => {
-    if (!open) return;
+    if (!open || docked) return;
     // A confirm dialog opened from the panel ("Hapus percakapan ini?") sits
     // outside it in the DOM: pressing its buttons or Escape answers the
     // dialog and must not close the panel too.
@@ -314,11 +336,9 @@ const AiChat = React.memo(() => {
       e.key === "Escape" && !asking() && !touring() && setOpen(false);
     const onPointer = (e: PointerEvent) => {
       const t = e.target as Element;
-      // The top bar's "Tanya AI" button toggles the panel itself, and beside
-      // the page (push mode) the page stays usable while it's open.
-      // So do the guide tour's popover and overlay (they sit outside it).
+      // The top bar's "Tanya AI" button toggles the panel itself; so do the
+      // guide tour's popover and overlay (they sit outside it).
       if (
-        push ||
         asking() ||
         t.closest?.("[data-ai-trigger], .driver-popover, .driver-overlay")
       )
@@ -331,7 +351,7 @@ const AiChat = React.memo(() => {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [open, setOpen, push]);
+  }, [open, docked, setOpen]);
 
   // Keep the newest message (and the streaming answer) in view. An older
   // page put in above keeps the learner where they were reading instead.
@@ -342,7 +362,7 @@ const AiChat = React.memo(() => {
       el.scrollTop = el.scrollHeight - keepFromBottom.current;
       keepFromBottom.current = null;
     } else el.scrollTop = el.scrollHeight;
-  }, [messages, open]);
+  }, [messages, shown]);
 
   const send = (text = draft) => {
     if (!text.trim() || busy) return;
@@ -365,10 +385,10 @@ const AiChat = React.memo(() => {
     const el = inputRef.current;
     if (!el) return;
     el.style.height = "";
-    if (!phone) return;
+    if (!phone && !docked) return;
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
-  }, [draft, phone, open, view]);
+  }, [draft, phone, docked, shown, view]);
 
   const quotaText = !usage
     ? "Gemini"
@@ -394,24 +414,31 @@ const AiChat = React.memo(() => {
   // tomorrow (history can still be opened).
   const quotaOut = !!usage && usage.limit !== null && usage.used >= usage.limit;
 
-  if (!open) return null;
+  if (!shown) return null;
+  const Root = docked ? "section" : "aside";
   return (
-    <aside
+    <Root
       ref={panelRef}
-      role="dialog"
+      role={docked ? undefined : "dialog"}
       aria-label="Tanya AI"
-      className={classNames(
-        "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface md:w-[400px] md:border-l-2 md:border-line",
-        // Over the page below 1100px; beside it (no shadow) above.
-        !push && "md:shadow-overlay",
-        push && "z-30",
-      )}
+      className={
+        docked
+          ? "flex h-full min-h-0 flex-col"
+          : "fixed inset-0 z-50 flex w-full flex-col bg-surface"
+      }
     >
       {/* Retro only: same stripe as above the page bar. Below it, the same
           height as the page's top bar (--bar-h), so both bottom lines meet
           in one straight line. */}
-      <div aria-hidden className="retro-stripe" />
-      <header className="flex h-(--bar-h) shrink-0 items-center gap-2 ai-head border-b-2 border-line px-4 pt-[env(safe-area-inset-top)] max-md:gap-1 max-md:pr-2 flat:border-b">
+      {!docked && <div aria-hidden className="retro-stripe" />}
+      <div
+        className={classNames(
+          "flex shrink-0 items-center gap-2 ai-head px-4 max-md:gap-1 max-md:pr-2",
+          docked
+            ? "min-h-11 border-b border-line py-1.5"
+            : "h-(--bar-h) border-b-2 border-line pt-[env(safe-area-inset-top)] flat:border-b",
+        )}
+      >
         {/* Phone (mock HP): back sits before the title. */}
         {view === "history" && (
           <IconButton
@@ -424,13 +451,27 @@ const AiChat = React.memo(() => {
             <LuChevronLeft aria-hidden size={22} className="text-ink" />
           </IconButton>
         )}
-        <span className="flex-1 text-xl leading-[26px] font-bold whitespace-nowrap text-ink max-md:text-[17px] max-md:font-extrabold">
-          {view === "history" ? "Riwayat" : "Tanya AI"}
-        </span>
+        {/* Docked, the panel's tab names it; only "Riwayat" is said. */}
+        {(!docked || view === "history") && (
+          <span
+            className={classNames(
+              "flex-1 font-bold whitespace-nowrap text-ink",
+              docked
+                ? "text-[13.5px]"
+                : "text-xl leading-[26px] max-md:text-[17px] max-md:font-extrabold",
+            )}
+          >
+            {view === "history" ? "Riwayat" : "Tanya AI"}
+          </span>
+        )}
         <span
           title={quotaText}
           data-guide={phone ? undefined : "ai-kuota"}
-          className="hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 md:inline-flex"
+          className={
+            docked
+              ? "min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink-3"
+              : "hidden min-h-[30px] min-w-0 shrink items-center rounded-full border-2 border-line px-2.5 text-[12px] font-semibold text-ink-2 md:inline-flex"
+          }
         >
           <span className="truncate">{quotaText}</span>
         </span>
@@ -486,14 +527,16 @@ const AiChat = React.memo(() => {
             </Menu.Item>
           </Menu>
         )}
-        <IconButton
-          aria-label="Tutup"
-          title="Tutup"
-          onClick={() => setOpen(false)}
-        >
-          <LuX aria-hidden size={18} />
-        </IconButton>
-      </header>
+        {!docked && (
+          <IconButton
+            aria-label="Tutup"
+            title="Tutup"
+            onClick={() => setOpen(false)}
+          >
+            <LuX aria-hidden size={18} />
+          </IconButton>
+        )}
+      </div>
 
       <div
         ref={listRef}
@@ -516,8 +559,10 @@ const AiChat = React.memo(() => {
         {view === "chat" && messages.length === 0 && (
           <div className="flex flex-col gap-3">
             {/* With the quota gone, the sad face on the quota card is enough. */}
-            {!quotaOut && <Jalak mood="bicara" className="max-md:hidden" />}
-            <p className="m-0 text-[15px] leading-[22px] text-ink-2 max-md:text-sm max-md:leading-5">
+            {!quotaOut && (
+              <Jalak3D mood="bicara" size={72} className="max-md:hidden" />
+            )}
+            <p className="m-0 text-[15px] leading-[22px] text-ink-2 max-md:text-sm max-md:leading-5 md:text-[12.5px] md:leading-normal">
               Tanya apa saja soal bahasa Inggris dan materi GoodEnglish, atau
               tulis kalimat bahasa Inggrismu untuk dicek apakah sudah benar.
             </p>
@@ -527,7 +572,7 @@ const AiChat = React.memo(() => {
                   type="button"
                   key={q}
                   onClick={() => void ask(q)}
-                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken max-md:min-h-12 max-md:rounded-[12px] max-md:text-[15px] max-md:font-bold flat:border flat:border-line"
+                  className="min-h-11 press cursor-pointer rounded-lg border-2 border-control bg-surface px-3.5 py-2.5 text-left text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken max-md:min-h-12 max-md:rounded-[12px] max-md:text-[15px] max-md:font-bold md:min-h-0 md:px-3 md:py-2 md:text-[12.5px] flat:border flat:border-line"
                 >
                   {q}
                 </button>
@@ -555,6 +600,7 @@ const AiChat = React.memo(() => {
                   <ContextCard text={topicOf(m)!} card={!!m.card} />
                 )}
               <Bubble
+                docked={docked}
                 m={m}
                 busy={busy}
                 live={busy && m.id === lastId && m.role === "model"}
@@ -572,7 +618,13 @@ const AiChat = React.memo(() => {
       </div>
 
       {view === "chat" && (
-        <footer className="flex flex-col gap-2 border-t-2 border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] max-md:px-5 max-md:pb-[max(16px,env(safe-area-inset-bottom))] flat:border-t">
+        <footer
+          className={
+            docked
+              ? "flex flex-col gap-2 border-t border-line px-3 pt-2.5 pb-3"
+              : "flex flex-col gap-2 border-t-2 border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] max-md:px-5 max-md:pb-[max(16px,env(safe-area-inset-bottom))] flat:border-t"
+          }
+        >
           {word && (
             <div className="flex">
               <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-accent-line bg-accent-tint py-0.5 pr-1 pl-2.5 text-[13px] font-semibold text-accent-edge max-md:flex max-md:flex-1 max-md:rounded-[12px] max-md:border-0 max-md:bg-sunken max-md:py-1 max-md:pl-3 max-md:font-bold max-md:text-ink">
@@ -613,6 +665,10 @@ const AiChat = React.memo(() => {
             className={classNames(
               "flex items-end gap-2",
               quotaOut && "max-md:hidden",
+              // Docked (mock): one box holding the field and a small send
+              // button.
+              docked &&
+                "rounded-xl border border-line bg-surface py-1.5 pr-1.5 pl-3 shadow-[0_1px_3px_rgb(31_30_29/0.05)] focus-within:border-ink-3",
             )}
           >
             <textarea
@@ -637,16 +693,20 @@ const AiChat = React.memo(() => {
               aria-label="Pertanyaan"
               data-guide="ai-input"
               disabled={quotaOut}
-              rows={phone ? 1 : 2}
+              rows={phone || docked ? 1 : 2}
               placeholder={
                 phone
                   ? "Tanya, atau tulis kalimatmu"
-                  : "Tanya apa saja, atau tulis kalimatmu untuk dicek…"
+                  : "Tanya apa saja, atau tulis kalimatmu"
               }
-              className={classNames(
-                FIELD_CLASS,
-                "max-h-40 flex-1 resize-none max-md:max-h-[118px] max-md:min-h-13 max-md:rounded-lg max-md:py-3.5 max-md:leading-[22px] max-md:font-normal",
-              )}
+              className={
+                docked
+                  ? "max-h-[92px] min-w-0 flex-1 resize-none border-0 bg-transparent py-1.5 text-[13px] leading-normal text-ink outline-none placeholder:text-ink-3 disabled:cursor-not-allowed"
+                  : classNames(
+                      FIELD_CLASS,
+                      "max-h-40 flex-1 resize-none max-md:max-h-[118px] max-md:min-h-13 max-md:rounded-lg max-md:py-3.5 max-md:leading-[22px] max-md:font-normal",
+                    )
+              }
             />
             {/* Icon only, like a chat app: a paper plane to send, a square
                 to stop the answer that is still streaming. */}
@@ -656,9 +716,18 @@ const AiChat = React.memo(() => {
                 aria-label="Berhenti"
                 title="Berhenti"
                 onClick={stopAiAnswer}
-                className="h-13 w-13 shrink-0 px-0 max-md:rounded-full! max-md:border-ink max-md:bg-ink max-md:text-surface"
+                className={
+                  docked
+                    ? "size-8! min-h-0! shrink-0 rounded-md! p-0! disabled:border-transparent! disabled:bg-accent/30! disabled:text-on-accent!"
+                    : "h-13 w-13 shrink-0 px-0 max-md:rounded-full! max-md:border-ink max-md:bg-ink max-md:text-surface"
+                }
               >
-                <LuSquare aria-hidden size={20} fill="currentColor" />
+                <LuSquare
+                  aria-hidden
+                  size={docked ? 12 : 20}
+                  fill="currentColor"
+                  className="shrink-0"
+                />
               </Button>
             ) : (
               <Button
@@ -667,15 +736,23 @@ const AiChat = React.memo(() => {
                 title="Kirim (Enter)"
                 onClick={() => send()}
                 disabled={quotaOut || !draft.trim()}
-                className="h-13 w-13 shrink-0 px-0 max-md:rounded-full!"
+                className={
+                  docked
+                    ? "size-8! min-h-0! shrink-0 rounded-md! p-0! disabled:border-transparent! disabled:bg-accent/30! disabled:text-on-accent!"
+                    : "h-13 w-13 shrink-0 px-0 max-md:rounded-full!"
+                }
               >
-                <LuSendHorizontal aria-hidden size={24} />
+                {docked ? (
+                  <LuArrowUp aria-hidden size={16} className="shrink-0" />
+                ) : (
+                  <LuSendHorizontal aria-hidden size={24} />
+                )}
               </Button>
             )}
           </div>
         </footer>
       )}
-    </aside>
+    </Root>
   );
 });
 

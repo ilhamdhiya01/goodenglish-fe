@@ -5,8 +5,8 @@ import React from "react";
 
 import { useTodayLine } from "./useTodayLine";
 
-// Phone top bar: "Hari ini 2/5", to the Rencana page (TodayBar on wider
-// screens). Small enough that it has no hide button.
+// Phone top bar: "Hari ini 2/5", to the Rencana page (wider screens show it
+// at the foot of the right panel).
 const TodayChip = () => {
   const today = useTodayLine();
   if (!today) return null;

@@ -19,23 +19,29 @@ const THURSDAY = "2026-11-19T09:00:00";
 const SATURDAY = "2026-11-14T09:00:00";
 const dayOf = (iso: string) => Math.floor(Date.parse(iso) / 86400000);
 
-const langkah = (page: Page) =>
-  page.getByRole("list", { name: "Langkah hari ini" }).locator(":scope > li");
-const step = (page: Page, name: string) =>
-  langkah(page).filter({ hasText: new RegExp(`^(\\d|✓)?${name}`) });
-
 const isPhone = (page: Page) => page.viewportSize()!.width < 700;
-/** Opens a step: its "Buka →"; on a phone the row itself, or the current
- * step's button. */
-const openStep = (page: Page, name: string) =>
-  (isPhone(page)
-    ? step(page, name).getByRole("button").first()
-    : step(page, name).getByRole("button", { name: "Buka →" })
-  ).click();
-/** Phone: the duration and "Mulai ulang minggu ini" sit in Atur. */
-const atur = async (page: Page) => {
-  if (isPhone(page))
-    await page.getByRole("button", { name: "Atur hari ini" }).click();
+// The steps are the balls (radios) of the orbit, named "Kata · 2/6" or
+// "Ulang, selesai" (every screen width).
+const orbit = (page: Page) =>
+  page.getByRole("radiogroup", { name: "Langkah hari ini" });
+const langkah = (page: Page) => orbit(page).getByRole("radio");
+const step = (page: Page, name: string) =>
+  orbit(page).getByRole("radio", { name: new RegExp(`^${name}`) });
+/** The step shows this (its progress, or "selesai"). */
+const expectStep = (page: Page, name: string, text: string) =>
+  expect(step(page, name)).toHaveAccessibleName(new RegExp(text, "i"));
+/** Opens a step: turn the orbit to it and press "Buka". */
+const openStep = async (page: Page, name: string) => {
+  await step(page, name).click();
+  await page.getByRole("button", { name: "Buka", exact: true }).click();
+};
+/** The duration: phones, a chip that opens the choices; wider, a switch in
+ * the tab row. */
+const pickDurasi = async (page: Page, d: number) => {
+  if (isPhone(page)) {
+    await page.getByRole("button", { name: /^\d+ mnt$/ }).click();
+    await page.getByRole("menuitemradio", { name: `${d} menit` }).click();
+  } else await page.getByRole("button", { name: `${d} mnt` }).click();
 };
 
 // Every menu Rencana can use.
@@ -83,22 +89,21 @@ test.describe("hari kerja", () => {
     api,
   }) => {
     await at(page, MONDAY);
-    const phone = isPhone(page);
     await expect(
-      page.getByText(phone ? "0 dari 6 langkah · 25 menit" : "Hari ini 0/6"),
+      isPhone(page)
+        ? page.getByText("0/6 langkah", { exact: true })
+        : page.getByRole("link", { name: /^Hari ini\s*0\/6 langkah$/ }),
     ).toBeVisible();
     await expect(langkah(page)).toHaveCount(6);
     await expect(page.getByText("Selesai", { exact: true })).toHaveCount(0);
     await expect(
-      page.getByRole("button", {
-        name: phone ? "Mulai Ulang" : "Lanjut: Ulang →",
-      }),
+      // "Mulai" while nothing is done yet, then "Lanjut".
+      page.getByRole("button", { name: "Mulai: Ulang" }),
     ).toBeVisible();
 
-    await atur(page);
-    await page.getByRole("button", { name: "15 menit" }).click();
+    await pickDurasi(page, 15);
     await expect(langkah(page)).toHaveCount(4);
-    await page.getByRole("button", { name: "40 menit" }).click();
+    await pickDurasi(page, 40);
     await expect(langkah(page)).toHaveCount(8);
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))
@@ -111,6 +116,8 @@ test.describe("hari kerja", () => {
 
   test("Pakai: tiga kalimat dicek AI sekaligus", async ({ page, api }) => {
     await at(page, MONDAY);
+    // The form shows while the Pakai ball is in front of the orbit.
+    await step(page, "Pakai").click();
     const pakai = page.locator("#pakai");
     await pakai.getByLabel("Kalimat 1").fill("I goed to the office.");
     await pakai.getByLabel("Kalimat 2").fill("She likes coffee.");
@@ -119,31 +126,32 @@ test.describe("hari kerja", () => {
     // One call for the three sentences.
     await expect.poll(() => api.checks.length).toBe(1);
     await expect(page.getByText("I went to the office.")).toBeVisible();
-    await expect(step(page, "Pakai").getByText("Selesai")).toBeVisible();
+    await expectStep(page, "Pakai", "Selesai");
     await expect
       .poll(() => api.laporan.filter((l) => l.jenis === "kalimat_dicek").length)
       .toBe(3);
 
     // The results come back from the log after a reload.
     await page.reload();
+    await step(page, "Pakai").click();
     await expect(
       page.locator("#pakai").getByText("I went to the office."),
     ).toBeVisible();
-    await expect(page.locator("#pakai")).toContainText("3/3 kalimat");
+    await expectStep(page, "Pakai", "selesai");
   });
 
   test("Kata: hitungan naik saat menandai, turun saat dibatalkan", async ({
     page,
   }) => {
     await at(page, MONDAY);
-    await expect(step(page, "Kata")).toContainText("0/6");
+    await expectStep(page, "Kata", "0/6");
     await page.goto("/vocab");
     await markKnown(page.locator("article").first());
     await page
       .getByRole("link", { name: /^Rencana/ })
       .first()
       .click();
-    await expect(step(page, "Kata")).toContainText("1/6");
+    await expectStep(page, "Kata", "1/6");
     // In-app navigation (a reload would re-read the fixed mock progress).
     await page
       .getByRole("link", { name: /^Kosakata/ })
@@ -159,7 +167,7 @@ test.describe("hari kerja", () => {
       .getByRole("link", { name: /^Rencana/ })
       .first()
       .click();
-    await expect(step(page, "Kata")).toContainText("0/6");
+    await expectStep(page, "Kata", "0/6");
   });
 
   test("Buka → dalam aplikasi membawa ?mode=pendek ke Main peran", async ({
@@ -182,21 +190,55 @@ test.describe("hari kerja", () => {
     api,
   }) => {
     await at(page, MONDAY);
-    if (isPhone(page)) {
-      await atur(page);
-      await page
-        .getByRole("button", { name: "Mulai ulang minggu ini" })
-        .click();
-    } else {
-      await page.getByRole("button", { name: "Menu rencana" }).click();
-      await page
-        .getByRole("menuitem", { name: "Mulai ulang minggu ini" })
-        .click();
-    }
+    await page.getByRole("button", { name: "Menu rencana" }).click();
+    await page
+      .getByRole("menuitem", { name: "Mulai ulang minggu ini" })
+      .click();
     await acceptConfirm(page, "Mulai ulang");
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))
       .toContain('"mulai":');
+  });
+});
+
+test.describe("kepala", () => {
+  test.use({
+    mock: {
+      session: { ...semua, menus: [...semua.menus, "progress" as const] },
+      progress: { level: "pre", weeks: { pre: "1" } },
+    },
+  });
+
+  test("sapaan, baris tanggal, tab Minggu ini dan Progres", async ({
+    page,
+  }) => {
+    await at(page, MONDAY);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Selamat pagi" }),
+    ).toBeVisible();
+    await expect(page.getByText(/^Senin, 16 Nov · Minggu 1 · /)).toBeVisible();
+    const tabs = page.getByRole("tablist", { name: "Bagian Rencana" });
+    // "⋯" holds only "Mulai ulang"; weeks are changed in "Minggu ini".
+    await page.getByRole("button", { name: "Menu rencana" }).click();
+    await expect(page.getByRole("menuitemradio")).toHaveCount(0);
+    await expect(
+      page.getByRole("menuitem", { name: "Mulai ulang minggu ini" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await tabs.getByRole("tab", { name: "Minggu ini" }).click();
+    await expect(langkah(page)).toHaveCount(0);
+    // The open week sits on top; the list holds only the other weeks.
+    const weeks = page.getByRole("navigation", { name: "Pindah minggu" });
+    await expect(weeks.getByRole("button", { name: /^1 · / })).toHaveCount(0);
+    await weeks.getByRole("button", { name: /^2 · / }).click();
+    await expect(page.getByText(/^Senin, 16 Nov · Minggu 2 · /)).toBeVisible();
+    await expect(weeks.getByRole("button", { name: /^1 · / })).toBeVisible();
+    await expect(weeks.getByRole("button", { name: /^2 · / })).toHaveCount(0);
+    await tabs.getByRole("tab", { name: "Hari ini" }).click();
+    await expect(langkah(page)).toHaveCount(6);
+    await tabs.getByRole("tab", { name: "Progres" }).click();
+    await expect(page).toHaveURL(/\/progress/);
   });
 });
 
@@ -233,7 +275,7 @@ test.describe("data lama", () => {
 
   test("hari lama tetap dihitung untuk streak", async ({ page }) => {
     await at(page, TUESDAY);
-    // The head is per screen width (phone / wider): the visible one.
+    // Phones: the line over the orbit; wider, the right panel.
     await expect(
       page.getByText(/Streak\s*1\s*hari/).filter({ visible: true }),
     ).toBeVisible();
@@ -253,12 +295,28 @@ test.describe("checkpoint", () => {
     }) => {
       await at(page, SATURDAY);
       await expect(langkah(page)).toHaveCount(1);
-      await expect(page.getByText(/Checkpoint minggu ini/)).toBeVisible();
-      await expect(
-        page.getByText(
-          "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",
-        ),
-      ).toBeVisible();
+      await expect(page.getByText(/^Checkpoint minggu/)).toBeVisible();
+      const missing = page.getByText(
+        "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",
+      );
+      if (isPhone(page)) await expect(missing).toBeVisible();
+      else {
+        // The right panel: each requirement says "belum" itself, no extra
+        // line repeating them.
+        await expect(missing).toHaveCount(0);
+        const panel = page.getByRole("complementary", {
+          name: "Panel samping",
+        });
+        for (const name of [
+          /^Kosakata/,
+          /^Grammar/,
+          /^Menyimak/,
+          /^Tugas nyata/,
+        ])
+          await expect(panel.getByRole("link", { name })).toContainText(
+            "belum",
+          );
+      }
     });
   });
 

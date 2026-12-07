@@ -49,7 +49,7 @@ const phoneTabs = async (page: Page) => {
   // Lowest accuracy first, each row its practice link.
   const topics = page.getByRole("link", { name: /^Latih .*% · \d+ soal$/ });
   await expect(topics.first()).toHaveAccessibleName(
-    /^Latih Memilih tense\s*50% · 12 soal$/,
+    /^Latih Tense\s*50% · 12 soal$/,
   );
   await expect(topics.first()).toHaveAttribute("href", "/grammar/tense");
   await expect(topics.nth(1)).toContainText("90%");
@@ -108,10 +108,10 @@ test.describe("pelajar", () => {
       .getByRole("heading", { name: "Akurasi per topik grammar" })
       .locator("xpath=../..")
       .getByRole("listitem");
-    await expect(topics.first()).toContainText("Memilih tense");
+    await expect(topics.first()).toContainText("Tense");
     await expect(topics.first()).toContainText("50% (12 soal)");
     await expect(
-      page.getByRole("link", { name: "Latih Memilih tense" }),
+      page.getByRole("link", { name: "Latih Tense" }),
     ).toHaveAttribute("href", "/grammar/tense");
     await expect(topics.nth(1)).toContainText("90%");
 
@@ -200,7 +200,7 @@ test.describe("admin", () => {
     await expect(
       dialog.getByRole("heading", { name: "Akurasi per topik grammar" }),
     ).toBeVisible();
-    await expect(dialog.getByText("Memilih tense")).toBeVisible();
+    await expect(dialog.getByText("Tense", { exact: true })).toBeVisible();
     await expect(dialog.getByRole("link", { name: /Latih/ })).toHaveCount(0);
     await expect(
       dialog.getByRole("heading", { name: "Fokus minggu ini" }),

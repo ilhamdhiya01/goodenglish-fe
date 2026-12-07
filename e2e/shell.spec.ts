@@ -1,5 +1,6 @@
 import {
   clickAccountAction,
+  openAiPanel,
   openApp,
   openMore,
   openSettings,
@@ -85,58 +86,154 @@ test("pemilih level membuka keempat level dan mengganti level", async ({
   ).toBeVisible();
 });
 
-test("baris Hari ini: tidak di Rencana, bisa disembunyikan untuk hari ini", async ({
+test("Hari ini: chip di HP; di layar lebar angka di panel kanan menuju langkah berikutnya", async ({
   page,
 }) => {
-  await openApp(page, "/plan");
-  const hide = page.getByRole("button", { name: "Sembunyikan untuk hari ini" });
-  await expect(hide).toHaveCount(0);
-  // The full day is on the page itself.
-  await expect(
-    page.getByRole("list", { name: "Langkah hari ini" }),
-  ).toBeVisible();
-
-  await page.goto("/vocab");
-  // Phone: a small chip in the top bar, to Rencana; it has no hide button.
+  await openApp(page, "/vocab");
   if (isPhone(page.viewportSize()!.width)) {
     await expect(
       page.getByRole("link", { name: /^Hari ini \d+\/\d+\s*, buka Rencana$/ }),
     ).toBeVisible();
     return;
   }
-  const line = page.getByText(/^Hari ini \d+\/\d+$/);
-  await expect(line).toBeVisible();
-  await page
-    .getByRole("button", { name: "Sembunyikan untuk hari ini" })
+  const panel = page.getByRole("complementary", { name: "Panel samping" });
+  await panel
+    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah$/ })
     .click();
-  await expect(line).toHaveCount(0);
+  // The day's first step is Ulang.
+  await expect(page).toHaveURL(/\/review/);
+});
+
+test("panel kanan: Hari ini berisi checkpoint dan ujian; bisa disembunyikan dan diingat", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const panel = page.getByRole("complementary", { name: "Panel samping" });
+  await expect(panel.getByRole("tab", { name: "Hari ini" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(panel.getByText(/^Checkpoint minggu \d+$/)).toBeVisible();
+  // Only the requirements of the menus this token has.
+  for (const name of [/^Kosakata/, /^Grammar/])
+    await expect(panel.getByRole("link", { name })).toBeVisible();
+  await expect(panel.getByText(/^Ujian akhir level · /)).toBeVisible();
+  await page.getByRole("button", { name: "Sembunyikan panel kanan" }).click();
+  await expect(panel).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
-  await expect(hide).toHaveCount(0);
+  await expect(panel).toHaveCount(0);
+  await page.getByRole("button", { name: "Tampilkan panel kanan" }).click();
+  await expect(panel).toBeVisible();
+});
+
+test("tab halaman: satu per menu yang dibuka, kembali ke halaman terakhirnya, bisa dibuang", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const tabs = page.getByRole("navigation", { name: "Tab halaman" });
+  await expect(tabs.getByRole("link")).toHaveCount(1);
+  // The only tab can't be dropped.
+  await expect(tabs.getByRole("button")).toHaveCount(0);
+  const nav = page.getByRole("navigation", { name: "Menu utama" });
+  await nav.getByRole("link", { name: /^Grammar/ }).click();
+  await expect(tabs.getByRole("link")).toHaveCount(2);
+  await expect(tabs.getByRole("link", { name: "Grammar" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  // /grammar opens its first section.
+  await expect(page).toHaveURL(/\/grammar\/\w+/);
+  const grammarUrl = page.url();
+  await tabs.getByRole("link", { name: "Rencana" }).click();
+  await expect(page).toHaveURL(/\/plan/);
+  await tabs.getByRole("link", { name: "Grammar" }).click();
+  await expect(page).toHaveURL(grammarUrl);
+  // Dropping the open tab shows its neighbour.
+  await tabs.getByRole("button", { name: "Buang tab Grammar" }).click();
+  await expect(page).toHaveURL(/\/plan/);
+  await expect(tabs.getByRole("link")).toHaveCount(1);
+});
+
+test("desktop: bar atas penuh berisi logo, jejak halaman, cari, level, panduan dan menu akun", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const bar = page.getByRole("banner");
+  await expect(
+    bar.getByRole("link", { name: "GoodEnglish", exact: true }),
+  ).toHaveAttribute("href", "/plan");
+  const crumb = bar.getByRole("navigation", { name: "Jejak halaman" });
+  await expect(crumb).toContainText("Pre-intermediate");
+  await expect(crumb).toContainText("Kosakata");
+  await expect(
+    bar.getByRole("combobox", { name: "Cari kata di semua level" }),
+  ).toBeVisible();
+  await expect(bar.getByRole("button", { name: /pilih level$/ })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Panduan" })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Menu akun" })).toBeVisible();
+  await page.goto("/grammar");
+  await expect(crumb).toContainText("Grammar");
+});
+
+test("desktop: menu samping bisa diciutkan jadi rel ikon, dan diingat", async ({
+  page,
+}) => {
+  await openApp(page, "/plan");
+  test.skip(isPhone(page.viewportSize()!.width), "desktop frame");
+  const side = page.getByRole("complementary", { name: "Navigasi" });
+  const width = async () => (await side.boundingBox())!.width;
+  expect(await width()).toBeGreaterThan(180);
+  await page.getByRole("button", { name: "Ciutkan menu samping" }).click();
+  await expect.poll(width).toBeLessThan(90);
+  // Still every menu, named by its icon's label.
+  const nav = page.getByRole("navigation", { name: "Menu utama" });
+  await expect(nav.getByRole("link", { name: /^Kosakata/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Memuat…")).toHaveCount(0, { timeout: 15_000 });
+  expect(await width()).toBeLessThan(90);
+  await page.getByRole("button", { name: "Lebarkan menu samping" }).click();
+  await expect.poll(width).toBeGreaterThan(180);
 });
 
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await openApp(page, "/vocab");
   // aria-hidden while invisible, so not found by role until it shows.
-  const top = page.locator('button[aria-label="Kembali ke atas"]');
+  const top = page.locator('button[aria-label="Kembali ke atas"]:visible');
   await expect(top).toHaveCSS("opacity", "0");
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 3));
   await expect(top).toHaveCSS("opacity", "1");
+  // Wider: at the page's right edge, not over the right panel.
+  if (!isPhone(page.viewportSize()!.width)) {
+    const panel = page.getByRole("complementary", { name: "Panel samping" });
+    if (await panel.isVisible()) {
+      const b = (await top.boundingBox())!;
+      const p = (await panel.boundingBox())!;
+      expect(b.x + b.width).toBeLessThan(p.x);
+    }
+  }
   await top.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 });
 
-test("Tanya AI: tombol di bar atas membuka panel, Esc menutupnya", async ({
+test("Tanya AI: tombol di bar atas HP / tab di panel kanan", async ({
   page,
 }) => {
   await openApp(page, "/plan");
-  await page.getByRole("button", { name: "Tanya AI" }).click();
-  const panel = page.getByRole("dialog", { name: "Tanya AI" });
+  const panel = await openAiPanel(page);
   await expect(panel).toBeVisible();
-  // The panel still overlays the top bar until stage 9 makes it push the
-  // page aside; then the same button will close it too.
-  await page.keyboard.press("Escape");
-  await expect(panel).toHaveCount(0);
+  // Phone: a full-screen dialog that Escape closes. Wider: a tab of the
+  // right panel, with no top-bar button of its own.
+  if (isPhone(page.viewportSize()!.width)) {
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  } else
+    await expect(
+      page.getByRole("banner").getByRole("button", { name: "Tanya AI" }),
+    ).toHaveCount(0);
 });
 
 test("HP: Pengaturan berisi Tema dan Suara sebagai layar sendiri", async ({
@@ -173,6 +270,7 @@ test.describe("token terbatas", () => {
     await expect(page.getByRole("button", { name: "Lainnya" })).toHaveCount(0);
     await clickAccountAction(page, "Impor progres");
     await expect(page.getByRole("button", { name: "Tanya AI" })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Tanya AI" })).toHaveCount(0);
     // Phone: no Lainnya, so Tes penempatan is in Pengaturan.
     if (isPhone(page.viewportSize()!.width))
       await expect(

@@ -84,7 +84,7 @@ describe("buildProgressReport", () => {
     ]);
     expect(r.focus[0]).toMatchObject({
       href: "/grammar/tense",
-      title: "Latih Memilih tense",
+      title: "Latih Tense",
     });
     // No Grammar menu on the token: no grammar recommendation.
     expect(

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import React, { useMemo } from "react";
-import { LuCircleCheck } from "react-icons/lu";
+import { LuCircleCheck, LuNewspaper } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import Lead from "@/components/ui/lead";
+import PageHead from "@/components/ui/page-head";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import { LEVELS } from "@/const/levels.constant";
@@ -24,33 +24,60 @@ import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { useReadingStore } from "@/stores/useReadingStore";
 
-const TextCard = ({ t, label }: { t: ReadingText; label: string }) => {
+// Wider (three-column layout): one row per text, no box: a ball, the title
+// with its kind / length / reading time, and the status on the right.
+const TextLine = ({
+  t,
+  label,
+  ball,
+}: {
+  t: ReadingText;
+  label: string;
+  ball: string;
+}) => {
   const isDone = !!useReadingStore((s) => s.done[t.id]);
   return (
-    <li>
+    <li className="border-t border-line first:border-t-0">
       <Link
         href={ROUTES.readingText(t.id)}
-        className="flex h-full press flex-col gap-1.5 rounded-xl border-2 border-line bg-surface px-4 py-3.5 edge-card focus-ring hover:bg-sunken"
+        className="group flex items-center gap-3 rounded-md px-2 py-3 text-ink no-underline focus-ring hover:bg-sunken"
       >
-        <span className="text-[13px] font-semibold text-ink-2">{label}</span>
-        <span className="text-[17px] leading-6 font-bold text-ink">
-          {t.title}
+        <span
+          aria-hidden
+          style={{ "--ball": ball } as React.CSSProperties}
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-white orb-ball"
+        >
+          <LuNewspaper size={15} />
         </span>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-ink-2">
-          <span>± {readingMinutes(t.wordCount)} menit baca</span>
-          {isDone ? (
-            <span className="inline-flex items-center gap-1 text-ok">
-              <LuCircleCheck aria-hidden size={15} />
-              Selesai
-            </span>
-          ) : (
-            <span>Belum dibaca</span>
-          )}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[14px] font-bold group-hover:text-link">
+            {t.title}
+          </span>
+          <span className="text-[12.5px] font-medium text-ink-2">
+            {label} · ± {readingMinutes(t.wordCount)} menit baca
+          </span>
         </span>
+        {isDone ? (
+          <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-bold text-ok">
+            <LuCircleCheck aria-hidden size={14} />
+            Selesai
+          </span>
+        ) : (
+          <span className="shrink-0 text-[12px] font-bold text-ink-3">
+            Belum dibaca
+          </span>
+        )}
       </Link>
     </li>
   );
 };
+
+/** Section label of the list ("BACAAN HARIAN · …"). */
+const ListLabel = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="m-0 mb-1 text-[10.5px] font-extrabold tracking-[0.06em] text-ink-3 uppercase">
+    {children}
+  </h2>
+);
 
 // Phone (mock HP): one row per text, the status on the right.
 const TextRow = ({ t, label }: { t: ReadingText; label: string }) => {
@@ -212,34 +239,25 @@ const ReadingList = () => {
   }
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex max-w-[760px] flex-col gap-1.5">
-        <SectionLabel tone="green">
-          {String(levelName)} · minggu {week}
-        </SectionLabel>
-        <PageHeading>Bacaan</PageHeading>
-        <Lead>
-          Temui lagi kosakata minggu ini di dalam cerita pendek. Ketuk kata
-          untuk melihat arti dan mendengarnya, simpan kata baru ke Ulang, lalu
-          jawab 5 soal pemahaman.
-        </Lead>
-      </div>
+    <section className="flex flex-col gap-6">
+      <PageHead
+        title="Bacaan"
+        lead={`${String(levelName)} · Minggu ${week} · Temui lagi kosakata minggu ini di dalam cerita pendek. Ketuk kata untuk melihat arti dan mendengarnya, simpan kata baru ke Ulang, lalu jawab 5 soal pemahaman.`}
+      />
 
       {status ?? (
         <>
           {!!daily.length && (
-            <div className="flex flex-col gap-2.5">
-              <h2 className="m-0 text-base font-bold text-ink">
-                Bacaan harian
-                <span className="ml-2 text-[13px] font-semibold text-ink-2">
-                  · teks baru setiap hari, tema bebas
-                </span>
-              </h2>
-              <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
+            <div className="flex flex-col">
+              <ListLabel>
+                Bacaan harian · teks baru setiap hari, tema bebas
+              </ListLabel>
+              <ul className="m-0 list-none p-0">
                 {daily.map((t) => (
-                  <TextCard
+                  <TextLine
                     key={t.id}
                     t={t}
+                    ball="#c9a6d6"
                     label={`${dailyLabel(t.day!)} · ${t.wordCount} kata`}
                   />
                 ))}
@@ -247,22 +265,19 @@ const ReadingList = () => {
             </div>
           )}
           {groups.map((g) => (
-            <div key={g.week} className="flex flex-col gap-2.5">
-              <h2 className="m-0 text-base font-bold text-ink">
+            <div key={g.week} className="flex flex-col">
+              <ListLabel>
                 Minggu {g.week}
-                {g.week === week && (
-                  <span className="ml-2 text-[13px] font-semibold text-accent-edge">
-                    · minggu ini
-                  </span>
-                )}
-              </h2>
-              <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
+                {g.week === week && " · minggu ini"}
+              </ListLabel>
+              <ul className="m-0 list-none p-0">
                 {g.texts.map((t) => {
                   const [min, max] = SLOT_WORDS[t.slot];
                   return (
-                    <TextCard
+                    <TextLine
                       key={t.id}
                       t={t}
+                      ball="#8fa8d9"
                       label={`Teks ${t.slot} · ${min}–${max} kata`}
                     />
                   );

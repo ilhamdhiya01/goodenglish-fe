@@ -93,7 +93,7 @@ export const learnHref = (id: string): string => {
 /** Kesalahan umum card groups → category. */
 export const ERROR_GROUP_CATEGORY: Record<string, string> = {
   "Lupa kata be": "am-is-are",
-  // The -s rule is in Cheat sheet "Kapan pakai tense apa", not "Lima aturan dasar".
+  // The -s rule is in Cheat sheet "Kapan pakai tense apa", not "Aturan dasar".
   "Lupa -s untuk he/she/it": "tense",
   "Artikel a / an / the": "a-an-the",
   "Preposisi setelah kata kerja": "preposisi-lain",

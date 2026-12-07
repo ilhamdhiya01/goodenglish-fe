@@ -371,7 +371,7 @@ const ScenarioPage = React.memo(() => {
         </Lead>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-7">
         {/* Phone: one select; wider screens: the list grouped by level,
             the learner's own level first. */}
         <FieldLabel label="Skenario" className="lg:hidden">
@@ -392,7 +392,7 @@ const ScenarioPage = React.memo(() => {
         </FieldLabel>
         <nav
           aria-label="Daftar skenario"
-          className="hidden flex-col gap-3 rounded-xl border-2 border-line bg-surface p-2 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
+          className="hidden flex-col gap-3 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex"
         >
           {byLevel.map((g, gi) => (
             <div key={g.lv} className="flex flex-col gap-1">

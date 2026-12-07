@@ -34,6 +34,7 @@ import {
 } from "@/lib/helpers/storage.helper";
 import { useSession } from "@/lib/hooks/auth/useSession";
 import { useProgress } from "@/lib/hooks/progress/useProgress";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import {
   kirimLaporan,
   muatLaporan,
@@ -47,6 +48,7 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { useShellStore } from "@/stores/useShellStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 import { useAccountActions } from "../account/useAccountActions";
@@ -54,9 +56,11 @@ import ImportPrompt from "../import-prompt";
 import BottomNav from "../nav/BottomNav";
 import IconRail from "../nav/IconRail";
 import Sidebar from "../nav/Sidebar";
+import PageTabs from "../page-tabs/PageTabs";
+import RightPanel from "../right-panel/RightPanel";
 import ScrollTopButton from "../scroll-top-button";
-import TodayBar from "../today-bar";
 import TopBar from "../top-bar";
+import DesktopBar from "../top-bar/DesktopBar";
 
 // This browser already answered the "import old progress?" question.
 const IMPORT_DECIDED_KEY = "vocab-import-decided-v1";
@@ -94,6 +98,11 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const setSession = useAccessStore((s) => s.setSession);
   const { actions, extras } = useAccountActions();
   const aiOpen = useAiChatStore((s) => s.open);
+  const sideOpen = useShellStore((s) => s.sideOpen);
+  const rightOpen = useShellStore((s) => s.rightOpen);
+  const overlayOpen = useShellStore((s) => s.overlayOpen);
+  const wide = useMediaQuery("(min-width: 68.75rem)");
+  const phone = useMediaQuery("(width < 43.75rem)");
 
   const [ready, setReady] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
@@ -165,6 +174,12 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     if (!session || !progress || ready || legacy) return;
     start(progress);
   }, [session, progress, ready, legacy, start]);
+
+  // ≥700px Tanya AI lives in the right panel: whatever opens it (a word
+  // card's "Tanya AI") shows its tab.
+  useEffect(() => {
+    if (aiOpen && !phone) useShellStore.getState().showTab("ai");
+  }, [aiOpen, phone]);
 
   // Routes this token may not open bounce to its first allowed menu; the
   // admin dashboard lives outside this shell.
@@ -280,6 +295,11 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   // before the redirect effect above runs.
   const menuAllowed = !!session?.menus.includes(menuOfPath(pathname));
   const hasAi = !!session?.menus.includes("ai");
+  // The right panel: "Hari ini" reads Rencana, plus Tanya AI. A token with
+  // neither has no panel (and no toggle for it).
+  const hasPlan = !!session?.menus.includes("plan");
+  const hasPanel = hasPlan || hasAi;
+  const column = hasPanel && wide && rightOpen;
 
   if (!ready || !menuAllowed) {
     return (
@@ -291,45 +311,73 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
 
   return (
     // --bar-h / --shell-top (the sticky top bar, plus Retro's stripe) live in
-    // globals.css.
-    <div
-      className={classNames(
-        "min-h-dvh md:grid md:grid-cols-[88px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)]",
-        // ≥1100px the open Tanya AI panel sits beside the page: make room.
-        aiOpen && hasAi && "lg:pr-[400px]",
-      )}
-    >
+    // globals.css. ≥700px: the frame's bar across the top, then sidebar (or
+    // icon rail) | page. The page scrolls the document; the side columns
+    // stick under the bar.
+    <div className="min-h-dvh">
       <TtsBootstrap />
       <RencanaWriter />
       <ActivityTracker />
       <GuideHost />
-      <Sidebar className="hidden lg:flex" />
-      <IconRail className="hidden md:flex lg:hidden" />
-      {/* notebook-page: ruled paper, spiral and margin in Buku tulis only.
-          Phone: at least the screen's height, so a short page's paper
-          doesn't stop halfway (wider, the grid row stretches it). */}
-      <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
-        {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
-        <div aria-hidden className="retro-stripe" />
-        <TopBar actions={actions} hasAi={hasAi} />
-        <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
-          {/* One h1 per page for screen readers; the visible titles are h2.
-              main is a size container: pages pick one or two columns from
-              the room they get (less while Tanya AI sits beside them). */}
-          <h1 className="sr-only">
-            {NAV.find((n) => isActivePath(pathname, n.path))?.label ??
-              "GoodEnglish"}
-          </h1>
-          <TodayBar />
-          {children}
-        </main>
+      {/* Retro only: the print stripe above the bar (also atop Tanya AI). */}
+      <div aria-hidden className="retro-stripe" />
+      <DesktopBar actions={actions} hasPanel={hasPanel} />
+      <div
+        className={classNames(
+          "md:grid",
+          column
+            ? sideOpen
+              ? "lg:grid-cols-[224px_minmax(0,1fr)_340px]"
+              : "md:grid-cols-[64px_minmax(0,1fr)_340px]"
+            : sideOpen
+              ? "md:grid-cols-[64px_minmax(0,1fr)] lg:grid-cols-[224px_minmax(0,1fr)]"
+              : "md:grid-cols-[64px_minmax(0,1fr)]",
+        )}
+      >
+        <Sidebar className={sideOpen ? "hidden lg:flex" : "hidden"} />
+        <IconRail
+          className={sideOpen ? "hidden md:flex lg:hidden" : "hidden md:flex"}
+        />
+        {/* notebook-page: ruled paper, spiral and margin in Buku tulis only.
+            Phone: at least the screen's height, so a short page's paper
+            doesn't stop halfway (wider, the grid row stretches it). */}
+        <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
+          <TopBar actions={actions} hasAi={hasAi} />
+          <PageTabs className="max-md:hidden" />
+          <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
+            {/* One h1 per page for screen readers; the visible titles are h2.
+                main is a size container: pages pick one or two columns from
+                the room they get (less while Tanya AI sits beside them). */}
+            <h1 className="sr-only">
+              {NAV.find((n) => isActivePath(pathname, n.path))?.label ??
+                "GoodEnglish"}
+            </h1>
+            {children}
+          </main>
+        </div>
+        {column && (
+          <RightPanel
+            hasPlan={hasPlan}
+            hasAi={hasAi}
+            className="sticky top-(--frame-top) z-20"
+          />
+        )}
       </div>
+      {/* 700–1099px: the panel floats over the page until closed. */}
+      {hasPanel && !wide && !phone && overlayOpen && (
+        <RightPanel
+          hasPlan={hasPlan}
+          hasAi={hasAi}
+          className="fixed top-(--frame-top) right-0 bottom-0 z-40 h-auto! w-[340px] shadow-overlay"
+        />
+      )}
       <BottomNav actions={actions} className="md:hidden" />
-      <ScrollTopButton />
+      <ScrollTopButton panel={column} />
       {extras}
       <Tests.TestHost />
       <IosInstallSheet />
-      {hasAi && <AiChat />}
+      {/* Phones: Tanya AI as a full-screen dialog (wider: the panel's tab). */}
+      {hasAi && phone && <AiChat />}
     </div>
   );
 });

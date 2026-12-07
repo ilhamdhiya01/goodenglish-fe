@@ -101,21 +101,19 @@ describe("AiChat panel", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("beside the page (≥1100px) a press outside leaves it open", () => {
-    const mm = window.matchMedia;
-    window.matchMedia = ((q: string) => ({
-      matches: true,
-      media: q,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-    })) as unknown as typeof window.matchMedia;
-    try {
-      openPanel();
-      fireEvent.pointerDown(screen.getByText("Tombol di halaman"));
-      expect(useAiChatStore.getState().open).toBe(true);
-    } finally {
-      window.matchMedia = mm;
-    }
+  it("docked in the right panel: shows without being opened; a press outside or Escape leaves it", () => {
+    render(
+      <>
+        <button type="button">Tombol di halaman</button>
+        <AiChat docked />
+      </>,
+    );
+    const panel = screen.getByRole("region", { name: "Tanya AI" });
+    fireEvent.pointerDown(screen.getByText("Tombol di halaman"));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(panel).toBeInTheDocument();
+    // The panel's tab names it; there is no close button of its own.
+    expect(screen.queryByRole("button", { name: "Tutup" })).toBeNull();
   });
 
   it("stays open for presses inside it", () => {

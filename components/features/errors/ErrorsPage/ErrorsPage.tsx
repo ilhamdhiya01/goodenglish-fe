@@ -2,7 +2,6 @@
 
 import classNames from "classnames";
 import React, { useMemo, useState } from "react";
-import { LuChevronDown } from "react-icons/lu";
 
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import Correction from "@/components/shared/patterns/correction";
@@ -10,15 +9,10 @@ import ListItem from "@/components/shared/patterns/list-item";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import FieldLabel from "@/components/ui/field-label";
-import Lead from "@/components/ui/lead";
-import PageHeading, {
-  PAGE_TITLE,
-} from "@/components/ui/page-heading/PageHeading";
-import Pill from "@/components/ui/pill";
+import LineTabs from "@/components/ui/line-tabs";
+import PageHead from "@/components/ui/page-head";
+import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
-import Select from "@/components/ui/select";
-import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import Tabs from "@/components/ui/tabs";
 import { LEVELS, LV_SHORT } from "@/const/levels.constant";
@@ -45,11 +39,6 @@ interface ErrQ {
   opts: [string, string];
 }
 
-const LEVEL_OPTIONS: [string, string][] = [
-  ["all", "Semua level"],
-  ...LEVELS.map((l) => [l[0], l[1]] as [string, string]),
-];
-
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
@@ -64,16 +53,15 @@ type Mode = "read" | "quiz" | "mine";
 
 const ErrorsPage = React.memo(
   ({ initialMode = "read" }: { initialMode?: Mode }) => {
+    // The level is the top bar's (picked only there).
     const level = useLevelStore((s) => s.level);
-    const [lv, setLv] = useState<string>(level);
+    const levelName = LEVELS.find((l) => l[0] === level)?.[1] ?? level;
     const [mode, setModeState] = useState<Mode>(initialMode);
-    // Another level picked (top bar): follow it, as a fresh visit would. A
-    // running quiz goes back to Baca (its questions were the old level's),
-    // as picking a level here does; Punyaku is every level, it stays.
+    // Another level picked (top bar): a running quiz goes back to Baca (its
+    // questions were the old level's); Punyaku is every level, it stays.
     const [shownLevel, setShownLevel] = useState(level);
     if (shownLevel !== level) {
       setShownLevel(level);
-      setLv(level);
       if (mode === "quiz") setModeState("read");
     }
     const mineCount = useMistakeStore(
@@ -94,7 +82,7 @@ const ErrorsPage = React.memo(
     const [score, setScore] = useState({ ok: 0, n: 0 });
 
     const groups = (VOCAB_ERRORS as ErrorGroup[]).filter(
-      (g) => lv === "all" || (g.lv || "pre") === lv,
+      (g) => (g.lv || "pre") === level,
     );
     const pool = useMemo<ErrQ[]>(
       () =>
@@ -111,7 +99,7 @@ const ErrorsPage = React.memo(
           })),
         ),
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [lv],
+      [level],
     );
 
     const start = () => {
@@ -139,17 +127,13 @@ const ErrorsPage = React.memo(
           explanation_id: q.why,
           category: ERROR_GROUP_CATEGORY[q.cat] ?? FALLBACK_CATEGORY,
           rule: ERROR_GROUP_RULE[q.cat],
-          level: (lv === "all" ? level : lv) as LevelId,
+          level: level as LevelId,
           refId: q.cat,
         });
     };
 
     const catId = (cat: string) =>
       "kat-" + cat.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const pickLevel = (v: string) => {
-      setLv(v);
-      setMode("read");
-    };
     const options = q?.opts.map((o, k) => (
       <AnswerOption
         key={o}
@@ -171,31 +155,18 @@ const ErrorsPage = React.memo(
       </AnswerOption>
     ));
 
-    // Phone (mock HP): the level is the page's title (a sheet), the three
-    // parts are tabs, Baca is rows and the quiz's button sits in the bar.
+    // Phone (mock HP): the level over the title, the three parts are tabs,
+    // Baca is rows and the quiz's button sits in the bar.
     const phone = useMediaQuery("(width < 43.75rem)");
-    const [levelSheet, setLevelSheet] = useState(false);
     if (phone)
       return (
         <section className="flex flex-col gap-3">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => setLevelSheet(true)}
-            className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
-          >
+          <div className="flex flex-col gap-0.5">
             <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-              Kesalahan umum
+              {levelName}
             </span>
-            <span className={PAGE_TITLE}>
-              {LEVEL_OPTIONS.find(([id]) => id === lv)?.[1]}
-              <LuChevronDown
-                aria-hidden
-                size={20}
-                className="ml-1.5 inline align-[-2px] text-ink-2"
-              />
-            </span>
-          </button>
+            <PageHeading>Kesalahan umum</PageHeading>
+          </div>
           <Tabs
             label="Bagian Kesalahan umum"
             value={mode}
@@ -277,69 +248,34 @@ const ErrorsPage = React.memo(
                 ))}
               </div>
             ))}
-
-          {levelSheet && (
-            <Sheet label="Level" onClose={() => setLevelSheet(false)}>
-              {LEVEL_OPTIONS.map(([id, name]) => (
-                <ListItem
-                  key={id}
-                  active={id === lv}
-                  onClick={() => {
-                    pickLevel(id);
-                    setLevelSheet(false);
-                  }}
-                >
-                  {name}
-                </ListItem>
-              ))}
-            </Sheet>
-          )}
         </section>
       );
 
     return (
       <section className="flex flex-col gap-5">
-        <div className="flex max-w-[760px] flex-col gap-1.5">
-          <PageHeading>Kesalahan umum penutur Indonesia</PageHeading>
-          <Lead>
-            Pola salah yang muncul karena struktur bahasa Indonesia terbawa.
-            Baca yang benar keras-keras sampai yang salah terdengar aneh, lalu
-            uji diri dengan kuis &quot;mana yang benar&quot;.
-          </Lead>
-        </div>
+        <PageHead
+          title="Kesalahan umum penutur Indonesia"
+          lead={
+            <>
+              {levelName} · Pola salah yang muncul karena struktur bahasa
+              Indonesia terbawa. Baca yang benar keras-keras sampai yang salah
+              terdengar aneh, lalu uji diri dengan kuis &quot;mana yang
+              benar&quot;.
+            </>
+          }
+        />
 
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <FieldLabel
-            label="Level"
-            className={classNames(
-              "w-full max-w-[260px]",
-              mode === "mine" && "invisible",
-            )}
-          >
-            <Select value={lv} onChange={(e) => pickLevel(e.target.value)}>
-              {LEVEL_OPTIONS.map(([lvId, name]) => (
-                <option key={lvId} value={lvId}>
-                  {name}
-                </option>
-              ))}
-            </Select>
-          </FieldLabel>
-          <div className="flex flex-wrap gap-2">
-            <Pill on={mode === "read"} onClick={() => setMode("read")}>
-              Baca
-            </Pill>
-            <Pill on={mode === "quiz"} onClick={start}>
-              Kuis · {pool.length} soal
-            </Pill>
-            <Pill
-              on={mode === "mine"}
-              data-guide="punyaku"
-              onClick={() => setMode("mine")}
-            >
-              Punyaku · {mineCount}
-            </Pill>
-          </div>
-        </div>
+        {/* The three parts as tabs. */}
+        <LineTabs
+          label="Bagian Kesalahan umum"
+          value={mode}
+          onChange={(m) => (m === "quiz" ? start() : setMode(m))}
+          items={[
+            { id: "read", label: "Baca" },
+            { id: "quiz", label: `Kuis · ${pool.length} soal` },
+            { id: "mine", label: `Punyaku · ${mineCount}`, guide: "punyaku" },
+          ]}
+        />
 
         {mode === "mine" && <MyMistakes />}
 
@@ -380,7 +316,25 @@ const ErrorsPage = React.memo(
         )}
 
         {mode === "read" && (
-          <div className="grid items-start gap-5 @min-[56rem]:grid-cols-[minmax(0,1fr)_280px]">
+          // ≥1100px: the categories as a list on the left (like Grammar).
+          <div className="grid items-start gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-7">
+            <nav
+              aria-label="Kategori"
+              className="hidden flex-col gap-0.5 lg:sticky lg:top-[calc(var(--shell-top)+24px)] lg:flex lg:max-h-[calc(100dvh-var(--shell-top)-48px)] lg:overflow-y-auto"
+            >
+              <span className="px-3 pb-1 text-[11px] font-bold text-ink-3">
+                {groups.length} kategori
+              </span>
+              {groups.map((g) => (
+                <ListItem
+                  key={g.cat}
+                  href={"#" + catId(g.cat)}
+                  trailing={g.items.length}
+                >
+                  {g.cat}
+                </ListItem>
+              ))}
+            </nav>
             <div className="flex min-w-0 flex-col gap-4">
               {groups.map((g) => (
                 <Card
@@ -410,23 +364,6 @@ const ErrorsPage = React.memo(
                 </Card>
               ))}
             </div>
-            <nav
-              aria-label="Kategori"
-              className="hidden flex-col gap-1 rounded-xl border-2 border-line bg-surface p-2 @min-[56rem]:sticky @min-[56rem]:top-[calc(var(--shell-top)+24px)] @min-[56rem]:flex"
-            >
-              <SectionLabel className="px-3 pt-1.5 pb-1">
-                {groups.length} kategori
-              </SectionLabel>
-              {groups.map((g) => (
-                <ListItem
-                  key={g.cat}
-                  href={"#" + catId(g.cat)}
-                  trailing={g.items.length}
-                >
-                  {g.cat}
-                </ListItem>
-              ))}
-            </nav>
           </div>
         )}
       </section>

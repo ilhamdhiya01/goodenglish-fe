@@ -22,10 +22,13 @@ import { downloadCertificate } from "./certificate";
 const ExamCard = ({
   compact = false,
   section,
+  bare,
 }: {
   compact?: boolean;
   /** On phones: a section of the page, not a box (Card section). */
   section?: boolean;
+  /** No box at all (the desktop right panel). */
+  bare?: boolean;
 }) => {
   const { level, week, data, all, knownCount } = useShellData();
   const exam = useExamStore();
@@ -44,15 +47,14 @@ const ExamCard = ({
   // On the Kosakata cover only once it matters.
   if (compact && !isOpen && !passed) return null;
 
-  return (
-    <Card
-      tone={passed ? "done" : compact ? "line" : "note"}
-      section={section}
-      className="gap-2.5"
-    >
-      <SectionLabel tone={passed ? "ok" : "green"}>
-        Ujian akhir level · {levelName(level)}
-      </SectionLabel>
+  const body = (
+    <>
+      {/* Bare (the right panel), the panel names the part itself. */}
+      {!bare && (
+        <SectionLabel tone={passed ? "ok" : "green"}>
+          Ujian akhir level · {levelName(level)}
+        </SectionLabel>
+      )}
       {passed ? (
         <>
           <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
@@ -94,6 +96,18 @@ const ExamCard = ({
           </Button>
         </>
       )}
+    </>
+  );
+
+  return bare ? (
+    <div className="flex flex-col gap-2.5">{body}</div>
+  ) : (
+    <Card
+      tone={passed ? "done" : compact ? "line" : "note"}
+      section={section}
+      className="gap-2.5"
+    >
+      {body}
     </Card>
   );
 };

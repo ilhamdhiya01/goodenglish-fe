@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { formulaOf } from "@/lib/helpers/grammar-detail.helper";
 import type { Tense } from "@/lib/types/vocab.types";
 
 import { idOf, VOCAB, VOCAB_L } from "../index";
@@ -37,8 +36,6 @@ describe("fokus tense", () => {
       expect(en).not.toMatch(/ · |\(/);
       expect(idOf(en), en).toBeTruthy();
     }
-    // The examples live in the rows; no second list.
-    expect(t.ex).toBeUndefined();
 
     if (t.markers) expect(t.markers.split(",").length).toBeLessThanOrEqual(5);
     expect(t.tip.length).toBeLessThanOrEqual(140);
@@ -52,7 +49,5 @@ describe("fokus tense", () => {
     expect(VOCAB_L.beginner.plan[2][2]).toBe(
       VOCAB_L.beginner.weeks[3].tense.name,
     );
-    // Panduan grammar finds its symbolic formula by this name.
-    expect(formulaOf("Have / has (punya)")?.[0]).toBe("S + have/has + O");
   });
 });

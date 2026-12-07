@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { THEME_KEY, THEME_SCRIPT } from "../theme";
+import { THEME_COLOR, THEME_KEY, THEME_OPTIONS, THEME_SCRIPT } from "../theme";
 
 // A device whose dark mode can be switched while the app is open.
 const fakeSystem = (dark: boolean) => {
@@ -75,5 +75,22 @@ describe("theme preference", () => {
     localStorage.setItem(THEME_KEY, pref);
     new Function(THEME_SCRIPT)();
     expect(theme()).toBe(want);
+  });
+});
+
+// Terang is the warm cream look of the three-column layout (krem +
+// terakota); its name stays so a saved choice keeps working.
+describe("Terang", () => {
+  it("is described and coloured as the warm cream theme", () => {
+    expect(THEME_OPTIONS.terang.label).toBe("Terang");
+    expect(THEME_OPTIONS.terang.hint).toBe(
+      "Krem hangat dengan aksen terakota.",
+    );
+    expect(THEME_OPTIONS.terang.swatch).toEqual([
+      "#fdfcf9",
+      "#1f1e1d",
+      "#b5532f",
+    ]);
+    expect(THEME_COLOR.terang).toBe("#f3f1ea");
   });
 });

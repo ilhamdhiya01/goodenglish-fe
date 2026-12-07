@@ -69,4 +69,30 @@ describe("gear sound", () => {
     gearClick(true);
     expect(started).toEqual(["click", "thunk", "click", "thunk"]);
   });
+
+  it("warmGear readies Web Audio ahead (no sound, no resume); a click reuses it", async () => {
+    let made = 0;
+    let resumed = 0;
+    class Counted extends FakeCtx {
+      state = "suspended";
+      constructor() {
+        super();
+        made++;
+      }
+      resume() {
+        resumed++;
+      }
+    }
+    vi.stubGlobal("AudioContext", Counted);
+    const { gearClick, warmGear } = await import("../gear");
+    warmGear();
+    warmGear();
+    expect(made).toBe(1);
+    expect(resumed).toBe(0);
+    expect(started).toEqual([]);
+    gearClick();
+    expect(made).toBe(1);
+    expect(resumed).toBe(1);
+    expect(started).toEqual(["click", "thunk"]);
+  });
 });

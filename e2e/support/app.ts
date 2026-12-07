@@ -148,24 +148,9 @@ export const roleplaySettings = async (
 
 /** Kesalahan umum's parts (Baca, Kuis, Punyaku): tabs on a phone. */
 export const errorsPart = (page: Page, name: RegExp): Locator =>
-  page.getByRole(isPhone(page) ? "tab" : "button", { name });
+  page.getByRole("tab", { name });
 
 /** Kesalahan umum's level: a select wider, the title's sheet on a phone. */
-export const pickErrorsLevel = async (page: Page, name: string) => {
-  if (!isPhone(page)) {
-    const value = name === "Semua level" ? "all" : undefined;
-    await page
-      .getByRole("combobox", { name: "Level", exact: true })
-      .selectOption(value ?? { label: name });
-    return;
-  }
-  await page.getByRole("button", { name: /^Kesalahan umum/ }).click();
-  await page
-    .getByRole("dialog", { name: "Level" })
-    .getByRole("button", { name })
-    .click();
-};
-
 /** Punyaku's filters: in the page wider, in the "Filter" sheet on a phone
  * (closed again after `set`). Status by its wide-screen label. */
 export const mistakeFilters = async (
@@ -202,11 +187,12 @@ export const pickPronSection = async (page: Page, name: string) => {
     ).toContainText(name);
     return;
   }
-  await page.getByRole("button", { name, exact: true }).click();
-  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  // Wider: a tab of the "Bagian Pelafalan" row.
+  const tab = page
+    .getByRole("tablist", { name: "Bagian Pelafalan" })
+    .getByRole("tab", { name, exact: true });
+  await tab.click();
+  await expect(tab).toHaveAttribute("aria-selected", "true");
 };
 
 export const importInput = (page: Page): Locator =>
@@ -237,7 +223,7 @@ export const toggleVocabMode = async (page: Page, name: RegExp) => {
 };
 
 /** Kosakata's word-type filter ("Phrasal verb", "Kataku (pribadi)"): the
- * "Jenis kata" sheet; on a phone the pills in "Mode & jenis" ("Kataku"). */
+ * "Jenis kata" tabs; on a phone the pills in "Mode & jenis" ("Kataku"). */
 export const pickVocabType = async (page: Page, label: string) => {
   if (isPhone(page)) {
     const short = label.replace(" (pribadi)", "");
@@ -249,10 +235,10 @@ export const pickVocabType = async (page: Page, label: string) => {
     await page.keyboard.press("Escape");
     return;
   }
-  await page.getByRole("button", { name: "Jenis", exact: true }).click();
+  // Wider: a tab of the "Jenis kata" row.
   await page
-    .getByRole("dialog", { name: "Jenis kata" })
-    .getByRole("button", {
+    .getByRole("tablist", { name: "Jenis kata" })
+    .getByRole("tab", {
       name: new RegExp(`^${label.replace(/[()]/g, "\\$&")}`),
     })
     .click();
@@ -261,13 +247,35 @@ export const pickVocabType = async (page: Page, label: string) => {
 export const quizOptions = (page: Page): Locator =>
   page.getByTestId("quiz-option");
 
+/** Tanya AI: full screen on phones (a dialog), a tab of the right panel
+ * on wider screens (a region). */
+export const aiPanel = (page: Page): Locator =>
+  page
+    .getByRole("dialog", { name: "Tanya AI" })
+    .or(page.getByRole("region", { name: "Tanya AI" }));
+
 export const openAiPanel = async (page: Page) => {
-  // The top bar's button; word cards carry a "Tanya AI" link too.
-  await page
-    .getByRole("button", { name: "Tanya AI", exact: true })
-    .first()
-    .click();
-  return page.getByRole("dialog", { name: "Tanya AI" });
+  // Phone: the top bar's button. Wider: the right panel's tab (word cards
+  // carry a "Tanya AI" link too).
+  if (page.viewportSize()!.width < 700)
+    await page
+      .getByRole("button", { name: "Tanya AI", exact: true })
+      .first()
+      .click();
+  else {
+    // 700–1099px: the right panel floats over the page, closed until opened.
+    if (page.viewportSize()!.width < 1100)
+      await page.getByRole("button", { name: "Tampilkan panel kanan" }).click();
+    await page.getByRole("tab", { name: "Tanya AI" }).click();
+  }
+  return aiPanel(page);
+};
+
+/** Leaves Tanya AI: Escape closes the phone's dialog; wider, back to the
+ * right panel's "Hari ini" tab. */
+export const closeAiPanel = async (page: Page) => {
+  if (page.viewportSize()!.width < 700) await page.keyboard.press("Escape");
+  else await page.getByRole("tab", { name: "Hari ini" }).click();
 };
 
 export const navLink = (page: Page, name: string | RegExp): Locator =>

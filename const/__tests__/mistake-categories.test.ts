@@ -24,7 +24,7 @@ describe("mistake categories → Cheat sheet", () => {
     const cat = ERROR_GROUP_CATEGORY["Lupa -s untuk he/she/it"];
     expect(learnHref(cat)).toBe("/cheatsheet#tense");
     expect(sectionText(categoryOf(cat).cheat!)).toContain("+s untuk he/she/it");
-    // "Lima aturan dasar" doesn't cover it (the old, wrong target).
+    // "Aturan dasar" doesn't cover it (the old, wrong target).
     expect(sectionText("aturan-dasar")).not.toContain("he/she/it");
   });
 });

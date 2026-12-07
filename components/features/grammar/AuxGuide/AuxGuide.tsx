@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 
-import { Ask } from "@/components/features/ask";
 import BankPractice from "@/components/features/grammar/BankPractice/BankPractice";
 import GrammarDetail from "@/components/features/grammar/GrammarDetail/GrammarDetail";
 import Marked from "@/components/features/grammar/Marked/Marked";
@@ -11,11 +11,11 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import { DETAIL, DO_DRILL, DO_ROWS } from "@/const/grammar.constant";
 
-// One quick drill for the tab: the be-or-do rows, then the do / does / did ones.
+// One quick drill for the tab: the be-or-do rows, then two in the past (did).
 const BEDO = { ...DETAIL.bedo, drill: [...DETAIL.bedo.drill, ...DO_DRILL] };
 
 // Sub-tab "Kata bantu": be vs do, one verb in six forms (where do / does /
-// did show up), the helper families, then latihan soal.
+// did show up), a link to the full helper list in Bertanya, then latihan soal.
 const AuxGuide = React.memo(() => {
   return (
     <>
@@ -57,7 +57,12 @@ const AuxGuide = React.memo(() => {
         }
       />
 
-      <Ask.AuxList />
+      <Link
+        href="/grammar/ask"
+        className="self-start text-[15px] font-semibold text-link underline decoration-link-line decoration-2 underline-offset-[3px] focus-ring"
+      >
+        Kata bantu lengkap (be, do, have, modal) ada di Bertanya →
+      </Link>
       <BankPractice topic="bedo" />
     </>
   );

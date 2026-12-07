@@ -9,7 +9,7 @@ const Lead = forwardRef<
   <p
     ref={ref}
     className={classNames(
-      "m-0 max-w-[680px] text-[15px] leading-[22px] font-medium text-pretty text-ink-2",
+      "m-0 max-w-[680px] text-[15px] leading-[22px] font-medium text-pretty text-ink-2 md:text-[13.5px] md:leading-5",
       className,
     )}
     {...rest}

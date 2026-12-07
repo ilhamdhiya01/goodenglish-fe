@@ -20,8 +20,10 @@ import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
 const FIRST_CARDS = 40;
 const MORE_CARDS = 60;
 
-// Halaman Kosakata: sampul minggu (dengan Tes cepat) + toolbar + daftar kartu;
-// di layar lebar kolom kanan berisi fokus tense, kata sambung, dan daftar minggu.
+// Halaman Kosakata: sampul minggu (dengan Tes cepat) + toolbar + daftar kartu
+// (≥700px baris tanpa kotak). Fokus tense dan daftar minggu: kolom kanan
+// bila isi halaman cukup lebar, kalau tidak baris "Fokus tense" dan tombol
+// "Minggu ▾".
 const VocabPage = React.memo(() => {
   const { level, week, data, known } = useShellData();
   const type = useVocabUiStore((s) => s.type);
@@ -104,7 +106,7 @@ const VocabPage = React.memo(() => {
               />
             </summary>
             <div className="flex flex-col gap-3 px-3 pb-3">
-              <TenseIntro d={d} />
+              <TenseIntro d={d} compact />
             </div>
           </details>
         )}
@@ -112,7 +114,7 @@ const VocabPage = React.memo(() => {
         {(d || type === MINE_TYPE) && (
           <>
             <VocabToolbar counts={counts} plan={plan} data={data} />
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 md:gap-0">
               {list.slice(0, limit).map((x) => {
                 const ik = itemKey(level, x.w, x.it[0], x.it[1]);
                 return (
@@ -174,9 +176,9 @@ const VocabPage = React.memo(() => {
         aria-label="Minggu ini"
         className="paper-scroll hidden flex-col gap-4 @min-[56rem]:sticky @min-[56rem]:top-[calc(var(--shell-top)+24px)] @min-[56rem]:flex @min-[56rem]:max-h-[calc(100dvh-var(--shell-top)-48px)] @min-[56rem]:overflow-y-auto @min-[56rem]:pb-2"
       >
-        {d && <TenseIntro d={d} />}
-        <Card className="gap-1">
-          <WeekSidebar data={data} />
+        {d && <TenseIntro d={d} compact />}
+        <Card pad="sm" className="gap-1">
+          <WeekSidebar data={data} compact />
         </Card>
       </aside>
     </div>
