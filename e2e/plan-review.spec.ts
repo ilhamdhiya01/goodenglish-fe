@@ -70,21 +70,12 @@ test.describe("ulang: pintasan keyboard", () => {
     api,
   }) => {
     await openApp(page, "/plan");
-    // Phones: a row of the list; wider, a ball of the orbit ("…, selesai").
-    const phone = page.viewportSize()!.width < 700;
-    const ulang = phone
-      ? page
-          .getByRole("list", { name: "Langkah hari ini" })
-          .locator("li", { hasText: "Ulang" })
-      : page
-          .getByRole("radiogroup", { name: "Langkah hari ini" })
-          .getByRole("radio", { name: /^Ulang/ });
-    const done = () =>
-      phone
-        ? expect(ulang.getByText("Selesai")).toBeVisible()
-        : expect(ulang).toHaveAccessibleName(/selesai$/);
-    if (phone) await expect(ulang.getByText("Selesai")).toHaveCount(0);
-    else await expect(ulang).not.toHaveAccessibleName(/selesai$/);
+    // A ball of the orbit ("…, selesai" once done).
+    const ulang = page
+      .getByRole("radiogroup", { name: "Langkah hari ini" })
+      .getByRole("radio", { name: /^Ulang/ });
+    const done = () => expect(ulang).toHaveAccessibleName(/selesai$/);
+    await expect(ulang).not.toHaveAccessibleName(/selesai$/);
     await page.goto("/review");
     for (let i = 0; i < DUE_KEYS.length; i++) {
       await page.getByRole("button", { name: "Buka jawaban" }).click();

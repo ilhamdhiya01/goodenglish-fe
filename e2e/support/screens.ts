@@ -89,8 +89,10 @@ export const SCREENS: Screen[] = [
   {
     name: "grammar-tense",
     path: "/grammar/tense",
-    // The practice sets load a moment after the page.
+    // The practice sets load a moment after the page (wider screens; the
+    // visual guard measures the page's height).
     setup: async (page) => {
+      if (page.viewportSize()!.width < 700) return;
       await expect(
         page.getByText(/^Latihan tanpa batas/i).first(),
       ).toBeVisible();

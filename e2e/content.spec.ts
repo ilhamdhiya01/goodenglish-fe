@@ -1,11 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import {
-  errorsPart,
-  openApp,
-  pickErrorsLevel,
-  pickPronSection,
-} from "./support/app";
+import { errorsPart, openApp, pickPronSection } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { spoken } from "./support/mock-api";
 
@@ -116,13 +111,17 @@ test.describe("skenario", () => {
 });
 
 test.describe("kesalahan umum", () => {
-  test("baca: koreksi bisa diucapkan, filter level", async ({ page }) => {
+  test("baca: koreksi bisa diucapkan, tanpa pemilih level sendiri", async ({
+    page,
+  }) => {
     await openApp(page, "/errors");
     await expect(page.getByText(/^Salah:/).first()).toBeAttached();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect.poll(async () => (await spoken(page)).length).toBe(1);
-    await pickErrorsLevel(page, "Semua level");
-    await expect(page.getByText(/^Salah:/).first()).toBeAttached();
+    // The level is picked only in the top bar.
+    await expect(
+      page.getByRole("combobox", { name: "Level", exact: true }),
+    ).toHaveCount(0);
   });
 
   test("ganti level di bar atas: kesalahan level itu", async ({ page }) => {
@@ -139,15 +138,8 @@ test.describe("kesalahan umum", () => {
           .getByRole("button", { name: /Pemula/ }),
       )
       .click();
-    // Phone: the level is the page's title; wider: the Level select.
-    if (isPhone(page))
-      await expect(
-        page.getByRole("button", { name: /^Kesalahan umum/ }),
-      ).toHaveText(/Pemula/);
-    else
-      await expect(
-        page.getByRole("combobox", { name: "Level", exact: true }),
-      ).toHaveValue("beginner");
+    // The page names the level (phone: over the title; wider: in the lead).
+    await expect(page.locator("main").getByText(/^Pemula/)).toBeVisible();
     await expect(page.getByTestId("error-option")).toHaveCount(0);
     await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
       "aria-selected",

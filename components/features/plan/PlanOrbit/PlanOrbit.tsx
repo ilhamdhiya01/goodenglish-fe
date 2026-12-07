@@ -99,7 +99,8 @@ const PlanOrbit = ({
           </span>
         }
         geometry={{
-          width: "min(100%, 460px)",
+          // Phones: room at the sides for the balls; wider screens: 460px.
+          width: "min(92%, 460px)",
           height: 150,
           margin: "26px auto 66px",
           small: 26,

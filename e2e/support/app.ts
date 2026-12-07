@@ -151,21 +151,6 @@ export const errorsPart = (page: Page, name: RegExp): Locator =>
   page.getByRole("tab", { name });
 
 /** Kesalahan umum's level: a select wider, the title's sheet on a phone. */
-export const pickErrorsLevel = async (page: Page, name: string) => {
-  if (!isPhone(page)) {
-    const value = name === "Semua level" ? "all" : undefined;
-    await page
-      .getByRole("combobox", { name: "Level", exact: true })
-      .selectOption(value ?? { label: name });
-    return;
-  }
-  await page.getByRole("button", { name: /^Kesalahan umum/ }).click();
-  await page
-    .getByRole("dialog", { name: "Level" })
-    .getByRole("button", { name })
-    .click();
-};
-
 /** Punyaku's filters: in the page wider, in the "Filter" sheet on a phone
  * (closed again after `set`). Status by its wide-screen label. */
 export const mistakeFilters = async (

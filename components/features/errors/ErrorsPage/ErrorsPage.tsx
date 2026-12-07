@@ -2,7 +2,6 @@
 
 import classNames from "classnames";
 import React, { useMemo, useState } from "react";
-import { LuChevronDown } from "react-icons/lu";
 
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import Correction from "@/components/shared/patterns/correction";
@@ -12,10 +11,8 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import LineTabs from "@/components/ui/line-tabs";
 import PageHead from "@/components/ui/page-head";
-import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
+import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
-import Select from "@/components/ui/select";
-import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import Tabs from "@/components/ui/tabs";
 import { LEVELS, LV_SHORT } from "@/const/levels.constant";
@@ -42,11 +39,6 @@ interface ErrQ {
   opts: [string, string];
 }
 
-const LEVEL_OPTIONS: [string, string][] = [
-  ["all", "Semua level"],
-  ...LEVELS.map((l) => [l[0], l[1]] as [string, string]),
-];
-
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
@@ -61,16 +53,15 @@ type Mode = "read" | "quiz" | "mine";
 
 const ErrorsPage = React.memo(
   ({ initialMode = "read" }: { initialMode?: Mode }) => {
+    // The level is the top bar's (picked only there).
     const level = useLevelStore((s) => s.level);
-    const [lv, setLv] = useState<string>(level);
+    const levelName = LEVELS.find((l) => l[0] === level)?.[1] ?? level;
     const [mode, setModeState] = useState<Mode>(initialMode);
-    // Another level picked (top bar): follow it, as a fresh visit would. A
-    // running quiz goes back to Baca (its questions were the old level's),
-    // as picking a level here does; Punyaku is every level, it stays.
+    // Another level picked (top bar): a running quiz goes back to Baca (its
+    // questions were the old level's); Punyaku is every level, it stays.
     const [shownLevel, setShownLevel] = useState(level);
     if (shownLevel !== level) {
       setShownLevel(level);
-      setLv(level);
       if (mode === "quiz") setModeState("read");
     }
     const mineCount = useMistakeStore(
@@ -91,7 +82,7 @@ const ErrorsPage = React.memo(
     const [score, setScore] = useState({ ok: 0, n: 0 });
 
     const groups = (VOCAB_ERRORS as ErrorGroup[]).filter(
-      (g) => lv === "all" || (g.lv || "pre") === lv,
+      (g) => (g.lv || "pre") === level,
     );
     const pool = useMemo<ErrQ[]>(
       () =>
@@ -108,7 +99,7 @@ const ErrorsPage = React.memo(
           })),
         ),
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [lv],
+      [level],
     );
 
     const start = () => {
@@ -136,17 +127,13 @@ const ErrorsPage = React.memo(
           explanation_id: q.why,
           category: ERROR_GROUP_CATEGORY[q.cat] ?? FALLBACK_CATEGORY,
           rule: ERROR_GROUP_RULE[q.cat],
-          level: (lv === "all" ? level : lv) as LevelId,
+          level: level as LevelId,
           refId: q.cat,
         });
     };
 
     const catId = (cat: string) =>
       "kat-" + cat.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const pickLevel = (v: string) => {
-      setLv(v);
-      setMode("read");
-    };
     const options = q?.opts.map((o, k) => (
       <AnswerOption
         key={o}
@@ -168,31 +155,18 @@ const ErrorsPage = React.memo(
       </AnswerOption>
     ));
 
-    // Phone (mock HP): the level is the page's title (a sheet), the three
-    // parts are tabs, Baca is rows and the quiz's button sits in the bar.
+    // Phone (mock HP): the level over the title, the three parts are tabs,
+    // Baca is rows and the quiz's button sits in the bar.
     const phone = useMediaQuery("(width < 43.75rem)");
-    const [levelSheet, setLevelSheet] = useState(false);
     if (phone)
       return (
         <section className="flex flex-col gap-3">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => setLevelSheet(true)}
-            className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
-          >
+          <div className="flex flex-col gap-0.5">
             <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-              Kesalahan umum
+              {levelName}
             </span>
-            <span className={PAGE_TITLE}>
-              {LEVEL_OPTIONS.find(([id]) => id === lv)?.[1]}
-              <LuChevronDown
-                aria-hidden
-                size={20}
-                className="ml-1.5 inline align-[-2px] text-ink-2"
-              />
-            </span>
-          </button>
+            <PageHeading>Kesalahan umum</PageHeading>
+          </div>
           <Tabs
             label="Bagian Kesalahan umum"
             value={mode}
@@ -274,23 +248,6 @@ const ErrorsPage = React.memo(
                 ))}
               </div>
             ))}
-
-          {levelSheet && (
-            <Sheet label="Level" onClose={() => setLevelSheet(false)}>
-              {LEVEL_OPTIONS.map(([id, name]) => (
-                <ListItem
-                  key={id}
-                  active={id === lv}
-                  onClick={() => {
-                    pickLevel(id);
-                    setLevelSheet(false);
-                  }}
-                >
-                  {name}
-                </ListItem>
-              ))}
-            </Sheet>
-          )}
         </section>
       );
 
@@ -300,15 +257,15 @@ const ErrorsPage = React.memo(
           title="Kesalahan umum penutur Indonesia"
           lead={
             <>
-              Pola salah yang muncul karena struktur bahasa Indonesia terbawa.
-              Baca yang benar keras-keras sampai yang salah terdengar aneh, lalu
-              uji diri dengan kuis &quot;mana yang benar&quot;.
+              {levelName} · Pola salah yang muncul karena struktur bahasa
+              Indonesia terbawa. Baca yang benar keras-keras sampai yang salah
+              terdengar aneh, lalu uji diri dengan kuis &quot;mana yang
+              benar&quot;.
             </>
           }
         />
 
-        {/* The three parts as tabs; the level at the row's end (Punyaku
-            follows the top bar's level, so it hides there). */}
+        {/* The three parts as tabs. */}
         <LineTabs
           label="Bagian Kesalahan umum"
           value={mode}
@@ -318,23 +275,6 @@ const ErrorsPage = React.memo(
             { id: "quiz", label: `Kuis · ${pool.length} soal` },
             { id: "mine", label: `Punyaku · ${mineCount}`, guide: "punyaku" },
           ]}
-          aside={
-            <Select
-              aria-label="Level"
-              value={lv}
-              onChange={(e) => pickLevel(e.target.value)}
-              className={classNames(
-                "min-h-9! py-1! text-[12.5px]!",
-                mode === "mine" && "invisible",
-              )}
-            >
-              {LEVEL_OPTIONS.map(([lvId, name]) => (
-                <option key={lvId} value={lvId}>
-                  {name}
-                </option>
-              ))}
-            </Select>
-          }
         />
 
         {mode === "mine" && <MyMistakes />}
