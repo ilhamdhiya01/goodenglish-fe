@@ -251,8 +251,9 @@ export const CORE_L: Record<string, Record<string, 1>> = {
     "had I known": 1,
     "not only … but also": 1,
     albeit: 1,
-    "what matters is": 1,
-    "isn't it": 1,
+    // "what matters is" and "isn't it" are not linking words (hidden on the page).
+    "it's … that": 1,
+    though: 1,
     "the moment": 1,
   },
 };
@@ -335,5 +336,39 @@ export const CONJ_DRILL: [string, string, string][] = [
     "He was sick. He came to work. (despite)",
     "Despite being sick, he came to work.",
     "despite + -ing / kata benda",
+  ],
+];
+
+// Kesalahan yang sering terjadi: [salah, benar, alasan].
+export const CONJ_TRAPS: [string, string, string][] = [
+  [
+    "Although it's late, but I'll come.",
+    "Although it's late, I'll come.",
+    "although … but → pakai salah satu saja",
+  ],
+  [
+    "Even though he is rich, but he is not happy.",
+    "Even though he is rich, he is not happy.",
+    "even though … but → sama",
+  ],
+  [
+    "Because I'm tired, so I'm going home.",
+    "I'm tired, so I'm going home.",
+    "because … so → pakai salah satu",
+  ],
+  [
+    "Despite she was tired, she kept working.",
+    "Despite being tired, she kept working.",
+    "despite + kata benda / -ing",
+  ],
+  [
+    "It's cheap however it's slow.",
+    "It's cheap. However, it's slow.",
+    "however di awal kalimat baru",
+  ],
+  [
+    "If it will rain, we'll stay home.",
+    "If it rains, we'll stay home.",
+    "bagian if tanpa will",
   ],
 ];

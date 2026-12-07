@@ -223,7 +223,7 @@ describe("MistakeReviewCard › Betulkan kalimat", () => {
   it("without a rule id, shows the category's whole section", () => {
     setup(mistake({ rule: undefined, category: "aturan-dasar" }));
     fireEvent.click(screen.getByRole("button", { name: "Lihat aturannya" }));
-    const sheet = screen.getByRole("dialog", { name: "Lima aturan dasar" });
+    const sheet = screen.getByRole("dialog", { name: "Aturan dasar" });
     expect(sheet.textContent).toContain("wajib pakai be");
     expect(sheet.textContent).toContain("V2 selalu berdiri sendiri");
   });

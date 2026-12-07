@@ -109,7 +109,7 @@ const Steps = ({
   );
 };
 
-const Traps = ({ traps }: { traps: Detail["traps"] }) => (
+export const Traps = ({ traps }: { traps: Detail["traps"] }) => (
   <Card tone="redBg" plain className="gap-3">
     <SectionLabel tone="red" className="max-md:hidden">
       ✕ Jebakan
@@ -130,7 +130,7 @@ const Traps = ({ traps }: { traps: Detail["traps"] }) => (
 );
 
 // A card whose body opens from its header.
-const Fold = ({
+export const Fold = ({
   id,
   title,
   note,
@@ -173,13 +173,15 @@ const Fold = ({
 
 // "Lompat ke": an underlined row like the layout's tabs (they jump down the
 // page, so none is marked).
-const JUMP =
+export const JUMP =
   "-mb-px border-b-2 border-transparent py-2 text-[13.5px] font-semibold whitespace-nowrap text-ink-2 no-underline focus-ring hover:border-line hover:text-ink";
 
 interface Props {
   d: Detail;
   /** A table or picture to look things up in, shown before the steps. */
   reference?: React.ReactNode;
+  /** Takes the place of the steps inside "Penjelasan" (label included). */
+  explain?: React.ReactNode;
   /** A table that takes the place of a step's examples, by step index. */
   stepExtra?: Record<number, React.ReactNode>;
   /** "Sering tertukar", between the steps and the traps. */
@@ -195,7 +197,15 @@ interface Props {
 // advanced (folded below Menengah) → quick drill (folded). The page's
 // "Latihan soal" comes after it.
 const GrammarDetail = React.memo(
-  ({ d, reference, stepExtra, pairs, advancedExtra, practice }: Props) => {
+  ({
+    d,
+    reference,
+    explain,
+    stepExtra,
+    pairs,
+    advancedExtra,
+    practice,
+  }: Props) => {
     const level = useLevelStore((s) => s.level);
     const [advOpen, setAdvOpen] = useState(
       level === "inter" || level === "upper",
@@ -273,8 +283,12 @@ const GrammarDetail = React.memo(
           plain
           className={classNames("scroll-mt-28 gap-4", onTab("penjelasan"))}
         >
-          <SectionLabel>Penjelasan · {d.steps.length} langkah</SectionLabel>
-          <Steps steps={d.steps} extra={stepExtra} />
+          {explain ?? (
+            <>
+              <SectionLabel>Penjelasan · {d.steps.length} langkah</SectionLabel>
+              <Steps steps={d.steps} extra={stepExtra} />
+            </>
+          )}
         </Card>
 
         <div className={classNames("md:contents", onTab("penjelasan"))}>

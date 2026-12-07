@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const gear = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/sound/gear", () => ({ gearClick: gear }));
+vi.mock("@/lib/sound/gear", () => ({ gearClick: gear, warmGear: () => {} }));
 
 const { default: StageOrbit } = await import("../StageOrbit");
 

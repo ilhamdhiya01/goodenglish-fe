@@ -5,217 +5,225 @@ import React, { useState } from "react";
 
 import BankPractice from "@/components/features/grammar/BankPractice/BankPractice";
 import GrammarDetail from "@/components/features/grammar/GrammarDetail/GrammarDetail";
-import Rich from "@/components/shared/rich";
-import Card from "@/components/ui/card";
+import Correction from "@/components/shared/patterns/correction";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
-import {
-  CORE_TENSES,
-  DETAIL,
-  PRESENT_EXTRA,
-  TENSE_TIPS,
-} from "@/const/grammar.constant";
-import { idOf } from "@/lib/content";
-import { formulaOf } from "@/lib/helpers/grammar-detail.helper";
+import { DETAIL } from "@/const/grammar.constant";
+import { CORE_COUNT, TENSES } from "@/const/tenses.constant";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
-import type { Tense } from "@/lib/types/vocab.types";
+import type { TenseCard } from "@/lib/types/grammar.types";
 
-const COL =
-  "minmax(140px,1fr) minmax(180px,1.4fr) minmax(200px,1.6fr) minmax(200px,1.6fr)";
+// "Future: will / going to", "Past simple (was / were, V2)" → "future",
+// "past simple": how a week's focus is matched to one of the eight.
+const base = (name: string) => name.toLowerCase().split(/[:(]/)[0].trim();
 
-// Sub-tab "Memilih tense": 3 pertanyaan → detail → tabel semua tense level ini.
-// The tab opens with the three questions; the time markers are its steps.
-const TENSE = {
-  ...DETAIL.tense,
-  title: "Memilih tense dalam 3 pertanyaan",
-  idea: "Saat mau bicara, jangan pikirkan nama tense. Tanya diri sendiri tiga hal ini, lalu cek penanda waktunya.",
-};
+const Ex = ({ en, id }: { en: string; id?: string }) => (
+  <div className="flex min-w-0 flex-col gap-0.5">
+    <div className="flex items-center gap-2">
+      <span className="text-[15px] leading-[22px] font-semibold text-ink">
+        {en}
+      </span>
+      <SpeakButton size="sm" text={en} />
+    </div>
+    {!!id && <span className="text-[13px] text-ink-2">{id}</span>}
+  </div>
+);
 
+const SIGN: [string, string][] = [
+  ["+", "Positif"],
+  ["−", "Negatif"],
+  ["?", "Tanya"],
+];
+
+// The open tense: the same five blocks for every tense.
+const Open = ({ t }: { t: TenseCard }) => (
+  <section
+    id="tense-open"
+    aria-label={t.name}
+    className="flex scroll-mt-28 flex-col gap-4 rounded-xl border-2 border-line px-5 py-4 max-md:rounded-none max-md:border-x-0 max-md:border-b-0 max-md:px-3 max-md:py-4"
+  >
+    <h3 className="m-0 text-lg leading-6 font-bold text-ink">{t.name}</h3>
+
+    <div className="flex flex-col gap-0.5 rounded-lg bg-ok-bg px-3.5 py-2.5">
+      <SectionLabel tone="ok">Intinya</SectionLabel>
+      <span className="text-[15px] leading-[22px] font-semibold text-pretty text-ink">
+        {t.inti}
+      </span>
+    </div>
+
+    <div className="flex flex-col gap-1">
+      <SectionLabel>Dipakai untuk</SectionLabel>
+      <div className="divide-y divide-line">
+        {t.uses.map(([what, markers, en, id]) => (
+          <div
+            key={what}
+            className="grid gap-x-4 gap-y-1.5 py-2.5 md:grid-cols-[180px_minmax(0,1fr)]"
+          >
+            <div className="flex flex-col gap-1">
+              <span className="text-[15px] font-bold text-ink">{what}</span>
+              {!!markers && (
+                <>
+                  <span className="text-xs font-medium text-ink-2">
+                    Biasanya ada kata:
+                  </span>
+                  <span className="flex flex-wrap gap-1">
+                    {markers.split(", ").map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-md border border-line px-1.5 text-[12.5px] font-semibold text-ink-2"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </span>
+                </>
+              )}
+            </div>
+            <Ex en={en} id={id} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="flex flex-col gap-1">
+      <SectionLabel>Rumus</SectionLabel>
+      <div className="divide-y divide-line">
+        {t.forms.map(([f, en], i) => (
+          <div
+            key={i}
+            className="grid grid-cols-[22px_minmax(0,1fr)] items-center gap-x-3 gap-y-1 py-2 md:grid-cols-[22px_minmax(0,1fr)_minmax(0,1fr)]"
+          >
+            <span
+              role="img"
+              aria-label={SIGN[i][1]}
+              className="grid size-[22px] place-items-center rounded-full bg-sunken text-sm font-extrabold text-accent-edge"
+            >
+              {SIGN[i][0]}
+            </span>
+            <span className="text-sm font-bold text-ink">{f}</span>
+            <div className="max-md:col-start-2">
+              <Ex en={en} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <span className="text-[13px] leading-[19px] text-pretty text-ink-2">
+        {t.note}
+      </span>
+    </div>
+
+    <div className="flex flex-col gap-1.5">
+      <SectionLabel>Bandingkan</SectionLabel>
+      <div className="grid gap-x-5 gap-y-2 rounded-lg border border-dashed border-line px-3 py-2.5 md:grid-cols-2">
+        <Ex en={t.cmp[0]} id={t.cmp[1]} />
+        <Ex en={t.cmp[2]} id={t.cmp[3]} />
+      </div>
+    </div>
+
+    <div className="flex flex-col gap-1.5">
+      <SectionLabel>Jebakan tense ini</SectionLabel>
+      <div className="grid gap-2 md:grid-cols-2">
+        {t.traps.map(([w, r, why]) => (
+          <Correction
+            key={w}
+            wrong={w}
+            right={r}
+            speak={r}
+            why={why}
+            className="rounded-lg bg-bad-bg px-3 py-2.5"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const GROUPS: [string, number, number][] = [
+  ["Mulai dari sini · empat yang paling sering dipakai", 0, CORE_COUNT],
+  ["Setelah itu", CORE_COUNT, TENSES.length],
+];
+
+// Sub-tab "Tense": the eight tenses as a list of their everyday Indonesian
+// equivalents; the one picked opens below the list and the page scrolls to
+// it (phones: it opens under its row, and the row scrolls to the top).
 const TenseGuide = React.memo(() => {
-  const { level, data } = useShellData();
-  const [showAll, setShowAll] = useState(false);
-
-  const core = CORE_TENSES[level] || CORE_TENSES.pre;
-  const isCore = (name: string) =>
-    core.some((c) => name.toLowerCase().includes(c));
-  const tips = TENSE_TIPS[level] || TENSE_TIPS.pre;
-  const toRow = (week: string, t: Tense, exId: string[] = []) => ({
-    week,
-    name: t.name,
-    use: t.use,
-    rule: t.rule,
-    // A week's tense has one example sentence per form row and no separate
-    // list: those rows are the speakable examples. Only the added present
-    // tenses (PRESENT_EXTRA) carry both.
-    form: t.ex ? t.form.map((f) => f[0] + "  " + f[1]).join("\n") : "",
-    exList: t.ex ?? t.form.map((f) => f[1]),
-    exId,
-  });
-  const rows = Object.keys(data.V)
-    .sort((a, b) => +a - +b)
-    .filter((w) => data.V[w].tense)
-    .map((w) => toRow(w, data.V[w].tense!));
-  // Present tense yang belum ada di level ini disisipkan tepat setelah pasangannya
-  // (simple → continuous → perfect → perfect continuous); kalau pasangannya tak ada, taruh di akhir.
-  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
-  PRESENT_EXTRA.forEach((t, i) => {
-    if (rows.some((r) => same(r.name, t.name))) return;
-    const prev = i === 0 ? "Present Simple" : PRESENT_EXTRA[i - 1].name;
-    const at = rows.findIndex((r) => same(r.name, prev));
-    rows.splice(at < 0 ? rows.length : at + 1, 0, toRow("", t, t.exId));
-  });
+  const { week, data } = useShellData();
+  const phone = useMediaQuery("(width < 43.75rem)");
+  const focus = data.V[week]?.tense?.name;
+  const now = focus
+    ? TENSES.findIndex((t) => base(t.name) === base(focus))
+    : -1;
+  const [open, setOpen] = useState(Math.max(now, 0));
 
   return (
     <>
       <GrammarDetail
-        d={TENSE}
+        d={DETAIL.tense}
         practice
-        reference={
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
-            {tips.map(([h, b]) => (
-              <Card key={h} pad="lg" section className="gap-2">
-                <span className="text-[15px] leading-[22px] font-semibold text-accent-edge">
-                  {h}
-                </span>
-                <span className="text-[15px] leading-[22px] text-ink">
-                  <Rich text={b} boldClassName="font-semibold" />
-                </span>
-              </Card>
-            ))}
-          </div>
+        explain={
+          <>
+            <SectionLabel>
+              Penjelasan · {TENSES.length} tense · pilih satu untuk dibuka
+            </SectionLabel>
+            <div className="overflow-hidden rounded-lg border-2 border-line max-md:rounded-none max-md:border-x-0">
+              {GROUPS.map(([g, from, to]) => (
+                <React.Fragment key={g}>
+                  <div className="border-t border-line bg-sunken px-3.5 py-1.5 text-xs font-bold text-ink-3 first:border-t-0">
+                    {g}
+                  </div>
+                  {TENSES.slice(from, to).map((t, j) => {
+                    const i = from + j;
+                    const on = open === i;
+                    return (
+                      <React.Fragment key={t.name}>
+                        <button
+                          type="button"
+                          aria-expanded={on}
+                          onClick={(e) => {
+                            const row = e.currentTarget;
+                            setOpen(i);
+                            // After the commit, so the new card is there.
+                            requestAnimationFrame(() =>
+                              (phone
+                                ? row
+                                : document.getElementById("tense-open")
+                              )?.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                              }),
+                            );
+                          }}
+                          className={classNames(
+                            "grid min-h-12 w-full cursor-pointer scroll-mt-28 items-center gap-x-3 gap-y-0.5 border-t border-l-[3px] border-t-line py-2 pr-3.5 pl-3 text-left focus-ring md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+                            on
+                              ? "border-l-accent bg-accent-tint"
+                              : "border-l-transparent hover:bg-sunken",
+                          )}
+                        >
+                          <span className="flex flex-wrap items-center gap-x-2 text-[15px] font-bold text-ink">
+                            {t.name}
+                            {i === now && (
+                              <span className="text-xs font-semibold text-accent-edge">
+                                minggu ini
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-sm text-ink-2 md:text-[15px] md:text-ink">
+                            {t.k}
+                          </span>
+                        </button>
+                        {phone && on && <Open t={t} />}
+                      </React.Fragment>
+                    );
+                  })}
+                </React.Fragment>
+              ))}
+            </div>
+            {!phone && <Open t={TENSES[open]} />}
+          </>
         }
       />
-
-      <Card tone="ink" section className="gap-2">
-        <SectionLabel tone="green">
-          {core.length} tense ini dulu · paling sering dipakai saat ngobrol
-        </SectionLabel>
-        <span className="text-[15px] leading-[22px] text-pretty text-ink">
-          Kuasai yang ditandai hijau di tabel sampai otomatis:{" "}
-          <b className="font-semibold">
-            {rows
-              .filter((r) => isCore(r.name))
-              .map((r) => r.name)
-              .join(" · ") || core.join(" · ")}
-          </b>
-          . Tense lain pelajari saat sudah lancar — bukan karena tidak penting,
-          tapi karena jarang dipakai dalam obrolan dan hanya menambah beban di
-          awal.
-        </span>
-      </Card>
-
-      <div className="overflow-x-auto rounded-xl border-2 border-line bg-surface">
-        <div className="min-w-[720px]">
-          <div
-            className="grid border-b-2 border-line text-[13px] font-semibold text-ink-3"
-            style={{ gridTemplateColumns: COL }}
-          >
-            <span className="sticky left-0 z-[1] bg-surface px-4 py-2.5">
-              Tense
-            </span>
-            <span className="px-4 py-2.5">Dipakai untuk</span>
-            <span className="px-4 py-2.5">Pola</span>
-            <span className="px-4 py-2.5">Contoh</span>
-          </div>
-          {rows
-            .filter((r) => showAll || isCore(r.name) || !r.week)
-            .map((t) => {
-              const c = isCore(t.name);
-              return (
-                <div
-                  key={t.week || t.name}
-                  className={classNames(
-                    "grid border-b-2 border-line text-sm leading-5",
-                    c ? "bg-surface" : "bg-sunken",
-                  )}
-                  style={{ gridTemplateColumns: COL }}
-                >
-                  <span
-                    className={classNames(
-                      "sticky left-0 z-[1] border-l-4 px-4 py-3.5 font-semibold text-ink",
-                      c
-                        ? "border-ok bg-surface"
-                        : "border-transparent bg-sunken",
-                    )}
-                  >
-                    {t.name}
-                    <span className="mt-0.5 block text-xs font-semibold text-ink-2">
-                      {t.week ? "Minggu " + t.week : "Tambahan"}
-                      {c ? " · inti" : ""}
-                    </span>
-                  </span>
-                  <span className="px-4 py-3.5 font-medium text-ink-2">
-                    {t.use}
-                  </span>
-                  <div className="flex flex-col gap-2 px-4 py-3.5">
-                    {(() => {
-                      // No symbolic formula for this name (inversion, cleft,
-                      // …): the card's own one-line rule.
-                      const f = formulaOf(t.name) ?? (t.rule ? [t.rule] : null);
-                      const low = t.name.toLowerCase();
-                      return f ? (
-                        <div className="flex flex-col gap-1 rounded-md bg-accent-tint px-2.5 py-2">
-                          {f.map((x, k) => (
-                            <span
-                              key={k}
-                              className="text-[13px] leading-[18px] font-semibold text-ink"
-                            >
-                              <span className="mr-1.5 font-semibold text-accent-edge">
-                                {f.length > 1 &&
-                                f.length <= 3 &&
-                                !low.includes("conditional") &&
-                                !low.includes("wish") &&
-                                !low.includes("comparative")
-                                  ? ["+", "−", "?"][k]
-                                  : "·"}
-                              </span>
-                              {x}
-                            </span>
-                          ))}
-                        </div>
-                      ) : null;
-                    })()}
-                    {!!t.form && (
-                      <span className="text-[13px] leading-[19px] font-semibold whitespace-pre-line text-ink-2">
-                        {t.form}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-1.5 px-4 py-3.5">
-                    {t.exList.map((e, i) => (
-                      <div key={i} className="flex flex-col gap-px">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[15px] leading-[22px] font-semibold text-ink">
-                            {e}
-                          </span>
-                          <SpeakButton size="sm" text={e} />
-                        </div>
-                        {!!(idOf(e) || t.exId[i]) && (
-                          <span className="text-[13px] text-ink-2">
-                            {idOf(e) || t.exId[i]}
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          {rows.some((r) => !isCore(r.name) && r.week) && (
-            <button
-              type="button"
-              onClick={() => setShowAll(!showAll)}
-              className="min-h-11 w-full cursor-pointer border-none bg-transparent px-4 py-3 text-center text-[14px] font-semibold text-accent-edge focus-ring transition-colors hover:bg-sunken"
-            >
-              {showAll
-                ? "Sembunyikan tense lanjutan ↑"
-                : "Tampilkan " +
-                  rows.filter((r) => !isCore(r.name) && r.week).length +
-                  " tense lanjutan ↓"}
-            </button>
-          )}
-        </div>
-      </div>
       <BankPractice topic="tense" />
     </>
   );

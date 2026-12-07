@@ -36,7 +36,7 @@ export const GRAMMAR_SUBS: {
   { id: "bedo", label: "Kata bantu", group: "Mulai dari sini" },
   { id: "pron", label: "Kata ganti", group: "Mulai dari sini" },
   { id: "thit", label: "This / It", group: "Mulai dari sini" },
-  { id: "tense", label: "Memilih tense", group: "Mulai dari sini" },
+  { id: "tense", label: "Tense", group: "Mulai dari sini" },
   { id: "ask", label: "Bertanya", group: "Mulai dari sini" },
   { id: "art", label: "A / An / The & jamak", group: "Lanjut" },
   { id: "prep", label: "In / On / At", group: "Lanjut" },
@@ -84,4 +84,20 @@ export interface LookupTable {
   cols: string[];
   /** [row name, ...one cell per column] */
   rows: string[][];
+}
+
+/** One tense on the Tense page: every tense has the same blocks. */
+export interface TenseCard {
+  name: string;
+  /** Its everyday Indonesian equivalent ("Lagi …"), shown in the list. */
+  k: string;
+  inti: string;
+  /** [what for, time markers ("a, b"), example, its meaning] */
+  uses: [string, string, string, string][];
+  /** The + / − / ? rows: [formula, example]. */
+  forms: [[string, string], [string, string], [string, string]];
+  note: string;
+  /** Two sentences to tell it from its neighbour: [en, id, en, id]. */
+  cmp: [string, string, string, string];
+  traps: [string, string, string][];
 }

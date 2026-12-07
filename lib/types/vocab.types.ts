@@ -12,8 +12,6 @@ export interface Tense {
   form: [string, string][];
   /** Penanda waktu, dipisah koma; kosong kalau tense-nya tidak punya. */
   markers?: string;
-  /** Contoh tambahan (hanya entri PRESENT_EXTRA di Panduan grammar). */
-  ex?: string[];
   tip: string;
   /** Jebakan khas: [salah, benar, alasan]. */
   trap?: [string, string, string?];

@@ -144,6 +144,8 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
                       key={id}
                       href={"/grammar/" + id}
                       active={id === sub}
+                      // 36px rows: all 17 fit a 900px-high screen unscrolled.
+                      className="lg:min-h-9 lg:py-1.5"
                     >
                       {label}
                     </ListItem>

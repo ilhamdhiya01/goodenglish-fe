@@ -84,7 +84,6 @@ interface Rule {
 }
 
 // Sub-tab "Bertanya": cheat sheet 4 rumus + bedah per rumus + latihan otomatis.
-// Port dari AskTab lama (bagian part='ask'; bagian 'aux' ada di grammar/AuxList).
 const AskGuide = React.memo(() => {
   // Rumus yang terakhir dibuka diingat (store), supaya kembali ke sub-tab ini langsung ke latihan yang sama.
   const cur = usePracticeSessionStore((s) => s.sets.ask) || null;
@@ -98,11 +97,23 @@ const AskGuide = React.memo(() => {
 
   return (
     <>
-      <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading className="max-md:hidden">
-          Cara bertanya: 4 rumus, 1 konsep
-        </PageHeading>
-        <Lead>{D.intro}</Lead>
+      <div className="flex flex-col gap-3">
+        <div className="flex max-w-[760px] flex-col gap-1.5">
+          <PageHeading className="max-md:hidden">
+            Cara bertanya: 4 rumus, 1 konsep
+          </PageHeading>
+          <Lead>{D.intro}</Lead>
+        </div>
+        <Card
+          tone="greenBg"
+          className="gap-1 self-start max-md:self-stretch max-md:border-transparent"
+        >
+          <SectionLabel tone="ok">Intinya</SectionLabel>
+          <span className="text-base leading-[22px] font-semibold text-pretty text-ink">
+            Sudah ada kata bantu (be / have / modal)? Pindahkan ke depan. Belum
+            ada? Tambahkan do / does / did.
+          </span>
+        </Card>
       </div>
 
       <Card section className="gap-3.5">
@@ -166,11 +177,10 @@ const AskGuide = React.memo(() => {
           ))}
         </div>
         <span className="text-[14px] leading-5 font-medium text-ink-2">
-          <b className="font-semibold text-ink">Satu kalimat:</b> sudah ada kata
-          bantu (BE / HAVE / modal)? pindahkan ke depan. Belum ada? tambahkan
-          do/does/did dan kembalikan kata kerja ke bentuk dasar. Ada kata tanya?
-          taruh di paling depan. Yang ditanya subjeknya? tanpa kata bantu. Ada
-          pembuka sopan? urutan kembali normal.
+          <b className="font-semibold text-ink">Setelah itu:</b> setelah do /
+          does / did, kata kerja kembali ke bentuk dasar. Ada kata tanya? taruh
+          di paling depan. Yang ditanya subjeknya? tanpa kata bantu. Ada pembuka
+          sopan? urutan kembali normal.
         </span>
       </Card>
 

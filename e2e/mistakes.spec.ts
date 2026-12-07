@@ -343,7 +343,7 @@ test.describe("Punyaku", () => {
 
       // Same sheet as Ulang; the full Cheat sheet is one more tap.
       await page.getByRole("button", { name: "Pelajari aturannya" }).click();
-      const sheet = page.getByRole("dialog", { name: "Lima aturan dasar" });
+      const sheet = page.getByRole("dialog", { name: "Aturan dasar" });
       await expect(sheet).toBeVisible();
       await sheet
         .getByRole("link", { name: "Buka Cheat sheet lengkap" })

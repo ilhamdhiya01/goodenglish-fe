@@ -31,7 +31,7 @@ const ProgressPage = () => {
     [version, menus],
   );
   return (
-    <section className="flex max-w-[960px] flex-col gap-5 max-md:gap-3.5">
+    <section className="flex flex-col gap-5 max-md:gap-3.5">
       <div className="flex flex-col gap-1.5">
         <PageHeading>Progres</PageHeading>
         <Lead className="max-md:hidden">

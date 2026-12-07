@@ -26,6 +26,8 @@ export type CheatBlock =
       en?: number[];
       /** Kolom berisi kalimat salah (merah, dicoret). */
       wrong?: number;
+      /** Per baris: id aturan yang dilanggar (tautan ke kartunya). */
+      refs?: string[];
     }
   | { kind: "tip"; label: string; text: string }
   | { kind: "phrases"; items: string[] };
@@ -39,7 +41,7 @@ export interface CheatSection {
 export const CHEAT_SECTIONS: CheatSection[] = [
   {
     id: "aturan-dasar",
-    title: "Lima aturan dasar",
+    title: "Aturan dasar",
     blocks: [
       {
         kind: "rule",
@@ -100,6 +102,21 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         label: "Cara cek cepat sebelum bicara",
         text: "Ada kata kerja? → pakai kata kerjanya (atau do/does/did). Tidak ada? → pakai be.",
       },
+      {
+        kind: "rule",
+        id: "aturan-dasar/not-butuh-kata-bantu",
+        title:
+          "Kalimat negatif → not selalu menempel ke kata bantu (do/does/did, be, can…).",
+        why: 'Bahasa Indonesia cukup menaruh "tidak" di depan kata kerja. Bahasa Inggris tidak bisa: *not* harus menempel ke kata bantu. Kalau belum ada kata bantu, pinjam *do / does / did*.',
+        ok: [
+          "I don't understand.",
+          "She doesn't work here.",
+          "I'm not busy.",
+          "I can't swim.",
+        ],
+        bad: ["I not understand.", "She not work here."],
+        check: "Ada not? Pastikan ada kata bantu di depannya.",
+      },
     ],
   },
   {
@@ -133,7 +150,6 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       {
         kind: "list",
         items: [
-          "**Hati-hati:** *you* selalu *are/were*, walaupun hanya satu orang. ❌ *Where is you?* ❌ *You was born.*",
           "**Di pertanyaan**, subjek ada **setelah** be: *What are the things…?* → subjeknya *the things* (jamak) → *are*.",
         ],
       },
@@ -155,6 +171,15 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         bad: [],
         check:
           "Yang dibicarakan satu atau banyak? Satu → it, banyak → they/them.",
+      },
+      {
+        kind: "rule",
+        id: "am-is-are/you-are",
+        title: "you → selalu are / were, walaupun cuma satu orang.",
+        why: "*you* dipakai untuk satu orang maupun banyak, dan kata kerjanya selalu ikut bentuk jamak.",
+        ok: ["Where are you?", "You were right.", "Are you OK?"],
+        bad: ["Where is you?", "You was born in Bandung."],
+        check: "Subjeknya you? Pakai are / were.",
       },
     ],
   },
@@ -220,14 +245,12 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         items: [
           "*was* → sudah lewat dan selesai, biasanya ada waktu jelas: *I was busy yesterday.*",
           '*have been* → masih nyambung ke sekarang: *I have been busy all week* (sampai sekarang masih sibuk), atau pengalaman "pernah" tanpa menyebut kapan.',
-          "❌ *I have been to Bali last year.* → ada waktu lampau, pakai V2: *I went to Bali last year.*",
         ],
       },
       {
         kind: "list",
         items: [
           "**Yang paling sering dipakai di obrolan:** Present Simple dan Past Simple. Kuasai dua ini dulu.",
-          "**Kata kerja keadaan tidak pakai -ing:** know, like, want, need, understand, belong. ✅ *I don't understand.* ❌ *I'm not understanding.*",
         ],
       },
       {
@@ -271,6 +294,31 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         check:
           "Ini keinginan yang belum nyata? Mundurkan satu langkah: am → were, have → had, can → could.",
       },
+      {
+        kind: "rule",
+        id: "tense/waktu-lampau-v2",
+        title:
+          "Ada waktu lampau yang jelas (yesterday, last year, ago) → V2, bukan have + V3.",
+        why: "*have + V3* dipakai kalau waktunya tidak disebut, karena yang penting hasilnya sekarang. Begitu waktunya disebut dan sudah lewat, pakai V2.",
+        ok: [
+          "I went to Bali last year.",
+          "I saw him yesterday.",
+          "I've been to Bali.|tanpa waktu",
+        ],
+        bad: ["I have been to Bali last year.", "I have seen him yesterday."],
+        check: "Ada yesterday / last … / ago? Pakai V2.",
+      },
+      {
+        kind: "rule",
+        id: "tense/kata-kerja-keadaan",
+        title:
+          "Kata kerja keadaan (know, like, want, need, understand) → tanpa -ing.",
+        why: 'Kata kerja ini menggambarkan keadaan, bukan kegiatan yang sedang berjalan, jadi tidak dipakai dengan *am / is / are + -ing*, walaupun artinya "sekarang".',
+        ok: ["I don't understand.", "I want a coffee.", "I know him."],
+        bad: ["I'm not understanding.", "I'm wanting a coffee."],
+        check:
+          "Kata kerjanya know / like / want / need / understand? Jangan pakai -ing.",
+      },
     ],
   },
   {
@@ -299,7 +347,7 @@ export const CHEAT_SECTIONS: CheatSection[] = [
           "Ada waktu lampau yang jelas (*yesterday, last night*) → pakai **did**: *Did you eat yesterday?*",
           "Yang ditanya keadaan, bukan kegiatan → pakai **be**: *Are you ready yet?*",
           "**been** = V3 dari *be*. Dipakai kalau tidak ada kata kerja lain: *Have you ever been to Bali?* Sama dengan *Have you ever visited Bali?* (*visit* tanpa to).",
-          "*ever* hanya di pertanyaan. Di kalimat positif tanpa ever: *I have been to Bali.*",
+          "*ever* terutama di pertanyaan. Di kalimat positif tanpa ever: *I have been to Bali.*",
         ],
       },
       {
@@ -436,29 +484,8 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       },
       {
         kind: "list",
-        title:
-          "Kalau tidak ada kata bantu (Present/Past Simple), pinjam do/does/did",
-        items: [
-          "*You want coffee.* → *What do you want?*",
-          "*Your class starts at 9.* → *What time does your class start?* (does karena *your class* = it; *starts* kembali jadi *start*)",
-          "*You went home.* → *Where did you go?*",
-        ],
-      },
-      {
-        kind: "list",
-        title: "Kalau tidak ada kata kerja sama sekali, pakai be",
-        items: [
-          "*Where are you?* · *Where are you from?* · *Where were you yesterday?*",
-          "❌ *Where do you from?* (tidak ada kata kerja, jadi bukan do)",
-          "**Jangan dua kata bantu sekaligus:** ❌ *Am I can eat it?* ❌ *What's is toilet?* (what's = what is)",
-        ],
-      },
-      {
-        kind: "list",
         title: "Pola khusus",
         items: [
-          "*What … like?* = seperti apa. *What's the weather like?* · *What's your new office like?* (jangan *How … like*)",
-          "Kalau benda sudah disebut, **jangan tambah it**: ❌ *What it's your office like?*",
           "*What does it mean?* (mean = kata kerja → does). *What's the meaning?* (meaning = kata benda → is).",
           "Pertanyaan **di dalam kalimat** → urutan normal, do hilang: *I don't know what it means.* · *I understand what you mean.*",
           "Frekuensi: *How often do you go?* atau *How many times a week…?* (bukan *how many do you*)",
@@ -507,7 +534,7 @@ export const CHEAT_SECTIONS: CheatSection[] = [
           [
             "What happened?",
             "menanyakan kejadiannya",
-            "*what* jadi subjek, langsung V2. ❌ *What is happend?* ❌ *What did happen?*",
+            "*what* jadi subjek, langsung V2",
           ],
           [
             "What's going on?",
@@ -515,6 +542,77 @@ export const CHEAT_SECTIONS: CheatSection[] = [
             "mis. tiba-tiba ramai",
           ],
         ],
+      },
+      {
+        kind: "rule",
+        id: "pertanyaan/pinjam-do",
+        title:
+          "Ada kata kerja tapi tidak ada kata bantu → pinjam do / does / did, kata kerjanya kembali V1.",
+        why: "Pertanyaan butuh kata bantu di depan subjek. Kalimat Present/Past Simple tidak punya, jadi pinjam *do / does / did*. Penanda waktunya pindah ke kata bantu itu: *starts* → *does … start*, *went* → *did … go*.",
+        ok: [
+          "What do you want?",
+          "What time does your class start?",
+          "Where did you go?",
+          "How do you feel?",
+        ],
+        bad: [
+          "Where were you go?",
+          "How were you feel?",
+          "What time does your class starts?",
+        ],
+        check: "Ada kata kerja? Pakai do / does / did, bukan be.",
+      },
+      {
+        kind: "rule",
+        id: "pertanyaan/tanpa-kata-kerja-be",
+        title:
+          "Tidak ada kata kerja sama sekali → be pindah ke depan, bukan do.",
+        why: "Kalimat aslinya pakai *be* (*You are from Bandung.*). Saat jadi pertanyaan, *be* itu yang pindah ke depan. *do* hanya untuk kalimat yang punya kata kerja.",
+        ok: [
+          "Where are you from?",
+          "Where were you yesterday?",
+          "Are you ready?",
+        ],
+        bad: ["Where do you from?", "Do you ready?"],
+        check: "Kalimat aslinya pakai am / is / are? Pindahkan itu ke depan.",
+      },
+      {
+        kind: "rule",
+        id: "pertanyaan/satu-kata-bantu",
+        title: "Satu pertanyaan → satu kata bantu saja.",
+        why: "*can, will, be, do* sama-sama kata bantu. Yang pindah ke depan cukup satu, jangan ditumpuk. *What's* sudah berisi *is*.",
+        ok: ["Can I eat it?", "What's this?", "Where is the toilet?"],
+        bad: ["Am I can eat it?", "What's is the toilet?", "Do you can swim?"],
+        check:
+          "Sudah ada can / will / is di depan? Jangan tambah kata bantu lain.",
+      },
+      {
+        kind: "rule",
+        id: "pertanyaan/what-like",
+        title: "Seperti apa? → What + be + benda + like? Tanpa it tambahan.",
+        why: '*like* di sini artinya "seperti", dan subjeknya bendanya sendiri. Jangan pakai *How … like*, dan jangan tambah *it* kalau bendanya sudah disebut.',
+        ok: [
+          "What's the weather like?",
+          "What's your new office like?",
+          "What's she like?",
+        ],
+        bad: ["How's the weather like?", "What it's your office like?"],
+        check: "Menanyakan seperti apa? What + be + benda + like.",
+      },
+      {
+        kind: "rule",
+        id: "pertanyaan/what-happened",
+        title:
+          "Tanya kejadian atau pelaku → What happened? / Who called? (langsung V2, tanpa did).",
+        why: "Yang ditanya adalah kejadian atau pelakunya sendiri, jadi *what / who* berdiri di tempat subjek. Tidak perlu *did* dan tidak perlu *is*.",
+        ok: [
+          "What happened?",
+          "What happened to your phone?",
+          "Who called you?",
+        ],
+        bad: ["What is happend?", "What did happen?", "Who did call you?"],
+        check:
+          "Yang ditanya kejadiannya atau pelakunya? Langsung V2, tanpa did.",
       },
     ],
   },
@@ -540,8 +638,6 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         items: [
           "*a* sebelum bunyi konsonan, *an* sebelum bunyi vokal: *a spouse, a Grab, an umbrella, an hour* (h tidak dibunyikan).",
           "*the* kalau sudah dibicarakan atau sudah jelas dari situasi: *I ordered a Grab. The Grab is here.* · *the gym, the office* (yang biasa didatangi).",
-          "Benda tunggal **tidak boleh sendirian**: ❌ *I have spouse.* ✅ *I have a spouse.*",
-          "Jamak **tidak boleh pakai a**: ❌ *They sell a shoes.* ✅ *They sell shoes.*",
           "*the same* selalu pakai *the*: *It's still the same.*",
         ],
       },
@@ -565,10 +661,8 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       },
       {
         kind: "list",
-        title: "every / one of / other",
+        title: "other / another",
         items: [
-          "*every* + tunggal, kata kerja tunggal: *Every store has a fitting room.* Jangan gabung dengan *usually* (bertentangan) → *Most stores have…*",
-          "*one of* + jamak, kata kerja tunggal: *One of my friends lives in Makassar.* ❌ *one of my friend*",
           "*other* + benda / setelah no (*no other person*) · *another* = satu lagi (*another coffee*) · *others* sendirian (*the others*).",
         ],
       },
@@ -576,6 +670,37 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         kind: "tip",
         label: "Tanpa a/the sama sekali",
         text: "*go home, go to work, go to school, go to bed, by bus, by taxi.*",
+      },
+      {
+        kind: "rule",
+        id: "a-an-the/tunggal-butuh-a",
+        title:
+          "Benda tunggal yang bisa dihitung → wajib a / an / the. Jamak → tanpa a.",
+        why: 'Bahasa Indonesia bisa bilang "aku punya mobil" tanpa kata apa pun. Bahasa Inggris tidak: benda tunggal harus ditemani *a/an*, *the*, atau *my/your*. Benda jamak tidak boleh pakai *a*, karena *a* = satu.',
+        ok: [
+          "I have a car.",
+          "I have a spouse.",
+          "They sell shoes.",
+          "My phone is new.",
+        ],
+        bad: ["I have car.", "I have spouse.", "They sell a shoes."],
+        check: "Bendanya satu dan bisa dihitung? Tambah a / the / my.",
+      },
+      {
+        kind: "rule",
+        id: "a-an-the/every-tunggal",
+        title: "every / one of … → kata kerjanya tunggal (+ -s).",
+        why: '*every store* = setiap toko satu per satu, jadi tunggal. *one of my friends* = satu orang: bendanya jamak, kata kerjanya tunggal. *every* sudah berarti "semua tanpa kecuali", jadi jangan digabung dengan *usually*; pakai *most*.',
+        ok: [
+          "Every store has a fitting room.",
+          "One of my friends lives in Makassar.",
+          "Most stores have a fitting room.",
+        ],
+        bad: [
+          "Every store usually have a fitting room.",
+          "One of my friend live in Makassar.",
+        ],
+        check: "Ada every / one of? Kata kerjanya pakai -s.",
       },
     ],
   },
@@ -623,21 +748,35 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       },
       {
         kind: "list",
-        title: "used to, tiga arti",
-        items: [
-          "*used to + V1* = **dulu** biasanya, sekarang tidak: *I used to swim.*",
-          "*be used to + V-ing* = **sudah terbiasa**: *I'm used to speaking English.*",
-          "*get used to + V-ing* = **mulai terbiasa**: *I'm getting used to it.* · *You'll get used to it.*",
-          "❌ *I used to swimming* (campuran) · ❌ *I'm used to speak* (harus -ing)",
-        ],
-      },
-      {
-        kind: "list",
         title: "Lain-lain",
         items: [
           "*so (that)* + kalimat = supaya: *I speak English every day so that I get used to it.*",
           "Minta: *Can I have the menu?* (langsung minta barang) · *I asked for water.* (cerita) · *I asked him to help.* (minta orang melakukan)",
         ],
+      },
+      {
+        kind: "rule",
+        id: "to-atau-ing/kata-kerja-to-ing",
+        title: "want / need / plan → to + V1. enjoy / finish / stop → V-ing.",
+        why: "Bentuk kata kerja kedua ditentukan oleh kata kerja pertama, bukan oleh artinya. Hafalkan per kelompok di tabel di atas.",
+        ok: ["I want to go.", "I enjoy cooking.", "I finished working."],
+        bad: ["I want go.", "I want to going.", "I enjoy to cook."],
+        check: "Kata kerja pertamanya apa? Cek kelompoknya di tabel.",
+      },
+      {
+        kind: "rule",
+        id: "to-atau-ing/used-to",
+        title:
+          "used to + V1 = dulu biasanya. be / get used to + V-ing = terbiasa.",
+        why: 'Bentuknya mirip tapi artinya beda. *used to* tanpa *be* = kebiasaan dulu, sekarang tidak lagi. Dengan *be / get*, *to* di sini kata depan ("terhadap"), jadi diikuti V-ing.',
+        ok: [
+          "I used to swim.|dulu",
+          "I'm used to speaking English.|sudah terbiasa",
+          "I'm getting used to it.|mulai terbiasa",
+        ],
+        bad: ["I used to swimming.", "I'm used to speak English."],
+        check:
+          'Maksudnya "dulu" atau "terbiasa"? Terbiasa → be / get used to + V-ing.',
       },
     ],
   },
@@ -651,7 +790,6 @@ export const CHEAT_SECTIONS: CheatSection[] = [
           "**in** = di dalam area: *in Jakarta, in Karanganyar, in the yard, in the drawer.*",
           "**on** = di atas permukaan / nama jalan: *on the table, on the bookshelf, on Sudirman Street.*",
           "**at** = tempat kegiatan: *at the gym, at the office, at the zoo, at home.*",
-          '**Tanpa to:** *go home, get home, get here, get there.* Kenapa: *home/here/there* sudah mengandung arti "ke". Tapi *go to your home, go to the office* tetap pakai to.',
         ],
       },
       {
@@ -674,17 +812,39 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         ],
       },
       {
-        kind: "p",
-        text: "**Kenapa beda:** bus/kereta bisa dijalani di dalamnya, motor diduduki di atasnya → *on*. Mobil dimasuki seperti ruang kecil → *in*.",
-      },
-      {
         kind: "list",
         items: [
-          "*fell off* the motorcycle (dari atas) · *fell getting out of* the car (saat turun dari mobil).",
-          "❌ *fell off the car* (artinya jatuh dari atap) · ❌ *get off from* · ❌ *get in of* · ❌ *fell off on*",
           "*take the bus* = memilih bus · *by bus* (tanpa the) = dengan bus · *drive* = pakai mobil sendiri · *give someone a ride* = mengantar · *I'm on my way* = otw · *heading home* = menuju pulang.",
           "*I'm almost home* / *I just got home* / *I'm home* (bukan *I'm getting home*).",
         ],
+      },
+      {
+        kind: "rule",
+        id: "preposisi/tanpa-to",
+        title: "home, here, there → tanpa to.",
+        why: '*home, here, there* sudah mengandung arti "ke". Tapi kalau ada kata lain di depannya (*your home, the office*), *to* dipakai lagi.',
+        ok: ["I go home.", "Get here early.", "I'm going to your home."],
+        bad: ["I go to home.", "Get to here."],
+        check: "Tujuannya home / here / there? Hapus to.",
+      },
+      {
+        kind: "rule",
+        id: "preposisi/kendaraan",
+        title:
+          "bus, kereta, motor → on (get on / get off). Mobil, taksi → in (get in / get out of).",
+        why: "Bus dan kereta bisa dijalani di dalamnya, motor diduduki di atasnya, jadi *on*. Mobil dimasuki seperti ruang kecil, jadi *in*. Jatuh dari motor = *fell off*. Jatuh saat turun dari mobil = *fell getting out of*.",
+        ok: [
+          "I'm on the bus.",
+          "I'm in a Grab.",
+          "I fell off the motorcycle.",
+          "I fell getting out of the car.",
+        ],
+        bad: [
+          "I fell off the car.",
+          "I got off from the bus.",
+          "I'm on the car.",
+        ],
+        check: "Mobil atau taksi? Pakai in / out of.",
       },
     ],
   },
@@ -722,7 +882,7 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       },
       {
         kind: "list",
-        title: "Masih soal kemampuan",
+        title: "Pasangan lain dengan in",
         items: [
           "**interested in** = tertarik: *I'm interested in music.*",
           "**experience in** / **skilled in** = berpengalaman atau ahli di satu bidang (sering dipakai di CV): *I have experience in marketing.*",
@@ -883,11 +1043,8 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         kind: "list",
         items: [
           "**for** + lama waktu: *for two hours, for a week.*",
-          "**during** + kata benda: *during the meeting, during my holiday.*",
-          "**while** + kalimat (subjek + kata kerja): *while I'm on holiday.* ❌ *during I'm on holiday*",
           "**at** jam pasti (*at 7*), **around/about** kira-kira (*around 7, for about two hours*). Kalau pasti, tidak perlu about.",
-          "*once, twice, three times a week* (bukan *fiveth*) · *every Saturday* (tanpa on) · *this year, last night* (tanpa in) · *two years ago.*",
-          '*until now* biasanya salah, terdengar "lalu berhenti". Pakai **still** (masih) atau **for/since**.',
+          "*once, twice, three times a week* · *every Saturday* (tanpa on) · *this year, last night* (tanpa in) · *two years ago.*",
         ],
       },
       {
@@ -903,6 +1060,33 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         bad: ["He calls me anymore."],
         check: 'Maksudnya "sudah tidak lagi"? Ada not-nya belum?',
       },
+      {
+        kind: "rule",
+        id: "waktu/during-while",
+        title: "during + kata benda. while + kalimat (subjek + kata kerja).",
+        why: 'Artinya sama-sama "selama / sewaktu", tapi polanya beda: *during* diikuti kata benda, *while* diikuti subjek + kata kerja.',
+        ok: [
+          "during the meeting",
+          "while I was in the meeting",
+          "during my holiday",
+        ],
+        bad: ["during I'm on holiday", "while the meeting"],
+        check: "Setelahnya ada subjek + kata kerja? Pakai while.",
+      },
+      {
+        kind: "rule",
+        id: "waktu/until-now",
+        title:
+          "Masih sampai sekarang → still, atau have been … for / since. Bukan until now.",
+        why: '*until now* terdengar seperti "sampai sekarang, lalu berhenti". Untuk "masih", pakai *still*. Untuk lamanya, pakai *have been … for / since*.',
+        ok: [
+          "I'm still learning.",
+          "I've been learning English for two months.",
+          "I've lived here since 2020.",
+        ],
+        bad: ["Until now I'm learning.", "I learn English until now."],
+        check: 'Maksudnya "masih"? Pakai still.',
+      },
     ],
   },
   {
@@ -912,7 +1096,6 @@ export const CHEAT_SECTIONS: CheatSection[] = [
       {
         kind: "list",
         items: [
-          "**Penjelas di depan benda**, kebalikan bahasa Indonesia: *class schedule* (jadwal kelas), *Gojek motorcycle*, *snack wrapper*. ❌ *the schedule of class.* Pemilik pakai **'s**: *my friend's house.*",
           "**Subjek → kata kerja → objek**: *Can you put these pens on the table?* ❌ *These pens can you put…*",
           "**usually, always, never, often** → setelah subjek, sebelum kata kerja: *I usually go…* Setelah be: *I'm usually busy.* Hanya *usually/sometimes* boleh di awal kalimat.",
           "**it / that / this** untuk hal yang sudah disebut: *I play games. It helps me relax.* ❌ *that's can* (that's = that is, bertabrakan dengan can)",
@@ -950,6 +1133,15 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         bad: ["There is interesting happened."],
         check: "Ada something/nothing? Kata sifatnya taruh di belakang.",
       },
+      {
+        kind: "rule",
+        id: "urutan-kata/penjelas-di-depan",
+        title: "Penjelas di depan benda, kebalikan bahasa Indonesia.",
+        why: "Bahasa Indonesia: jadwal *kelas*. Bahasa Inggris: *class schedule*, penjelasnya maju ke depan. Untuk pemilik, pakai *'s* atau *my / your*, bukan *of*.",
+        ok: ["class schedule", "snack wrapper", "my friend's house", "my yard"],
+        bad: ["the schedule of class", "the yard of house"],
+        check: "Ada dua kata benda berurutan? Penjelasnya di depan.",
+      },
     ],
   },
   {
@@ -961,6 +1153,35 @@ export const CHEAT_SECTIONS: CheatSection[] = [
         head: ["Salah", "Benar", "Aturan"],
         en: [0, 1],
         wrong: 0,
+        refs: [
+          "aturan-dasar/setelah-be",
+          "pertanyaan/pinjam-do",
+          "aturan-dasar/setelah-be",
+          "aturan-dasar/setelah-kata-bantu",
+          "aturan-dasar/not-butuh-kata-bantu",
+          "a-an-the/tunggal-butuh-a",
+          "urutan-kata/penjelas-di-depan",
+          "pertanyaan/what-like",
+          "to-atau-ing/used-to",
+          "waktu/until-now",
+          "preposisi/tanpa-to",
+          "preposisi/kendaraan",
+          "pertanyaan/satu-kata-bantu",
+          "a-an-the/every-tunggal",
+          "urutan-kata/s-kata-kerja-utama",
+          "kata-tertukar/look-at",
+          "kata-tertukar/see-hear-ing",
+          "kata-tertukar/see-hear-ing",
+          "waktu/anymore",
+          "kata-tertukar/matter",
+          "pertanyaan/what-happened",
+          "urutan-kata/something-sifat",
+          "sudah-belum/yet",
+          "sudah-belum/already",
+          "aturan-dasar/setelah-kata-bantu",
+          "a-an-the/satu-negatif",
+          "pertanyaan/hari-jam-tanggal",
+        ],
         rows: [
           [
             "I am get home. / I am fall. / I am feel tired.",
@@ -1084,23 +1305,6 @@ export const CHEAT_SECTIONS: CheatSection[] = [
           "It depends.",
           "It doesn't matter.",
           "That's great!",
-        ],
-      },
-    ],
-  },
-  {
-    id: "cara-belajar",
-    title: "Cara belajar yang disepakati",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Hafalkan **frasa dan pola**, bukan kata satu-satu. Siapkan jawaban stok: *I run a clothing business. We make custom t-shirts.*",
-          "Pagi: 3 kalimat kebiasaan (Present Simple). Malam: 3 kalimat tentang hari ini (Past Simple).",
-          "Baca **out loud**. Self-talk 5 menit sehari.",
-          "Kalimat pendek yang benar lebih baik daripada kalimat panjang yang macet.",
-          "Salah preposisi atau a/the = ringan, orang tetap paham. **Tetap bicara.**",
-          "*Everyone has their own journey. The more I speak English, the easier it gets.*",
         ],
       },
     ],

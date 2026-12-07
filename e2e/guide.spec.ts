@@ -125,9 +125,14 @@ test.describe("tur awal › Mulai dari sini", () => {
       tour(page).getByText("Selamat datang di GoodEnglish"),
     ).toBeVisible();
     // By the title: "Langkah hari ini" also says "Mulai dari sini setiap hari".
+    // Wait for each step to replace the previous one: on desktop the popover
+    // is still showing the old step right after Lanjut.
+    const title = tour(page).locator(".driver-popover-title");
     for (let i = 0; i < 10; i++) {
-      if (await lastTitle(page).isVisible()) return;
+      const was = await title.textContent();
+      if (was === "Mulai dari sini") return;
       await tour(page).getByRole("button", { name: "Lanjut" }).click();
+      await expect(title).not.toHaveText(was!);
     }
     await expect(lastTitle(page)).toBeVisible();
   };

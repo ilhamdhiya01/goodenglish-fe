@@ -257,7 +257,7 @@ const QuizPanel = React.memo(() => {
         )}
 
         {qz.done && (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col items-center gap-4 text-center">
             <Jalak mood={passed ? "senang" : "biasa"} size={96} />
             <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {qz.score} / {qz.qs.length}
@@ -268,7 +268,7 @@ const QuizPanel = React.memo(() => {
               </span>
             )}
             {!!qz.misses?.length && (
-              <Card tone="done" className="gap-3">
+              <Card tone="done" className="gap-3 self-stretch text-left">
                 <SectionLabel>Yang salah</SectionLabel>
                 {qz.misses.map((m) => (
                   <Correction
@@ -280,11 +280,11 @@ const QuizPanel = React.memo(() => {
               </Card>
             )}
             {passed && up ? (
-              <Card tone="greenBg" className="gap-3">
+              <Card tone="greenBg" className="gap-3 self-stretch">
                 <span className="text-[15px] leading-[22px] font-semibold text-ink">
                   ✓ {MSG_GOOD}
                 </span>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap justify-center gap-2.5">
                   <Button variant="outline" onClick={restart}>
                     Ulangi tes
                   </Button>
@@ -294,11 +294,7 @@ const QuizPanel = React.memo(() => {
                 </div>
               </Card>
             ) : (
-              <Button
-                variant="outline"
-                className="self-start"
-                onClick={restart}
-              >
+              <Button variant="outline" onClick={restart}>
                 Ulangi tes
               </Button>
             )}

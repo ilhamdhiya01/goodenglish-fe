@@ -33,7 +33,11 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
             key={group}
             className={classNames(
               "flex flex-col gap-0.5",
-              gi > 0 && !heading && "mx-2.5 border-t border-line pt-2",
+              // The line is inset like the labels; the links stay in line
+              // with the other groups.
+              gi > 0 &&
+                !heading &&
+                "relative pt-2 before:absolute before:inset-x-2.5 before:top-0 before:border-t before:border-line",
             )}
           >
             {heading && (

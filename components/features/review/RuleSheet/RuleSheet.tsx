@@ -34,7 +34,11 @@ const RuleSheet = ({ m, onClose }: Props) => {
   const ref = ruleOf(m.rule);
   const section = sectionOfMistake(m);
   const rules = section?.blocks.filter((b) => b.kind === "rule") ?? [];
-  const href = section ? `/cheatsheet#${section.id}` : learnHref(m.category);
+  const href = ref
+    ? `/cheatsheet#${ref.rule.id}`
+    : section
+      ? `/cheatsheet#${section.id}`
+      : learnHref(m.category);
 
   if (practice) {
     return (

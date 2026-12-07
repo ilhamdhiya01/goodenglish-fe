@@ -201,7 +201,7 @@ test.describe("pelafalan", () => {
 });
 
 test.describe("cheat sheet", () => {
-  test("daftar isi melompat ke bagian, contoh bisa diucapkan", async ({
+  test("satu bagian per layar, baris kesalahan menaut ke aturannya, pencarian", async ({
     page,
   }) => {
     await openApp(page, "/cheatsheet");
@@ -210,22 +210,34 @@ test.describe("cheat sheet", () => {
       await page.getByRole("button", { name: /^Isi ·/ }).click();
       await page
         .getByRole("dialog", { name: "Isi" })
-        .getByRole("button")
-        .last()
+        .getByRole("button", { name: /Kesalahan yang sering/ })
         .click();
     } else {
       await page
         .getByRole("navigation", { name: "Isi cheat sheet" })
-        .getByRole("button")
-        .last()
+        .getByRole("button", { name: /Kesalahan yang sering/ })
         .click();
     }
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(500);
+    await expect(page).toHaveURL(/#kesalahan$/);
+    // Only the picked section is on the page.
+    await expect(page.locator("#aturan-dasar")).toHaveCount(0);
+
+    await page.getByRole("link", { name: "Aturan dasar →" }).first().click();
+    await expect(page).toHaveURL(/#aturan-dasar\/setelah-be$/);
+    await expect(
+      page.locator('[id="aturan-dasar/setelah-be"]'),
+    ).toBeInViewport();
     await page.getByRole("button", { name: "Dengarkan" }).first().click();
     await expect
       .poll(async () => (await spoken(page)).length)
       .toBeGreaterThan(0);
+
+    await page
+      .getByRole("searchbox", { name: "Cari di cheat sheet" })
+      .fill("until now");
+    await expect(
+      page.getByRole("heading", { name: /hasil untuk/ }),
+    ).toBeVisible();
+    await expect(page.getByText(/Masih sampai sekarang → still/)).toBeVisible();
   });
 });

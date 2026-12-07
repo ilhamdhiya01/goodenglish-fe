@@ -19,18 +19,42 @@ test("pindah bagian lewat daftar (di HP: ▾ di samping judul)", async ({
     await page.getByRole("button", { name: "Pilih bagian" }).click();
     await page
       .getByRole("dialog", { name: "Pilih bagian" })
-      .getByRole("button", { name: "Memilih tense" })
+      .getByRole("button", { name: "Tense", exact: true })
       .click();
   } else {
     await page
       .getByRole("navigation", { name: "Bagian panduan grammar" })
-      .getByRole("link", { name: "Memilih tense" })
+      .getByRole("link", { name: "Tense", exact: true })
       .click();
   }
   await expect(page).toHaveURL(/\/grammar\/tense$/);
   await expect(
-    page.getByRole("heading", { name: "Memilih tense dalam 3 pertanyaan" }),
+    page.getByRole("heading", {
+      name: "Tense: dengar penandanya, pilih bentuknya",
+    }),
   ).toBeVisible();
+});
+
+test("Tense: pilih satu dari delapan, bloknya sama", async ({ page }) => {
+  await openApp(page, "/grammar/tense");
+  const rows = page.locator("#penjelasan button[aria-expanded]");
+  await expect(rows).toHaveCount(8);
+  await rows.filter({ hasText: "Past Perfect" }).click();
+  const card = page.getByRole("region", { name: "Past Perfect" });
+  // The page scrolls to the opened tense.
+  await expect(
+    card.getByRole("heading", { name: "Past Perfect" }),
+  ).toBeInViewport();
+  for (const b of ["Intinya", "Dipakai untuk", "Rumus", "Bandingkan"])
+    await expect(card.getByText(b, { exact: true })).toBeVisible();
+  await expect(card.getByText("S + had + V3", { exact: true })).toBeVisible();
+});
+
+test("Kata bantu menautkan daftar lengkapnya ke Bertanya", async ({ page }) => {
+  await openApp(page, "/grammar/bedo");
+  await page.getByRole("link", { name: /ada di Bertanya/ }).click();
+  await expect(page).toHaveURL(/\/grammar\/ask$/);
+  await expect(page.getByText(/^Sudah ada kata bantu/)).toBeVisible();
 });
 
 test("garis waktu Was / Have / Been berlabel", async ({ page }) => {

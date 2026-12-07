@@ -229,7 +229,6 @@ const PlanPage = React.memo(() => {
                     <button
                       key={d}
                       type="button"
-                      aria-label={`${d} menit`}
                       aria-pressed={durasi === d}
                       onClick={() => setDurasi(d)}
                       className={classNames(

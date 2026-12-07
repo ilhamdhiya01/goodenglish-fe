@@ -277,7 +277,12 @@ export const openAiPanel = async (page: Page) => {
       .getByRole("button", { name: "Tanya AI", exact: true })
       .first()
       .click();
-  else await page.getByRole("tab", { name: "Tanya AI" }).click();
+  else {
+    // 700–1099px: the right panel floats over the page, closed until opened.
+    if (page.viewportSize()!.width < 1100)
+      await page.getByRole("button", { name: "Tampilkan panel kanan" }).click();
+    await page.getByRole("tab", { name: "Tanya AI" }).click();
+  }
   return aiPanel(page);
 };
 

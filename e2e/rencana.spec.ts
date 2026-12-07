@@ -114,9 +114,9 @@ test.describe("hari kerja", () => {
     ).toBeVisible();
 
     await atur(page);
-    await page.getByRole("button", { name: "15 menit" }).click();
+    await page.getByRole("button", { name: /^15 m/ }).click();
     await expect(langkah(page)).toHaveCount(4);
-    await page.getByRole("button", { name: "40 menit" }).click();
+    await page.getByRole("button", { name: /^40 m/ }).click();
     await expect(langkah(page)).toHaveCount(8);
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))

@@ -1,20 +1,25 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import React, { useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
 import Correction from "@/components/shared/patterns/correction";
 import ListItem from "@/components/shared/patterns/list-item";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import Card from "@/components/ui/card";
+import Input from "@/components/ui/input";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import { CHEAT_SECTIONS, type CheatBlock } from "@/const/cheatsheet.constant";
+import { MISTAKE_CATEGORIES } from "@/const/mistake-categories.constant";
+import { type CheatRule, ruleOf } from "@/lib/helpers/cheat-rules.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { GRAMMAR_SUBS } from "@/lib/types/grammar.types";
 
 // **tebal** dan *miring* → elemen. Isi tebal boleh berisi *miring*, dan isi
 // miring boleh berisi **tebal** (kalimat contoh dengan kata kerja ditebalkan:
@@ -56,12 +61,27 @@ const Wrong = ({ children }: { children: React.ReactNode }) => (
 
 type TableBlock = Extract<CheatBlock, { kind: "table" }>;
 
+// A row of the mistakes index → the rule it breaks (same page, so the hash
+// change opens that rule's section).
+const RowLink = ({ id }: { id?: string }) => {
+  const ref = ruleOf(id);
+  if (!ref) return null;
+  return (
+    <a
+      href={`#${ref.rule.id}`}
+      className="text-[13px] font-semibold whitespace-nowrap text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
+    >
+      {ref.section.title} →
+    </a>
+  );
+};
+
 // Phone (mock HP): a table as rows, no sideways scrolling. The first column
 // on the left (struck through when it is the wrong one), the second on the
 // right in blue, the rest under it (named when there are more than three).
 const TableRows = ({ b }: { b: TableBlock }) => (
   <div className="flex flex-col">
-    {b.rows.map((row) => (
+    {b.rows.map((row, r) => (
       <div
         key={row.join("|")}
         className="flex flex-col gap-0.5 border-b-2 border-line py-2.5 flat:border-b"
@@ -89,6 +109,11 @@ const TableRows = ({ b }: { b: TableBlock }) => (
             <Rich text={cell} />
           </span>
         ))}
+        {b.refs && (
+          <span>
+            <RowLink id={b.refs[r]} />
+          </span>
+        )}
       </div>
     ))}
   </div>
@@ -134,7 +159,7 @@ const Table = ({ b }: { b: TableBlock }) => {
           </tr>
         </thead>
         <tbody>
-          {b.rows.map((row) => (
+          {b.rows.map((row, r) => (
             <tr
               key={row.join("|")}
               className="border-b-2 border-line align-top last:border-b-0"
@@ -152,6 +177,12 @@ const Table = ({ b }: { b: TableBlock }) => {
                   )}
                 >
                   <Rich text={cell} />
+                  {b.refs && c === row.length - 1 && (
+                    <>
+                      {" "}
+                      <RowLink id={b.refs[r]} />
+                    </>
+                  )}
                 </td>
               ))}
             </tr>
@@ -167,41 +198,57 @@ export const Block = ({ b, ruleNo }: { b: CheatBlock; ruleNo: number }) => {
   switch (b.kind) {
     case "rule":
       return (
-        <div className="flex flex-col gap-2.5 border-t-2 border-dashed border-line pt-4 first:border-t-0 first:pt-0 max-md:gap-1.5 max-md:border-t-0 max-md:pt-0">
+        <div className="@container flex flex-col gap-2.5 max-md:gap-2">
           <span className="text-base leading-[22px] font-bold text-ink max-md:text-[15px] max-md:font-extrabold">
-            Aturan {ruleNo}. {b.title}
+            <span className="mr-2 inline-grid size-6 place-items-center rounded-full bg-sunken align-[1px] text-[13px] font-extrabold text-ink-2">
+              <span className="sr-only">Aturan </span>
+              {ruleNo}
+            </span>
+            {b.title}
           </span>
           <span className="text-sm leading-5 text-pretty text-ink-2 max-md:text-[13px] max-md:leading-[18px]">
-            <span className="font-semibold">Kenapa: </span>
             <Rich text={b.why} />
           </span>
-          <div className="flex flex-col gap-1.5">
-            {b.ok.map((ex) => {
-              const [s, note] = ex.split("|");
-              return (
-                <Correction
-                  key={ex}
-                  speak={s}
-                  right={
-                    <>
-                      {s}
-                      {note && (
-                        <span className="ml-1.5 text-[13px] font-medium text-ink-2">
-                          ({note})
-                        </span>
-                      )}
-                    </>
-                  }
-                />
-              );
-            })}
-            {b.bad.map((ex) => (
-              <Wrong key={ex}>{ex}</Wrong>
-            ))}
+          <div
+            className={classNames(
+              "grid gap-x-5 gap-y-3",
+              b.bad.length > 0 && "@lg:grid-cols-2",
+            )}
+          >
+            <div className="flex flex-col gap-1.5">
+              <SectionLabel tone="ok">Benar</SectionLabel>
+              {b.ok.map((ex) => {
+                const [s, note] = ex.split("|");
+                return (
+                  <Correction
+                    key={ex}
+                    speak={s}
+                    right={
+                      <>
+                        {s}
+                        {note && (
+                          <span className="ml-1.5 text-[13px] font-medium text-ink-2">
+                            ({note})
+                          </span>
+                        )}
+                      </>
+                    }
+                  />
+                );
+              })}
+            </div>
+            {b.bad.length > 0 && (
+              <div className="flex flex-col gap-1.5 @lg:border-l-2 @lg:border-line @lg:pl-5 flat:@lg:border-l">
+                <SectionLabel tone="red">Salah</SectionLabel>
+                {b.bad.map((ex) => (
+                  <Wrong key={ex}>{ex}</Wrong>
+                ))}
+              </div>
+            )}
           </div>
           {b.check && (
             <p className="m-0 rounded-lg bg-sunken px-3.5 py-2.5 text-[14px] leading-5 text-pretty text-ink-2">
-              <SectionLabel tone="green">Cek cepat · </SectionLabel>
+              <span className="font-semibold text-ink">Cek dulu: </span>
               <Rich text={b.check} />
             </p>
           )}
@@ -267,50 +314,91 @@ export const Block = ({ b, ruleNo }: { b: CheatBlock; ruleNo: number }) => {
   }
 };
 
-const scrollTo = (id: string) =>
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+const isRule = (b: CheatBlock): b is CheatRule => b.kind === "rule";
 
-// Halaman "Cheat sheet": ringkasan aturan inti (aturan → kenapa → contoh) dalam
-// satu halaman, dengan daftar isi untuk lompat ke bagian.
+// The Grammar part that explains a section ("Grammar · Tense →").
+const grammarOf = (section: string) => {
+  const sub = MISTAKE_CATEGORIES.find(
+    (c) => c.cheat === section && c.grammar,
+  )?.grammar;
+  return GRAMMAR_SUBS.find((g) => g.id === sub);
+};
+
+// Search text of a block: its words, without markup, kind or id.
+const textOf = (b: CheatBlock) =>
+  Object.entries(b)
+    .filter(([k]) => k !== "kind" && k !== "id")
+    .flatMap(([, v]) => [v].flat(2))
+    .join(" ")
+    .replace(/[*❌✅|]/g, "")
+    .toLowerCase();
+
+const SEARCHABLE = CHEAT_SECTIONS.filter((s) => s.id !== "kesalahan").flatMap(
+  (section) => section.blocks.map((b) => ({ section, b })),
+);
+
+const Group = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="m-0 border-b-2 border-line pb-1.5 text-[13px] leading-5 font-bold text-ink-2 flat:border-b">
+    {children}
+  </h3>
+);
+
+const RULE_CARD =
+  "scroll-mt-[calc(var(--shell-top,0px)+76px)] lg:scroll-mt-[calc(var(--shell-top)+24px)]";
+
+// Halaman "Cheat sheet": satu bagian per layar (dipilih lewat #bagian atau
+// #bagian/aturan), rujukan cepat dulu lalu aturan bernomor, plus pencarian
+// di semua bagian.
 const CheatsheetPage = React.memo(() => {
-  // The part being read, for the contents list / select. Follows scrolling:
-  // the first part crossing a band near the top of the viewport.
   const [active, setActive] = useState(CHEAT_SECTIONS[0].id);
+  const [query, setQuery] = useState("");
+
+  // /cheatsheet#tense or #tense/kata-kerja-keadaan (Buku kesalahanku, Ulang,
+  // the rows of Kesalahan umum): open that section, then go to the rule.
   useEffect(() => {
-    const seen = new Map<string, boolean>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-        const first = CHEAT_SECTIONS.find((s) => seen.get(s.id));
-        if (first) setActive(first.id);
-      },
-      { rootMargin: "-25% 0px -65% 0px" },
-    );
-    CHEAT_SECTIONS.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    const read = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const section = id.split("/")[0];
+      if (!CHEAT_SECTIONS.some((s) => s.id === section)) return;
+      setActive(section);
+      setQuery("");
+      // After the section renders.
+      setTimeout(() => {
+        const rule = id.includes("/") && document.getElementById(id);
+        if (rule) rule.scrollIntoView({ block: "start" });
+        else window.scrollTo(0, 0);
+      }, 50);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
   }, []);
-  // /cheatsheet#tense (e.g. "Pelajari aturannya" in Buku kesalahanku): the
-  // page renders after the shell loads, so the browser's own jump misses it.
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id || !document.getElementById(id)) return;
-    const t = setTimeout(
-      () => document.getElementById(id)?.scrollIntoView({ block: "start" }),
-      50,
-    );
-    return () => clearTimeout(t);
-  }, []);
+
+  const go = (id: string) => {
+    window.history.replaceState(null, "", `#${id}`);
+    setActive(id);
+    setQuery("");
+    window.scrollTo(0, 0);
+  };
+
+  const hits = useMemo(() => {
+    const k = query.trim().toLowerCase();
+    if (!k) return null;
+    const found = SEARCHABLE.filter(({ b }) => textOf(b).includes(k));
+    return [
+      ...found.filter(({ b }) => isRule(b)),
+      ...found.filter(({ b }) => !isRule(b)),
+    ];
+  }, [query]);
 
   const phone = useMediaQuery("(width < 43.75rem)");
   const [picking, setPicking] = useState(false);
-  const activeTitle = CHEAT_SECTIONS.find((s) => s.id === active)?.title;
+  const index = CHEAT_SECTIONS.findIndex((s) => s.id === active);
+  const section = CHEAT_SECTIONS[index];
+  const rules = section.blocks.filter(isRule);
+  const rest = section.blocks.filter((b) => !isRule(b));
+  const grammar = grammarOf(section.id);
 
-  let ruleNo = 0;
   return (
     // Flex on phones so the sticky select is bounded by the whole page, not a grid row.
     <section className="flex flex-col gap-5 lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-7">
@@ -333,7 +421,7 @@ const CheatsheetPage = React.memo(() => {
             >
               <span className="min-w-0 truncate">
                 <span className="font-semibold text-ink-2">Isi · </span>
-                {activeTitle}
+                {section.title}
               </span>
               <LuChevronDown aria-hidden size={20} className="text-ink-2" />
             </button>
@@ -348,7 +436,7 @@ const CheatsheetPage = React.memo(() => {
                     aria-current={s.id === active ? "page" : undefined}
                     onClick={() => {
                       setPicking(false);
-                      scrollTo(s.id);
+                      go(s.id);
                     }}
                   />
                 ))}
@@ -360,7 +448,7 @@ const CheatsheetPage = React.memo(() => {
       {/* Wider screens below lg: a sticky "Isi" select; lg: the list of parts. */}
       <label className="sticky top-[var(--shell-top,0px)] z-20 -mx-5 flex items-center gap-2.5 border-b-2 border-line bg-paper px-5 py-2.5 text-[13px] font-semibold text-ink-2 notebook-lines max-md:hidden md:-mx-8 md:px-8 lg:hidden">
         Isi
-        <Select value={active} onChange={(e) => scrollTo(e.target.value)}>
+        <Select value={active} onChange={(e) => go(e.target.value)}>
           {CHEAT_SECTIONS.map((s, i) => (
             <option key={s.id} value={s.id}>
               {i + 1}. {s.title}
@@ -375,36 +463,90 @@ const CheatsheetPage = React.memo(() => {
         {CHEAT_SECTIONS.map((s, i) => (
           <ListItem
             key={s.id}
-            active={s.id === active}
-            onClick={() => scrollTo(s.id)}
+            active={!hits && s.id === active}
+            onClick={() => go(s.id)}
           >
             {i + 1}. {s.title}
           </ListItem>
         ))}
       </nav>
 
-      <div className="flex max-w-[720px] min-w-0 flex-col gap-5">
-        {CHEAT_SECTIONS.map((s, i) => (
-          <Card
-            key={s.id}
-            id={s.id}
-            pad="lg"
-            section
-            className="scroll-mt-[calc(var(--shell-top,0px)+76px)] gap-4 max-md:gap-3 lg:scroll-mt-[calc(var(--shell-top)+24px)]"
-          >
-            <h3 className="m-0 text-xl leading-[26px] font-bold tracking-[-0.01em] text-ink max-md:text-lg max-md:leading-6 max-md:font-extrabold max-md:tracking-normal">
-              <span className="max-md:hidden">{i + 1}. </span>
-              {s.title}
-            </h3>
-            {s.blocks.map((b, k) => (
-              <Block
-                key={k}
-                b={b}
-                ruleNo={b.kind === "rule" ? ++ruleNo : ruleNo}
-              />
+      <div className="flex min-w-0 flex-col gap-5">
+        <Input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Cari aturan: yet, look at, am agree…"
+          aria-label="Cari di cheat sheet"
+        />
+        {hits ? (
+          <div className="flex flex-col gap-4">
+            <h2 className="m-0 text-xl leading-[26px] font-bold text-ink max-md:text-lg">
+              {hits.length} hasil untuk “{query.trim()}”
+            </h2>
+            {hits.length === 0 && (
+              <p className="m-0 text-sm text-ink-2">
+                Tidak ada yang cocok. Coba kata lain, misalnya “yet” atau
+                “look”.
+              </p>
+            )}
+            {hits.map(({ section: s, b }) => (
+              <Card
+                key={`${s.id}:${s.blocks.indexOf(b)}`}
+                section
+                className="gap-2"
+              >
+                <SectionLabel>{s.title}</SectionLabel>
+                <Block
+                  b={b}
+                  ruleNo={
+                    isRule(b) ? s.blocks.filter(isRule).indexOf(b) + 1 : 0
+                  }
+                />
+              </Card>
             ))}
-          </Card>
-        ))}
+          </div>
+        ) : (
+          <div
+            id={section.id}
+            className="flex scroll-mt-[calc(var(--shell-top,0px)+76px)] flex-col gap-6 lg:scroll-mt-[calc(var(--shell-top)+24px)]"
+          >
+            <div className="flex flex-col gap-1">
+              <h2 className="m-0 text-[23px] leading-7 font-extrabold tracking-[-0.01em] text-ink max-md:sr-only">
+                {index + 1}. {section.title}
+              </h2>
+              {grammar && (
+                <p className="m-0 text-sm leading-[22px] text-pretty text-ink-2">
+                  Aturan singkatnya di sini. Penjelasan dan latihan ada di{" "}
+                  <Link
+                    href={`/grammar/${grammar.id}`}
+                    className="font-semibold text-accent-edge underline decoration-dotted underline-offset-[3px] focus-ring"
+                  >
+                    Grammar · {grammar.label} →
+                  </Link>
+                </p>
+              )}
+            </div>
+            {rest.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <Group>Rujukan cepat</Group>
+                {rest.map((b, k) => (
+                  <Block key={k} b={b} ruleNo={0} />
+                ))}
+              </div>
+            )}
+            {rules.length > 0 && (
+              <div className="flex flex-col gap-3">
+                <Group>Aturan · {rules.length}</Group>
+                {rules.map((b, k) => (
+                  <Card key={b.id} id={b.id} section className={RULE_CARD}>
+                    <Block b={b} ruleNo={k + 1} />
+                  </Card>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
