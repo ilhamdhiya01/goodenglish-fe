@@ -1143,6 +1143,53 @@ input::placeholder {
   }
 }
 
+/* Langit di samping sapaan Rencana (SkyIcon): sekali masuk, lalu gerak
+   pelan yang terus berjalan. */
+@keyframes sky-rise {
+  from {
+    opacity: 0.3;
+    transform: translateY(16px);
+  }
+}
+@keyframes sky-sink {
+  from {
+    transform: translateY(-8px);
+  }
+}
+@keyframes sky-ray {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes sky-swing {
+  from {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.7);
+  }
+}
+@keyframes sky-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sky-glow {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes sky-twinkle {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+}
+@keyframes sky-drift {
+  to {
+    transform: translateX(6px);
+  }
+}
+
 /* Semua gerak mati kalau pengguna memintanya. */
 @media (prefers-reduced-motion: reduce) {
   *,

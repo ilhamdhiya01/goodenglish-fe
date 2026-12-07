@@ -33,16 +33,14 @@ import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanOrbit from "../PlanOrbit";
 import PlanToday from "../PlanToday";
+import SkyIcon, { type DayPart } from "../SkyIcon";
+
+/** pagi … malam for the hour of the day. */
+const dayPart = (h: number): DayPart =>
+  h < 11 ? "pagi" : h < 15 ? "siang" : h < 18 ? "sore" : "malam";
 
 /** "Selamat pagi" … "Selamat malam" for the hour of the day. */
-export const greeting = (h: number) =>
-  h < 11
-    ? "Selamat pagi"
-    : h < 15
-      ? "Selamat siang"
-      : h < 18
-        ? "Selamat sore"
-        : "Selamat malam";
+export const greeting = (h: number) => `Selamat ${dayPart(h)}`;
 
 // "Senin, 7 Des" for a day number (days are UTC midnights, see dayToDate).
 const DAY_FMT = new Intl.DateTimeFormat("id-ID", {
@@ -82,6 +80,7 @@ const PlanPage = React.memo(() => {
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
   const [atur, setAtur] = useState(false);
   const phone = useMediaQuery("(width < 43.75rem)");
+  const hour = new Date().getHours();
   const [view, setView] = useState<"hari" | "minggu" | "progres">("hari");
   // The step in front of the orbit (null = the next one). "/plan#pakai"
   // (the right panel's "Hari ini") turns it to the sentence step.
@@ -142,7 +141,14 @@ const PlanPage = React.memo(() => {
       {!phone && (
         <>
           <PageHead
-            title={greeting(new Date().getHours())}
+            title={
+              // The sky is taller than the line; the negative margin keeps
+              // the head as high as on the other pages.
+              <span className="-my-1.5 flex items-center gap-3">
+                <SkyIcon part={dayPart(hour)} />
+                {greeting(hour)}
+              </span>
+            }
             lead={[
               DAY_FMT.format(dayToDate(T)),
               `Minggu ${minggu.minggu}`,
