@@ -73,10 +73,15 @@ test.describe("iPhone", () => {
       await openApp(page, "/plan");
       const tour = page.locator(".driver-popover");
       const steps = GUIDE_TOURS.find((t) => t.id === "awal")!.steps.length;
+      // Wait for each step to replace the previous one before checking it.
+      const title = tour.locator(".driver-popover-title");
+      await expect(title).toBeVisible();
       for (let i = 0; i < steps; i++) {
         if (await tour.getByText("GoodEnglish bisa dipasang").isVisible())
           break;
+        const was = await title.textContent();
         await tour.getByRole("button", { name: "Lanjut" }).click();
+        await expect(title).not.toHaveText(was!);
       }
       await expect(tour).toContainText("GoodEnglish bisa dipasang di HP-mu.");
       await tour.getByRole("button", { name: "Cara memasang" }).click();
