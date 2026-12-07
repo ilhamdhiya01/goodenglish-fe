@@ -60,15 +60,11 @@ export const GUIDE_TOURS: GuideTour[] = [
         el: "langkah-hari-ini",
         title: "Langkah hari ini",
         text: "Mulai dari sini setiap hari. Kerjakan langkahnya berurutan; tombol <b>Buka</b> membawamu ke latihannya.",
-        phoneText:
-          "Mulai dari sini setiap hari. Kerjakan langkahnya berurutan; tombol birunya membawamu ke latihan berikutnya.",
       },
       {
         el: "durasi",
         title: "Berapa lama hari ini?",
         text: "Pilih 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
-        phoneText:
-          "Di <b>Atur</b> kamu bisa memilih 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
       },
       {
         title: "Ritme satu minggu",
