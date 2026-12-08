@@ -6,8 +6,8 @@ import React, { useEffect, useState } from "react";
 import { LuChevronDown, LuChevronRight, LuEllipsis } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
-import { Tests } from "@/components/features/tests";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
+import { TodayChecks } from "@/components/shared/layout/right-panel/TodayPane";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
@@ -24,10 +24,8 @@ import { useRencana } from "@/lib/rencana/useRencana";
 import type { LevelId } from "@/lib/types/session.types";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
-import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
-import CheckpointCard from "../CheckpointCard";
 import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanOrbit from "../PlanOrbit";
@@ -59,15 +57,14 @@ const goTo = (l: StatusLangkah, push: (href: string) => void) => {
 };
 
 // Rencana: today's steps (from the activity log, never from opening a
-// page), the duration, streak, the weekly checkpoint (Saturday–Monday) and
+// page), the duration, streak, the weekly checkpoint and
 // the end-of-level exam as a recommendation (the last two in the right
 // panel on wider screens). One layout on every screen; phones put the main
 // button under the head, and the duration in a chip by today's progress.
 const PlanPage = React.memo(() => {
   const router = useRouter();
   const { data, level } = useShellData();
-  const { hari, checkpoint, streak, durasi, minggu, kunci, T } = useRencana();
-  const setWeek = useLevelStore((s) => s.setWeek);
+  const { hari, streak, durasi, minggu, kunci, T } = useRencana();
   const setDurasi = usePlanStore((s) => s.setDurasi);
   const setMinggu = usePlanStore((s) => s.setMinggu);
   const plan = data.plan;
@@ -322,18 +319,10 @@ const PlanPage = React.memo(() => {
             onSkip={skip}
           />
 
-          {/* Wider screens: in the right panel (RightPanel › Hari ini). */}
+          {/* Wider screens: the same, in the right panel (Hari ini). */}
           {phone && (
-            <div className="flex flex-col gap-4">
-              {checkpoint.tampil && (
-                <CheckpointCard
-                  cp={checkpoint}
-                  minggu={minggu.minggu}
-                  adaBerikutnya={minggu.minggu < plan.length}
-                  onPindah={() => setWeek(minggu.minggu + 1)}
-                />
-              )}
-              <Tests.ExamCard section />
+            <div className="flex flex-col">
+              <TodayChecks />
             </div>
           )}
         </>

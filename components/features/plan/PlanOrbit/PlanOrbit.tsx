@@ -8,6 +8,7 @@ import {
   LuCheck,
   LuCirclePlus,
   LuHeadphones,
+  LuListChecks,
   LuMessagesSquare,
   LuNewspaper,
   LuPencil,
@@ -20,7 +21,7 @@ import Button from "@/components/ui/button";
 import OrbitArrow from "@/components/ui/orbit/OrbitArrow";
 import OrbitRing from "@/components/ui/orbit/OrbitRing";
 import TextButton from "@/components/ui/text-button";
-import type { LangkahId } from "@/const/rencana.config";
+import { CHECKPOINT, type LangkahId } from "@/const/rencana.config";
 import type { HasilHari, StatusLangkah } from "@/lib/rencana/evaluasi";
 
 // Each step: its icon and its pastel (the ball's colour until it's done).
@@ -33,6 +34,7 @@ const LOOK: Record<LangkahId, { icon: IconType; ball: string }> = {
   lancar: { icon: LuHeadphones, ball: "#e48fa6" },
   ekstra_masuk: { icon: LuCirclePlus, ball: "#7fbcc4" },
   ekstra_main_peran: { icon: LuMessagesSquare, ball: "#e8a06a" },
+  tes: { icon: LuListChecks, ball: "#9fb3e6" },
 };
 
 const titleOf = (l: StatusLangkah) =>
@@ -149,6 +151,12 @@ const PlanOrbit = ({
           <span className="min-h-[1.5em] text-[12.5px] leading-normal font-medium text-ink-2">
             {l.isi}
           </span>
+          {l.checkpoint && (
+            <span className="text-[12px] font-semibold text-ink-3">
+              Ikut checkpoint ·{" "}
+              {CHECKPOINT.find((c) => c.id === l.checkpoint)?.judul}
+            </span>
+          )}
           {!l.selesai && (l.alternatif || l.bolehLewati) && (
             <span className="flex flex-wrap justify-center gap-x-4 gap-y-1">
               {l.alternatif && (

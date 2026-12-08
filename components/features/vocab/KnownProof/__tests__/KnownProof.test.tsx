@@ -76,6 +76,17 @@ describe("judgeTyped", () => {
     expect(casualOnly("commence / start", "comence", pair)).toBe(false);
     // Just as right (ALTERNATIVES), but only for that meaning of the word.
     expect(judgeTyped("courageous", "brave", "berani")).toBe("ok");
+    // A sentence card: another wording just as right, with its "…" filled.
+    expect(judgeTyped("It's mine.", "that's mine", "Itu punya saya.")).toBe(
+      "ok",
+    );
+    expect(
+      judgeTyped(
+        "I work as a …",
+        "I work as an engineer",
+        "Saya bekerja sebagai …",
+      ),
+    ).toBe("ok");
     expect(viaAlternative("courageous", "brave", "berani")).toBe(true);
     expect(judgeTyped("sick", "ill", "sakit")).toBe("ok");
     expect(judgeTyped("sick", "ill", "keren (slang)")).toBe("bad");

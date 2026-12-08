@@ -123,7 +123,9 @@ test.describe("pelajar", () => {
     // A word of this week (underlined), meaning from Kosakata.
     await page.getByRole("button", { name: "have", exact: true }).click();
     const kv = page.getByRole("dialog", { name: 'Arti kata "have"' });
-    await expect(kv.getByText("punya / makan (meal)")).toBeVisible();
+    await expect(
+      kv.getByText("punya / makan (mis. sarapan, makan siang)"),
+    ).toBeVisible();
     await expect(kv.getByText(/Kosakata · .* minggu 1/)).toBeVisible();
     await page.keyboard.press("Escape");
     expect(

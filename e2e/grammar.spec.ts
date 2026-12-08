@@ -138,6 +138,16 @@ for (const [stage, pill] of [
     await expect(
       page.getByRole("button", { name: "Generate 20 soal baru" }),
     ).toBeVisible();
+    // The finished set is reported to Rencana (daily grammar practice).
+    await expect
+      .poll(() =>
+        api.laporan.find(
+          (l) =>
+            l.jenis === "latihan_grammar_selesai" &&
+            (l.data as { tahap?: string })?.tahap === stage,
+        ),
+      )
+      .toMatchObject({ total: 20 });
     await expect
       .poll(() => {
         const st = (api.lastPut("askprac") ?? {}) as Record<

@@ -1,7 +1,8 @@
 "use client";
 
 import classNames from "classnames";
-import React from "react";
+import { useSearchParams } from "next/navigation";
+import React, { useEffect } from "react";
 
 import AskPractice from "@/components/features/ask/AskPractice/AskPractice";
 import DrillGrid from "@/components/features/grammar/DrillGrid/DrillGrid";
@@ -88,6 +89,19 @@ const AskGuide = React.memo(() => {
   // Rumus yang terakhir dibuka diingat (store), supaya kembali ke sub-tab ini langsung ke latihan yang sama.
   const cur = usePracticeSessionStore((s) => s.sets.ask) || null;
   const setTopicSet = usePracticeSessionStore((s) => s.setTopicSet);
+  // A Rencana link ("?latihan", "&set=r2") opens its rule; without one, the
+  // last rule or Rumus 1.
+  const params = useSearchParams();
+  const latihan = params.get("latihan");
+  const linkSet = params.get("set");
+  useEffect(() => {
+    if (latihan === null) return;
+    const ids: string[] = (VOCAB_ASK?.rules ?? []).map(
+      (r: { id: string }) => r.id,
+    );
+    const want = ids.includes(linkSet ?? "") ? linkSet! : (cur ?? ids[0]);
+    if (want && want !== cur) setTopicSet("ask", want);
+  }, [latihan, linkSet, cur, setTopicSet]);
   const D = VOCAB_ASK;
   if (!D) return null;
   const rules: Rule[] = D.rules;
@@ -300,7 +314,7 @@ const AskGuide = React.memo(() => {
             />
           </div>
 
-          <AskPractice rule={R.id} ruleNo={R.no} />
+          <AskPractice key={R.id} rule={R.id} ruleNo={R.no} />
 
           <div className="flex flex-wrap justify-between gap-2.5 border-t-2 border-dashed border-line pt-3.5">
             {idx > 0 ? (

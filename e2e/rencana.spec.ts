@@ -10,7 +10,7 @@ import { expect, test } from "./support/fixtures";
 import { ALL_MENUS, checkpointLulus, fullSession } from "./support/mock-api";
 
 // Rencana harian: steps from the activity log (never from opening a page),
-// duration, streak, the Saturday–Monday checkpoint, and old data.
+// duration, streak, the weekly checkpoint, and old data.
 
 const MONDAY = "2026-11-16T09:00:00";
 const TUESDAY = "2026-11-17T09:00:00";
@@ -290,33 +290,96 @@ test.describe("checkpoint", () => {
       mock: { session: semua, progress: { level: "pre", weeks: { pre: "1" } } },
     });
 
+    // One view of the checkpoint on every width: the right panel, or the
+    // page itself on phones.
+    const rows = (page: Page) =>
+      isPhone(page)
+        ? page.locator("main")
+        : page.getByRole("complementary", { name: "Panel samping" });
+
+    test("hari biasa: daftar checkpoint tetap tampil", async ({ page }) => {
+      await at(page, TUESDAY);
+      await expect(page.getByText(/^Checkpoint minggu/)).toBeVisible();
+      const kosakata = rows(page)
+        .locator("summary")
+        .filter({ hasText: /^Kosakata/ });
+      await expect(kosakata).toContainText("belum");
+      // Open: what to do, where it stands, and the way there.
+      await kosakata.click();
+      await expect(
+        rows(page).getByText(/kerjakan Tes cepat "Minggu ini"/),
+      ).toBeVisible();
+      await expect(rows(page).getByText("belum dikerjakan")).toBeVisible();
+      await expect(
+        rows(page).getByRole("link", { name: "Kerjakan →" }),
+      ).toHaveAttribute("href", "/vocab?tes");
+    });
+
+    test("Kerjakan Grammar: langsung ke latihan hari ini", async ({ page }) => {
+      await at(page, TUESDAY);
+      await rows(page)
+        .locator("summary")
+        .filter({ hasText: /^Grammar/ })
+        .click();
+      const link = rows(page).getByRole("link", { name: "Kerjakan →" });
+      // Today's practice: a Grammar page, one kind, one set.
+      const href = (await link.getAttribute("href"))!;
+      const m = href.match(
+        /^\/grammar\/(\w+)\?latihan=(mc|order|type)&set=(\w+)$/,
+      );
+      expect(m, href).not.toBeNull();
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/grammar/${m![1]}$`));
+      const pill = { mc: /^1 · /, order: /^2 · /, type: /^3 · / }[
+        m![2] as "mc" | "order" | "type"
+      ];
+      const stage = page.getByRole("button", { name: pill });
+      await expect(stage).toHaveAttribute("aria-pressed", "true");
+      await expect(stage).toBeInViewport();
+      await expect(page.getByText("Soal 1 / 20")).toBeVisible();
+    });
+
+    test("Jumat: langkah Tes cepat membuka tes minggu ini", async ({
+      page,
+    }) => {
+      await at(page, "2026-11-20T09:00:00");
+      await step(page, "Tes cepat").click();
+      await expect(page.getByText("Ikut checkpoint · Kosakata")).toBeVisible();
+      await page.getByRole("button", { name: "Buka", exact: true }).click();
+      await expect(
+        page.getByRole("dialog", { name: "Tes cepat" }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(/\/vocab$/);
+    });
+
+    test("latihan grammar berganti tiap hari", async ({ page }) => {
+      const bentuk = async () => {
+        await step(page, "Bentuk").click();
+        return page
+          .getByText(/^(Pilihan ganda|Susun kata|Ketik) · /)
+          .first()
+          .textContent();
+      };
+      await at(page, MONDAY);
+      const senin = await bentuk();
+      await page.clock.setFixedTime(new Date(TUESDAY));
+      await page.reload();
+      const selasa = await bentuk();
+      expect(senin).toBeTruthy();
+      expect(selasa).not.toBe(senin);
+    });
+
     test("akhir pekan: hanya Ulang; checkpoint menyebut yang kurang", async ({
       page,
     }) => {
       await at(page, SATURDAY);
       await expect(langkah(page)).toHaveCount(1);
       await expect(page.getByText(/^Checkpoint minggu/)).toBeVisible();
-      const missing = page.getByText(
-        "Belum lulus: Kosakata, Grammar, Menyimak, Tugas nyata. Boleh diulang besok, atau tetap lanjut.",
-      );
-      if (isPhone(page)) await expect(missing).toBeVisible();
-      else {
-        // The right panel: each requirement says "belum" itself, no extra
-        // line repeating them.
-        await expect(missing).toHaveCount(0);
-        const panel = page.getByRole("complementary", {
-          name: "Panel samping",
-        });
-        for (const name of [
-          /^Kosakata/,
-          /^Grammar/,
-          /^Menyimak/,
-          /^Tugas nyata/,
-        ])
-          await expect(panel.getByRole("link", { name })).toContainText(
-            "belum",
-          );
-      }
+      // Each requirement says "belum" itself.
+      for (const name of [/^Kosakata/, /^Grammar/, /^Menyimak/, /^Tugas nyata/])
+        await expect(
+          rows(page).locator("summary").filter({ hasText: name }),
+        ).toContainText("belum");
     });
   });
 
@@ -325,22 +388,12 @@ test.describe("checkpoint", () => {
       mock: {
         session: semua,
         progress: { level: "pre", weeks: { pre: "1" } },
-        laporan: checkpointLulus(SAT, false),
+        laporan: checkpointLulus(SAT),
       },
     });
 
-    test("ringkasan tugas nyata, lulus, pindah ke minggu berikutnya", async ({
-      page,
-      api,
-    }) => {
+    test("lulus, pindah ke minggu berikutnya", async ({ page, api }) => {
       await at(page, SATURDAY);
-      const box = page.getByLabel(/Ringkasan tugas nyata/);
-      await box.fill(Array.from({ length: 30 }, () => "word").join(" "));
-      await expect(
-        page.getByRole("button", { name: "Simpan ringkasan" }),
-      ).toBeDisabled();
-      await box.fill(Array.from({ length: 70 }, () => "word").join(" "));
-      await page.getByRole("button", { name: "Simpan ringkasan" }).click();
       await expect(
         page.getByText("Lulus. Kamu siap ke minggu berikutnya."),
       ).toBeVisible();

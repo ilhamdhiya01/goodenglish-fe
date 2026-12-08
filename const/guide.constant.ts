@@ -68,7 +68,7 @@ export const GUIDE_TOURS: GuideTour[] = [
       },
       {
         title: "Ritme satu minggu",
-        text: "Senin–Jumat belajar. <b>Sabtu sampai Senin</b> ada checkpoint di Rencana: Tes cepat, Grammar, dan Menyimak. Lulus atau belum, kamu boleh pindah ke minggu berikutnya; yang belum lulus bisa diulang.",
+        text: "Tiap minggu ada <b>checkpoint</b> di Rencana: Tes cepat, Grammar, Menyimak, dan Tugas nyata. Bisa dikerjakan kapan saja selama minggu itu. Lulus atau belum, kamu boleh pindah ke minggu berikutnya; yang belum lulus bisa diulang.",
       },
       {
         el: "menu-utama",

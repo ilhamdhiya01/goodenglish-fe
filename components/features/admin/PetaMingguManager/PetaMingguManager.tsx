@@ -11,24 +11,20 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import { accessErrorText, LEVEL_OPTIONS } from "@/const/access.constant";
-import { TOPIK_BAWAAN, TOPIK_HALAMAN } from "@/const/rencana.config";
 import { VOCAB_SCEN } from "@/lib/content";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { skenarioBergilir } from "@/lib/rencana/useRencana";
 import { toast } from "@/lib/toast";
 import type { ErrorResponse } from "@/lib/types/api.types";
-import { GRAMMAR_SUBS } from "@/lib/types/grammar.types";
 import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { getAdminPetaMinggu, putPetaMinggu } from "@/services/rencana.service";
 
 const SC = VOCAB_SCEN as Scenario[];
-const topikLabel = (t: string) =>
-  GRAMMAR_SUBS.find((s) => s.id === TOPIK_HALAMAN[t])?.label ?? t;
 
-// Admin › Kelola › Peta minggu: the grammar topic and the scenario each week
-// of a level practises in Rencana. Empty = the default (Bertanya; the
-// level's scenarios in turn). Only existing topics and scenarios are offered.
+// Admin › Kelola › Peta minggu: the scenario each week of a level practises
+// in Rencana. Empty = the level's scenarios in turn. (Grammar is no longer
+// set per week: Rencana picks a practice per day, lib/rencana/latihan-harian.)
 const PetaMingguManager = () => {
   const qc = useQueryClient();
   const [level, setLevel] = useState<LevelId>("pre");
@@ -56,9 +52,9 @@ const PetaMingguManager = () => {
       <div className="flex max-w-[760px] flex-col gap-1.5">
         <PageHeading>Peta minggu</PageHeading>
         <Lead>
-          Topik grammar (langkah Bentuk dan checkpoint) dan skenario (Masuk
-          Rabu, Pakai Rabu–Kamis, tugas nyata) untuk tiap minggu. Kosong =
-          bawaan: Bertanya, dan skenario level ini secara bergilir.
+          Skenario tiap minggu (Masuk Rabu, Pakai Rabu–Kamis, tugas nyata).
+          Kosong = skenario level ini secara bergilir. Latihan grammar tidak
+          perlu diatur: Rencana memilihnya otomatis tiap hari.
         </Lead>
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
@@ -84,7 +80,7 @@ const PetaMingguManager = () => {
               return (
                 <li
                   key={w}
-                  className="grid items-center gap-2 border-b-2 border-line px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_220px_220px]"
+                  className="grid items-center gap-2 border-b-2 border-line px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_220px]"
                 >
                   <span className="flex flex-col">
                     <SectionLabel>Minggu {w}</SectionLabel>
@@ -92,26 +88,6 @@ const PetaMingguManager = () => {
                       {title}
                     </span>
                   </span>
-                  <Select
-                    aria-label={`Topik grammar minggu ${w}`}
-                    value={row?.grammarTopic ?? ""}
-                    onChange={(e) =>
-                      save.mutate({
-                        level,
-                        week: w,
-                        grammarTopic: e.target.value || null,
-                      })
-                    }
-                  >
-                    <option value="">
-                      Bawaan · {topikLabel(TOPIK_BAWAAN)}
-                    </option>
-                    {Object.keys(TOPIK_HALAMAN).map((t) => (
-                      <option key={t} value={t}>
-                        {topikLabel(t)}
-                      </option>
-                    ))}
-                  </Select>
                   <Select
                     aria-label={`Skenario minggu ${w}`}
                     value={row?.scenarioId ?? ""}

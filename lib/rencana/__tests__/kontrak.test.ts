@@ -14,6 +14,7 @@ import {
 } from "@/const/rencana.config";
 
 import { evaluasiCheckpoint, evaluasiHari } from "../evaluasi";
+import { latihanHarian } from "../latihan-harian";
 import { JENIS_AKTIVITAS, type JenisAktivitas } from "../rencana.contract";
 
 // The contract between Rencana and the menus: every kind of activity a step
@@ -78,7 +79,7 @@ describe("kontrak catatan aktivitas", () => {
           durasi,
           level: "pre",
           minggu: 1,
-          topik: "r",
+          latihan: latihanHarian("pre", MON + d),
           skenario: "standup",
           mainPeranTersedia: true,
         });
@@ -94,7 +95,7 @@ describe("kontrak catatan aktivitas", () => {
       menus: ["vocab", "grammar", "listening", "roleplay"],
       level: "pre",
       minggu: 1,
-      topik: "r",
+      latihan: latihanHarian("pre", MON),
       skenario: "standup",
     });
     expect(cp.lulus).toBe(false);
@@ -103,6 +104,7 @@ describe("kontrak catatan aktivitas", () => {
   it("one menu reporting nothing only leaves its own steps undone", () => {
     const MON = Date.UTC(2026, 10, 16) / 86_400_000;
     // Everything except Menyimak/Bacaan reported: Masuk and Lancar stay open.
+    const latihan = latihanHarian("pre", MON)!;
     const lap = (jenis: JenisAktivitas, data: object, o = {}) => ({
       id: Math.random().toString(36),
       jenis,
@@ -120,13 +122,14 @@ describe("kontrak catatan aktivitas", () => {
       ...Array.from({ length: 6 }, (_, i) =>
         lap("kata_ditandai", { kunci: `1:w:${i}`, sisa: 5 }),
       ),
-      ...Array.from({ length: 10 }, () =>
-        lap("jawaban_grammar", {
-          topik: "r",
-          set: "r1",
-          tahap: "mc",
-          benar: true,
-        }),
+      lap(
+        "latihan_grammar_selesai",
+        {
+          topik: latihan.topik,
+          set: latihan.set,
+          tahap: latihan.tahap,
+        },
+        { skor: 18, total: 20 },
       ),
       ...Array.from({ length: 3 }, () =>
         lap("kalimat_dicek", { benar: true, sumber: "rencana" }),
@@ -139,7 +142,7 @@ describe("kontrak catatan aktivitas", () => {
       durasi: 25,
       level: "pre",
       minggu: 1,
-      topik: "r",
+      latihan,
       skenario: "standup",
       mainPeranTersedia: false,
     });

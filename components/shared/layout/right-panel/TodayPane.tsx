@@ -41,9 +41,9 @@ const MARK: Record<CheckpointId, { icon: typeof LuBookOpen; ball: string }> = {
 // One short line per requirement (the full rule is the row's tooltip).
 const SHORT: Record<CheckpointId, string> = {
   kosakata: `Tes cepat minimal ${Math.round(RENCANA.tesCepatLulus * 20)}/20`,
-  grammar: `Tahap ketik minimal ${Math.round(RENCANA.grammarKetikAkurasi * 100)}%`,
+  grammar: `Latihan harian lulus ${RENCANA.checkpointLatihanHari} hari`,
   menyimak: `Satu set Dikte minimal ${Math.round(RENCANA.dikteLulus * 100)}%`,
-  tugas: "Main peran + ringkasan",
+  tugas: "Main peran penuh, misi tercapai",
 };
 
 /** On the right of a row: "belum", or what passed it ("87%", "17/20"). */
@@ -104,7 +104,7 @@ const ExamPart = () => {
   return (
     <section
       aria-labelledby="panel-exam"
-      className="flex flex-col gap-3 px-4 pt-5 pb-4"
+      className="flex flex-col gap-3 px-4 pt-5 pb-4 max-md:px-0"
     >
       <Label>
         <span id="panel-exam">Ujian akhir level · {levelName(level)}</span>
@@ -158,28 +158,21 @@ const ExamPart = () => {
   );
 };
 
-// "Hari ini" in the right panel: this week's checkpoint (the four
-// requirements every day; the summary, passed or not, and moving on from
-// Saturday to Monday), the level exam, and today's numbers. The numbers'
-// "Hari ini" leads to the next step of the day.
-const TodayPane = () => {
-  const { hari, checkpoint: cp, streak, minggu } = useRencana();
+/** This week's checkpoint (the four requirements, the summary of the real
+ * task, passed, and moving on: any day of the week) and the level exam. The
+ * one view of both: the right panel's "Hari ini", and the Rencana page on
+ * phones (which have no panel). */
+export const TodayChecks = () => {
+  const { checkpoint: cp, minggu } = useRencana();
   const weeks = useShellData().data.plan.length;
   const setWeek = useLevelStore((s) => s.setWeek);
-  const due = useNavItems().items.find((n) => n.id === "review")?.badge ?? 0;
   const ok = cp.syarat.filter((s) => s.ok).length;
-  const next = hari.berikutnya;
-  const nextHref = next
-    ? next.tautan.startsWith("#")
-      ? `/plan${next.tautan}`
-      : next.tautan
-    : "/plan";
 
   return (
-    <div className="flex min-h-full flex-col">
+    <>
       <section
         aria-labelledby="panel-checkpoint"
-        className="flex flex-col gap-3 px-4 pt-4"
+        className="flex flex-col gap-3 px-4 pt-4 max-md:px-0"
       >
         <Label>
           <span id="panel-checkpoint">Checkpoint minggu {minggu.minggu}</span>
@@ -204,64 +197,95 @@ const TodayPane = () => {
             const { icon: Icon, ball } = MARK[s.id];
             return (
               <li key={s.id}>
-                <Link
-                  href={s.tautan}
-                  title={`${s.isi} · ${s.ket}`}
-                  className="group flex items-center gap-3 rounded-md px-2 py-2.5 text-ink no-underline focus-ring hover:bg-sunken"
-                >
-                  <span
-                    aria-hidden
-                    style={{ "--ball": ball } as React.CSSProperties}
-                    className="relative flex size-9 shrink-0 items-center justify-center rounded-full text-white orb-ball"
-                  >
-                    <Icon size={16} />
-                    {s.ok && (
-                      <span className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-ok text-[10px] font-black text-white ring-2 ring-chrome">
-                        ✓
+                {/* One open at a time (same name). Open: what to do, where
+                    it stands, and the way there. */}
+                <details name="checkpoint" className="group">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 rounded-md px-2 py-2.5 text-ink focus-ring hover:bg-sunken [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden
+                      style={{ "--ball": ball } as React.CSSProperties}
+                      className="relative flex size-9 shrink-0 items-center justify-center rounded-full text-white orb-ball"
+                    >
+                      <Icon size={16} />
+                      {s.ok && (
+                        <span className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-ok text-[10px] font-black text-white ring-2 ring-chrome">
+                          ✓
+                        </span>
+                      )}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-px">
+                      <span className="text-[13.5px] leading-tight font-bold">
+                        {s.judul}
+                        {s.wajib ? " (wajib)" : ""}
+                        <span className="sr-only">
+                          {s.ok ? ": terpenuhi" : ": belum"}
+                        </span>
                       </span>
-                    )}
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col gap-px">
-                    <span className="text-[13.5px] leading-tight font-bold">
-                      {s.judul}
-                      {s.wajib ? " (wajib)" : ""}
-                      <span className="sr-only">
-                        {s.ok ? ": terpenuhi" : ": belum"}
+                      <span className="text-[12px] leading-snug font-medium text-ink-2">
+                        {SHORT[s.id]}
                       </span>
                     </span>
-                    <span className="text-[12px] leading-snug font-medium text-ink-2">
-                      {SHORT[s.id]}
+                    <span
+                      className={classNames(
+                        "shrink-0 text-[12px] font-bold",
+                        s.ok ? "text-ok" : "text-ink-3",
+                      )}
+                    >
+                      {statusOf(s)}
                     </span>
-                  </span>
-                  <span
-                    className={classNames(
-                      "shrink-0 text-[12px] font-bold",
-                      s.ok ? "text-ok" : "text-ink-3",
-                    )}
-                  >
-                    {statusOf(s)}
-                  </span>
-                  <span aria-hidden className="font-extrabold text-ink-3">
-                    ›
-                  </span>
-                </Link>
+                    <span
+                      aria-hidden
+                      className="font-extrabold text-ink-3 transition-transform group-open:rotate-90"
+                    >
+                      ›
+                    </span>
+                  </summary>
+                  <div className="flex flex-col gap-1 pr-2 pb-2 pl-14 text-[12.5px] leading-snug font-medium text-ink-2 max-md:text-[13.5px]">
+                    <span>{s.isi}</span>
+                    <span>
+                      Sekarang: <b className="text-ink">{s.ket}</b>
+                    </span>
+                    <Link
+                      href={s.tautan}
+                      className="flex items-center self-start font-bold text-link underline decoration-link-line decoration-2 underline-offset-[3px] focus-ring max-md:min-h-11"
+                    >
+                      {s.ok ? "Buka" : "Kerjakan"} →
+                    </Link>
+                  </div>
+                </details>
               </li>
             );
           })}
         </ul>
-        {cp.tampil && (
-          <div className="flex flex-col gap-3">
-            <CheckpointTail
-              noMissingLine
-              cp={cp}
-              adaBerikutnya={minggu.minggu < weeks}
-              onPindah={() => setWeek(minggu.minggu + 1)}
-            />
-          </div>
-        )}
+        <div className="flex flex-col gap-3">
+          <CheckpointTail
+            cp={cp}
+            adaBerikutnya={minggu.minggu < weeks}
+            onPindah={() => setWeek(minggu.minggu + 1)}
+          />
+        </div>
       </section>
 
       <ExamPart />
+    </>
+  );
+};
+
+// "Hari ini" in the right panel: the checkpoint and the exam, then today's
+// numbers. The numbers' "Hari ini" leads to the next step of the day.
+const TodayPane = () => {
+  const { hari, streak } = useRencana();
+  const due = useNavItems().items.find((n) => n.id === "review")?.badge ?? 0;
+  const next = hari.berikutnya;
+  const nextHref = next
+    ? next.tautan.startsWith("#")
+      ? `/plan${next.tautan}`
+      : next.tautan
+    : "/plan";
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <TodayChecks />
 
       <div className="mt-auto grid grid-cols-3 gap-2 border-t border-line px-4 py-3.5">
         <Stat label="Streak" value={`${streak} hari`} />

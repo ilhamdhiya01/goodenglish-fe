@@ -108,7 +108,7 @@ describe("order after a reload", () => {
   afterEach(() => vi.useRealTimers());
 
   it("a report left in the outbox stays the latest, after older server ones", async () => {
-    const k = { level: "pre", minggu: 1, topik: "r", skenario: "order" };
+    const k = { level: "pre", minggu: 1, latihan: null, skenario: "order" };
     // Last word of the week marked, tab closed before it was sent.
     await sync.startLaporan("tok", 20000);
     laporAktivitas("kata_ditandai", {

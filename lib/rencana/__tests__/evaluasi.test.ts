@@ -11,9 +11,9 @@ import {
   evaluasiCheckpoint,
   evaluasiHari,
   hariDari,
-  jendelaCheckpoint,
   type KonteksHari,
 } from "../evaluasi";
+import { latihanHarian } from "../latihan-harian";
 
 // 2026-11-16 Monday … 2026-11-22 Sunday.
 const MON = Date.UTC(2026, 10, 16) / 86_400_000;
@@ -62,11 +62,20 @@ const ctx = (T: number, laporan: Laporan[], o: Partial<KonteksHari> = {}) =>
     durasi: 25,
     level: "pre",
     minggu: 3,
-    topik: "tense",
+    latihan: latihanHarian("pre", T),
     skenario: "hotel",
     mainPeranTersedia: true,
     ...o,
   });
+
+/** A finished set of that day's grammar practice (or another one). */
+const latih = (day: number, skor: number, x = latihanHarian("pre", day)!) =>
+  lap(
+    "latihan_grammar_selesai",
+    day,
+    { topik: x.topik, set: x.set, tahap: x.tahap },
+    { skor, total: 20 },
+  );
 
 const kartu = (day: number, k = 1) =>
   Array.from({ length: k }, () =>
@@ -243,23 +252,45 @@ describe("Masuk and Lancar", () => {
   });
 });
 
+describe("Tes cepat (Jumat)", () => {
+  const tes = (day: number, skor: number, lingkup: "week" | "all" = "week") =>
+    lap("tes_cepat_selesai", day, { lingkup }, { skor, total: 20 });
+  it("only on Friday; this week's test with 16/20 or more", () => {
+    expect(ctx(THU, []).langkah.some((l) => l.id === "tes")).toBe(false);
+    const step = ctx(FRI, []).langkah.find((l) => l.id === "tes")!;
+    expect(step.tautan).toBe("/vocab?tes");
+    expect(step.checkpoint).toBe("kosakata");
+    expect(done(ctx(FRI, [tes(FRI, 15)]), "tes")).toBe(false);
+    expect(done(ctx(FRI, [tes(FRI, 16, "all")]), "tes")).toBe(false);
+    expect(done(ctx(FRI, [tes(FRI, 16)]), "tes")).toBe(true);
+  });
+
+  it("steps name the checkpoint they count for", () => {
+    const of = (id: string) =>
+      ctx(FRI, [], { durasi: 40 }).langkah.find((l) => l.id === id)?.checkpoint;
+    expect(of("bentuk")).toBe("grammar");
+    expect(of("lancar")).toBe("menyimak");
+    expect(of("ekstra_main_peran")).toBe("tugas");
+    expect(of("ulang")).toBeUndefined();
+  });
+});
+
 describe("Bentuk", () => {
-  it("10 answers on the week's topic", () => {
-    const ans = (topik: string, k: number) =>
-      Array.from({ length: k }, () =>
-        lap("jawaban_grammar", MON, {
-          topik,
-          set: `${topik}1`,
-          tahap: "mc",
-          benar: true,
-        }),
-      );
-    expect(done(ctx(MON, ans("tense", 9)), "bentuk")).toBe(false);
-    expect(done(ctx(MON, ans("tense", 10)), "bentuk")).toBe(true);
-    expect(done(ctx(MON, ans("prep", 10)), "bentuk")).toBe(false);
-    expect(ctx(MON, []).langkah.find((l) => l.id === "bentuk")?.tautan).toBe(
-      "/grammar/tense",
+  it("today's practice, finished at 80% or more", () => {
+    expect(done(ctx(MON, [latih(MON, 15)]), "bentuk")).toBe(false);
+    expect(done(ctx(MON, [latih(MON, 16)]), "bentuk")).toBe(true);
+    // Yesterday's practice done today does not count (and not yesterday's
+    // report either).
+    expect(
+      done(ctx(TUE, [latih(TUE, 20, latihanHarian("pre", MON)!)]), "bentuk"),
+    ).toBe(false);
+    expect(done(ctx(TUE, [latih(MON, 20)]), "bentuk")).toBe(false);
+    const x = latihanHarian("pre", MON)!;
+    const step = ctx(MON, []).langkah.find((l) => l.id === "bentuk")!;
+    expect(step.tautan).toBe(
+      `/grammar/${x.halaman}?latihan=${x.tahap}&set=${x.set}`,
     );
+    expect(step.isi).toContain(x.judul);
   });
 });
 
@@ -383,30 +414,14 @@ describe("checkpoint", () => {
       menus: ALL,
       level: "pre",
       minggu: 3,
-      topik: "tense",
+      latihan: latihanHarian("pre", T),
       skenario: "hotel",
       ...o,
     });
   const tes = (day: number, skor: number) =>
     lap("tes_cepat_selesai", day, { lingkup: "week" }, { skor, total: 20 });
-  const ketik = (day: number, benar: number, salah: number) => [
-    ...Array.from({ length: benar }, () =>
-      lap("jawaban_grammar", day, {
-        topik: "tense",
-        set: "tense1",
-        tahap: "type",
-        benar: true,
-      }),
-    ),
-    ...Array.from({ length: salah }, () =>
-      lap("jawaban_grammar", day, {
-        topik: "tense",
-        set: "tense1",
-        tahap: "type",
-        benar: false,
-      }),
-    ),
-  ];
+  /** Today's practice passed on three days. */
+  const tigaHari = [latih(MON, 18), latih(TUE, 17), latih(WED, 16)];
   const dikte = (day: number, skor: number) =>
     lap("dikte_selesai", day, { tahap: 1 }, { skor, total: 100 });
   const mp = (day: number, o: Partial<DataJenis["main_peran_selesai"]> = {}) =>
@@ -417,22 +432,14 @@ describe("checkpoint", () => {
       giliran: 10,
       ...o,
     });
-  const ringkasan = (day: number, kata: number) =>
-    lap("ringkasan_tugas", day, { teks: "…" }, { jumlah: kata });
 
-  it("window is Saturday–Monday", () => {
-    expect(jendelaCheckpoint(SAT)).toEqual([SAT, SAT + 2]);
-    expect(jendelaCheckpoint(SUN)).toEqual([SAT, SAT + 2]);
-    expect(jendelaCheckpoint(MON)).toEqual([MON - 2, MON]);
-    expect(cp(SAT, []).tampil).toBe(true);
-    expect(cp(WED, []).tampil).toBe(false);
+  it("a quick test counts on any day of the week", () => {
+    const r = cp(WED, [tes(WED, 16)]);
+    expect(r.syarat.find((s) => s.id === "kosakata")?.ok).toBe(true);
   });
 
   it("3 of 4 with the real task: passes", () => {
-    const r = cp(
-      SAT,
-      [tes(SAT, 17), ketik(TUE, 9, 1), mp(FRI), ringkasan(SAT, 70)].flat(),
-    );
+    const r = cp(SAT, [tes(SAT, 17), tigaHari, mp(FRI)].flat());
     expect(r.syarat.map((s) => [s.id, s.ok])).toEqual([
       ["kosakata", true],
       ["grammar", true],
@@ -444,35 +451,41 @@ describe("checkpoint", () => {
   });
 
   it("3 of 4 without the real task: not yet", () => {
-    const r = cp(SAT, [tes(SAT, 17), ketik(TUE, 10, 0), dikte(WED, 90)].flat());
+    const r = cp(SAT, [tes(SAT, 17), tigaHari, dikte(WED, 90)].flat());
     expect(r.lulus).toBe(false);
     expect(r.kurang).toEqual(["Tugas nyata"]);
   });
 
-  it("rules: quiz in the window, ≥10 typed at 80%, summary 60–100 words after the roleplay", () => {
-    // Quiz on Thursday: outside the window.
-    expect(cp(SAT, [tes(THU, 20)]).syarat[0].ok).toBe(false);
-    expect(cp(SAT, ketik(TUE, 7, 2)).syarat[1].ok).toBe(false); // 9 answers
-    expect(cp(SAT, ketik(TUE, 8, 3)).syarat[1].ok).toBe(false); // 73%
-    expect(cp(SAT, [mp(FRI), ringkasan(SAT, 40)]).syarat[3].ok).toBe(false);
-    expect(cp(SAT, [mp(FRI), ringkasan(SAT, 40)]).perluRingkasan).toBe(true);
+  it("rules: quiz ≥ 16/20, the day's practice passed on 3 days, a full roleplay with the mission done", () => {
+    expect(cp(SAT, [tes(THU, 15)]).syarat[0].ok).toBe(false);
+    expect(cp(SAT, tigaHari).syarat[1].ok).toBe(true);
+    expect(cp(SAT, tigaHari.slice(0, 2)).syarat[1].ok).toBe(false); // 2 days
+    expect(cp(SAT, tigaHari.slice(0, 2)).syarat[1].ket).toBe(
+      "2 dari 3 hari lulus",
+    );
+    // Twice on one day is one day; below 80% does not count.
     expect(
-      cp(SAT, [mp(FRI, { misi: false }), ringkasan(SAT, 70)]).syarat[3].ok,
+      cp(SAT, [latih(MON, 18), latih(MON, 19), latih(TUE, 18)]).syarat[1].ok,
     ).toBe(false);
     expect(
-      cp(SAT, [mp(FRI, { scenarioId: "standup" }), ringkasan(SAT, 70)])
-        .syarat[3].ok,
+      cp(SAT, [latih(MON, 18), latih(TUE, 18), latih(WED, 15)]).syarat[1].ok,
     ).toBe(false);
+    // Another day's practice does not count.
+    const senin = latihanHarian("pre", MON)!;
+    expect(
+      cp(SAT, [latih(MON, 18), latih(TUE, 18), latih(WED, 18, senin)]).syarat[1]
+        .ok,
+    ).toBe(false);
+    expect(cp(SAT, [mp(FRI)]).syarat[3].ok).toBe(true);
+    expect(cp(SAT, [mp(FRI, { misi: false })]).syarat[3].ok).toBe(false);
+    expect(cp(SAT, [mp(FRI, { mode: "pendek" })]).syarat[3].ok).toBe(false);
+    expect(cp(SAT, [mp(FRI, { scenarioId: "standup" })]).syarat[3].ok).toBe(
+      false,
+    );
   });
 
   it("only this level and week, and only since 'Mulai ulang minggu ini'", () => {
-    const evidence = [
-      tes(SAT, 18),
-      ketik(TUE, 10, 0),
-      dikte(WED, 90),
-      mp(FRI),
-      ringkasan(SAT, 70),
-    ].flat();
+    const evidence = [tes(SAT, 18), tigaHari, dikte(WED, 90), mp(FRI)].flat();
     expect(cp(SAT, evidence).lulus).toBe(true);
     expect(cp(SAT, evidence, { minggu: 4 }).lulus).toBe(false);
     const r = cp(SAT, evidence, { mulai: THU });
@@ -482,7 +495,7 @@ describe("checkpoint", () => {
 
   it("a menu off: dropped, all but one of the rest", () => {
     const menus = ALL.filter((m) => m !== "roleplay");
-    const r = cp(SAT, [tes(SAT, 18), ketik(TUE, 10, 0)].flat(), { menus });
+    const r = cp(SAT, [tes(SAT, 18), tigaHari].flat(), { menus });
     expect(r.syarat.map((s) => s.id)).toEqual([
       "kosakata",
       "grammar",

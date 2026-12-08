@@ -5,15 +5,18 @@ import {
   type DefLangkah,
   type Durasi,
   type Hari,
-  HARI_CHECKPOINT,
   LANGKAH,
   type LangkahId,
   RENCANA,
   type Saring,
   type Syarat,
-  TOPIK_HALAMAN,
   type VarianLangkah,
 } from "@/const/rencana.config";
+import {
+  type LatihanHarian,
+  latihanHarian,
+  tautanLatihan,
+} from "@/lib/rencana/latihan-harian";
 import type { Laporan } from "@/lib/rencana/rencana.contract";
 import type { MenuId } from "@/lib/types/session.types";
 
@@ -28,8 +31,8 @@ export const hariDari = (T: number): Hari =>
 export interface KonteksMinggu {
   level: string;
   minggu: number;
-  /** Grammar topic of the week (admin map, else Bertanya). */
-  topik: string;
+  /** Today's grammar practice (lib/rencana/latihan-harian.ts). */
+  latihan: LatihanHarian | null;
   /** Scenario of the week (admin map, else the level's in turn). */
   skenario: string;
 }
@@ -55,6 +58,8 @@ export interface StatusLangkah {
   alternatif?: { judul: string; tautan: string };
   /** "Lewati" may be offered (e.g. no words left this week). */
   bolehLewati: boolean;
+  /** The checkpoint requirement this step also counts for. */
+  checkpoint?: CheckpointId;
 }
 
 export interface HasilHari {
@@ -74,8 +79,24 @@ const dataOf = (l: Laporan) => (l.data ?? {}) as Record<string, unknown>;
 
 const isi = (s: string, k: KonteksMinggu) =>
   s
-    .replaceAll("{topik}", TOPIK_HALAMAN[k.topik] ?? "ask")
+    .replaceAll("{latihan}", k.latihan ? tautanLatihan(k.latihan) : "/grammar")
+    .replaceAll("{latihan_judul}", k.latihan?.judul ?? "Latihan grammar")
     .replaceAll("{skenario}", k.skenario);
+
+/** A finished set of this practice with at least latihanLulus right. */
+const latihanLulus = (l: Laporan, x: LatihanHarian | null) => {
+  const d = dataOf(l);
+  return (
+    !!x &&
+    l.jenis === "latihan_grammar_selesai" &&
+    d.set === x.set &&
+    d.tahap === x.tahap &&
+    !!l.total &&
+    (l.skor ?? 0) / l.total >= RENCANA.latihanLulus
+  );
+};
+
+const rasio = (l: Laporan) => (l.total ? (l.skor ?? 0) / l.total : 0);
 
 const lolos = (
   l: Laporan,
@@ -91,8 +112,10 @@ const lolos = (
       return (l.skor ?? 0) >= RENCANA.bacaanLulus && d.baru === true;
     case "dengar_lulus":
       return !!l.total && (l.skor ?? 0) / l.total >= RENCANA.dengarLulus;
-    case "topik_minggu":
-      return d.topik === k.topik;
+    case "latihan_hari_ini":
+      return latihanLulus(l, k.latihan);
+    case "tes_lulus":
+      return d.lingkup === "week" && rasio(l) >= RENCANA.tesCepatLulus;
     case "skenario_minggu":
       return d.scenarioId === k.skenario;
     case "mode_pendek":
@@ -199,13 +222,14 @@ export const evaluasiHari = (k: KonteksHari): HasilHari => {
     langkah.push({
       id: def.id,
       judul: v.judul,
-      isi: v.isi,
+      isi: isi(v.isi, k),
       tautan: isi(v.tautan, k),
       ...(v.aksi ? { aksi: v.aksi } : {}),
       selesai,
       progres: progres && progres.dari > 1 ? progres : null,
       ...(def.alternatif ? { alternatif: def.alternatif } : {}),
       bolehLewati: !selesai && !!def.lewati && kondisi(def.lewati),
+      ...(def.checkpoint ? { checkpoint: def.checkpoint } : {}),
     });
     if (def.streak.includes(hari)) streakIds.push(def.id);
   }
@@ -250,28 +274,13 @@ export interface StatusSyarat {
 }
 
 export interface HasilCheckpoint {
-  tampil: boolean;
-  /** First and last day of the window. */
-  jendela: [number, number];
   syarat: StatusSyarat[];
   lulus: boolean;
   /** Titles of what is missing. */
   kurang: string[];
-  /** Typed summary needed now (the roleplay part is done). */
-  perluRingkasan: boolean;
 }
 
-/** Saturday–Monday window around day T (or the next one). */
-export const jendelaCheckpoint = (T: number): [number, number] => {
-  const h = hariDari(T);
-  const sabtu = h === 6 ? T : h === 0 ? T - 1 : h === 1 ? T - 2 : T + (6 - h);
-  return [sabtu, sabtu + 2];
-};
-
-const rasio = (l: Laporan) => (l.total ? (l.skor ?? 0) / l.total : 0);
-
 export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
-  const jendela = jendelaCheckpoint(k.T);
   const minggu = k.laporan.filter(
     (l) =>
       l.level === k.level &&
@@ -282,19 +291,18 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
 
   const cek: Record<CheckpointId, { ok: boolean; ket: string }> = (() => {
     const tes = jenis("tes_cepat_selesai").filter(
-      (l) =>
-        dataOf(l).lingkup === "week" &&
-        l.day >= jendela[0] &&
-        l.day <= jendela[1],
+      (l) => dataOf(l).lingkup === "week",
     );
     const tesBest = tes.reduce<Laporan | null>(
       (b, l) => (!b || rasio(l) > rasio(b) ? l : b),
       null,
     );
-    const ketik = jenis("jawaban_grammar").filter(
-      (l) => dataOf(l).topik === k.topik && dataOf(l).tahap === "type",
-    );
-    const benar = ketik.filter((l) => dataOf(l).benar === true).length;
+    // Days this week whose own practice was passed.
+    const hariLatihan = new Set(
+      jenis("latihan_grammar_selesai")
+        .filter((l) => latihanLulus(l, latihanHarian(k.level, l.day)))
+        .map((l) => l.day),
+    ).size;
     const dikte = jenis("dikte_selesai");
     const dikteBest = dikte.reduce((m, l) => Math.max(m, rasio(l)), 0);
     const mp = jenis("main_peran_selesai").filter((l) => {
@@ -303,28 +311,16 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
         d.mode === "penuh" && d.misi === true && d.scenarioId === k.skenario
       );
     });
-    const mpDay = mp.length ? Math.min(...mp.map((l) => l.day)) : null;
-    const ringkas = jenis("ringkasan_tugas").filter(
-      (l) =>
-        mpDay !== null &&
-        l.day >= mpDay &&
-        (l.jumlah ?? 0) >= RENCANA.ringkasanMin &&
-        (l.jumlah ?? 0) <= RENCANA.ringkasanMax,
-    );
     return {
       kosakata: {
         ok: !!tesBest && rasio(tesBest) >= RENCANA.tesCepatLulus,
         ket: tesBest
           ? `terbaik ${tesBest.skor ?? 0}/${tesBest.total ?? 0}`
-          : "belum dikerjakan Sabtu–Senin",
+          : "belum dikerjakan",
       },
       grammar: {
-        ok:
-          ketik.length >= RENCANA.grammarKetikMinimal &&
-          benar / ketik.length >= RENCANA.grammarKetikAkurasi,
-        ket: ketik.length
-          ? `${benar}/${ketik.length} benar (${Math.round((benar / ketik.length) * 100)}%)`
-          : "belum ada soal ketik",
+        ok: hariLatihan >= RENCANA.checkpointLatihanHari,
+        ket: `${Math.min(hariLatihan, RENCANA.checkpointLatihanHari)} dari ${RENCANA.checkpointLatihanHari} hari lulus`,
       },
       menyimak: {
         ok: dikteBest >= RENCANA.dikteLulus,
@@ -333,12 +329,10 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
           : "belum ada set Dikte",
       },
       tugas: {
-        ok: mp.length > 0 && ringkas.length > 0,
-        ket: !mp.length
-          ? "belum ada Main peran penuh dengan misi tercapai"
-          : ringkas.length
-            ? "selesai"
-            : "tinggal ringkasan 60–100 kata",
+        ok: mp.length > 0,
+        ket: mp.length
+          ? "selesai"
+          : "belum ada Main peran penuh dengan misi tercapai",
       },
     };
   })();
@@ -363,13 +357,8 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
   const okN = syarat.filter((s) => s.ok).length;
   const lulus = n > 0 && okN >= perlu && syarat.every((s) => !s.wajib || s.ok);
   return {
-    tampil: HARI_CHECKPOINT.includes(hariDari(k.T)),
-    jendela,
     syarat,
     lulus,
     kurang: syarat.filter((s) => !s.ok).map((s) => s.judul),
-    perluRingkasan:
-      cek.tugas.ket === "tinggal ringkasan 60–100 kata" &&
-      syarat.some((s) => s.id === "tugas"),
   };
 };

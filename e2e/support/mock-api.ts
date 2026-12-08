@@ -984,25 +984,15 @@ export const lapor = (
   ...o,
 });
 
-/** Everything the weekly checkpoint of pre week 1 needs, except the summary
- * (tugas nyata) when `ringkasan` is false. */
-export const checkpointLulus = (sat: number, ringkasan = true) => [
+/** Everything the weekly checkpoint of pre week 1 needs (Kosakata,
+ * Menyimak, Tugas nyata). */
+export const checkpointLulus = (sat: number) => [
   lapor("tes_cepat_selesai", sat, { lingkup: "week" }, { skor: 18, total: 20 }),
-  ...Array.from({ length: 10 }, () =>
-    lapor("jawaban_grammar", sat - 3, {
-      topik: "r",
-      set: "r1",
-      tahap: "type",
-      benar: true,
-    }),
-  ),
+  lapor("dikte_selesai", sat - 3, { tahap: 1 }, { skor: 90, total: 100 }),
   lapor("main_peran_selesai", sat - 1, {
     mode: "penuh",
     misi: true,
     scenarioId: "standup",
     giliran: 10,
   }),
-  ...(ringkasan
-    ? [lapor("ringkasan_tugas", sat, { teks: "…" }, { jumlah: 70 })]
-    : []),
 ];

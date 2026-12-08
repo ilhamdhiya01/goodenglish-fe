@@ -1,6 +1,7 @@
 "use client";
 
 import classNames from "classnames";
+import { useSearchParams } from "next/navigation";
 import React, { useContext, useEffect, useMemo, useState } from "react";
 
 import { Ask } from "@/components/features/ask";
@@ -96,6 +97,19 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
   }, [topic, sets]);
 
   const gen = useMemo(() => (bank ? bankGen(bank) : null), [bank]);
+  // A Rencana link ("?latihan", "&set=bedo2") picks its set (else the last
+  // one); phones also open the set's screen. The practice there takes the
+  // stage from the link.
+  const params = useSearchParams();
+  const latihan = params.get("latihan");
+  const linkSet = params.get("set");
+  useEffect(() => {
+    if (latihan === null || !gen) return;
+    const target = sets.some((x) => x[0] === linkSet) ? linkSet! : set;
+    if (phone) openSet(target);
+    else setSet(target);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phone, latihan, linkSet, gen]);
   const total = (id: string) => (bank || []).filter((b) => b.set === id).length;
   const meta = sets.find((s) => s[0] === set) || sets[0];
 

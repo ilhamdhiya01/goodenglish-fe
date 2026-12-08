@@ -51,6 +51,12 @@ export interface DataJenis {
     tahap: "mc" | "order" | "type";
     benar: boolean;
   };
+  /** Satu set latihan grammar dikerjakan sampai habis. skor/total. */
+  latihan_grammar_selesai: {
+    topik: string;
+    set: string;
+    tahap: "mc" | "order" | "type";
+  };
   /** Satu kalimat buatan pelajar dicek AI. */
   kalimat_dicek: {
     benar: boolean;
@@ -68,8 +74,6 @@ export interface DataJenis {
     scenarioId: string;
     giliran: number;
   };
-  /** Ringkasan tugas nyata (checkpoint) diketik. jumlah = jumlah kata. */
-  ringkasan_tugas: { teks: string };
   /** Pelajar memilih melewati langkah (hanya yang diizinkan Rencana). */
   langkah_dilewati: { langkah: string };
 }
@@ -137,6 +141,11 @@ export const JENIS_AKTIVITAS: Record<JenisAktivitas, DefJenis> = {
     menu: "grammar",
     berkas: ["components/features/ask/AskPractice/AskPractice.tsx"],
   },
+  latihan_grammar_selesai: {
+    menu: "grammar",
+    berkas: ["components/features/ask/AskPractice/AskPractice.tsx"],
+    angka: ["skor", "total"],
+  },
   kalimat_dicek: {
     menu: "ai",
     berkas: [
@@ -147,11 +156,6 @@ export const JENIS_AKTIVITAS: Record<JenisAktivitas, DefJenis> = {
   main_peran_selesai: {
     menu: "roleplay",
     berkas: ["lib/hooks/roleplay/useRoleplaySession.ts"],
-  },
-  ringkasan_tugas: {
-    menu: "plan",
-    berkas: ["components/features/plan/CheckpointCard/CheckpointCard.tsx"],
-    angka: ["jumlah"],
   },
   langkah_dilewati: {
     menu: "plan",

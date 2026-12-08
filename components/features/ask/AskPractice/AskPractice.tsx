@@ -1,7 +1,8 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
 
 import Jalak from "@/components/brand/Jalak";
 import { markWrong } from "@/components/features/review/MistakeReviewCard/MistakeReviewCard";
@@ -154,6 +155,15 @@ export const RetryCard = ({ x }: { x: RetryItem }) => (
   </div>
 );
 
+/** A set in progress is about to be replaced by a new one: ask first. */
+const replaceOk = async (P: PracticeSession | null) =>
+  !(P && !P.finished && (P.i > 0 || P.picked !== null)) ||
+  confirmDialog({
+    title: "Ganti tahap?",
+    message: `Set yang sedang berjalan (soal ${P.i + 1} dari ${P.qs.length}) diganti dengan 20 soal baru.`,
+    confirmLabel: "Ganti tahap",
+  });
+
 // Latihan per rumus/set: 20 soal per set, tiga tahap (pilihan ganda → susun kata → ketik).
 // Dipakai tab Bertanya (generator otomatis) dan sub-tab lain dengan bank soal (lib/bank-practice).
 // Statistik per rumus/set di ask-practice store.
@@ -194,24 +204,36 @@ const AskPractice = React.memo(
     const st = R.byStage?.[stage];
     const stageAcc = st?.seen ? Math.round((st.right / st.seen) * 100) : null;
 
+    // "?latihan" (a Rencana link): bring the practice into view, once;
+    // "?latihan=type" (or mc / order) also opens that stage.
+    const params = useSearchParams();
+    const latihan = params.get("latihan");
+    // "&set=bedo2": only that set's practice takes the link (the page opens
+    // it first).
+    const linkSet = params.get("set");
+    const root = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+      if (latihan === null || !G || (linkSet && linkSet !== rule)) return;
+      const want = STAGES.find((s) => s[0] === latihan)?.[0];
+      void (async () => {
+        if (want && (want !== stage || !P) && (await replaceOk(P)))
+          setSession(rule, want, newPracticeSession(G, rule, want, R.done));
+        // Not router.replace: that re-renders the page and closes the
+        // phone screen the set is open in.
+        window.history.replaceState(null, "", location.pathname);
+        root.current?.scrollIntoView({ block: "start" });
+      })();
+      // Once per link: the rest are read as they are now.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [latihan, rule]);
+
     if (!G) return null;
     const start = (st: PracticeStage) => {
       setSession(rule, st, newPracticeSession(G, rule, st, R.done));
       setSel(null);
     };
-    // A set in progress is replaced by a new one: ask first.
     const switchStage = async (st: PracticeStage) => {
-      const running = !!P && !P.finished && (P.i > 0 || P.picked !== null);
-      if (
-        running &&
-        !(await confirmDialog({
-          title: "Ganti tahap?",
-          message: `Set yang sedang berjalan (soal ${P!.i + 1} dari ${P!.qs.length}) diganti dengan 20 soal baru.`,
-          confirmLabel: "Ganti tahap",
-        }))
-      )
-        return;
-      start(st);
+      if (await replaceOk(P)) start(st);
     };
     // built: susunan kata yang dinilai (tahap Susun kata, lewat tombol Periksa).
     const answer = (given: string, built?: PracticeSession["built"]) => {
@@ -284,6 +306,11 @@ const AskPractice = React.memo(
       if (!P) return;
       if (P.i >= P.qs.length - 1) {
         setP({ ...P, finished: true });
+        laporAktivitas("latihan_grammar_selesai", {
+          skor: P.score,
+          total: P.qs.length,
+          data: { topik: topikDariSet(rule), set: rule, tahap: P.stage },
+        });
         useActivityStore.getState().log("grammar_set", {
           meta: {
             set: rule,
@@ -331,8 +358,9 @@ const AskPractice = React.memo(
 
     return (
       <div
+        ref={root}
         className={classNames(
-          "flex flex-col gap-4 border-t-2 border-line pt-5",
+          "flex scroll-mt-28 flex-col gap-4 border-t-2 border-line pt-5",
           bar && "max-md:border-0 max-md:pt-0",
         )}
       >

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
-import { type Durasi, RENCANA, TOPIK_BAWAAN } from "@/const/rencana.config";
+import { type Durasi, RENCANA } from "@/const/rencana.config";
 import { VOCAB_SCEN } from "@/lib/content";
 import { streakOf } from "@/lib/helpers/streak.helper";
 import { roleplayKeys } from "@/lib/hooks/roleplay/useRoleplayUsage";
@@ -11,6 +11,7 @@ import {
   evaluasiHari,
   type KonteksMinggu,
 } from "@/lib/rencana/evaluasi";
+import { latihanHarian } from "@/lib/rencana/latihan-harian";
 import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 import { getPetaMinggu } from "@/services/rencana.service";
@@ -61,7 +62,7 @@ export const useRencana = () => {
   const k: KonteksMinggu = {
     level,
     minggu,
-    topik: baris?.grammarTopic || TOPIK_BAWAAN,
+    latihan: latihanHarian(level, T),
     skenario: baris?.scenarioId || skenarioBergilir(level, minggu),
   };
 
@@ -105,14 +106,14 @@ export const useRencana = () => {
       mainPeranTersedia,
       k.level,
       k.minggu,
-      k.topik,
+      k.latihan,
       k.skenario,
     ],
   );
   const checkpoint = useMemo(
     () => evaluasiCheckpoint({ ...k, laporan, T, menus, mulai }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [laporan, T, menus, mulai, k.level, k.minggu, k.topik, k.skenario],
+    [laporan, T, menus, mulai, k.level, k.minggu, k.skenario],
   );
   const streak = useMemo(() => streakOf(plan.days, T), [plan.days, T]);
 

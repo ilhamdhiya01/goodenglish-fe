@@ -20,22 +20,18 @@ export const RENCANA = {
   bacaanLulus: 4,
   /** Dengar & jawab dihitung dengan bagian benar ≥ ini. */
   dengarLulus: 2 / 3,
-  /** Bentuk: jawaban pada topik grammar minggu itu, hari itu. */
-  grammarHarian: 10,
+  /** Bentuk: latihan grammar hari itu dihitung lulus dengan bagian benar ≥ ini. */
+  latihanLulus: 0.8,
   /** Pakai: kalimat buatan sendiri yang dicek AI. */
   kalimatHarian: 3,
   /** Pakai (Rabu): baris yang dijawab di mode "jawab sendiri" Skenario. */
   jawabSendiri: 3,
   /** Checkpoint: tes cepat lingkup minggu ini (bagian benar). */
   tesCepatLulus: 16 / 20,
-  /** Checkpoint: akurasi tahap ketik dan jumlah soal minimal. */
-  grammarKetikAkurasi: 0.8,
-  grammarKetikMinimal: 10,
+  /** Checkpoint: hari dengan latihan grammar harian lulus, dalam minggu itu. */
+  checkpointLatihanHari: 3,
   /** Checkpoint: satu set Dikte dengan bagian kata benar ≥ ini. */
   dikteLulus: 0.8,
-  /** Checkpoint: panjang ringkasan tugas nyata (kata). */
-  ringkasanMin: 60,
-  ringkasanMax: 100,
   /** Checkpoint lulus dengan syarat terpenuhi sebanyak ini (dari 4). */
   checkpointLulus: 3,
   /** Hari laporan yang dimuat dari server. */
@@ -71,8 +67,10 @@ export type Saring =
   | "bacaan_lulus"
   /** Dengar & jawab dengan bagian benar ≥ dengarLulus. */
   | "dengar_lulus"
-  /** Topik grammar laporan = topik minggu aktif. */
-  | "topik_minggu"
+  /** Latihan grammar hari ini selesai dengan bagian benar ≥ latihanLulus. */
+  | "latihan_hari_ini"
+  /** Tes cepat "Minggu ini" dengan bagian benar ≥ tesCepatLulus. */
+  | "tes_lulus"
   /** Skenario laporan = skenario minggu aktif. */
   | "skenario_minggu"
   | "mode_pendek"
@@ -115,13 +113,14 @@ export type LangkahId =
   | "pakai"
   | "lancar"
   | "ekstra_masuk"
-  | "ekstra_main_peran";
+  | "ekstra_main_peran"
+  | "tes";
 
 /** Isi langkah untuk hari tertentu (menimpa isi bawaan). */
 export interface VarianLangkah {
   judul?: string;
   isi?: string;
-  /** Tautan; {topik} {skenario} diganti sesuai minggu aktif. */
+  /** Tautan; {latihan} (latihan grammar hari ini) dan {skenario} diganti. */
   tautan?: string;
   /** "pakai_kalimat": panel 3 kalimat di halaman Rencana. */
   aksi?: "pakai_kalimat";
@@ -149,6 +148,8 @@ export interface DefLangkah extends Required<
   lewati?: Bila;
   perHari?: Partial<Record<Hari, VarianLangkah>>;
   cadangan?: VarianLangkah["cadangan"];
+  /** Syarat checkpoint yang ikut terpenuhi oleh langkah ini. */
+  checkpoint?: CheckpointId;
 }
 
 const SEMUA_DURASI: Durasi[] = [15, 25, 40];
@@ -271,17 +272,18 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "bentuk",
     judul: "Bentuk",
-    isi: "10 soal grammar topik minggu ini.",
-    tautan: "/grammar/{topik}",
+    isi: "{latihan_judul}. Kerjakan satu set sampai habis, minimal 80% benar.",
+    tautan: "{latihan}",
     menu: ["grammar"],
     hari: HARI_KERJA,
     durasi: [25, 40],
     streak: [],
+    checkpoint: "grammar",
     selesaiBila: [
       {
-        jenis: "jawaban_grammar",
-        ambang: RENCANA.grammarHarian,
-        saring: ["topik_minggu"],
+        jenis: "latihan_grammar_selesai",
+        ambang: 1,
+        saring: ["latihan_hari_ini"],
       },
     ],
   },
@@ -332,6 +334,7 @@ export const LANGKAH: DefLangkah[] = [
     hari: HARI_KERJA,
     durasi: [25, 40],
     streak: [],
+    checkpoint: "menyimak",
     selesaiBila: [{ jenis: "dikte_selesai", ambang: 1, eksklusif: true }],
   },
   {
@@ -362,20 +365,36 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "ekstra_main_peran",
     judul: "Main peran",
-    isi: "Satu sesi Main peran penuh (12 giliran).",
+    isi: "Satu sesi Main peran penuh (12 giliran) dengan skenario minggu ini. Capai misinya supaya Tugas nyata ikut lulus.",
     tautan: "/scenario/roleplay/{skenario}?mode=penuh",
     menu: ["roleplay"],
     hari: HARI_KERJA,
     durasi: [40],
     streak: [],
+    checkpoint: "tugas",
     selesaiBila: [
       { jenis: "main_peran_selesai", ambang: 1, saring: ["mode_penuh"] },
     ],
   },
+  {
+    id: "tes",
+    judul: "Tes cepat",
+    isi: "20 soal dari kata minggu ini, minimal 16 benar.",
+    tautan: "/vocab?tes",
+    menu: ["vocab"],
+    hari: [5],
+    durasi: SEMUA_DURASI,
+    streak: [],
+    checkpoint: "kosakata",
+    selesaiBila: [
+      {
+        jenis: "tes_cepat_selesai",
+        ambang: 1,
+        saring: ["minggu_aktif", "tes_lulus"],
+      },
+    ],
+  },
 ];
-
-/** Checkpoint mingguan: Sabtu, Minggu, Senin. */
-export const HARI_CHECKPOINT: Hari[] = [6, 0, 1];
 
 export type CheckpointId = "kosakata" | "grammar" | "menyimak" | "tugas";
 
@@ -395,23 +414,23 @@ export const CHECKPOINT: DefCheckpoint[] = [
   {
     id: "kosakata",
     judul: "Kosakata",
-    isi: 'Tes cepat "Minggu ini" ≥ 16/20, dikerjakan Sabtu–Senin.',
-    tautan: "/vocab",
+    isi: 'Di Kosakata, kerjakan Tes cepat "Minggu ini" dan jawab benar minimal 16 dari 20.',
+    tautan: "/vocab?tes",
     menu: "vocab",
     jenis: ["tes_cepat_selesai"],
   },
   {
     id: "grammar",
     judul: "Grammar",
-    isi: "Tahap ketik pada topik minggu ini: ≥ 80% dari minimal 10 soal.",
-    tautan: "/grammar/{topik}",
+    isi: "Lulus latihan grammar harian (minimal 80% benar) di 3 hari minggu ini. Latihannya berganti tiap hari.",
+    tautan: "{latihan}",
     menu: "grammar",
-    jenis: ["jawaban_grammar"],
+    jenis: ["latihan_grammar_selesai"],
   },
   {
     id: "menyimak",
     judul: "Menyimak",
-    isi: "Satu set Dikte dengan ≥ 80% kata benar.",
+    isi: "Selesaikan satu set Dikte dengan minimal 80% kata benar.",
     tautan: "/listening/dikte",
     menu: "listening",
     jenis: ["dikte_selesai"],
@@ -419,10 +438,10 @@ export const CHECKPOINT: DefCheckpoint[] = [
   {
     id: "tugas",
     judul: "Tugas nyata",
-    isi: "Main peran penuh skenario minggu ini sampai misi tercapai, lalu ringkasan 60–100 kata.",
+    isi: "Main peran penuh skenario minggu ini sampai misinya tercapai.",
     tautan: "/scenario/roleplay/{skenario}?mode=penuh",
     menu: "roleplay",
-    jenis: ["main_peran_selesai", "ringkasan_tugas"],
+    jenis: ["main_peran_selesai"],
     wajib: true,
   },
 ];
@@ -445,9 +464,6 @@ export const TOPIK_HALAMAN: Record<string, string> = {
   conj: "conj",
   r: "ask",
 };
-
-/** Topik minggu tanpa peta admin. */
-export const TOPIK_BAWAAN = "r";
 
 /** Topik dari id set latihan ("whb3" → "whb", "r2" → "r"). */
 export const topikDariSet = (set: string) => set.replace(/\d+$/, "");

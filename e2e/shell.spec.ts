@@ -117,7 +117,9 @@ test("panel kanan: Hari ini berisi checkpoint dan ujian; bisa disembunyikan dan 
   await expect(panel.getByText(/^Checkpoint minggu \d+$/)).toBeVisible();
   // Only the requirements of the menus this token has.
   for (const name of [/^Kosakata/, /^Grammar/])
-    await expect(panel.getByRole("link", { name })).toBeVisible();
+    await expect(
+      panel.locator("summary").filter({ hasText: name }),
+    ).toBeVisible();
   await expect(panel.getByText(/^Ujian akhir level · /)).toBeVisible();
   await page.getByRole("button", { name: "Sembunyikan panel kanan" }).click();
   await expect(panel).toHaveCount(0);

@@ -1,6 +1,7 @@
 "use client";
 
 import classNames from "classnames";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { LuChevronDown, LuListFilter } from "react-icons/lu";
 
@@ -77,14 +78,25 @@ const WeekCover = React.memo(({ data, onFilter }: Props) => {
   }, [level, week, kn, items.length]);
 
   // A week with too few words is tested over every week, and logged so.
-  const start = () =>
-    scope === "week"
+  const start = (s = scope) =>
+    s === "week"
       ? startQuiz(
           all.filter((x) => x.w === week),
           "week",
           all,
         )
       : startQuiz(all, "all");
+
+  // "/vocab?tes" (Rencana, checkpoint): this week's Tes cepat, at once.
+  const tes = useSearchParams().get("tes");
+  useEffect(() => {
+    if (tes === null || !all.length) return;
+    window.history.replaceState(null, "", location.pathname);
+    setScope("week");
+    start("week");
+    // Once per link.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tes, all.length]);
 
   return (
     // Wider (three-column layout): the page's head, no box.
@@ -187,7 +199,7 @@ const WeekCover = React.memo(({ data, onFilter }: Props) => {
         <Button
           variant="cta"
           data-guide="tes-cepat"
-          onClick={start}
+          onClick={() => start()}
           className="max-md:flex-1 max-md:rounded-md max-md:border-line! max-md:bg-surface! max-md:text-ink!"
         >
           Tes cepat · 20 soal
