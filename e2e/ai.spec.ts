@@ -108,6 +108,24 @@ test("dibuka dari kartu kata: chip Kata ikut", async ({ page }) => {
   await expect(panel.getByText("Kata: be")).toBeVisible();
 });
 
+// The chat restores the saved thread when it first shows: that must not
+// drop the word the card just opened it with.
+test("dibuka dari kartu kata dengan percakapan tersimpan: chip Kata tetap", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem("ge-ai-chat-v2", "c1"));
+  await openApp(page, "/vocab");
+  const card = page.locator("article").first();
+  if ((page.viewportSize()?.width ?? 1280) < 700)
+    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
+  await card.getByRole("button", { name: "tanya AI" }).click();
+  const panel = aiPanel(page);
+  await expect(
+    panel.getByText("run out of", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(panel.getByText("Kata: be")).toBeVisible();
+});
+
 test("riwayat: judul panjang terpotong, tidak meluber keluar panel", async ({
   page,
   context,

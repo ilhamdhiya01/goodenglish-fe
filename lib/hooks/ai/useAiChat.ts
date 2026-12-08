@@ -282,12 +282,13 @@ export const useAiConversationActions = () => {
   const queryClient = useQueryClient();
 
   const open = useCallback(
-    async (id: string) => {
+    async (id: string, restore = false) => {
       try {
         const { data } = await getAiConversation(id);
-        useAiChatStore
-          .getState()
-          .load(data.id, fromServer(data.messages), data.hasMore);
+        const s = useAiChatStore.getState();
+        // Restoring on start must not wipe a chat begun while it loaded.
+        if (restore && s.messages.length) return;
+        s.load(data.id, fromServer(data.messages), data.hasMore, restore);
       } catch (err) {
         // Deleted on another device: forget it here too.
         if ((err as AxiosError).response?.status === 404) {

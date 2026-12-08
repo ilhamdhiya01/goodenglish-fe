@@ -272,10 +272,13 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
   const panelRef = useRef<HTMLElement>(null);
 
   // Reopen the thread this device had open (its messages live on the
-  // server). One deleted elsewhere is simply forgotten.
+  // server). One deleted elsewhere is simply forgotten. The panel remounts
+  // on every switch to its tab: a thread already shown is not fetched again,
+  // and a word card that opened the tab keeps its chip.
   useEffect(() => {
     const id = hydrate();
-    if (id) openSaved(id).catch(() => undefined);
+    if (id && !useAiChatStore.getState().messages.length)
+      openSaved(id, true).catch(() => undefined);
   }, [hydrate, openSaved]);
 
   const openConversation = (id: string) => {

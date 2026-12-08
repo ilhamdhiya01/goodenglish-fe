@@ -45,7 +45,13 @@ interface AiChatState {
   setBusy: (busy: boolean) => void;
   setConversationId: (id: string) => void;
   /** Shows a saved thread loaded from the server. */
-  load: (id: string, messages: AiMessage[], hasMore: boolean) => void;
+  /** `keepWord`: restoring on start, so the word card just picked stays. */
+  load: (
+    id: string,
+    messages: AiMessage[],
+    hasMore: boolean,
+    keepWord?: boolean,
+  ) => void;
   /** Puts an older page of the thread above the loaded messages. */
   prepend: (messages: AiMessage[], hasMore: boolean) => void;
   append: (m: AiMessage) => void;
@@ -96,9 +102,15 @@ export const useAiChatStore = create<AiChatState>((set, get) => ({
     remember(id);
     set({ conversationId: id });
   },
-  load: (id, messages, hasMore) => {
+  load: (id, messages, hasMore, keepWord = false) => {
     remember(id);
-    set({ conversationId: id, messages, hasMore, word: null, view: "chat" });
+    set((s) => ({
+      conversationId: id,
+      messages,
+      hasMore,
+      word: keepWord ? s.word : null,
+      view: "chat",
+    }));
   },
   prepend: (messages, hasMore) =>
     set((s) => ({ messages: [...messages, ...s.messages], hasMore })),

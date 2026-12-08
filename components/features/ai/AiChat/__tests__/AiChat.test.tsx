@@ -174,7 +174,7 @@ describe("AiChat panel", () => {
     render(<AiChat />);
     act(() => useAiChatStore.getState().setOpen(true));
     expect(openSaved).toHaveBeenCalledTimes(1);
-    expect(openSaved).toHaveBeenCalledWith("c1");
+    expect(openSaved).toHaveBeenCalledWith("c1", true);
   });
 
   it("lists saved threads under Riwayat and opens or deletes one", async () => {
