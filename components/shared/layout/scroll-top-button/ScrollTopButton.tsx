@@ -50,7 +50,7 @@ const ScrollTopButton = React.memo(({ panel = false }: Props) => {
         {...shared}
         className={classNames(
           "fixed bottom-10 z-20 hidden size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink shadow-[0_6px_18px_-6px_rgb(31_30_29/0.3)] focus-ring transition-[opacity,background-color] duration-200 hover:bg-sunken md:inline-flex",
-          panel ? "right-[calc(340px+32px)]" : "right-8",
+          panel ? "right-[calc(var(--panel-w)+32px)]" : "right-8",
           fade,
         )}
       >

@@ -51,7 +51,7 @@ interface BubbleProps {
   /** "Coba lagi" on a failed reply (the last one only). */
   onRetry?: () => void;
   /** In the right panel (mock): my message on a soft tint, the answer as
-   * plain text beside a small Jalak. */
+   * plain text. */
   docked?: boolean;
 }
 
@@ -118,14 +118,7 @@ const Bubble = React.memo(
         )}
       </div>
     );
-    return plain ? (
-      <div className="flex items-start gap-2">
-        <Jalak3D size={22} className="mt-px shrink-0" />
-        {body}
-      </div>
-    ) : (
-      body
-    );
+    return body;
   },
 );
 Bubble.displayName = "Bubble";

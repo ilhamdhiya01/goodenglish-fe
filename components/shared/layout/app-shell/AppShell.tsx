@@ -327,8 +327,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
           "md:grid",
           column
             ? sideOpen
-              ? "lg:grid-cols-[224px_minmax(0,1fr)_340px]"
-              : "md:grid-cols-[64px_minmax(0,1fr)_340px]"
+              ? "lg:grid-cols-[224px_minmax(0,1fr)_var(--panel-w)]"
+              : "md:grid-cols-[64px_minmax(0,1fr)_var(--panel-w)]"
             : sideOpen
               ? "md:grid-cols-[64px_minmax(0,1fr)] lg:grid-cols-[224px_minmax(0,1fr)]"
               : "md:grid-cols-[64px_minmax(0,1fr)]",
@@ -368,7 +368,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         <RightPanel
           hasPlan={hasPlan}
           hasAi={hasAi}
-          className="fixed top-(--frame-top) right-0 bottom-0 z-40 h-auto! w-[340px] shadow-overlay"
+          className="fixed top-(--frame-top) right-0 bottom-0 z-40 h-auto! w-(--panel-w) shadow-overlay"
         />
       )}
       <BottomNav actions={actions} className="md:hidden" />
