@@ -50,7 +50,7 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
   const page = NAV.find((n) => isActivePath(pathname, n.path))?.label;
 
   return (
-    <header className="sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid lg:grid-cols-[1fr_minmax(220px,360px)_1fr]">
+    <header className="sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid lg:grid-cols-[1fr_minmax(220px,min(560px,36vw))_1fr]">
       <div className="flex min-w-0 items-center gap-2">
         <IconButton
           aria-label={
