@@ -10,7 +10,6 @@ import {
   LuHistory,
   LuPlus,
   LuRotateCcw,
-  LuSendHorizontal,
   LuSquare,
   LuTrash2,
   LuX,
@@ -22,7 +21,6 @@ import AiText from "@/components/features/ai/AiText";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
-import { FIELD_CLASS } from "@/components/ui/input/Input";
 import Menu from "@/components/ui/menu";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
@@ -65,8 +63,8 @@ const Bubble = React.memo(
           <div
             className={
               docked
-                ? "max-w-[88%] rounded-[14px] rounded-br-[4px] bg-accent-tint px-3 py-2 text-[13px] leading-normal font-semibold wrap-anywhere whitespace-pre-wrap text-ink"
-                : "max-w-[85%] rounded-xl rounded-br-sm bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me max-md:max-w-[290px] max-md:rounded-[16px] max-md:font-bold"
+                ? "max-w-[88%] rounded-[10px] rounded-br-[4px] bg-accent-tint px-3 py-2 text-[13px] leading-normal font-semibold wrap-anywhere whitespace-pre-wrap text-ink"
+                : "max-w-[85%] rounded-[10px] rounded-br-[4px] bg-bubble-me px-3.5 py-2.5 text-[15px] leading-[22px] font-semibold wrap-anywhere whitespace-pre-wrap text-on-bubble-me max-md:max-w-[290px] max-md:font-bold"
             }
           >
             {m.text}
@@ -80,11 +78,11 @@ const Bubble = React.memo(
           "wrap-anywhere",
           plain
             ? "min-w-0 flex-1 text-[13px] leading-[1.6] text-ink"
-            : "max-w-[92%] rounded-xl rounded-bl-sm border-2 px-3.5 py-2.5 text-[15px] leading-[22px]",
+            : "max-w-[92%] rounded-[10px] rounded-bl-[4px] border-2 px-3.5 py-2.5 text-[15px] leading-[22px]",
           // Phone (mock HP): an answer is plain text, a failed one a soft box.
           !plain &&
             (m.error
-              ? "border-bad-line bg-bad-bg text-ink max-md:rounded-lg max-md:border-0 max-md:text-sm md:border md:text-[13px]"
+              ? "border-bad-line bg-bad-bg text-ink max-md:rounded-[10px] max-md:border-0 max-md:text-sm md:border md:text-[13px]"
               : "border-line bg-surface text-ink max-md:max-w-[330px] max-md:border-0 max-md:bg-transparent max-md:p-0"),
         )}
       >
@@ -665,10 +663,10 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
             className={classNames(
               "flex items-end gap-2",
               quotaOut && "max-md:hidden",
-              // Docked (mock): one box holding the field and a small send
-              // button.
-              docked &&
-                "rounded-xl border border-line bg-surface py-1.5 pr-1.5 pl-3 shadow-[0_1px_3px_rgb(31_30_29/0.05)] focus-within:border-ink-3",
+              // One box holding the field and a small send button (mock),
+              // on every screen width.
+              // Terang on phones has rounder tokens: the desktop corners here.
+              "rounded-xl border border-line bg-surface py-1.5 pr-1.5 pl-3 shadow-[0_1px_3px_rgb(31_30_29/0.05)] focus-within:border-ink-3 max-md:flat:rounded-[10px]",
             )}
           >
             <textarea
@@ -693,20 +691,14 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
               aria-label="Pertanyaan"
               data-guide="ai-input"
               disabled={quotaOut}
-              rows={phone || docked ? 1 : 2}
+              rows={1}
               placeholder={
                 phone
                   ? "Tanya, atau tulis kalimatmu"
                   : "Tanya apa saja, atau tulis kalimatmu"
               }
-              className={
-                docked
-                  ? "max-h-[92px] min-w-0 flex-1 resize-none border-0 bg-transparent py-1.5 text-[13px] leading-normal text-ink outline-none placeholder:text-ink-3 disabled:cursor-not-allowed"
-                  : classNames(
-                      FIELD_CLASS,
-                      "max-h-40 flex-1 resize-none max-md:max-h-[118px] max-md:min-h-13 max-md:rounded-lg max-md:py-3.5 max-md:leading-[22px] max-md:font-normal",
-                    )
-              }
+              // Phones: 16px, or iOS zooms in on focus.
+              className="max-h-[92px] min-w-0 flex-1 resize-none border-0 bg-transparent py-1.5 text-[13px] leading-normal text-ink outline-none placeholder:text-ink-3 disabled:cursor-not-allowed max-md:text-base"
             />
             {/* Icon only, like a chat app: a paper plane to send, a square
                 to stop the answer that is still streaming. */}
@@ -716,15 +708,11 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
                 aria-label="Berhenti"
                 title="Berhenti"
                 onClick={stopAiAnswer}
-                className={
-                  docked
-                    ? "size-8! min-h-0! shrink-0 rounded-md! p-0! disabled:border-transparent! disabled:bg-accent/30! disabled:text-on-accent!"
-                    : "h-13 w-13 shrink-0 px-0 max-md:rounded-full! max-md:border-ink max-md:bg-ink max-md:text-surface"
-                }
+                className="hit-44 size-8! min-h-0! shrink-0 rounded-md! p-0! max-md:flat:rounded-[6px]!"
               >
                 <LuSquare
                   aria-hidden
-                  size={docked ? 12 : 20}
+                  size={12}
                   fill="currentColor"
                   className="shrink-0"
                 />
@@ -736,17 +724,9 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
                 title="Kirim (Enter)"
                 onClick={() => send()}
                 disabled={quotaOut || !draft.trim()}
-                className={
-                  docked
-                    ? "size-8! min-h-0! shrink-0 rounded-md! p-0! disabled:border-transparent! disabled:bg-accent/30! disabled:text-on-accent!"
-                    : "h-13 w-13 shrink-0 px-0 max-md:rounded-full!"
-                }
+                className="hit-44 size-8! min-h-0! shrink-0 rounded-md! p-0! disabled:border-transparent! disabled:bg-accent/30! disabled:text-on-accent! max-md:flat:rounded-[6px]!"
               >
-                {docked ? (
-                  <LuArrowUp aria-hidden size={16} className="shrink-0" />
-                ) : (
-                  <LuSendHorizontal aria-hidden size={24} />
-                )}
+                <LuArrowUp aria-hidden size={16} className="shrink-0" />
               </Button>
             )}
           </div>

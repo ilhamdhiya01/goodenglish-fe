@@ -46,17 +46,18 @@ test("HP: kolom tanya ikut tinggi teks, sampai ±4 baris", async ({ page }) => {
     name: "Pertanyaan",
   });
   const height = async () => (await box.boundingBox())!.height;
-  expect(await height()).toBe(52);
+  const one = await height();
   await box.fill("I want to check this sentence: yesterday I go to the market");
   const two = await height();
-  expect(two).toBeGreaterThan(52);
+  expect(two).toBeGreaterThan(one);
   await box.fill("A long sentence to check. ".repeat(12));
   const capped = await height();
   expect(capped).toBeGreaterThan(two);
-  expect(capped).toBeLessThanOrEqual(118);
+  // The same cap as the right panel's field (max-h-[92px]).
+  expect(capped).toBeLessThanOrEqual(92);
   // Emptied again: back to one line.
   await box.fill("");
-  expect(await height()).toBe(52);
+  expect(await height()).toBe(one);
 });
 
 test("riwayat: buka, hapus dengan konfirmasi", async ({ page }) => {
