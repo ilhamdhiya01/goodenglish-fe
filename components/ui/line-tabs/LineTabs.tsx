@@ -2,7 +2,7 @@
 
 import classNames from "classnames";
 import Link from "next/link";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export interface LineTab<T extends string> {
   id: T;
@@ -27,6 +27,9 @@ interface LineTabsProps<T extends string> {
   className?: string;
 }
 
+// Width of the fade at an edge with more tabs behind it.
+const FADE = 32;
+
 const tabCls = (on: boolean) =>
   classNames(
     "flex items-center border-b-2 py-2 text-[13.5px] whitespace-nowrap no-underline focus-ring transition-colors",
@@ -48,8 +51,34 @@ const LineTabs = <T extends string>({
   onNavigate,
   className,
 }: LineTabsProps<T>) => {
-  const listRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLElement>(null);
   const links = items.every((t) => t.href);
+  // Tabs hidden past an edge: that edge fades out, so the row reads as
+  // scrollable.
+  const [more, setMore] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const check = () => {
+      const l = el.scrollLeft > 1;
+      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      setMore((m) => (m.l === l && m.r === r ? m : { l, r }));
+    };
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    const ro =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(check);
+    ro?.observe(el);
+    for (const c of el.children) ro?.observe(c);
+    return () => {
+      el.removeEventListener("scroll", check);
+      ro?.disconnect();
+    };
+  }, [items.length]);
+  const mask =
+    more.l || more.r
+      ? `linear-gradient(to right, ${more.l ? "transparent" : "#000"}, #000 ${FADE}px, #000 calc(100% - ${FADE}px), ${more.r ? "transparent" : "#000"})`
+      : undefined;
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -63,14 +92,14 @@ const LineTabs = <T extends string>({
       [next]?.focus();
   };
 
+  // The bottom line sits on the wrapper, so the fade leaves it whole.
   const row = classNames(
-    // One height with or without a control at the end, so what follows
-    // sits at the same place on every page.
     "flex min-w-0 items-end gap-x-5 overflow-x-auto overflow-y-hidden",
-    !aside && "h-10 border-b border-line",
+    !aside && "h-full",
   );
+  const rowStyle = { maskImage: mask, WebkitMaskImage: mask };
   const list = links ? (
-    <nav aria-label={label} className={row}>
+    <nav ref={listRef} aria-label={label} className={row} style={rowStyle}>
       {items.map((t) => (
         <Link
           key={t.id}
@@ -86,11 +115,12 @@ const LineTabs = <T extends string>({
     </nav>
   ) : (
     <div
-      ref={listRef}
+      ref={listRef as React.RefObject<HTMLDivElement>}
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
       className={row}
+      style={rowStyle}
     >
       {items.map((t) => {
         const on = t.id === value;
@@ -112,7 +142,14 @@ const LineTabs = <T extends string>({
     </div>
   );
 
-  if (!aside) return <div className={className}>{list}</div>;
+  // One height with or without a control at the end, so what follows sits
+  // at the same place on every page.
+  if (!aside)
+    return (
+      <div className={classNames("h-10 border-b border-line", className)}>
+        {list}
+      </div>
+    );
   return (
     <div
       className={classNames(
