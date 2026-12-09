@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "classnames";
 import React, { useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
@@ -18,12 +17,15 @@ import TextButton from "@/components/ui/text-button";
 import { PRON_SECS } from "@/const/pronunciation.constant";
 import { idOf, VOCAB_PRON } from "@/lib/content";
 import { speak } from "@/lib/helpers/speech.helper";
-import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
 
-const clean = (s: string) =>
+// The text the voice reads: without the "✗ …" slip note, the ↗/↘ tune
+// arrows (only the arrows: "EGGS ↗, MILK ↗, and BREAD ↘" keeps the list) and
+// "(…)" asides.
+export const clean = (s: string) =>
   s
-    .replace(/\s*[✗↗↘].*$/, "")
+    .replace(/\s*✗.*$/, "")
+    .replace(/\s*[↗↘]/g, "")
     .replace(/\(.*?\)/g, "")
     .trim();
 
@@ -54,316 +56,18 @@ const Stressed = ({ w }: { w: string }) => (
   </>
 );
 
+// An intonation example as the voice should read it: no arrows, and its
+// stress capitals ("I WENT to the OFfice") in normal case.
+const sentence = (t: string) =>
+  clean(t)
+    .toLowerCase()
+    .replace(/^\w/, (c) => c.toUpperCase());
+
 const Hint = ({ children }: { children: React.ReactNode }) => (
   <span className="max-w-[760px] text-[13px] leading-[18px] text-pretty text-ink-2">
     {children}
   </span>
 );
-
-type PronData = NonNullable<typeof VOCAB_PRON>;
-
-// Phone (mock HP): one framed card per item.
-const CARD =
-  "flex flex-col gap-2.5 rounded-[18px] border-2 border-line bg-surface p-4 flat:border";
-// A whole row that speaks, the speaker at its right end.
-const ROW =
-  "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm bg-transparent p-0 text-left focus-ring";
-
-// The phone's Pelafalan (mock HP): the part is the page's title (a sheet
-// lists all six), each part as cards. Same words, same sounds as wider.
-const PhonePron = ({
-  D,
-  sec,
-  setSec,
-}: {
-  D: PronData;
-  sec: string;
-  setSec: (id: string) => void;
-}) => {
-  const [picking, setPicking] = useState(false);
-  const at = PRON_SECS.findIndex(([id]) => id === sec);
-  return (
-    <section className="flex flex-col gap-3">
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => setPicking(true)}
-        className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
-      >
-        <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-          Pelafalan · {at + 1} dari {PRON_SECS.length}
-        </span>
-        <span className={PAGE_TITLE}>
-          {PRON_SECS[at][1]}
-          <LuChevronDown
-            aria-hidden
-            size={20}
-            className="ml-1.5 inline align-[-2px] text-ink-2"
-          />
-        </span>
-      </button>
-
-      {sec === "sounds" &&
-        D.sounds.map(
-          (s: {
-            sym: string;
-            name: string;
-            tip: string;
-            pairs: [string, string][];
-            wordPairs?: [string, string][];
-          }) => (
-            <div key={s.sym} className={CARD}>
-              <div className="flex flex-wrap items-baseline gap-x-2.5">
-                <span className="text-[28px] leading-[34px] font-extrabold text-accent">
-                  {s.sym}
-                </span>
-                <span className="font-extrabold text-ink">{s.name}</span>
-              </div>
-              <span className="text-sm leading-5 text-ink-2">{s.tip}</span>
-              <div className="flex gap-2 text-[13px] font-extrabold text-ink-2">
-                <span className="flex-1">Target</span>
-                <span className="flex-1">Kontras</span>
-              </div>
-              {s.pairs.map(([a, b], i) => (
-                <div key={i} className="flex gap-2">
-                  <WordTile
-                    onClick={() => speak(a)}
-                    title="Dengarkan"
-                    className="min-h-12 flex-1 justify-between text-left"
-                  >
-                    <span className="min-w-0">{a}</span>
-                    <Speaker size={16} text={a} />
-                  </WordTile>
-                  <WordTile
-                    used
-                    onClick={() => speak(clean(b))}
-                    title="Dengarkan"
-                    className="min-h-12 flex-1 justify-between text-left"
-                  >
-                    <span className="min-w-0">{b}</span>
-                    <Speaker size={16} text={clean(b)} />
-                  </WordTile>
-                </div>
-              ))}
-              {s.wordPairs && (
-                <div className="flex flex-col gap-2 pt-1">
-                  <SectionLabel>Pasangan kata (beda arti)</SectionLabel>
-                  <div className="flex flex-wrap gap-2">
-                    {s.wordPairs.map(([a, b]) => (
-                      <span key={a + b} className="inline-flex gap-1.5">
-                        <WordTile onClick={() => speak(a)} title="Dengarkan">
-                          {a}
-                        </WordTile>
-                        <WordTile
-                          used
-                          onClick={() => speak(b)}
-                          title="Dengarkan"
-                        >
-                          {b}
-                        </WordTile>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ),
-        )}
-
-      {sec === "ed" && (
-        <>
-          {D.ed.map((e: { rule: string; when: string; ex: string[] }) => (
-            <div key={e.rule} className={classNames(CARD, "gap-2")}>
-              <span className="text-[26px] leading-8 font-extrabold text-accent">
-                -ed = {e.rule}
-              </span>
-              <span className="text-[13px] leading-[18px] text-ink-2">
-                {e.when}
-              </span>
-              <TextButton
-                onClick={() => speak(e.ex.join(", "))}
-                className="min-h-11 self-start"
-              >
-                Dengar semua
-              </TextButton>
-              <div className="flex flex-wrap gap-2">
-                {e.ex.map((w) => (
-                  <WordTile key={w} onClick={() => speak(w)}>
-                    {w}
-                    <Speaker size={16} text={w} />
-                  </WordTile>
-                ))}
-              </div>
-            </div>
-          ))}
-          <span className="text-[13px] leading-[18px] text-ink-2">
-            <b className="font-bold text-ink">Kesalahan paling umum:</b> membaca
-            semua -ed sebagai &quot;-ed&quot; dua suku kata (<i>work-ed</i>,{" "}
-            <i>stop-ed</i>). Hanya setelah{" "}
-            <b className="font-bold text-ink">t</b> dan{" "}
-            <b className="font-bold text-ink">d</b> yang jadi /ɪd/. Sisanya satu
-            suku kata: <i>worked</i> = &quot;workt&quot;, <i>played</i> =
-            &quot;pleid&quot;.
-          </span>
-        </>
-      )}
-
-      {sec === "stress" && (
-        <>
-          <span className="text-[13px] leading-[18px] text-ink-2">
-            Huruf KAPITAL = suku kata yang ditekan (lebih keras, lebih panjang,
-            nada lebih tinggi). Suku kata lain dilemahkan.
-          </span>
-          {D.stress.map((s: { rule: string; ex: string[] }) => (
-            <div key={s.rule} className={classNames(CARD, "gap-2")}>
-              <span className="font-extrabold text-ink">{s.rule}</span>
-              <div className="flex flex-wrap gap-2">
-                {s.ex.map((w) => (
-                  <WordTile
-                    key={w}
-                    onClick={() => speak(clean(w).toLowerCase())}
-                  >
-                    <Stressed w={w} />
-                    <Speaker size={16} text={clean(w).toLowerCase()} />
-                  </WordTile>
-                ))}
-              </div>
-            </div>
-          ))}
-        </>
-      )}
-
-      {sec === "into" &&
-        D.intonation.map(
-          (s: { name: string; tip: string; ex: [string, string][] }) => (
-            <div key={s.name} className={classNames(CARD, "gap-1.5")}>
-              <span className="font-extrabold text-ink">{s.name}</span>
-              <span className="text-[13px] leading-[18px] text-ink-2">
-                {s.tip}
-              </span>
-              {s.ex.map(([t, note], i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() =>
-                    speak(
-                      clean(t)
-                        .toLowerCase()
-                        .replace(/^\w/, (c) => c.toUpperCase()),
-                    )
-                  }
-                  className={ROW}
-                >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="font-bold text-ink">{t}</span>
-                    {(!!note || !!idOf(t)) && (
-                      <span className="text-[13px] leading-[18px] text-ink-2">
-                        {[note && `→ ${note}`, idOf(t)]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                    )}
-                  </span>
-                  <Speaker
-                    size={18}
-                    text={clean(t)
-                      .toLowerCase()
-                      .replace(/^\w/, (c) => c.toUpperCase())}
-                  />
-                </button>
-              ))}
-            </div>
-          ),
-        )}
-
-      {sec === "conn" &&
-        D.connected.map(
-          (g: { name: string; tip: string; items: string[][] }) => (
-            <div key={g.name} className="flex flex-col gap-2.5">
-              <div className="flex flex-col">
-                <SectionLabel>{g.name}</SectionLabel>
-                <span className="text-[13px] leading-[18px] text-ink-2">
-                  {g.tip}
-                </span>
-              </div>
-              {g.items.map(([fast, full, pron, ex], i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => speak(ex)}
-                  className={classNames(CARD, "cursor-pointer gap-1 text-left")}
-                >
-                  <span className="flex w-full items-center justify-between gap-2">
-                    <span className="font-extrabold text-ink">{full}</span>
-                    <Speaker size={18} text={ex} />
-                  </span>
-                  <span className="text-sm text-ink-2">
-                    terdengar: {fast} · {pron}
-                  </span>
-                  <span className="text-sm text-ink">{ex}</span>
-                </button>
-              ))}
-            </div>
-          ),
-        )}
-
-      {sec === "stuck" && (
-        <>
-          <span className="text-[13px] leading-[18px] text-ink-2">
-            Fluent bukan berarti tidak pernah mentok, tapi{" "}
-            <b className="font-bold text-ink">tetap mengalir saat mentok</b>.
-            Hafalkan satu frasa per kelompok, pakai otomatis.
-          </span>
-          {D.stuck.map(
-            (g: { name: string; tip: string; items: string[][] }) => (
-              <div key={g.name} className={classNames(CARD, "gap-1")}>
-                <span className="font-extrabold text-ink">{g.name}</span>
-                <span className="text-[13px] leading-[18px] text-ink-2">
-                  {g.tip}
-                </span>
-                {g.items.map(([en, id, ex, note], i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => speak(ex)}
-                    className={classNames(ROW, "py-1.5")}
-                  >
-                    <span className="flex min-w-0 flex-col">
-                      <span className="font-bold text-ink">{en}</span>
-                      <span className="text-[13px] leading-[18px] text-ink-2">
-                        {id}
-                        {note && ` · ${note}`}
-                      </span>
-                      <span className="text-sm text-ink">{ex}</span>
-                    </span>
-                    <Speaker size={18} text={ex} />
-                  </button>
-                ))}
-              </div>
-            ),
-          )}
-        </>
-      )}
-
-      {picking && (
-        <Sheet label="Bagian Pelafalan" onClose={() => setPicking(false)}>
-          {PRON_SECS.map(([id, label]) => (
-            <ListItem
-              key={id}
-              active={id === sec}
-              onClick={() => {
-                setSec(id);
-                setPicking(false);
-              }}
-            >
-              {label}
-            </ListItem>
-          ))}
-        </Sheet>
-      )}
-    </section>
-  );
-};
 
 // Halaman Pelafalan: bunyi sulit, -ed, tekanan kata, intonasi, ucapan cepat, frasa saat mentok.
 const PronPage = React.memo(
@@ -373,14 +77,51 @@ const PronPage = React.memo(
         ? (initialSection as string)
         : "sounds",
     );
+    const [picking, setPicking] = useState(false);
     const D = VOCAB_PRON;
-    const phone = useMediaQuery("(width < 43.75rem)");
     if (!D) return null;
-    if (phone) return <PhonePron D={D} sec={sec} setSec={setSec} />;
+    const at = PRON_SECS.findIndex(([id]) => id === sec);
 
     return (
-      <section className="flex flex-col gap-[22px]">
+      <section className="flex flex-col gap-[22px] max-md:gap-3">
+        {/* Picking a part: a sheet behind the title on phones (mock HP),
+            a row of tabs wider. The parts themselves are the same. */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setPicking(true)}
+          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring md:hidden"
+        >
+          <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
+            Pelafalan · {at + 1} dari {PRON_SECS.length}
+          </span>
+          <span className={PAGE_TITLE}>
+            {PRON_SECS[at][1]}
+            <LuChevronDown
+              aria-hidden
+              size={20}
+              className="ml-1.5 inline align-[-2px] text-ink-2"
+            />
+          </span>
+        </button>
+        {picking && (
+          <Sheet label="Bagian Pelafalan" onClose={() => setPicking(false)}>
+            {PRON_SECS.map(([id, label]) => (
+              <ListItem
+                key={id}
+                active={id === sec}
+                onClick={() => {
+                  setSec(id);
+                  setPicking(false);
+                }}
+              >
+                {label}
+              </ListItem>
+            ))}
+          </Sheet>
+        )}
         <PageHead
+          className="max-md:hidden"
           title="Pelafalan & ucapan cepat"
           lead={
             <>
@@ -398,11 +139,12 @@ const PronPage = React.memo(
             value={sec}
             onChange={setSec}
             items={PRON_SECS.map(([id, label]) => ({ id, label }))}
+            className="max-md:hidden"
           />
           {sec === "sounds" && (
             <Hint>
               Kolom kiri = bunyi target, kolom kanan = pasangan pembandingnya (✗
-              = ucapan salah yang umum). Klik untuk dengar keduanya berurutan
+              = ucapan salah yang umum). Dengarkan satu per satu, bergantian,
               sampai bedanya terasa.
             </Hint>
           )}
@@ -415,7 +157,7 @@ const PronPage = React.memo(
         </div>
 
         {sec === "sounds" && (
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3.5">
             {D.sounds.map(
               (s: {
                 sym: string;
@@ -572,7 +314,13 @@ const PronPage = React.memo(
         {sec === "into" && (
           <div className="flex max-w-[820px] flex-col gap-3">
             {D.intonation.map(
-              (s: { name: string; tip: string; ex: [string, string][] }) => (
+              (s: {
+                name: string;
+                tip: string;
+                ex: [string, string][];
+                /** The voice can't move the stress: no listen button. */
+                diam?: boolean;
+              }) => (
                 <Card key={s.name} className="gap-2.5">
                   <div className="flex flex-col gap-1">
                     <span className="text-base leading-[22px] font-bold text-ink">
@@ -587,24 +335,20 @@ const PronPage = React.memo(
                       key={i}
                       className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t-2 border-dashed border-line pt-2"
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          speak(
-                            clean(t)
-                              .toLowerCase()
-                              .replace(/^\w/, (c) => c.toUpperCase()),
-                          )
-                        }
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm bg-transparent p-0 text-left text-[15px] leading-[22px] font-semibold text-ink focus-ring hover:text-accent-edge"
-                      >
-                        {t}
-                        <Speaker
-                          text={clean(t)
-                            .toLowerCase()
-                            .replace(/^\w/, (c) => c.toUpperCase())}
-                        />
-                      </button>
+                      {s.diam ? (
+                        <span className="inline-flex min-h-11 items-center text-[15px] leading-[22px] font-semibold text-ink">
+                          {t}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => speak(sentence(t))}
+                          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm bg-transparent p-0 text-left text-[15px] leading-[22px] font-semibold text-ink focus-ring hover:text-accent-edge"
+                        >
+                          {t}
+                          <Speaker text={sentence(t)} />
+                        </button>
+                      )}
                       {!!note && (
                         <span className="text-[13px] text-ink-2">→ {note}</span>
                       )}
@@ -634,7 +378,7 @@ const PronPage = React.memo(
                       {g.tip}
                     </span>
                   </div>
-                  <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-2">
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-2">
                     {g.items.map(([fast, full, pron, ex], i) => (
                       <button
                         type="button"
@@ -677,7 +421,7 @@ const PronPage = React.memo(
               </b>
               . Hafalkan satu frasa per kelompok, pakai otomatis.
             </span>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-3.5">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-3.5">
               {D.stuck.map(
                 (g: { name: string; tip: string; items: string[][] }) => (
                   <Card key={g.name} className="gap-2.5">

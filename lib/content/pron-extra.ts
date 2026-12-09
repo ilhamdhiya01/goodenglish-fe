@@ -1,5 +1,5 @@
 // Real-word minimal pairs for the "Bunyi sulit" sounds whose own pairs are
-// only mispronunciations ("tink ✗", "werk"). Joined into VOCAB_PRON.sounds as
+// only mispronunciations ("tink ✗", "kar ✗"). Joined into VOCAB_PRON.sounds as
 // `wordPairs` (lib/content/index.ts) so Pelafalan can show them and Menyimak ›
 // Bunyi mirip can quiz them. Keyed by the sound's `name` in raw/pron.js.
 // Avoid words a TTS voice may read two ways (read, lead, live).
@@ -21,7 +21,7 @@ export const PRON_WORD_PAIRS: Record<string, [string, string][]> = {
     ["lose", "loose"],
     ["buzz", "bus"],
   ],
-  "r di akhir kata": [
+  "r · l": [
     ["right", "light"],
     ["rice", "lice"],
     ["red", "led"],

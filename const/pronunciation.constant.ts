@@ -1,4 +1,4 @@
-// Bagian-bagian halaman Pelafalan (juga dipakai rotasi blok 3 hari genap di Rencana).
+// Bagian-bagian halaman Pelafalan.
 export const PRON_SECS: [string, string][] = [
   ["sounds", "Bunyi sulit"],
   ["ed", "Akhiran -ed"],

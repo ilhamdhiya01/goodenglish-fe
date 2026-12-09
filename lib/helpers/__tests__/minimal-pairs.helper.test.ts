@@ -23,9 +23,8 @@ describe("soundGroups", () => {
     const th = groups.find((g) => g.name === "th")!;
     expect(th.pairs.map((p) => `${p.a}/${p.b}`)).toContain("think/sink");
     expect(groups.find((g) => g.name === "z bergetar")).toBeDefined();
-    expect(groups.find((g) => g.name === "r di akhir kata")!.pairs[0].a).toBe(
-      "right",
-    );
+    const rl = groups.find((g) => g.name === "r · l")!;
+    expect(rl.pairs.map((p) => `${p.a}/${p.b}`)).toContain("right/light");
     expect(groups.length).toBe(8);
   });
 });
