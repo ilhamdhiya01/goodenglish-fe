@@ -126,6 +126,9 @@ const lolos = (
       return d.langkah === langkah;
     case "dari_rencana":
       return d.sumber === "rencana";
+    case "kuis_pengganti":
+      // Reports from before the flag existed were always replacements.
+      return d.pengganti !== false;
   }
 };
 

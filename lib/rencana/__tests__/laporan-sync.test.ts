@@ -35,7 +35,11 @@ describe("laporAktivitas + sync", () => {
     await sync.startLaporan("tok", 20000);
     postLaporan.mockRejectedValueOnce(new Error("offline"));
     laporAktivitas("ulang_habis", { data: {} });
-    laporAktivitas("kuis_kesalahan_selesai", { skor: 4, total: 5, data: {} });
+    laporAktivitas("kuis_kesalahan_selesai", {
+      skor: 4,
+      total: 5,
+      data: { pengganti: true },
+    });
     await vi.advanceTimersByTimeAsync(1000);
     expect(postLaporan).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem(`${sync.LAPORAN_OUTBOX_KEY}:tok`)).toContain(

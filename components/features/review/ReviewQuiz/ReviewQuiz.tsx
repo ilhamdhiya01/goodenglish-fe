@@ -25,9 +25,11 @@ import { useLevelStore } from "@/stores/useLevelStore";
 import { addMistake, useMistakeStore } from "@/stores/useMistakeStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
-// Blok Ulang on a day with nothing due: 5 "mana yang benar" questions from
-// Buku kesalahanku (or Kesalahan umum when it's empty). Finishing them ticks
-// the block; opening the app alone never does.
+// 5 "mana yang benar" questions from Buku kesalahanku (or Kesalahan umum
+// when it's empty). On a day with nothing due it stands in for Ulang
+// (`replaces`) and finishing it ticks that block; opened from Friday's
+// "Kata" step it comes first and ticks that step. Opening it alone never
+// ticks anything.
 const build = (level: string): QuizQ[] =>
   buildReviewQuiz(
     useMistakeStore.getState().items,
@@ -36,7 +38,14 @@ const build = (level: string): QuizQ[] =>
     PILOT.b1QuizSize,
   );
 
-const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
+const ReviewQuiz = ({
+  replaces = true,
+  onDone,
+}: {
+  /** No card due: the quiz stands in for Ulang. */
+  replaces?: boolean;
+  onDone?: () => void;
+}) => {
   const level = useLevelStore((s) => s.level);
   const [qs, setQs] = useState<QuizQ[]>(() => build(level));
   const [i, setI] = useState(0);
@@ -63,8 +72,10 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
     return (
       <Card tone="greenBg" className="gap-1.5">
         <span role="status" className="text-[15px] font-semibold text-ink">
-          ✓ Kuis selesai: {right}/{qs.length} benar. Blok Ulang hari ini
-          tercentang.
+          ✓ Kuis selesai: {right}/{qs.length} benar.{" "}
+          {replaces
+            ? "Blok Ulang hari ini tercentang."
+            : "Kartu Ulang hari ini menyusul di bawah."}
         </span>
       </Card>
     );
@@ -96,7 +107,7 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
       laporAktivitas("kuis_kesalahan_selesai", {
         skor: right,
         total: qs.length,
-        data: {},
+        data: { pengganti: replaces },
       });
       setDone(true);
       onDone?.();
@@ -111,7 +122,8 @@ const ReviewQuiz = ({ onDone }: { onDone?: () => void }) => {
     // button in the bar at the bottom.
     <Card plain className="gap-3">
       <SectionLabel>
-        Kuis pengganti ulang · soal {i + 1} dari {qs.length}
+        {replaces ? "Kuis pengganti ulang" : "Kuis Buku kesalahanku"} · soal{" "}
+        {i + 1} dari {qs.length}
       </SectionLabel>
       <span className="text-[15px] leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] flat:font-extrabold">
         Mana kalimat yang benar?

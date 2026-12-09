@@ -98,12 +98,20 @@ const ReviewPage = React.memo(() => {
   const tally = usePlanStore((s) => s.plan.tally);
   const T0 = today();
   const t = tallyOf(tally, T0);
-  // Rencana links here with ?kuis=1 (Friday's "Kata" step): the quiz is
-  // shown even after reviewing. useSearchParams, not window.location: on an
-  // in-app move the address bar changes only after this page has drawn.
+  // Rencana links here with ?kuis=1 (Friday's "Kata" step): the quiz comes
+  // first, the due cards after it (it is that step's task, not Ulang's).
+  // Kept on screen once finished, for its result. useSearchParams, not
+  // window.location: on an in-app move the address bar changes only after
+  // this page has drawn.
   const quizAsked = useSearchParams().get("kuis") === "1";
-  const [quizShown] = useState(() => quizAsked || (!t.rev && !t.q1));
-  const quizOffered = quizShown || (!t.rev && !t.q1);
+  const [quizFirst] = useState(() => quizAsked && !t.q1);
+  const [quizFirstDone, setQuizFirstDone] = useState(false);
+  const cardsWait = quizFirst && !quizFirstDone;
+  const quizNow = !t.rev && !t.q1;
+  // Kept once it is actually on screen (finishing it counts q1), not from
+  // the page opening: cards reviewed first mean there is nothing to replace.
+  const [quizShown, setQuizShown] = useState(false);
+  const quizOffered = !quizFirst && (quizShown || quizNow);
 
   // The first due card that still exists: a deleted Kataku/personal card
   // must not block the ones behind it.
@@ -115,7 +123,9 @@ const ReviewPage = React.memo(() => {
   // when one kind runs out, the other continues.
   const nextMistake = dueMistakes[0] ?? null;
   const mistake =
-    nextMistake && (!rvKey || doneToday % 2 === 1) ? nextMistake : null;
+    !cardsWait && nextMistake && (!rvKey || doneToday % 2 === 1)
+      ? nextMistake
+      : null;
   const cardId = mistake ? `m:${mistake.id}` : `w:${rvKey}`;
   const hasAi = useAccessStore((s) => !!s.session?.menus.includes("ai"));
   const [revealed, setRevealed] = useState(false);
@@ -138,10 +148,12 @@ const ReviewPage = React.memo(() => {
     setNoteOpen(false);
   }
 
-  const item = rvKey && !mistake ? resolveItemKey(allLevels, rvKey) : null;
-
+  const item =
+    !cardsWait && rvKey && !mistake ? resolveItemKey(allLevels, rvKey) : null;
   // Rencana: the day's due cards are all answered (once per day).
   const queueEmpty = !rvKey && !nextMistake;
+  if (quizNow && queueEmpty && !quizShown) setQuizShown(true);
+
   useEffect(() => {
     if (!queueEmpty || doneToday === 0) return;
     const T = today();
@@ -380,6 +392,15 @@ const ReviewPage = React.memo(() => {
         )}
       </div>
 
+      {/* From Friday's "Kata" step: the quiz first, the due cards below it
+          once it's done. */}
+      {quizFirst && (
+        <ReviewQuiz
+          replaces={queueEmpty}
+          onDone={() => setQuizFirstDone(true)}
+        />
+      )}
+
       {item && (
         <Card
           pad="lg"
@@ -615,11 +636,10 @@ const ReviewPage = React.memo(() => {
         </span>
       )}
 
-      {/* Nothing due and nothing reviewed today (or asked for from
-          Rencana): the 5-question quiz. */}
-      {!item && !mistake && quizOffered && <ReviewQuiz />}
+      {/* Nothing due and nothing reviewed today: the 5-question quiz. */}
+      {queueEmpty && quizOffered && <ReviewQuiz />}
 
-      {!item && !mistake && (
+      {queueEmpty && (
         <Card
           tone="dashed"
           // Phones: a green box after a session (phone mock), its button in
@@ -658,7 +678,11 @@ const ReviewPage = React.memo(() => {
             </span>
           )}
           {/* Below the quiz it stays in the box: one bar at a time. */}
-          {quizOffered ? toVocab : <ActionBar>{toVocab}</ActionBar>}
+          {quizOffered || quizFirst ? (
+            toVocab
+          ) : (
+            <ActionBar>{toVocab}</ActionBar>
+          )}
         </Card>
       )}
 

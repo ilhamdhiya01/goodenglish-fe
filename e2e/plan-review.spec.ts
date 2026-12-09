@@ -22,6 +22,8 @@ test.describe("ulang: pintasan keyboard", () => {
       await page.locator("body").press("3");
     }
     await expect(page.getByText("Selesai untuk hari ini")).toBeVisible();
+    // Cards were reviewed today: nothing for the quiz to replace.
+    await expect(page.getByText(/Kuis pengganti ulang/)).toHaveCount(0);
     await expect
       .poll(() => {
         const srs = (api.lastPut("srs") ?? {}) as Record<
@@ -31,6 +33,41 @@ test.describe("ulang: pintasan keyboard", () => {
         return DUE_KEYS.every((k) => srs[k]?.st === 2);
       })
       .toBe(true);
+  });
+
+  // Friday's "Kata" step links here with ?kuis=1: its quiz first, the due
+  // cards after it, and the quiz alone doesn't tick Ulang.
+  test("dari langkah Kata: kuis dulu, kartu jatuh tempo menyusul", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/review?kuis=1");
+    await expect(page.getByText(/^Kuis Buku kesalahanku/)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Buka jawaban" }),
+    ).toHaveCount(0);
+    await expect(page.getByText("Selesai untuk hari ini")).toHaveCount(0);
+    for (let i = 0; i < 5; i++) {
+      await page
+        .getByText("Mana kalimat yang benar?")
+        .locator("..")
+        .getByRole("button")
+        .first()
+        .click();
+      await page
+        .getByRole("button", { name: /^(Soal berikutnya|Selesai)/ })
+        .click();
+    }
+    await expect(page.getByText(/Kartu Ulang hari ini menyusul/)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Buka jawaban" }),
+    ).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          api.laporan.find((l) => l.jenis === "kuis_kesalahan_selesai")?.data,
+      )
+      .toEqual({ pengganti: false });
   });
 
   test("1 = Lupa mengembalikan ke tahap 1", async ({ page, api }) => {

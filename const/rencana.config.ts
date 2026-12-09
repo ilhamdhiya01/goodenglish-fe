@@ -78,7 +78,9 @@ export type Saring =
   /** langkah_dilewati untuk langkah ini. */
   | "langkah_ini"
   /** Kalimat dicek dari panel Pakai di Rencana (bukan obrolan Tanya AI). */
-  | "dari_rencana";
+  | "dari_rencana"
+  /** Kuis kesalahan yang menggantikan Ulang (tidak ada kartu jatuh tempo). */
+  | "kuis_pengganti";
 
 /** Keadaan yang membuat sebuah syarat berlaku. */
 export type Bila =
@@ -186,7 +188,11 @@ export const LANGKAH: DefLangkah[] = [
         ambang: 1,
         butuh: { jenis: "kartu_diulang", ambang: 1 },
       },
-      { jenis: "kuis_kesalahan_selesai", ambang: 1 },
+      {
+        jenis: "kuis_kesalahan_selesai",
+        ambang: 1,
+        saring: ["kuis_pengganti"],
+      },
     ],
   },
   {

@@ -133,7 +133,15 @@ describe("Ulang", () => {
     // Emptied without answering anything (a new learner): not done.
     expect(done(ctx(MON, [lap("ulang_habis", MON, {})]), "ulang")).toBe(false);
     expect(
-      done(ctx(MON, [lap("kuis_kesalahan_selesai", MON, {})]), "ulang"),
+      done(
+        ctx(MON, [lap("kuis_kesalahan_selesai", MON, { pengganti: true })]),
+        "ulang",
+      ),
+    ).toBe(true);
+    // Reports from before `pengganti` existed were always replacements.
+    const lama = {} as { pengganti: boolean };
+    expect(
+      done(ctx(MON, [lap("kuis_kesalahan_selesai", MON, lama)]), "ulang"),
     ).toBe(true);
   });
 
@@ -183,11 +191,25 @@ describe("Kata", () => {
 
   it("Friday: the 5-question mistakes quiz", () => {
     expect(done(ctx(FRI, kata(FRI, 6)), "kata")).toBe(false);
-    const q = lap("kuis_kesalahan_selesai", FRI, {}, { skor: 4, total: 5 });
+    const q = lap(
+      "kuis_kesalahan_selesai",
+      FRI,
+      { pengganti: true },
+      { skor: 4, total: 5 },
+    );
     const r = ctx(FRI, [q]);
     expect(done(r, "kata")).toBe(true);
     // The same quiz also covers Ulang when nothing was due.
     expect(done(r, "ulang")).toBe(true);
+    // Done first while cards were due: Kata only, Ulang waits for the cards.
+    const dulu = lap(
+      "kuis_kesalahan_selesai",
+      FRI,
+      { pengganti: false },
+      { skor: 4, total: 5 },
+    );
+    expect(done(ctx(FRI, [dulu]), "kata")).toBe(true);
+    expect(done(ctx(FRI, [dulu]), "ulang")).toBe(false);
   });
 });
 

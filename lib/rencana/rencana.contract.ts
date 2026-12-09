@@ -25,7 +25,8 @@ export interface DataJenis {
   /** Antrean Ulang hari ini habis setelah menjawab. */
   ulang_habis: Record<string, never>;
   /** Kuis 5 soal Buku kesalahanku / Kesalahan umum selesai. skor/total. */
-  kuis_kesalahan_selesai: Record<string, never>;
+  /** `pengganti`: no card was due, so the quiz stands in for Ulang. */
+  kuis_kesalahan_selesai: { pengganti: boolean };
   /** Kata ditandai hafal. `sisa`: kata minggu itu yang belum bertanda. */
   kata_ditandai: { kunci: string; sisa: number | null };
   /** Tanda hafal dibatalkan. */
