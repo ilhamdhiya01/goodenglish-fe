@@ -34,7 +34,8 @@ kenapa kartu ini ...`. Claude membaca peta itu dulu dan bekerja di dalam
 
 ## Format peta
 
-- Bagian `## Lingkup`: hanya baris `- \`path\``(folder diakhiri`/`). Path BE ditulis
-`../goodenglish-be/...`. Skrip cek dan `/audit` membaca baris ini.
+- Bagian `## Lingkup`: hanya baris berbentuk ``- `path` `` (folder diakhiri
+  `/`). Path BE ditulis `../goodenglish-be/...`. Skrip cek dan `/audit` hanya
+  membaca baris ini.
 - File yang dipakai banyak bagian ada di peta [kerangka](kerangka.md). Di peta
-  lain cukup disebut sebagai "Bersama: ..." (bukan baris `- \``).
+  lain cukup disebut sebagai "Bersama: ..." (bukan baris path).

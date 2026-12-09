@@ -203,7 +203,8 @@ export const alignWords = (expected: Token[], typed: Token[]): WordMark[] => {
 
 /** A typed word card, letter by letter: the learner's text in runs, `bad`
  * where a letter differs from the answer or is extra, and "_" where a letter
- * of the answer is missing (case ignored; missing dots or spaces aren't). */
+ * of the answer is missing (case ignored; missing or extra dots and spaces
+ * aren't). */
 export const markLetters = (
   expected: string,
   typed: string,
@@ -222,7 +223,12 @@ export const markLetters = (
       if (/[a-z0-9]/.test(m.expected)) add("_", true);
       continue;
     }
-    add(chars[j++], m.kind !== "correct");
+    const c = chars[j++];
+    // An extra space or mark ("day ?") isn't graded, so it isn't marked.
+    add(
+      c,
+      m.kind !== "correct" && !(m.kind === "extra" && /[^a-z0-9]/i.test(c)),
+    );
   }
   return out;
 };

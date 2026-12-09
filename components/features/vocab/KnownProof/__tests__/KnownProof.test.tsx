@@ -142,7 +142,7 @@ describe("judgeTyped", () => {
   it("still checks the words around the …", () => {
     expect(judgeTyped("What does … mean?", "what do it mean")).toBe("bad");
     expect(judgeTyped("What does … mean?", "it mean")).toBe("bad");
-    expect(judgeTyped("What does … mean?", "what does it mean please")).toBe(
+    expect(judgeTyped("What does … mean?", "what does it mean now")).toBe(
       "bad",
     );
     expect(judgeTyped("My name is …", "I am Budi")).toBe("bad");

@@ -80,6 +80,17 @@ const spaced = (s: string) =>
     .trim();
 const joined = (s: string) => spaced(s).replace(/[ -]/g, "");
 
+/** In a longer answer, one word joined or split into another ("every day"
+ * typed "everyday", "maybe" typed "may be"). */
+const joinsAnotherWord = (en: string, typed: string) => {
+  const a = spaced(en).split(" ");
+  const b = spaced(typed).split(" ");
+  return (
+    b.some((w) => SPACING_MATTERS.has(w) && !a.includes(w)) ||
+    a.some((w) => SPACING_MATTERS.has(w) && !b.includes(w))
+  );
+};
+
 /** The same letters, only spaces or hyphens differ: "work space" for
  * workspace. */
 export const spacedOtherwise = (en: string, typed: string) =>
@@ -168,7 +179,9 @@ const judgeOne = (enRaw: string, typedRaw: string): TypedResult => {
   }
   // Before checkDictation, which already reads a hyphen as a space.
   if (spacedOtherwise(en, typed))
-    return SPACING_MATTERS.has(joined(en)) ? "bad" : "ok";
+    return SPACING_MATTERS.has(joined(en)) || joinsAnotherWord(en, typed)
+      ? "bad"
+      : "ok";
   const { marks } = checkDictation(en, withApostrophes(en, typed));
   if (marks.length && marks.every((m) => m.kind === "correct")) return "ok";
   const want = flat(en);
@@ -189,15 +202,25 @@ const judgeOne = (enRaw: string, typedRaw: string): TypedResult => {
  */
 export const judgeTyped = (
   en: string,
-  typed: string,
+  typedRaw: string,
   meaning = "",
 ): TypedResult => {
+  const typed = withoutPlease(en, typedRaw);
   const formal = formalWord(en, meaning);
   if (!formal) return bestOf(anyForm(en, meaning), typed);
   const r = bestOf([en, ...answerForms(formal)], typed);
   if (r !== "bad") return r;
   return bestOf(anyForm(en, meaning), typed) === "ok" ? "near" : "bad";
 };
+
+// A polite "please" before or after a request changes nothing ("Could you
+// speak more slowly, please?"); kept when the card itself has one.
+const withoutPlease = (en: string, typed: string) =>
+  /\bplease\b/i.test(en)
+    ? typed
+    : typed
+        .replace(/^\s*please\b[\s,]*/i, "")
+        .replace(/[\s,]*\bplease\s*([?.!]*)\s*$/i, "$1");
 
 /** Other answers just as right as the card's word ("sick|sakit" → ill). */
 const alternativesOf = (en: string, meaning: string) =>

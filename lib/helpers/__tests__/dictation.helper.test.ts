@@ -173,3 +173,15 @@ describe("markLetters", () => {
     expect(bad("Monday", "monday")).toBe("");
   });
 });
+
+describe("markLetters: spaces and punctuation", () => {
+  it("doesn't mark a space before ? as a mistake", () => {
+    expect(
+      markLetters("What do you do every day?", "What do you do ever day ?"),
+    ).toEqual([
+      { t: "What do you do ever", bad: false },
+      { t: "_", bad: true },
+      { t: " day ?", bad: false },
+    ]);
+  });
+});
