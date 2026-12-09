@@ -9,6 +9,8 @@ import {
   PlayToggle,
   RoundPlayButtons,
 } from "@/components/features/listening/PlayButtons/PlayButtons";
+import { Order, orderText } from "@/components/features/tests/QuestionView";
+import AnswerOption from "@/components/shared/patterns/answer-option";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -20,8 +22,10 @@ import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
 import { categoryOf } from "@/const/mistake-categories.constant";
 import { VOCAB_SCEN } from "@/lib/content";
+import { shuffle } from "@/lib/helpers/bank-practice.helper";
 import { checkDictation, type WordMark } from "@/lib/helpers/dictation.helper";
 import { dictationMeaning } from "@/lib/helpers/listening.helper";
+import { normSentence } from "@/lib/helpers/mistakes.helper";
 import { practiceOf } from "@/lib/helpers/practice-ref.helper";
 import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
 import type { SrsAnswer } from "@/lib/helpers/srs.helper";
@@ -69,6 +73,19 @@ const RESULT_TEXT: Record<Result, string> = {
   ok: "Tepat",
   near: "Hampir",
   bad: "Belum tepat",
+};
+
+const ASK = {
+  mc: "Pilih jawaban yang benar.",
+  order: "Susun kalimat bahasa Inggrisnya.",
+  fill: "Ketik isian yang tepat.",
+  type: "Ketik bahasa Inggrisnya.",
+};
+const DID = {
+  mc: "memilih",
+  order: "menyusun",
+  fill: "menulis",
+  type: "menulis",
 };
 
 const word = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -170,7 +187,9 @@ interface Props {
 // misheard, so its card is "dengar & tulis ulang": the sentence is played,
 // not shown. Both are graded from the answer against the stored correct
 // sentence (the card trains that very point): right → Ingat, almost →
-// Ragu, otherwise Lupa.
+// Ragu, otherwise Lupa. A card that remembers its question (`m.form`) asks
+// it as it was first asked: choices, word tiles or the fill-in gap; a
+// choice or an order is right or wrong, nothing in between.
 const MistakeReviewCard = ({
   m,
   revealed,
@@ -225,6 +244,16 @@ const MistakeReviewCard = ({
   // "Berhenti" pressed: the tail is still being recorded.
   const stopping = stopAsked && recording;
   const listen = m.source === "Dikte" || m.category === "menyimak";
+  const form = listen ? undefined : m.form;
+  const fill = form?.kind === "type" && form.pre !== undefined ? form : null;
+  const kind = form ? (fill ? "fill" : form.kind) : null;
+  // Choices in a new order each time, so the place isn't what is learned.
+  const [options] = useState(() =>
+    form?.kind === "mc" ? shuffle(Math.random, form.options) : [],
+  );
+  const [tiles] = useState(() =>
+    form?.kind === "order" ? form.tiles.map((t, i) => ({ t, i })) : [],
+  );
   const [plays, setPlays] = useState(0);
   const playing = useSpeaking(m.correct);
   const play = (slow: boolean) => {
@@ -248,13 +277,35 @@ const MistakeReviewCard = ({
 
   const marks = listen ? checkDictation(m.correct, typed).marks : [];
   const slips = marks.filter((x) => x.kind !== "correct").length;
+  // What the answer says as a sentence (tiles → words, gap → whole line).
+  const given =
+    kind === "order"
+      ? orderText(tiles, typed)
+      : fill
+        ? `${fill.pre}${typed.trim()}${fill.post}`.replace(/\s+/g, " ").trim()
+        : typed;
+  const keys = [
+    answerOf(m),
+    ...(form && form.kind !== "mc" ? (form.accept ?? []) : []),
+  ];
+  const results = keys.map((k) => judgeSentence(k, given));
   const result: Result = listen
     ? slips === 0
       ? "ok"
       : checkDictation(m.correct, typed).score >= NEAR_SCORE
         ? "near"
         : "bad"
-    : judgeSentence(typed.includes("=") ? m.correct : answerOf(m), typed);
+    : kind === "mc" || kind === "order"
+      ? keys.some((k) => normSentence(k) === normSentence(given))
+        ? "ok"
+        : "bad"
+      : form
+        ? results.includes("ok")
+          ? "ok"
+          : results.includes("near")
+            ? "near"
+            : "bad"
+        : judgeSentence(typed.includes("=") ? m.correct : answerOf(m), typed);
   const how = HOW[result];
   // A listening card shows it after answering only (before, listening would
   // become translating). An Ujian card's meaning is the task: from the start.
@@ -273,7 +324,8 @@ const MistakeReviewCard = ({
         mistake: [
           `Sumber: ${m.source}${listen ? " (dikte: pelajar menulis kalimat yang ia dengar)" : ""}`,
           `${listen ? "Dulu pelajar menulis" : "Kalimat salah"}: ${shown}`,
-          `Jawaban pelajar barusan: ${typed.trim()} (dinilai: ${RESULT_TEXT[result]})`,
+          form && `Soal: ${form.prompt}`,
+          `Jawaban pelajar barusan: ${given.trim()} (dinilai: ${RESULT_TEXT[result]})`,
           `Yang benar: ${m.correct}`,
           meaning && `Arti: ${meaning}`,
           m.explanation_id && `Penjelasan dari aplikasi: ${m.explanation_id}`,
@@ -285,7 +337,8 @@ const MistakeReviewCard = ({
       },
       {},
     );
-  const grade = () => onGrade(how, sentence ? typed.trim() : undefined);
+  const grade = () =>
+    onGrade(how, sentence && !form ? typed.trim() : undefined);
   const settle = useGradeOnLeave(revealed ? m.id : null, grade);
 
   const ruleLink = !!topic && (
@@ -311,7 +364,13 @@ const MistakeReviewCard = ({
       {revealed ? (
         <>
           <span className="text-[15px] font-semibold text-ink-2">
-            {listen ? "Kalimat yang diputar" : <Marked parts={marked} />}
+            {listen ? (
+              "Kalimat yang diputar"
+            ) : form ? (
+              form.prompt
+            ) : (
+              <Marked parts={marked} />
+            )}
           </span>
           <div className="flex items-start gap-3">
             <span className="min-w-0 flex-1 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink">
@@ -345,8 +404,9 @@ const MistakeReviewCard = ({
               "Tepat."
             ) : (
               <>
-                {result === "near" ? "Hampir. " : "Belum tepat. "}Kamu menulis{" "}
-                <s className="decoration-2">{typed.trim()}</s>.
+                {result === "near" ? "Hampir. " : "Belum tepat. "}Kamu{" "}
+                {kind ? DID[kind] : "menulis"}{" "}
+                <s className="decoration-2">{given.trim()}</s>.
               </>
             )}
           </p>
@@ -418,6 +478,24 @@ const MistakeReviewCard = ({
                 />
               </div>
             </div>
+          ) : form && kind ? (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-semibold text-ink-2">
+                {ASK[kind]}
+              </span>
+              <p className="m-0 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink max-md:text-[22px] max-md:leading-8 flat:font-extrabold">
+                {form.prompt}
+              </p>
+              {form.kind !== "order" && !!form.sub && (
+                <span className="text-[15px] text-ink-2">{form.sub}</span>
+              )}
+              {!!topic && (
+                <span className="text-sm font-medium text-ink-2">
+                  Materi: <b className="font-semibold text-ink">{topic}</b> ·{" "}
+                  {ruleLink}
+                </span>
+              )}
+            </div>
           ) : (
             <div className="flex flex-col gap-2">
               <span className="text-[13px] font-semibold text-bad flat:font-extrabold">
@@ -444,111 +522,149 @@ const MistakeReviewCard = ({
             </div>
           )}
 
-          <form
-            className="flex flex-col gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (typed.trim() && !busy && !recording && !arming) onReveal();
-            }}
-          >
-            <label htmlFor={`fix-${m.id}`} className="sr-only">
-              {listen
-                ? "Tulis yang kamu dengar"
-                : "Tulis atau ucapkan versi yang benar"}
-            </label>
-            <div className="flex items-start gap-2">
-              <Input
-                id={`fix-${m.id}`}
-                autoFocus={!listen}
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-                placeholder={
-                  listen ? "Tulis yang kamu dengar" : "Tulis versi yang benar"
-                }
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-              />
-              {rec.supported && !listen && (
-                <IconButton
-                  aria-label={
-                    busy
-                      ? "Menuliskan suaramu…"
-                      : recording
-                        ? "Berhenti merekam"
-                        : "Jawab dengan suara"
-                  }
-                  disabled={busy || arming || stopping}
+          {kind === "mc" ? (
+            <div className="grid gap-2 md:grid-cols-2">
+              {options.map((o, k) => (
+                <AnswerOption
+                  key={o}
+                  letter={"ABCDEFGH"[k]}
                   onClick={() => {
-                    setSttError(null);
-                    if (recording) {
-                      setStopAsked(true);
-                      tailTimer.current = window.setTimeout(stop, TAIL_MS);
-                    } else {
-                      setAsked(true);
-                      void rec.start();
-                    }
+                    setTyped(o);
+                    onReveal();
                   }}
-                  className={classNames(
-                    "h-11 w-11 shrink-0 max-md:size-13! flat:border flat:border-line!",
-                    recording && "border-bad-line! bg-bad-bg! text-bad!",
-                  )}
                 >
-                  {busy || arming ? (
-                    <LuLoaderCircle
-                      aria-hidden
-                      size={20}
-                      className="animate-spin"
-                    />
-                  ) : recording ? (
-                    <LuSquare aria-hidden size={18} />
-                  ) : (
-                    <LuMic aria-hidden size={20} />
-                  )}
-                </IconButton>
-              )}
+                  {o}
+                </AnswerOption>
+              ))}
+            </div>
+          ) : kind === "order" ? (
+            <div className="flex flex-col gap-3">
+              <Order tiles={tiles} value={typed} onChange={setTyped} />
               <ActionBar>
                 <Button
-                  type="submit"
                   variant="green"
-                  disabled={!typed.trim() || busy || recording || arming}
-                  className="shrink-0 max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+                  disabled={!typed}
+                  onClick={onReveal}
+                  className="self-start max-md:min-h-13 max-md:w-full max-md:rounded-lg max-md:text-base max-md:font-extrabold"
                 >
                   Cek
                 </Button>
               </ActionBar>
             </div>
-            {arming && (
-              <span
-                role="status"
-                className="text-[13px] font-medium text-ink-2"
-              >
-                Menyiapkan mikrofon… tunggu tanda merah.
-              </span>
-            )}
-            {recording && (
-              <span
-                role="status"
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-bad"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 animate-pulse rounded-full bg-bad"
+          ) : (
+            <form
+              className="flex flex-col gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (typed.trim() && !busy && !recording && !arming) onReveal();
+              }}
+            >
+              <label htmlFor={`fix-${m.id}`} className="sr-only">
+                {listen
+                  ? "Tulis yang kamu dengar"
+                  : fill
+                    ? "Ketik isiannya"
+                    : "Tulis atau ucapkan versi yang benar"}
+              </label>
+              <div className="flex items-start gap-2">
+                <Input
+                  id={`fix-${m.id}`}
+                  autoFocus={!listen}
+                  value={typed}
+                  onChange={(e) => setTyped(e.target.value)}
+                  placeholder={
+                    listen
+                      ? "Tulis yang kamu dengar"
+                      : fill
+                        ? "Ketik isiannya"
+                        : "Tulis versi yang benar"
+                  }
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                 />
-                {stopping
-                  ? "Menyelesaikan rekaman…"
-                  : `Bicara sekarang · ${seconds} detik. Tekan lagi untuk berhenti.`}
-              </span>
-            )}
-            {micNote && (
-              <span
-                role="status"
-                className="text-[13px] font-semibold text-ink-2"
-              >
-                {micNote}
-              </span>
-            )}
-          </form>
+                {/* A spoken answer is a whole sentence, not a gap. */}
+                {rec.supported && !listen && !fill && (
+                  <IconButton
+                    aria-label={
+                      busy
+                        ? "Menuliskan suaramu…"
+                        : recording
+                          ? "Berhenti merekam"
+                          : "Jawab dengan suara"
+                    }
+                    disabled={busy || arming || stopping}
+                    onClick={() => {
+                      setSttError(null);
+                      if (recording) {
+                        setStopAsked(true);
+                        tailTimer.current = window.setTimeout(stop, TAIL_MS);
+                      } else {
+                        setAsked(true);
+                        void rec.start();
+                      }
+                    }}
+                    className={classNames(
+                      "h-11 w-11 shrink-0 max-md:size-13! flat:border flat:border-line!",
+                      recording && "border-bad-line! bg-bad-bg! text-bad!",
+                    )}
+                  >
+                    {busy || arming ? (
+                      <LuLoaderCircle
+                        aria-hidden
+                        size={20}
+                        className="animate-spin"
+                      />
+                    ) : recording ? (
+                      <LuSquare aria-hidden size={18} />
+                    ) : (
+                      <LuMic aria-hidden size={20} />
+                    )}
+                  </IconButton>
+                )}
+                <ActionBar>
+                  <Button
+                    type="submit"
+                    variant="green"
+                    disabled={!typed.trim() || busy || recording || arming}
+                    className="shrink-0 max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+                  >
+                    Cek
+                  </Button>
+                </ActionBar>
+              </div>
+              {arming && (
+                <span
+                  role="status"
+                  className="text-[13px] font-medium text-ink-2"
+                >
+                  Menyiapkan mikrofon… tunggu tanda merah.
+                </span>
+              )}
+              {recording && (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-bad"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 animate-pulse rounded-full bg-bad"
+                  />
+                  {stopping
+                    ? "Menyelesaikan rekaman…"
+                    : `Bicara sekarang · ${seconds} detik. Tekan lagi untuk berhenti.`}
+                </span>
+              )}
+              {micNote && (
+                <span
+                  role="status"
+                  className="text-[13px] font-semibold text-ink-2"
+                >
+                  {micNote}
+                </span>
+              )}
+            </form>
+          )}
         </>
       )}
 

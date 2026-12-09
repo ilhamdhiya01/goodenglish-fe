@@ -1,4 +1,5 @@
 import type { AskQ, PracticeStage } from "@/lib/types/ask-practice.types";
+import type { MistakeForm } from "@/lib/types/mistake.types";
 
 // Soal latihan dari bank tertulis (bukan generator): kalimat dengan satu bagian kosong,
 // satu kunci, dan tiga pengecoh yang masing-masing punya alasan salah.
@@ -37,7 +38,37 @@ export interface PracticeGen {
   full?: (q: AskQ, given: string, stage: PracticeStage) => string;
   /** Opsional: apa yang ditampilkan per tahap (default: prompt + promptId). */
   view?: (q: AskQ, stage: PracticeStage) => StageView;
+  /** Opsional (bank soal): kalimat di sekitar isian dan kunci lain yang juga benar. */
+  keys?: (
+    q: AskQ,
+  ) =>
+    { pre: string; post: string; alt: string[]; orders: string[] } | undefined;
 }
+
+/** Soal ini apa adanya untuk Buku kesalahanku, supaya diulang dalam bentuk yang sama. */
+export const mistakeForm = (
+  g: PracticeGen | null | undefined,
+  q: AskQ,
+  stage: PracticeStage,
+): MistakeForm => {
+  const v = g?.view ? g.view(q, stage) : { main: q.prompt, sub: q.promptId };
+  const k = g?.keys?.(q);
+  if (stage === "mc")
+    return { kind: "mc", prompt: v.main, sub: v.sub, options: q.opts };
+  if (stage === "order")
+    return {
+      kind: "order",
+      prompt: v.main,
+      tiles: q.shuffled.map((s) => s.t),
+      accept: [...(k?.alt ?? []), ...(k?.orders ?? [])],
+    };
+  return {
+    kind: "type",
+    prompt: v.main,
+    sub: v.sub,
+    ...(k && { pre: k.pre, post: k.post, accept: k.alt }),
+  };
+};
 
 export const mulberry = (a: number) => {
   return () => {
@@ -256,6 +287,17 @@ export const bankGen = (bank: BankItem[]): PracticeGen => {
         (o) => o !== q.ans && sameAnswer(given, o),
       );
       return hit ? q.explain![hit] : "Bentuknya belum sesuai kunci. " + q.why;
+    },
+    keys(q) {
+      const m = meta.get(q.ans);
+      return (
+        m && {
+          pre: m.pre,
+          post: m.post,
+          alt: m.keys.slice(1),
+          orders: m.orders,
+        }
+      );
     },
     view(q, stage) {
       // Susun kata: hanya arti Indonesia (kalimat Inggris disembunyikan).

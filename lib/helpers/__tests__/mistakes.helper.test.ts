@@ -90,6 +90,31 @@ describe("meaning", () => {
   });
 });
 
+describe("form", () => {
+  const order = {
+    kind: "order" as const,
+    prompt: "Dia pergi ke sekolah.",
+    tiles: ["goes", "She", "school.", "to"],
+  };
+  it("survives a reload; a broken one is dropped, the record stays", () => {
+    const d = add(EMPTY_MISTAKES, { form: order });
+    const back = normalizeMistakes(JSON.parse(JSON.stringify(d)), T);
+    expect(back.items[0].form).toEqual(order);
+    const broken = normalizeMistakes(
+      [{ ...d.items[0], form: { kind: "mc", prompt: "x", options: "a" } }],
+      T,
+    );
+    expect(broken.items).toHaveLength(1);
+    expect(broken.items[0]).not.toHaveProperty("form");
+  });
+  it("a quiz on the card (no form) keeps it; the question again replaces it", () => {
+    const d = add(EMPTY_MISTAKES, { form: order });
+    expect(add(d).items[0].form).toEqual(order);
+    const mc = { kind: "mc" as const, prompt: "Pilih", options: ["a", "b"] };
+    expect(add(d, { form: mc }).items[0].form).toEqual(mc);
+  });
+});
+
 describe("addTo", () => {
   it("makes one active record, due tomorrow", () => {
     const { data, result } = addTo(EMPTY_MISTAKES, input(), NOW, T);

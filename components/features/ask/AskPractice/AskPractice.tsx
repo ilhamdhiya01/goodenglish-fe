@@ -24,6 +24,7 @@ import { PRACTICE_CATEGORY } from "@/const/mistake-categories.constant";
 import { topikDariSet } from "@/const/rencana.config";
 import { ASK_GEN } from "@/lib/content";
 import {
+  mistakeForm,
   noCue,
   practiceBegun,
   type PracticeGen,
@@ -283,6 +284,7 @@ const AskPractice = React.memo(
           category: mistakeCategory,
           level: level as LevelId,
           refId: `${rule}:${q.ans}`,
+          form: mistakeForm(G, q, P.stage),
         });
       }
       bumpTally("ask");

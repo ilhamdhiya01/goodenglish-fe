@@ -4,6 +4,7 @@ import { ruleId } from "@/lib/helpers/cheat-rules.helper";
 import { nextSrs, type SrsAnswer } from "@/lib/helpers/srs.helper";
 import type {
   MistakeData,
+  MistakeForm,
   MistakeInput,
   MistakeRecord,
   MistakeSource,
@@ -43,6 +44,47 @@ export const patternKey = (wrong: string, correct: string) =>
 const clean = (s: unknown, max: number) =>
   typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, max) : "";
 
+const strs = (v: unknown, max: number): string[] | null =>
+  Array.isArray(v) && v.every((x) => typeof x === "string")
+    ? v.slice(0, 12).map((x) => clean(x, max))
+    : null;
+
+/** A stored or passed-in question form, or undefined when it is not usable. */
+export const readForm = (raw: unknown): MistakeForm | undefined => {
+  if (!raw || typeof raw !== "object") return undefined;
+  const f = raw as Record<string, unknown>;
+  const prompt = clean(f.prompt, 600);
+  const opt = (k: string, v: unknown, max: number) =>
+    clean(v, max) ? { [k]: clean(v, max) } : {};
+  const accept = strs(f.accept, 600);
+  const acc = accept?.length ? { accept } : {};
+  if (f.kind === "mc") {
+    const options = strs(f.options, 300);
+    return prompt && options && options.length > 1
+      ? { kind: "mc", prompt, ...opt("sub", f.sub, 300), options }
+      : undefined;
+  }
+  if (f.kind === "order") {
+    const tiles = strs(f.tiles, 100);
+    return prompt && tiles && tiles.length > 1
+      ? { kind: "order", prompt, tiles, ...acc }
+      : undefined;
+  }
+  if (f.kind === "type")
+    return prompt
+      ? {
+          kind: "type",
+          prompt,
+          ...opt("sub", f.sub, 300),
+          ...(typeof f.pre === "string" && typeof f.post === "string"
+            ? { pre: f.pre.slice(0, 600), post: f.post.slice(0, 600) }
+            : {}),
+          ...acc,
+        }
+      : undefined;
+  return undefined;
+};
+
 const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
@@ -64,6 +106,7 @@ export const makeMistake = (
   const correct = clean(input.correct, 600);
   if (!wrong || !correct) return null;
   if (normSentence(wrong) === normSentence(correct)) return null;
+  const form = readForm(input.form);
   return {
     id: uid(),
     key: patternKey(wrong, correct),
@@ -78,6 +121,7 @@ export const makeMistake = (
     ...(clean(input.meaning, 300)
       ? { meaning: clean(input.meaning, 300) }
       : {}),
+    ...(form ? { form } : {}),
     createdAt: now,
     lastAt: now,
     count: 1,
@@ -117,6 +161,8 @@ export const addTo = (
     ...(rec.meaning || cur.meaning
       ? { meaning: rec.meaning || cur.meaning }
       : {}),
+    // A quiz on the card itself has no form: the original one stays.
+    ...(rec.form || cur.form ? { form: rec.form ?? cur.form } : {}),
     ...(back ? { status: "active" as const, srs: newSrs(T) } : {}),
   };
   const items = [next, ...data.items.filter((_, k) => k !== at)];
@@ -155,6 +201,7 @@ const readRecord = (raw: unknown, T: number): MistakeRecord | null => {
   const createdAt =
     typeof m.createdAt === "string" ? m.createdAt : new Date(0).toISOString();
   const srs = (m.srs ?? {}) as Record<string, unknown>;
+  const form = readForm(m.form);
   const source =
     typeof m.source === "string"
       ? (SOURCE_OF[m.source] ?? (m.source as MistakeSource))
@@ -172,6 +219,7 @@ const readRecord = (raw: unknown, T: number): MistakeRecord | null => {
     ...(typeof m.refId === "string" ? { refId: m.refId } : {}),
     ...(clean(m.meaning, 300) ? { meaning: clean(m.meaning, 300) } : {}),
     ...(clean(m.lastTry, 600) ? { lastTry: clean(m.lastTry, 600) } : {}),
+    ...(form ? { form } : {}),
     createdAt,
     lastAt: typeof m.lastAt === "string" ? m.lastAt : createdAt,
     count: Math.max(1, num(m.count, 1)),
@@ -201,6 +249,7 @@ const combine = (a: MistakeRecord, b: MistakeRecord): MistakeRecord => {
     createdAt:
       older.createdAt < newer.createdAt ? older.createdAt : newer.createdAt,
     count: Math.max(a.count, b.count),
+    ...(newer.form || older.form ? { form: newer.form ?? older.form } : {}),
   };
 };
 

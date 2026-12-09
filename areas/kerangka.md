@@ -1,0 +1,126 @@
+# Kerangka
+
+Yang dipakai semua bagian: akses token, layout (bar atas, sidebar, tab
+halaman, panel kanan, menu bawah HP), tema, suara (TTS), panduan, instal PWA,
+sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
+
+## Lingkup
+
+- `app/layout.tsx`
+- `app/page.tsx`
+- `app/not-found.tsx`
+- `app/error.tsx`
+- `app/manifest.ts`
+- `app/globals.css`
+- `app/access/`
+- `app/dev/`
+- `app/(main)/layout.tsx`
+- `app/(main)/error.tsx`
+- `components/features/access/`
+- `components/ui/`
+- `components/providers/`
+- `components/shared/layout/`
+- `components/shared/patterns/`
+- `components/shared/rich/`
+- `components/shared/install/`
+- `components/shared/error-screen/`
+- `components/shared/connection-error/`
+- `components/dev/`
+- `components/brand/`
+- `lib/axios.ts`
+- `lib/theme/`
+- `lib/tts/`
+- `lib/sound/`
+- `lib/guide/`
+- `lib/install/`
+- `lib/toast/`
+- `lib/hooks/auth/`
+- `lib/hooks/progress/`
+- `lib/hooks/useInstallOffer.ts`
+- `lib/hooks/useInstallPrompt.ts`
+- `lib/hooks/useMediaQuery.ts`
+- `lib/hooks/useOnline.ts`
+- `lib/hooks/useShellData.ts`
+- `lib/hooks/useSpeaking.ts`
+- `lib/hooks/useUnlockedLevels.ts`
+- `lib/helpers/progress-export.helper.ts`
+- `lib/helpers/progress-hydrate.helper.ts`
+- `lib/helpers/progress-merge.helper.ts`
+- `lib/helpers/progress-sync.helper.ts`
+- `lib/helpers/storage.helper.ts`
+- `lib/helpers/date.helper.ts`
+- `lib/helpers/scroll-lock.helper.ts`
+- `lib/helpers/speech.helper.ts`
+- `stores/useAccessStore.ts`
+- `stores/useShellStore.ts`
+- `stores/usePageTabsStore.ts`
+- `stores/useThemeStore.ts`
+- `stores/useTtsStore.ts`
+- `stores/useGuideStore.ts`
+- `stores/useInstallStore.ts`
+- `stores/useConfirmStore.ts`
+- `stores/useLevelStore.ts`
+- `stores/useProgressStore.ts`
+- `const/access.constant.ts`
+- `const/levels.constant.ts`
+- `const/nav.constant.ts`
+- `const/guide.constant.ts`
+- `const/storage-keys.constant.ts`
+- `const/pilot.constant.ts`
+- `lib/types/api.types.ts`
+- `lib/types/session.types.ts`
+- `lib/types/progress-sync.types.ts`
+- `../goodenglish-be/src/main.ts`
+- `../goodenglish-be/src/app.module.ts`
+- `../goodenglish-be/src/config/`
+- `../goodenglish-be/src/scripts/`
+- `../goodenglish-be/src/common/`
+- `../goodenglish-be/src/modules/auth/`
+- `../goodenglish-be/src/modules/progress/`
+- `../goodenglish-be/src/modules/health/`
+- `e2e/shell.spec.ts`
+- `e2e/access.spec.ts`
+- `e2e/themes.spec.ts`
+- `e2e/brand.spec.ts`
+- `e2e/sync.spec.ts`
+- `e2e/install.spec.ts`
+- `e2e/guide.spec.ts`
+- `e2e/a11y.spec.ts`
+- `e2e/visual.spec.ts`
+- `e2e/screens.spec.ts`
+- `e2e/dev-ui.spec.ts`
+- `e2e/dev-ui-phone.spec.ts`
+- `e2e/global-setup.ts`
+- `e2e/a11y-baseline.json`
+
+File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
+`cheat-rules.ts` ([grammar](grammar.md)), `mistake-categories.ts`
+([kesalahan](kesalahan.md)), `rencana.config.ts` ([rencana](rencana.md)),
+`daily-content.ts` ([menyimak](menyimak.md)).
+
+## Aturan dan keputusan
+
+- Satu komponen untuk semua lebar layar; HP hanya beda gaya (`max-md:`),
+  tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
+- Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
+  melayang (<1100px) dan di ≥1440px, 340px di antaranya.
+- Kolom pencarian di bar atas `minmax(220px, min(560px, 36vw))`.
+- Tema: Terang (datar), Gelap, Retro, Buku tulis.
+- Progres disimpan di server (`ProgressDoc`) dengan versi; konflik
+  digabung (`progress-merge`).
+- BE: migrasi produksi jalan otomatis lewat service `migrate` di compose.
+
+## Tes
+
+- Unit: `components/ui/**/__tests__/`, `components/shared/**/__tests__/`,
+  `lib/theme`, `lib/tts`, `lib/install`, `lib/sound`, `lib/guide`,
+  `stores/__tests__/`, `lib/helpers/__tests__/` (progress-*, storage,
+  scroll-lock, speech-fallback), BE `src/modules/{auth,progress}/*.spec.ts`.
+- E2E: `shell.spec.ts`, `access.spec.ts`, `themes.spec.ts`, `sync.spec.ts`,
+  `a11y.spec.ts`, lalu `e2e:visual` (baseline di-gitignore; cadangkan dulu).
+
+## Fokus audit
+
+- Sesi dan token (kedaluwarsa, dicabut, level terkunci), sinkron progres
+  (data hilang saat dua perangkat), layout di 700/1100/1440px, aksesibilitas
+  (label, fokus, kontras), kebocoran data di localStorage.

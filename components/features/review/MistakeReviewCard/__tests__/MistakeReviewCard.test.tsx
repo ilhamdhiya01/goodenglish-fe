@@ -316,3 +316,57 @@ describe("Tanya AI soal ini", () => {
     expect(button()).toBeNull();
   });
 });
+
+describe("MistakeReviewCard › bentuk asli (form)", () => {
+  it("Pilihan ganda: picks a choice, right → good", () => {
+    const { onGrade } = setup(
+      mistake({
+        form: {
+          kind: "mc",
+          prompt: "Pilih kalimat yang benar.",
+          options: ["She go to school.", "She goes to school."],
+        },
+      }),
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /She goes to school/ }));
+    expect(screen.getByText("Tepat.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Lanjut" }));
+    expect(onGrade).toHaveBeenCalledWith("good", undefined);
+  });
+
+  it("Susun kata: tiles in order; a wrong order is Lupa, not Ragu", () => {
+    const { onGrade } = setup(
+      mistake({
+        form: {
+          kind: "order",
+          prompt: "Dia pergi ke sekolah.",
+          tiles: ["to", "She", "goes", "school."],
+        },
+      }),
+    );
+    for (const w of ["She", "to", "goes", "school."])
+      fireEvent.click(screen.getByRole("button", { name: w }));
+    fireEvent.click(screen.getByRole("button", { name: "Cek" }));
+    expect(screen.getByText(/Kamu menyusun/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Lanjut" }));
+    expect(onGrade).toHaveBeenCalledWith("forgot", undefined);
+  });
+
+  it("Ketik isian: only the gap is typed, judged as the whole sentence", () => {
+    const { onGrade } = setup(
+      mistake({
+        form: {
+          kind: "type",
+          prompt: "She ___ to school.",
+          pre: "She ",
+          post: " to school.",
+        },
+      }),
+    );
+    answer(/Ketik isiannya/, "goes");
+    expect(screen.getByText("Tepat.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Lanjut" }));
+    expect(onGrade).toHaveBeenCalledWith("good", undefined);
+  });
+});

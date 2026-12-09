@@ -134,6 +134,47 @@ test.describe("Ulang", () => {
   });
 });
 
+test.describe("Ulang: bentuk soal asli", () => {
+  test.use({
+    mock: {
+      progress: {
+        ...withDue,
+        mistakes: {
+          ...withDue.mistakes,
+          items: [
+            dueMistake({
+              form: {
+                kind: "order",
+                prompt: "Dia pergi ke sekolah.",
+                tiles: ["to", "She", "school.", "goes"],
+              },
+            }),
+          ],
+        },
+      },
+    },
+  });
+
+  test("salah di Susun kata: diulang sebagai Susun kata", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/review");
+    await expect(
+      page.getByText("Susun kalimat bahasa Inggrisnya."),
+    ).toBeVisible();
+    await expect(page.getByText("Dia pergi ke sekolah.")).toBeVisible();
+    // No typing box: the answer is built from the tiles.
+    await expect(page.getByRole("textbox")).toHaveCount(0);
+    for (const w of ["She", "goes", "to", "school."])
+      await page.getByRole("button", { name: w, exact: true }).click();
+    await page.getByRole("button", { name: "Cek" }).click();
+    await expect(page.getByText("Tepat.", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+    await expect.poll(() => doc(api)?.items[0].srs.reps).toBe(2);
+  });
+});
+
 test.describe("Ulang: Tanya AI soal ini", () => {
   test.use({
     mock: {
@@ -372,6 +413,11 @@ test.describe("Punyaku", () => {
     }
     await expect
       .poll(() => doc(api)?.items[0])
-      .toMatchObject({ source: "Grammar", category: "am-is-are" });
+      .toMatchObject({
+        source: "Grammar",
+        category: "am-is-are",
+        // The question is kept, so Ulang asks it as multiple choice again.
+        form: { kind: "mc" },
+      });
   });
 });

@@ -37,6 +37,21 @@ export interface MistakeSrs {
   reps: number;
 }
 
+/** The question as it was first shown, so Ulang asks it the same way.
+ * Records without one get the typing card. */
+export type MistakeForm =
+  | { kind: "mc"; prompt: string; sub?: string; options: string[] }
+  | { kind: "order"; prompt: string; tiles: string[]; accept?: string[] }
+  | {
+      kind: "type";
+      prompt: string;
+      sub?: string;
+      /** Fill-in: the sentence around the gap (the answer is pre+fill+post). */
+      pre?: string;
+      post?: string;
+      accept?: string[];
+    };
+
 /** What a feature hands to addMistake (field names from the product spec). */
 export interface MistakeInput {
   source: MistakeSource;
@@ -52,6 +67,7 @@ export interface MistakeInput {
   /** Ujian: the Indonesian sentence the question asked for (shown on the
    * card before answering). Own sentences have none. */
   meaning?: string;
+  form?: MistakeForm;
 }
 
 export interface MistakeRecord extends MistakeInput {

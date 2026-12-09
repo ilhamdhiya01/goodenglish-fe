@@ -12,6 +12,7 @@ import FocusHeader from "@/components/ui/focus-header";
 import SectionLabel from "@/components/ui/section-label";
 import { levelName } from "@/const/levels.constant";
 import { PRACTICE_CATEGORY } from "@/const/mistake-categories.constant";
+import { mistakeForm } from "@/lib/helpers/bank-practice.helper";
 import { checkDictation, explainMarks } from "@/lib/helpers/dictation.helper";
 import { nextLevel, unlockedLevels } from "@/lib/helpers/exam.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
@@ -69,6 +70,7 @@ export const examMistakes = (
             correct: `${q.word} = ${q.meaning}`,
             explanation_id: `"${q.word}" artinya ${q.meaning}.`,
             category: "kesalahan",
+            form: { kind: "mc", prompt: q.prompt, options: q.options },
           },
         ];
       case "vocab-rev":
@@ -80,6 +82,10 @@ export const examMistakes = (
             correct: `${q.meaning} = ${q.word}`,
             explanation_id: `Bahasa Inggris "${q.meaning}" adalah ${q.word}.`,
             category: "kesalahan",
+            form:
+              q.kind === "vocab-rev"
+                ? { kind: "mc", prompt: q.prompt, options: q.options }
+                : { kind: "type", prompt: q.prompt },
           },
         ];
       case "grammar": {
@@ -91,6 +97,7 @@ export const examMistakes = (
             correct: q.q.ans,
             // What the question asked for: the Indonesian of the answer.
             meaning: q.q.ansId || q.q.promptId,
+            form: mistakeForm(g, q.q, q.stage),
             explanation_id: g
               ? g.explain(q.q, String(a), q.stage).replace(/^Benar: /, "")
               : q.q.why,
