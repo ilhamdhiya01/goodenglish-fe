@@ -18,7 +18,7 @@ const goals = TUJUAN.map((t) => t.id);
 type Goal = (typeof goals)[number];
 // Levels with goal packs, and the fewest new cards a week must add per goal
 // after dedupe (Pemula's packs are small on purpose).
-const PACKED: Record<string, number> = { beginner: 10, pre: 20 };
+const PACKED: Record<string, number> = { beginner: 10, pre: 20, inter: 20 };
 const levels = Object.keys(PACKED);
 const cases = levels.flatMap((lv) => goals.map((g) => [lv, g] as const));
 
@@ -88,6 +88,19 @@ describe("goal word packs", () => {
       expect(bad).toEqual([]);
     },
   );
+
+  // Weeks that teach one kind of word: the packs teach that kind too.
+  it.each(
+    goals.flatMap((g) => [
+      ["inter", g, "2", "col"],
+      ["inter", g, "3", "pv"],
+    ]),
+  )("%s %s week %s: 70%+ of the pack is %s", (lv, g, w, type) => {
+    const p = VOCAB_GOAL[lv][g][w] as Item[];
+    expect(p.filter((it) => it[0] === type).length).toBeGreaterThanOrEqual(
+      p.length * 0.7,
+    );
+  });
 
   it("Pre packs keep exactly the progress keys they had", () => {
     for (const g of goals)
