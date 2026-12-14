@@ -62,7 +62,11 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   `[type, en, pron, id, ex, syn]`.
 - `notes-v2-<level>.js` + `notes-v2-index.js`: penjelasan kata, DIBUAT
   OTOMATIS per batch. Ubah isinya langsung di file, jaga gaya "satu kata satu
-  penjelasan, kalimat utuh".
+  penjelasan, kalimat utuh". Kartu paket Intermediate/Upper punya penjelasan
+  di `notes-v2-goal.js` (id `g:<kata>`, dimuat lewat `loadNotes()`) +
+  `notes-v2-goal-index.js` (indeks, langsung); kata paket yang sudah punya
+  penjelasan di level lain memakai yang lama. Pemula/Pre paket tanpa
+  penjelasan.
 - `goal/<level>-<tujuan>.js`: paket kata per tujuan belajar
   (`VOCAB_GOAL[level][tujuan][minggu]`), terjemahan contohnya di file yang
   sama. Tidak ikut bundle awal: `loadGoalPacks(tujuan)` memuat paket satu

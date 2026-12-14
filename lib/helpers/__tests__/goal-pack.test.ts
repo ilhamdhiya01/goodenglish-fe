@@ -1,7 +1,14 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { TUJUAN } from "@/const/tujuan.constant";
-import { idOf, loadGoalPacks, VOCAB_GOAL } from "@/lib/content";
+import {
+  hasNote,
+  idOf,
+  loadGoalPacks,
+  loadNotes,
+  noteOf,
+  VOCAB_GOAL,
+} from "@/lib/content";
 import {
   allLevelData,
   dueKeysOf,
@@ -147,5 +154,17 @@ describe("goal word packs", () => {
     const en = x.it[1].replace(/\s*\([^)]*\)/g, "").trim();
     expect(wordsOfWeek(lv, x.w, 60, "luar-negeri").slice(0, 30)).toContain(en);
     expect(wordsOfWeek(lv, x.w)).not.toContain(en);
+  });
+
+  it.each(
+    ["inter", "upper"].flatMap((lv) => goals.map((g) => [lv, g] as const)),
+  )("%s %s: every pack card has a translated note", async (lv, g) => {
+    await loadNotes();
+    for (const { it: card } of added(lv, g)) {
+      expect(hasNote(card[1]), card[1]).toBe(true);
+      const n = noteOf(card[1]);
+      expect(n?.core, card[1]).toBeTruthy();
+      for (const [en] of n?.use ?? []) expect(idOf(en), en).toBeTruthy();
+    }
   });
 });

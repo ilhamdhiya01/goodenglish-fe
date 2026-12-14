@@ -13,6 +13,7 @@ import forms from "./raw/forms.js";
 import idmap from "./raw/id.js";
 import inter from "./raw/inter.js";
 import notes from "./raw/notes.js";
+import notesV2GoalIndex from "./raw/notes-v2-goal-index.js";
 import notesV2Index from "./raw/notes-v2-index.js";
 import pron from "./raw/pron.js";
 import ttt from "./raw/ttt.js";
@@ -71,6 +72,7 @@ const W: Record<string, any> = {};
   idmap,
   notes,
   notesV2Index,
+  notesV2GoalIndex,
   extras2,
   ttt,
   exId,
@@ -196,6 +198,7 @@ export const loadNotes = (): Promise<void> => {
     import("./raw/notes-v2-inter.js"),
     import("./raw/notes-v2-upper.js"),
     import("./raw/notes-v2-extra.js"),
+    import("./raw/notes-v2-goal.js"),
   ])
     .then((mods) => {
       mods.forEach((m) => m.default(W));
