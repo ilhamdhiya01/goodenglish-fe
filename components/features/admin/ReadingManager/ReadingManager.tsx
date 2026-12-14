@@ -20,6 +20,7 @@ import { splitSentences, warningText } from "@/lib/helpers/reading.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { tenseOfWeek, wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import { useAdminReading } from "@/lib/hooks/reading/useReading";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import {
   type GlossaryEntry,
   type ReadingParagraph,
@@ -425,10 +426,17 @@ const ReadingManager = () => {
   const R = useAdminReading(level, week);
   const texts = R.texts ?? [];
   const published = texts.filter((t) => t.status === "published").length;
-  const words = useMemo(() => wordsOfWeek(level, week), [level, week]);
+  // The chosen goal's pack words go to Gemini first.
+  const packs = useGoalPacks(goal || undefined);
+  const words = useMemo(
+    () => wordsOfWeek(level, week, undefined, goal || undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [level, week, goal, packs],
+  );
   const allWords = useMemo(
-    () => wordsOfWeek(level, week, ALL_WORDS),
-    [level, week],
+    () => wordsOfWeek(level, week, ALL_WORDS, goal || undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: as above
+    [level, week, goal, packs],
   );
   const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
 

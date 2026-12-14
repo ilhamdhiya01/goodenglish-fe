@@ -19,6 +19,7 @@ import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { tenseOfWeek, wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import { useAdminListening } from "@/lib/hooks/listening/useListening";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import type {
   ListeningItem,
   ListeningLine,
@@ -255,7 +256,13 @@ const ListeningManager = () => {
   const L = useAdminListening(level, week);
   const items = L.items ?? [];
   const published = items.filter((i) => i.status === "published").length;
-  const words = useMemo(() => wordsOfWeek(level, week), [level, week]);
+  // The chosen goal's pack words go to Gemini first.
+  const packs = useGoalPacks(goal || undefined);
+  const words = useMemo(
+    () => wordsOfWeek(level, week, undefined, goal || undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [level, week, goal, packs],
+  );
   const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
 
   const generate = () =>

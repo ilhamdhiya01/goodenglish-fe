@@ -10,7 +10,6 @@ import extras2 from "./raw/extras2.js";
 import extras3 from "./raw/extras3.js";
 import extras4 from "./raw/extras4.js";
 import forms from "./raw/forms.js";
-import goalPre from "./raw/goal-pre.js";
 import idmap from "./raw/id.js";
 import inter from "./raw/inter.js";
 import notes from "./raw/notes.js";
@@ -78,7 +77,6 @@ const W: Record<string, any> = {};
   // Last: appends to VOCAB_L / VOCAB_X / VERB_FORMS / VOCAB_ID set up above.
   extras3,
   extras4,
-  goalPre,
 ].forEach((f) => f(W));
 
 // Meanings shared by several English words get their context (see
@@ -94,14 +92,17 @@ const withContext = (x: any): void => {
   }
   x.forEach(withContext);
 };
-[W.VOCAB, W.VOCAB_X, W.VOCAB_L, W.VOCAB_GOAL].forEach(withContext);
+[W.VOCAB, W.VOCAB_X, W.VOCAB_L].forEach(withContext);
 
 export const VOCAB: Record<string, any> = W.VOCAB || {};
 export const VOCAB_X: Record<string, any[]> = W.VOCAB_X || {};
 export const VOCAB_L: Record<string, any> = W.VOCAB_L || {};
-// Pre-intermediate word packs per learning goal: tujuan → week → items.
-export const VOCAB_GOAL: Record<string, Record<string, any[]>> = W.VOCAB_GOAL ||
-{};
+// Word packs per learning goal: level → tujuan → week → items. Empty until
+// loadGoalPacks(tujuan) has fetched that goal's files (raw/goal/).
+export const VOCAB_GOAL: Record<
+  string,
+  Record<string, Record<string, any[]>>
+> = (W.VOCAB_GOAL = {});
 // Each scenario also gets its static "Main peran" data (lib/content/roleplay).
 export const VOCAB_SCEN: any[] = (W.VOCAB_SCEN || []).map((s: any) => ({
   ...s,
@@ -206,6 +207,43 @@ export const loadNotes = (): Promise<void> => {
       throw e;
     });
   return notesLoading;
+};
+
+// One file per level × goal, fetched on demand: a learner downloads only
+// their own goal's packs (all levels: the level picker and search read them).
+const GOAL_PACKS: Record<
+  string,
+  (() => Promise<{ default: (w: any) => void }>)[]
+> = {
+  harian: [() => import("./raw/goal/pre-harian.js")],
+  kerja: [() => import("./raw/goal/pre-kerja.js")],
+  "luar-negeri": [() => import("./raw/goal/pre-luar-negeri.js")],
+};
+const goalLoading: Record<string, Promise<void>> = {};
+let goalVersion = 0;
+const goalListeners = new Set<() => void>();
+/** Bumps each time a goal's packs arrive (memo key for level data). */
+export const goalPacksVersion = (): number => goalVersion;
+export const onGoalPacksLoaded = (fn: () => void): (() => void) => {
+  goalListeners.add(fn);
+  return () => goalListeners.delete(fn);
+};
+/** Fetch one goal's packs (once; after a failure, e.g. offline, it may be tried again). */
+export const loadGoalPacks = (tujuan: string): Promise<void> => {
+  goalLoading[tujuan] ||= Promise.all(
+    (GOAL_PACKS[tujuan] ?? []).map((f) => f()),
+  )
+    .then((mods) => {
+      mods.forEach((m) => m.default(W));
+      Object.values(VOCAB_GOAL).forEach((lv) => withContext(lv[tujuan]));
+      goalVersion++;
+      goalListeners.forEach((fn) => fn());
+    })
+    .catch((e) => {
+      delete goalLoading[tujuan];
+      throw e;
+    });
+  return goalLoading[tujuan];
 };
 
 export interface ScenKey {

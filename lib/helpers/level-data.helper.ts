@@ -113,8 +113,26 @@ const withCompare = (V: Record<string, Week>): Record<string, Week> => {
   return out;
 };
 
-// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X +
-// paket kata tujuan belajar (dedupe per kata), level lain dari VOCAB_L.
+// Paket kata tujuan belajar ditaruh setelah kata inti tiap minggu, jadi kata
+// inti menang saat dedupe. Kosong sampai loadGoalPacks(tujuan) selesai.
+const withPack = (
+  V: Record<string, Week>,
+  id: string,
+  tujuan?: Tujuan,
+): Record<string, Week> => {
+  const P = tujuan && VOCAB_GOAL[id]?.[tujuan];
+  if (!P) return V;
+  const out: Record<string, Week> = {};
+  Object.keys(V).forEach((w) => {
+    out[w] = P[w]
+      ? { ...V[w], items: V[w].items.concat(P[w] as Item[]) }
+      : V[w];
+  });
+  return out;
+};
+
+// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X,
+// level lain dari VOCAB_L; lalu paket kata tujuan belajar (dedupe per kata).
 // Tanpa `tujuan` (admin, tes penempatan): tanpa paket tujuan.
 export const levelData = (
   id: string,
@@ -131,15 +149,17 @@ export const levelData = (
           ...VOCAB[w],
           items: (VOCAB[w].items as Item[]).concat(
             (VOCAB_X[w] || []) as Item[],
-            ((tujuan && VOCAB_GOAL[tujuan]?.[w]) || []) as Item[],
           ),
         };
       });
-    out = { plan: PRE_PLAN, V: dedupe(V) };
+    out = { plan: PRE_PLAN, V: dedupe(withPack(V, id, tujuan)) };
   } else {
     const L = VOCAB_L[id];
     out = L
-      ? { plan: L.plan || [], V: dedupe({ ...(L.weeks || {}) }) }
+      ? {
+          plan: L.plan || [],
+          V: dedupe(withPack({ ...(L.weeks || {}) }, id, tujuan)),
+        }
       : { plan: [], V: {} };
   }
   out = { ...out, V: withCompare(out.V) };

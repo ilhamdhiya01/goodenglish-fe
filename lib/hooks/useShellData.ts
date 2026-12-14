@@ -5,6 +5,7 @@ import { allLevelData, dueKeysOf } from "@/lib/helpers/derived.helper";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { dueMistakesOf } from "@/lib/helpers/mistakes.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
@@ -23,14 +24,18 @@ export const useShellData = () => {
   const doneTodayRaw = useProgressStore((s) => s.doneToday);
   const doneDay = useProgressStore((s) => s.doneDay);
   const tujuan = useTujuan();
+  // Re-read once the goal's word packs have arrived (after a goal change).
+  const packs = useGoalPacks(tujuan);
 
   const data = useMemo(
     () => levelData(level, custom, tujuan),
-    [level, custom, tujuan],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [level, custom, tujuan, packs],
   );
   const allLevels = useMemo(
     () => allLevelData(custom, tujuan),
-    [custom, tujuan],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: as above
+    [custom, tujuan, packs],
   );
   const all = useMemo(() => flatten(data.V), [data]);
   // Re-read when the learning day changes while the app stays open.

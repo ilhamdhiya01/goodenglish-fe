@@ -10,6 +10,7 @@ import Sheet from "@/components/ui/sheet";
 import { levelName, LEVELS } from "@/const/levels.constant";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import { useUnlockedLevels } from "@/lib/hooks/useUnlockedLevels";
 import type { LevelId } from "@/lib/types/session.types";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -33,6 +34,7 @@ const useLevelStats = () => {
   const custom = useProgressStore((s) => s.custom);
   const allowed = useAccessStore((s) => s.session?.levels);
   const tujuan = useTujuan();
+  const packs = useGoalPacks(tujuan);
   return useMemo<LevelStat[]>(
     () =>
       LEVELS.filter(([id]) => allowed?.includes(id as never)).map(
@@ -44,7 +46,8 @@ const useLevelStats = () => {
           return { id, name, desc, tot: all.length, kn };
         },
       ),
-    [known, custom, allowed, tujuan],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [known, custom, allowed, tujuan, packs],
   );
 };
 

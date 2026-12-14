@@ -14,7 +14,8 @@ import ConnectionError from "@/components/shared/connection-error";
 import IosInstallSheet from "@/components/shared/install";
 import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
-import { loadNotes } from "@/lib/content";
+import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
+import { loadGoalPacks, loadNotes } from "@/lib/content";
 import { unlockedLevels } from "@/lib/helpers/exam.helper";
 import { startProgress } from "@/lib/helpers/progress-hydrate.helper";
 import {
@@ -107,6 +108,9 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const phone = useMediaQuery("(width < 43.75rem)");
 
   const [ready, setReady] = useState(false);
+  // The goal's word packs (a separate download) arrive before the app shows,
+  // so word counts and Ulang don't jump; offline, the core words only.
+  const [packs, setPacks] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const legacy = useMemo<ProgressMap | null>(() => {
     if (!progress || hasLearnerProgress(progress)) return null;
@@ -179,6 +183,13 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     if (!session || !progress || ready || legacy) return;
     start(progress);
   }, [session, progress, ready, legacy, start]);
+
+  useEffect(() => {
+    if (!ready) return;
+    void loadGoalPacks(usePlanStore.getState().plan.tujuan ?? TUJUAN_BAWAAN)
+      .catch(() => {})
+      .finally(() => setPacks(true));
+  }, [ready]);
 
   // ≥700px Tanya AI lives in the right panel: whatever opens it (a word
   // card's "Tanya AI") shows its tab.
@@ -306,7 +317,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const hasPanel = hasPlan || hasAi;
   const column = hasPanel && wide && rightOpen;
 
-  if (!ready || !menuAllowed) {
+  if (!ready || !packs || !menuAllowed) {
     return (
       <div className="flex min-h-screen items-center justify-center text-[13px] font-semibold text-ink-2">
         Memuat…
