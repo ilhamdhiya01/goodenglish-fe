@@ -28,7 +28,8 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 - Tujuan belajar: kolom `goal` (NULL = semua tujuan). Konten harian dibuat
   per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten
   khusus tujuan menggantikan konten NULL di tempat yang sama (`preferGoal` di
-  BE `src/common/tujuan.ts`).
+  BE `src/common/tujuan.ts`): harian per hari + tipe, mingguan per minggu +
+  tipe (dialog/monolog).
 
 ## Tes
 

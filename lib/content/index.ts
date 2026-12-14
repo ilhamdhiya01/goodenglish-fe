@@ -215,9 +215,18 @@ const GOAL_PACKS: Record<
   string,
   (() => Promise<{ default: (w: any) => void }>)[]
 > = {
-  harian: [() => import("./raw/goal/pre-harian.js")],
-  kerja: [() => import("./raw/goal/pre-kerja.js")],
-  "luar-negeri": [() => import("./raw/goal/pre-luar-negeri.js")],
+  harian: [
+    () => import("./raw/goal/beginner-harian.js"),
+    () => import("./raw/goal/pre-harian.js"),
+  ],
+  kerja: [
+    () => import("./raw/goal/beginner-kerja.js"),
+    () => import("./raw/goal/pre-kerja.js"),
+  ],
+  "luar-negeri": [
+    () => import("./raw/goal/beginner-luar-negeri.js"),
+    () => import("./raw/goal/pre-luar-negeri.js"),
+  ],
 };
 const goalLoading: Record<string, Promise<void>> = {};
 let goalVersion = 0;

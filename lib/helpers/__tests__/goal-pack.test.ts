@@ -18,7 +18,7 @@ const goals = TUJUAN.map((t) => t.id);
 type Goal = (typeof goals)[number];
 // Levels with goal packs, and the fewest new cards a week must add per goal
 // after dedupe (Pemula's packs are small on purpose).
-const PACKED: Record<string, number> = { pre: 20 };
+const PACKED: Record<string, number> = { beginner: 10, pre: 20 };
 const levels = Object.keys(PACKED);
 const cases = levels.flatMap((lv) => goals.map((g) => [lv, g] as const));
 
