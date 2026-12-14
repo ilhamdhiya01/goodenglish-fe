@@ -71,7 +71,9 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   Pemula: 12 kartu per minggu per tujuan (kata dasar). Pre-intermediate:
   ±25 kartu per minggu per tujuan. Intermediate: 25 kartu per minggu per
   tujuan; minggu jenis kata (2 collocation, 3 phrasal verb) berisi jenis
-  yang sama dalam situasi tujuannya.
+  yang sama dalam situasi tujuannya. Upper-intermediate: 25 kartu per minggu
+  per tujuan, pola yang sama (minggu 1 idiom, minggu 2 kata mirip tapi beda
+  sebagai kartu tunggal, bukan "X vs Y").
 - `ex-id.js`: terjemahan Indonesia tiap contoh kalimat (kunci = kalimat
   Inggris tanpa keterangan dalam kurung).
 - `meaning-context.ts`: arti per konteks; `alternatives.ts`: cara lain
