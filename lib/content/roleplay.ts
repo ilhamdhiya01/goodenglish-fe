@@ -63,6 +63,43 @@ export const SCENARIO_ROLEPLAY: Record<string, ScenarioRoleplay> = {
       },
     ],
   },
+  firstday: {
+    roleAi:
+      "Sara, a friendly developer welcoming a new colleague on their first day",
+    roleUser: "a new developer on your first day at the office",
+    mission:
+      "Introduce yourself to Sara, ask where your desk and the kitchen are, and ask to join her for lunch.",
+    missionId:
+      "Perkenalkan dirimu ke Sara, tanya letak mejamu dan dapur, lalu minta ikut makan siang bersamanya.",
+    steps: [
+      { en: "Introduce yourself to Sara", id: "Perkenalkan dirimu ke Sara" },
+      { en: "Ask where your desk is", id: "Tanya letak mejamu" },
+      { en: "Ask where the kitchen is", id: "Tanya letak dapur" },
+      { en: "Ask to join her for lunch", id: "Minta ikut makan siang" },
+    ],
+  },
+  sickday: {
+    roleAi: "Mark, your manager, answering your phone call in the morning",
+    roleUser: "an employee who is sick and calls the manager",
+    mission:
+      "Tell Mark you are sick and can't come to the office today, say what you will do, and suggest who can take your meeting.",
+    missionId:
+      "Beri tahu Mark kamu sakit dan tidak bisa ke kantor hari ini, sebutkan yang akan kamu lakukan, lalu usulkan siapa yang bisa menggantikanmu di rapat.",
+    steps: [
+      {
+        en: "Say who you are and that you are sick",
+        id: "Sebut namamu dan bilang kamu sakit",
+      },
+      {
+        en: "Say you can't come to the office today",
+        id: "Bilang tidak bisa ke kantor hari ini",
+      },
+      {
+        en: "Suggest who can take your meeting",
+        id: "Usulkan siapa yang menggantikanmu di rapat",
+      },
+    ],
+  },
   standup: {
     roleAi: "the team lead running the daily standup",
     roleUser: "a developer on the engineering team",
@@ -257,6 +294,200 @@ export const SCENARIO_ROLEPLAY: Record<string, ScenarioRoleplay> = {
         en: "End with the moral or lesson",
         id: "Tutup dengan pelajarannya",
       },
+    ],
+  },
+  doctor: {
+    roleAi: "a doctor at a small clinic",
+    roleUser: "a patient with a sore throat and a fever",
+    mission:
+      "Explain your symptoms and how long you've had them, ask how to take the medicine, and ask if you should stay home from work.",
+    missionId:
+      "Jelaskan keluhanmu dan sudah berapa lama, tanya cara minum obatnya, lalu tanya apakah kamu perlu izin kerja.",
+    steps: [
+      { en: "Describe your symptoms", id: "Ceritakan keluhanmu" },
+      { en: "Say how long you've had them", id: "Sebutkan sudah berapa lama" },
+      { en: "Ask how to take the medicine", id: "Tanya cara minum obatnya" },
+      {
+        en: "Ask if you should stay home from work",
+        id: "Tanya perlu izin kerja atau tidak",
+      },
+    ],
+  },
+  return: {
+    roleAi: "a shop assistant at a clothing store",
+    roleUser: "a customer returning a shirt that is too small",
+    mission:
+      "Explain the problem with the shirt, show your receipt, and ask for a bigger size or another colour.",
+    missionId:
+      "Jelaskan masalah kemejanya, tunjukkan struk, lalu minta ukuran lebih besar atau warna lain.",
+    steps: [
+      {
+        en: "Explain what is wrong with the shirt",
+        id: "Jelaskan masalah kemejanya",
+      },
+      { en: "Show your receipt", id: "Tunjukkan struknya" },
+      {
+        en: "Ask for a bigger size or another colour",
+        id: "Minta ukuran lebih besar atau warna lain",
+      },
+    ],
+  },
+  deadline: {
+    roleAi: "Lisa, your project manager",
+    roleUser: "an employee who needs more time to finish a report",
+    mission:
+      "Tell Lisa you can't finish the report by Friday, explain why, and suggest a new date.",
+    missionId:
+      "Beri tahu Lisa kamu tidak bisa menyelesaikan laporan hari Jumat, jelaskan alasannya, lalu usulkan tanggal baru.",
+    steps: [
+      {
+        en: "Say you can't finish by Friday",
+        id: "Bilang tidak bisa selesai hari Jumat",
+      },
+      { en: "Explain why", id: "Jelaskan alasannya" },
+      { en: "Suggest a new date", id: "Usulkan tanggal baru" },
+    ],
+  },
+  flat: {
+    roleAi: "a property agent showing a flat for rent",
+    roleUser: "someone looking for a flat to rent",
+    mission:
+      "Ask about the monthly rent and bills, the contract length and deposit, and what happens if you need to leave early.",
+    missionId:
+      "Tanya sewa bulanan dan tagihannya, lama kontrak dan depositnya, lalu bagaimana kalau kamu harus pindah lebih awal.",
+    steps: [
+      {
+        en: "Ask about the rent and the bills",
+        id: "Tanya sewa dan tagihannya",
+      },
+      {
+        en: "Ask about the contract and the deposit",
+        id: "Tanya kontrak dan depositnya",
+      },
+      {
+        en: "Ask what happens if you leave early",
+        id: "Tanya bagaimana kalau pindah lebih awal",
+      },
+    ],
+  },
+  neighbor: {
+    roleAi: "a neighbour whose music is often loud late at night",
+    roleUser: "the neighbour who lives below and can't sleep",
+    mission:
+      "Introduce yourself politely, explain the noise problem and how it affects you, and agree on a quiet time.",
+    missionId:
+      "Perkenalkan diri dengan sopan, jelaskan masalah suara berisik dan dampaknya padamu, lalu sepakati jam tenang.",
+    steps: [
+      {
+        en: "Introduce yourself politely",
+        id: "Perkenalkan diri dengan sopan",
+      },
+      { en: "Explain the noise problem", id: "Jelaskan masalah suaranya" },
+      { en: "Say how it affects you", id: "Sebutkan dampaknya padamu" },
+      { en: "Agree on a quiet time", id: "Sepakati jam tenang" },
+    ],
+  },
+  restaurant: {
+    roleAi: "a waiter at a busy restaurant",
+    roleUser: "a customer who got the wrong dish",
+    mission:
+      "Politely explain that your order is wrong, ask how long a new one will take, and agree on a solution.",
+    missionId:
+      "Jelaskan dengan sopan bahwa pesananmu salah, tanya berapa lama yang baru, lalu sepakati jalan keluarnya.",
+    steps: [
+      {
+        en: "Say there is a mistake with your order",
+        id: "Bilang pesananmu salah",
+      },
+      { en: "Explain what you ordered", id: "Jelaskan yang kamu pesan" },
+      {
+        en: "Ask how long a new one will take",
+        id: "Tanya berapa lama yang baru",
+      },
+      { en: "Agree on a solution", id: "Sepakati jalan keluarnya" },
+    ],
+  },
+  culture: {
+    roleAi: "Emma, a colleague from abroad who is curious about Indonesia",
+    roleUser: "an Indonesian employee explaining a holiday at a team dinner",
+    mission:
+      "Explain what Lebaran is and why it matters, describe what families do on the day, and invite Emma to experience it one day.",
+    missionId:
+      "Jelaskan apa itu Lebaran dan maknanya, ceritakan yang dilakukan keluarga di hari itu, lalu undang Emma merasakannya suatu hari.",
+    steps: [
+      { en: "Explain what Lebaran is", id: "Jelaskan apa itu Lebaran" },
+      {
+        en: "Describe what families do",
+        id: "Ceritakan yang dilakukan keluarga",
+      },
+      {
+        en: "Explain the meaning of one tradition",
+        id: "Jelaskan makna satu tradisi",
+      },
+      { en: "Invite Emma to join one day", id: "Undang Emma ikut suatu hari" },
+    ],
+  },
+  decline: {
+    roleAi: "Bayu, an old friend who asks to borrow money",
+    roleUser: "a friend who can't lend the money",
+    mission:
+      "Listen to Bayu's problem, turn down the request kindly with a real reason, and offer a different kind of help.",
+    missionId:
+      "Dengarkan masalah Bayu, tolak permintaannya dengan halus dan alasan yang jujur, lalu tawarkan bantuan dalam bentuk lain.",
+    steps: [
+      { en: "Ask what happened", id: "Tanya apa yang terjadi" },
+      {
+        en: "Turn down the request kindly",
+        id: "Tolak permintaannya dengan halus",
+      },
+      { en: "Give a real reason", id: "Beri alasan yang jujur" },
+      { en: "Offer another kind of help", id: "Tawarkan bantuan lain" },
+    ],
+  },
+  client: {
+    roleAi: "an angry client whose online shop broke on launch day",
+    roleUser: "the project lead talking to the client",
+    mission:
+      "Apologise without making excuses, explain briefly what went wrong, and describe concrete steps so it doesn't happen again.",
+    missionId:
+      "Minta maaf tanpa mencari alasan, jelaskan singkat apa yang salah, lalu sebutkan langkah konkret agar tidak terulang.",
+    steps: [
+      {
+        en: "Apologise and acknowledge the problem",
+        id: "Minta maaf dan akui masalahnya",
+      },
+      {
+        en: "Explain briefly what went wrong",
+        id: "Jelaskan singkat apa yang salah",
+      },
+      {
+        en: "Describe steps to prevent it",
+        id: "Sebutkan langkah pencegahannya",
+      },
+      {
+        en: "Promise a clear follow-up",
+        id: "Janjikan tindak lanjut yang jelas",
+      },
+    ],
+  },
+  deposit: {
+    roleAi: "Mr Clarke, a landlord who kept part of the tenant's deposit",
+    roleUser: "a former tenant asking for the deposit back",
+    mission:
+      "Say you disagree with the deduction, show that one problem was there before you moved in, accept what is fair, and suggest a solution.",
+    missionId:
+      "Sampaikan keberatanmu atas potongannya, buktikan satu kerusakan sudah ada sebelum kamu masuk, terima yang memang wajar, lalu usulkan jalan keluar.",
+    steps: [
+      {
+        en: "Say you disagree with the deduction",
+        id: "Sampaikan keberatanmu soal potongan",
+      },
+      {
+        en: "Show the damage was there before",
+        id: "Buktikan kerusakannya sudah ada",
+      },
+      { en: "Accept what is fair", id: "Terima bagian yang wajar" },
+      { en: "Suggest a solution", id: "Usulkan jalan keluar" },
     ],
   },
 };

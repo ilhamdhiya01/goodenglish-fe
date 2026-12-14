@@ -24,15 +24,15 @@ describe("scenarios by goal", () => {
     ]);
   });
 
-  // Real content: pre = standup (kerja), smalltalk (kerja, luar negeri),
-  // hotel (harian, luar negeri).
+  // Real content: pre kerja = standup, smalltalk, deadline; pre harian =
+  // hotel, doctor, return.
   it("rotates only through the goal's scenarios of the level", () => {
     expect([1, 2, 3].map((w) => skenarioBergilir("pre", w, "kerja"))).toEqual([
       "standup",
       "smalltalk",
-      "standup",
+      "deadline",
     ]);
-    expect(skenarioBergilir("pre", 2, "harian")).toBe("hotel");
+    expect(skenarioBergilir("pre", 2, "harian")).toBe("doctor");
   });
 
   it("the admin's pick wins only if it fits the goal", () => {
