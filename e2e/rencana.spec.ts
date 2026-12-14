@@ -61,9 +61,17 @@ const at = async (page: Page, iso: string) => {
 };
 
 // Week 2: the week's scenario (smalltalk) isn't the level's first one.
+// Goal "kerja": pre rotates standup → smalltalk.
 test.describe("tautan langkah dalam aplikasi", () => {
   test.use({
-    mock: { session: semua, progress: { level: "pre", weeks: { pre: "2" } } },
+    mock: {
+      session: semua,
+      progress: {
+        level: "pre",
+        weeks: { pre: "2" },
+        plan: { tujuan: "kerja" },
+      },
+    },
   });
 
   test("Buka → membawa ?s= ke Skenario (rute statis)", async ({ page }) => {
@@ -387,7 +395,12 @@ test.describe("checkpoint", () => {
     test.use({
       mock: {
         session: semua,
-        progress: { level: "pre", weeks: { pre: "1" } },
+        // Goal "kerja": week 1's scenario is standup, as in the reports.
+        progress: {
+          level: "pre",
+          weeks: { pre: "1" },
+          plan: { tujuan: "kerja" },
+        },
         laporan: checkpointLulus(SAT),
       },
     });

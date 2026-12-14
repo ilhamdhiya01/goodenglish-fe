@@ -238,7 +238,7 @@ test("Tanya AI: tombol di bar atas HP / tab di panel kanan", async ({
     ).toHaveCount(0);
 });
 
-test("HP: Pengaturan berisi Tema dan Suara sebagai layar sendiri", async ({
+test("HP: Pengaturan berisi Tujuan, Tema dan Suara sebagai layar sendiri", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "phone screens");
@@ -246,8 +246,9 @@ test("HP: Pengaturan berisi Tema dan Suara sebagai layar sendiri", async ({
   const settings = await openSettings(page);
   const rows = settings.getByRole("button");
   // Kembali, then the groups in the mock's order.
-  await expect(rows.nth(1)).toHaveText(/^Tema/);
-  await expect(rows.nth(2)).toHaveText(/^Suara pengucap/);
+  await expect(rows.nth(1)).toHaveText(/^Tujuan belajar/);
+  await expect(rows.nth(2)).toHaveText(/^Tema/);
+  await expect(rows.nth(3)).toHaveText(/^Suara pengucap/);
   await settings.getByRole("button", { name: /^Tema/ }).click();
   const theme = page.getByRole("dialog", { name: "Tema" });
   await theme.getByRole("radio", { name: "Gelap" }).check();

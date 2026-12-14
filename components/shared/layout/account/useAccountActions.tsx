@@ -11,11 +11,13 @@ import {
   LuLogOut,
   LuPalette,
   LuSmartphone,
+  LuTarget,
   LuUpload,
   LuVolume2,
   LuX,
 } from "react-icons/lu";
 
+import TujuanFields from "@/components/features/onboarding/TujuanFields";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
 import Modal from "@/components/ui/modal";
@@ -45,9 +47,9 @@ export interface AccountAction {
 }
 
 // The device/account actions that used to be icons in the header: install,
-// export, import, voice, theme, admin dashboard, sign out. Shown in the ⋯ menu on
+// export, import, learning goal, voice, theme, admin dashboard, sign out. Shown in the ⋯ menu on
 // a computer and in the "Lainnya" sheet on a phone. `extras` (the hidden
-// file input and the voice and theme dialogs) must be rendered once by the caller.
+// file input and the goal, voice and theme dialogs) must be rendered once by the caller.
 export const useAccountActions = () => {
   const router = useRouter();
   const isAdmin = useAccessStore((s) => s.session?.role === "admin");
@@ -57,6 +59,7 @@ export const useAccountActions = () => {
   const fileId = useId();
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [tujuanOpen, setTujuanOpen] = useState(false);
 
   const actions = (
     [
@@ -77,6 +80,12 @@ export const useAccountActions = () => {
         label: "Impor progres",
         icon: LuUpload,
         onSelect: () => document.getElementById(fileId)?.click(),
+      },
+      {
+        id: "tujuan",
+        label: "Tujuan belajar",
+        icon: LuTarget,
+        onSelect: () => setTujuanOpen(true),
       },
       {
         id: "placement",
@@ -170,6 +179,28 @@ export const useAccountActions = () => {
         </Modal>
       )}
       {themeOpen && <ThemeDialog onClose={() => setThemeOpen(false)} />}
+      {tujuanOpen && (
+        <Modal
+          label="Ganti tujuan belajar"
+          onClose={() => setTujuanOpen(false)}
+        >
+          <Card pad="lg">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xl leading-[26px] font-bold">
+                Ganti tujuan belajar
+              </span>
+              <IconButton
+                aria-label="Tutup"
+                title="Tutup"
+                onClick={() => setTujuanOpen(false)}
+              >
+                <LuX aria-hidden size={18} />
+              </IconButton>
+            </div>
+            <TujuanFields onDone={() => setTujuanOpen(false)} />
+          </Card>
+        </Modal>
+      )}
     </>
   );
 

@@ -1,3 +1,5 @@
+import type { Tujuan } from "@/const/tujuan.constant";
+
 import type { LevelId, MenuId, RoleId } from "./session.types";
 
 export type TokenStatus = "active" | "revoked" | "expired";
@@ -104,6 +106,9 @@ export interface LearnerOverview {
   menus: MenuId[];
   /** Active level in the app, if the learner picked one. */
   level: LevelId | null;
+  /** Tujuan belajar; null = not picked (the app uses Sehari-hari).
+   * Optional: older backends. */
+  tujuan?: Tujuan | null;
   /** Last day with recorded learning (end of that day). */
   lastActiveAt: string | null;
   /** Last time the app was opened. Optional: older backends. */

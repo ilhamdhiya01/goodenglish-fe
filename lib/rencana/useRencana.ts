@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { type Durasi, RENCANA } from "@/const/rencana.config";
+import { type Tujuan, TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { VOCAB_SCEN } from "@/lib/content";
+import { cocokTujuan, skenarioUntuk } from "@/lib/helpers/scenario.helper";
 import { streakOf } from "@/lib/helpers/streak.helper";
 import { roleplayKeys } from "@/lib/hooks/roleplay/useRoleplayUsage";
 import { useToday } from "@/lib/hooks/useToday";
@@ -24,11 +26,31 @@ import { usePlanStore } from "@/stores/usePlanStore";
 const SC = VOCAB_SCEN as Scenario[];
 const NO_MENUS: MenuId[] = [];
 
-/** Scenario of a week without an admin map: the level's in turn. */
-export const skenarioBergilir = (level: string, week: number) => {
-  const list = SC.filter((s) => s.level === level);
+/** Scenario of a week without an admin map: the level's in turn (only
+ * those for the goal, when given and any fit). */
+export const skenarioBergilir = (
+  level: string,
+  week: number,
+  tujuan?: Tujuan,
+) => {
+  const list = tujuan
+    ? skenarioUntuk(SC, level, tujuan)
+    : SC.filter((s) => s.level === level);
   if (!list.length) return SC[0]?.id ?? "";
   return list[(Math.max(1, week) - 1) % list.length].id;
+};
+
+/** The admin's pick for the week wins only if it fits the learner's goal. */
+export const skenarioMinggu = (
+  dariAdmin: string | null | undefined,
+  level: string,
+  week: number,
+  tujuan: Tujuan,
+) => {
+  const admin = dariAdmin && SC.find((s) => s.id === dariAdmin);
+  return admin && cocokTujuan(admin, tujuan)
+    ? admin.id
+    : skenarioBergilir(level, week, tujuan);
 };
 
 export const rencanaKeys = {
@@ -48,6 +70,7 @@ export const useRencana = () => {
   const level = useLevelStore((s) => s.level) as LevelId;
   const minggu = useLevelStore((s) => s.week);
   const plan = usePlanStore((s) => s.plan);
+  const tujuan = plan.tujuan ?? TUJUAN_BAWAAN;
   const durasi: Durasi = plan.durasi ?? RENCANA.durasiBawaan;
   const kunci = `${level}|${minggu}`;
   const mulai = plan.week?.[kunci]?.mulai ?? null;
@@ -63,7 +86,7 @@ export const useRencana = () => {
     level,
     minggu,
     latihan: latihanHarian(level, T),
-    skenario: baris?.scenarioId || skenarioBergilir(level, minggu),
+    skenario: skenarioMinggu(baris?.scenarioId, level, minggu, tujuan),
   };
 
   const punyaMainPeran = menus.includes("roleplay");

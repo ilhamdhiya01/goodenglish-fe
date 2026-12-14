@@ -8,6 +8,7 @@ import Card from "@/components/ui/card";
 import Modal from "@/components/ui/modal";
 import Select from "@/components/ui/select";
 import { levelName } from "@/const/levels.constant";
+import { tujuanLabel } from "@/const/tujuan.constant";
 import { formatDate, formatDateTime } from "@/lib/helpers/date.helper";
 import { useLearnersOverview } from "@/lib/hooks/admin/useLearnersOverview";
 import type { LearnerOverview as Row } from "@/lib/types/admin.types";
@@ -34,7 +35,7 @@ const COLUMNS: readonly [SortKey, string, string][] = [
   ["minutes7d", "Menit · 7 hari", "Menit 7 hari"],
   ["wordsThisWeek", "Kata hafal · minggu ini", "Kata minggu ini"],
   ["retention", "Retensi · 28 hari", "Retensi 28 hari"],
-  ["level", "Level", "Level"],
+  ["level", "Level · tujuan", "Level"],
 ];
 
 /** Days since the learner was last active; null = never. */
@@ -306,6 +307,11 @@ const LearnerOverview = () => {
                     <td className={classNames(TD, "font-semibold")}>
                       <CellLabel>Level</CellLabel>
                       {r.level ? levelName(r.level) : "–"}
+                      <span className="block text-[13px] font-medium text-ink-2">
+                        {r.tujuan
+                          ? tujuanLabel(r.tujuan)
+                          : "Sehari-hari (bawaan)"}
+                      </span>
                     </td>
                   </tr>
                 );

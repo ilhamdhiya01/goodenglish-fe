@@ -28,6 +28,7 @@ import {
 import {
   hasLearnerProgress,
   hasLegacyProgress,
+  hasStarted,
   readLegacyProgress,
   setTimeZone,
   today,
@@ -48,6 +49,7 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { usePlanStore } from "@/stores/usePlanStore";
 import { useShellStore } from "@/stores/useShellStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
@@ -135,10 +137,16 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         lvl.setLevel(session.levels[0]);
       }
       const exam = useExamStore.getState();
+      // Nothing picked or studied yet: the first-run flow opens (again after
+      // a reload, until it is finished or skipped).
+      const isNew =
+        !usePlanStore.getState().plan.tujuan &&
+        !exam.placement &&
+        !hasStarted(map);
       if (session.requireExam) {
         // "Wajib lulus ujian": remember where this learner started, and
         // never sit on a level the exams haven't opened yet.
-        if (!exam.base && hasLearnerProgress(map))
+        if (!exam.base && !isNew)
           exam.setBase(useLevelStore.getState().level as LevelId);
         const open = unlockedLevels({
           allowed: session.levels,
@@ -152,10 +160,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         )
           useLevelStore.getState().setLevel(open[open.length - 1]);
       }
-      // A brand-new learner (no progress at all): offer the placement test.
-      if (!hasLearnerProgress(map) && !exam.placement) {
-        useTestRunStore.getState().open({ kind: "welcome" });
-      }
+      if (isNew) useTestRunStore.getState().open({ kind: "pembuka" });
       // Rencana's activity log: this token's reports a closed tab left
       // behind, then the last days from the server (not blocking).
       void startLaporan(session.tokenId ?? `label:${session.label}`, today());

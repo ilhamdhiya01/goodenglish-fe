@@ -117,6 +117,18 @@ describe("mergeProgressDoc", () => {
     expect(out.quiz).toHaveLength(1);
   });
 
+  it("plan: a goal or duration changed on the other device is kept", () => {
+    const base = { tujuan: "harian", durasi: 25 };
+    const out = mergeProgressDoc(
+      "plan",
+      base,
+      { ...base },
+      { tujuan: "kerja", durasi: 40 },
+      T,
+    ) as { tujuan: string; durasi: number };
+    expect(out).toMatchObject({ tujuan: "kerja", durasi: 40 });
+  });
+
   it("plan: a tally from an older day gives way to today's", () => {
     const out = mergeProgressDoc(
       "plan",

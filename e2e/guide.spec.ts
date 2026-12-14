@@ -82,13 +82,13 @@ test.describe("semua tur sudah dilihat", () => {
 test.describe("pelajar baru", () => {
   test.use({ mock: { progress: {} } });
 
-  test("layar selamat datang dulu, tur setelahnya", async ({ page }) => {
+  test("alur pembuka dulu, tur setelahnya", async ({ page }) => {
     await page.goto("/plan");
     const welcome = page.getByRole("dialog", { name: "Selamat datang" });
     await expect(welcome).toBeVisible();
     await page.waitForTimeout(1000);
     await expect(tour(page)).toHaveCount(0);
-    await welcome.getByRole("button", { name: /Pilih level sendiri/ }).click();
+    await welcome.getByRole("button", { name: "Lewati sisanya" }).click();
     await expect(
       tour(page).getByText("Selamat datang di GoodEnglish"),
     ).toBeVisible();

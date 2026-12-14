@@ -88,7 +88,7 @@ const MoreScreen = ({
         )}
         <MenuRow
           title="Pengaturan"
-          sub="Tema, suara, ekspor & impor progres"
+          sub="Tujuan belajar, tema, suara, ekspor & impor"
           onClick={() => setSettings(true)}
         />
       </div>

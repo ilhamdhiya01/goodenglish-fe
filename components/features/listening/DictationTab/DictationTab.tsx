@@ -28,6 +28,7 @@ import {
   pickDictation,
   STAGE_RULES,
 } from "@/lib/helpers/listening.helper";
+import { skenarioUntuk } from "@/lib/helpers/scenario.helper";
 import { speak, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
@@ -36,6 +37,7 @@ import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { unlockedStage, useListeningStore } from "@/stores/useListeningStore";
 import { addMistake } from "@/stores/useMistakeStore";
+import { useTujuan } from "@/stores/usePlanStore";
 
 import ListenDeck, { VoiceStage } from "../ListenDeck";
 import SetResult from "../SetResult";
@@ -78,9 +80,16 @@ const DictationTab = () => {
   const preparing = usePreparing(set?.[i]?.text);
   const formId = useId();
 
+  const tujuan = useTujuan();
   const pool = useMemo(
-    () => dictationPool(data, VOCAB_SCEN as Scenario[], level, week),
-    [data, level, week],
+    () =>
+      dictationPool(
+        data,
+        skenarioUntuk(VOCAB_SCEN as Scenario[], level, tujuan),
+        level,
+        week,
+      ),
+    [data, level, week, tujuan],
   );
 
   const start = (st: DictationStage) => {

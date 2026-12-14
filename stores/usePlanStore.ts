@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { type Tujuan, TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { load, save, STORAGE_KEYS, today } from "@/lib/helpers/storage.helper";
 import type { PlanData, PlanWeek } from "@/lib/types/plan.types";
 import { useActivityStore } from "@/stores/useActivityStore";
@@ -26,6 +27,8 @@ interface PlanState {
   reset: () => void;
   /** Rencana: duration chosen for the day (kept as the last choice). */
   setDurasi: (d: 15 | 25 | 40) => void;
+  /** Tujuan belajar: applies at once to goal-tagged content. */
+  setTujuan: (t: Tujuan) => void;
   /** Rencana: per level|week (lulus, mulai). Older fields are kept. */
   setMinggu: (weekKey: string, patch: PlanWeek) => void;
   hydrate: () => void;
@@ -91,6 +94,8 @@ export const usePlanStore = create<PlanState>((set, get) => ({
 
   setDurasi: (durasi) => get().setPlan((p) => ({ ...p, durasi })),
 
+  setTujuan: (tujuan) => get().setPlan((p) => ({ ...p, tujuan })),
+
   setMinggu: (weekKey, patch) =>
     get().setPlan((p) => ({
       ...p,
@@ -100,3 +105,7 @@ export const usePlanStore = create<PlanState>((set, get) => ({
       },
     })),
 }));
+
+/** The learner's goal; learners from before goals existed get the default. */
+export const useTujuan = (): Tujuan =>
+  usePlanStore((s) => s.plan.tujuan ?? TUJUAN_BAWAAN);
