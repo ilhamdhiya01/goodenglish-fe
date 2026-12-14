@@ -1,5 +1,6 @@
 import { clickAccountAction, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
+import { readingSession } from "./support/mock-api";
 
 // Pengaturan › Tujuan belajar (desktop: menu akun dialog; phone: Pengaturan
 // screen). The first-run flow itself is in exams.spec.
@@ -17,4 +18,19 @@ test("pelajar lama mengganti tujuan lewat Pengaturan", async ({
   await expect
     .poll(() => api.lastPut("plan"))
     .toMatchObject({ tujuan: "luar-negeri" });
+});
+
+test.describe("Bacaan ikut tujuan", () => {
+  test.use({
+    mock: {
+      session: readingSession,
+      progress: { level: "pre", plan: { tujuan: "kerja" } },
+    },
+  });
+
+  test("daftar bacaan diminta untuk tujuan pelajar", async ({ page }) => {
+    const req = page.waitForRequest((r) => r.url().includes("/reading/texts"));
+    await openApp(page, "/reading");
+    expect(new URL((await req).url()).searchParams.get("goal")).toBe("kerja");
+  });
 });

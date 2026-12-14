@@ -1,3 +1,4 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 import axiosInstance from "@/lib/axios";
 import type { ApiResponse } from "@/lib/types/api.types";
 import type {
@@ -20,8 +21,10 @@ import {
 /** Learners: published items of one level. */
 export const getListeningItems = async (
   level: LevelId,
+  goal: Tujuan,
 ): Promise<ApiResponse<ListeningItem[]>> =>
-  (await axiosInstance.get(API_LISTENING_ITEMS, { params: { level } })).data;
+  (await axiosInstance.get(API_LISTENING_ITEMS, { params: { level, goal } }))
+    .data;
 
 /** Admin: everything, drafts included. */
 export const getAdminListening = async (params: {

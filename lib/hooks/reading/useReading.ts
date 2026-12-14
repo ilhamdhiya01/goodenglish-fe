@@ -22,11 +22,13 @@ import {
   updateReading,
   updateWordMeaning,
 } from "@/services/reading.service";
+import { useTujuan } from "@/stores/usePlanStore";
 import { sentenceHash, useReadingStore } from "@/stores/useReadingStore";
 
 export const readingKeys = {
   all: ["reading"] as const,
-  texts: (level: string) => [...readingKeys.all, "texts", level] as const,
+  texts: (level: string, goal: string) =>
+    [...readingKeys.all, "texts", level, goal] as const,
   lookup: (level: string, word: string, ctx: string) =>
     [...readingKeys.all, "lookup", level, word, ctx] as const,
   admin: (level?: string, week?: number) =>
@@ -35,9 +37,10 @@ export const readingKeys = {
 
 /** Published texts of a level (learners). */
 export const useReadingTexts = (level: LevelId, enabled = true) => {
+  const goal = useTujuan();
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: readingKeys.texts(level),
-    queryFn: () => getReadingTexts(level),
+    queryKey: readingKeys.texts(level, goal),
+    queryFn: () => getReadingTexts(level, goal),
     select: (r) => r.data ?? [],
     enabled,
     staleTime: 5 * 60_000,

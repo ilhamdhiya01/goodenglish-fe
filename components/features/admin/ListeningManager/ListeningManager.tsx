@@ -13,6 +13,7 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import { LEVEL_OPTIONS } from "@/const/access.constant";
+import { TUJUAN, type Tujuan, untukTujuan } from "@/const/tujuan.constant";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
@@ -247,6 +248,7 @@ const ListeningManager = () => {
   const [week, setWeek] = useState(1);
   const [count, setCount] = useState(1);
   const [type, setType] = useState<"dialog" | "monolog" | "mixed">("dialog");
+  const [goal, setGoal] = useState<Tujuan | "">("");
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const preview = usePreview();
@@ -257,7 +259,15 @@ const ListeningManager = () => {
   const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
 
   const generate = () =>
-    L.generate({ level, week, count, type, words, tense }).catch(() => {});
+    L.generate({
+      level,
+      week,
+      count,
+      type,
+      words,
+      tense,
+      goal: goal || undefined,
+    }).catch(() => {});
 
   const remove = async (item: ListeningItem) => {
     const ok = await confirmDialog({
@@ -291,7 +301,7 @@ const ListeningManager = () => {
             </Pill>
           ))}
         </div>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <FieldLabel label="Minggu">
             <Select
               value={week}
@@ -333,15 +343,28 @@ const ListeningManager = () => {
                   <option value="mixed">Campur</option>
                 </Select>
               </FieldLabel>
+              <FieldLabel label="Tujuan">
+                <Select
+                  value={goal}
+                  onChange={(e) => setGoal(e.target.value as Tujuan | "")}
+                >
+                  <option value="">Semua tujuan</option>
+                  {TUJUAN.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </Select>
+              </FieldLabel>
             </>
           )}
         </div>
         {week === 0 ? (
           <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Server membuat satu dialog dan satu monolog bertema bebas untuk
-            setiap level setiap hari (WIB) dan langsung menerbitkannya. Pelajar
-            mendapatkan soal 7 hari terakhir. Di sini kamu bisa menyembunyikan,
-            mengedit, atau menghapusnya.
+            Server membuat satu dialog dan satu monolog untuk setiap level dan
+            tujuan belajar setiap hari (WIB) dan langsung menerbitkannya.
+            Pelajar mendapatkan soal 7 hari terakhir. Di sini kamu bisa
+            menyembunyikan, mengedit, atau menghapusnya.
           </span>
         ) : (
           <span className="text-[13px] leading-[18px] font-medium text-ink-2">
@@ -394,7 +417,8 @@ const ListeningManager = () => {
                     <span className="text-[13px] font-medium text-ink-2">
                       {it.day ? `${it.day} · ` : ""}
                       {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
-                      {it.wordCount} kata · {it.createdBy ?? "—"}
+                      {it.wordCount} kata · {untukTujuan(it.goal)} ·{" "}
+                      {it.createdBy ?? "—"}
                     </span>
                   </div>
                   <span

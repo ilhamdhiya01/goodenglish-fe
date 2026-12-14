@@ -1,3 +1,4 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 import type { LevelId } from "@/lib/types/session.types";
 
 // "Menyimak" (listening practice).
@@ -38,6 +39,8 @@ export interface ListeningItem {
   /** Menyimak harian (made by the server, week 0): its WIB day, YYYY-MM-DD.
    * null for the weekly items. */
   day: string | null;
+  /** Tujuan belajar it is for; null = every goal. Optional: older backends. */
+  goal?: Tujuan | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -78,6 +81,8 @@ export interface GenerateListeningBody {
   type: "dialog" | "monolog" | "mixed";
   words: string[];
   tense?: { name: string; use?: string };
+  /** Left out = for every goal. */
+  goal?: Tujuan;
 }
 
 export interface UpdateListeningBody {

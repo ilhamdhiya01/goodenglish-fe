@@ -17,19 +17,22 @@ import {
   setListeningPublished,
   updateListening,
 } from "@/services/listening.service";
+import { useTujuan } from "@/stores/usePlanStore";
 
 export const listeningKeys = {
   all: ["listening"] as const,
-  items: (level: string) => [...listeningKeys.all, "items", level] as const,
+  items: (level: string, goal: string) =>
+    [...listeningKeys.all, "items", level, goal] as const,
   admin: (level?: string, week?: number) =>
     [...listeningKeys.all, "admin", level ?? "", week ?? 0] as const,
 };
 
 /** Published "Dengar & jawab" items of a level (learners). */
 export const useListeningItems = (level: LevelId, enabled = true) => {
+  const goal = useTujuan();
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: listeningKeys.items(level),
-    queryFn: () => getListeningItems(level),
+    queryKey: listeningKeys.items(level, goal),
+    queryFn: () => getListeningItems(level, goal),
     select: (r) => r.data ?? [],
     enabled,
     staleTime: 5 * 60_000,

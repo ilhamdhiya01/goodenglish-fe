@@ -30,3 +30,7 @@ export const isTujuan = (v: unknown): v is Tujuan =>
 
 export const tujuanLabel = (id: Tujuan) =>
   TUJUAN.find((t) => t.id === id)!.label;
+
+/** Bacaan / Menyimak: content without a goal is for every goal. */
+export const untukTujuan = (id: Tujuan | null | undefined) =>
+  id ? tujuanLabel(id) : "Semua tujuan";

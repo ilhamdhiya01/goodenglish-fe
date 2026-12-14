@@ -1,3 +1,4 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 import type { LevelId } from "@/lib/types/session.types";
 
 // "Bacaan" (graded reading). Texts come from goodenglish-be reading.
@@ -61,6 +62,8 @@ export interface ReadingText {
   /** Bacaan harian (made by the server, week 0): its WIB day, YYYY-MM-DD.
    * null for the weekly A/B texts. */
   day: string | null;
+  /** Tujuan belajar it is for; null = every goal. Optional: older backends. */
+  goal?: Tujuan | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -71,6 +74,8 @@ export interface GenerateReadingBody {
   slot: ReadingSlot;
   words: string[];
   tense?: { name: string; use?: string };
+  /** Left out = for every goal. */
+  goal?: Tujuan;
 }
 
 /** Admin edit; `words` = the week's Kosakata, to recount the warnings. */

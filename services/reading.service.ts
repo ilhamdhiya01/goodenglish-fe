@@ -1,3 +1,4 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 import axiosInstance from "@/lib/axios";
 import type { ApiResponse } from "@/lib/types/api.types";
 import type {
@@ -23,11 +24,13 @@ import {
 
 // "Bacaan" texts (goodenglish-be reading).
 
-/** Learners: published texts of one level. */
+/** Learners: published texts of one level, for their goal. */
 export const getReadingTexts = async (
   level: LevelId,
+  goal: Tujuan,
 ): Promise<ApiResponse<ReadingText[]>> =>
-  (await axiosInstance.get(API_READING_TEXTS, { params: { level } })).data;
+  (await axiosInstance.get(API_READING_TEXTS, { params: { level, goal } }))
+    .data;
 
 /** Meaning of a word in neither Kosakata nor the glossary (cached server-side). */
 export const lookupWord = async (body: {
