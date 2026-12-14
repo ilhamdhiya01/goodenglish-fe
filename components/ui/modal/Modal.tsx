@@ -10,7 +10,8 @@ interface ModalProps {
   /** Accessible name of the dialog. */
   label: string;
   onClose: () => void;
-  size?: "md" | "lg";
+  /** md 640, wide 760 (three option cards), lg 920. */
+  size?: "md" | "wide" | "lg";
   /** The dialog box itself, usually a <Card>. */
   children: React.ReactNode;
 }
@@ -40,7 +41,11 @@ const Modal = ({ label, onClose, size = "md", children }: ModalProps) => {
           "w-full outline-none md:rounded-xl md:shadow-overlay",
           // Phone: the box (usually a Card) fills the screen, clear of the notch.
           "max-md:min-h-full max-md:bg-surface max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[&>*]:min-h-full max-md:[&>*]:rounded-none max-md:[&>*]:border-0 max-md:[&>*]:shadow-none",
-          size === "lg" ? "md:max-w-[920px]" : "md:max-w-[640px]",
+          size === "lg"
+            ? "md:max-w-[920px]"
+            : size === "wide"
+              ? "md:max-w-[760px]"
+              : "md:max-w-[640px]",
         )}
       >
         {children}

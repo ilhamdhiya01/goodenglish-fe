@@ -21,10 +21,13 @@ const TujuanFields = ({ onDone }: { onDone: () => void }) => {
         <b className="text-ink">{tujuanLabel(pick)}</b>. Kata yang sudah hafal
         dan riwayatmu tetap.
       </p>
-      <div className="flex justify-end gap-2.5 max-md:mt-auto max-md:flex-col-reverse">
-        <Button onClick={onDone}>Batal</Button>
+      {/* Phone: the screen's back arrow cancels; Simpan sits at the foot. */}
+      <div className="flex justify-end gap-2.5 max-md:sticky max-md:bottom-0 max-md:-mx-5 max-md:mt-auto max-md:flex-col max-md:border-t max-md:border-line max-md:bg-paper max-md:px-5 max-md:pt-3.5">
+        <Button className="max-md:hidden" onClick={onDone}>
+          Batal
+        </Button>
         <Button
-          variant="green"
+          variant="cta"
           disabled={pick === now}
           onClick={() => {
             usePlanStore.getState().setTujuan(pick);

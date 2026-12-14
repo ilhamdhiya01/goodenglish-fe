@@ -113,9 +113,14 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   digabung (`progress-merge`).
 - BE: migrasi produksi jalan otomatis lewat service `migrate` di compose.
 - Alur pembuka (`onboarding/Pembuka`, dibuka di `AppShell` lewat TestHost):
-  tujuan → level (pilih sendiri / tes penempatan) → durasi. Muncul selama
+  tujuan → level (baru mulai = Pemula minggu 1, hanya bila token punya
+  Pemula / pilih sendiri / tes penempatan) → durasi. Muncul selama
   `plan.tujuan`, `exam.placement`, dan kata hafal/SRS masih kosong; tiap
   langkah bisa dilewati, tujuan yang dilewati = `harian`.
+  Tampilan = mock v2 (kartu `Pilihan` dengan `onboarding/Ilustrasi`, SVG
+  berwarna token; kuning = `--color-ilustrasi`). Tujuan baru = satu entri di
+  peta `GAMBAR` `TujuanPilihan` + satu SVG. Dijaga `e2e:visual`
+  `pembuka-tujuan` dan `pembuka-level`.
 - Tujuan belajar disimpan di `plan.tujuan` (dokumen plan, tanpa migrasi);
   daftar id di `const/tujuan.constant.ts` dan BE `src/common/tujuan.ts`
   harus sama. Diganti lewat Pengaturan › Tujuan belajar dan langsung berlaku.

@@ -1,5 +1,6 @@
 import { PRE_PLAN } from "@/const/plan.constant";
-import { VOCAB, VOCAB_L, VOCAB_X } from "@/lib/content";
+import type { Tujuan } from "@/const/tujuan.constant";
+import { VOCAB, VOCAB_GOAL, VOCAB_L, VOCAB_X } from "@/lib/content";
 import type { CustomWord, Item, PlanRow, Week } from "@/lib/types/vocab.types";
 
 export interface LevelData {
@@ -112,8 +113,14 @@ const withCompare = (V: Record<string, Week>): Record<string, Week> => {
   return out;
 };
 
-// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X (dedupe per kata), level lain dari VOCAB_L.
-export const levelData = (id: string, custom: CustomWord[]): LevelData => {
+// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X +
+// paket kata tujuan belajar (dedupe per kata), level lain dari VOCAB_L.
+// Tanpa `tujuan` (admin, tes penempatan): tanpa paket tujuan.
+export const levelData = (
+  id: string,
+  custom: CustomWord[],
+  tujuan?: Tujuan,
+): LevelData => {
   let out: LevelData;
   if (id === "pre") {
     const V: Record<string, Week> = {};
@@ -124,6 +131,7 @@ export const levelData = (id: string, custom: CustomWord[]): LevelData => {
           ...VOCAB[w],
           items: (VOCAB[w].items as Item[]).concat(
             (VOCAB_X[w] || []) as Item[],
+            ((tujuan && VOCAB_GOAL[tujuan]?.[w]) || []) as Item[],
           ),
         };
       });

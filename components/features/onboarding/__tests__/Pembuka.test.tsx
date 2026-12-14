@@ -76,6 +76,34 @@ describe("Pembuka", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it("brand new: straight to Pemula week 1, no test", () => {
+    useAccessStore.setState({
+      session: { levels: ["beginner", "pre"] },
+    } as never);
+    render(<Pembuka onClose={onClose} />);
+    click(/Sehari-hari/);
+    click(/Lanjut/);
+    click(/Baru banget mulai/);
+    click(/Lanjut/);
+    click(/Mulai belajar/);
+
+    expect(useLevelStore.getState()).toMatchObject({
+      level: "beginner",
+      week: 1,
+    });
+    expect(useExamStore.getState().base).toBe("beginner");
+    expect(useExamStore.getState().placement?.status).toBe("skipped");
+  });
+
+  it("brand new is not offered when the token has no Pemula", () => {
+    render(<Pembuka onClose={onClose} />);
+    click(/Untuk kerja/);
+    click(/Lanjut/);
+    expect(
+      screen.queryByRole("button", { name: /Baru banget mulai/ }),
+    ).toBeNull();
+  });
+
   it("the placement test goes on to step 3; leaving it returns to step 2", () => {
     render(<Pembuka onClose={onClose} />);
     click(/Sehari-hari/);

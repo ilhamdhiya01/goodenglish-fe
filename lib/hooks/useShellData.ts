@@ -8,6 +8,7 @@ import { itemKey } from "@/lib/helpers/storage.helper";
 import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 
 // Data turunan yang dipakai banyak komponen shell & halaman: level aktif,
@@ -21,9 +22,16 @@ export const useShellData = () => {
   const own = useProgressStore((s) => s.own);
   const doneTodayRaw = useProgressStore((s) => s.doneToday);
   const doneDay = useProgressStore((s) => s.doneDay);
+  const tujuan = useTujuan();
 
-  const data = useMemo(() => levelData(level, custom), [level, custom]);
-  const allLevels = useMemo(() => allLevelData(custom), [custom]);
+  const data = useMemo(
+    () => levelData(level, custom, tujuan),
+    [level, custom, tujuan],
+  );
+  const allLevels = useMemo(
+    () => allLevelData(custom, tujuan),
+    [custom, tujuan],
+  );
   const all = useMemo(() => flatten(data.V), [data]);
   // Re-read when the learning day changes while the app stays open.
   const T = useToday();
@@ -64,6 +72,15 @@ export const useShellData = () => {
     () => all.filter((x) => known[keyOf(x.w, x.it[0], x.it[1])]).length,
     [all, known, keyOf],
   );
+  // Ujian akhir level dibuka dari kata level tanpa paket tujuan: paket
+  // (±25 kata/minggu) tidak membuat ujian lebih sulit dibuka.
+  const examWords = useMemo(() => {
+    const core = flatten(levelData(level, custom).V);
+    return {
+      total: core.length,
+      known: core.filter((x) => known[keyOf(x.w, x.it[0], x.it[1])]).length,
+    };
+  }, [level, custom, known, keyOf]);
 
   return {
     level,
@@ -81,5 +98,6 @@ export const useShellData = () => {
     keyOf,
     LV,
     knownCount,
+    examWords,
   };
 };

@@ -182,6 +182,7 @@ export const useAccountActions = () => {
       {tujuanOpen && (
         <Modal
           label="Ganti tujuan belajar"
+          size="wide"
           onClose={() => setTujuanOpen(false)}
         >
           <Card pad="lg">

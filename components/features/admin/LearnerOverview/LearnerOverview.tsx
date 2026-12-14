@@ -8,7 +8,7 @@ import Card from "@/components/ui/card";
 import Modal from "@/components/ui/modal";
 import Select from "@/components/ui/select";
 import { levelName } from "@/const/levels.constant";
-import { tujuanLabel } from "@/const/tujuan.constant";
+import { TUJUAN, tujuanLabel } from "@/const/tujuan.constant";
 import { formatDate, formatDateTime } from "@/lib/helpers/date.helper";
 import { useLearnersOverview } from "@/lib/hooks/admin/useLearnersOverview";
 import type { LearnerOverview as Row } from "@/lib/types/admin.types";
@@ -73,6 +73,16 @@ export const sortLearners = (
     return dir === "asc" ? c : -c;
   });
 
+/** "Sehari-hari 5 · Untuk kerja 3 · belum memilih 2": empty groups left out. */
+export const goalSummary = (rows: Row[]): string =>
+  [
+    ...TUJUAN.map((t) => [t.label, rows.filter((r) => r.tujuan === t.id)]),
+    ["belum memilih", rows.filter((r) => !r.tujuan)],
+  ]
+    .filter(([, list]) => list.length)
+    .map(([label, list]) => `${label as string} ${list.length}`)
+    .join(" · ");
+
 const TD =
   "lg:border-b-2 lg:border-line lg:px-3 lg:py-2.5 max-lg:flex max-lg:items-baseline max-lg:gap-3";
 
@@ -120,11 +130,18 @@ const LearnerOverview = () => {
       )}
 
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <span className="text-[14px] font-medium text-ink-2">
-          {learners
-            ? `${learners.length} pelajar · ${inactive} tidak aktif ${INACTIVE_DAYS}+ hari`
-            : " "}
-        </span>
+        <div className="flex flex-col gap-0.5">
+          <span className="text-[14px] font-medium text-ink-2">
+            {learners
+              ? `${learners.length} pelajar · ${inactive} tidak aktif ${INACTIVE_DAYS}+ hari`
+              : " "}
+          </span>
+          {rows.length > 0 && (
+            <span className="text-[13px] text-ink-3">
+              Tujuan: {goalSummary(rows)}
+            </span>
+          )}
+        </div>
         {/* Phones: the table header is hidden, so sorting lives here. */}
         <label className="flex w-full flex-col gap-1 lg:hidden">
           <span className="text-[13px] font-semibold text-ink-3">Urutkan</span>

@@ -133,6 +133,29 @@ export const SCREENS: Screen[] = [
       await expect(page.getByTestId("search-result").first()).toBeVisible();
     },
   },
+  // First-run flow (new learner): goal cards and the level step.
+  {
+    name: "pembuka-tujuan",
+    path: "/plan",
+    viewport: true,
+    mock: { progress: {}, versionedProgress: true },
+    setup: async (page) => {
+      await page.getByRole("button", { name: /Untuk kerja/ }).click();
+    },
+  },
+  {
+    name: "pembuka-level",
+    path: "/plan",
+    viewport: true,
+    mock: { progress: {}, versionedProgress: true },
+    setup: async (page) => {
+      const hello = page.getByRole("dialog", { name: "Selamat datang" });
+      await hello.getByRole("button", { name: /Untuk kerja/ }).click();
+      await hello.getByRole("button", { name: "Lanjut" }).click();
+      await hello.getByRole("button", { name: /Aku sudah tahu/ }).click();
+      await hello.getByRole("button", { name: /Pre-intermediate/ }).click();
+    },
+  },
   {
     name: "admin-tokens",
     path: "/admin/tokens",

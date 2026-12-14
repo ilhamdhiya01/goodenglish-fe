@@ -14,6 +14,7 @@ import { useUnlockedLevels } from "@/lib/hooks/useUnlockedLevels";
 import type { LevelId } from "@/lib/types/session.types";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { useQuizStore } from "@/stores/useQuizStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
@@ -31,18 +32,19 @@ const useLevelStats = () => {
   const known = useProgressStore((s) => s.known);
   const custom = useProgressStore((s) => s.custom);
   const allowed = useAccessStore((s) => s.session?.levels);
+  const tujuan = useTujuan();
   return useMemo<LevelStat[]>(
     () =>
       LEVELS.filter(([id]) => allowed?.includes(id as never)).map(
         ([id, name, desc]) => {
-          const all = flatten(levelData(id, custom).V);
+          const all = flatten(levelData(id, custom, tujuan).V);
           const kn = all.filter(
             (x) => known[itemKey(id, x.w, x.it[0], x.it[1])],
           ).length;
           return { id, name, desc, tot: all.length, kn };
         },
       ),
-    [known, custom, allowed],
+    [known, custom, allowed, tujuan],
   );
 };
 

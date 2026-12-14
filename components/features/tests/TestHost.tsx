@@ -42,15 +42,18 @@ const TestHost = () => {
       tabIndex={-1}
       className="fixed inset-0 z-40 overflow-y-auto bg-paper outline-none"
     >
-      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-5 pt-[18px] pb-[calc(32px+env(safe-area-inset-bottom))] max-md:min-h-full max-md:gap-4 md:px-8 md:pt-12">
-        {run.kind === "pembuka" ? (
-          <Pembuka onClose={close} />
-        ) : run.kind === "placement" ? (
-          <PlacementFlow onClose={close} />
-        ) : (
-          <ExamFlow key={run.level} level={run.level} onClose={close} />
-        )}
-      </div>
+      {/* The first-run flow lays out its own full-width header and footer. */}
+      {run.kind === "pembuka" ? (
+        <Pembuka onClose={close} />
+      ) : (
+        <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-5 pt-[18px] pb-[calc(32px+env(safe-area-inset-bottom))] max-md:min-h-full max-md:gap-4 md:px-8 md:pt-12">
+          {run.kind === "placement" ? (
+            <PlacementFlow onClose={close} />
+          ) : (
+            <ExamFlow key={run.level} level={run.level} onClose={close} />
+          )}
+        </div>
+      )}
     </div>
   );
 };

@@ -1,14 +1,12 @@
-import React from "react";
-import { LuBriefcase, LuMessageCircle, LuPlane } from "react-icons/lu";
-
 import { TUJUAN, type Tujuan } from "@/const/tujuan.constant";
 
+import type { NamaIlustrasi } from "../Ilustrasi";
 import Pilihan from "../Pilihan";
 
-const ICON: Record<Tujuan, React.ReactNode> = {
-  harian: <LuMessageCircle size={20} />,
-  kerja: <LuBriefcase size={20} />,
-  "luar-negeri": <LuPlane size={20} />,
+const GAMBAR: Record<Tujuan, NamaIlustrasi> = {
+  harian: "harian",
+  kerja: "kerja",
+  "luar-negeri": "luar-negeri",
 };
 
 // The goals as option cards: three in a row from 700px, stacked on phones.
@@ -32,7 +30,7 @@ const TujuanPilihan = ({
         onClick={() => onChange(t.id)}
         title={t.label}
         desc={t.desc}
-        icon={ICON[t.id]}
+        gambar={GAMBAR[t.id]}
       />
     ))}
   </div>

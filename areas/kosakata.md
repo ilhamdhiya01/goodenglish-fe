@@ -62,6 +62,9 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
 - `notes-v2-<level>.js` + `notes-v2-index.js`: penjelasan kata, DIBUAT
   OTOMATIS per batch. Ubah isinya langsung di file, jaga gaya "satu kata satu
   penjelasan, kalimat utuh".
+- `goal-pre.js`: paket kata per tujuan belajar (`VOCAB_GOAL[tujuan][minggu]`),
+  hanya Pre-intermediate, ±25 kartu per minggu per tujuan. Terjemahan
+  contohnya ada di file yang sama.
 - `ex-id.js`: terjemahan Indonesia tiap contoh kalimat (kunci = kalimat
   Inggris tanpa keterangan dalam kurung).
 - `meaning-context.ts`: arti per konteks; `alternatives.ts`: cara lain
@@ -79,12 +82,17 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
 - Tes cepat "Minggu ini" (20 soal, lulus 16) dibuka dari `/vocab?tes` dan
   dihitung checkpoint Kosakata ([rencana](rencana.md)).
 - Satu komponen untuk desktop dan HP; HP hanya beda gaya.
+- Paket tujuan: `levelData(level, custom, tujuan)` menambah kata paket setelah
+  kata inti, lalu dedupe (kata inti menang). Pelajar (shell, Ulang, ujian
+  naik level, pemilih level, lompat ke kata) memakai tujuannya; admin dan tes
+  penempatan tanpa paket. Ganti tujuan = kartu paket lama tidak tampil dan
+  tidak jatuh tempo di Ulang, progresnya tetap tersimpan per kunci.
 
 ## Tes
 
 - Unit: `lib/content/__tests__/`, `lib/helpers/__tests__/` (srs, derived,
   target, typed-answer, word-twins, word-card, lemma, review-quiz, due-keys,
-  word-dedupe), `components/features/vocab/**/__tests__/`,
+  word-dedupe, goal-pack), `components/features/vocab/**/__tests__/`,
   `components/features/review/**/__tests__/`.
 - E2E: `vocab.spec.ts`, `content.spec.ts`, `flows.spec.ts`,
   `plan-review.spec.ts` (Ulang dari Rencana), lalu `e2e:visual` sebagai
