@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
+import MinimalPairsTab from "@/components/features/listening/MinimalPairsTab";
 import ListItem from "@/components/shared/patterns/list-item";
 import TargetMark from "@/components/shared/patterns/target-mark";
 import WordTile from "@/components/shared/patterns/word-tile";
@@ -83,14 +84,14 @@ const PronPage = React.memo(
     const at = PRON_SECS.findIndex(([id]) => id === sec);
 
     return (
-      <section className="flex flex-col gap-[22px] max-md:gap-3">
+      <section className="group/pron flex flex-col gap-[22px] max-md:gap-3">
         {/* Picking a part: a sheet behind the title on phones (mock HP),
             a row of tabs wider. The parts themselves are the same. */}
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={() => setPicking(true)}
-          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring md:hidden"
+          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring group-has-[[data-focus-screen]]/pron:hidden md:hidden"
         >
           <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
             Pelafalan · {at + 1} dari {PRON_SECS.length}
@@ -133,7 +134,7 @@ const PronPage = React.memo(
           }
         />
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2.5 max-md:group-has-[[data-focus-screen]]/pron:hidden">
           <LineTabs
             label="Bagian Pelafalan"
             value={sec}
@@ -209,7 +210,7 @@ const PronPage = React.memo(
                     ))}
                   </div>
                   {/* Two real words that differ only in this sound (also
-                    quizzed in Menyimak › Bunyi mirip). */}
+                    quizzed in Pelafalan › Bunyi mirip). */}
                   {s.wordPairs && (
                     <div className="flex flex-col gap-2 border-t-2 border-dashed border-line pt-3">
                       <SectionLabel>Pasangan kata (beda arti)</SectionLabel>
@@ -411,6 +412,10 @@ const PronPage = React.memo(
             )}
           </div>
         )}
+
+        {/* Hear one word of a pair, pick which (results in the Menyimak
+            progress doc). */}
+        {sec === "bunyi" && <MinimalPairsTab />}
 
         {sec === "stuck" && (
           <>

@@ -1,7 +1,5 @@
-import { redirect } from "next/navigation";
+import { Listening } from "@/components/features/listening";
 
-import { ROUTES } from "@/routes";
-
-const ListeningIndex = () => redirect(ROUTES.listeningTab("dikte"));
+const ListeningIndex = () => <Listening.ListeningHome />;
 
 export default ListeningIndex;

@@ -57,7 +57,7 @@ export const SKILLS: {
     label: "Menyimak",
     noun: "menyimak",
     menus: ["listening"],
-    href: "/listening/dikte",
+    href: "/listening",
   },
   {
     id: "reading",
@@ -333,11 +333,11 @@ export const buildProgressReport = (
   const weakSound = [...sounds.entries()]
     .filter(([, v]) => v.total >= 3 && v.right / v.total < 0.8)
     .sort((a, b) => a[1].right / a[1].total - b[1].right / b[1].total)[0];
-  if (weakSound && can("/listening/bunyi"))
+  if (weakSound && can("/pronunciation"))
     focus.push({
       title: `Latih bunyi "${weakSound[0]}"`,
       reason: `Baru ${Math.round((weakSound[1].right / weakSound[1].total) * 100)}% benar dari ${weakSound[1].total} soal Bunyi mirip.`,
-      href: "/listening/bunyi",
+      href: "/pronunciation?bagian=bunyi",
       cta: "Latih bunyi",
     });
   for (const s of zeroSkills) {

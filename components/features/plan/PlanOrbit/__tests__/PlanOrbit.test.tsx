@@ -25,8 +25,8 @@ const ulang = step("ulang", "Ulang", { selesai: true });
 const kata = step("kata", "Kata", { progres: { n: 2, dari: 6 } });
 const masuk = step("masuk", "Masuk", {
   alternatif: {
-    judul: "Tidak ada bahan? Satu set Dikte",
-    tautan: "/listening/dikte",
+    judul: "Tidak ada bahan? Satu audio Menyimak",
+    tautan: "/listening",
   },
 });
 const hari = {
@@ -80,8 +80,10 @@ describe("PlanOrbit", () => {
       "true",
     );
     expect(
-      screen.getByRole("link", { name: "Tidak ada bahan? Satu set Dikte →" }),
-    ).toHaveAttribute("href", "/listening/dikte");
+      screen.getByRole("link", {
+        name: "Tidak ada bahan? Satu audio Menyimak →",
+      }),
+    ).toHaveAttribute("href", "/listening");
     fireEvent.click(screen.getByRole("radio", { name: "Ulang, selesai" }));
     expect(screen.getByText("Selesai")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Buka" })).toBeNull();

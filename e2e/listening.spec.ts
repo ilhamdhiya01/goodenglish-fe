@@ -3,12 +3,18 @@ import type { Page } from "@playwright/test";
 
 import { acceptConfirm, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { adminSession, listeningSession, spoken } from "./support/mock-api";
+import {
+  adminSession,
+  listeningSession,
+  listenItem,
+  now,
+  spoken,
+} from "./support/mock-api";
 
-// "Menyimak": dictation, listen & answer, minimal pairs, and the admin bank.
-// Headless runs make no sound; window.__spoken tells the test what was played.
+// "Menyimak": one audio in five steps (mock "Menyimak satu audio"), Bunyi
+// mirip in Pelafalan, and the admin bank. Headless runs make no sound;
+// window.__spoken tells the test what was played.
 
-// Phone: the big round button and the one under it share the name.
 const putar = (page: Page) =>
   page.getByRole("button", { name: "Putar", exact: true }).first();
 
@@ -17,169 +23,199 @@ const lastSpoken = async (page: Page) => {
   return s[s.length - 1];
 };
 
+// Days are WIB, as the server makes them.
+const wib = (daysAgo: number) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(
+    now() - daysAgo * 86_400_000,
+  );
+
+const ITEMS = [
+  listenItem("today", 0, { day: wib(0), title: "Rina dan Dan sebelum rapat" }),
+  listenItem("old", 0, { day: wib(1), title: "Konfirmasi ke tim" }),
+  listenItem("w1", 1, { title: "Memesan ruang rapat" }),
+];
+const LINES = ITEMS[0].lines.map((l) => l.text);
+
+const audioSession = {
+  mock: {
+    session: listeningSession,
+    progress: { level: "pre" },
+    listeningItems: ITEMS,
+  },
+};
+
 test.describe("pelajar", () => {
-  test.use({ mock: { session: listeningSession, progress: { level: "pre" } } });
-  // Whole sets (10–20 questions) take a while when tests run in parallel.
+  test.use(audioSession);
   test.describe.configure({ timeout: 90_000 });
 
-  test("/listening membuka Dikte; tahap 2 terkunci", async ({ page }) => {
+  test("beranda: audio hari ini, checkpoint, minggu ini, sebelumnya", async ({
+    page,
+  }) => {
     await openApp(page, "/listening");
-    await expect(page).toHaveURL(/\/listening\/dikte$/);
-    // AppShell also has a screen-reader <h1> with the menu name.
     await expect(
       page.getByRole("heading", { name: "Menyimak", level: 2 }),
     ).toBeVisible();
+    await expect(page.getByText("Rina dan Dan sebelum rapat")).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Dikte" }).first(),
-    ).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("radio", { name: /^Tahap 2/ })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
-  });
-
-  test("Dikte: satu set penuh, tanda per kata, Coba lagi, tahap 2 terbuka", async ({
-    page,
-    api,
-  }) => {
-    await openApp(page, "/listening/dikte");
-    await page.getByRole("button", { name: "Mulai tahap 1" }).click();
-    const box = page.getByRole("textbox", { name: "Tulis yang kamu dengar" });
-
-    for (let i = 0; i < 10; i++) {
-      await expect(
-        page.getByText(new RegExp(`kalimat ${i + 1} ?/ ?10$`, "i")),
-      ).toBeVisible();
-      await putar(page).click();
-      const text = await lastSpoken(page);
-      const words = text.split(" ");
-      if (i < 2) {
-        // A word left out: marked as missing, not 100%.
-        await box.fill(words.slice(0, -1).join(" "));
-        await page.getByRole("button", { name: "Periksa" }).click();
-        await expect(page.getByText(/Terlewat:/).first()).toBeAttached();
-        await expect(
-          page.getByRole("button", { name: "Coba lagi" }),
-        ).toBeVisible();
-        if (i === 0) {
-          await page.getByRole("button", { name: "Coba lagi" }).click();
-          await box.fill(text.toUpperCase());
-          await page.getByRole("button", { name: "Periksa" }).click();
-          await expect(page.getByText("100%", { exact: true })).toBeVisible();
-          await expect(
-            page.getByRole("button", { name: "Coba lagi" }),
-          ).toHaveCount(0);
-        } else {
-          // Before the retry the right sentence stays hidden; only the
-          // place of the missing word is marked (pilot urutan 7).
-          await expect(page.getByText(/Terlewat:\s*___/).first()).toBeVisible();
-          await expect(page.getByText(text, { exact: true })).toHaveCount(0);
-          await page.getByRole("button", { name: "Lihat jawaban" }).click();
-          await expect(page.getByText(text, { exact: true })).toBeVisible();
-        }
-      } else {
-        await box.fill(text);
-        await page.getByRole("button", { name: "Periksa" }).click();
-      }
-      await page
-        .getByRole("button", { name: i < 9 ? "Lanjut" : "Lihat hasil" })
-        .click();
-    }
-
-    await expect(page.getByText(/Hasil set · tahap 1/)).toBeVisible();
-    await expect(page.getByText(/Tahap 2 (sekarang )?terbuka/)).toBeVisible();
-    await expect(page.getByText(/9 dari 10 kalimat sempurna/)).toBeVisible();
-    // Back on the stages, stage 1 shows its last score.
-    await page
-      .getByRole("button", {
-        name: test.info().project.name === "mobile" ? "Kembali" : "Ganti tahap",
-      })
-      .click();
-    await expect(page.getByText(/^terakhir \d+%$/)).toBeVisible();
-
-    await expect
-      .poll(
-        () =>
-          (api.lastPut("listening") as { stages?: object } | undefined)?.stages,
-      )
-      .toEqual({ dikte: 2 });
-    const doc = api.lastPut("listening") as {
-      results: { tab: string; stage: number; questions: number }[];
-    };
-    expect(doc.results[0]).toMatchObject({
-      tab: "dikte",
-      stage: 1,
-      questions: 10,
-    });
-    // The sentence left wrong went to Buku kesalahanku.
-    const mistakes = (
-      api.lastPut("mistakes") as {
-        items: { source: string; category: string }[];
-      }
-    ).items;
-    expect(mistakes).toHaveLength(1);
-    expect(mistakes[0]).toMatchObject({
-      source: "Dikte",
-      category: "menyimak",
-    });
-  });
-
-  test("Dengar & jawab: transkrip baru muncul setelah menjawab", async ({
-    page,
-  }) => {
-    await openApp(page, "/listening/dengar");
-    await page.getByRole("button", { name: "Mulai tahap 1" }).click();
-    for (let k = 0; k < 2; k++) {
-      await expect(
-        page.getByText(/Hello, the train leaves at ten/),
-      ).toHaveCount(0);
-      await putar(page).click();
-      expect(await spoken(page)).toEqual(
-        expect.arrayContaining([expect.stringMatching(/^Hello, the train/)]),
-      );
-      // Phones list every question; wider screens show one at a time.
-      const wide = test.info().project.name !== "mobile";
-      if (!wide && k === 0) {
-        await expect(
-          page.getByRole("heading", { name: "Dengar & jawab · Tahap 1" }),
-        ).toBeVisible();
-        await expect(page.getByRole("link", { name: "Dikte" })).toBeHidden();
-      }
-      await expect(
-        page.getByRole("button", {
-          name: wide ? "Lanjut" : "Periksa jawaban",
-        }),
-      ).toBeDisabled();
-      for (const pick of ["At ten", "Two"]) {
-        await page.getByRole("button", { name: pick }).click();
-        if (wide) await page.getByRole("button", { name: "Lanjut" }).click();
-      }
-      await page.getByRole("button", { name: "B", exact: true }).click();
-      await page.getByRole("button", { name: "Periksa jawaban" }).click();
-      await expect(page.getByText(/Transkrip/)).toBeVisible();
-      await expect(
-        page.getByText(/Hello, the train leaves at ten/),
-      ).toBeVisible();
-      await expect(
-        page.getByText('Disebut "at ten".', { exact: false }),
-      ).toBeVisible();
-      await page
-        .getByRole("button", {
-          name: k === 0 ? "Soal berikutnya" : "Lihat hasil",
-        })
-        .click();
-    }
-    await expect(page.getByText("Akurasi 100%")).toBeVisible();
-    await expect(page.getByText("6 dari 6 soal benar")).toBeVisible();
+      page.getByRole("link", { name: "Mulai dengar" }),
+    ).toHaveAttribute("href", "/listening/today");
     await expect(
-      page.getByRole("button", { name: "Lanjut ke tahap 2" }),
+      page.getByText("Belum dikerjakan", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Memesan ruang rapat.*Belum/ }),
+    ).toHaveAttribute("href", "/listening/w1");
+    await expect(
+      page.getByRole("link", {
+        name: /Konfirmasi ke tim.*Kemarin · Percakapan/,
+      }),
     ).toBeVisible();
   });
 
-  test("Bunyi mirip: hasil per bunyi dan link ke Pelafalan", async ({
+  test("satu audio: lima langkah sampai hasil dan checkpoint", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/listening");
+    await page.getByRole("link", { name: "Mulai dengar" }).click();
+    await expect(page).toHaveURL(/\/listening\/today$/);
+
+    // 1. Paham isi: every message plays at once, text closed.
+    await expect(
+      page.getByRole("heading", { name: "Paham isi", level: 1 }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("1 dari 5 · Rina dan Dan sebelum rapat"),
+    ).toBeVisible();
+    await expect.poll(() => spoken(page)).toEqual(LINES);
+    await expect(page.getByText(LINES[1])).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Lanjut" })).toBeDisabled();
+    await page.getByRole("button", { name: "Rencana rapat hari ini" }).click();
+    await expect(page.getByText(/^Belum tepat\./)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Laporan yang belum selesai/ }),
+    ).toBeDisabled();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+
+    // 2. Detail: two questions, one at a time; a message replays on tap.
+    await expect(
+      page.getByRole("heading", { name: "Detail", level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByText("Soal 1 dari 2")).toBeVisible();
+    await page.getByRole("button", { name: "Putar pesan 6 dari Dan" }).click();
+    expect(await lastSpoken(page)).toBe(LINES[5]);
+    await page.getByRole("button", { name: "Sore ini" }).click();
+    await expect(page.getByText(/^Benar\./)).toBeVisible();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+    await expect(page.getByText("Soal 2 dari 2")).toBeVisible();
+    await page
+      .getByRole("button", { name: "Angka penjualan dari Maya" })
+      .click();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+
+    // 3. Tangkap kata: two run-together words, two gaps.
+    await expect(
+      page.getByRole("heading", { name: "Tangkap kata", level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByText("Sedang dikerjakan")).toBeVisible();
+    // Phones show only the message worked on and its neighbours.
+    await expect(
+      page
+        .getByRole("button", { name: /^Putar pesan \d/ })
+        .filter({ visible: true }),
+    ).toHaveCount(test.info().project.name === "mobile" ? 3 : 6);
+    await page
+      .getByRole("button", { name: "Putar Pesan Rina yang pertama" })
+      .click();
+    expect(await lastSpoken(page)).toBe(LINES[0]);
+    await expect(page.getByRole("button", { name: "Periksa" })).toBeDisabled();
+    await page.getByRole("textbox", { name: "Kata pertama" }).fill("Did");
+    await page.getByRole("textbox", { name: "Kata kedua" }).fill("you");
+    await page.getByRole("button", { name: "Periksa" }).click();
+    await expect(
+      page.getByText(/^Benar: "Did you"\. Sering terdengar seperti "didja"/),
+    ).toBeVisible();
+    // The message opens once its gap is checked.
+    await expect(page.getByText(LINES[0])).toBeVisible();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+    await expect(page.getByText("Pesan Dan yang pertama")).toBeVisible();
+    await page.getByRole("textbox", { name: "Kata pertama" }).fill("going");
+    await page.getByRole("textbox", { name: "Kata kedua" }).fill("too");
+    await page.getByRole("button", { name: "Periksa" }).click();
+    await expect(page.getByText(/^Jawabannya: "going to"/)).toBeVisible();
+    await page.getByRole("button", { name: "Lanjut" }).click();
+
+    // 4. Dikte: one message, marked word by word.
+    await expect(
+      page.getByRole("heading", { name: "Dikte", level: 1 }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Putar Pesan Dan yang kedua" })
+      .click();
+    expect(await lastSpoken(page)).toBe(LINES[3]);
+    await page.getByRole("button", { name: "Pelan" }).click();
+    await page
+      .getByRole("textbox", { name: "Tulis yang kamu dengar." })
+      .fill("I'm still waiting for the sales number from Maya.");
+    await page.getByRole("button", { name: "Periksa" }).click();
+    await expect(page.getByText("✓ 9 dari 10 kata benar (90%)")).toBeVisible();
+    await page.getByRole("button", { name: "Lihat hasil" }).click();
+
+    // 5. Hasil: scores, checkpoint, transcript with notes.
+    await expect(
+      page.getByRole("heading", { name: "Hasil", level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByText("2 / 3")).toBeVisible();
+    await expect(page.getByText("1 / 2")).toBeVisible();
+    await expect(page.getByText("Checkpoint terpenuhi")).toBeVisible();
+    await expect(page.getByText('✓ "Did you" tertangkap')).toBeVisible();
+    await expect(page.getByText('✗ "going to" terlewat')).toBeVisible();
+    await expect(page.getByText("✓ Dikte 90%")).toBeVisible();
+    await expect(
+      page.getByText("hold something up = menghambat"),
+    ).toBeVisible();
+    await expect
+      .poll(() => api.laporan.map((l) => [l.jenis, l.skor, l.total]).sort())
+      .toEqual([
+        ["dengar_selesai", 2, 3],
+        ["dikte_selesai", 9, 10],
+      ]);
+
+    await page.getByRole("link", { name: "Selesai" }).click();
+    await expect(page).toHaveURL(/\/listening$/);
+    await expect(
+      page.getByText("Skor dikte terbaik: 90% (syarat 80%)"),
+    ).toBeVisible();
+    await expect(page.getByText("Lulus", { exact: true })).toBeVisible();
+  });
+
+  test("Keluar di tengah alur minta konfirmasi", async ({ page }) => {
+    await openApp(page, "/listening/w1");
+    await expect(
+      page.getByRole("heading", { name: "Paham isi", level: 1 }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Keluar" }).click();
+    await expect(page.getByText("Progres audio ini akan hilang")).toBeVisible();
+    await acceptConfirm(page, "Keluar");
+    await expect(page).toHaveURL(/\/listening$/);
+  });
+
+  test("link lama: Dikte dan Dengar ke beranda, Bunyi mirip ke Pelafalan", async ({
     page,
   }) => {
+    await openApp(page, "/listening/dikte");
+    await expect(page).toHaveURL(/\/listening$/);
     await openApp(page, "/listening/bunyi");
+    await expect(page).toHaveURL(/\/pronunciation\?bagian=bunyi$/);
+    await expect(
+      page.getByRole("button", { name: "Mulai tahap 1" }),
+    ).toBeVisible();
+  });
+
+  test("Pelafalan › Bunyi mirip: hasil per bunyi dan link ke Bunyi sulit", async ({
+    page,
+  }) => {
+    await openApp(page, "/pronunciation?bagian=bunyi");
     await page.getByRole("button", { name: "Mulai tahap 1" }).click();
     for (let i = 0; i < 20; i++) {
       await expect(
@@ -218,9 +254,9 @@ test.describe("pelajar", () => {
 });
 
 test.describe("aksesibilitas", () => {
-  test.use({ mock: { session: listeningSession, progress: { level: "pre" } } });
+  test.use(audioSession);
 
-  test("axe: ketiga tab dan layar soal", async ({ page }) => {
+  test("axe: beranda, soal, Tangkap kata, Hasil", async ({ page }) => {
     test.setTimeout(90_000);
     const check = async (where: string) => {
       const { violations } = await new AxeBuilder({ page })
@@ -231,17 +267,38 @@ test.describe("aksesibilitas", () => {
         where,
       ).toEqual([]);
     };
-    for (const tab of ["dikte", "dengar", "bunyi"]) {
-      await openApp(page, `/listening/${tab}`);
-      await check(`${tab} awal`);
-      await page.getByRole("button", { name: "Mulai tahap 1" }).click();
-      await putar(page).click();
-      await check(`${tab} soal`);
+    await openApp(page, "/listening");
+    await check("beranda");
+    await openApp(page, "/listening/today");
+    await page
+      .getByRole("button", { name: "Laporan yang belum selesai" })
+      .click();
+    await check("soal");
+    for (const a of ["Sore ini", "Angka penjualan dari Maya"]) {
+      await page.getByRole("button", { name: "Lanjut" }).click();
+      await page.getByRole("button", { name: a }).click();
     }
+    await page.getByRole("button", { name: "Lanjut" }).click();
+    await check("Tangkap kata");
+    for (const [a, b] of [
+      ["did", "you"],
+      ["going", "to"],
+    ]) {
+      await page.getByRole("textbox", { name: "Kata pertama" }).fill(a);
+      await page.getByRole("textbox", { name: "Kata kedua" }).fill(b);
+      await page.getByRole("button", { name: "Periksa" }).click();
+      await page.getByRole("button", { name: "Lanjut" }).click();
+    }
+    await page
+      .getByRole("textbox", { name: "Tulis yang kamu dengar." })
+      .fill(LINES[3]);
+    await page.getByRole("button", { name: "Periksa" }).click();
+    await page.getByRole("button", { name: "Lihat hasil" }).click();
+    await check("Hasil");
   });
 });
 
-test.describe("belum ada soal Dengar & jawab", () => {
+test.describe("belum ada audio", () => {
   test.use({
     mock: {
       session: listeningSession,
@@ -251,8 +308,11 @@ test.describe("belum ada soal Dengar & jawab", () => {
   });
 
   test("menampilkan pesan, bukan error", async ({ page }) => {
-    await openApp(page, "/listening/dengar");
-    await expect(page.getByText(/Belum ada soal Dengar & jawab/)).toBeVisible();
+    await openApp(page, "/listening");
+    await expect(page.getByText("Belum ada audio hari ini.")).toBeVisible();
+    await expect(
+      page.getByText("Belum ada audio untuk minggu 1."),
+    ).toBeVisible();
   });
 });
 

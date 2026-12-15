@@ -18,7 +18,7 @@ export const RENCANA = {
   kataHarian: 6,
   /** Bacaan dihitung selesai dengan skor ≥ ini (dari 5). */
   bacaanLulus: 4,
-  /** Dengar & jawab dihitung dengan bagian benar ≥ ini. */
+  /** Soal Menyimak (isi dan detail) dihitung dengan bagian benar ≥ ini. */
   dengarLulus: 2 / 3,
   /** Bentuk: latihan grammar hari itu dihitung lulus dengan bagian benar ≥ ini. */
   latihanLulus: 0.8,
@@ -30,7 +30,7 @@ export const RENCANA = {
   tesCepatLulus: 16 / 20,
   /** Checkpoint: hari dengan latihan grammar harian lulus, dalam minggu itu. */
   checkpointLatihanHari: 3,
-  /** Checkpoint: satu set Dikte dengan bagian kata benar ≥ ini. */
+  /** Checkpoint: dikte satu audio Menyimak dengan bagian kata benar ≥ ini. */
   dikteLulus: 0.8,
   /** Checkpoint lulus dengan syarat terpenuhi sebanyak ini (dari 4). */
   checkpointLulus: 3,
@@ -65,7 +65,7 @@ export type Saring =
   | "minggu_aktif"
   /** Bacaan dengan skor ≥ bacaanLulus yang baru pertama kali selesai. */
   | "bacaan_lulus"
-  /** Dengar & jawab dengan bagian benar ≥ dengarLulus. */
+  /** Soal Menyimak dengan bagian benar ≥ dengarLulus. */
   | "dengar_lulus"
   /** Latihan grammar hari ini selesai dengan bagian benar ≥ latihanLulus. */
   | "latihan_hari_ini"
@@ -246,8 +246,8 @@ export const LANGKAH: DefLangkah[] = [
     durasi: SEMUA_DURASI,
     streak: HARI_KERJA,
     alternatif: {
-      judul: "Tidak ada bahan? Satu set Dikte",
-      tautan: "/listening/dikte",
+      judul: "Tidak ada bahan? Satu audio Menyimak",
+      tautan: "/listening",
     },
     // Jenis masukan mana pun dihitung, Dikte paling akhir (cadangan).
     selesaiBila: [
@@ -267,12 +267,12 @@ export const LANGKAH: DefLangkah[] = [
       { jenis: "dikte_selesai", ambang: 1, eksklusif: true },
     ],
     perHari: {
-      2: { isi: "Satu set Dengar & jawab.", tautan: "/listening/dengar" },
+      2: { isi: "Satu audio Menyimak.", tautan: "/listening" },
       3: {
         isi: "Putar dialog Skenario minggu ini sampai habis.",
         tautan: "/scenario?s={skenario}",
       },
-      5: { isi: "Satu set Dengar & jawab.", tautan: "/listening/dengar" },
+      5: { isi: "Satu audio Menyimak.", tautan: "/listening" },
     },
   },
   {
@@ -334,8 +334,8 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "lancar",
     judul: "Lancar",
-    isi: "Satu set Dikte dari kalimat yang sudah kamu kenal.",
-    tautan: "/listening/dikte",
+    isi: "Satu audio Menyimak sampai langkah Dikte selesai.",
+    tautan: "/listening",
     menu: ["listening"],
     hari: HARI_KERJA,
     durasi: [25, 40],
@@ -346,13 +346,13 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "ekstra_masuk",
     judul: "Tambahan",
-    isi: "Satu Bacaan atau Dengar & jawab lagi.",
+    isi: "Satu Bacaan atau audio Menyimak lagi.",
     tautan: "/reading",
     menu: ["reading", "listening"],
     hari: HARI_KERJA,
     durasi: [40],
     streak: [],
-    alternatif: { judul: "Dengar & jawab", tautan: "/listening/dengar" },
+    alternatif: { judul: "Audio Menyimak", tautan: "/listening" },
     selesaiBila: [
       {
         jenis: "bacaan_selesai",
@@ -436,8 +436,8 @@ export const CHECKPOINT: DefCheckpoint[] = [
   {
     id: "menyimak",
     judul: "Menyimak",
-    isi: "Selesaikan satu set Dikte dengan minimal 80% kata benar.",
-    tautan: "/listening/dikte",
+    isi: "Selesaikan satu audio Menyimak dengan dikte minimal 80% kata benar.",
+    tautan: "/listening",
     menu: "listening",
     jenis: ["dikte_selesai"],
   },

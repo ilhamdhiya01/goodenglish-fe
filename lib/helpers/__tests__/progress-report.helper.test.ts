@@ -116,9 +116,9 @@ describe("buildProgressReport", () => {
       "Minggu ini belum latihan membaca.",
     ]);
     expect(r.focus.map((f) => f.href)).toEqual([
-      "/listening/bunyi",
+      "/pronunciation?bagian=bunyi",
       "/grammar/tense",
-      "/listening/dikte",
+      "/listening",
     ]);
   });
 

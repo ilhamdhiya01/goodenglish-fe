@@ -22,7 +22,7 @@ export const ROUTES = {
   ADMIN_AI: "/admin/ai",
   grammarSub: (sub: string) => `/grammar/${sub}`,
   roleplay: (scenarioId: string) => `/scenario/roleplay/${scenarioId}`,
-  listeningTab: (tab: string) => `/listening/${tab}`,
+  listeningAudio: (id: string) => `/listening/${id}`,
   readingText: (id: string) => `/reading/${id}`,
 } as const;
 

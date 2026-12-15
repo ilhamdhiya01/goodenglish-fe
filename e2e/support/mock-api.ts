@@ -188,42 +188,64 @@ export const readingText = (id: string, week = 1, o: object = {}) => ({
   ...o,
 });
 
-const words = (n: number, w: string) =>
-  Array.from({ length: n }, (_, i) => `${w}${i % 7}`).join(" ");
-
-/** A published "Dengar & jawab" item (level pre). */
+/** A published Menyimak audio (level pre): Rina and Dan before a meeting.
+ * Run-together phrases on lines 1 and 2 (did you, going to), so the flow
+ * has both "Tangkap kata" gaps; line 4 is the one dictated. */
 export const listenItem = (id: string, week = 1, o: object = {}) => ({
   id,
   level: "pre",
   week,
+  day: null,
   status: "published",
   type: "dialog",
   title: `Item ${id}`,
+  speakers: {
+    A: { name: "Rina", gender: "f" },
+    B: { name: "Dan", gender: "m" },
+  },
   lines: [
-    { speaker: "A", text: `Hello, the train leaves at ten. ${words(26, "a")}` },
+    { speaker: "A", text: "Morning, Dan. Did you finish the report?" },
+    { speaker: "B", text: "Not yet. I'm going to send it this afternoon." },
+    {
+      speaker: "A",
+      text: "Okay. What's holding it up?",
+      note: "hold something up = menghambat",
+    },
     {
       speaker: "B",
-      text: `Thanks, I will take platform two. ${words(26, "b")}`,
+      text: "I'm still waiting for the sales numbers from Maya.",
     },
+    { speaker: "A", text: "Got it. Can you tell me when it's done?" },
+    { speaker: "B", text: "Sure. I'll message you before three." },
   ],
   questions: [
     {
-      question: "When does the train leave?",
-      options: ["At nine", "At ten", "At eleven", "At noon"],
+      question: "Mereka sedang membicarakan apa?",
+      options: [
+        "Rencana rapat hari ini",
+        "Laporan yang belum selesai",
+        "Jadwal perjalanan dinas",
+        "Liburan kantor",
+      ],
       answerIndex: 1,
-      explanationId: 'Disebut "at ten".',
+      explanationId: 'Rina bertanya "Did you finish the report?".',
     },
     {
-      question: "Which platform?",
-      options: ["One", "Two", "Three", "Four"],
+      question: "Kapan Dan akan mengirim laporan?",
+      options: ["Pagi ini", "Sore ini", "Besok", "Minggu depan"],
       answerIndex: 1,
-      explanationId: 'Disebut "platform two".',
+      explanationId: 'Dan bilang "this afternoon".',
     },
     {
-      question: "Who says thanks?",
-      options: ["A", "B", "Both", "Nobody"],
-      answerIndex: 1,
-      explanationId: "B yang berterima kasih.",
+      question: "Dan masih menunggu apa?",
+      options: [
+        "Angka penjualan dari Maya",
+        "Persetujuan dari Rina",
+        "Laptop pengganti",
+        "Email dari klien",
+      ],
+      answerIndex: 0,
+      explanationId: 'Ia "waiting for the sales numbers from Maya".',
     },
   ],
   wordCount: 70,
@@ -272,7 +294,7 @@ export interface MockOptions {
   roleplayTranscript?: string;
   /** How many "Main peran" turns fail (502) before they work. */
   roleplayFailTurns?: number;
-  /** Published Dengar & jawab items the learner gets (default: 2). */
+  /** Published Menyimak audio the learner gets (default: 2 of week 1). */
   listeningItems?: unknown[];
   /** Published Bacaan texts the learner gets (default: 2 in week 1). */
   readingTexts?: unknown[];

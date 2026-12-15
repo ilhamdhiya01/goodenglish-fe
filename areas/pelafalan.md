@@ -1,6 +1,7 @@
 # Pelafalan
 
-Halaman Pelafalan: bunyi, pasangan kata, contoh dengan suara.
+Halaman Pelafalan: bunyi, pasangan kata, contoh dengan suara, dan bagian
+Bunyi mirip (`?bagian=bunyi`).
 
 ## Lingkup
 
@@ -10,13 +11,15 @@ Halaman Pelafalan: bunyi, pasangan kata, contoh dengan suara.
 - `lib/content/pron-extra.ts`
 - `lib/content/raw/pron.js`
 
-Bersama: suara (TTS Kokoro, `speech.helper.ts`, `useSpeaking`) di
+Bersama: Bunyi mirip memakai `MinimalPairsTab` dan datanya dari
+[menyimak](menyimak.md) (`components/features/listening/MinimalPairsTab/`,
+`minimal-pairs.helper.ts`). Suara (TTS Kokoro, `speech.helper.ts`, `useSpeaking`) di
 [kerangka](kerangka.md).
 
 ## Tes
 
 - Tidak ada spec khusus. E2E yang menyentuh: `screens.spec.ts`,
-  `a11y.spec.ts`, `e2e:visual`.
+  `a11y.spec.ts`, `e2e:visual`, `listening.spec.ts` (Bunyi mirip).
 
 ## Fokus audit
 

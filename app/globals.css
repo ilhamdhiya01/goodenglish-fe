@@ -44,6 +44,12 @@
   --color-accent-edge: #9a4426; /* tepi bawah tombol biru, teks biru di atas tint */
   --color-accent-tint: #f7e8e0; /* latar item aktif */
   --color-orb: #f7e8e0; /* dasar bola suara (PlayPulse), sama dengan mock Menyimak */
+  /* Pesan suara Menyimak (mock "Menyimak satu audio"): gelembung dan garis
+     gelombang pembicara pertama (kiri) dan kedua (kanan). */
+  --color-bubble-a: #fbeee6;
+  --color-bubble-b: #e8eff5;
+  --color-wave-a: var(--color-accent);
+  --color-wave-b: #33485c;
   /* Orbit pilih tahap Menyimak (nilai persis dari mock): isi bola
      terkunci, latar panah dan bola netral, tepi bawah panah dan garis
      putus-putus, tepi gelap bola depan, angka di atas bola berwarna. */
@@ -67,6 +73,7 @@
   --color-bad-bg: #fbe9e5;
   --color-bad-line: #eba59c;
   --color-warn: #8a5300; /* teks "Hampir" (nyaris benar); 5.5:1 di putih, 5.1:1 di sunken */
+  --color-warn-bg: #fdf1dc; /* kotak peringatan lembut (Menyimak: suara tertahan, checkpoint belum) */
   --color-ilustrasi: #e3a83a; /* kuning dekoratif ilustrasi pembuka (bukan teks) */
 
   /* Peran komponen (tema Gelap/Retro mengubahnya; di Terang = nilai di atas) */
@@ -234,6 +241,9 @@
   --color-accent-edge: #5ccb8f;
   --color-accent-tint: #1f2c47;
   --color-orb: #22352b;
+  --color-bubble-a: #22352b;
+  --color-bubble-b: #1f2c47;
+  --color-wave-b: #8fb0ff;
   --color-orbit-well: #171b22;
   --color-orbit-raise: #262c35;
   --color-orbit-edge: #4a5364;
@@ -252,6 +262,7 @@
   --color-bad-bg: #3a2222;
   --color-bad-line: #7a4040;
   --color-warn: #f0b45a;
+  --color-warn-bg: #3a2f18;
   --color-ilustrasi: #f0b45a;
   --color-link: #e7eaf0;
   --color-link-line: #e7eaf0;
@@ -329,6 +340,9 @@
   --color-accent-edge: #1f6b43;
   --color-accent-tint: #e6eefb;
   --color-orb: #e3efe6;
+  --color-bubble-a: #f1ebda;
+  --color-bubble-b: #e6eefb;
+  --color-wave-b: #2f4e9e;
   --color-orbit-well: #f1ebda;
   --color-orbit-raise: #fffef8;
   --color-orbit-edge: #a99f88;
@@ -347,6 +361,7 @@
   --color-bad-bg: #fcefec;
   --color-bad-line: #d9a6a0;
   --color-warn: #8a5a00;
+  --color-warn-bg: #fbf0d9;
   --color-ilustrasi: #e0ac3e;
   --color-link: #26303c;
   --color-link-line: #26303c;
@@ -428,6 +443,9 @@
   --color-accent-edge: #9a3416;
   --color-accent-tint: #d7e8e4;
   --color-orb: #f2cf6b;
+  --color-bubble-a: #eaddbf;
+  --color-bubble-b: #d7e8e4;
+  --color-wave-b: #1f6f6b;
   --color-orbit-well: #eaddbf;
   --color-orbit-raise: #fbf5e6;
   --color-orbit-edge: #2b1d14;
@@ -446,6 +464,7 @@
   --color-bad-bg: #f6dccf;
   --color-bad-line: #9e2f12;
   --color-warn: #7a4f00;
+  --color-warn-bg: #f2e2b8;
   --color-ilustrasi: #d99a2b;
   --color-link: #2b1d14;
   --color-link-line: #2b1d14;
@@ -1110,6 +1129,16 @@ input::placeholder {
   0%,
   100% {
     transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+/* Garis gelombang pesan suara Menyimak yang sedang diputar. */
+@keyframes wave-tick {
+  0%,
+  100% {
+    transform: scaleY(0.45);
   }
   50% {
     transform: scaleY(1);
