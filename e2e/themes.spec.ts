@@ -26,13 +26,8 @@ const SCREENS: Screen[] = [
       await page.getByTestId("practice-option").first().click();
     },
   ],
-  [
-    "Dikte",
-    "/listening/dikte",
-    async (page) => {
-      await page.getByRole("button", { name: "Mulai tahap 1" }).click();
-    },
-  ],
+  // One audio: the answer panel and button pinned at the bottom.
+  ["Menyimak", "/listening/li1"],
   ["Skenario", "/scenario"],
 ];
 

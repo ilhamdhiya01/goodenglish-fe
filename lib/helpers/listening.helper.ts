@@ -29,14 +29,6 @@ export interface DictationSentence {
   fast: boolean;
 }
 
-/** Words of a stage: ≤7, 8–12, longer (or fast speech). */
-export const STAGE_RULES: Record<DictationStage, string> = {
-  1: "Kalimat pendek (≤ 7 kata), suara agak pelan",
-  2: "Kalimat sedang (8–12 kata), suara normal",
-  3: "Kalimat panjang atau ucapan cepat (gonna, wanna), suara normal/cepat",
-};
-
-export const DICTATION_PER_SET = 10;
 export const PASS_RATE = 0.8;
 
 const FAST_SPEECH =
@@ -68,24 +60,6 @@ export const cleanSentence = (raw: string): string | null => {
 
 export const stageOf = (s: Pick<DictationSentence, "words" | "fast">) =>
   (s.fast || s.words > 12 ? 3 : s.words >= 8 ? 2 : 1) as DictationStage;
-
-/**
- * Playback speed of a dictation sentence for its stage. Stage 3: genuinely
- * long sentences (> 12 words) at Normal; everything else there (fast speech,
- * or the 10–12 word sentences that fill the stage, since the course has few
- * longer ones) at Cepat, so the stage stays harder than stage 2.
- */
-export const dictationSpeed = (
-  stage: DictationStage,
-  s: Pick<DictationSentence, "fast" | "words">,
-) =>
-  stage === 1
-    ? 0.78
-    : stage === 2
-      ? 0.95
-      : !s.fast && s.words > 12
-        ? 0.95
-        : 1.2;
 
 /** All dictation sentences of a level up to (and including) `upToWeek`. */
 export const dictationPool = (
@@ -133,53 +107,6 @@ export const dictationMeaning = (text: string, scenarios: Scenario[]) =>
     .flatMap((sc) => sc.lines)
     .find((l) => cleanSentence(l[1]) === text)?.[2] ||
   "";
-
-/**
- * `n` sentences for a stage: unseen first, then the rest, shuffled with a
- * seed. If the stage has fewer than `n`, the nearest lengths fill it up
- * (stage 3 takes the longest sentences available).
- */
-export const pickDictation = (
-  pool: DictationSentence[],
-  stage: DictationStage,
-  seen: Record<string, unknown>,
-  seed: number,
-  n = DICTATION_PER_SET,
-  /** Sentences of this week first (pilot urutan 7). */
-  activeWeek?: number,
-): DictationSentence[] => {
-  const r = mulberry(seed || 1);
-  const inStage = pool.filter((s) => stageOf(s) === stage);
-  const thisWeekFirst = (list: DictationSentence[]) =>
-    activeWeek === undefined
-      ? list
-      : [
-          ...list.filter((s) => s.week === activeWeek),
-          ...list.filter((s) => s.week !== activeWeek),
-        ];
-  const fresh = thisWeekFirst(
-    shuffle(
-      r,
-      inStage.filter((s) => !seen[s.id]),
-    ),
-  );
-  const old = thisWeekFirst(
-    shuffle(
-      r,
-      inStage.filter((s) => seen[s.id]),
-    ),
-  );
-  let picked = [...fresh, ...old].slice(0, n);
-  if (picked.length < n) {
-    const have = new Set(picked.map((s) => s.id));
-    const target = stage === 1 ? 5 : stage === 2 ? 10 : 99;
-    const rest = pool
-      .filter((s) => !have.has(s.id))
-      .sort((a, b) => Math.abs(a.words - target) - Math.abs(b.words - target));
-    picked = [...picked, ...rest.slice(0, n - picked.length)];
-  }
-  return picked;
-};
 
 /** Published items of weeks ≤ active week, unseen first. */
 export const pickListenItem = (

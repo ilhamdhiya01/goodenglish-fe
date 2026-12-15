@@ -273,6 +273,8 @@ export interface StatusSyarat {
   ok: boolean;
   /** What was found, e.g. "terbaik 17/20". */
   ket: string;
+  /** Best share found (0–1), where the requirement has one (Menyimak). */
+  nilai?: number;
   wajib: boolean;
 }
 
@@ -292,7 +294,10 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
   );
   const jenis = (j: Laporan["jenis"]) => minggu.filter((l) => l.jenis === j);
 
-  const cek: Record<CheckpointId, { ok: boolean; ket: string }> = (() => {
+  const cek: Record<
+    CheckpointId,
+    { ok: boolean; ket: string; nilai?: number }
+  > = (() => {
     const tes = jenis("tes_cepat_selesai").filter(
       (l) => dataOf(l).lingkup === "week",
     );
@@ -329,7 +334,8 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
         ok: dikteBest >= RENCANA.dikteLulus,
         ket: dikte.length
           ? `terbaik ${Math.round(dikteBest * 100)}%`
-          : "belum ada set Dikte",
+          : "belum ada dikte",
+        nilai: dikte.length ? dikteBest : undefined,
       },
       tugas: {
         ok: mp.length > 0,
@@ -349,6 +355,7 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
     tautan: isi(c.tautan, k),
     ok: cek[c.id].ok,
     ket: cek[c.id].ket,
+    nilai: cek[c.id].nilai,
     wajib: !!c.wajib,
   }));
   const n = syarat.length;

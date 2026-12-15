@@ -9,9 +9,7 @@ import {
   cleanSentence,
   dictationMeaning,
   dictationPool,
-  dictationSpeed,
   lastStageScores,
-  pickDictation,
   pickListeningQuestions,
   pickListenItem,
   stageOf,
@@ -45,14 +43,10 @@ describe("dictationMeaning", () => {
 });
 
 describe("dictation pool and stages", () => {
-  it("has sentences for every stage on every level (fills up when short)", () => {
+  it("has plenty of sentences on every level", () => {
     for (const level of ["beginner", "pre", "inter", "upper"]) {
       const data = levelData(level, []);
-      const pool = dictationPool(data, SC, level, 99);
-      expect(pool.length).toBeGreaterThan(100);
-      for (const st of [1, 2, 3] as const) {
-        expect(pickDictation(pool, st, {}, 7)).toHaveLength(10);
-      }
+      expect(dictationPool(data, SC, level, 99).length).toBeGreaterThan(100);
     }
   });
 
@@ -65,31 +59,11 @@ describe("dictation pool and stages", () => {
     expect(pool.some((s) => s.source === "skenario")).toBe(true);
   });
 
-  it("groups by length and fast speech, with the stage speeds", () => {
+  it("groups by length and fast speech", () => {
     expect(stageOf({ words: 7, fast: false })).toBe(1);
     expect(stageOf({ words: 8, fast: false })).toBe(2);
     expect(stageOf({ words: 13, fast: false })).toBe(3);
     expect(stageOf({ words: 5, fast: true })).toBe(3);
-    expect(dictationSpeed(1, { fast: false, words: 5 })).toBe(0.78);
-    expect(dictationSpeed(2, { fast: false, words: 9 })).toBe(0.95);
-    expect(dictationSpeed(3, { fast: true, words: 6 })).toBe(1.2);
-    // Long sentences at Normal; the shorter ones filling stage 3 at Cepat.
-    expect(dictationSpeed(3, { fast: false, words: 14 })).toBe(0.95);
-    expect(dictationSpeed(3, { fast: false, words: 11 })).toBe(1.2);
-  });
-
-  it("puts unseen sentences first and is stable for a seed", () => {
-    const data = levelData("beginner", []);
-    const pool = dictationPool(data, SC, "beginner", 99);
-    const stage1 = pool.filter((s) => stageOf(s) === 1);
-    const seen = Object.fromEntries(
-      stage1.slice(0, stage1.length - 3).map((s) => [s.id, 1]),
-    );
-    const set = pickDictation(pool, 1, seen, 3);
-    expect(set.slice(0, 3).every((s) => !seen[s.id])).toBe(true);
-    expect(pickDictation(pool, 1, {}, 3)).toEqual(
-      pickDictation(pool, 1, {}, 3),
-    );
   });
 });
 
@@ -141,28 +115,6 @@ describe("listen items and the shared picker", () => {
     expect(r.dictation).toHaveLength(6);
     expect(new Set(r.dictation.map((s) => stageOf(s))).size).toBe(3);
     expect(r.items.map((i) => i.id).sort()).toEqual(["a", "b"]);
-  });
-});
-
-describe("Dikte of the active week first (pilot urutan 7)", () => {
-  it("puts this week's sentences ahead of older ones", () => {
-    const s = (id: string, week: number) => ({
-      id,
-      text: "a b c",
-      meaning: "",
-      source: "kosakata" as const,
-      week,
-      words: 3,
-      fast: false,
-    });
-    const pool = [s("o1", 1), s("o2", 2), s("n1", 3), s("n2", 3)];
-    const picked = pickDictation(pool, 1, {}, 7, 3, 3);
-    expect(
-      picked
-        .slice(0, 2)
-        .map((x) => x.id)
-        .sort(),
-    ).toEqual(["n1", "n2"]);
   });
 });
 

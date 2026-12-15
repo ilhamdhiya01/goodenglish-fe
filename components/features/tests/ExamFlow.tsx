@@ -48,7 +48,7 @@ import { type Gens, useGrammarGens, useListenItems } from "./useTestContent";
 const PRACTICE_LINK: Record<SectionId, [string, string]> = {
   vocab: ["/vocab", "Latih Kosakata"],
   grammar: ["/grammar/tense", "Latihan Grammar"],
-  listening: ["/listening/dikte", "Latih Menyimak › Dikte"],
+  listening: ["/listening", "Latih Menyimak"],
 };
 
 /** Wrong exam answers for Buku kesalahanku (listen comprehension is left

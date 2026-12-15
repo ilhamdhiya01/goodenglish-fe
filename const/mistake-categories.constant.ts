@@ -63,7 +63,7 @@ export const MISTAKE_CATEGORIES: MistakeCategory[] = [
   { id: "urutan-kata", label: "Urutan kata", cheat: "urutan-kata" },
   { id: "terjemahan", label: "Terjemahan langsung", cheat: "kesalahan" },
   { id: "kolokasi", label: "Kolokasi & nada", cheat: "kesalahan" },
-  { id: "menyimak", label: "Menyimak", href: "/listening/dikte" },
+  { id: "menyimak", label: "Menyimak", href: "/listening" },
   { id: FALLBACK_CATEGORY, label: "Lainnya", cheat: "kesalahan" },
 ];
 

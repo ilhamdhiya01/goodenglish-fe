@@ -77,6 +77,30 @@ export const mergeListening = (
   return { results, stages, seen: { ...inc.seen, ...cur.seen }, pairs };
 };
 
+/** Best dictation score (%) of each audio done, by item id. */
+export const audioScores = (results: ListeningResult[]) => {
+  const out: Record<string, number> = {};
+  results.forEach((r) => {
+    if (!r.itemId || r.tab !== "dikte" || !r.total) return;
+    out[r.itemId] = Math.max(
+      out[r.itemId] ?? 0,
+      Math.round((r.score / r.total) * 100),
+    );
+  });
+  return out;
+};
+
+/** One audio worked to the end (AudioFlow). */
+export interface AudioDone {
+  itemId: string;
+  level: string;
+  week: number;
+  /** Words right of the dictated message. */
+  dikte: { score: number; total: number };
+  /** Questions right (gist and details). */
+  paham: { score: number; total: number };
+}
+
 const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
@@ -86,6 +110,12 @@ interface ListeningState extends ListeningData {
    * stage opens. Returns whether it did.
    */
   finishSet: (r: Omit<ListeningResult, "id" | "date">) => { unlocked: boolean };
+  /**
+   * Save an audio: its dictation as a result (best score per audio on the
+   * home list), and tell Rencana both parts: the questions (dengar_selesai)
+   * and the dictation (dikte_selesai, the Menyimak checkpoint).
+   */
+  finishAudio: (a: AudioDone) => void;
   markSeen: (ids: string[]) => void;
   countPair: (pairId: string, right: boolean) => void;
   setAll: (f: (cur: ListeningData) => ListeningData) => void;
@@ -137,6 +167,40 @@ export const useListeningStore = create<ListeningState>((set, get) => {
           },
         );
       return { unlocked };
+    },
+    finishAudio: (a) => {
+      const cur = pick(get());
+      const result: ListeningResult = {
+        id: uid(),
+        date: new Date().toISOString(),
+        tab: "dikte",
+        stage: 0,
+        score: a.dikte.score,
+        total: a.dikte.total,
+        questions: 1,
+        level: a.level,
+        week: a.week,
+        itemId: a.itemId,
+      };
+      commit({
+        ...cur,
+        results: [result, ...cur.results].slice(0, LISTENING_RESULTS_MAX),
+        seen: { ...cur.seen, [a.itemId]: 1 },
+      });
+      useActivityStore.getState().log("listening_set", {
+        meta: { tab: "audio", score: a.dikte.score, total: a.dikte.total },
+      });
+      const base = { level: a.level, week: a.week, data: { tahap: 0 } };
+      laporAktivitas("dengar_selesai", {
+        ...base,
+        skor: a.paham.score,
+        total: a.paham.total,
+      });
+      laporAktivitas("dikte_selesai", {
+        ...base,
+        skor: a.dikte.score,
+        total: a.dikte.total,
+      });
     },
     markSeen: (ids) => {
       const cur = pick(get());

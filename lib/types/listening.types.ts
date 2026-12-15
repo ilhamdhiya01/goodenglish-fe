@@ -3,17 +3,20 @@ import type { LevelId } from "@/lib/types/session.types";
 
 // "Menyimak" (listening practice).
 
+/** Kind of a saved result: an audio's dictation and questions, or a
+ * Bunyi mirip set (Pelafalan). */
 export type ListeningTab = "dikte" | "dengar" | "bunyi";
-
-export const LISTENING_TABS: { id: ListeningTab; label: string }[] = [
-  { id: "dikte", label: "Dikte" },
-  { id: "dengar", label: "Dengar & jawab" },
-  { id: "bunyi", label: "Bunyi mirip" },
-];
 
 export interface ListeningLine {
   speaker: "A" | "B";
   text: string;
+  /** A phrase of the line and its Indonesian meaning ("hold up = menunda"). */
+  note?: string;
+}
+
+export interface ListeningSpeaker {
+  name: string;
+  gender: "f" | "m";
 }
 
 export interface ListeningQuestion {
@@ -33,6 +36,8 @@ export interface ListeningItem {
   title: string;
   lines: ListeningLine[];
   questions: ListeningQuestion[];
+  /** Who speaks; null or missing on older items. */
+  speakers?: { A: ListeningSpeaker; B?: ListeningSpeaker } | null;
   wordCount: number;
   createdBy: string | null;
   publishedAt: string | null;
@@ -61,6 +66,8 @@ export interface ListeningResult {
   week: number;
   /** Dictation: how many times sentences were replayed. */
   replays?: number;
+  /** The audio (listening item) it was done on. */
+  itemId?: string;
 }
 
 /** Progress doc `listening`. */

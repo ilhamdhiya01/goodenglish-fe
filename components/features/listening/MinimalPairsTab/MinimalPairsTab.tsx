@@ -45,7 +45,7 @@ const STAGES = [
   { n: 3, label: "Kata saja", desc: "Hanya katanya, kecepatan normal" },
 ];
 
-// "Menyimak › Bunyi mirip": hear one word of a minimal pair (ship / sip),
+// "Pelafalan › Bunyi mirip": hear one word of a minimal pair (ship / sip),
 // pick which one it was. Results per sound, with a way back to Pelafalan.
 const MinimalPairsTab = () => {
   const { level, week } = useShellData();
@@ -185,7 +185,7 @@ const MinimalPairsTab = () => {
                 href="/pronunciation?bagian=sounds"
                 className="inline-flex min-h-11 items-center self-start text-sm font-bold text-accent-edge underline focus-ring"
               >
-                Perlu latihan → Pelafalan
+                Perlu latihan → Bunyi sulit
               </Link>
             )}
           </>
@@ -220,7 +220,7 @@ const MinimalPairsTab = () => {
                         href="/pronunciation?bagian=sounds"
                         className="inline-flex min-h-11 items-center rounded-md text-[13px] font-semibold text-accent-edge underline focus-ring"
                       >
-                        Perlu latihan → Pelafalan
+                        Perlu latihan → Bunyi sulit
                       </Link>
                     )}
                   </span>

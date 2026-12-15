@@ -37,9 +37,9 @@ export interface DataJenis {
   tes_cepat_selesai: { lingkup: "week" | "all" };
   /** Satu teks Bacaan dijawab. skor/total. `baru`: pertama kali selesai. */
   bacaan_selesai: { textId: string; baru: boolean };
-  /** Satu set Dengar & jawab selesai. skor/total. */
+  /** Soal satu audio Menyimak selesai. skor/total. tahap 0 = alur satu audio. */
   dengar_selesai: { tahap: number };
-  /** Satu set Dikte selesai. skor/total = kata benar / semua kata. */
+  /** Dikte satu audio Menyimak selesai. skor/total = kata benar / semua kata. */
   dikte_selesai: { tahap: number };
   /** Dialog Skenario diputar sampai baris terakhir. */
   dialog_diputar: { scenarioId: string };

@@ -7,8 +7,14 @@ vi.mock("@/lib/helpers/progress-sync.helper", () => ({
 const { queueProgress } = await import("@/lib/helpers/progress-sync.helper");
 const { setProgressSnapshot } = await import("@/lib/helpers/storage.helper");
 const { applyImport } = await import("@/lib/helpers/progress-export.helper");
-const { mergeListening, normalizeListening, unlockedStage, useListeningStore } =
-  await import("../useListeningStore");
+const {
+  audioScores,
+  mergeListening,
+  normalizeListening,
+  unlockedStage,
+  useListeningStore,
+} = await import("../useListeningStore");
+const { useLaporanStore } = await import("@/stores/useLaporanStore");
 
 const set = (o: object = {}) => ({
   tab: "dikte" as const,
@@ -159,5 +165,44 @@ describe("mergeListening and import", () => {
     const s = useListeningStore.getState();
     expect(s.results.map((r) => r.id)).toEqual(["z"]);
     expect(unlockedStage(s, "dengar")).toBe(2);
+  });
+
+  it("an audio saves its dictation and reports both parts to Rencana", () => {
+    const before = useLaporanStore.getState().items.length;
+    useListeningStore.getState().finishAudio({
+      itemId: "li1",
+      level: "pre",
+      week: 2,
+      dikte: { score: 8, total: 9 },
+      paham: { score: 2, total: 3 },
+    });
+    const s = useListeningStore.getState();
+    expect(s.results[0]).toMatchObject({
+      tab: "dikte",
+      stage: 0,
+      score: 8,
+      total: 9,
+      itemId: "li1",
+    });
+    expect(s.seen.li1).toBe(1);
+    // Stage 0 opens no Bunyi mirip / old stage.
+    expect(s.stages).toEqual({});
+    const sent = useLaporanStore.getState().items.slice(before);
+    expect(sent.map((l) => [l.jenis, l.skor, l.total])).toEqual([
+      ["dengar_selesai", 2, 3],
+      ["dikte_selesai", 8, 9],
+    ]);
+  });
+
+  it("audioScores keeps the best dictation per audio", () => {
+    const r = (score: number, itemId?: string) => ({
+      ...set({ score, total: 10, itemId }),
+      id: String(Math.random()),
+      date: "2026-12-15T00:00:00Z",
+    });
+    expect(audioScores([r(6, "a"), r(9, "a"), r(10), r(7, "b")])).toEqual({
+      a: 90,
+      b: 70,
+    });
   });
 });
