@@ -203,7 +203,12 @@ test.describe("rencana", () => {
         ...fullSession,
         menus: [...fullSession.menus, "roleplay", "listening", "reading"],
       },
-      progress: { level: "pre", weeks: { pre: "1" } },
+      // Goal "kerja": week 1's scenario is standup, as in the reports.
+      progress: {
+        level: "pre",
+        weeks: { pre: "1" },
+        plan: { tujuan: "kerja" },
+      },
       // Saturday: Ulang done (20 cards) and the weekly checkpoint passed.
       laporan: [
         ...Array.from({ length: 20 }, () =>

@@ -25,6 +25,8 @@ interface VocabUiState {
   clearRevealed: () => void;
   /** Sorot satu kartu ~2 detik (dipakai "lompat ke kata" dari pencarian global). */
   flashFocus: (k: string) => void;
+  /** Dipanggil kartunya sendiri ~2 detik setelah tampil tersorot. */
+  endFocus: (k: string) => void;
   openForm: (f: FormState) => void;
   closeForm: () => void;
   setForm: (f: FormState | null) => void;
@@ -42,7 +44,7 @@ export const GOAL_TYPE = "goal";
 
 let focusTimer: ReturnType<typeof setTimeout> | undefined;
 
-export const useVocabUiStore = create<VocabUiState>((set) => ({
+export const useVocabUiStore = create<VocabUiState>((set, get) => ({
   type: "all",
   hideKnown: false,
   quiz: false,
@@ -68,7 +70,14 @@ export const useVocabUiStore = create<VocabUiState>((set) => ({
     if (focusTimer) clearTimeout(focusTimer);
     set({ focusKey: "" });
     setTimeout(() => set({ focusKey: k }), 0);
-    focusTimer = setTimeout(() => set({ focusKey: "" }), 2000);
+    // The card ends the highlight 2s after it shows (a slow page can take
+    // longer than that to render it); this only cleans up if it never shows.
+    focusTimer = setTimeout(() => set({ focusKey: "" }), 15000);
+  },
+  endFocus: (k) => {
+    if (get().focusKey !== k) return;
+    if (focusTimer) clearTimeout(focusTimer);
+    set({ focusKey: "" });
   },
 
   openForm: (form) => set({ form, formErr: "" }),
