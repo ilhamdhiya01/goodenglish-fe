@@ -45,8 +45,16 @@ const ORDER = LEVELS.map((l) => l[0] as LevelId);
 
 // Tes penempatan: level by level from the lowest one the token allows (4
 // vocab + 4 grammar + 2 listening each); up at ≥ 70%, stop below. Never
-// marks any word as memorised.
-const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
+// marks any word as memorised. onClose: left without a result (or from
+// Pengaturan, any way out); onDone, when given: the result was taken (the
+// first-run flow goes on to its next step).
+const PlacementFlow = ({
+  onClose,
+  onDone,
+}: {
+  onClose: () => void;
+  onDone?: () => void;
+}) => {
   const session = useAccessStore((s) => s.session);
   const allowed = useMemo(
     () => ORDER.filter((l) => session?.levels.includes(l)),
@@ -110,7 +118,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
     lv.setLevel(l);
     lv.setWeek(week);
     useExamStore.getState().setBase(l);
-    onClose();
+    (onDone ?? onClose)();
   };
 
   if (error) {
@@ -241,7 +249,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
                     variant="green"
                     size="lg"
                     className="flex-1"
-                    onClick={onClose}
+                    onClick={onDone ?? onClose}
                   >
                     Tutup
                   </Button>
@@ -299,7 +307,7 @@ const PlacementFlow = ({ onClose }: { onClose: () => void }) => {
                 Mulai di sini
               </Button>
             ) : (
-              <Button variant="green" onClick={onClose}>
+              <Button variant="green" onClick={onDone ?? onClose}>
                 Tutup
               </Button>
             )}

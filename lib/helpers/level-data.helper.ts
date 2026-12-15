@@ -1,5 +1,6 @@
 import { PRE_PLAN } from "@/const/plan.constant";
-import { VOCAB, VOCAB_L, VOCAB_X } from "@/lib/content";
+import type { Tujuan } from "@/const/tujuan.constant";
+import { VOCAB, VOCAB_GOAL, VOCAB_L, VOCAB_X } from "@/lib/content";
 import type { CustomWord, Item, PlanRow, Week } from "@/lib/types/vocab.types";
 
 export interface LevelData {
@@ -112,8 +113,32 @@ const withCompare = (V: Record<string, Week>): Record<string, Week> => {
   return out;
 };
 
-// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X (dedupe per kata), level lain dari VOCAB_L.
-export const levelData = (id: string, custom: CustomWord[]): LevelData => {
+// Paket kata tujuan belajar ditaruh setelah kata inti tiap minggu, jadi kata
+// inti menang saat dedupe. Kosong sampai loadGoalPacks(tujuan) selesai.
+const withPack = (
+  V: Record<string, Week>,
+  id: string,
+  tujuan?: Tujuan,
+): Record<string, Week> => {
+  const P = tujuan && VOCAB_GOAL[id]?.[tujuan];
+  if (!P) return V;
+  const out: Record<string, Week> = {};
+  Object.keys(V).forEach((w) => {
+    out[w] = P[w]
+      ? { ...V[w], items: V[w].items.concat(P[w] as Item[]) }
+      : V[w];
+  });
+  return out;
+};
+
+// Susun {plan, V} untuk satu level. Pre-intermediate memakai VOCAB + VOCAB_X,
+// level lain dari VOCAB_L; lalu paket kata tujuan belajar (dedupe per kata).
+// Tanpa `tujuan` (admin, tes penempatan): tanpa paket tujuan.
+export const levelData = (
+  id: string,
+  custom: CustomWord[],
+  tujuan?: Tujuan,
+): LevelData => {
   let out: LevelData;
   if (id === "pre") {
     const V: Record<string, Week> = {};
@@ -127,11 +152,14 @@ export const levelData = (id: string, custom: CustomWord[]): LevelData => {
           ),
         };
       });
-    out = { plan: PRE_PLAN, V: dedupe(V) };
+    out = { plan: PRE_PLAN, V: dedupe(withPack(V, id, tujuan)) };
   } else {
     const L = VOCAB_L[id];
     out = L
-      ? { plan: L.plan || [], V: dedupe({ ...(L.weeks || {}) }) }
+      ? {
+          plan: L.plan || [],
+          V: dedupe(withPack({ ...(L.weeks || {}) }, id, tujuan)),
+        }
       : { plan: [], V: {} };
   }
   out = { ...out, V: withCompare(out.V) };

@@ -17,6 +17,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `app/(main)/layout.tsx`
 - `app/(main)/error.tsx`
 - `components/features/access/`
+- `components/features/onboarding/`
 - `components/ui/`
 - `components/providers/`
 - `components/shared/layout/`
@@ -65,6 +66,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `const/levels.constant.ts`
 - `const/nav.constant.ts`
 - `const/guide.constant.ts`
+- `const/tujuan.constant.ts`
 - `const/storage-keys.constant.ts`
 - `const/pilot.constant.ts`
 - `lib/types/api.types.ts`
@@ -85,6 +87,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `e2e/sync.spec.ts`
 - `e2e/install.spec.ts`
 - `e2e/guide.spec.ts`
+- `e2e/tujuan.spec.ts`
 - `e2e/a11y.spec.ts`
 - `e2e/visual.spec.ts`
 - `e2e/screens.spec.ts`
@@ -109,6 +112,18 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 - Progres disimpan di server (`ProgressDoc`) dengan versi; konflik
   digabung (`progress-merge`).
 - BE: migrasi produksi jalan otomatis lewat service `migrate` di compose.
+- Alur pembuka (`onboarding/Pembuka`, dibuka di `AppShell` lewat TestHost):
+  tujuan → level (baru mulai = Pemula minggu 1, hanya bila token punya
+  Pemula / pilih sendiri / tes penempatan) → durasi. Muncul selama
+  `plan.tujuan`, `exam.placement`, dan kata hafal/SRS masih kosong; tiap
+  langkah bisa dilewati, tujuan yang dilewati = `harian`.
+  Tampilan = mock v2 (kartu `Pilihan` dengan `onboarding/Ilustrasi`, SVG
+  berwarna token; kuning = `--color-ilustrasi`). Tujuan baru = satu entri di
+  peta `GAMBAR` `TujuanPilihan` + satu SVG. Dijaga `e2e:visual`
+  `pembuka-tujuan` dan `pembuka-level`.
+- Tujuan belajar disimpan di `plan.tujuan` (dokumen plan, tanpa migrasi);
+  daftar id di `const/tujuan.constant.ts` dan BE `src/common/tujuan.ts`
+  harus sama. Diganti lewat Pengaturan › Tujuan belajar dan langsung berlaku.
 
 ## Tes
 
@@ -116,7 +131,8 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   `lib/theme`, `lib/tts`, `lib/install`, `lib/sound`, `lib/guide`,
   `stores/__tests__/`, `lib/helpers/__tests__/` (progress-*, storage,
   scroll-lock, speech-fallback), BE `src/modules/{auth,progress}/*.spec.ts`.
-- E2E: `shell.spec.ts`, `access.spec.ts`, `themes.spec.ts`, `sync.spec.ts`,
+- E2E: `shell.spec.ts`, `access.spec.ts`, `tujuan.spec.ts`, `exams.spec.ts`
+  (alur pembuka), `themes.spec.ts`, `sync.spec.ts`,
   `a11y.spec.ts`, lalu `e2e:visual` (baseline di-gitignore; cadangkan dulu).
 
 ## Fokus audit

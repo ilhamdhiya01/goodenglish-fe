@@ -11,11 +11,17 @@ import WeekCover from "@/components/features/vocab/WeekCover/WeekCover";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
 import WordCard from "@/components/features/vocab/WordCard/WordCard";
 import Card from "@/components/ui/card";
+import { VOCAB_GOAL } from "@/lib/content";
 import { type Flat, flatten } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
-import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
+import {
+  GOAL_TYPE,
+  MINE_TYPE,
+  useVocabUiStore,
+} from "@/stores/useVocabUiStore";
 
 const FIRST_CARDS = 40;
 const MORE_CARDS = 60;
@@ -30,11 +36,22 @@ const VocabPage = React.memo(() => {
   const hideKnown = useVocabUiStore((s) => s.hideKnown);
   const focusKey = useVocabUiStore((s) => s.focusKey);
   const custom = useProgressStore((s) => s.custom);
+  const tujuan = useTujuan();
   const [filter, setFilter] = useState(false);
 
   const { plan, V } = data;
   const d = V[String(week)];
-  const src: Flat[] = d ? d.items.map((it) => ({ w: week, it })) : [];
+  const weekCards: Flat[] = d ? d.items.map((it) => ({ w: week, it })) : [];
+  // The goal pack's cards come first, so the goal shows without scrolling
+  // past the core words (display order only; levelData keeps its order).
+  const packed = new Set(
+    (VOCAB_GOAL[level]?.[tujuan]?.[week] ?? []).map(
+      (it) => `${it[0]}|${it[1]}`,
+    ),
+  );
+  const isGoal = (x: Flat) => packed.has(`${x.it[0]}|${x.it[1]}`);
+  const goal = weekCards.filter(isGoal);
+  const src = [...goal, ...weekCards.filter((x) => !isGoal(x))];
   // "Kataku (pribadi)": cards saved from Bacaan, every week of this level.
   const personal = useMemo(() => {
     const keys = new Set(custom.filter((c) => c.personal).map((c) => c.key));
@@ -44,6 +61,7 @@ const VocabPage = React.memo(() => {
   const counts: Record<string, number> = {
     all: src.length,
     [MINE_TYPE]: personal.length,
+    [GOAL_TYPE]: goal.length,
   };
   src.forEach((x) => {
     counts[x.it[0]] = (counts[x.it[0]] || 0) + 1;
@@ -51,7 +69,9 @@ const VocabPage = React.memo(() => {
   let list =
     type === MINE_TYPE
       ? personal
-      : src.filter((x) => type === "all" || x.it[0] === type);
+      : type === GOAL_TYPE
+        ? goal
+        : src.filter((x) => type === "all" || x.it[0] === type);
   if (hideKnown)
     list = list.filter((x) => !known[itemKey(level, x.w, x.it[0], x.it[1])]);
   // "X vs Y" cards: read after the week's cards, not memorised or counted.

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { LEVELS } from "@/const/levels.constant";
+import { isTujuan, TUJUAN } from "@/const/tujuan.constant";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
 import { SCENARIO_ROLEPLAY } from "@/lib/content/roleplay";
 import type { Scenario } from "@/lib/types/scenario.types";
@@ -39,6 +41,24 @@ describe("Main peran data", () => {
       expect(rp.mission.length).toBeLessThanOrEqual(300);
       for (const s of rp.steps) expect(s.en.length).toBeLessThanOrEqual(160);
     }
+  });
+
+  it("has unique ids and only known goal tags", () => {
+    const ids = scenarios.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const s of scenarios)
+      for (const t of s.tujuan ?? []) expect(isTujuan(t), s.id).toBe(true);
+  });
+
+  it("has at least 3 scenarios for every level and goal", () => {
+    for (const lv of LEVELS.map((l) => l[0]))
+      for (const t of TUJUAN)
+        expect(
+          scenarios.filter(
+            (s) => s.level === lv && (!s.tujuan || s.tujuan.includes(t.id)),
+          ).length,
+          `${lv} ${t.id}`,
+        ).toBeGreaterThanOrEqual(3);
   });
 
   it("has key phrases to show on the setup screen", () => {

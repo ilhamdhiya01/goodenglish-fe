@@ -56,7 +56,8 @@ test.describe("skenario", () => {
     const title = isPhone(page)
       ? page.getByRole("button", { name: /^Skenario ·/ })
       : page.locator("span.text-xl").first();
-    await expect(title).toContainText("Daily standup");
+    // No goal yet = Sehari-hari: Pre opens on its first everyday scenario.
+    await expect(title).toContainText("Komplain di hotel");
     await page.getByRole("button", { name: /pilih level$/ }).click();
     await page
       .getByRole("menuitemradio", { name: /Pemula/ })

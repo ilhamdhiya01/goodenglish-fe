@@ -1,3 +1,4 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 import type { LevelId } from "@/lib/types/session.types";
 
 // "Tanya AI" (Gemini via the backend). Roles use Gemini's own names.
@@ -8,6 +9,7 @@ export interface AiContext {
   page?: string;
   level?: LevelId;
   week?: number;
+  tujuan?: Tujuan;
   word?: string;
   meaning?: string;
   note?: string;

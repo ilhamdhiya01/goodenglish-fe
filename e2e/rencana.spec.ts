@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import {
   acceptConfirm,
+  beCard,
   markKnown,
   openApp,
   roleplaySettings,
@@ -61,9 +62,17 @@ const at = async (page: Page, iso: string) => {
 };
 
 // Week 2: the week's scenario (smalltalk) isn't the level's first one.
+// Goal "kerja": pre rotates standup → smalltalk.
 test.describe("tautan langkah dalam aplikasi", () => {
   test.use({
-    mock: { session: semua, progress: { level: "pre", weeks: { pre: "2" } } },
+    mock: {
+      session: semua,
+      progress: {
+        level: "pre",
+        weeks: { pre: "2" },
+        plan: { tujuan: "kerja" },
+      },
+    },
   });
 
   test("Buka → membawa ?s= ke Skenario (rute statis)", async ({ page }) => {
@@ -146,7 +155,7 @@ test.describe("hari kerja", () => {
     await at(page, MONDAY);
     await expectStep(page, "Kata", "0/6");
     await page.goto("/vocab");
-    await markKnown(page.locator("article").first());
+    await markKnown(await beCard(page));
     await page
       .getByRole("link", { name: /^Rencana/ })
       .first()
@@ -157,9 +166,9 @@ test.describe("hari kerja", () => {
       .getByRole("link", { name: /^Kosakata/ })
       .first()
       .click();
-    await page
-      .locator("article")
-      .first()
+    await (
+      await beCard(page)
+    )
       .getByRole("button", { name: "Hafal", exact: true })
       .click();
     await acceptConfirm(page, "Batalkan hafal");
@@ -387,7 +396,12 @@ test.describe("checkpoint", () => {
     test.use({
       mock: {
         session: semua,
-        progress: { level: "pre", weeks: { pre: "1" } },
+        // Goal "kerja": week 1's scenario is standup, as in the reports.
+        progress: {
+          level: "pre",
+          weeks: { pre: "1" },
+          plan: { tujuan: "kerja" },
+        },
         laporan: checkpointLulus(SAT),
       },
     });

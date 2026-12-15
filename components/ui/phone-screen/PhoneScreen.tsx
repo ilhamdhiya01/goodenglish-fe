@@ -42,7 +42,7 @@ const PhoneScreen = ({
           from the scroller's padding edge, so padding there pushes it down. */}
       <div className="flex min-h-full flex-col px-5 pt-[18px] pb-[max(16px,env(safe-area-inset-bottom))]">
         <FocusHeader title={title} onBack={onBack} right={right} />
-        <div className="flex flex-col gap-4 pt-[18px]">{children}</div>
+        <div className="flex flex-1 flex-col gap-4 pt-[18px]">{children}</div>
       </div>
     </div>,
     document.body,

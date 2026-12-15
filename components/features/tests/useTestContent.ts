@@ -8,6 +8,7 @@ import {
   PRACTICE,
   type PracticeTopic,
 } from "@/const/practice-sets.constant";
+import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import {
   bankGen,
   type BankItem,
@@ -18,6 +19,7 @@ import type { ListeningItem } from "@/lib/types/listening.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { getListeningItems } from "@/services/listening.service";
 import { useAccessStore } from "@/stores/useAccessStore";
+import { usePlanStore } from "@/stores/usePlanStore";
 
 export type Gens = Partial<Record<PracticeTopic, PracticeGen>>;
 
@@ -58,10 +60,12 @@ export const useListenItems = () => {
   return useCallback(
     async (level: LevelId): Promise<ListeningItem[]> => {
       if (!hasMenu) return [];
+      // Read here, not subscribed: the callback stays stable for the test.
+      const goal = usePlanStore.getState().plan.tujuan ?? TUJUAN_BAWAAN;
       try {
         const r = await qc.fetchQuery({
-          queryKey: listeningKeys.items(level),
-          queryFn: () => getListeningItems(level),
+          queryKey: listeningKeys.items(level, goal),
+          queryFn: () => getListeningItems(level, goal),
           staleTime: 5 * 60_000,
         });
         return r.data ?? [];

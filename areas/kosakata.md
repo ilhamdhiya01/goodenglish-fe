@@ -35,6 +35,7 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `lib/helpers/review-quiz.helper.ts`
 - `lib/helpers/plan-check.helper.ts`
 - `lib/hooks/useJumpToWord.ts`
+- `lib/hooks/useGoalPacks.ts`
 - `lib/hooks/useNotes.ts`
 - `lib/hooks/useGradeOnLeave.ts`
 - `stores/useVocabUiStore.ts`
@@ -61,7 +62,22 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   `[type, en, pron, id, ex, syn]`.
 - `notes-v2-<level>.js` + `notes-v2-index.js`: penjelasan kata, DIBUAT
   OTOMATIS per batch. Ubah isinya langsung di file, jaga gaya "satu kata satu
-  penjelasan, kalimat utuh".
+  penjelasan, kalimat utuh". Kartu paket Intermediate/Upper punya penjelasan
+  di `notes-v2-goal.js` (id `g:<kata>`, dimuat lewat `loadNotes()`) +
+  `notes-v2-goal-index.js` (indeks, langsung); kata paket yang sudah punya
+  penjelasan di level lain memakai yang lama. Pemula/Pre paket tanpa
+  penjelasan.
+- `goal/<level>-<tujuan>.js`: paket kata per tujuan belajar
+  (`VOCAB_GOAL[level][tujuan][minggu]`), terjemahan contohnya di file yang
+  sama. Tidak ikut bundle awal: `loadGoalPacks(tujuan)` memuat paket satu
+  tujuan untuk semua level (AppShell menunggunya sebelum tampil; offline =
+  kata inti saja), daftar file di `GOAL_PACKS` (`lib/content/index.ts`).
+  Pemula: 12 kartu per minggu per tujuan (kata dasar). Pre-intermediate:
+  ±25 kartu per minggu per tujuan. Intermediate: 25 kartu per minggu per
+  tujuan; minggu jenis kata (2 collocation, 3 phrasal verb) berisi jenis
+  yang sama dalam situasi tujuannya. Upper-intermediate: 25 kartu per minggu
+  per tujuan, pola yang sama (minggu 1 idiom, minggu 2 kata mirip tapi beda
+  sebagai kartu tunggal, bukan "X vs Y").
 - `ex-id.js`: terjemahan Indonesia tiap contoh kalimat (kunci = kalimat
   Inggris tanpa keterangan dalam kurung).
 - `meaning-context.ts`: arti per konteks; `alternatives.ts`: cara lain
@@ -79,12 +95,28 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
 - Tes cepat "Minggu ini" (20 soal, lulus 16) dibuka dari `/vocab?tes` dan
   dihitung checkpoint Kosakata ([rencana](rencana.md)).
 - Satu komponen untuk desktop dan HP; HP hanya beda gaya.
+- Paket tujuan: `levelData(level, custom, tujuan)` menambah kata paket setelah
+  kata inti, lalu dedupe (kata inti menang). Pelajar (shell, Ulang, ujian
+  naik level, pemilih level, lompat ke kata) memakai tujuannya; admin dan tes
+  penempatan tanpa paket. Ganti tujuan = kartu paket lama tidak tampil dan
+  tidak jatuh tempo di Ulang, progresnya tetap tersimpan per kunci.
+- Paket baru = file baru di `raw/goal/` + satu baris di `GOAL_PACKS` + level
+  di `PACKED` (`goal-pack.test.ts`). Kunci paket Pre dikunci oleh
+  `__fixtures__/pre-pack-keys.json`. Komponen yang menghitung level data
+  memakai `useGoalPacks(tujuan)` sebagai dependensi memo.
+- `wordsOfWeek(level, minggu, max, tujuan)`: dengan tujuan, kata paket dulu
+  lalu kata inti (dikirim ke Gemini dari admin Bacaan/Menyimak).
+- Halaman Kosakata: kartu paket tujuan tampil paling atas di "Semua" (hanya
+  urutan tampilan; `levelData` tetap kata inti dulu), dan ada tab/pill
+  bernama tujuan (`GOAL_TYPE`) yang hanya berisi kartu paket minggu itu.
+  Tab disembunyikan bila paket belum termuat (offline). E2E yang butuh
+  kartu "be" memakai `beCard(page)`, bukan kartu pertama.
 
 ## Tes
 
 - Unit: `lib/content/__tests__/`, `lib/helpers/__tests__/` (srs, derived,
   target, typed-answer, word-twins, word-card, lemma, review-quiz, due-keys,
-  word-dedupe), `components/features/vocab/**/__tests__/`,
+  word-dedupe, goal-pack), `components/features/vocab/**/__tests__/`,
   `components/features/review/**/__tests__/`.
 - E2E: `vocab.spec.ts`, `content.spec.ts`, `flows.spec.ts`,
   `plan-review.spec.ts` (Ulang dari Rencana), lalu `e2e:visual` sebagai

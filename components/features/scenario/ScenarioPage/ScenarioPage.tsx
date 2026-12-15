@@ -24,6 +24,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
+import { cocokTujuan, skenarioUntuk } from "@/lib/helpers/scenario.helper";
 import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { laporAktivitas } from "@/lib/rencana/lapor";
@@ -31,6 +32,7 @@ import type { Scenario } from "@/lib/types/scenario.types";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { useTujuan } from "@/stores/usePlanStore";
 
 const SC = VOCAB_SCEN as Scenario[];
 // The learner's role: "You" in most dialogues, "A" in the ones written as an
@@ -56,9 +58,10 @@ const ScenarioPage = React.memo(() => {
   // &jawab=1 for "jawab sendiri".
   // Read once on arrival (the state below keeps the learner's own choice).
   const asked = useSearchParams();
+  const tujuan = useTujuan();
   const first =
     SC.find((x) => x.id === asked.get("s")) ||
-    SC.find((x) => x.level === level) ||
+    skenarioUntuk(SC, level, tujuan)[0] ||
     SC[0];
   const [id, setId] = useState(first ? first.id : "standup");
   const [solo, setSolo] = useState(asked.get("jawab") === "1");
@@ -70,7 +73,7 @@ const ScenarioPage = React.memo(() => {
   const [shownLevel, setShownLevel] = useState(level);
   if (shownLevel !== level) {
     setShownLevel(level);
-    setId((SC.find((x) => x.level === level) || SC[0])?.id ?? id);
+    setId((skenarioUntuk(SC, level, tujuan)[0] || SC[0])?.id ?? id);
     setRevealed({});
   }
 
@@ -84,7 +87,10 @@ const ScenarioPage = React.memo(() => {
     .map((lv) => ({
       lv,
       name: (LEVELS.find((l) => l[0] === lv) || [])[1] || lv,
-      items: SC.filter((x) => x.level === lv),
+      // The goal's scenarios first.
+      items: SC.filter((x) => x.level === lv).sort(
+        (a, b) => +cocokTujuan(b, tujuan) - +cocokTujuan(a, tujuan),
+      ),
     }))
     .filter((g) => g.items.length);
 

@@ -89,17 +89,19 @@ const Stat = ({
 // the share of words known on a bar towards the target; once open, waiting
 // or passed, the exam card's own text and buttons.
 const ExamPart = () => {
-  const { level, week, data, all, knownCount } = useShellData();
+  const { level, week, data, examWords } = useShellData();
   const exam = useExamStore();
   const lastWeek = data.plan.length;
   const open = examOpen({
-    known: knownCount,
-    total: all.length,
+    known: examWords.known,
+    total: examWords.total,
     week,
     lastWeek,
   });
   const locked = !open && !passedAttempt(exam, level);
-  const pct = all.length ? Math.round((knownCount / all.length) * 100) : 0;
+  const pct = examWords.total
+    ? Math.round((examWords.known / examWords.total) * 100)
+    : 0;
   const target = Math.round(EXAM_OPEN_KNOWN * 100);
   return (
     <section

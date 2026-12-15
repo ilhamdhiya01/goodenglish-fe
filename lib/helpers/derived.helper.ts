@@ -1,4 +1,5 @@
 import { LEVELS } from "@/const/levels.constant";
+import type { Tujuan } from "@/const/tujuan.constant";
 import { RENAMED_KEYS } from "@/lib/content/renamed-keys";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
@@ -10,10 +11,11 @@ import type { CustomWord, Item } from "@/lib/types/vocab.types";
 
 export const allLevelData = (
   custom: CustomWord[],
+  tujuan?: Tujuan,
 ): Record<string, LevelData> => {
   const o: Record<string, LevelData> = {};
   LEVELS.forEach(([id]) => {
-    o[id] = levelData(id, custom);
+    o[id] = levelData(id, custom, tujuan);
   });
   return o;
 };

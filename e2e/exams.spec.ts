@@ -20,8 +20,11 @@ const halfOfPre = () => {
 // Tes penempatan + ujian akhir level (one test engine, full-screen over the
 // app). Answers here are just "something": the scoring is unit-tested.
 
+// From the first-run flow the test sits inside "Selamat datang".
 const runner = (page: Page) =>
-  page.getByRole("dialog", { name: /Tes penempatan|Ujian akhir level/ });
+  page.getByRole("dialog", {
+    name: /Tes penempatan|Ujian akhir level|Selamat datang/,
+  });
 
 /** The placement result: a label wider, the heading on a phone. */
 const placementResult = (page: Page) =>
@@ -57,12 +60,12 @@ test.describe("pelajar baru", () => {
   test.use({ mock: { progress: {} } });
   test.describe.configure({ timeout: 120_000 });
 
-  test("sambutan: bisa dilewati", async ({ page, api }) => {
+  test("alur pembuka: bisa dilewati", async ({ page, api }) => {
     await openApp(page, "/plan");
     const hello = page.getByRole("dialog", { name: "Selamat datang" });
     await expect(hello).toBeVisible();
-    await axe(page, "sambutan");
-    await hello.getByRole("button", { name: "Pilih level sendiri" }).click();
+    await axe(page, "pembuka");
+    await hello.getByRole("button", { name: "Lewati sisanya" }).click();
     await expect(hello).toHaveCount(0);
     await expect
       .poll(
@@ -71,6 +74,11 @@ test.describe("pelajar baru", () => {
             ?.status,
       )
       .toBe("skipped");
+    // Skipped goal = Sehari-hari; no duration picked.
+    await expect
+      .poll(() => api.lastPut("plan"))
+      .toMatchObject({ tujuan: "harian" });
+    expect((api.lastPut("plan") as { durasi?: number }).durasi).toBeUndefined();
   });
 
   test("tes penempatan sampai selesai, lalu Mulai di sini", async ({
@@ -78,7 +86,11 @@ test.describe("pelajar baru", () => {
     api,
   }) => {
     await openApp(page, "/plan");
-    await page.getByRole("button", { name: "Mulai tes" }).click();
+    const hello = page.getByRole("dialog", { name: "Selamat datang" });
+    await hello.getByRole("button", { name: /Sehari-hari/ }).click();
+    await hello.getByRole("button", { name: "Lanjut" }).click();
+    await hello.getByRole("button", { name: /Aku nggak yakin/ }).click();
+    await hello.getByRole("button", { name: "Mulai tes" }).click();
     // Counted per level (10 each), not over the whole test.
     await expect(page.getByText("Soal 1 dari 10")).toBeVisible();
     await axe(page, "soal");
@@ -109,7 +121,13 @@ test.describe("pelajar baru", () => {
     expect(played).toBe(true);
     await axe(page, "hasil");
     await page.getByRole("button", { name: "Mulai di sini" }).click();
+    // Back in the first-run flow, at its last step.
+    await expect(page.getByText("3 / 3 · Target harian")).toBeVisible();
+    await page.getByRole("button", { name: "Mulai belajar" }).click();
     await expect(runner(page)).toHaveCount(0);
+    await expect
+      .poll(() => api.lastPut("plan"))
+      .toMatchObject({ tujuan: "harian", durasi: 25 });
     await expect
       .poll(() => api.lastPut("exam"))
       .toMatchObject({
@@ -121,6 +139,39 @@ test.describe("pelajar baru", () => {
       });
     // No word is marked memorised by the test.
     expect(api.lastPut("known")).toBeUndefined();
+  });
+});
+
+test.describe("alur pembuka sampai selesai", () => {
+  test.use({ mock: { progress: {}, versionedProgress: true } });
+
+  test("tujuan, level sendiri, durasi; tidak muncul lagi setelah muat ulang", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/plan");
+    const hello = page.getByRole("dialog", { name: "Selamat datang" });
+    await expect(hello.getByText("1 / 3 · Tujuan")).toBeVisible();
+    await hello.getByRole("button", { name: /Untuk kerja/ }).click();
+    await hello.getByRole("button", { name: "Lanjut" }).click();
+    await hello.getByRole("button", { name: /Aku sudah tahu levelku/ }).click();
+    await hello.getByRole("button", { name: /^Intermediate/ }).click();
+    await axe(page, "level");
+    await hello.getByRole("button", { name: "Lanjut" }).click();
+    await hello.getByRole("button", { name: /40 menit/ }).click();
+    await hello.getByRole("button", { name: "Mulai belajar" }).click();
+    await expect(hello).toHaveCount(0);
+    await expect
+      .poll(() => api.lastPut("plan"))
+      .toMatchObject({ tujuan: "kerja", durasi: 40 });
+    await expect
+      .poll(() => api.lastPut("exam"))
+      .toMatchObject({ placement: { status: "skipped" }, base: "inter" });
+
+    await page.reload();
+    await expect(page.getByRole("main")).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(hello).toHaveCount(0);
   });
 });
 

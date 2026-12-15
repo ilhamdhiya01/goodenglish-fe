@@ -10,6 +10,7 @@ giliran, ringkasan, rekam suara.
 - `components/features/roleplay/`
 - `lib/content/roleplay.ts`
 - `lib/helpers/roleplay.helper.ts`
+- `lib/helpers/scenario.helper.ts`
 - `lib/hooks/roleplay/`
 - `lib/hooks/useSttLanguage.ts`
 - `lib/hooks/useVoiceRecorder.ts`
@@ -29,7 +30,10 @@ Bersama: skenario per minggu dari Peta minggu ([rencana](rencana.md),
 - Main peran penuh = 12 giliran. Main peran penuh dengan misi tercapai pada
   skenario minggu ini meluluskan checkpoint Tugas nyata.
 - Skenario minggu kosong di peta jatuh ke rotasi otomatis
-  (`skenarioBergilir`).
+  (`skenarioBergilir`), hanya di antara skenario level itu yang cocok dengan
+  tujuan belajar (`tujuan` di `raw/extras.js`; tanpa tag = semua tujuan;
+  tidak ada yang cocok = semua skenario level). Pilihan admin di peta hanya
+  dipakai kalau cocok dengan tujuan pelajar.
 
 ## Tes
 

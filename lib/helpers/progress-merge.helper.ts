@@ -161,7 +161,7 @@ const mergePlan = (base: unknown, mine: unknown, theirs: unknown): PlanData => {
   const t = (obj<unknown>(theirs) ?? {}) as PlanData;
   const out: PlanData = { ...t, ...m };
   // Other fields (rule, pronIdx…): mine unless unchanged.
-  for (const k of ["rule", "pronIdx"] as const) {
+  for (const k of ["rule", "pronIdx", "durasi", "tujuan"] as const) {
     const v = scalar(b?.[k], m[k], t[k]);
     if (v === undefined) delete out[k];
     else (out as Record<string, unknown>)[k] = v;

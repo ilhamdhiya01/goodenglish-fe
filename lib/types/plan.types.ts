@@ -1,6 +1,6 @@
+import type { Tujuan } from "@/const/tujuan.constant";
 // Rencana belajar harian — dipersist ke localStorage (kunci vocab-plan-v1).
 // Semua field opsional karena data lama bisa kosong atau versi sebelumnya.
-
 import type { QuizScope } from "@/lib/types/quiz.types";
 
 export interface PlanQuizEntry {
@@ -50,6 +50,8 @@ export interface PlanData {
   week?: Record<string, PlanWeek>;
   /** New Rencana: chosen duration (minutes). */
   durasi?: 15 | 25 | 40;
+  /** Tujuan belajar (const/tujuan.constant.ts); none = TUJUAN_BAWAAN. */
+  tujuan?: Tujuan;
   quiz?: PlanQuizEntry[];
   rule?: string;
   pronIdx?: number;

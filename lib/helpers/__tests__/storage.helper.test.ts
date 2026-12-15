@@ -6,6 +6,7 @@ vi.mock("@/lib/helpers/progress-sync.helper", () => ({ queueProgress }));
 const {
   hasLearnerProgress,
   hasLegacyProgress,
+  hasStarted,
   load,
   loadStr,
   readLegacyProgress,
@@ -78,5 +79,12 @@ describe("storage.helper", () => {
     expect(hasLearnerProgress({})).toBe(false);
     expect(hasLearnerProgress({ guide: { awal: 1 } })).toBe(false);
     expect(hasLearnerProgress({ guide: { awal: 1 }, level: "pre" })).toBe(true);
+  });
+
+  it("docs the app writes by itself don't count as started (first-run flow)", () => {
+    expect(
+      hasStarted({ guide: { awal: 1 }, plan: { days: {} }, activity: {} }),
+    ).toBe(false);
+    expect(hasStarted({ plan: {}, level: "pre" })).toBe(true);
   });
 });

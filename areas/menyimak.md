@@ -25,6 +25,11 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 
 - Konten harian dibuat server per hari WIB dan tampil `DAILY_KEEP_DAYS` hari.
 - Checkpoint Menyimak: satu set Dikte dengan minimal 80% kata benar.
+- Tujuan belajar: kolom `goal` (NULL = semua tujuan). Konten harian dibuat
+  per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten
+  khusus tujuan menggantikan konten NULL di tempat yang sama (`preferGoal` di
+  BE `src/common/tujuan.ts`): harian per hari + tipe, mingguan per minggu +
+  tipe (dialog/monolog).
 
 ## Tes
 

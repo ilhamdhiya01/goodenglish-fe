@@ -30,20 +30,22 @@ const ExamCard = ({
   /** No box at all (the desktop right panel). */
   bare?: boolean;
 }) => {
-  const { level, week, data, all, knownCount } = useShellData();
+  const { level, week, data, examWords } = useShellData();
   const exam = useExamStore();
   const name = useAccessStore((s) => s.session?.label ?? "");
   const open = useTestRunStore((s) => s.open);
   const lastWeek = data.plan.length;
   const isOpen = examOpen({
-    known: knownCount,
-    total: all.length,
+    known: examWords.known,
+    total: examWords.total,
     week,
     lastWeek,
   });
   const passed = passedAttempt(exam, level);
   const wait = retryIn(exam, level);
-  const pct = all.length ? Math.round((knownCount / all.length) * 100) : 0;
+  const pct = examWords.total
+    ? Math.round((examWords.known / examWords.total) * 100)
+    : 0;
   // On the Kosakata cover only once it matters.
   if (compact && !isOpen && !passed) return null;
 

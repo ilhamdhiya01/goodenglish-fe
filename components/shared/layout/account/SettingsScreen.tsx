@@ -2,11 +2,14 @@
 
 import React, { useState } from "react";
 
+import TujuanFields from "@/components/features/onboarding/TujuanFields";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import PhoneScreen from "@/components/ui/phone-screen";
 import SectionLabel from "@/components/ui/section-label";
+import { tujuanLabel } from "@/const/tujuan.constant";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
 import { KOKORO_SPEEDS, KOKORO_VOICES } from "@/lib/tts/kokoro.types";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useTtsStore } from "@/stores/useTtsStore";
 
@@ -14,12 +17,14 @@ import { ThemeFields, ThemePreview } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 import type { AccountAction } from "./useAccountActions";
 
-// Pengaturan on a phone: the account actions as rows, in groups. Tema and
-// Suara open as their own screen inside it (one dialog, not two stacked).
+// Pengaturan on a phone: the account actions as rows, in groups. Tujuan
+// belajar, Tema and Suara open as their own screen inside it (one dialog,
+// not two stacked).
 const GROUPS = [
+  { label: "Belajar", ids: ["tujuan", "placement"] },
   { label: "Tampilan & suara", ids: ["theme", "voice"] },
   { label: "Aplikasi & data", ids: ["install", "export", "import"] },
-  { label: "Bantuan & akun", ids: ["placement", "guide", "admin", "logout"] },
+  { label: "Bantuan & akun", ids: ["guide", "admin", "logout"] },
 ];
 const TITLE: Record<string, string> = {
   voice: "Suara pengucap",
@@ -55,10 +60,19 @@ const SettingsScreen = ({
    * page itself, Lainnya included, so what it starts isn't hidden. */
   onDone?: () => void;
 }) => {
-  const [view, setView] = useState<"menu" | "theme" | "voice">("menu");
+  const [view, setView] = useState<"menu" | "tujuan" | "theme" | "voice">(
+    "menu",
+  );
   const pref = useThemeStore((s) => s.pref);
+  const tujuan = useTujuan();
   const voice = useVoiceSummary();
 
+  if (view === "tujuan")
+    return (
+      <PhoneScreen title="Tujuan belajar" onBack={() => setView("menu")}>
+        <TujuanFields onDone={() => setView("menu")} />
+      </PhoneScreen>
+    );
   if (view === "theme")
     return (
       <PhoneScreen title="Tema" onBack={() => setView("menu")}>
@@ -75,6 +89,7 @@ const SettingsScreen = ({
 
   const sub: Record<string, string> = {
     ...SUB,
+    tujuan: tujuanLabel(tujuan),
     theme: THEME_OPTIONS[pref].label,
     voice,
   };
@@ -100,7 +115,7 @@ const SettingsScreen = ({
                 disabled={a.disabled}
                 trailing={a.tone === "bad" ? null : undefined}
                 onClick={() => {
-                  if (a.id === "theme" || a.id === "voice")
+                  if (a.id === "tujuan" || a.id === "theme" || a.id === "voice")
                     return setView(a.id);
                   onDone();
                   a.onSelect();

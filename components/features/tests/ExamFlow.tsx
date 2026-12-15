@@ -39,6 +39,7 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
+import { useTujuan } from "@/stores/usePlanStore";
 
 import { downloadCertificate, printCertificate } from "./certificate";
 import TestRunner from "./TestRunner";
@@ -134,6 +135,7 @@ const ExamFlow = ({
   const session = useAccessStore((s) => s.session);
   const { gens, error } = useGrammarGens();
   const listenItems = useListenItems();
+  const tujuan = useTujuan();
   const [qs, setQs] = useState<TestQuestion[] | null>(null);
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const phone = useMediaQuery("(width < 43.75rem)");
@@ -144,7 +146,7 @@ const ExamFlow = ({
     void listenItems(level).then((items) => {
       if (!alive) return;
       const qs = examQuestions({
-        data: levelData(level, []),
+        data: levelData(level, [], tujuan),
         level,
         gens,
         items,
@@ -155,7 +157,7 @@ const ExamFlow = ({
     return () => {
       alive = false;
     };
-  }, [gens, level, listenItems]);
+  }, [gens, level, listenItems, tujuan]);
 
   if (error) {
     return (

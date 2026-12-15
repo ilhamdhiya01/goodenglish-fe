@@ -5,9 +5,11 @@ import { allLevelData, dueKeysOf } from "@/lib/helpers/derived.helper";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { dueMistakesOf } from "@/lib/helpers/mistakes.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 
 // Data turunan yang dipakai banyak komponen shell & halaman: level aktif,
@@ -21,9 +23,20 @@ export const useShellData = () => {
   const own = useProgressStore((s) => s.own);
   const doneTodayRaw = useProgressStore((s) => s.doneToday);
   const doneDay = useProgressStore((s) => s.doneDay);
+  const tujuan = useTujuan();
+  // Re-read once the goal's word packs have arrived (after a goal change).
+  const packs = useGoalPacks(tujuan);
 
-  const data = useMemo(() => levelData(level, custom), [level, custom]);
-  const allLevels = useMemo(() => allLevelData(custom), [custom]);
+  const data = useMemo(
+    () => levelData(level, custom, tujuan),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [level, custom, tujuan, packs],
+  );
+  const allLevels = useMemo(
+    () => allLevelData(custom, tujuan),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: as above
+    [custom, tujuan, packs],
+  );
   const all = useMemo(() => flatten(data.V), [data]);
   // Re-read when the learning day changes while the app stays open.
   const T = useToday();
@@ -64,6 +77,15 @@ export const useShellData = () => {
     () => all.filter((x) => known[keyOf(x.w, x.it[0], x.it[1])]).length,
     [all, known, keyOf],
   );
+  // Ujian akhir level dibuka dari kata level tanpa paket tujuan: paket
+  // (±25 kata/minggu) tidak membuat ujian lebih sulit dibuka.
+  const examWords = useMemo(() => {
+    const core = flatten(levelData(level, custom).V);
+    return {
+      total: core.length,
+      known: core.filter((x) => known[keyOf(x.w, x.it[0], x.it[1])]).length,
+    };
+  }, [level, custom, known, keyOf]);
 
   return {
     level,
@@ -81,5 +103,6 @@ export const useShellData = () => {
     keyOf,
     LV,
     knownCount,
+    examWords,
   };
 };

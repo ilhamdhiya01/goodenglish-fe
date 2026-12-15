@@ -14,11 +14,13 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import { LEVEL_OPTIONS } from "@/const/access.constant";
+import { TUJUAN, type Tujuan, untukTujuan } from "@/const/tujuan.constant";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { splitSentences, warningText } from "@/lib/helpers/reading.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { tenseOfWeek, wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import { useAdminReading } from "@/lib/hooks/reading/useReading";
+import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import {
   type GlossaryEntry,
   type ReadingParagraph,
@@ -418,20 +420,28 @@ const ReadingManager = () => {
   const plan = useMemo(() => levelData(level, []).plan, [level]);
   const [week, setWeek] = useState(1);
   const [slot, setSlot] = useState<ReadingSlot>("A");
+  const [goal, setGoal] = useState<Tujuan | "">("");
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const R = useAdminReading(level, week);
   const texts = R.texts ?? [];
   const published = texts.filter((t) => t.status === "published").length;
-  const words = useMemo(() => wordsOfWeek(level, week), [level, week]);
+  // The chosen goal's pack words go to Gemini first.
+  const packs = useGoalPacks(goal || undefined);
+  const words = useMemo(
+    () => wordsOfWeek(level, week, undefined, goal || undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
+    [level, week, goal, packs],
+  );
   const allWords = useMemo(
-    () => wordsOfWeek(level, week, ALL_WORDS),
-    [level, week],
+    () => wordsOfWeek(level, week, ALL_WORDS, goal || undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: as above
+    [level, week, goal, packs],
   );
   const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
 
   const generate = () =>
-    R.generate({ level, week, slot, words, tense })
+    R.generate({ level, week, slot, words, tense, goal: goal || undefined })
       .then((r) => setOpen(r.data.id))
       .catch(() => {});
 
@@ -446,6 +456,7 @@ const ReadingManager = () => {
         x.id !== t.id &&
         x.slot === t.slot &&
         x.day === t.day &&
+        (x.goal ?? null) === (t.goal ?? null) &&
         x.status === "published",
     );
     if (other) {
@@ -511,7 +522,7 @@ const ReadingManager = () => {
             </Pill>
           ))}
         </div>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
+        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
           <FieldLabel label="Minggu">
             <Select
               value={week}
@@ -530,29 +541,46 @@ const ReadingManager = () => {
             </Select>
           </FieldLabel>
           {week !== 0 && (
-            <FieldLabel label="Teks">
-              <Select
-                value={slot}
-                onChange={(e) => setSlot(e.target.value as ReadingSlot)}
-              >
-                <option value="A">Teks A · 150–200 kata</option>
-                <option value="B">Teks B · 200–300 kata</option>
-              </Select>
-            </FieldLabel>
+            <>
+              <FieldLabel label="Teks">
+                <Select
+                  value={slot}
+                  onChange={(e) => setSlot(e.target.value as ReadingSlot)}
+                >
+                  <option value="A">Teks A · 150–200 kata</option>
+                  <option value="B">Teks B · 200–300 kata</option>
+                </Select>
+              </FieldLabel>
+              <FieldLabel label="Tujuan">
+                <Select
+                  value={goal}
+                  onChange={(e) => setGoal(e.target.value as Tujuan | "")}
+                >
+                  <option value="">Semua tujuan</option>
+                  {TUJUAN.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </Select>
+              </FieldLabel>
+            </>
           )}
         </div>
         {week === 0 ? (
           <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Server membuat satu bacaan bertema bebas untuk setiap level setiap
-            hari (WIB) dan langsung menerbitkannya. Pelajar melihat 7 hari
-            terakhir. Di sini kamu bisa menyembunyikan, mengedit, atau
+            Server membuat satu bacaan untuk setiap level dan tujuan belajar
+            setiap hari (WIB) dan langsung menerbitkannya. Pelajar melihat 7
+            hari terakhir. Di sini kamu bisa menyembunyikan, mengedit, atau
             menghapusnya.
           </span>
         ) : (
           <span className="text-[13px] leading-[18px] font-medium text-ink-2">
             Gemini memakai {words.length} kata minggu ini
             {tense ? ` dan fokus "${tense.name}"` : ""}, minimal 8 kata harus
-            muncul. Draf tidak terlihat pelajar sampai diterbitkan.
+            muncul. Draf tidak terlihat pelajar sampai diterbitkan. Teks untuk
+            satu tujuan menggantikan teks Semua tujuan di slot yang sama bagi
+            pelajar dengan tujuan itu.
           </span>
         )}
         <div className="flex flex-wrap items-center gap-3">
@@ -600,7 +628,7 @@ const ReadingManager = () => {
                       {t.day
                         ? `${t.day} · ${t.wordCount} kata`
                         : `Teks ${t.slot} · ${t.wordCount} kata · ${t.targetWordsUsed.length} kata target`}{" "}
-                      · {t.createdBy ?? "—"}
+                      · {untukTujuan(t.goal)} · {t.createdBy ?? "—"}
                     </span>
                   </div>
                   <span

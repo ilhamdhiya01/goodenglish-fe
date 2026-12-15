@@ -64,7 +64,7 @@ export const GUIDE_TOURS: GuideTour[] = [
       {
         el: "durasi",
         title: "Berapa lama hari ini?",
-        text: "Pilih 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
+        text: "Bisa diganti di sini kapan saja: 15, 25, atau 40 menit. Jumlah langkahnya ikut menyesuaikan.",
       },
       {
         title: "Ritme satu minggu",

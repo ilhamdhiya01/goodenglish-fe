@@ -27,6 +27,7 @@ import {
 import { type AiPending, useAiChatStore } from "@/stores/useAiChatStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { addMistake } from "@/stores/useMistakeStore";
+import { useTujuan } from "@/stores/usePlanStore";
 
 export const aiKeys = {
   usage: ["ai-usage"] as const,
@@ -136,6 +137,7 @@ export const useAiChat = () => {
   const pathname = usePathname();
   const level = useLevelStore((s) => s.level) as LevelId;
   const week = useLevelStore((s) => s.week);
+  const tujuan = useTujuan();
   const word = useAiChatStore((s) => s.word);
   const notesReady = useNotes(!!word);
 
@@ -145,9 +147,10 @@ export const useAiChat = () => {
       page: pathname.split("/")[1] || undefined,
       level,
       week,
+      tujuan,
       ...(word ? cardContext(word, note) : {}),
     };
-  }, [pathname, level, week, word, notesReady]);
+  }, [pathname, level, week, tujuan, word, notesReady]);
 
   const ask = useCallback(
     async (text: string, from?: AiPending["mistake"]) => {

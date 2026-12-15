@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import type { LearnerOverview } from "@/lib/types/admin.types";
 
-import { idleDays, isInactive, sortLearners } from "../LearnerOverview";
+import {
+  goalSummary,
+  idleDays,
+  isInactive,
+  sortLearners,
+} from "../LearnerOverview";
 
 const NOW = Date.parse("2026-11-18T12:00:00Z");
 const row = (p: Partial<LearnerOverview>): LearnerOverview => ({
@@ -22,6 +27,17 @@ const row = (p: Partial<LearnerOverview>): LearnerOverview => ({
 });
 
 describe("Ringkasan pelajar", () => {
+  it("counts learners per goal, not-picked last, empty goals left out", () => {
+    expect(
+      goalSummary([
+        row({ tujuan: "kerja" }),
+        row({ tujuan: "harian" }),
+        row({ tujuan: "kerja" }),
+        row({ tujuan: null }),
+      ]),
+    ).toBe("Sehari-hari 1 · Untuk kerja 2 · belum memilih 1");
+  });
+
   it("marks learners idle for 3+ days (or never active)", () => {
     expect(idleDays(row({ lastActiveAt: "2026-11-18T08:00:00Z" }), NOW)).toBe(
       0,

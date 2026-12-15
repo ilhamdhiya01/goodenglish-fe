@@ -67,6 +67,7 @@
   --color-bad-bg: #fbe9e5;
   --color-bad-line: #eba59c;
   --color-warn: #8a5300; /* teks "Hampir" (nyaris benar); 5.5:1 di putih, 5.1:1 di sunken */
+  --color-ilustrasi: #e3a83a; /* kuning dekoratif ilustrasi pembuka (bukan teks) */
 
   /* Peran komponen (tema Gelap/Retro mengubahnya; di Terang = nilai di atas) */
   --color-link: var(--color-accent-edge); /* tautan dan TextButton */
@@ -251,6 +252,7 @@
   --color-bad-bg: #3a2222;
   --color-bad-line: #7a4040;
   --color-warn: #f0b45a;
+  --color-ilustrasi: #f0b45a;
   --color-link: #e7eaf0;
   --color-link-line: #e7eaf0;
   --color-nav-active: #4a4320;
@@ -345,6 +347,7 @@
   --color-bad-bg: #fcefec;
   --color-bad-line: #d9a6a0;
   --color-warn: #8a5a00;
+  --color-ilustrasi: #e0ac3e;
   --color-link: #26303c;
   --color-link-line: #26303c;
   --color-nav-active: #fff08a;
@@ -443,6 +446,7 @@
   --color-bad-bg: #f6dccf;
   --color-bad-line: #9e2f12;
   --color-warn: #7a4f00;
+  --color-ilustrasi: #d99a2b;
   --color-link: #2b1d14;
   --color-link-line: #2b1d14;
   --color-nav-active: #f2cf6b;

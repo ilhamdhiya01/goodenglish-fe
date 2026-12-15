@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import {
+  beCard,
   globalSearchInput,
   openAiPanel,
   openApp,
@@ -54,7 +55,7 @@ export const SCREENS: Screen[] = [
     path: "/vocab",
     setup: async (page) => {
       // Phone: the card's actions are behind "Bentuk & catatan".
-      const card = page.locator("article").first();
+      const card = await beCard(page);
       const more = card.getByRole("button", { name: "Bentuk & catatan" });
       if (await more.isVisible()) await more.click();
       await card.getByRole("button", { name: "Penjelasan" }).first().click();
@@ -131,6 +132,29 @@ export const SCREENS: Screen[] = [
     setup: async (page) => {
       await (await globalSearchInput(page)).fill("run");
       await expect(page.getByTestId("search-result").first()).toBeVisible();
+    },
+  },
+  // First-run flow (new learner): goal cards and the level step.
+  {
+    name: "pembuka-tujuan",
+    path: "/plan",
+    viewport: true,
+    mock: { progress: {}, versionedProgress: true },
+    setup: async (page) => {
+      await page.getByRole("button", { name: /Untuk kerja/ }).click();
+    },
+  },
+  {
+    name: "pembuka-level",
+    path: "/plan",
+    viewport: true,
+    mock: { progress: {}, versionedProgress: true },
+    setup: async (page) => {
+      const hello = page.getByRole("dialog", { name: "Selamat datang" });
+      await hello.getByRole("button", { name: /Untuk kerja/ }).click();
+      await hello.getByRole("button", { name: "Lanjut" }).click();
+      await hello.getByRole("button", { name: /Aku sudah tahu/ }).click();
+      await hello.getByRole("button", { name: /Pre-intermediate/ }).click();
     },
   },
   {

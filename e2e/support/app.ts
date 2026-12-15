@@ -222,6 +222,19 @@ export const toggleVocabMode = async (page: Page, name: RegExp) => {
   await page.keyboard.press("Escape");
 };
 
+/** Pre week 1's first core card, "be" (/bi/): the goal pack's cards are
+ * listed before the core words. */
+export const beCard = async (page: Page) => {
+  const cards = page.locator("article");
+  await expect(cards.filter({ hasText: "/bi/" }).first()).toBeVisible();
+  // By position: "Tandai hafal" swaps the card's content, a text filter
+  // would lose it.
+  const i = await cards.evaluateAll((els) =>
+    els.findIndex((el) => el.textContent?.includes("/bi/")),
+  );
+  return cards.nth(i);
+};
+
 /** Kosakata's word-type filter ("Phrasal verb", "Kataku (pribadi)"): the
  * "Jenis kata" tabs; on a phone the pills in "Mode & jenis" ("Kataku"). */
 export const pickVocabType = async (page: Page, label: string) => {

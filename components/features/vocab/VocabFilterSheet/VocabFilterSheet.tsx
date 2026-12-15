@@ -9,10 +9,16 @@ import SwitchRow from "@/components/shared/patterns/switch-row";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Sheet from "@/components/ui/sheet";
+import { tujuanLabel } from "@/const/tujuan.constant";
 import { TYPES } from "@/const/vocab-types.constant";
 import type { Week } from "@/lib/types/vocab.types";
+import { useTujuan } from "@/stores/usePlanStore";
 import { useQuizStore } from "@/stores/useQuizStore";
-import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
+import {
+  GOAL_TYPE,
+  MINE_TYPE,
+  useVocabUiStore,
+} from "@/stores/useVocabUiStore";
 
 const ROW = "border-b-2 border-line last:border-b-0 flat:border-b";
 const SEG =
@@ -37,8 +43,13 @@ const VocabFilterSheet = ({
   const flip = useVocabUiStore((s) => s.flip);
   const hideKnown = useVocabUiStore((s) => s.hideKnown);
   const ui = useVocabUiStore.getState;
+  const goalLabel = tujuanLabel(useTujuan());
   const types: [string, string][] = [
     ["all", "Semua"],
+    // No goal pill while the packs are not loaded (offline).
+    ...(counts[GOAL_TYPE] > 0
+      ? [[GOAL_TYPE, goalLabel] as [string, string]]
+      : []),
     ...Object.keys(TYPES).map((k) => [k, TYPES[k].label] as [string, string]),
     [MINE_TYPE, "Kataku"],
   ];

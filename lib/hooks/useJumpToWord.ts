@@ -2,6 +2,7 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
 import { LEVELS } from "@/const/levels.constant";
+import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { allLevelData } from "@/lib/helpers/derived.helper";
 import { flatten } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
@@ -9,6 +10,7 @@ import { unlockedLevelsNow } from "@/lib/hooks/useUnlockedLevels";
 import { toast } from "@/lib/toast";
 import type { Item } from "@/lib/types/vocab.types";
 import { useLevelStore } from "@/stores/useLevelStore";
+import { usePlanStore } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { useQuizStore } from "@/stores/useQuizStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
@@ -37,7 +39,10 @@ export const useJumpToWord = () => {
     (en: string) => {
       const low = en.toLowerCase();
       const lvl = useLevelStore.getState().level;
-      const allLevels = allLevelData(useProgressStore.getState().custom);
+      const allLevels = allLevelData(
+        useProgressStore.getState().custom,
+        usePlanStore.getState().plan.tujuan ?? TUJUAN_BAWAAN,
+      );
       const hit = flatten(allLevels[lvl].V).find(
         (x) => x.it[1].toLowerCase() === low,
       );

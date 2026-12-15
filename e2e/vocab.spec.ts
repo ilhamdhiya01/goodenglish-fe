@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import {
+  beCard,
   globalSearchInput,
   markKnown,
   openApp,
@@ -33,7 +34,7 @@ test("arah Indo → Inggris: arti jadi judul kartu", async ({ page }) => {
     // The count is of the sheet's modes only.
     await expect(page.getByRole("button", { name: "Mode · 0" })).toBeVisible();
   }
-  const card = page.locator("article").first();
+  const card = await beCard(page);
   await expect(card.getByText("adalah / berada")).toHaveClass(/text-xl/);
   // Phone: named in the line under the controls (wider: the flags show it).
   if (isPhone(page))
@@ -55,9 +56,9 @@ test("desktop: jenis kata jadi tab, arah kartu di ujung barisnya", async ({
   await expect(
     dir.getByRole("button", { name: "Indo → Inggris" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    page.locator("article").first().getByText("adalah / berada"),
-  ).toHaveClass(/text-xl/);
+  await expect((await beCard(page)).getByText("adalah / berada")).toHaveClass(
+    /text-xl/,
+  );
   await types.getByRole("tab", { name: /^Phrasal verb/ }).click();
   await expect(page.getByText("adalah / berada")).toHaveCount(0);
   // The open tab already says the type: the rows drop their badge.
@@ -83,9 +84,25 @@ test("desktop: kata hafal jadi teks hijau dengan jadwal ulang", async ({
   await expect(page.getByText("1 hafal", { exact: true })).toBeVisible();
 });
 
+// Default goal (Sehari-hari): its pack cards lead "Semua", and its tab
+// (phone: pill in "Mode & jenis") lists only them.
+test("tab tujuan: kartu paket tujuan saja, paling atas di Semua", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  const first = page.locator("article").first();
+  await expect(first).toBeVisible();
+  await expect(first.getByText("/bi/")).toHaveCount(0);
+  // The pronunciation line (/…/) names the card.
+  const pron = (await first.innerText()).match(/\/[^/\n]+\//)![0];
+  await pickVocabType(page, "Sehari-hari");
+  await expect(page.getByText("/bi/")).toHaveCount(0);
+  await expect(page.locator("article").first()).toContainText(pron);
+});
+
 test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
   await openApp(page, "/vocab");
-  await markKnown(page.locator("article").first());
+  await markKnown(await beCard(page));
   await expect.poll(() => api.lastPut("known")).toBeTruthy();
   await toggleVocabMode(page, /Sembunyikan yang hafal/);
   await expect(page.getByText("adalah / berada")).toHaveCount(0);

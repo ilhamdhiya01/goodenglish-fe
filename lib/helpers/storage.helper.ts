@@ -189,6 +189,15 @@ export const hasLegacyProgress = (map: ProgressMap) =>
       : !!v && typeof v === "object" && Object.keys(v).length > 0;
   });
 
+// Like hasLearnerProgress, minus the documents the app writes by itself as
+// soon as it opens (Rencana's day, the activity log), even behind the
+// first-run flow. shortcut: the level fix in AppShell (token without the
+// current level) also writes `level`, so a reload mid-flow skips it there;
+// track a real "flow done" flag if that matters.
+const AUTO_DOCS = new Set(["guide", "plan", "activity"]);
+export const hasStarted = (map: ProgressMap) =>
+  Object.keys(map).some((k) => !AUTO_DOCS.has(k));
+
 // The learning day follows the token's time zone (default Asia/Jakarta), not
 // UTC and not the device clock: a session at 06:00 WIB belongs to that day.
 // Days are numbered like before (days since 1970-01-01), so a stored day

@@ -2,10 +2,10 @@ import { create } from "zustand";
 
 import type { LevelId } from "@/lib/types/session.types";
 
-// Which test is open over the app (TestRunner): the placement welcome, the
+// Which test is open over the app (TestRunner): the first-run flow (Pembuka), the
 // placement test itself, or one level's exam.
 export type TestRun =
-  | { kind: "welcome" }
+  | { kind: "pembuka" }
   | { kind: "placement" }
   | { kind: "exam"; level: LevelId };
 

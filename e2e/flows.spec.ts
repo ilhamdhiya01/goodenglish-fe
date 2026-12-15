@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 
 import {
   acceptConfirm,
+  beCard,
   clickAccountAction,
   globalSearchInput,
   importInput,
@@ -67,7 +68,9 @@ test.describe("kosakata", () => {
     await expect(page.getByText("adalah / berada").first()).toBeVisible();
     await toggleVocabMode(page, /Mode tes/);
     await expect(page.getByText("adalah / berada")).toHaveCount(0);
-    await page
+    await (
+      await beCard(page)
+    )
       .getByRole("button", { name: /Tebak artinya dulu/ })
       .first()
       .click();

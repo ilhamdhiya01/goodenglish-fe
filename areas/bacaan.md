@@ -19,6 +19,13 @@ Bersama: admin `ReadingManager`, `WordMeaningManager`, `app/admin/reading/`
 ([admin](admin.md)); konten harian `src/common/daily-content.ts`
 ([menyimak](menyimak.md)).
 
+## Aturan dan keputusan
+
+- Tujuan belajar: kolom `goal` (NULL = semua tujuan). Konten harian dibuat
+  per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten
+  khusus tujuan menggantikan konten NULL di tempat yang sama (`preferGoal` di
+  BE `src/common/tujuan.ts`).
+
 ## Tes
 
 - Unit: `lib/helpers/__tests__/` (reading, word-card), BE

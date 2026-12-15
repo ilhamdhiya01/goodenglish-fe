@@ -221,8 +221,10 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
       // Browsers without scrollend still get the check.
       settle = window.setTimeout(check, 900);
     }, 60);
+    const end = setTimeout(() => useVocabUiStore.getState().endFocus(k), 2000);
     return () => {
       clearTimeout(t);
+      clearTimeout(end);
       stop();
       window.removeEventListener("wheel", stop);
       window.removeEventListener("touchstart", stop);
