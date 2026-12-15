@@ -85,8 +85,10 @@ const joined = (s: string) => spaced(s).replace(/[ -]/g, "");
 const joinsAnotherWord = (en: string, typed: string) => {
   const a = spaced(en).split(" ");
   const b = spaced(typed).split(" ");
+  // "checkout" typed for "self-checkout" was already in the card.
+  const aParts = spaced(en).split(/[ -]/);
   return (
-    b.some((w) => SPACING_MATTERS.has(w) && !a.includes(w)) ||
+    b.some((w) => SPACING_MATTERS.has(w) && !aParts.includes(w)) ||
     a.some((w) => SPACING_MATTERS.has(w) && !b.includes(w))
   );
 };

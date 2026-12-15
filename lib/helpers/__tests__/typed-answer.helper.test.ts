@@ -35,4 +35,10 @@ describe("judgeTyped: spacing that makes another word", () => {
       judgeTyped("I need a quiet workspace.", "I need a quiet work space"),
     ).toBe("ok");
   });
+
+  it("lets a hyphen go when the word was already in the card", () => {
+    expect(judgeTyped("self-checkout", "self checkout")).toBe("ok");
+    expect(judgeTyped("self-checkout", "selfcheckout")).toBe("ok");
+    expect(judgeTyped("check-in", "check in")).toBe("bad");
+  });
 });
