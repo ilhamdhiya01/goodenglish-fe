@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import {
   acceptConfirm,
+  beCard,
   markKnown,
   openApp,
   roleplaySettings,
@@ -154,7 +155,7 @@ test.describe("hari kerja", () => {
     await at(page, MONDAY);
     await expectStep(page, "Kata", "0/6");
     await page.goto("/vocab");
-    await markKnown(page.locator("article").first());
+    await markKnown(await beCard(page));
     await page
       .getByRole("link", { name: /^Rencana/ })
       .first()
@@ -165,9 +166,9 @@ test.describe("hari kerja", () => {
       .getByRole("link", { name: /^Kosakata/ })
       .first()
       .click();
-    await page
-      .locator("article")
-      .first()
+    await (
+      await beCard(page)
+    )
       .getByRole("button", { name: "Hafal", exact: true })
       .click();
     await acceptConfirm(page, "Batalkan hafal");

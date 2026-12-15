@@ -37,6 +37,8 @@ interface VocabUiState {
 
 /** Filter "Kataku (pribadi)": personal cards saved from Bacaan. */
 export const MINE_TYPE = "mine";
+/** Filter "<tujuan>": this week's cards from the learner's goal pack. */
+export const GOAL_TYPE = "goal";
 
 let focusTimer: ReturnType<typeof setTimeout> | undefined;
 

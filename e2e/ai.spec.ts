@@ -1,6 +1,12 @@
 import type { Page } from "@playwright/test";
 
-import { acceptConfirm, aiPanel, openAiPanel, openApp } from "./support/app";
+import {
+  acceptConfirm,
+  aiPanel,
+  beCard,
+  openAiPanel,
+  openApp,
+} from "./support/app";
 import { expect, test } from "./support/fixtures";
 
 // Tanya AI: a tab of the right panel on wide screens, full screen on
@@ -99,7 +105,7 @@ test("percakapan baru mengosongkan obrolan", async ({ page }) => {
 
 test("dibuka dari kartu kata: chip Kata ikut", async ({ page }) => {
   await openApp(page, "/vocab");
-  const card = page.locator("article").first();
+  const card = await beCard(page);
   // Phone (Kosakata's mock): the card's actions are behind "Bentuk & catatan".
   if ((page.viewportSize()?.width ?? 1280) < 700)
     await card.getByRole("button", { name: "Bentuk & catatan" }).click();
@@ -115,7 +121,7 @@ test("dibuka dari kartu kata dengan percakapan tersimpan: chip Kata tetap", asyn
 }) => {
   await page.addInitScript(() => localStorage.setItem("ge-ai-chat-v2", "c1"));
   await openApp(page, "/vocab");
-  const card = page.locator("article").first();
+  const card = await beCard(page);
   if ((page.viewportSize()?.width ?? 1280) < 700)
     await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "tanya AI" }).click();

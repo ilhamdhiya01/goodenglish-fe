@@ -106,6 +106,11 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   memakai `useGoalPacks(tujuan)` sebagai dependensi memo.
 - `wordsOfWeek(level, minggu, max, tujuan)`: dengan tujuan, kata paket dulu
   lalu kata inti (dikirim ke Gemini dari admin Bacaan/Menyimak).
+- Halaman Kosakata: kartu paket tujuan tampil paling atas di "Semua" (hanya
+  urutan tampilan; `levelData` tetap kata inti dulu), dan ada tab/pill
+  bernama tujuan (`GOAL_TYPE`) yang hanya berisi kartu paket minggu itu.
+  Tab disembunyikan bila paket belum termuat (offline). E2E yang butuh
+  kartu "be" memakai `beCard(page)`, bukan kartu pertama.
 
 ## Tes
 

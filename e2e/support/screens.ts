@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import {
+  beCard,
   globalSearchInput,
   openAiPanel,
   openApp,
@@ -54,7 +55,7 @@ export const SCREENS: Screen[] = [
     path: "/vocab",
     setup: async (page) => {
       // Phone: the card's actions are behind "Bentuk & catatan".
-      const card = page.locator("article").first();
+      const card = await beCard(page);
       const more = card.getByRole("button", { name: "Bentuk & catatan" });
       if (await more.isVisible()) await more.click();
       await card.getByRole("button", { name: "Penjelasan" }).first().click();

@@ -9,11 +9,17 @@ import Button from "@/components/ui/button";
 import Flag from "@/components/ui/flag";
 import LineTabs from "@/components/ui/line-tabs";
 import Sheet from "@/components/ui/sheet";
+import { tujuanLabel } from "@/const/tujuan.constant";
 import { TYPES } from "@/const/vocab-types.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { PlanRow } from "@/lib/types/vocab.types";
-import { MINE_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
+import { useTujuan } from "@/stores/usePlanStore";
+import {
+  GOAL_TYPE,
+  MINE_TYPE,
+  useVocabUiStore,
+} from "@/stores/useVocabUiStore";
 
 interface Props {
   counts: Record<string, number>;
@@ -73,9 +79,10 @@ const ModeRow = ({
   </button>
 );
 
-/** "Semua", each word type, then the learner's own cards. */
+/** "Semua", the goal pack (label = the goal), each word type, then the learner's own cards. */
 const TYPE_TABS: [string, string][] = [
   ["all", "Semua"],
+  [GOAL_TYPE, ""],
   ...Object.keys(TYPES).map((k) => [k, TYPES[k].label] as [string, string]),
   [MINE_TYPE, "Kataku (pribadi)"],
 ];
@@ -98,6 +105,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
   const ui = useVocabUiStore.getState;
   const [sheet, setSheet] = useState<"mode" | null>(null);
   const phone = useMediaQuery("(width < 43.75rem)");
+  const goalLabel = tujuanLabel(useTujuan());
 
   const quizTitle = quizTitleOf(flip);
   // The direction has its own control at the row's end (wider screens).
@@ -113,7 +121,9 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
       ? phone
         ? "Kataku (pribadi) · semua minggu"
         : "semua minggu"
-      : phone && type !== "all" && TYPES[type]?.label,
+      : phone && type === GOAL_TYPE
+        ? goalLabel
+        : phone && type !== "all" && TYPES[type]?.label,
   ].filter(Boolean) as string[];
 
   return (
@@ -137,11 +147,14 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
             label="Jenis kata"
             value={type}
             onChange={(k) => ui().setType(k)}
-            items={TYPE_TABS.map(([k, label]) => ({
+            // No goal tab while the packs are not loaded (offline).
+            items={TYPE_TABS.filter(
+              ([k]) => k !== GOAL_TYPE || counts[k] > 0,
+            ).map(([k, label]) => ({
               id: k,
               label: (
                 <>
-                  {label}
+                  {k === GOAL_TYPE ? goalLabel : label}
                   <span className="ml-1.5 text-[11px] font-semibold text-ink-3 tabular-nums">
                     {counts[k] || 0}
                   </span>
