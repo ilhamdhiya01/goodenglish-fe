@@ -15,6 +15,9 @@ const devApiProxy = process.env.DEV_API_PROXY?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Cloudflare compresses responses with brotli (smaller than gzip), but only
+  // when they arrive uncompressed; Next's own gzip would be passed through.
+  compress: false,
   // E2E builds into its own folder (playwright.config.ts), so a running
   // `next dev` keeps its .next and doesn't break mid-session.
   distDir: process.env.NEXT_DIST_DIR || ".next",
