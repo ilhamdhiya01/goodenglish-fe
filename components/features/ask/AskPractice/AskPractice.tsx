@@ -714,10 +714,7 @@ const AskPractice = React.memo(
             tone="done"
             pad="lg"
             plain={!!bar}
-            className={classNames(
-              "gap-3",
-              bar && "max-md:items-center max-md:text-center",
-            )}
+            className="items-center gap-3 text-center"
           >
             <Jalak
               mood={P.score / P.qs.length >= 0.8 ? "senang" : "biasa"}
@@ -738,7 +735,7 @@ const AskPractice = React.memo(
                   : "Belum stabil. Baca ulang langkah-langkahnya, lalu generate set baru."}
             </span>
             {inBar(
-              <div className="mt-1 flex flex-wrap gap-2.5 max-md:mt-0 max-md:grid max-md:grid-cols-2 max-md:gap-2">
+              <div className="mt-1 flex flex-wrap justify-center gap-2.5 max-md:mt-0 max-md:grid max-md:grid-cols-2 max-md:gap-2">
                 <Button
                   variant="green"
                   onClick={() => start(P.stage)}
