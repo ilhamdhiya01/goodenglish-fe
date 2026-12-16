@@ -3,10 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const loadKokoro = vi.fn(() => Promise.resolve());
 const modelCached = vi.fn(() => Promise.resolve(false));
+const weakDevice = vi.fn(() => false);
 vi.mock("@/lib/tts/kokoro", () => ({
   loadKokoro,
   modelCached,
-  loadingDevice: () => "wasm",
+  weakDevice,
 }));
 
 const { useTtsStore } = await import("@/stores/useTtsStore");
@@ -34,7 +35,7 @@ describe("TtsBootstrap", () => {
     expect(
       screen.getByRole("progressbar", { name: "Unduhan suara AI" }),
     ).toBeTruthy();
-    expect(modelCached).toHaveBeenCalledWith("wasm");
+    expect(modelCached).toHaveBeenCalled();
     act(() => useTtsStore.setState({ status: "ready", progress: 100 }));
     expect(screen.getByText("Suara AI siap dipakai.")).toBeTruthy();
   });
@@ -47,6 +48,12 @@ describe("TtsBootstrap", () => {
     expect(screen.queryByText(/Mengunduh suara AI/)).toBeNull();
     act(() => useTtsStore.setState({ status: "ready", progress: 100 }));
     expect(screen.queryByText("Suara AI siap dipakai.")).toBeNull();
+  });
+
+  it("leaves the download to the learner on a weak phone", () => {
+    weakDevice.mockReturnValueOnce(true);
+    render(<TtsBootstrap />);
+    expect(loadKokoro).not.toHaveBeenCalled();
   });
 
   it("offers a retry when the download fails", () => {

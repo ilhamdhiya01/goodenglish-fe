@@ -18,6 +18,7 @@ import TextButton from "@/components/ui/text-button";
 import { PRON_SECS } from "@/const/pronunciation.constant";
 import { idOf, VOCAB_PRON } from "@/lib/content";
 import { speak } from "@/lib/helpers/speech.helper";
+import { useExId } from "@/lib/hooks/useExId";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
 
 // The text the voice reads: without the "✗ …" slip note, the ↗/↘ tune
@@ -79,6 +80,7 @@ const PronPage = React.memo(
         : "sounds",
     );
     const [picking, setPicking] = useState(false);
+    useExId();
     const D = VOCAB_PRON;
     if (!D) return null;
     const at = PRON_SECS.findIndex(([id]) => id === sec);

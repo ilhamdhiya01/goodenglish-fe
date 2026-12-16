@@ -37,6 +37,7 @@ import {
   viaAlternative,
 } from "@/lib/helpers/typed-answer.helper";
 import { formsOf } from "@/lib/helpers/verb-forms.helper";
+import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
 import { useNotes } from "@/lib/hooks/useNotes";
@@ -76,6 +77,7 @@ const ignoreKey = (e: KeyboardEvent) => {
 // kolom. Spasi membuka jawaban, 1 / 2 / 3 menjawab Lupa / Ragu / Ingat; di
 // arah Indo → Inggris kata Inggrisnya diketik dan dinilai otomatis.
 const ReviewPage = React.memo(() => {
+  useExId();
   const {
     dueKeys,
     dueMistakes,

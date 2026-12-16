@@ -4,8 +4,7 @@ import classNames from "classnames";
 import { useEffect, useState } from "react";
 import type { Toast } from "react-hot-toast";
 import toastLib from "react-hot-toast";
-
-import Icon from "@/components/ui/icon/Icon";
+import { TbX } from "react-icons/tb";
 
 import type { ToastAction, ToastVariant } from "./toast.config";
 import { TOAST_ICONS } from "./toast.config";
@@ -68,13 +67,13 @@ const ToastCard = ({
   );
 
   const handleDismiss = () => toastLib.dismiss(t.id);
+  const VariantIcon = TOAST_ICONS[variant];
 
   return (
     <div role="status" onClick={handleDismiss} className={cardClass}>
       <span className={accentBarClass} />
       <span className={iconWrapClass}>
-        <Icon
-          icon={TOAST_ICONS[variant]}
+        <VariantIcon
           size={13}
           className={classNames({ "animate-spin": variant === "loading" })}
         />
@@ -107,7 +106,7 @@ const ToastCard = ({
         }}
         className="hit-44 absolute top-2.5 right-2.5 rounded-sm text-ink-2 focus-ring hover:text-ink"
       >
-        <Icon icon="TbX" size={14} />
+        <TbX size={14} />
       </button>
     </div>
   );

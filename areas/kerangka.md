@@ -103,6 +103,14 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 
 ## Aturan dan keputusan
 
+- Perangkat TTS dipilih satu tempat: `pickDevice()` di `lib/tts/kokoro.ts` (WebGPU + fp32
+  hanya bila ada adapter dan bukan HP lemah; selain itu WASM + q8). HP lemah
+  (`deviceMemory ≤ 4` atau `hardwareConcurrency ≤ 4`) tidak mengunduh model otomatis; contoh
+  di "Suara pengucap" yang memulainya. Audio yang dibuat disimpan di Cache Storage
+  `tts-audio-v1` (maks 400 entri).
+- Font: hanya subset latin yang di-preload (latin-ext tetap di CSS untuk simbol IPA); IBM Plex
+  Mono tidak di-preload.
+
 - Satu komponen untuk semua lebar layar; HP hanya beda gaya (`max-md:`),
   tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat

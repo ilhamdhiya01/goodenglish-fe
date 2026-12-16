@@ -43,8 +43,10 @@ export const viewport: Viewport = {
 // Self-hosted by next/font. Nunito is a variable font, so one file per style
 // covers every weight the UI uses (500–700); --font-sans in globals.css reads
 // these variables.
+// Only latin is preloaded; latin-ext (IPA symbols in Pelafalan) stays in the
+// CSS and loads when such a character shows.
 const nunito = Nunito({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-nunito",
   display: "swap",
@@ -53,7 +55,7 @@ const nunito = Nunito({
 // Terang on desktop/tablet (--font-sans in globals.css at ≥700px); phones
 // keep Nunito.
 const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-jakarta",
   display: "swap",
@@ -65,6 +67,7 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 // Retro theme only (--font-sans / --font-display / --font-label in

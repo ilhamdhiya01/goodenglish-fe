@@ -9,6 +9,7 @@ import {
   type PracticeTopic,
 } from "@/const/practice-sets.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
+import { loadExId } from "@/lib/content";
 import {
   bankGen,
   type BankItem,
@@ -59,6 +60,8 @@ export const useListenItems = () => {
   );
   return useCallback(
     async (level: LevelId): Promise<ListeningItem[]> => {
+      // Dictation questions built from these take their meaning from idOf().
+      await loadExId().catch(() => {});
       if (!hasMenu) return [];
       // Read here, not subscribed: the callback stays stable for the test.
       const goal = usePlanStore.getState().plan.tujuan ?? TUJUAN_BAWAAN;

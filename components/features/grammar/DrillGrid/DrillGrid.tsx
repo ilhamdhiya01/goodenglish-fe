@@ -7,6 +7,7 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { idOf } from "@/lib/content";
+import { useExId } from "@/lib/hooks/useExId";
 
 interface Props {
   /** [soal (Indo), jawaban (Inggris), alasan?] */
@@ -20,6 +21,7 @@ interface Props {
 // Grid latihan "ubah/terjemahkan, ucapkan, lalu klik untuk buka" —
 // dipakai di GrammarDetail, kata bantu, kata sambung, dan rumus Bertanya.
 const DrillGrid = React.memo(({ rows, showIds = false, label }: Props) => {
+  useExId();
   const [open, setOpen] = useState<Record<number, boolean>>({});
   return (
     <div className="flex flex-col gap-2.5">

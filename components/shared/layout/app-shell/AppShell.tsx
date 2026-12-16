@@ -15,7 +15,7 @@ import IosInstallSheet from "@/components/shared/install";
 import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
-import { loadGoalPacks, loadNotes } from "@/lib/content";
+import { loadExId, loadGoalPacks, loadNotes } from "@/lib/content";
 import { unlockedLevels } from "@/lib/helpers/exam.helper";
 import { startProgress } from "@/lib/helpers/progress-hydrate.helper";
 import {
@@ -214,6 +214,11 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     const hash = window.location.hash;
     if (hash.startsWith("#/")) router.replace(hash.slice(1));
   }, [ready, router]);
+
+  // Example translations (own chunk) right away: cards show them at once.
+  useEffect(() => {
+    if (ready) loadExId().catch(() => {});
+  }, [ready]);
 
   // Word explanations (separate ±2.6 MB chunk) load in the background after
   // the page is up, so the first bundle stays light.

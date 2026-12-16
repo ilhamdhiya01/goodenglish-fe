@@ -18,6 +18,13 @@ const SAMPLE = "Hello! I usually take the bus to the office.";
 
 const NOTE = "text-[13px] leading-[18px] text-ink-2";
 
+// A weak phone doesn't download the model by itself (TtsBootstrap): playing
+// the sample here starts it, while the browser voice reads the sample.
+const playSample = () => {
+  void loadKokoro().catch(() => {});
+  speak(SAMPLE);
+};
+
 // Phone Suara screen: the sample, playing visibly, and one line of status.
 const VoicePhone = () => {
   const voice = useTtsStore((s) => s.voice);
@@ -39,7 +46,7 @@ const VoicePhone = () => {
         <PlayPulse
           playing={playing}
           label={playing ? "Putar contoh lagi" : "Putar contoh"}
-          onClick={() => speak(SAMPLE)}
+          onClick={() => playSample()}
           idleSize={64}
         />
         {playing && (
@@ -112,7 +119,7 @@ export const VoiceFields = () => {
           value={voice}
           onChange={(e) => {
             setVoice(e.target.value);
-            speak(SAMPLE);
+            playSample();
           }}
         >
           {KOKORO_VOICES.map(([id, label]) => (
@@ -140,7 +147,7 @@ export const VoiceFields = () => {
               className="max-md:min-h-12 max-md:justify-center max-md:rounded-md max-md:text-[15px]"
               onClick={() => {
                 setSpeed(v);
-                speak(SAMPLE);
+                playSample();
               }}
             >
               {label}

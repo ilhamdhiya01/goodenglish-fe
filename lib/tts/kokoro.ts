@@ -1,6 +1,6 @@
 import { useTtsStore } from "@/stores/useTtsStore";
 
-import type { KokoroIn, KokoroOut } from "./kokoro.types";
+import type { KokoroDevice, KokoroIn, KokoroOut } from "./kokoro.types";
 
 // Page side of Kokoro TTS, the only voice of the app. The worker (and the
 // ±90 MB model it downloads once into Cache Storage) starts on first use or
@@ -23,28 +23,48 @@ let markFailed: ((e: Error) => void) | null = null;
 const cache = new Map<string, AudioBuffer>();
 const CACHE_MAX = 200;
 
-// Where transformers.js keeps the model, and its file per device (the
-// worker picks WebGPU with fp32 when available, else WASM with 8-bit).
+// Where transformers.js keeps the model, and its file per device: WebGPU
+// runs the full-precision model (±325 MB), WASM the 8-bit one (±90 MB).
 const MODEL_CACHE = "transformers-cache";
 const MODEL_FILE = {
   webgpu: "/onnx/model.onnx",
   wasm: "/onnx/model_quantized.onnx",
 } as const;
 
-/** The device the worker loads the model on (same rule as the worker). */
-export const loadingDevice = (): keyof typeof MODEL_FILE =>
-  typeof navigator !== "undefined" && "gpu" in navigator ? "webgpu" : "wasm";
+/** A low-end phone: little memory or few cores. Safari has no deviceMemory,
+ * so an iPhone is judged by its cores only. */
+export const weakDevice = (): boolean => {
+  if (typeof navigator === "undefined") return false;
+  const mem = (navigator as { deviceMemory?: number }).deviceMemory;
+  return (mem !== undefined && mem <= 4) || navigator.hardwareConcurrency <= 4;
+};
+
+let picked: Promise<KokoroDevice> | null = null;
+/** The device the model loads on. Having navigator.gpu isn't enough: it can
+ * have no adapter (then nothing would speak), and a weak phone gets the
+ * smaller model either way. */
+export const pickDevice = (): Promise<KokoroDevice> =>
+  (picked ??= (async () => {
+    if (weakDevice()) return "wasm";
+    try {
+      const gpu = (
+        navigator as { gpu?: { requestAdapter(): Promise<unknown> } }
+      ).gpu;
+      return gpu && (await gpu.requestAdapter()) ? "webgpu" : "wasm";
+    } catch {
+      return "wasm";
+    }
+  })());
 
 /** Whether the model file is already in the browser's cache, so loading it
  * is no download (no "Mengunduh suara AI" card). */
-export const modelCached = async (
-  d: keyof typeof MODEL_FILE,
-): Promise<boolean> => {
+export const modelCached = async (): Promise<boolean> => {
   try {
     if (typeof caches === "undefined" || !(await caches.has(MODEL_CACHE)))
       return false;
+    const file = MODEL_FILE[await pickDevice()];
     const keys = await (await caches.open(MODEL_CACHE)).keys();
-    return keys.some((r) => r.url.endsWith(MODEL_FILE[d]));
+    return keys.some((r) => r.url.endsWith(file));
   } catch {
     return false;
   }
@@ -102,8 +122,61 @@ export const loadKokoro = (): Promise<void> => {
   // Callers that don't await it must not trip "unhandled rejection".
   ready.catch(() => {});
   useTtsStore.setState({ status: "loading", progress: 0, error: "" });
-  ensureWorker().postMessage({ type: "load" } satisfies KokoroIn);
+  void pickDevice().then((device) =>
+    ensureWorker().postMessage({ type: "load", device } satisfies KokoroIn),
+  );
   return ready;
+};
+
+// Generated audio also survives a reload (Cache Storage, 16-bit PCM), so a
+// line heard before plays without being made again.
+const AUDIO_CACHE = "tts-audio-v1";
+// shortcut: capped by count, not bytes (±40 KB a word, ±150 KB a sentence), switch to a byte cap if storage becomes a complaint.
+const AUDIO_MAX = 400;
+const audioUrl = (key: string) => "/__tts/" + encodeURIComponent(key);
+
+/** Audio stored by an earlier visit, or null (none, or no Cache Storage). */
+export const readStored = async (key: string): Promise<AudioBuffer | null> => {
+  try {
+    const r = await (await caches.open(AUDIO_CACHE)).match(audioUrl(key));
+    if (!r) return null;
+    const pcm = new Int16Array(await r.arrayBuffer());
+    const rate = Number(r.headers.get("x-rate"));
+    const buf = audioCtx().createBuffer(1, pcm.length, rate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32767;
+    return buf;
+  } catch {
+    return null;
+  }
+};
+
+/** Keep audio for later visits; the oldest go past AUDIO_MAX. */
+export const storeAudio = async (key: string, buf: AudioBuffer) => {
+  try {
+    const ch = buf.getChannelData(0);
+    const pcm = new Int16Array(ch.length);
+    for (let i = 0; i < ch.length; i++)
+      pcm[i] = Math.max(-1, Math.min(1, ch[i])) * 32767;
+    const c = await caches.open(AUDIO_CACHE);
+    await c.put(
+      audioUrl(key),
+      new Response(pcm, { headers: { "x-rate": String(buf.sampleRate) } }),
+    );
+    const keys = await c.keys();
+    await Promise.all(
+      keys
+        .slice(0, Math.max(0, keys.length - AUDIO_MAX))
+        .map((k) => c.delete(k)),
+    );
+  } catch {
+    /* no Cache Storage (private mode, full disk): memory cache only */
+  }
+};
+
+const remember = (key: string, buf: AudioBuffer) => {
+  cache.set(key, buf);
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
 };
 
 export const generate = async (
@@ -112,8 +185,11 @@ export const generate = async (
   speed = useTtsStore.getState().speed,
 ): Promise<AudioBuffer> => {
   const key = voice + "|" + speed + "|" + text;
-  const hit = cache.get(key);
-  if (hit) return hit;
+  const hit = cache.get(key) ?? (await readStored(key));
+  if (hit) {
+    if (!cache.has(key)) remember(key, hit);
+    return hit;
+  }
   await loadKokoro();
   const id = nextId++;
   const buf = await new Promise<AudioBuffer>((resolve, reject) => {
@@ -126,8 +202,8 @@ export const generate = async (
       speed,
     } satisfies KokoroIn);
   });
-  cache.set(key, buf);
-  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
+  void storeAudio(key, buf);
+  remember(key, buf);
   return buf;
 };
 

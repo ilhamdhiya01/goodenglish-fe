@@ -4,7 +4,6 @@ import { PRON_WORD_PAIRS } from "./pron-extra";
 import ask from "./raw/ask.js";
 import askgen from "./raw/askgen.js";
 import beginner from "./raw/beginner.js";
-import exId from "./raw/ex-id.js";
 import extras from "./raw/extras.js";
 import extras2 from "./raw/extras2.js";
 import extras3 from "./raw/extras3.js";
@@ -41,6 +40,7 @@ import { SCENARIO_ROLEPLAY } from "./roleplay";
 
 // Semua paket data dijalankan berurutan ke satu objek bersama, meniru urutan <script> pada versi HTML.
 const W: Record<string, any> = {};
+let exIdBase: Record<string, string> = {};
 [
   w1,
   w2,
@@ -75,7 +75,10 @@ const W: Record<string, any> = {};
   notesV2GoalIndex,
   extras2,
   ttt,
-  exId,
+  // ex-id.js loads later (loadExId); remember VOCAB_ID as it is at its place.
+  (w: any) => {
+    exIdBase = { ...w.VOCAB_ID?.map };
+  },
   // Last: appends to VOCAB_L / VOCAB_X / VERB_FORMS / VOCAB_ID set up above.
   extras3,
   extras4,
@@ -210,6 +213,40 @@ export const loadNotes = (): Promise<void> => {
       throw e;
     });
   return notesLoading;
+};
+
+// Example translations (raw/ex-id.js, ±180 KB gzip) are their own chunk,
+// fetched right after the app starts (AppShell). Packs fill VOCAB_ID only
+// where a key is still empty, so the first one wins: ex-id runs on a copy of
+// VOCAB_ID as it was at its old place in the order above, and what it added
+// or fixed there is copied over, so idOf() answers exactly as before.
+let exIdReady = false;
+let exIdLoading: Promise<void> | null = null;
+const exIdListeners = new Set<() => void>();
+export const exIdLoaded = (): boolean => exIdReady;
+export const onExIdLoaded = (fn: () => void): (() => void) => {
+  exIdListeners.add(fn);
+  return () => exIdListeners.delete(fn);
+};
+/** Fetch the example translations (once; after a failure it may retry). */
+export const loadExId = (): Promise<void> => {
+  if (exIdReady) return Promise.resolve();
+  exIdLoading ||= import("./raw/ex-id.js")
+    .then((m) => {
+      const map: Record<string, string> = { ...exIdBase };
+      m.default({ VOCAB_ID: { map } });
+      const real: Record<string, string> | undefined = W.VOCAB_ID?.map;
+      if (real)
+        for (const k in map) if (map[k] !== exIdBase[k]) real[k] = map[k];
+      exIdBase = {};
+      exIdReady = true;
+      exIdListeners.forEach((fn) => fn());
+    })
+    .catch((e) => {
+      exIdLoading = null;
+      throw e;
+    });
+  return exIdLoading;
 };
 
 // One file per level × goal, fetched on demand: a learner downloads only
