@@ -177,7 +177,13 @@ export const VOCAB_NOTES: {
   has: (en: string) => boolean;
   get: (en: string) => WordNote | null;
   count: number;
-} = W.VOCAB_NOTES || { has: () => false, get: () => null, count: 0 };
+  refresh: () => void;
+} = W.VOCAB_NOTES || {
+  has: () => false,
+  get: () => null,
+  count: 0,
+  refresh: () => {},
+};
 /** Ada penjelasan untuk kata ini? Langsung tersedia, tanpa menunggu file penjelasannya. */
 export const hasNote = (en?: string): boolean =>
   en ? VOCAB_NOTES.has(en) : false;
@@ -239,6 +245,7 @@ const loadNoteFile = (file: NoteFile): Promise<void> => {
     p = NOTE_FILES[file]()
       .then((m) => {
         applyNotes(file, m.default);
+        VOCAB_NOTES.refresh();
         notesIn.add(file);
         notesVersion++;
         notesListeners.forEach((fn) => fn());

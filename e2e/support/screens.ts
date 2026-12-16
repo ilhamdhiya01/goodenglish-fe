@@ -48,6 +48,11 @@ export const SCREENS: Screen[] = [
     path: "/vocab",
     setup: async (page) => {
       await toggleVocabMode(page, /Mode tes/);
+      // Escape may or may not hand focus back to "Mode" (the menu can close
+      // first), so its focus ring would come and go between runs.
+      await page.evaluate(() =>
+        (document.activeElement as HTMLElement)?.blur(),
+      );
     },
   },
   {
