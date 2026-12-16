@@ -84,14 +84,14 @@ const PronPage = React.memo(
     const at = PRON_SECS.findIndex(([id]) => id === sec);
 
     return (
-      <section className="group/pron flex flex-col gap-[22px] max-md:gap-3">
+      <section className="flex flex-col gap-[22px] max-md:gap-3">
         {/* Picking a part: a sheet behind the title on phones (mock HP),
             a row of tabs wider. The parts themselves are the same. */}
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={() => setPicking(true)}
-          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring group-has-[[data-focus-screen]]/pron:hidden md:hidden"
+          className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring md:hidden"
         >
           <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
             Pelafalan · {at + 1} dari {PRON_SECS.length}
@@ -134,7 +134,7 @@ const PronPage = React.memo(
           }
         />
 
-        <div className="flex flex-col gap-2.5 max-md:group-has-[[data-focus-screen]]/pron:hidden">
+        <div className="flex flex-col gap-2.5">
           <LineTabs
             label="Bagian Pelafalan"
             value={sec}

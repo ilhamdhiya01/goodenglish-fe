@@ -1,18 +1,15 @@
 import classNames from "classnames";
 import React from "react";
 
-import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import PlayPulse from "@/components/ui/play-pulse";
 import SectionLabel from "@/components/ui/section-label";
 
 interface ListenDeckProps {
-  /** "Tahap 1 · kalimat 3/10". */
+  /** "Soal 3/20". */
   label: React.ReactNode;
   /** Right of the label ("Selesai"). */
   count?: React.ReactNode;
-  /** "Ganti tahap": back to the stages. */
-  onChangeStage?: () => void;
   /** Left: the voice ball and its buttons (or the score). */
   stage: React.ReactNode;
   /** Right: where the answer goes. None: the left part alone, centered. */
@@ -27,7 +24,6 @@ interface ListenDeckProps {
 const ListenDeck = ({
   label,
   count,
-  onChangeStage,
   stage,
   sheet,
   sheetClassName,
@@ -36,18 +32,11 @@ const ListenDeck = ({
   <Card data-listen-running pad="lg" className="gap-4 rounded-[26px]">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <SectionLabel tone="green">{label}</SectionLabel>
-      <span className="flex items-center gap-3">
-        {count && (
-          <span className="text-[13px] font-bold text-ink-2 tabular-nums">
-            {count}
-          </span>
-        )}
-        {onChangeStage && (
-          <Button size="sm" onClick={onChangeStage}>
-            Ganti tahap
-          </Button>
-        )}
-      </span>
+      {count && (
+        <span className="text-[13px] font-bold text-ink-2 tabular-nums">
+          {count}
+        </span>
+      )}
     </div>
     <div
       className={classNames("grid gap-5", sheet != null && "lg:grid-cols-2")}

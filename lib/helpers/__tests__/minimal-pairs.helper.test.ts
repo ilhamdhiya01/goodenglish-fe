@@ -42,8 +42,7 @@ describe("buildPairQuestions", () => {
   });
 
   it("plays the word in a carrier sentence, alone at stage 3", () => {
-    expect(carrierText("ship", 1)).toBe("Say ship again.");
-    expect(carrierText("ship", 3)).toBe("ship");
+    expect(carrierText("ship")).toBe("Say ship again.");
   });
 });
 

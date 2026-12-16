@@ -207,16 +207,13 @@ test.describe("pelajar", () => {
     await expect(page).toHaveURL(/\/listening$/);
     await openApp(page, "/listening/bunyi");
     await expect(page).toHaveURL(/\/pronunciation\?bagian=bunyi$/);
-    await expect(
-      page.getByRole("button", { name: "Mulai tahap 1" }),
-    ).toBeVisible();
+    await expect(page.getByText("Kata mana yang kamu dengar?")).toBeVisible();
   });
 
   test("Pelafalan › Bunyi mirip: hasil per bunyi dan link ke Bunyi sulit", async ({
     page,
   }) => {
     await openApp(page, "/pronunciation?bagian=bunyi");
-    await page.getByRole("button", { name: "Mulai tahap 1" }).click();
     for (let i = 0; i < 20; i++) {
       await expect(
         page.getByText(new RegExp(`soal ${i + 1} ?/ ?20$`, "i")),
