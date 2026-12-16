@@ -10,7 +10,6 @@ import {
   dictationMeaning,
   dictationPool,
   pickListeningQuestions,
-  pickListenItem,
   stageOf,
 } from "../listening.helper";
 
@@ -70,7 +69,7 @@ const item = (id: string, week: number): ListeningItem => ({
   id,
   level: "pre",
   week,
-  day: null,
+  day: "2026-12-14",
   status: "published",
   type: "dialog",
   title: id,
@@ -84,22 +83,6 @@ const item = (id: string, week: number): ListeningItem => ({
 });
 
 describe("listen items and the shared picker", () => {
-  it("picks a published item of the active week or earlier, unseen first", () => {
-    const items = [item("a", 1), item("b", 2), item("c", 5)];
-    expect(pickListenItem(items, 2, { a: 1 }, 1)?.id).toBe("b");
-    expect(pickListenItem(items, 1, { a: 1 }, 1)?.id).toBe("a");
-    expect(pickListenItem([], 3, {}, 1)).toBeNull();
-  });
-
-  // Menyimak harian (week 0) is open in every week, and new ones come first.
-  it("pickListenItem serves a fresh daily item before a seen weekly one", () => {
-    const items = [
-      item("weekly", 1),
-      { ...item("daily", 0), day: "2026-11-23" },
-    ];
-    expect(pickListenItem(items, 1, { weekly: 1 }, 1)?.id).toBe("daily");
-  });
-
   it("pickListeningQuestions mixes stages and returns the asked numbers", () => {
     const r = pickListeningQuestions({
       data: levelData("pre", []),

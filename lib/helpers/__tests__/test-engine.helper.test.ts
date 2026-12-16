@@ -212,6 +212,13 @@ describe("listening questions", () => {
     expect(with2.filter((q) => q.kind === "listen")).toHaveLength(3);
     expect(with2).toHaveLength(10);
   });
+
+  // Menyimak keeps only this week's daily items: a level may have none.
+  it("still has every question when the level has no listening items", () => {
+    const qs = listeningQuestions(pre, "pre", [], 6, 4, 3);
+    expect(qs).toHaveLength(10);
+    expect(qs.every((q) => q.kind === "dictation")).toBe(true);
+  });
 });
 
 describe("grading", () => {

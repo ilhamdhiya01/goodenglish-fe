@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -13,13 +13,10 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import { LEVEL_OPTIONS } from "@/const/access.constant";
-import { TUJUAN, type Tujuan, untukTujuan } from "@/const/tujuan.constant";
-import { levelData } from "@/lib/helpers/level-data.helper";
+import { untukTujuan } from "@/const/tujuan.constant";
 import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
-import { tenseOfWeek, wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import { useAdminListening } from "@/lib/hooks/listening/useListening";
-import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import type {
   ListeningItem,
   ListeningLine,
@@ -240,49 +237,23 @@ const ItemEditor = ({
   );
 };
 
-// Admin › Kelola › Menyimak: the "Dengar & jawab" question bank. Drafts
-// are generated with Gemini from the week's words and tense, checked here,
-// then published. Learners only ever see published items.
+// Admin › Kelola › Menyimak: the items the server makes each day (one
+// dialogue and one monologue per level and goal), published right away.
+// Here they can be checked, edited, hidden or deleted.
 const ListeningManager = () => {
   const [level, setLevel] = useState<LevelId>("pre");
-  const plan = useMemo(() => levelData(level, []).plan, [level]);
-  const [week, setWeek] = useState(1);
-  const [count, setCount] = useState(1);
-  const [type, setType] = useState<"dialog" | "monolog" | "mixed">("dialog");
-  const [goal, setGoal] = useState<Tujuan | "">("");
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const preview = usePreview();
-  const L = useAdminListening(level, week);
+  const L = useAdminListening(level);
   const items = L.items ?? [];
   const published = items.filter((i) => i.status === "published").length;
-  // The chosen goal's pack words go to Gemini first.
-  const packs = useGoalPacks(goal || undefined);
-  const words = useMemo(
-    () => wordsOfWeek(level, week, undefined, goal || undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
-    [level, week, goal, packs],
-  );
-  const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
-
-  const generate = () =>
-    L.generate({
-      level,
-      week,
-      count,
-      type,
-      words,
-      tense,
-      goal: goal || undefined,
-    }).catch(() => {});
 
   const remove = async (item: ListeningItem) => {
     const ok = await confirmDialog({
       title: `Hapus "${item.title}"?`,
       message:
-        item.status === "published"
-          ? "Soal ini sudah terbit; pelajar tidak akan melihatnya lagi."
-          : "Draf ini akan dihapus.",
+        "Soal ini dihapus. Server membuat penggantinya untuk hari itu dalam satu jam.",
       confirmLabel: "Hapus",
       tone: "danger",
     });
@@ -300,7 +271,6 @@ const ListeningManager = () => {
               on={level === l.id}
               onClick={() => {
                 setLevel(l.id);
-                setWeek(1);
                 setEditing(null);
               }}
             >
@@ -308,93 +278,17 @@ const ListeningManager = () => {
             </Pill>
           ))}
         </div>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <FieldLabel label="Minggu">
-            <Select
-              value={week}
-              onChange={(e) => {
-                setWeek(+e.target.value);
-                setEditing(null);
-              }}
-            >
-              <option value={0}>Menyimak harian · otomatis tiap hari</option>
-              {plan.map(([w, title, t]) => (
-                <option key={w} value={w}>
-                  Minggu {w} · {title}
-                  {t ? ` · ${t}` : ""}
-                </option>
-              ))}
-            </Select>
-          </FieldLabel>
-          {week !== 0 && (
-            <>
-              <FieldLabel label="Jumlah draf">
-                <Select
-                  value={count}
-                  onChange={(e) => setCount(+e.target.value)}
-                >
-                  {[1, 2, 3].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </Select>
-              </FieldLabel>
-              <FieldLabel label="Jenis">
-                <Select
-                  value={type}
-                  onChange={(e) => setType(e.target.value as typeof type)}
-                >
-                  <option value="dialog">Dialog</option>
-                  <option value="monolog">Monolog</option>
-                  <option value="mixed">Campur</option>
-                </Select>
-              </FieldLabel>
-              <FieldLabel label="Tujuan">
-                <Select
-                  value={goal}
-                  onChange={(e) => setGoal(e.target.value as Tujuan | "")}
-                >
-                  <option value="">Semua tujuan</option>
-                  {TUJUAN.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
-                </Select>
-              </FieldLabel>
-            </>
-          )}
-        </div>
-        {week === 0 ? (
-          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Server membuat satu dialog dan satu monolog untuk setiap level dan
-            tujuan belajar setiap hari (WIB) dan langsung menerbitkannya.
-            Pelajar mendapatkan soal 7 hari terakhir. Di sini kamu bisa
-            menyembunyikan, mengedit, atau menghapusnya.
-          </span>
-        ) : (
-          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Gemini memakai {words.length} kata minggu ini
-            {tense ? ` dan fokus "${tense.name}"` : ""}. Draf tidak terlihat
-            pelajar sampai diterbitkan.
-          </span>
-        )}
-        <div className="flex flex-wrap items-center gap-3">
-          {week !== 0 && (
-            <Button
-              variant="green"
-              disabled={L.isGenerating || !words.length}
-              onClick={() => void generate()}
-            >
-              {L.isGenerating ? "Membuat draf…" : `Generate ${count} draf`}
-            </Button>
-          )}
-          <span className="text-sm font-semibold text-ink-2" aria-live="polite">
-            {week === 0 ? "Harian" : `Minggu ${week}`}: {published} terbit ·{" "}
-            {items.length - published} draf
-          </span>
-        </div>
+        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
+          Server membuat satu dialog dan satu monolog untuk setiap level dan
+          tujuan belajar setiap hari (WIB) dan langsung menerbitkannya. Pelajar
+          melihat soal minggu ini (Senin–Minggu); soal minggu lalu dihapus
+          otomatis. Hapus = dibuat ulang dalam satu jam; sembunyikan = hari itu
+          kosong.
+        </span>
+        <span className="text-sm font-semibold text-ink-2" aria-live="polite">
+          Minggu ini: {published} terbit · {items.length - published}{" "}
+          disembunyikan
+        </span>
       </Card>
 
       {L.isLoading ? (
@@ -406,9 +300,8 @@ const ListeningManager = () => {
       ) : !items.length ? (
         <Card tone="dashed">
           <span className="text-sm font-semibold text-ink-2">
-            {week === 0
-              ? "Belum ada soal harian. Server membuatnya otomatis, paling lambat satu jam lagi."
-              : "Belum ada soal untuk minggu ini. Tekan Generate untuk membuat draf."}
+            Belum ada soal minggu ini. Server membuatnya otomatis, paling lambat
+            satu jam lagi.
           </span>
         </Card>
       ) : (
@@ -422,8 +315,7 @@ const ListeningManager = () => {
                       {it.title}
                     </span>
                     <span className="text-[13px] font-medium text-ink-2">
-                      {it.day ? `${it.day} · ` : ""}
-                      {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
+                      {it.day} · {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
                       {it.wordCount} kata · {untukTujuan(it.goal)} ·{" "}
                       {it.createdBy ?? "—"}
                     </span>
@@ -436,7 +328,7 @@ const ListeningManager = () => {
                         : "border-line bg-sunken text-ink-2",
                     )}
                   >
-                    {it.status === "published" ? "Terbit" : "Draf"}
+                    {it.status === "published" ? "Terbit" : "Disembunyikan"}
                   </span>
                 </div>
 
@@ -562,9 +454,7 @@ const ListeningManager = () => {
                         }).catch(() => {})
                       }
                     >
-                      {it.status === "published"
-                        ? "Tarik ke draf"
-                        : "Terbitkan"}
+                      {it.status === "published" ? "Sembunyikan" : "Terbitkan"}
                     </Button>
                     <Button
                       size="sm"

@@ -12,7 +12,6 @@ import { formsOf, type VerbForms } from "@/lib/helpers/verb-forms.helper";
 import type {
   GlossaryEntry,
   ReadingQuestion,
-  ReadingText,
   ReadingWarning,
 } from "@/lib/types/reading.types";
 import type { Item } from "@/lib/types/vocab.types";
@@ -205,39 +204,26 @@ export const isCorrect = (q: ReadingQuestion, a: Answer): boolean => {
   return typeof a === "string" && findWordCorrect(a, q.answer);
 };
 
-/** Texts grouped by week: the active week first, then earlier weeks (newest
- * first), then later ones. */
-export const groupByWeek = (
-  texts: ReadingText[],
-  activeWeek: number,
-): { week: number; texts: ReadingText[] }[] => {
-  const m = new Map<number, ReadingText[]>();
-  texts.forEach((t) => m.set(t.week, [...(m.get(t.week) ?? []), t]));
-  const order = (w: number) =>
-    w === activeWeek ? -1e6 : w < activeWeek ? -w : 1e3 + w;
-  return [...m.entries()]
-    .sort((a, b) => order(a[0]) - order(b[0]))
-    .map(([week, ts]) => ({
-      week,
-      texts: [...ts].sort((a, b) => a.slot.localeCompare(b.slot)),
-    }));
-};
+/** Today's WIB day as "YYYY-MM-DD", the form the server stores. */
+export const wibDay = (now = new Date()): string =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(now);
 
-/** A Bacaan harian's day for its card: "Hari ini", "Kemarin" or the date.
- * Days are WIB, as the server makes them. */
-export const dailyLabel = (day: string, now = new Date()): string => {
-  const today = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-  }).format(now);
-  const ago = (Date.parse(today) - Date.parse(day)) / 86_400_000;
-  if (ago === 0) return "Hari ini";
-  if (ago === 1) return "Kemarin";
-  return new Date(`${day}T00:00:00Z`).toLocaleDateString("id-ID", {
+/** "Senin, 14 Des" for a "YYYY-MM-DD" day. */
+export const dateLabel = (day: string): string =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString("id-ID", {
     weekday: "long",
     day: "numeric",
     month: "short",
     timeZone: "UTC",
   });
+
+/** A Bacaan harian's day for its card: "Hari ini", "Kemarin" or the date.
+ * Days are WIB, as the server makes them. */
+export const dailyLabel = (day: string, now = new Date()): string => {
+  const ago = (Date.parse(wibDay(now)) - Date.parse(day)) / 86_400_000;
+  if (ago === 0) return "Hari ini";
+  if (ago === 1) return "Kemarin";
+  return dateLabel(day);
 };
 
 /** A draft's warning for the admin, in Indonesian. */

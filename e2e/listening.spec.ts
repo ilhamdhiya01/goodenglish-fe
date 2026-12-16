@@ -7,8 +7,8 @@ import {
   adminSession,
   listeningSession,
   listenItem,
-  now,
   spoken,
+  wibDay,
 } from "./support/mock-api";
 
 // "Menyimak": one audio in five steps (mock "Menyimak satu audio"), Bunyi
@@ -23,16 +23,14 @@ const lastSpoken = async (page: Page) => {
   return s[s.length - 1];
 };
 
-// Days are WIB, as the server makes them.
-const wib = (daysAgo: number) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(
-    now() - daysAgo * 86_400_000,
-  );
-
 const ITEMS = [
-  listenItem("today", 0, { day: wib(0), title: "Rina dan Dan sebelum rapat" }),
-  listenItem("old", 0, { day: wib(1), title: "Konfirmasi ke tim" }),
-  listenItem("w1", 1, { title: "Memesan ruang rapat" }),
+  listenItem("today", { title: "Rina dan Dan sebelum rapat" }),
+  listenItem("old", { day: wibDay(1), title: "Konfirmasi ke tim" }),
+  listenItem("mono", {
+    day: wibDay(2),
+    type: "monolog",
+    title: "Memesan ruang rapat",
+  }),
 ];
 const LINES = ITEMS[0].lines.map((l) => l.text);
 
@@ -48,7 +46,7 @@ test.describe("pelajar", () => {
   test.use(audioSession);
   test.describe.configure({ timeout: 90_000 });
 
-  test("beranda: audio hari ini, checkpoint, minggu ini, sebelumnya", async ({
+  test("beranda: hari ini, kartu minggu ini, sebelumnya per hari", async ({
     page,
   }) => {
     await openApp(page, "/listening");
@@ -60,16 +58,28 @@ test.describe("pelajar", () => {
       page.getByRole("link", { name: "Mulai dengar" }),
     ).toHaveAttribute("href", "/listening/today");
     await expect(
-      page.getByText("Belum dikerjakan", { exact: true }),
+      page.getByText("Checkpoint belum dikerjakan", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("0 dari 3 audio selesai")).toBeVisible();
+    await expect(
+      page.getByRole("listitem", { name: /hari ini: 0 dari 1 selesai/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Sebelumnya minggu ini" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^Kemarin · / }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Konfirmasi ke tim.*Percakapan/ }),
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: /Memesan ruang rapat.*Belum/ }),
-    ).toHaveAttribute("href", "/listening/w1");
+    ).toHaveAttribute("href", "/listening/mono");
+    // No weekly audio any more.
     await expect(
-      page.getByRole("link", {
-        name: /Konfirmasi ke tim.*Kemarin · Percakapan/,
-      }),
-    ).toBeVisible();
+      page.getByText("Audio minggu ini", { exact: true }),
+    ).toHaveCount(0);
   });
 
   test("satu audio: lima langkah sampai hasil dan checkpoint", async ({
@@ -183,14 +193,12 @@ test.describe("pelajar", () => {
 
     await page.getByRole("link", { name: "Selesai" }).click();
     await expect(page).toHaveURL(/\/listening$/);
-    await expect(
-      page.getByText("Skor dikte terbaik: 90% (syarat 80%)"),
-    ).toBeVisible();
-    await expect(page.getByText("Lulus", { exact: true })).toBeVisible();
+    await expect(page.getByText("Checkpoint lulus")).toBeVisible();
+    await expect(page.getByText(/dikte terbaik 90%/)).toBeVisible();
   });
 
   test("Keluar di tengah alur minta konfirmasi", async ({ page }) => {
-    await openApp(page, "/listening/w1");
+    await openApp(page, "/listening/old");
     await expect(
       page.getByRole("heading", { name: "Paham isi", level: 1 }),
     ).toBeVisible();
@@ -306,32 +314,32 @@ test.describe("belum ada audio", () => {
 
   test("menampilkan pesan, bukan error", async ({ page }) => {
     await openApp(page, "/listening");
-    await expect(page.getByText("Belum ada audio hari ini.")).toBeVisible();
     await expect(
-      page.getByText("Belum ada audio untuk minggu 1."),
+      page.getByText("Audio minggu baru sedang disiapkan."),
     ).toBeVisible();
+    await expect(
+      page.getByText("Belum ada audio", { exact: true }),
+    ).toBeVisible();
+    // Nothing else this week either: no hint to try other audio.
+    await expect(page.getByText(/coba audio sebelumnya/)).toHaveCount(0);
   });
 });
 
 test.describe("admin", () => {
   test.use({ mock: { session: adminSession } });
 
-  test("generate, ubah, terbitkan, hapus", async ({ page, api }) => {
+  test("harian saja: terbitkan, ubah, sembunyikan, hapus", async ({
+    page,
+    api,
+  }) => {
     await page.goto("/admin/listening");
     await expect(page.getByText("Station draft")).toBeVisible();
-
-    await page.getByRole("button", { name: "Generate 1 draf" }).click();
-    await expect(page.getByText("Generated draft")).toBeVisible();
-    const gen = api.listening.find(
-      (c) => c.call === "POST /admin/listening/generate",
-    );
-    expect(gen!.body).toMatchObject({
-      level: "pre",
-      week: 1,
-      count: 1,
-      type: "dialog",
-    });
-    expect((gen!.body as { words: string[] }).words.length).toBeGreaterThan(5);
+    // Nothing to generate by hand: the server makes the items daily.
+    await expect(page.getByRole("button", { name: /Generate/ })).toHaveCount(0);
+    await expect(page.getByRole("combobox", { name: "Minggu" })).toHaveCount(0);
+    await expect(
+      page.getByText(/soal minggu lalu dihapus otomatis/),
+    ).toBeVisible();
 
     const station = page.locator("li", { hasText: "Station draft" });
     await station.getByRole("button", { name: "Terbitkan" }).click();
@@ -358,6 +366,13 @@ test.describe("admin", () => {
       .toMatchObject({ title: "Edited title" });
 
     const edited = page.locator("li", { hasText: "Edited title" });
+    await edited.getByRole("button", { name: "Sembunyikan" }).click();
+    await expect
+      .poll(() => api.listening.map((c) => c.call))
+      .toContain("POST /admin/listening/bank1/unpublish");
+    await expect(
+      edited.getByText("Disembunyikan", { exact: true }),
+    ).toBeVisible();
     await edited.getByRole("button", { name: "Hapus" }).click();
     await acceptConfirm(page, "Hapus");
     await expect

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { allLevelData } from "@/lib/helpers/derived.helper";
-import type { ReadingText } from "@/lib/types/reading.types";
 import type { Item } from "@/lib/types/vocab.types";
 
 import {
@@ -9,7 +8,6 @@ import {
   findGlossary,
   findVocab,
   findWordCorrect,
-  groupByWeek,
   isCorrect,
   pieces,
   readingMinutes,
@@ -163,24 +161,6 @@ describe("questions", () => {
 });
 
 describe("list helpers", () => {
-  const t = (id: string, week: number, slot: "A" | "B") =>
-    ({ id, week, slot }) as ReadingText;
-
-  it("groups by week: active first, then earlier (newest first), then later", () => {
-    const g = groupByWeek(
-      [
-        t("1", 1, "A"),
-        t("5", 5, "A"),
-        t("3b", 3, "B"),
-        t("3a", 3, "A"),
-        t("2", 2, "A"),
-      ],
-      3,
-    );
-    expect(g.map((x) => x.week)).toEqual([3, 2, 1, 5]);
-    expect(g[0].texts.map((x) => x.id)).toEqual(["3a", "3b"]);
-  });
-
   it("estimates minutes at 130 wpm, at least 1", () => {
     expect(readingMinutes(40)).toBe(1);
     expect(readingMinutes(260)).toBe(2);

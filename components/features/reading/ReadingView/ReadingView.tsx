@@ -303,6 +303,14 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
     () => text.paragraphs.flatMap((p) => splitSentences(p.en)),
     [text.paragraphs],
   );
+  // The text isn't written from the learner's week: often nothing matches.
+  const marked = useMemo(
+    () =>
+      allSentences.some((s) =>
+        pieces(s, items).some((p) => p.kind === "target"),
+      ),
+    [allSentences, items],
+  );
 
   const [tap, setTap] = useState<TappedWord | null>(null);
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
@@ -353,11 +361,7 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
     <section className="flex max-w-[760px] flex-col gap-5 max-md:gap-3.5">
       {reading ? (
         <FocusHeader
-          title={
-            text.day
-              ? `Bacaan harian · ${dailyLabel(text.day).replace(/^(Hari ini|Kemarin)$/, (d) => d.toLowerCase())}`
-              : `Minggu ${text.week} · Teks ${text.slot}`
-          }
+          title={`Bacaan harian · ${dailyLabel(text.day).replace(/^(Hari ini|Kemarin)$/, (d) => d.toLowerCase())}`}
           onBack={peek ? () => setPeek(false) : toList}
           right={
             <IconButton
@@ -403,10 +407,7 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
         className={classNames("flex flex-col gap-1.5 max-md:gap-0.5", textOnly)}
       >
         <SectionLabel tone="green" className="max-md:hidden">
-          {String(levelName)} ·{" "}
-          {text.day
-            ? `bacaan harian · ${dailyLabel(text.day)}`
-            : `minggu ${text.week} · teks ${text.slot}`}
+          {String(levelName)} · bacaan harian · {dailyLabel(text.day)}
         </SectionLabel>
         <PageHeading>{text.title}</PageHeading>
         <span className="text-sm font-semibold text-ink-2 max-md:order-first max-md:text-[13px] max-md:leading-[22px]">
@@ -418,8 +419,8 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
       {/* Phone: Putar semua is in the header. */}
       <Card className="gap-2 max-md:hidden">
         <span className="text-[14px] leading-[19px] font-medium text-ink-2">
-          Ketuk kata mana saja untuk melihat arti dan mendengarnya. Kata yang
-          digaris bawah adalah kosakata minggu ini.
+          Ketuk kata mana saja untuk melihat arti dan mendengarnya.
+          {marked && " Kata yang digaris bawah ada di Kosakata minggu ini."}
         </span>
         <Button
           variant={playing ? "outline" : "green"}
@@ -607,9 +608,7 @@ const ReadingView = ({ id }: { id: string }) => {
   }
   // A daily text (week 0) belongs to the learner's week: its Kosakata is
   // marked, saved words and the finished text count there (Rencana too).
-  return (
-    <ReadingBody key={text.id} text={text.day ? { ...text, week } : text} />
-  );
+  return <ReadingBody key={text.id} text={{ ...text, week }} />;
 };
 
 export default ReadingView;

@@ -12,6 +12,7 @@ import {
   pickDikteLine,
   speakerOf,
   stepsOf,
+  weekDays,
 } from "../audio-flow.helper";
 
 const L = (...t: string[]) =>
@@ -150,30 +151,45 @@ describe("homeAudio", () => {
       id: Math.random().toString(),
       type: "dialog",
       week: 0,
-      day: null,
+      day: "2026-12-14",
       ...o,
     }) as ListeningItem;
   const now = new Date("2026-12-15T03:00:00Z"); // 10:00 WIB
   const todayDialog = it_({ day: "2026-12-15" });
   const todayMono = it_({ day: "2026-12-15", type: "monolog" });
   const yesterday = it_({ day: "2026-12-14" });
-  const w2 = it_({ week: 2 });
-  const w1 = it_({ week: 1 });
-  const w3 = it_({ week: 3 });
 
-  it("today's dialogue first, this week's items, the rest after", () => {
-    const r = homeAudio(
-      [yesterday, w1, todayMono, w2, todayDialog, w3],
-      2,
-      now,
-    );
+  it("today's dialogue first, today's rest beside it, earlier days grouped", () => {
+    const older = it_({ day: "2026-12-14", type: "monolog" });
+    const r = homeAudio([older, yesterday, todayMono, todayDialog], now);
     expect(r.hero).toBe(todayDialog);
-    expect(r.weekly).toEqual([w2]);
-    expect(r.earlier).toEqual([todayMono, yesterday, w1]);
+    expect(r.also).toEqual([todayMono]);
+    expect(r.earlier).toEqual([
+      { day: "2026-12-14", items: [yesterday, older] },
+    ]);
   });
 
-  it("no audio today: no hero", () => {
-    expect(homeAudio([yesterday], 1, now).hero).toBeNull();
+  it("no audio today: no hero, the others still listed", () => {
+    expect(homeAudio([yesterday], now)).toEqual({
+      hero: null,
+      also: [],
+      earlier: [{ day: "2026-12-14", items: [yesterday] }],
+    });
+  });
+});
+
+describe("weekDays", () => {
+  it("is Monday to Sunday of the WIB week", () => {
+    const days = weekDays(new Date("2026-12-16T03:00:00Z")); // Rabu
+    expect(days[0]).toBe("2026-12-14");
+    expect(days[6]).toBe("2026-12-20");
+  });
+
+  it("turns over at Monday 00:00 WIB, not UTC", () => {
+    // Sunday 23:30 UTC = Monday 06:30 WIB
+    expect(weekDays(new Date("2026-12-20T23:30:00Z"))[0]).toBe("2026-12-21");
+    // Sunday 16:30 UTC = Sunday 23:30 WIB
+    expect(weekDays(new Date("2026-12-20T16:30:00Z"))[0]).toBe("2026-12-14");
   });
 });
 

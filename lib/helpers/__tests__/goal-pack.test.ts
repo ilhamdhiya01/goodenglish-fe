@@ -16,7 +16,6 @@ import {
 } from "@/lib/helpers/derived.helper";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
-import { wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import type { Item } from "@/lib/types/vocab.types";
 
 import prePackKeys from "./__fixtures__/pre-pack-keys.json";
@@ -148,13 +147,6 @@ describe("goal word packs", () => {
       ]);
     },
   );
-
-  it.each(levels)("%s: words for Gemini put the goal's pack first", (lv) => {
-    const x = added(lv, "luar-negeri")[0];
-    const en = x.it[1].replace(/\s*\([^)]*\)/g, "").trim();
-    expect(wordsOfWeek(lv, x.w, 60, "luar-negeri").slice(0, 30)).toContain(en);
-    expect(wordsOfWeek(lv, x.w)).not.toContain(en);
-  });
 
   it.each(
     ["inter", "upper"].flatMap((lv) => goals.map((g) => [lv, g] as const)),

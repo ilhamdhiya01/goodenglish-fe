@@ -4,16 +4,11 @@ import type { AxiosError } from "axios";
 import { accessErrorText } from "@/const/access.constant";
 import { toast } from "@/lib/toast";
 import type { ErrorResponse } from "@/lib/types/api.types";
-import type {
-  GenerateReadingBody,
-  UpdateReadingBody,
-  WordMeaning,
-} from "@/lib/types/reading.types";
+import type { UpdateReadingBody, WordMeaning } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
 import {
   deleteReading,
   deleteWordMeaning,
-  generateReading,
   getAdminReading,
   getReadingTexts,
   getWordMeanings,
@@ -31,8 +26,8 @@ export const readingKeys = {
     [...readingKeys.all, "texts", level, goal] as const,
   lookup: (level: string, word: string, ctx: string) =>
     [...readingKeys.all, "lookup", level, word, ctx] as const,
-  admin: (level?: string, week?: number) =>
-    [...readingKeys.all, "admin", level ?? "", week ?? 0] as const,
+  admin: (level?: string) =>
+    [...readingKeys.all, "admin", level ?? ""] as const,
 };
 
 /** Published texts of a level (learners). */
@@ -93,12 +88,12 @@ export const useWordLookup = (
   };
 };
 
-/** Admin › Bacaan: list + generate / edit / publish / delete. */
-export const useAdminReading = (level?: LevelId, week?: number) => {
+/** Admin › Bacaan: list + edit / publish / delete. */
+export const useAdminReading = (level?: LevelId) => {
   const qc = useQueryClient();
   const list = useQuery({
-    queryKey: readingKeys.admin(level, week),
-    queryFn: () => getAdminReading({ level, week }),
+    queryKey: readingKeys.admin(level),
+    queryFn: () => getAdminReading({ level }),
     select: (r) => r.data ?? [],
   });
   // Learner lists too: publishing changes what they see.
@@ -107,19 +102,6 @@ export const useAdminReading = (level?: LevelId, week?: number) => {
   const onError = (e: AxiosError<ErrorResponse>) =>
     toast.error(accessErrorText(e.message));
 
-  const generate = useMutation({
-    mutationFn: (body: GenerateReadingBody) => generateReading(body),
-    onSuccess: (r) => {
-      refresh();
-      const n = r.data.warnings.length;
-      toast.success(
-        n
-          ? `Draf dibuat dengan ${n} peringatan. Cek dulu sebelum terbit.`
-          : "Draf dibuat",
-      );
-    },
-    onError,
-  });
   const update = useMutation({
     mutationFn: ({ id, body }: { id: string; body: UpdateReadingBody }) =>
       updateReading(id, body),
@@ -160,8 +142,6 @@ export const useAdminReading = (level?: LevelId, week?: number) => {
     texts: list.data,
     isLoading: list.isLoading,
     isError: list.isError,
-    generate: generate.mutateAsync,
-    isGenerating: generate.isPending,
     update: update.mutateAsync,
     isSaving: update.isPending,
     setPublished: publish.mutateAsync,
