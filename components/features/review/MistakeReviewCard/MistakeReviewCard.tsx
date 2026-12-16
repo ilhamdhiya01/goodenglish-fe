@@ -30,6 +30,7 @@ import { practiceOf } from "@/lib/helpers/practice-ref.helper";
 import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
 import type { SrsAnswer } from "@/lib/helpers/srs.helper";
 import { judgeTyped } from "@/lib/helpers/typed-answer.helper";
+import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
 import {
@@ -198,6 +199,7 @@ const MistakeReviewCard = ({
   comesBack,
 }: Props) => {
   const [typed, setTyped] = useState("");
+  useExId();
   const [busy, setBusy] = useState(false);
   const [sttError, setSttError] = useState<string | null>(null);
   const [ruleOpen, setRuleOpen] = useState(false);

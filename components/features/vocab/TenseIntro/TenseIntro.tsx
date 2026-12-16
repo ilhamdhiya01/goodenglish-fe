@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames";
 import React from "react";
 
@@ -5,6 +7,7 @@ import Correction from "@/components/shared/patterns/correction";
 import Card from "@/components/ui/card";
 import SectionLabel from "@/components/ui/section-label";
 import { idOf } from "@/lib/content";
+import { useExId } from "@/lib/hooks/useExId";
 import type { Week } from "@/lib/types/vocab.types";
 
 // The week's grammar focus: what it is for, the formula, one example per
@@ -17,6 +20,7 @@ import type { Week } from "@/lib/types/vocab.types";
 // roomier look in "Mode & jenis".
 const TenseIntro = React.memo(
   ({ d, compact = false }: { d: Week; compact?: boolean }) => {
+    useExId();
     const trap = d.tense?.trap;
     const c = compact;
     return (

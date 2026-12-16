@@ -1,11 +1,13 @@
 // Messages between the page and lib/tts/kokoro.worker.ts.
+export type KokoroDevice = "webgpu" | "wasm";
+
 export type KokoroIn =
-  | { type: "load" }
+  | { type: "load"; device: KokoroDevice }
   | { type: "speak"; id: number; text: string; voice: string; speed: number };
 
 export type KokoroOut =
   | { type: "progress"; pct: number }
-  | { type: "ready"; device: "webgpu" | "wasm" }
+  | { type: "ready"; device: KokoroDevice }
   | { type: "audio"; id: number; rate: number; data: Float32Array }
   | { type: "error"; id?: number; message: string };
 

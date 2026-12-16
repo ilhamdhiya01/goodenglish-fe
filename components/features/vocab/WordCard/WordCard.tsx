@@ -25,6 +25,7 @@ import { isCompare } from "@/lib/helpers/level-data.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
 import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
+import { useExId } from "@/lib/hooks/useExId";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
 import { useNotes } from "@/lib/hooks/useNotes";
 import type { Item } from "@/lib/types/vocab.types";
@@ -44,6 +45,7 @@ interface Props {
 // Satu kartu kosakata: kata, lafal, jenis, arti, contoh, bentuk kata (V1 → V2 → V3),
 // "lebih natural", penjelasan detail, kalimatku, plus mode tes.
 const WordCard = React.memo(({ k, it, focused }: Props) => {
+  useExId();
   const [t, en, pron, id, ex, syn] = it;
   const { jumpToWord } = useJumpToWord();
   const level = useLevelStore((s) => s.level);

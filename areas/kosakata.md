@@ -36,6 +36,7 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `lib/hooks/useJumpToWord.ts`
 - `lib/hooks/useGoalPacks.ts`
 - `lib/hooks/useNotes.ts`
+- `lib/hooks/useExId.ts`
 - `lib/hooks/useGradeOnLeave.ts`
 - `stores/useVocabUiStore.ts`
 - `stores/useQuizStore.ts`
@@ -85,6 +86,10 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   [bacaan](bacaan.md)).
 
 ## Aturan dan keputusan
+
+- Terjemahan contoh kalimat (`raw/ex-id.js`) adalah chunk terpisah: `loadExId()` dipanggil
+  AppShell setelah mount; komponen yang menampilkan `idOf(contoh)` memakai `useExId()`.
+  Hasilnya dijaga sama dengan urutan pack lama oleh `lib/content/__tests__/ex-id.test.ts`.
 
 - Konten untuk pelajar Indonesia: arti dan catatan pakai bahasa Indonesia
   sehari-hari, contoh harus natural (bukan terjemahan kaku). Catatan

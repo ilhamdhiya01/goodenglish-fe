@@ -1,4 +1,11 @@
-import type { IconName } from "@/components/ui/icon/Icon";
+import type { IconType } from "react-icons";
+import {
+  TbAlertCircle,
+  TbAlertTriangle,
+  TbCheck,
+  TbInfoCircle,
+  TbLoader2,
+} from "react-icons/tb";
 
 export type ToastVariant = "success" | "error" | "warning" | "info" | "loading";
 
@@ -20,10 +27,10 @@ export const TOAST_DURATIONS: Record<ToastVariant, number> = {
   loading: Infinity,
 };
 
-export const TOAST_ICONS: Record<ToastVariant, IconName> = {
-  success: "TbCheck",
-  error: "TbAlertCircle",
-  warning: "TbAlertTriangle",
-  info: "TbInfoCircle",
-  loading: "TbLoader2",
+export const TOAST_ICONS: Record<ToastVariant, IconType> = {
+  success: TbCheck,
+  error: TbAlertCircle,
+  warning: TbAlertTriangle,
+  info: TbInfoCircle,
+  loading: TbLoader2,
 };

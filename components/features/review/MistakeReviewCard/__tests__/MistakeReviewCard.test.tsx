@@ -13,6 +13,8 @@ const { default: MistakeReviewCard, markWrong } =
   await import("../MistakeReviewCard");
 const { usePracticeSessionStore } =
   await import("@/stores/usePracticeSessionStore");
+// Example meanings (idOf) come from their own chunk.
+await (await import("@/lib/content")).loadExId();
 
 const mistake = (o: Partial<MistakeRecord> = {}): MistakeRecord => ({
   id: "m1",

@@ -13,7 +13,7 @@ import {
 import Button from "@/components/ui/button";
 import IconButton from "@/components/ui/icon-button";
 import ProgressBar from "@/components/ui/progress-bar";
-import { loadingDevice, loadKokoro, modelCached } from "@/lib/tts/kokoro";
+import { loadKokoro, modelCached, weakDevice } from "@/lib/tts/kokoro";
 import { useTtsStore } from "@/stores/useTtsStore";
 
 const DONE_FOR_MS = 3000;
@@ -35,8 +35,9 @@ const TtsBootstrap = () => {
   const [done, setDone] = useState(false);
   const [hidden, setHidden] = useState(false);
   // This card starts the download (and so reports its failure) except in
-  // automated test browsers.
-  const autoLoad = !automated();
+  // automated test browsers and on weak phones: there the browser voice
+  // speaks until the learner plays the sample in "Suara pengucap".
+  const autoLoad = !automated() && !weakDevice();
   const shownRef = useRef(false);
 
   // "Siap" for a moment after a download that was shown; reset on change.
@@ -66,7 +67,7 @@ const TtsBootstrap = () => {
   useEffect(() => {
     if (status !== "loading") return;
     let alive = true;
-    void modelCached(loadingDevice()).then((cached) => {
+    void modelCached().then((cached) => {
       if (!alive || cached) return;
       shownRef.current = true;
       setShown(true);

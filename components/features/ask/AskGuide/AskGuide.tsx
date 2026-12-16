@@ -15,6 +15,7 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { idOf, VOCAB_ASK } from "@/lib/content";
+import { useExId } from "@/lib/hooks/useExId";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
 
 const speakable = (b: string) =>
@@ -86,6 +87,7 @@ interface Rule {
 
 // Sub-tab "Bertanya": cheat sheet 4 rumus + bedah per rumus + latihan otomatis.
 const AskGuide = React.memo(() => {
+  useExId();
   // Rumus yang terakhir dibuka diingat (store), supaya kembali ke sub-tab ini langsung ke latihan yang sama.
   const cur = usePracticeSessionStore((s) => s.sets.ask) || null;
   const setTopicSet = usePracticeSessionStore((s) => s.setTopicSet);
