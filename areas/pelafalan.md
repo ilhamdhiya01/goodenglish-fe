@@ -16,6 +16,12 @@ Bersama: Bunyi mirip memakai `MinimalPairsTab` dan datanya dari
 `minimal-pairs.helper.ts`). Suara (TTS Kokoro, `speech.helper.ts`, `useSpeaking`) di
 [kerangka](kerangka.md).
 
+## Aturan dan keputusan
+
+- Bunyi mirip adalah latihan biasa: soal pertama langsung tampil, tanpa
+  tahap dan tanpa kunci 80%. Kata selalu diputar dalam "Say ___ again."
+  dengan kecepatan normal; "Lebih pelan" per soal.
+
 ## Tes
 
 - Tidak ada spec khusus. E2E yang menyentuh: `screens.spec.ts`,

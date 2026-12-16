@@ -8,11 +8,9 @@ import MenuRow from "@/components/shared/patterns/menu-row";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import FocusHeader from "@/components/ui/focus-header";
 import PlayPulse from "@/components/ui/play-pulse";
 import ProgressBar from "@/components/ui/progress-bar";
 import SectionLabel from "@/components/ui/section-label";
-import { lastStageScores } from "@/lib/helpers/listening.helper";
 import {
   buildPairQuestions,
   carrierText,
@@ -25,77 +23,59 @@ import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { usePreparing, useSpeaking } from "@/lib/hooks/useSpeaking";
-import { unlockedStage, useListeningStore } from "@/stores/useListeningStore";
+import { useListeningStore } from "@/stores/useListeningStore";
 
 import ListenDeck, { VoiceStage } from "../ListenDeck";
 import SetResult from "../SetResult";
-import StageOrbit from "../StageOrbit";
 import WordPair from "../WordPair";
 
 const PER_SET = 20;
 const SLOW = 0.6;
 
-const STAGES = [
-  {
-    n: 1,
-    label: "Agak pelan",
-    desc: 'Dalam kalimat "Say ___ again.", agak pelan',
-  },
-  { n: 2, label: "Normal", desc: 'Dalam kalimat "Say ___ again.", normal' },
-  { n: 3, label: "Kata saja", desc: "Hanya katanya, kecepatan normal" },
-];
-
 // "Pelafalan › Bunyi mirip": hear one word of a minimal pair (ship / sip),
-// pick which one it was. Results per sound, with a way back to Pelafalan.
+// pick which one it was. The first question is there on opening; results
+// per sound, with a way to Bunyi sulit.
 const MinimalPairsTab = () => {
   const { level, week } = useShellData();
   const listening = useListeningStore();
   const groups = useMemo(() => soundGroups(), []);
-  const unlocked = unlockedStage(listening, "bunyi");
-  const [stage, setStage] = useState(unlocked);
-  const [qs, setQs] = useState<PairQuestion[] | null>(null);
+  const newSet = () =>
+    buildPairQuestions(groups, PER_SET, Date.now() % 2147483647);
+  const [qs, setQs] = useState<PairQuestion[]>(newSet);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [plays, setPlays] = useState(0);
   const [answers, setAnswers] = useState<{ sound: string; right: boolean }[]>(
     [],
   );
-  const [outcome, setOutcome] = useState<{ unlocked: boolean } | null>(null);
-  // Phone: a screen of its own while a set runs (mock HP).
+  const [done, setDone] = useState(false);
   const phone = useMediaQuery("(width < 43.75rem)");
-  const playing = useSpeaking(
-    qs?.[i] ? carrierText(qs[i].answer, stage) : undefined,
-  );
-  const preparing = usePreparing(
-    qs?.[i] ? carrierText(qs[i].answer, stage) : undefined,
-  );
+  const cur = qs[i];
+  const playing = useSpeaking(cur && carrierText(cur.answer));
+  const preparing = usePreparing(cur && carrierText(cur.answer));
 
-  const start = (st: number) => {
+  const start = () => {
     stopSpeaking();
-    setStage(st);
-    setQs(buildPairQuestions(groups, PER_SET, Date.now() % 2147483647));
+    setQs(newSet());
     setI(0);
     setPicked(null);
     setPlays(0);
     setAnswers([]);
-    setOutcome(null);
+    setDone(false);
   };
 
-  const cur = qs?.[i];
-  const say = (w: string) => carrierText(w, stage);
+  const say = carrierText;
   // Both words, one after the other, in the order shown.
   const hearBoth = () => {
     if (!cur) return;
     void speakAll(
-      cur.options.map((w) => ({ text: say(w), speed: PAIR_SPEED[stage] })),
+      cur.options.map((w) => ({ text: say(w), speed: PAIR_SPEED })),
     );
   };
-  const hear = (w: string) => speak(say(w), { speed: PAIR_SPEED[stage] });
+  const hear = (w: string) => speak(say(w), { speed: PAIR_SPEED });
   const play = (slow: boolean, q = cur) => {
     if (!q) return;
-    speak(carrierText(q.answer, stage), {
-      speed: slow ? SLOW : PAIR_SPEED[stage],
-    });
+    speak(carrierText(q.answer), { speed: slow ? SLOW : PAIR_SPEED });
     setPlays((p) => p + 1);
   };
 
@@ -108,7 +88,6 @@ const MinimalPairsTab = () => {
   };
 
   const next = () => {
-    if (!qs) return;
     if (i + 1 < qs.length) {
       setI(i + 1);
       setPicked(null);
@@ -119,34 +98,20 @@ const MinimalPairsTab = () => {
     }
     stopSpeaking();
     const right = answers.filter((a) => a.right).length;
-    setOutcome(
-      listening.finishSet({
-        tab: "bunyi",
-        stage,
-        score: right,
-        total: answers.length,
-        questions: answers.length,
-        level,
-        week,
-      }),
-    );
+    // Stage 0: no stages here, so nothing unlocks.
+    listening.finishSet({
+      tab: "bunyi",
+      stage: 0,
+      score: right,
+      total: answers.length,
+      questions: answers.length,
+      level,
+      week,
+    });
+    setDone(true);
   };
 
-  if (!qs) {
-    return (
-      <StageOrbit
-        stages={STAGES}
-        unlocked={unlocked}
-        current={stage}
-        scores={lastStageScores(listening.results, "bunyi")}
-        meta={`${PER_SET} soal per set`}
-        onPick={setStage}
-        onStart={start}
-      />
-    );
-  }
-
-  if (outcome) {
+  if (done) {
     const bySound = resultsBySound(groups, answers);
     const right = answers.filter((a) => a.right).length;
     return (
@@ -154,11 +119,7 @@ const MinimalPairsTab = () => {
         score={right}
         total={answers.length}
         detail={`${right} dari ${answers.length} benar`}
-        stage={stage}
-        unlocked={outcome.unlocked}
-        onAgain={() => start(stage)}
-        onNext={outcome.unlocked ? () => start(stage + 1) : undefined}
-        onBack={() => setQs(null)}
+        onAgain={start}
         title="Hasil set · Bunyi mirip"
       >
         {phone ? (
@@ -243,16 +204,9 @@ const MinimalPairsTab = () => {
   if (phone)
     return (
       <div data-listen-running className="flex flex-col gap-4">
-        <FocusHeader
-          title={`Bunyi mirip · Tahap ${stage}`}
-          onBack={() => setQs(null)}
-          right={
-            <span className="shrink-0 text-[13px] font-bold text-ink-2">
-              Soal {i + 1} / {qs.length}
-            </span>
-          }
-          className="max-md:mb-0.5"
-        />
+        <span className="text-[13px] font-bold text-ink-2">
+          Soal {i + 1} / {qs.length}
+        </span>
         <ProgressBar
           pct={((i + 1) / qs.length) * 100}
           name={`Soal ${i + 1} dari ${qs.length}`}
@@ -308,21 +262,14 @@ const MinimalPairsTab = () => {
   // bedanya" and "Lanjut" in the same place.
   return (
     <ListenDeck
-      label={`Tahap ${stage} · soal ${i + 1}/${qs.length}`}
-      onChangeStage={() => setQs(null)}
+      label={`Soal ${i + 1}/${qs.length}`}
       stage={
         <VoiceStage
           playing={playing}
           preparing={preparing}
           label={plays ? "Putar lagi" : "Putar"}
           onPlay={() => play(false)}
-          status={
-            picked
-              ? say(cur.answer)
-              : stage >= 3
-                ? "Satu kata"
-                : "Say ___ again."
-          }
+          status={picked ? say(cur.answer) : "Say ___ again."}
         >
           {!picked ? (
             <>

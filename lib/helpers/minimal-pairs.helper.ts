@@ -59,12 +59,10 @@ export const soundGroups = (): SoundGroup[] =>
     })
     .filter((g) => g.pairs.length > 0);
 
-/** Sentence the word is played in ("Say ship again."); stage 3 plays the word alone. */
-export const carrierText = (word: string, stage: number) =>
-  stage >= 3 ? word : `Say ${word} again.`;
+/** Sentence the word is played in ("Say ship again."). */
+export const carrierText = (word: string) => `Say ${word} again.`;
 
-/** Speed per stage: Agak pelan, then Normal. */
-export const PAIR_SPEED: Record<number, number> = { 1: 0.78, 2: 0.95, 3: 0.95 };
+export const PAIR_SPEED = 0.95;
 
 /**
  * `n` questions spread over every sound (round-robin), each playing one word
