@@ -65,7 +65,6 @@ export const API_ROLEPLAY_FINISH = (id: string) =>
 // "Menyimak": published Dengar & jawab items (learners) and the admin bank
 export const API_LISTENING_ITEMS = `${API_BASE_URL}/listening/items`;
 export const API_ADMIN_LISTENING = `${API_BASE_URL}/admin/listening`;
-export const API_ADMIN_LISTENING_GENERATE = `${API_ADMIN_LISTENING}/generate`;
 export const API_ADMIN_LISTENING_ITEM = (id: string) =>
   `${API_ADMIN_LISTENING}/${id}`;
 export const API_ADMIN_LISTENING_PUBLISH = (id: string) =>
@@ -77,7 +76,6 @@ export const API_ADMIN_LISTENING_UNPUBLISH = (id: string) =>
 export const API_READING_TEXTS = `${API_BASE_URL}/reading/texts`;
 export const API_READING_LOOKUP = `${API_BASE_URL}/reading/lookup`;
 export const API_ADMIN_READING = `${API_BASE_URL}/admin/reading`;
-export const API_ADMIN_READING_GENERATE = `${API_ADMIN_READING}/generate`;
 export const API_ADMIN_READING_TEXT = (id: string) =>
   `${API_ADMIN_READING}/${id}`;
 export const API_ADMIN_READING_PUBLISH = (id: string) =>

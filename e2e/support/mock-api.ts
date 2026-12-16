@@ -41,6 +41,13 @@ export const limitedSession: SessionData = {
 export const now = () =>
   process.env.E2E_NOW ? Date.parse(process.env.E2E_NOW) : Date.now();
 
+/** A WIB day (YYYY-MM-DD) `daysAgo` before "now", as the server stores
+ * Bacaan and Menyimak days. */
+export const wibDay = (daysAgo = 0) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(
+    now() - daysAgo * 86_400_000,
+  );
+
 /** Same epoch-day number the app uses (lib/helpers/storage.helper.ts). */
 // The app's learning day: the token's time zone (default Asia/Jakarta).
 export const today = () => {
@@ -139,12 +146,15 @@ export const readingSession: SessionData = {
   menus: [...ALL_MENUS, "reading"],
 };
 
-/** A published "Bacaan" text (level pre, week 1 words: be, have, do). */
-export const readingText = (id: string, week = 1, o: object = {}) => ({
+/** Today's published "Bacaan" text (level pre; uses week 1 words: be,
+ * have, do). */
+export const readingText = (id: string, o: object = {}) => ({
   id,
   level: "pre",
-  week,
+  week: 0,
   slot: "A",
+  day: wibDay(0),
+  goal: null,
   status: "published",
   title: "A rainy morning",
   paragraphs: [
@@ -191,11 +201,11 @@ export const readingText = (id: string, week = 1, o: object = {}) => ({
 /** A published Menyimak audio (level pre): Rina and Dan before a meeting.
  * Run-together phrases on lines 1 and 2 (did you, going to), so the flow
  * has both "Tangkap kata" gaps; line 4 is the one dictated. */
-export const listenItem = (id: string, week = 1, o: object = {}) => ({
+export const listenItem = (id: string, o: object = {}) => ({
   id,
   level: "pre",
-  week,
-  day: null,
+  week: 0,
+  day: wibDay(0),
   status: "published",
   type: "dialog",
   title: `Item ${id}`,
@@ -294,9 +304,9 @@ export interface MockOptions {
   roleplayTranscript?: string;
   /** How many "Main peran" turns fail (502) before they work. */
   roleplayFailTurns?: number;
-  /** Published Menyimak audio the learner gets (default: 2 of week 1). */
+  /** Published Menyimak audio the learner gets (default: today's and yesterday's). */
   listeningItems?: unknown[];
-  /** Published Bacaan texts the learner gets (default: 2 in week 1). */
+  /** Published Bacaan texts the learner gets (default: today's and yesterday's). */
   readingTexts?: unknown[];
   /**
    * Behave like the real progress API: documents have versions, saves
@@ -388,16 +398,16 @@ export const installMockApi = async (
 
   // Admin Menyimak bank for this test (starts with one draft).
   const bank: (ReturnType<typeof listenItem> & Record<string, unknown>)[] = [
-    listenItem("bank1", 1, { status: "draft", title: "Station draft" }),
+    listenItem("bank1", { status: "draft", title: "Station draft" }),
   ];
 
   // Admin Bacaan texts (start with one draft that misses the rules).
   const texts: (ReturnType<typeof readingText> & Record<string, unknown>)[] = [
-    readingText("rd1", 1, {
+    readingText("rd1", {
       status: "draft",
       title: "Warned draft",
       publishedAt: null,
-      warnings: [{ code: "word_count", count: 19, min: 150, max: 200 }],
+      warnings: [{ code: "find_word_not_in_text", word: "puddles" }],
     }),
   ];
 
@@ -715,7 +725,10 @@ export const installMockApi = async (
     if (path === "/listening/items") {
       return json(
         route,
-        opts.listeningItems ?? [listenItem("li1", 1), listenItem("li2", 1)],
+        opts.listeningItems ?? [
+          listenItem("li1"),
+          listenItem("li2", { type: "monolog", day: wibDay(1) }),
+        ],
       );
     }
     if (path.startsWith("/admin/listening")) {
@@ -728,19 +741,6 @@ export const installMockApi = async (
       const found = bank.find((i) => i.id === id);
       if (path === "/admin/listening" && method === "GET") {
         return json(route, bank);
-      }
-      if (path === "/admin/listening/generate") {
-        const created = listenItem(
-          `gen${bank.length + 1}`,
-          Number(body?.week ?? 1),
-          {
-            status: "draft",
-            title: "Generated draft",
-            publishedAt: null,
-          },
-        );
-        bank.push(created);
-        return json(route, { items: [created], failed: 0 });
       }
       if (!found)
         return json(
@@ -771,8 +771,8 @@ export const installMockApi = async (
       return json(
         route,
         opts.readingTexts ?? [
-          readingText("rt1", 1),
-          readingText("rt2", 1, { slot: "B", title: "Second text" }),
+          readingText("rt1"),
+          readingText("rt2", { day: wibDay(1), title: "Second text" }),
         ],
       );
     }
@@ -820,16 +820,6 @@ export const installMockApi = async (
       const found = texts.find((t) => t.id === id);
       if (path === "/admin/reading" && method === "GET") {
         return json(route, texts);
-      }
-      if (path === "/admin/reading/generate") {
-        const created = readingText(`gen${texts.length + 1}`, 1, {
-          status: "draft",
-          slot: body?.slot ?? "A",
-          title: "Generated text",
-          publishedAt: null,
-        });
-        texts.push(created);
-        return json(route, created);
       }
       if (!found)
         return json(route, { errors: [{ message: "reading_not_found" }] }, 404);

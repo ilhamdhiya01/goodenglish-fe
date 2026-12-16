@@ -1,7 +1,7 @@
 # Menyimak
 
 Menu Menyimak: satu audio (percakapan/pengumuman/pesan suara) dikerjakan
-berlapis dalam 5 langkah; konten harian dan mingguan dari server. Bunyi
+berlapis dalam 5 langkah; konten harian otomatis dari server. Bunyi
 mirip (`MinimalPairsTab`) kodenya di sini tapi tampil di Pelafalan.
 
 ## Lingkup
@@ -25,7 +25,11 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 
 ## Aturan dan keputusan
 
-- Konten harian dibuat server per hari WIB dan tampil `DAILY_KEEP_DAYS` hari.
+- Hanya konten harian (tidak ada konten mingguan, admin tidak bisa membuat
+  soal): server membuat per hari WIB, pelajar melihat minggu kalender ini
+  (Senin–Minggu WIB, `thisWeek`), job menghapus hari sebelum Senin. Senin pagi
+  bisa kosong sampai job jalan. Topik bergilir per hari dari `topicOf` di BE
+  `src/common/tujuan.ts` (dialog dan monolog digeser).
 - Satu audio = 5 langkah: Dengar isi (soal 1, inti) → Dengar detail (soal
   2–3) → Tangkap kata (frasa yang dilebur, bisa dilewati bila tidak ada) →
   Dikte (satu baris, dipilih otomatis: baris terdekat 9 kata) → Hasil.
@@ -36,8 +40,11 @@ Bersama: admin `components/features/admin/ListeningManager/`,
   Suara ikut gender, wajah ikut suara. Item lama tanpa `speakers` →
   "Pembicara A/B".
 - Soal baru berbahasa Indonesia, tetap 4 pilihan (dipakai ulang di ujian).
-- Beranda: dialog hari ini jadi kartu utama, kalau tidak ada monolog hari
-  ini (`homeAudio`); sisanya di "Audio minggu ini"/"Audio sebelumnya".
+- Beranda (mock papan HomeDesktopV5/HomeHPV5): "Hari ini" = kartu utama
+  (dialog dulu) + audio hari ini lainnya; kartu "Minggu ini" (Sen–Min WIB,
+  selesai per hari, checkpoint di baris bawah); "Sebelumnya minggu ini" per
+  hari (`homeAudio`, `weekDays`). Dua kolom ditentukan lebar area isi
+  (container `@min-[60rem]`), bukan lebar layar; gaya HP/desktop tetap `lg`.
 - Selesai satu audio (`finishAudio`) melapor `dengar_selesai` dan
   `dikte_selesai`; dikte < 100% menambah kesalahan (sumber "Dikte").
 - Checkpoint Menyimak: dikte satu audio minimal 80% kata benar
@@ -48,15 +55,14 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 - Tujuan belajar: kolom `goal` (NULL = semua tujuan). Konten harian dibuat
   per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten
   khusus tujuan menggantikan konten NULL di tempat yang sama (`preferGoal` di
-  BE `src/common/tujuan.ts`): harian per hari + tipe, mingguan per minggu +
-  tipe (dialog/monolog).
+  BE `src/common/tujuan.ts`) per hari + tipe (dialog/monolog).
 
 ## Tes
 
 - Unit: `lib/helpers/__tests__/` (listening, audio-flow, dictation,
   minimal-pairs), `stores/__tests__/useListeningStore.test.ts`,
   `components/features/listening/**/__tests__/`, BE
-  `src/modules/listening/*.spec.ts`.
+  `src/modules/listening/*.spec.ts`, `src/common/daily-content.spec.ts`.
 - E2E: `listening.spec.ts` (alur 5 langkah, Keluar, URL lama, Bunyi mirip
   di Pelafalan, axe), `themes.spec.ts` (layar `/listening/li1`).
 

@@ -2,7 +2,6 @@ import type { Tujuan } from "@/const/tujuan.constant";
 import axiosInstance from "@/lib/axios";
 import type { ApiResponse } from "@/lib/types/api.types";
 import type {
-  GenerateReadingBody,
   LookupResult,
   ReadingText,
   SavedWordMeaning,
@@ -12,7 +11,6 @@ import type {
 import type { LevelId } from "@/lib/types/session.types";
 import {
   API_ADMIN_READING,
-  API_ADMIN_READING_GENERATE,
   API_ADMIN_READING_PUBLISH,
   API_ADMIN_READING_TEXT,
   API_ADMIN_READING_UNPUBLISH,
@@ -44,19 +42,8 @@ export const lookupWord = async (body: {
 /** Admin: everything, drafts included. */
 export const getAdminReading = async (params: {
   level?: LevelId;
-  week?: number;
 }): Promise<ApiResponse<ReadingText[]>> =>
   (await axiosInstance.get(API_ADMIN_READING, { params })).data;
-
-export const generateReading = async (
-  body: GenerateReadingBody,
-): Promise<ApiResponse<ReadingText>> =>
-  // Gemini writes a whole text with translation and questions: give it time.
-  (
-    await axiosInstance.post(API_ADMIN_READING_GENERATE, body, {
-      timeout: 120_000,
-    })
-  ).data;
 
 export const updateReading = async (
   id: string,

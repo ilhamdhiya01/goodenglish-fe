@@ -1,5 +1,5 @@
 import { contrastVoice } from "@/lib/helpers/listening.helper";
-import { dailyLabel } from "@/lib/helpers/reading.helper";
+import { wibDay } from "@/lib/helpers/reading.helper";
 import type { ListeningItem, ListeningLine } from "@/lib/types/listening.types";
 
 // "Menyimak": one audio worked in steps (mock "Menyimak satu audio"): the
@@ -273,32 +273,33 @@ export const kindLabel = (item: Pick<ListeningItem, "type" | "speakers">) =>
         : "Pesan suara";
 
 /**
- * The home lists: today's audio (today's dialogue, else today's
- * announcement), this week's audio (weekly items of the active week), and
- * the rest (other daily items newest first, then earlier weeks' items).
+ * The home lists (the server sends this week's items only): today's audio
+ * (today's dialogue, else today's monologue) and the others, newest first.
  */
-export const homeAudio = (
-  items: ListeningItem[],
-  week: number,
-  now = new Date(),
-) => {
-  const daily = items
-    .filter((i) => i.day)
-    .sort(
-      (a, b) =>
-        b.day!.localeCompare(a.day!) ||
-        Number(b.type === "dialog") - Number(a.type === "dialog"),
-    );
-  const today = daily.filter((i) => dailyLabel(i.day!, now) === "Hari ini");
-  const hero = today[0] ?? null;
-  const weekly = items.filter((i) => !i.day && i.week === week);
-  const earlier = [
-    ...daily.filter((i) => i !== hero),
-    ...items
-      .filter((i) => !i.day && i.week < week)
-      .sort((a, b) => b.week - a.week),
-  ];
-  return { hero, weekly, earlier };
+export const homeAudio = (items: ListeningItem[], now = new Date()) => {
+  const today = wibDay(now);
+  const sorted = [...items].sort(
+    (a, b) =>
+      b.day.localeCompare(a.day) ||
+      Number(b.type === "dialog") - Number(a.type === "dialog"),
+  );
+  const todays = sorted.filter((i) => i.day === today);
+  const earlier: { day: string; items: ListeningItem[] }[] = [];
+  for (const i of sorted) {
+    if (i.day === today) continue;
+    if (earlier.at(-1)?.day === i.day) earlier.at(-1)!.items.push(i);
+    else earlier.push({ day: i.day, items: [i] });
+  }
+  return { hero: todays[0] ?? null, also: todays.slice(1), earlier };
+};
+
+/** Monday to Sunday of this WIB week, as "YYYY-MM-DD". */
+export const weekDays = (now = new Date()): string[] => {
+  const today = Date.parse(wibDay(now));
+  const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * 86_400_000;
+  return Array.from({ length: 7 }, (_, k) =>
+    new Date(monday + k * 86_400_000).toISOString().slice(0, 10),
+  );
 };
 
 const ORD = [

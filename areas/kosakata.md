@@ -29,7 +29,6 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `lib/helpers/typed-answer.helper.ts`
 - `lib/helpers/verb-forms.helper.ts`
 - `lib/helpers/word-twins.helper.ts`
-- `lib/helpers/week-words.helper.ts`
 - `lib/helpers/quiz.helper.ts`
 - `lib/helpers/quiz-pass.helper.ts`
 - `lib/helpers/review-quiz.helper.ts`
@@ -104,8 +103,6 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   di `PACKED` (`goal-pack.test.ts`). Kunci paket Pre dikunci oleh
   `__fixtures__/pre-pack-keys.json`. Komponen yang menghitung level data
   memakai `useGoalPacks(tujuan)` sebagai dependensi memo.
-- `wordsOfWeek(level, minggu, max, tujuan)`: dengan tujuan, kata paket dulu
-  lalu kata inti (dikirim ke Gemini dari admin Bacaan/Menyimak).
 - Halaman Kosakata: kartu paket tujuan tampil paling atas di "Semua" (hanya
   urutan tampilan; `levelData` tetap kata inti dulu), dan ada tab/pill
   bernama tujuan (`GOAL_TYPE`) yang hanya berisi kartu paket minggu itu.

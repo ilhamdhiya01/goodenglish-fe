@@ -11,15 +11,11 @@ import PageHead from "@/components/ui/page-head";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import { LEVELS } from "@/const/levels.constant";
-import {
-  dailyLabel,
-  groupByWeek,
-  readingMinutes,
-} from "@/lib/helpers/reading.helper";
+import { dailyLabel, readingMinutes } from "@/lib/helpers/reading.helper";
 import { useReadingTexts } from "@/lib/hooks/reading/useReading";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
-import { type ReadingText, SLOT_WORDS } from "@/lib/types/reading.types";
+import type { ReadingText } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { useReadingStore } from "@/stores/useReadingStore";
@@ -108,7 +104,7 @@ const TodayCard = ({ t }: { t: ReadingText }) => {
   return (
     <div className="flex flex-col gap-2.5 rounded-[18px] bg-accent-tint p-4">
       <span className="text-[13px] leading-[22px] font-extrabold text-accent-edge">
-        {dailyLabel(t.day!)} · {t.wordCount} kata · ±{" "}
+        {dailyLabel(t.day)} · {t.wordCount} kata · ±{" "}
         {readingMinutes(t.wordCount)} menit{isDone && " · ✓ selesai"}
       </span>
       <span className="text-xl leading-[26px] font-extrabold text-ink">
@@ -119,7 +115,7 @@ const TodayCard = ({ t }: { t: ReadingText }) => {
       </span>
       <Link
         href={ROUTES.readingText(t.id)}
-        aria-label={`Mulai membaca: ${t.title} (${dailyLabel(t.day!)})`}
+        aria-label={`Mulai membaca: ${t.title} (${dailyLabel(t.day)})`}
         className="flex min-h-[52px] items-center justify-center rounded-lg bg-accent text-base font-extrabold text-on-accent no-underline focus-ring"
       >
         Mulai membaca
@@ -128,28 +124,17 @@ const TodayCard = ({ t }: { t: ReadingText }) => {
   );
 };
 
-// "Bacaan": the published texts of the active level: the daily ones (newest
-// first), then the weekly A/B texts, the active week first.
+// "Bacaan": this week's published texts of the active level, newest first
+// (the server makes one a day and keeps the current week only).
 const ReadingList = () => {
-  const { level, week } = useShellData();
+  const { level } = useShellData();
   const levelName = (LEVELS.find((l) => l[0] === level) || [])[1] || level;
   const { texts, isLoading, isError, refetch } = useReadingTexts(
     level as LevelId,
   );
   const daily = useMemo(
-    () =>
-      (texts ?? [])
-        .filter((t) => t.day)
-        .sort((a, b) => b.day!.localeCompare(a.day!)),
+    () => [...(texts ?? [])].sort((a, b) => b.day.localeCompare(a.day)),
     [texts],
-  );
-  const groups = useMemo(
-    () =>
-      groupByWeek(
-        (texts ?? []).filter((t) => !t.day),
-        week,
-      ),
-    [texts, week],
   );
   const phone = useMediaQuery("(width < 43.75rem)");
   const status = isLoading ? (
@@ -167,7 +152,7 @@ const ReadingList = () => {
         Coba lagi
       </Button>
     </Card>
-  ) : !groups.length && !daily.length ? (
+  ) : !daily.length ? (
     <Card tone="dashed" className="items-center py-8 text-center">
       <Jalak mood="berpikir" />
       <span className="text-[15px] font-semibold text-ink-2">
@@ -179,13 +164,13 @@ const ReadingList = () => {
 
   if (phone) {
     const today =
-      daily[0] && dailyLabel(daily[0].day!) === "Hari ini" ? daily[0] : null;
+      daily[0] && dailyLabel(daily[0].day) === "Hari ini" ? daily[0] : null;
     const earlier = today ? daily.slice(1) : daily;
     return (
       <section className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-0.5">
           <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-            {String(levelName)} · minggu {week}
+            {String(levelName)}
           </span>
           <PageHeading>Bacaan</PageHeading>
         </div>
@@ -196,7 +181,7 @@ const ReadingList = () => {
               <div className="flex flex-col">
                 <h2 className="m-0 flex">
                   <SectionLabel>
-                    {today ? "Bacaan harian sebelumnya" : "Bacaan harian"}
+                    {today ? "Bacaan lain minggu ini" : "Bacaan minggu ini"}
                   </SectionLabel>
                 </h2>
                 <ul className="m-0 list-none p-0">
@@ -204,34 +189,12 @@ const ReadingList = () => {
                     <TextRow
                       key={t.id}
                       t={t}
-                      label={`${dailyLabel(t.day!)} · ${t.wordCount} kata`}
+                      label={`${dailyLabel(t.day)} · ${t.wordCount} kata`}
                     />
                   ))}
                 </ul>
               </div>
             )}
-            {groups.map((g) => (
-              <div key={g.week} className="flex flex-col">
-                <h2 className="m-0 flex">
-                  <SectionLabel>
-                    Minggu {g.week}
-                    {g.week === week && " · minggu ini"}
-                  </SectionLabel>
-                </h2>
-                <ul className="m-0 list-none p-0">
-                  {g.texts.map((t) => {
-                    const [min, max] = SLOT_WORDS[t.slot];
-                    return (
-                      <TextRow
-                        key={t.id}
-                        t={t}
-                        label={`Teks ${t.slot} · ${min}–${max} kata`}
-                      />
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
           </>
         )}
       </section>
@@ -242,49 +205,26 @@ const ReadingList = () => {
     <section className="flex flex-col gap-6">
       <PageHead
         title="Bacaan"
-        lead={`${String(levelName)} · Minggu ${week} · Temui lagi kosakata minggu ini di dalam cerita pendek. Ketuk kata untuk melihat arti dan mendengarnya, simpan kata baru ke Ulang, lalu jawab 5 soal pemahaman.`}
+        lead={`${String(levelName)} · Satu bacaan baru setiap hari. Ketuk kata untuk melihat arti dan mendengarnya, simpan kata baru ke Ulang, lalu jawab 5 soal pemahaman.`}
       />
 
       {status ?? (
         <>
           {!!daily.length && (
             <div className="flex flex-col">
-              <ListLabel>
-                Bacaan harian · teks baru setiap hari, tema bebas
-              </ListLabel>
+              <ListLabel>Bacaan minggu ini · teks baru setiap hari</ListLabel>
               <ul className="m-0 list-none p-0">
                 {daily.map((t) => (
                   <TextLine
                     key={t.id}
                     t={t}
                     ball="#c9a6d6"
-                    label={`${dailyLabel(t.day!)} · ${t.wordCount} kata`}
+                    label={`${dailyLabel(t.day)} · ${t.wordCount} kata`}
                   />
                 ))}
               </ul>
             </div>
           )}
-          {groups.map((g) => (
-            <div key={g.week} className="flex flex-col">
-              <ListLabel>
-                Minggu {g.week}
-                {g.week === week && " · minggu ini"}
-              </ListLabel>
-              <ul className="m-0 list-none p-0">
-                {g.texts.map((t) => {
-                  const [min, max] = SLOT_WORDS[t.slot];
-                  return (
-                    <TextLine
-                      key={t.id}
-                      t={t}
-                      ball="#8fa8d9"
-                      label={`Teks ${t.slot} · ${min}–${max} kata`}
-                    />
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
         </>
       )}
     </section>

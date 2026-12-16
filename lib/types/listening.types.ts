@@ -41,9 +41,8 @@ export interface ListeningItem {
   wordCount: number;
   createdBy: string | null;
   publishedAt: string | null;
-  /** Menyimak harian (made by the server, week 0): its WIB day, YYYY-MM-DD.
-   * null for the weekly items. */
-  day: string | null;
+  /** The WIB day the server made it for (YYYY-MM-DD). */
+  day: string;
   /** Tujuan belajar it is for; null = every goal. Optional: older backends. */
   goal?: Tujuan | null;
   createdAt: string;
@@ -81,21 +80,9 @@ export interface ListeningData {
   pairs: Record<string, { right: number; total: number }>;
 }
 
-export interface GenerateListeningBody {
-  level: LevelId;
-  week: number;
-  count: number;
-  type: "dialog" | "monolog" | "mixed";
-  words: string[];
-  tense?: { name: string; use?: string };
-  /** Left out = for every goal. */
-  goal?: Tujuan;
-}
-
 export interface UpdateListeningBody {
   title?: string;
   type?: "dialog" | "monolog";
-  week?: number;
   lines?: ListeningLine[];
   questions?: ListeningQuestion[];
 }

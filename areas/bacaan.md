@@ -1,6 +1,6 @@
 # Bacaan
 
-Teks bacaan per level/minggu dan harian, kuis bacaan, lembar arti kata dari
+Teks bacaan harian per level, kuis bacaan, lembar arti kata dari
 bacaan, dan arti kata yang dikelola admin.
 
 ## Lingkup
@@ -20,6 +20,13 @@ Bersama: admin `ReadingManager`, `WordMeaningManager`, `app/admin/reading/`
 ([menyimak](menyimak.md)).
 
 ## Aturan dan keputusan
+
+- Hanya bacaan harian (admin tidak bisa membuat teks): satu teks per level ×
+  tujuan × hari WIB, pelajar melihat minggu kalender ini, hari sebelum Senin
+  dihapus job ([menyimak](menyimak.md)). Topik bergilir lewat `topicOf`.
+- Garis bawah = kata Kosakata minggu aktif pelajar yang kebetulan ada di teks;
+  kalimat "Kata yang digaris bawah…" hanya tampil bila ada yang cocok. Teks
+  tidak ditulis dari kosakata minggu kursus.
 
 - Tujuan belajar: kolom `goal` (NULL = semua tujuan). Konten harian dibuat
   per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten

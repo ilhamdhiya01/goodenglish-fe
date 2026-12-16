@@ -59,33 +59,21 @@ export interface ReadingText {
   warnings: ReadingWarning[];
   createdBy: string | null;
   publishedAt: string | null;
-  /** Bacaan harian (made by the server, week 0): its WIB day, YYYY-MM-DD.
-   * null for the weekly A/B texts. */
-  day: string | null;
+  /** The WIB day the server made it for (YYYY-MM-DD). */
+  day: string;
   /** Tujuan belajar it is for; null = every goal. Optional: older backends. */
   goal?: Tujuan | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface GenerateReadingBody {
-  level: LevelId;
-  week: number;
-  slot: ReadingSlot;
-  words: string[];
-  tense?: { name: string; use?: string };
-  /** Left out = for every goal. */
-  goal?: Tujuan;
-}
-
-/** Admin edit; `words` = the week's Kosakata, to recount the warnings. */
+/** Admin edit. */
 export interface UpdateReadingBody {
   title?: string;
   paragraphs?: ReadingParagraph[];
   targetWordsUsed?: string[];
   glossary?: GlossaryEntry[];
   questions?: ReadingQuestion[];
-  words?: string[];
 }
 
 export interface WordMeaning {

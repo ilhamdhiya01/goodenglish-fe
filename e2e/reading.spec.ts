@@ -14,6 +14,7 @@ import {
   readingText,
   spoken,
   today,
+  wibDay,
 } from "./support/mock-api";
 
 // "Bacaan": list → read → tap words → save to Ulang → listen → 5 questions.
@@ -63,10 +64,13 @@ test.describe("pelajar", () => {
   }) => {
     await openApp(page, "/reading");
     await expect(
-      page.getByRole("heading", { name: "Bacaan", level: 2 }),
+      page.getByRole("heading", { name: "Bacaan", level: 2, exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("· minggu ini")).toBeVisible();
-    await expect(page.getByText("Belum dibaca")).toHaveCount(2);
+    await expect(
+      page.getByRole("heading", { name: /Bacaan (lain )?minggu ini/ }),
+    ).toBeVisible();
+    // Phone: today's text is a card without the status; the rest are rows.
+    await expect(page.getByText("Belum dibaca").first()).toBeVisible();
 
     await page.getByRole("link", { name: /A rainy morning/ }).click();
     await expect(page).toHaveURL(/\/reading\/rt1$/);
@@ -174,7 +178,13 @@ test.describe("pelajar", () => {
     });
 
     await page.getByRole("link", { name: "Kembali ke daftar" }).click();
-    await expect(page.getByText("Selesai", { exact: true })).toBeVisible();
+    // Desktop shows a "Selesai" chip; the phone today-card says "✓ selesai".
+    await expect(
+      page
+        .getByText(/^Selesai$|✓ selesai/)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible();
 
     // The private card in Kosakata › Jenis › Kataku (pribadi).
     // In-app navigation: the mock doesn't keep saved progress across reloads.
@@ -229,43 +239,36 @@ test.describe("pelajar", () => {
   });
 });
 
-// Bacaan harian: made by the server each day (week 0), shown above the weeks.
+// Bacaan harian: the server makes one text a day and sends this week's.
 test.describe("bacaan harian", () => {
-  const wib = (ms: number) =>
-    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(ms);
   test.use({
     mock: {
       session: readingSession,
       progress: { level: "pre" },
       readingTexts: [
-        readingText("rt1", 1),
-        readingText("rd-old", 0, {
-          day: wib(Date.now() - 86_400_000),
-          title: "Yesterday's bees",
-        }),
-        readingText("rd-new", 0, {
-          day: wib(Date.now()),
-          title: "Today's whales",
-        }),
+        readingText("rd-old2", { day: wibDay(2), title: "Older ants" }),
+        readingText("rd-old", { day: wibDay(1), title: "Yesterday's bees" }),
+        readingText("rd-new", { title: "Today's whales" }),
       ],
     },
   });
 
-  test("di atas daftar mingguan, terbaru dulu, dan bisa dibaca", async ({
+  test("hanya bacaan harian, terbaru dulu, dan bisa dibaca", async ({
     page,
   }) => {
     await openApp(page, "/reading");
-    const daily = page.getByRole("heading", { name: /Bacaan harian/ });
+    const daily = page.getByRole("heading", { name: /Bacaan .*minggu ini/ });
     await expect(daily).toBeVisible();
+    await expect(page.getByText(/Minggu \d|Teks A/)).toHaveCount(0);
     // In main: the phone top bar has a "Hari ini 2/5" chip too.
     const links = page
       .getByRole("main")
-      .getByRole("link", { name: /Hari ini|Kemarin|Teks A/ });
+      .getByRole("link", { name: /Hari ini|Kemarin|Older ants/ });
     // Phone: today's text is a card, its link "Mulai membaca" named fully.
     await expect(links.nth(0)).toHaveAccessibleName(/Hari ini/);
     await expect(links.nth(0)).toHaveAccessibleName(/Today's whales/);
     await expect(links.nth(1)).toHaveAccessibleName(/Kemarin/);
-    await expect(links.nth(2)).toHaveAccessibleName(/Teks A/);
+    await expect(links.nth(2)).toHaveAccessibleName(/Older ants/);
     const { violations } = await new AxeBuilder({ page })
       .include("main")
       .analyze();
@@ -301,33 +304,22 @@ test.describe("belum ada bacaan", () => {
 test.describe("admin", () => {
   test.use({ mock: { session: adminSession } });
 
-  test("buat draf, peringatan, ubah, terbitkan, hapus", async ({
+  test("harian saja: peringatan, terbitkan, ubah, sembunyikan, hapus", async ({
     page,
     api,
   }) => {
     await page.goto("/admin/reading");
     const warned = page.locator("li", { hasText: "Warned draft" });
     await expect(
-      warned.getByText("Panjang teks 19 kata (seharusnya 150–200)."),
+      warned.getByText(
+        'Jawaban soal "temukan kata" ("puddles") tidak ada di teks.',
+      ),
     ).toBeVisible();
-
-    await page.getByRole("combobox", { name: "Teks" }).selectOption("B");
-    await page.getByRole("button", { name: "Buat draf Teks B" }).click();
-    // The new draft opens in a popup to check it.
-    const fresh = page.getByRole("dialog", {
-      name: "Isi bacaan Generated text",
-    });
-    await expect(fresh).toBeVisible();
-    await fresh.getByRole("button", { name: "Tutup" }).click();
-    await expect(fresh).toHaveCount(0);
-    await expect(
-      page.getByText("Generated text", { exact: true }),
-    ).toBeVisible();
-    const gen = api.reading.find(
-      (c) => c.call === "POST /admin/reading/generate",
+    // Nothing to write by hand: the server makes the texts daily.
+    await expect(page.getByRole("button", { name: /Buat draf/ })).toHaveCount(
+      0,
     );
-    expect(gen!.body).toMatchObject({ level: "pre", week: 1, slot: "B" });
-    expect((gen!.body as { words: string[] }).words.length).toBeGreaterThan(5);
+    await expect(page.getByRole("combobox", { name: "Minggu" })).toHaveCount(0);
 
     // Publishing a draft with warnings asks first.
     await warned.getByRole("button", { name: "Terbitkan" }).click();
@@ -362,8 +354,8 @@ test.describe("admin", () => {
       .toMatchObject({ title: "Edited reading" });
     const patch = api.reading.find(
       (c) => c.call === "PATCH /admin/reading/rd1",
-    )!.body as { words: string[]; questions: unknown[] };
-    expect(patch.words.length).toBeGreaterThan(5);
+    )!.body as { words?: string[]; questions: unknown[] };
+    expect(patch.words).toBeUndefined();
     expect(patch.questions).toHaveLength(5);
 
     const edited = page.locator("li", { hasText: "Edited reading" });

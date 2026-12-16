@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { LuTriangleAlert } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
@@ -12,30 +12,21 @@ import { FIELD_CLASS } from "@/components/ui/input/Input";
 import Modal from "@/components/ui/modal";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import Select from "@/components/ui/select";
 import { LEVEL_OPTIONS } from "@/const/access.constant";
-import { TUJUAN, type Tujuan, untukTujuan } from "@/const/tujuan.constant";
-import { levelData } from "@/lib/helpers/level-data.helper";
+import { untukTujuan } from "@/const/tujuan.constant";
 import { splitSentences, warningText } from "@/lib/helpers/reading.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
-import { tenseOfWeek, wordsOfWeek } from "@/lib/helpers/week-words.helper";
 import { useAdminReading } from "@/lib/hooks/reading/useReading";
-import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
 import {
   type GlossaryEntry,
   type ReadingParagraph,
   type ReadingQuestion,
-  type ReadingSlot,
   type ReadingText,
-  SLOT_WORDS,
 } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { confirmDialog } from "@/stores/useConfirmStore";
 
 const LETTERS = ["A", "B", "C", "D"];
-// All of the week's words, to count "≥ 8 week words" (the DTO allows 80).
-const ALL_WORDS = 80;
-
 const countWords = (ps: ReadingParagraph[]) =>
   ps.reduce(
     (n, p) => n + (p.en.match(/[A-Za-z0-9]+(?:['’][A-Za-z]+)?/g) ?? []).length,
@@ -78,7 +69,6 @@ const TextEditor = ({
       q.type === "mcq" ? { ...q, options: [...q.options] } : { ...q },
     ),
   });
-  const [min, max] = SLOT_WORDS[text.slot];
   const words = countWords(d.paragraphs);
   const setP = (i: number, p: Partial<ReadingParagraph>) =>
     setD({
@@ -116,20 +106,7 @@ const TextEditor = ({
 
       <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
         <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-2">
-          Paragraf ·{" "}
-          {text.day ? (
-            // Bacaan harian has no length rule.
-            `${words} kata`
-          ) : (
-            <>
-              <span
-                className={words < min || words > max ? "text-bad" : "text-ok"}
-              >
-                {words} kata
-              </span>{" "}
-              (Teks {text.slot}: {min}–{max})
-            </>
-          )}
+          Paragraf · {words} kata
         </legend>
         {d.paragraphs.map((p, i) => (
           <div
@@ -412,57 +389,34 @@ const Preview = ({ text }: { text: ReadingText }) => (
   </div>
 );
 
-// Admin › Kelola › Bacaan: two texts per level and week (A 150–200 words,
-// B 200–300). Drafts are written by Gemini from the week's words and tense,
-// saved with warnings when they miss a rule, edited here, then published.
+// Admin › Kelola › Bacaan: the texts the server writes each day (one per
+// level and goal), published right away. Here they can be checked, edited,
+// hidden or deleted.
 const ReadingManager = () => {
   const [level, setLevel] = useState<LevelId>("pre");
-  const plan = useMemo(() => levelData(level, []).plan, [level]);
-  const [week, setWeek] = useState(1);
-  const [slot, setSlot] = useState<ReadingSlot>("A");
-  const [goal, setGoal] = useState<Tujuan | "">("");
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const R = useAdminReading(level, week);
+  const R = useAdminReading(level);
   const texts = R.texts ?? [];
   const published = texts.filter((t) => t.status === "published").length;
-  // The chosen goal's pack words go to Gemini first.
-  const packs = useGoalPacks(goal || undefined);
-  const words = useMemo(
-    () => wordsOfWeek(level, week, undefined, goal || undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: VOCAB_GOAL is filled in place
-    [level, week, goal, packs],
-  );
-  const allWords = useMemo(
-    () => wordsOfWeek(level, week, ALL_WORDS, goal || undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- packs: as above
-    [level, week, goal, packs],
-  );
-  const tense = useMemo(() => tenseOfWeek(level, week), [level, week]);
-
-  const generate = () =>
-    R.generate({ level, week, slot, words, tense, goal: goal || undefined })
-      .then((r) => setOpen(r.data.id))
-      .catch(() => {});
 
   const publish = async (t: ReadingText) => {
     if (t.status === "published") {
       R.setPublished({ id: t.id, published: false }).catch(() => {});
       return;
     }
-    // One published text per slot: the old one is hidden first.
+    // One published text per day and goal: the old one is hidden first.
     const other = texts.find(
       (x) =>
         x.id !== t.id &&
-        x.slot === t.slot &&
         x.day === t.day &&
         (x.goal ?? null) === (t.goal ?? null) &&
         x.status === "published",
     );
     if (other) {
       const ok = await confirmDialog({
-        title: `Ganti bacaan slot ${t.slot}?`,
-        message: `"${other.title}" sudah terbit di slot ini. Yang lama disembunyikan (jadi draf), lalu "${t.title}" diterbitkan.`,
+        title: "Ganti bacaan hari ini?",
+        message: `"${other.title}" sudah terbit untuk hari dan tujuan yang sama. Yang lama disembunyikan, lalu "${t.title}" diterbitkan.`,
         confirmLabel: "Ganti",
       });
       if (!ok) return;
@@ -494,9 +448,7 @@ const ReadingManager = () => {
     const ok = await confirmDialog({
       title: `Hapus "${t.title}"?`,
       message:
-        t.status === "published"
-          ? "Bacaan ini sudah terbit; pelajar tidak akan melihatnya lagi."
-          : "Draf ini akan dihapus.",
+        "Bacaan ini dihapus. Server membuat penggantinya untuk hari itu dalam satu jam.",
       confirmLabel: "Hapus",
       tone: "danger",
     });
@@ -514,7 +466,6 @@ const ReadingManager = () => {
               on={level === l.id}
               onClick={() => {
                 setLevel(l.id);
-                setWeek(1);
                 setEditing(null);
               }}
             >
@@ -522,82 +473,16 @@ const ReadingManager = () => {
             </Pill>
           ))}
         </div>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
-          <FieldLabel label="Minggu">
-            <Select
-              value={week}
-              onChange={(e) => {
-                setWeek(+e.target.value);
-                setEditing(null);
-              }}
-            >
-              <option value={0}>Bacaan harian · otomatis tiap hari</option>
-              {plan.map(([w, title, t]) => (
-                <option key={w} value={w}>
-                  Minggu {w} · {title}
-                  {t ? ` · ${t}` : ""}
-                </option>
-              ))}
-            </Select>
-          </FieldLabel>
-          {week !== 0 && (
-            <>
-              <FieldLabel label="Teks">
-                <Select
-                  value={slot}
-                  onChange={(e) => setSlot(e.target.value as ReadingSlot)}
-                >
-                  <option value="A">Teks A · 150–200 kata</option>
-                  <option value="B">Teks B · 200–300 kata</option>
-                </Select>
-              </FieldLabel>
-              <FieldLabel label="Tujuan">
-                <Select
-                  value={goal}
-                  onChange={(e) => setGoal(e.target.value as Tujuan | "")}
-                >
-                  <option value="">Semua tujuan</option>
-                  {TUJUAN.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
-                </Select>
-              </FieldLabel>
-            </>
-          )}
-        </div>
-        {week === 0 ? (
-          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Server membuat satu bacaan untuk setiap level dan tujuan belajar
-            setiap hari (WIB) dan langsung menerbitkannya. Pelajar melihat 7
-            hari terakhir. Di sini kamu bisa menyembunyikan, mengedit, atau
-            menghapusnya.
-          </span>
-        ) : (
-          <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-            Gemini memakai {words.length} kata minggu ini
-            {tense ? ` dan fokus "${tense.name}"` : ""}, minimal 8 kata harus
-            muncul. Draf tidak terlihat pelajar sampai diterbitkan. Teks untuk
-            satu tujuan menggantikan teks Semua tujuan di slot yang sama bagi
-            pelajar dengan tujuan itu.
-          </span>
-        )}
-        <div className="flex flex-wrap items-center gap-3">
-          {week !== 0 && (
-            <Button
-              variant="green"
-              disabled={R.isGenerating || !words.length}
-              onClick={() => void generate()}
-            >
-              {R.isGenerating ? "Membuat draf…" : `Buat draf Teks ${slot}`}
-            </Button>
-          )}
-          <span className="text-sm font-semibold text-ink-2" aria-live="polite">
-            {week === 0 ? "Harian" : `Minggu ${week}`}: {published} terbit ·{" "}
-            {texts.length - published} draf
-          </span>
-        </div>
+        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
+          Server membuat satu bacaan untuk setiap level dan tujuan belajar
+          setiap hari (WIB) dan langsung menerbitkannya. Pelajar melihat bacaan
+          minggu ini (Senin–Minggu); bacaan minggu lalu dihapus otomatis. Hapus
+          = dibuat ulang dalam satu jam; sembunyikan = hari itu kosong.
+        </span>
+        <span className="text-sm font-semibold text-ink-2" aria-live="polite">
+          Minggu ini: {published} terbit · {texts.length - published}{" "}
+          disembunyikan
+        </span>
       </Card>
 
       {R.isLoading ? (
@@ -609,9 +494,8 @@ const ReadingManager = () => {
       ) : !texts.length ? (
         <Card tone="dashed">
           <span className="text-sm font-semibold text-ink-2">
-            {week === 0
-              ? "Belum ada bacaan harian. Server membuatnya otomatis, paling lambat satu jam lagi."
-              : "Belum ada bacaan untuk minggu ini. Pilih Teks A atau B, lalu tekan Buat draf."}
+            Belum ada bacaan minggu ini. Server membuatnya otomatis, paling
+            lambat satu jam lagi.
           </span>
         </Card>
       ) : (
@@ -625,10 +509,8 @@ const ReadingManager = () => {
                       {t.title}
                     </span>
                     <span className="text-[13px] font-medium text-ink-2">
-                      {t.day
-                        ? `${t.day} · ${t.wordCount} kata`
-                        : `Teks ${t.slot} · ${t.wordCount} kata · ${t.targetWordsUsed.length} kata target`}{" "}
-                      · {untukTujuan(t.goal)} · {t.createdBy ?? "—"}
+                      {t.day} · {t.wordCount} kata · {untukTujuan(t.goal)} ·{" "}
+                      {t.createdBy ?? "—"}
                     </span>
                   </div>
                   <span
@@ -639,7 +521,7 @@ const ReadingManager = () => {
                         : "border-line bg-sunken text-ink-2",
                     )}
                   >
-                    {t.status === "published" ? "Terbit" : "Draf"}
+                    {t.status === "published" ? "Terbit" : "Disembunyikan"}
                   </span>
                 </div>
 
@@ -687,7 +569,6 @@ const ReadingManager = () => {
                                 (g) => g.word.trim() && g.meaningId.trim(),
                               ),
                               questions: d.questions,
-                              words: allWords,
                             },
                           })
                             .then(() => setEditing(null))

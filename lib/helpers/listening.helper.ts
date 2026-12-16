@@ -104,26 +104,6 @@ export const dictationMeaning = (text: string, scenarios: Scenario[]) =>
     .find((l) => cleanSentence(l[1]) === text)?.[2] ||
   "";
 
-/** Published items of weeks ≤ active week, unseen first. */
-export const pickListenItem = (
-  items: ListeningItem[],
-  upToWeek: number,
-  seen: Record<string, unknown>,
-  seed: number,
-): ListeningItem | null => {
-  const r = mulberry(seed || 1);
-  const usable = items.filter((i) => i.week <= upToWeek);
-  const fresh = shuffle(
-    r,
-    usable.filter((i) => !seen[i.id]),
-  );
-  const old = shuffle(
-    r,
-    usable.filter((i) => seen[i.id]),
-  );
-  return fresh[0] ?? old[0] ?? null;
-};
-
 /**
  * Listening questions of a level for the placement test and the end-of-level
  * exam: `dictation` sentences spread over the stages and `listen` published
