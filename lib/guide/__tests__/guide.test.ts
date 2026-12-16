@@ -62,7 +62,7 @@ describe("markSeen", () => {
   it("keeps the tours already seen in the token's guide doc", () => {
     markSeen(tourById("awal"));
     markSeen(tourById("vocab"));
-    expect(seenTours()).toEqual({ awal: 1, vocab: 1 });
+    expect(seenTours()).toEqual({ awal: 1, vocab: 2 });
   });
 });
 

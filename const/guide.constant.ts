@@ -100,7 +100,7 @@ export const GUIDE_TOURS: GuideTour[] = [
   },
   {
     id: "vocab",
-    version: 1,
+    version: 2,
     path: "/vocab",
     steps: [
       {
@@ -111,10 +111,16 @@ export const GUIDE_TOURS: GuideTour[] = [
       {
         el: "mode-belajar",
         title: "Mode",
-        text: "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, atau pakai mode tes.",
+        text: "Sembunyikan kata yang sudah hafal, atau pakai mode tes.",
         phoneTitle: "Mode & jenis",
         phoneText:
           "Balik arah jadi Indo → Inggris, sembunyikan kata yang sudah hafal, pakai mode tes, atau saring jenis kata.",
+      },
+      {
+        // Desktop only: on phones this switch lives in "Mode & jenis".
+        el: "arah-kartu",
+        title: "Arah kartu",
+        text: "Pilih arah kartu: Inggris → Indo (lihat kata, tebak artinya) atau Indo → Inggris (lihat arti, tebak katanya).",
       },
       {
         el: "kalimatku",

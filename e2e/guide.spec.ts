@@ -54,14 +54,15 @@ test.describe("tur awal sudah dilihat", () => {
   }) => {
     await openApp(page, "/vocab");
     await expect(tour(page).getByText("Tandai hafal")).toBeVisible();
-    // Lanjut until the last step.
-    for (let i = 0; i < 3; i++)
+    // Lanjut until the last step (phones skip "Arah kartu").
+    const steps = test.info().project.name === "mobile" ? 3 : 4;
+    for (let i = 0; i < steps; i++)
       await tour(page).getByRole("button", { name: "Lanjut" }).click();
     await tour(page).getByRole("button", { name: "Selesai" }).click();
     await expect(tour(page)).toHaveCount(0);
     await expect
       .poll(() => api.lastPut("guide"))
-      .toEqual({ awal: 1, vocab: 1 });
+      .toEqual({ awal: 1, vocab: 2 });
   });
 });
 

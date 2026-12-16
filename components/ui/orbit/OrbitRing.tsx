@@ -99,6 +99,8 @@ const OrbitRing = ({
   const [rot, setRot] = useState(current);
   const rotRef = useRef(current);
   const groupRef = useRef<HTMLDivElement>(null);
+  const ballRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const nameRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const coreTop = parseFloat(g.coreTop ?? "42%");
   const angleOf = (i: number, n: number, r: number) =>
@@ -177,8 +179,8 @@ const OrbitRing = ({
       } as React.CSSProperties,
     };
   };
-  const placeItem = (key: string, i: number) => {
-    let a = angleOf(i, count, rot);
+  const placeItem = (key: string, i: number, r = rot) => {
+    let a = angleOf(i, count, r);
     let m = 1;
     if (move) {
       if (key in move.enter) {
@@ -189,6 +191,37 @@ const OrbitRing = ({
     }
     return place(a, Math.min(m, 1.2), m);
   };
+
+  const labelOpacityOf = (t: number) =>
+    g.labels === "back"
+      ? Math.max(0, Math.min(1, (0.55 - t) / 0.25))
+      : Math.max(0, Math.min(1, (t - 0.45) / 0.25));
+  // A turn writes the balls' places straight to the DOM each frame instead
+  // of re-rendering the whole ring (balls and their contents) 40+ times.
+  const paintRef = useRef<() => void>(() => {});
+  const paint = () => {
+    if (move) return setRot(rotRef.current);
+    items.forEach((it, i) => {
+      const ball = ballRefs.current[i];
+      if (!ball) return;
+      const { t, out, style } = placeItem(it.key, i, rotRef.current);
+      Object.assign(ball.style, {
+        left: style.left,
+        top: style.top,
+        width: `${style.width}px`,
+        height: `${style.height}px`,
+        fontSize: `${style.fontSize}px`,
+        zIndex: String(style.zIndex),
+        opacity: String(style.opacity),
+        filter: style.filter,
+      });
+      const name = nameRefs.current[i];
+      if (name) name.style.opacity = String(out ? labelOpacityOf(t) : 0);
+    });
+  };
+  useEffect(() => {
+    paintRef.current = paint;
+  });
 
   useEffect(() => {
     const target = current;
@@ -204,7 +237,8 @@ const OrbitRing = ({
     const step = (now: number) => {
       const k = still ? 1 : Math.min(1, (now - t0) / SPIN_MS);
       rotRef.current = k < 1 ? from + d * ease(k) : target;
-      setRot(rotRef.current);
+      if (k < 1) paintRef.current();
+      else setRot(target);
       if (d !== 0 && !still) {
         const passed = Math.floor(
           Math.abs(rotRef.current - from) * TEETH + 1e-6,
@@ -316,13 +350,13 @@ const OrbitRing = ({
       {items.map((it, i) => {
         const { t, out, style } = placeItem(it.key, i);
         const front = i === current;
-        const labelOpacity =
-          g.labels === "back"
-            ? Math.max(0, Math.min(1, (0.55 - t) / 0.25))
-            : Math.max(0, Math.min(1, (t - 0.45) / 0.25));
+        const labelOpacity = labelOpacityOf(t);
         return (
           <button
             key={it.key}
+            ref={(b) => {
+              ballRefs.current[i] = b;
+            }}
             type="button"
             role="radio"
             data-i={i}
@@ -345,6 +379,9 @@ const OrbitRing = ({
             {it.children(front)}
             <span
               aria-hidden
+              ref={(n) => {
+                nameRefs.current[i] = n;
+              }}
               className={classNames(
                 "pointer-events-none absolute top-full flex flex-col items-center leading-tight font-bold whitespace-nowrap",
                 g.labels === "front" && front ? "text-ink" : "text-ink-3",

@@ -166,6 +166,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
                 <span
                   role="group"
                   aria-label="Arah kartu"
+                  data-guide="arah-kartu"
                   className="flex rounded-lg bg-sunken p-[3px]"
                 >
                   {[false, true].map((f) => (
