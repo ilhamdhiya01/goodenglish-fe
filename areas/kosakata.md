@@ -35,7 +35,7 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `lib/helpers/plan-check.helper.ts`
 - `lib/hooks/useJumpToWord.ts`
 - `lib/hooks/useGoalPacks.ts`
-- `lib/hooks/useNotes.ts`
+- `lib/hooks/useNote.ts`
 - `lib/hooks/useExId.ts`
 - `lib/hooks/useGradeOnLeave.ts`
 - `stores/useVocabUiStore.ts`
@@ -86,6 +86,11 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   [bacaan](bacaan.md)).
 
 ## Aturan dan keputusan
+
+- Penjelasan kata ada di 6 file (`NOTE_FILES` di `lib/content/index.ts`). AppShell memuat
+  file level aktif + `extra` di latar; `useNote(kata)` memuat sisanya bila penjelasan
+  yang diminta belum ada. Terjemahan contoh dari file-file itu digabung mengikuti urutan
+  lama (beginner → goal), apa pun yang selesai dulu; dijaga `notes-load.test.ts`.
 
 - Terjemahan contoh kalimat (`raw/ex-id.js`) adalah chunk terpisah: `loadExId()` dipanggil
   AppShell setelah mount; komponen yang menampilkan `idOf(contoh)` memakai `useExId()`.

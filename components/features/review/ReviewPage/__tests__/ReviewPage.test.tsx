@@ -33,7 +33,7 @@ vi.mock("@/lib/content", async (importOriginal) => ({
   idOf: () => "",
   noteOf: () => null,
 }));
-vi.mock("@/lib/hooks/useNotes", () => ({ useNotes: () => false }));
+vi.mock("@/lib/hooks/useNote", () => ({ useNote: () => null }));
 vi.mock("@/lib/hooks/useJumpToWord", () => ({
   useJumpToWord: () => ({ jumpToWord: vi.fn() }),
 }));

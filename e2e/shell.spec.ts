@@ -283,3 +283,22 @@ test.describe("token terbatas", () => {
       ).toBeVisible();
   });
 });
+
+test("kecepatan halaman dikirim saat halaman disembunyikan", async ({
+  page,
+}) => {
+  await openApp(page, "/vocab");
+  const sent = page.waitForRequest(
+    (r) => r.url().endsWith("/api/v1/vitals") && r.method() === "POST",
+  );
+  // Like switching apps on a phone: the page becomes hidden.
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { value: "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  const body = (await sent).postDataJSON();
+  expect(body.path).toBe("/vocab");
+  expect(body.metrics.map((m: { name: string }) => m.name)).toEqual(
+    expect.arrayContaining(["TTFB", "FCP"]),
+  );
+});

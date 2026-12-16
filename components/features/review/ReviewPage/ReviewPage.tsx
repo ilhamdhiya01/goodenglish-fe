@@ -20,7 +20,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
 import { GAPS } from "@/const/srs.constant";
-import { hasNote, idOf, noteOf } from "@/lib/content";
+import { idOf } from "@/lib/content";
 import { resolveItemKey } from "@/lib/helpers/derived.helper";
 import { markLetters } from "@/lib/helpers/dictation.helper";
 import { tallyOf } from "@/lib/helpers/plan-check.helper";
@@ -40,7 +40,7 @@ import { formsOf } from "@/lib/helpers/verb-forms.helper";
 import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
-import { useNotes } from "@/lib/hooks/useNotes";
+import { useNote } from "@/lib/hooks/useNote";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -169,8 +169,7 @@ const ReviewPage = React.memo(() => {
     : rvKey
       ? srs[rvKey] || { st: 0, due: 0 }
       : { st: 0, due: 0 };
-  const notesReady = useNotes(!!item && hasNote(item.it[1]));
-  const note = item && notesReady ? noteOf(item.it[1]) : null;
+  const note = useNote(item?.it[1]);
   const halfGap = Math.max(1, Math.round(GAPS[cur.st] / 2));
   const lvName = item
     ? (LEVELS.find((l) => l[0] === item.lid) || [])[1] || ""
