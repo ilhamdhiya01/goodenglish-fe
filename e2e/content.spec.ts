@@ -152,7 +152,10 @@ test.describe("kesalahan umum", () => {
     await openApp(page, "/errors");
     await errorsPart(page, /^Kuis · \d+/).click();
     await page.getByTestId("error-option").first().click();
-    await expect(page.getByRole("status")).toContainText(/Benar|Yang benar/);
+    // The quiz's own status: the AI voice download card is a status too.
+    await expect(
+      page.getByRole("status").filter({ hasText: /Benar|Yang benar/ }),
+    ).toBeVisible();
     await expect(page.getByText(/benar \d+\/1 · soal 1\//)).toBeVisible();
     await page.getByRole("button", { name: /Soal berikutnya/ }).click();
     await expect(page.getByText(/soal 2\//)).toBeVisible();

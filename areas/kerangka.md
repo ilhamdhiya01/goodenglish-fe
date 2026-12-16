@@ -52,6 +52,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/helpers/date.helper.ts`
 - `lib/helpers/scroll-lock.helper.ts`
 - `lib/helpers/speech.helper.ts`
+- `lib/helpers/web-vitals.helper.ts`
 - `stores/useAccessStore.ts`
 - `stores/useShellStore.ts`
 - `stores/usePageTabsStore.ts`
@@ -80,6 +81,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `../goodenglish-be/src/modules/auth/`
 - `../goodenglish-be/src/modules/progress/`
 - `../goodenglish-be/src/modules/health/`
+- `../goodenglish-be/src/modules/vitals/`
 - `e2e/shell.spec.ts`
 - `e2e/access.spec.ts`
 - `e2e/themes.spec.ts`
@@ -102,6 +104,12 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 `daily-content.ts` ([menyimak](menyimak.md)).
 
 ## Aturan dan keputusan
+
+- Kecepatan halaman dari browser pelajar (`components/providers/WebVitals.tsx`) dikirim
+  sekali per muat halaman saat halaman disembunyikan, ke `POST /vitals` (tabel BE
+  `web_vitals`, disimpan 30 hari). Hanya path dan kelas perangkat, tanpa identitas pelajar.
+  Web-vitals memakai `Math.random`, jadi kuis di tes visual (seedRandom) mendapat urutan
+  acak yang bergeser bila jumlah pemanggilnya berubah.
 
 - Perangkat TTS dipilih satu tempat: `pickDevice()` di `lib/tts/kokoro.ts` (WebGPU + fp32
   hanya bila ada adapter dan bukan HP lemah; selain itu WASM + q8). HP lemah

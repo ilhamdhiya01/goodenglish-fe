@@ -89,6 +89,9 @@ export const API_ADMIN_WORD_MEANING = (id: string) =>
 // Speech-to-text for "Betulkan kalimat" cards in Ulang
 export const API_STT_TRANSCRIBE = `${API_BASE_URL}/stt/transcribe`;
 
+// Page speed measured in the browser (Core Web Vitals), one page view a call.
+export const API_VITALS = `${API_BASE_URL}/vitals`;
+
 // "Progres" for admins: one learner's progress docs, and all learners
 export const API_ADMIN_TOKEN_PROGRESS = (id: string) =>
   `${API_BASE_URL}/admin/tokens/${id}/progress`;

@@ -10,12 +10,13 @@ import ActivityTracker from "@/components/providers/ActivityTracker";
 import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
 import TtsBootstrap from "@/components/providers/TtsBootstrap";
+import WebVitals from "@/components/providers/WebVitals";
 import ConnectionError from "@/components/shared/connection-error";
 import IosInstallSheet from "@/components/shared/install";
 import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
-import { loadExId, loadGoalPacks, loadNotes } from "@/lib/content";
+import { loadExId, loadGoalPacks, loadLevelNotes } from "@/lib/content";
 import { unlockedLevels } from "@/lib/helpers/exam.helper";
 import { startProgress } from "@/lib/helpers/progress-hydrate.helper";
 import {
@@ -220,13 +221,15 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     if (ready) loadExId().catch(() => {});
   }, [ready]);
 
-  // Word explanations (separate ±2.6 MB chunk) load in the background after
-  // the page is up, so the first bundle stays light.
+  // Word explanations of the active level load in the background after the
+  // page is up, so the first bundle stays light; other levels' notes only
+  // when one is opened (useNote).
+  const level = useLevelStore((s) => s.level);
   useEffect(() => {
     if (!ready) return;
-    const t = setTimeout(() => loadNotes().catch(() => {}), 2000);
+    const t = setTimeout(() => loadLevelNotes(level).catch(() => {}), 2000);
     return () => clearTimeout(t);
-  }, [ready]);
+  }, [ready, level]);
 
   // Don't lose the last few taps when the tab is hidden or closed; when it
   // comes back, pick up what another device saved meanwhile.
@@ -337,6 +340,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     // stick under the bar.
     <div className="min-h-dvh">
       <TtsBootstrap />
+      <WebVitals />
       <RencanaWriter />
       <ActivityTracker />
       <GuideHost />

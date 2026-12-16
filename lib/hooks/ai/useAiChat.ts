@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useCallback } from "react";
 
 import { accessErrorText } from "@/const/access.constant";
-import { noteOf, type WordNote } from "@/lib/content";
-import { useNotes } from "@/lib/hooks/useNotes";
+import type { WordNote } from "@/lib/content";
+import { useNote } from "@/lib/hooks/useNote";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type {
   AiContext,
@@ -139,10 +139,9 @@ export const useAiChat = () => {
   const week = useLevelStore((s) => s.week);
   const tujuan = useTujuan();
   const word = useAiChatStore((s) => s.word);
-  const notesReady = useNotes(!!word);
+  const note = useNote(word?.word);
 
   const context = useCallback((): AiContext => {
-    const note = word && notesReady ? noteOf(word.word) : null;
     return {
       page: pathname.split("/")[1] || undefined,
       level,
@@ -150,7 +149,7 @@ export const useAiChat = () => {
       tujuan,
       ...(word ? cardContext(word, note) : {}),
     };
-  }, [pathname, level, week, tujuan, word, notesReady]);
+  }, [pathname, level, week, tujuan, word, note]);
 
   const ask = useCallback(
     async (text: string, from?: AiPending["mistake"]) => {

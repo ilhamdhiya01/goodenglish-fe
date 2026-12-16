@@ -164,7 +164,8 @@ export const VOCAB_ID: { get: (en: string) => string } = W.VOCAB_ID || {
 export const idOf = (en?: string): string => (en ? VOCAB_ID.get(en) : "");
 
 // Penjelasan detail per kata: mekanisme di notes.js, indeks kata di notes-v2-index.js (langsung),
-// isi penjelasan di notes-v2-<level>.js (±2,6 MB) yang dimuat belakangan lewat loadNotes() supaya bundle awal tetap ringan.
+// isi penjelasan di notes-v2-<file>.js (±3,7 MB semuanya) yang dimuat belakangan: level aktif di
+// latar (loadLevelNotes), sisanya baru saat ada penjelasan yang diminta (loadNotes).
 export interface WordNote {
   core: string;
   forms?: [string, string][];
@@ -177,43 +178,86 @@ export const VOCAB_NOTES: {
   get: (en: string) => WordNote | null;
   count: number;
 } = W.VOCAB_NOTES || { has: () => false, get: () => null, count: 0 };
-/** Ada penjelasan untuk kata ini? Langsung tersedia, tanpa menunggu loadNotes(). */
+/** Ada penjelasan untuk kata ini? Langsung tersedia, tanpa menunggu file penjelasannya. */
 export const hasNote = (en?: string): boolean =>
   en ? VOCAB_NOTES.has(en) : false;
-/** Isi penjelasan; null sampai loadNotes() selesai. */
+/** Isi penjelasan; null sampai file yang memuatnya selesai dimuat. */
 export const noteOf = (en?: string): WordNote | null =>
   en ? VOCAB_NOTES.get(en) : null;
 
-let notesReady = false;
-let notesLoading: Promise<void> | null = null;
+// One file per level, the cross-level extras and the goal packs. Each note
+// lives in exactly one file; the key order is the order they used to load in.
+const NOTE_FILES = {
+  beginner: () => import("./raw/notes-v2-beginner.js"),
+  pre: () => import("./raw/notes-v2-pre.js"),
+  inter: () => import("./raw/notes-v2-inter.js"),
+  upper: () => import("./raw/notes-v2-upper.js"),
+  extra: () => import("./raw/notes-v2-extra.js"),
+  goal: () => import("./raw/notes-v2-goal.js"),
+};
+type NoteFile = keyof typeof NOTE_FILES;
+const NOTE_ORDER = Object.keys(NOTE_FILES) as NoteFile[];
+const isNoteFile = (f: string): f is NoteFile => f in NOTE_FILES;
+
+const notesIn = new Set<NoteFile>();
+const notesLoading = new Map<NoteFile, Promise<void>>();
 const notesListeners = new Set<() => void>();
-export const notesLoaded = (): boolean => notesReady;
+// Grows with each file that arrives, so a component can re-read noteOf().
+let notesVersion = 0;
+export const notesVersionNow = (): number => notesVersion;
+export const allNotesLoaded = (): boolean => notesIn.size === NOTE_ORDER.length;
 export const onNotesLoaded = (fn: () => void): (() => void) => {
   notesListeners.add(fn);
   return () => notesListeners.delete(fn);
 };
-/** Muat isi penjelasan semua level (sekali saja; kalau gagal, misalnya offline, boleh dicoba lagi). */
-export const loadNotes = (): Promise<void> => {
-  if (notesReady) return Promise.resolve();
-  notesLoading ||= Promise.all([
-    import("./raw/notes-v2-beginner.js"),
-    import("./raw/notes-v2-pre.js"),
-    import("./raw/notes-v2-inter.js"),
-    import("./raw/notes-v2-upper.js"),
-    import("./raw/notes-v2-extra.js"),
-    import("./raw/notes-v2-goal.js"),
-  ])
-    .then((mods) => {
-      mods.forEach((m) => m.default(W));
-      notesReady = true;
-      notesListeners.forEach((fn) => fn());
-    })
-    .catch((e) => {
-      notesLoading = null;
-      throw e;
-    });
-  return notesLoading;
+
+// Notes files also fill example translations, only where VOCAB_ID has none.
+// For a few sentences two files word it differently; when all files loaded
+// at once the earlier file won, so it still does, whatever arrives first.
+const filledBy = new Map<string, { rank: number; value: string }>();
+const applyNotes = (file: NoteFile, load: (w: any) => void) => {
+  const rank = NOTE_ORDER.indexOf(file);
+  const map: Record<string, string> = {};
+  load({ VOCAB_NOTES_RAW: W.VOCAB_NOTES_RAW, VOCAB_ID: { map } });
+  const real: Record<string, string> | undefined = W.VOCAB_ID?.map;
+  if (!real) return;
+  for (const [k, value] of Object.entries(map)) {
+    const prev = filledBy.get(k);
+    // A later file's wording, not changed since (ex-id.js may override it).
+    const later = prev && prev.rank > rank && real[k] === prev.value;
+    if (real[k] && !later) continue;
+    real[k] = value;
+    filledBy.set(k, { rank, value });
+  }
 };
+
+/** Fetch one notes file (once; after a failure, e.g. offline, it may retry). */
+const loadNoteFile = (file: NoteFile): Promise<void> => {
+  if (notesIn.has(file)) return Promise.resolve();
+  let p = notesLoading.get(file);
+  if (!p) {
+    p = NOTE_FILES[file]()
+      .then((m) => {
+        applyNotes(file, m.default);
+        notesIn.add(file);
+        notesVersion++;
+        notesListeners.forEach((fn) => fn());
+      })
+      .finally(() => notesLoading.delete(file));
+    notesLoading.set(file, p);
+  }
+  return p;
+};
+
+/** Notes of one level and the cross-level extras: fetched in the background. */
+export const loadLevelNotes = (level: string): Promise<void> =>
+  Promise.all([level, "extra"].filter(isNoteFile).map(loadNoteFile)).then(
+    () => {},
+  );
+
+/** Every notes file not fetched yet (a note was asked for that isn't in). */
+export const loadNotes = (): Promise<void> =>
+  Promise.all(NOTE_ORDER.map(loadNoteFile)).then(() => {});
 
 // Example translations (raw/ex-id.js, ±180 KB gzip) are their own chunk,
 // fetched right after the app starts (AppShell). Packs fill VOCAB_ID only

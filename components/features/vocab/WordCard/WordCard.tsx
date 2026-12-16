@@ -20,14 +20,14 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
-import { hasNote, idOf, noteOf } from "@/lib/content";
+import { hasNote, idOf } from "@/lib/content";
 import { isCompare } from "@/lib/helpers/level-data.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
 import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
 import { useExId } from "@/lib/hooks/useExId";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
-import { useNotes } from "@/lib/hooks/useNotes";
+import { useNote } from "@/lib/hooks/useNote";
 import type { Item } from "@/lib/types/vocab.types";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
@@ -80,8 +80,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
 
   // Tombol muncul kalau kata punya penjelasan; isinya dimuat saat panel dibuka pertama kali.
   const hasNoteFor = hasNote(en);
-  const notesReady = useNotes(noteOpen);
-  const note = notesReady ? noteOf(en) : null;
+  const note = useNote(noteOpen ? en : undefined);
   const hidden = quiz && !revealed;
   // Bentuk V1 → V2 → V3 (lihat lib/verb-forms: data per kartu, Kataku jatuh ke tabel tak beraturan).
   // it[6] terisi untuk kata tambahan: Kataku milik sendiri.
