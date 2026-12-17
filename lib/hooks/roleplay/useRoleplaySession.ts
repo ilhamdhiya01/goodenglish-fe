@@ -126,7 +126,7 @@ interface Options {
   level: LevelId;
   week: number;
   phrases: string[];
-  /** Speed for the AI's lines (Pilih suara); "Lebih pelan" goes below it. */
+  /** Speed for the AI's lines (Kecepatan suara); "Lebih pelan" goes below it. */
   speed: number;
   /** Full session or short practice (chosen on the setup screen). */
   mode?: RoleplayMode;

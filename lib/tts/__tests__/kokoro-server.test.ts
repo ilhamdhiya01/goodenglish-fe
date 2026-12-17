@@ -67,7 +67,7 @@ it("plays the server's audio without loading the model, with the session cookie"
   fetchMock.mockImplementation(ok);
   const buf = (await generate(
     "We want it.",
-    "bf_emma",
+    "am_michael",
     0.95,
   )) as unknown as FakeBuffer;
   expect(buf.data.length).toBe(RATE);
@@ -75,14 +75,20 @@ it("plays the server's audio without loading the model, with the session cookie"
   expect(u.pathname.endsWith("/tts")).toBe(true);
   expect(Object.fromEntries(u.searchParams)).toEqual({
     text: "We want it.",
-    voice: "bf_emma",
+    voice: "am_michael",
     speed: "0.95",
   });
   expect(fetchMock.mock.calls[0][1]).toMatchObject({ credentials: "include" });
   expect(workers).toBe(0);
   // Kept: the same line again asks nobody.
-  await generate("We want it.", "bf_emma", 0.95);
+  await generate("We want it.", "am_michael", 0.95);
   expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
+it("reads with the woman's voice unless told otherwise", async () => {
+  fetchMock.mockImplementation(ok);
+  await generate("Default voice.");
+  expect(urlOf().searchParams.get("voice")).toBe("af_heart");
 });
 
 it("asks for a slow line at the clean pace and stretches it here", async () => {

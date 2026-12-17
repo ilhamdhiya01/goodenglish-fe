@@ -6,6 +6,7 @@ import {
   type KokoroDevice,
   type KokoroIn,
   type KokoroOut,
+  VOICE_F,
 } from "./kokoro.types";
 import { stretch } from "./stretch";
 
@@ -235,7 +236,7 @@ export async function generate(
 ): Promise<AudioBuffer | null>;
 export async function generate(
   text: string,
-  voice = useTtsStore.getState().voice,
+  voice: string = VOICE_F,
   speed = useTtsStore.getState().speed,
   model = true,
 ): Promise<AudioBuffer | null> {

@@ -37,8 +37,8 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 - Daftar frasa lebur (`REDUCED`) di `audio-flow.helper.ts` harus sama dengan
   `REDUCED` di BE `listening.prompts.ts`. Ubah keduanya bersamaan.
 - Pembicara: kolom `speakers` (nama + gender) dan `note` per baris dari BE.
-  Suara ikut gender, wajah ikut suara. Item lama tanpa `speakers` →
-  "Pembicara A/B".
+  Wanita = `VOICE_F` (Heart), pria = `VOICE_M` (Michael), wajah ikut gender.
+  Item lama tanpa `speakers` → "Pembicara A/B", A wanita, B pria.
 - Soal baru berbahasa Indonesia, tetap 4 pilihan (dipakai ulang di ujian).
 - Beranda (mock papan HomeDesktopV5/HomeHPV5): "Hari ini" = kartu utama
   (dialog dulu) + audio hari ini lainnya; kartu "Minggu ini" (Sen–Min WIB,

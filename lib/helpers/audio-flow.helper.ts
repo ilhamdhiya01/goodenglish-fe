@@ -1,5 +1,5 @@
-import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { wibDay } from "@/lib/helpers/reading.helper";
+import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
 import type { ListeningItem, ListeningLine } from "@/lib/types/listening.types";
 
 // "Menyimak": one audio worked in steps (mock "Menyimak satu audio"): the
@@ -222,27 +222,20 @@ export interface Speaker {
   side: "a" | "b";
 }
 
-const genderOf = (voice: string): "f" | "m" => (voice[1] === "m" ? "m" : "f");
-
 /**
- * Speaker A or B of an item for the learner's voice: a speaker of the
- * learner's voice gender gets that voice, the other gender the matching
- * voice of the same accent. Older items without speakers: A reads in the
- * learner's voice, B in the other one, and the face follows the voice.
+ * Speaker A or B of an item: a woman speaks with the app's woman's voice, a
+ * man with the man's. Older items without speakers: A is the woman, B the
+ * man.
  */
 export const speakerOf = (
   item: Pick<ListeningItem, "type" | "speakers">,
   sp: "A" | "B",
-  learnerVoice: string,
 ): Speaker => {
   const side = sp === "A" ? "a" : "b";
   const s = item.speakers?.[sp];
   const ann = item.type === "monolog";
   if (s) {
-    const voice =
-      s.gender === genderOf(learnerVoice)
-        ? learnerVoice
-        : contrastVoice(learnerVoice);
+    const voice = s.gender === "m" ? VOICE_M : VOICE_F;
     return {
       name: s.name,
       voice,
@@ -252,11 +245,10 @@ export const speakerOf = (
   }
   // An old monolog may be an announcement or a voice message: no way to
   // tell, so it gets a neutral name and a person's face.
-  const voice = sp === "B" ? contrastVoice(learnerVoice) : learnerVoice;
   return {
     name: ann ? "Pembicara" : `Pembicara ${sp}`,
-    voice,
-    face: genderOf(voice),
+    voice: sp === "B" ? VOICE_M : VOICE_F,
+    face: sp === "B" ? "m" : "f",
     side,
   };
 };

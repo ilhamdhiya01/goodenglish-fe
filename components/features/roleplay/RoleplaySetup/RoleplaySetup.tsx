@@ -47,7 +47,7 @@ const quotaText = (u?: RoleplayUsage) =>
 
 // Before the session: the mission, both roles, a few key phrases and the
 // options (show the AI's words, voice speed). The speed is the same setting
-// as Pilih suara, so changing it here changes it there too.
+// as Kecepatan suara, so changing it here changes it there too.
 const RoleplaySetup = ({
   scenario,
   phrases,
@@ -198,7 +198,7 @@ const RoleplaySetup = ({
               />
               <div className="flex flex-col gap-2">
                 <SectionLabel>
-                  Kecepatan suara AI (sama dengan Suara pengucap)
+                  Kecepatan suara AI (sama dengan Kecepatan suara)
                 </SectionLabel>
                 <div className="grid grid-cols-2 gap-2">
                   {KOKORO_SPEEDS.map(([v, label]) => (
@@ -300,7 +300,7 @@ const RoleplaySetup = ({
         </div>
         <fieldset className="m-0 min-w-0 border-0 p-0">
           <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-2">
-            Kecepatan suara AI (sama dengan Pilih suara)
+            Kecepatan suara AI (sama dengan Kecepatan suara)
           </legend>
           <div className="flex flex-wrap gap-2">
             {KOKORO_SPEEDS.map(([v, label]) => (

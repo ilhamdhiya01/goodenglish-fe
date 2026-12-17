@@ -105,27 +105,45 @@ describe("speakerOf", () => {
       B: { name: "Dan", gender: "m" as const },
     },
   };
-  it("gives the learner's voice to the speaker of its gender", () => {
-    expect(speakerOf(item, "A", "af_bella")).toEqual({
+  it("gives a woman the woman's voice and a man the man's", () => {
+    expect(speakerOf(item, "A")).toEqual({
       name: "Rina",
-      voice: "af_bella",
+      voice: "af_heart",
       face: "f",
       side: "a",
     });
-    expect(speakerOf(item, "B", "af_bella").voice).toBe("am_michael");
-    expect(speakerOf(item, "A", "bm_george").voice).toBe("bf_emma");
-    expect(speakerOf(item, "B", "bm_george").voice).toBe("bm_george");
+    expect(speakerOf(item, "B")).toEqual({
+      name: "Dan",
+      voice: "am_michael",
+      face: "m",
+      side: "b",
+    });
+    // A man as A, a woman as B: the voice follows the gender, not the letter.
+    const swapped = {
+      type: "dialog" as const,
+      speakers: {
+        A: { name: "Dan", gender: "m" as const },
+        B: { name: "Rina", gender: "f" as const },
+      },
+    };
+    expect(speakerOf(swapped, "A").voice).toBe("am_michael");
+    expect(speakerOf(swapped, "B").voice).toBe("af_heart");
   });
-  it("older items: names by letter, face from the voice", () => {
+  it("older items: names by letter, A the woman, B the man", () => {
     const old = { type: "dialog" as const, speakers: null };
-    expect(speakerOf(old, "A", "am_puck")).toMatchObject({
+    expect(speakerOf(old, "A")).toMatchObject({
       name: "Pembicara A",
+      voice: "af_heart",
+      face: "f",
+    });
+    expect(speakerOf(old, "B")).toMatchObject({
+      voice: "am_michael",
       face: "m",
     });
-    expect(speakerOf(old, "B", "am_puck")).toMatchObject({ face: "f" });
-    expect(
-      speakerOf({ type: "monolog", speakers: null }, "A", "af_heart"),
-    ).toMatchObject({ name: "Pembicara", face: "f" });
+    expect(speakerOf({ type: "monolog", speakers: null }, "A")).toMatchObject({
+      name: "Pembicara",
+      face: "f",
+    });
   });
   it("labels the kind", () => {
     expect(kindLabel(item)).toBe("Percakapan");
@@ -141,7 +159,7 @@ describe("speakerOf", () => {
       speakers: { A: { name: "Pengumuman", gender: "f" as const } },
     };
     expect(kindLabel(ann)).toBe("Pengumuman");
-    expect(speakerOf(ann, "A", "af_heart").face).toBe("ann");
+    expect(speakerOf(ann, "A").face).toBe("ann");
   });
 });
 

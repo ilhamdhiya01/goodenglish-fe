@@ -140,14 +140,3 @@ export const pickListeningQuestions = (opts: {
   ).slice(0, opts.listen);
   return { dictation, items };
 };
-
-/**
- * Second voice for speaker B of a dialogue: the other gender, same accent as
- * the learner's chosen voice (Kokoro ids start with a|b = US|UK, f|m).
- */
-export const contrastVoice = (voice: string): string => {
-  const uk = voice.startsWith("b");
-  const female = voice[1] === "f";
-  if (uk) return female ? "bm_george" : "bf_emma";
-  return female ? "am_michael" : "af_heart";
-};

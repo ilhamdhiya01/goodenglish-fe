@@ -4,14 +4,12 @@ import classNames from "classnames";
 import React from "react";
 import { LuCheck, LuDownload } from "react-icons/lu";
 
-import FieldLabel from "@/components/ui/field-label";
 import Pill from "@/components/ui/pill";
 import PlayPulse from "@/components/ui/play-pulse";
-import Select from "@/components/ui/select";
 import { speak } from "@/lib/helpers/speech.helper";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
 import { loadKokoro } from "@/lib/tts/kokoro";
-import { KOKORO_SPEEDS, KOKORO_VOICES } from "@/lib/tts/kokoro.types";
+import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
 import { useTtsStore } from "@/stores/useTtsStore";
 
 const SAMPLE = "Hello! I usually take the bus to the office.";
@@ -27,12 +25,10 @@ const playSample = () => {
 
 // Phone Suara screen: the sample, playing visibly, and one line of status.
 const VoicePhone = () => {
-  const voice = useTtsStore((s) => s.voice);
   const speed = useTtsStore((s) => s.speed);
   const status = useTtsStore((s) => s.status);
   const progress = useTtsStore((s) => s.progress);
   const playing = useSpeaking(SAMPLE);
-  const name = KOKORO_VOICES.find(([id]) => id === voice)?.[1];
   const pace = KOKORO_SPEEDS.find(([v]) => v === speed)?.[1];
 
   return (
@@ -63,7 +59,7 @@ const VoicePhone = () => {
           {SAMPLE}
         </span>
         <span className="text-[13px] font-semibold text-ink-2">
-          {name} · kecepatan {pace?.toLowerCase()}
+          Kecepatan {pace?.toLowerCase()}
         </span>
       </div>
       {status === "ready" && (
@@ -103,10 +99,8 @@ const VoicePhone = () => {
   );
 };
 
-// Body of the "Suara pengucap" dialog: the Kokoro voice, its speed and status.
+// Body of the "Kecepatan suara" dialog: the speed of the voice and its status.
 export const VoiceFields = () => {
-  const voice = useTtsStore((s) => s.voice);
-  const setVoice = useTtsStore((s) => s.setVoice);
   const speed = useTtsStore((s) => s.speed);
   const setSpeed = useTtsStore((s) => s.setSpeed);
   const status = useTtsStore((s) => s.status);
@@ -114,22 +108,6 @@ export const VoiceFields = () => {
 
   return (
     <>
-      <FieldLabel label="Suara">
-        <Select
-          value={voice}
-          onChange={(e) => {
-            setVoice(e.target.value);
-            playSample();
-          }}
-        >
-          {KOKORO_VOICES.map(([id, label]) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </Select>
-      </FieldLabel>
-
       <div className="flex flex-col gap-1.5">
         <span id="tts-speed" className="text-[13px] font-semibold text-ink-2">
           Kecepatan bicara
@@ -177,8 +155,8 @@ export const VoiceFields = () => {
 
       <span className="text-[14px] leading-[19px] text-ink-2 max-md:hidden">
         Suara AI yang mirip manusia, dibuat langsung di perangkatmu. Diunduh
-        sekali (±90 MB) lalu tersimpan di browser. Memilih suara atau kecepatan
-        akan memutar contoh.
+        sekali (±90 MB) lalu tersimpan di browser. Memilih kecepatan akan
+        memutar contoh.
       </span>
     </>
   );

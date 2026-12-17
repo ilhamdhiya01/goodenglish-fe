@@ -112,7 +112,6 @@ const fresh = () => ({
 const AudioFlow = ({ item }: { item: ListeningItem }) => {
   const router = useRouter();
   const { level, week } = useShellData();
-  const learnerVoice = useTtsStore((s) => s.voice);
   const userSpeed = useTtsStore((s) => s.speed);
   const finishAudio = useListeningStore((s) => s.finishAudio);
   const nowText = useSyncExternalStore(
@@ -147,10 +146,10 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
   );
   const speakers = useMemo(
     () => ({
-      A: speakerOf(item, "A", learnerVoice),
-      B: speakerOf(item, "B", learnerVoice),
+      A: speakerOf(item, "A"),
+      B: speakerOf(item, "B"),
     }),
-    [item, learnerVoice],
+    [item],
   );
 
   const [s, setS] = useState(fresh);

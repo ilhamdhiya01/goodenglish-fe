@@ -11,30 +11,21 @@ export type KokoroOut =
   | { type: "audio"; id: number; rate: number; data: Float32Array }
   | { type: "error"; id?: number; message: string };
 
-// The better-graded voices (kokoro-js grades A … F), US and UK.
-export const KOKORO_VOICES = [
-  ["af_heart", "Heart · wanita · US"],
-  ["af_bella", "Bella · wanita · US"],
-  ["af_nicole", "Nicole · wanita · US (lembut)"],
-  ["am_michael", "Michael · pria · US"],
-  ["am_fenrir", "Fenrir · pria · US"],
-  ["am_puck", "Puck · pria · US"],
-  ["bf_emma", "Emma · wanita · UK"],
-  ["bm_george", "George · pria · UK"],
-] as const;
+// The app's two voices (US English): everything is read by the woman's;
+// a dialogue's man speaks with the man's. One voice per gender, so every
+// learner hears, and the server shares, the same audio.
+export const VOICE_F = "af_heart";
+export const VOICE_M = "am_michael";
 
 // Slowest pace Kokoro speaks cleanly (tested: at 0.6 and 0.7 it adds a
 // sound before the first word, which Whisper hears as "It" / "And"; at 0.8
 // none). Slower lines are made at this pace and stretched (lib/tts/stretch).
 export const CLEAN_SPEED = 0.8;
 
-// Speaking speeds offered to learners; Kokoro's natural pace is 1. Steps
-// are wide on purpose: 0.85 vs 0.95 is only ~8% longer audio, too close to
-// hear. Measured on "Hello! I usually take the bus to the office.":
-// 0.6 → 5.3s, 0.78 → ~4.2s, 0.95 → 3.3s, 1.2 → ~2.7s.
+// Speaking speeds offered to learners; Kokoro's natural pace is 1.
+// Measured on "Hello! I usually take the bus to the office.": 0.95 → 3.3s,
+// 0.6 → 5.3s.
 export const KOKORO_SPEEDS = [
-  [0.6, "Pelan"],
-  [0.78, "Agak pelan"],
   [0.95, "Normal"],
-  [1.2, "Cepat"],
+  [0.6, "Pelan"],
 ] as const;

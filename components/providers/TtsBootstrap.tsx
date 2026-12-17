@@ -36,7 +36,7 @@ const TtsBootstrap = () => {
   const [hidden, setHidden] = useState(false);
   // This card starts the download (and so reports its failure) except in
   // automated test browsers and on weak phones: there the browser voice
-  // speaks until the learner plays the sample in "Suara pengucap".
+  // speaks until the learner plays the sample in "Kecepatan suara".
   const autoLoad = !automated() && !weakDevice();
   const shownRef = useRef(false);
 
