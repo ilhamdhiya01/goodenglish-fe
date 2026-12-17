@@ -372,6 +372,8 @@ test.describe("ulang", () => {
           srs: Object.fromEntries(
             DUE_KEYS.map((k) => [k, { st: 2, due: T + 3 }]),
           ),
+          // Stand-in quiz already done today: the box shows, not the quiz.
+          plan: { tally: { day: T, q1: true } },
         },
       },
     });
