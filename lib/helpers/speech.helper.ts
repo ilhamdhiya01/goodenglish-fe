@@ -126,9 +126,9 @@ const say = async (
 };
 
 export interface SpeakOptions {
-  /** Overrides the speed chosen in Pilih suara for this line only. */
+  /** Overrides the speed chosen in Kecepatan suara for this line only. */
   speed?: number;
-  /** Overrides the voice chosen in Pilih suara (second speaker of a dialogue). */
+  /** Another voice than the woman's (the man in a dialogue). */
   voice?: string;
 }
 

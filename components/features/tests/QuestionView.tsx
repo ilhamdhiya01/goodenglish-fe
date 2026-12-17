@@ -11,10 +11,9 @@ import WordTile from "@/components/shared/patterns/word-tile";
 import Input from "@/components/ui/input";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
-import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { speak, speakAll } from "@/lib/helpers/speech.helper";
+import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
 import type { TestAnswer, TestQuestion } from "@/lib/types/exam.types";
-import { useTtsStore } from "@/stores/useTtsStore";
 
 import type { Gens } from "./useTestContent";
 
@@ -246,7 +245,6 @@ const PlayButtons = ({ onPlay }: { onPlay: (slow: boolean) => void }) => (
 
 // One test question. No right/wrong shown: it's a test.
 const QuestionView = ({ q, gens, value, onChange, onSubmit }: Props) => {
-  const voice = useTtsStore((s) => s.voice);
   switch (q.kind) {
     case "vocab-mc":
       return (
@@ -349,7 +347,7 @@ const QuestionView = ({ q, gens, value, onChange, onSubmit }: Props) => {
               void speakAll(
                 q.lines.map((l) => ({
                   text: l.text,
-                  voice: l.speaker === "B" ? contrastVoice(voice) : voice,
+                  voice: l.speaker === "B" ? VOICE_M : VOICE_F,
                   ...(slow ? { speed: SLOW } : {}),
                 })),
               )

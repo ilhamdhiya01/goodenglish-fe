@@ -116,7 +116,7 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 - Perangkat TTS dipilih satu tempat: `pickDevice()` di `lib/tts/kokoro.ts` (WebGPU + fp32
   hanya bila ada adapter dan bukan HP lemah; selain itu WASM + q8). HP lemah
   (`deviceMemory ≤ 4` atau `hardwareConcurrency ≤ 4`) tidak mengunduh model otomatis; contoh
-  di "Suara pengucap" yang memulainya. Audio yang dibuat disimpan di Cache Storage
+  di "Kecepatan suara" yang memulainya. Audio yang dibuat disimpan di Cache Storage
   `tts-audio-v1` (maks 400 entri).
 - Suara diambil dari server dulu (`GET /tts`, BE modul `tts` + container Kokoro `tts/`):
   dibuat sekali per teks+voice+kecepatan dan dipakai bersama. `generate()` di
@@ -124,6 +124,11 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   Kecepatan di bawah `CLEAN_SPEED` (0,8) diminta 0,8 lalu di-`stretch` di HP. Model belum
   siap: suara server kalau ada, kalau tidak suara browser (tidak menunggu unduhan model).
   Di e2e `/tts` selalu 503, jadi alurnya sama seperti tanpa server.
+- Dua voice saja, tanpa pilihan pelajar: semua dibaca `VOICE_F` (`af_heart`), pria di
+  dialog `VOICE_M` (`am_michael`), di `lib/tts/kokoro.types.ts`. Kecepatan global hanya
+  Normal (0,95) / Pelan (0,6); simpanan lama dipetakan oleh `speedFrom()` di
+  `useTtsStore` (Agak pelan → Pelan, Cepat → Normal). Tujuannya: tiap teks paling banyak
+  2 file di server, dipakai bersama semua pelajar.
 - Font: hanya subset latin yang di-preload (latin-ext tetap di CSS untuk simbol IPA); IBM Plex
   Mono tidak di-preload.
 

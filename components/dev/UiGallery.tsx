@@ -340,11 +340,8 @@ const UiGallery = () => {
           <Menu.Item onSelect={() => setPicked("Impor")}>
             Impor progres
           </Menu.Item>
-          <Menu.Item
-            onSelect={() => setPicked("Suara")}
-            hint="Google US English"
-          >
-            Pilih suara
+          <Menu.Item onSelect={() => setPicked("Suara")} hint="Normal">
+            Kecepatan suara
           </Menu.Item>
           <Menu.Separator />
           <Menu.Item tone="bad" onSelect={() => setPicked("Keluar")}>

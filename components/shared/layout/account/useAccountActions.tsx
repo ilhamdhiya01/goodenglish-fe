@@ -95,7 +95,7 @@ export const useAccountActions = () => {
       },
       {
         id: "voice",
-        label: "Pilih suara",
+        label: "Kecepatan suara",
         icon: LuVolume2,
         onSelect: () => setVoiceOpen(true),
       },
@@ -159,12 +159,12 @@ export const useAccountActions = () => {
         }}
       />
       {voiceOpen && (
-        <Modal label="Suara pengucap" onClose={() => setVoiceOpen(false)}>
+        <Modal label="Kecepatan suara" onClose={() => setVoiceOpen(false)}>
           <Card pad="lg">
             {/* Applies at once, like Tema: a close button, no "Selesai". */}
             <div className="flex items-center justify-between gap-3">
               <span className="text-xl leading-[26px] font-bold">
-                Suara pengucap
+                Kecepatan suara
               </span>
               <IconButton
                 aria-label="Tutup"

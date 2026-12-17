@@ -8,7 +8,7 @@ import PhoneScreen from "@/components/ui/phone-screen";
 import SectionLabel from "@/components/ui/section-label";
 import { tujuanLabel } from "@/const/tujuan.constant";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
-import { KOKORO_SPEEDS, KOKORO_VOICES } from "@/lib/tts/kokoro.types";
+import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
 import { useTujuan } from "@/stores/usePlanStore";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useTtsStore } from "@/stores/useTtsStore";
@@ -27,7 +27,7 @@ const GROUPS = [
   { label: "Bantuan & akun", ids: ["guide", "admin", "logout"] },
 ];
 const TITLE: Record<string, string> = {
-  voice: "Suara pengucap",
+  voice: "Kecepatan suara",
 };
 const SUB: Record<string, string> = {
   install: "Buka GoodEnglish dari layar utama HP",
@@ -38,11 +38,8 @@ const SUB: Record<string, string> = {
 };
 
 const useVoiceSummary = () => {
-  const voice = useTtsStore((s) => s.voice);
   const speed = useTtsStore((s) => s.speed);
-  const name = KOKORO_VOICES.find(([id]) => id === voice)?.[1] ?? voice;
-  const pace = KOKORO_SPEEDS.find(([v]) => v === speed)?.[1];
-  return pace ? `${name} · kecepatan ${pace.toLowerCase()}` : name;
+  return KOKORO_SPEEDS.find(([v]) => v === speed)?.[1] ?? "";
 };
 
 const SettingsScreen = ({
@@ -82,7 +79,7 @@ const SettingsScreen = ({
     );
   if (view === "voice")
     return (
-      <PhoneScreen title="Suara pengucap" onBack={() => setView("menu")}>
+      <PhoneScreen title="Kecepatan suara" onBack={() => setView("menu")}>
         <VoiceFields />
       </PhoneScreen>
     );

@@ -14,9 +14,9 @@ import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { untukTujuan } from "@/const/tujuan.constant";
-import { contrastVoice } from "@/lib/helpers/listening.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useAdminListening } from "@/lib/hooks/listening/useListening";
+import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
 import type {
   ListeningItem,
   ListeningLine,
@@ -24,18 +24,16 @@ import type {
 } from "@/lib/types/listening.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { confirmDialog } from "@/stores/useConfirmStore";
-import { useTtsStore } from "@/stores/useTtsStore";
 
 const LETTERS = ["A", "B", "C", "D"];
 
 /** Plays an item with two voices (preview). */
 const usePreview = () => {
-  const voice = useTtsStore((s) => s.voice);
   return (item: Pick<ListeningItem, "lines">) =>
     void speakAll(
       item.lines.map((l) => ({
         text: l.text,
-        voice: l.speaker === "B" ? contrastVoice(voice) : voice,
+        voice: l.speaker === "B" ? VOICE_M : VOICE_F,
       })),
     );
 };

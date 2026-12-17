@@ -23,11 +23,6 @@ export const globalSearchInput = async (page: Page): Promise<Locator> => {
 export const searchResults = (page: Page): Locator =>
   page.getByTestId("search-result");
 
-/** Phone Pengaturan rows that are named differently from the ⋯ menu. */
-const PHONE_ROW: Record<string, string> = {
-  "Pilih suara": "Suara pengucap",
-};
-
 /** Phone: the "Lainnya" page (menus that don't fit the bottom nav). */
 export const openMore = async (page: Page): Promise<Locator> => {
   await page.getByRole("button", { name: "Lainnya" }).click();
@@ -68,7 +63,7 @@ export const clickAccountAction = async (page: Page, name: string) => {
   await (
     await openSettings(page)
   )
-    .getByRole("button", { name: new RegExp(`^${PHONE_ROW[name] ?? name}`) })
+    .getByRole("button", { name: new RegExp(`^${name}`) })
     .click();
 };
 

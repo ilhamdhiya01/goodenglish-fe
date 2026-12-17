@@ -248,7 +248,7 @@ test("HP: Pengaturan berisi Tujuan, Tema dan Suara sebagai layar sendiri", async
   // Kembali, then the groups in the mock's order.
   await expect(rows.nth(1)).toHaveText(/^Tujuan belajar/);
   await expect(rows.nth(2)).toHaveText(/^Tema/);
-  await expect(rows.nth(3)).toHaveText(/^Suara pengucap/);
+  await expect(rows.nth(3)).toHaveText(/^Kecepatan suara/);
   await settings.getByRole("button", { name: /^Tema/ }).click();
   const theme = page.getByRole("dialog", { name: "Tema" });
   await theme.getByRole("radio", { name: "Gelap" }).check();
