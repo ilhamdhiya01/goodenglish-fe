@@ -36,11 +36,10 @@ test.describe("akses", () => {
 
     await input.fill("ge_salah");
     await submit.click();
-    // Visible only: the hint sits once per screen width (phone / wider).
-    await expect(
-      page.getByText(/token/i).filter({ visible: true }).last(),
-    ).toBeVisible();
+    const pop = page.getByRole("alertdialog");
+    await expect(pop.getByText("Token tidak dikenal")).toBeVisible();
     await expect(page).toHaveURL(/\/access/);
+    await pop.getByRole("button", { name: "Periksa lagi" }).click();
 
     await input.fill("ge_e2e");
     await submit.click();
