@@ -25,7 +25,13 @@ import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
 import { VOCAB_SCEN, VOCAB_SCEN_KEY } from "@/lib/content";
 import { cocokTujuan, skenarioUntuk } from "@/lib/helpers/scenario.helper";
-import { speak, speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
+import {
+  preparingText,
+  speak,
+  speakAll,
+  speakingText,
+  stopSpeaking,
+} from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type { Scenario } from "@/lib/types/scenario.types";
@@ -101,21 +107,35 @@ const ScenarioPage = React.memo(() => {
   const phone = useMediaQuery("(width < 43.75rem)");
   const [picking, setPicking] = useState(false);
 
-  // "Putar semua" becomes "Jeda" while the dialogue plays.
+  // "Putar semua" becomes "Jeda" while the dialogue plays. Jeda remembers
+  // the line being read and the next play goes on from there ("Lanjutkan"),
+  // as in Bacaan; played to the end, or another scenario, starts over.
   const [playing, setPlaying] = useState(false);
+  const [resume, setResume] = useState({ id: "", at: 0 });
+  const resumeAt = resume.id === cur.id ? resume.at : 0;
   const playAll = () => {
+    const texts = cur.lines.map((l) => l[1]);
     if (playing) {
+      const now = speakingText() ?? preparingText();
+      const i = now === null ? -1 : texts.indexOf(now, resumeAt);
+      if (i >= 0) setResume({ id: cur.id, at: i });
       stopSpeaking();
       setPlaying(false);
       return;
     }
     setPlaying(true);
-    void speakAll(cur.lines.map((l) => l[1])).then((sampaiHabis) => {
+    void speakAll(texts.slice(resumeAt)).then((sampaiHabis) => {
       setPlaying(false);
-      if (sampaiHabis)
-        laporAktivitas("dialog_diputar", { data: { scenarioId: cur.id } });
+      if (!sampaiHabis) return;
+      setResume({ id: cur.id, at: 0 });
+      laporAktivitas("dialog_diputar", { data: { scenarioId: cur.id } });
     });
   };
+  const playLabel = playing
+    ? "Jeda"
+    : resumeAt > 0
+      ? "Lanjutkan"
+      : "Putar semua";
   const reveal = (i: number) => {
     setRevealed((r) => ({ ...r, [i]: 1 }));
     // Rencana: a line answered in "jawab sendiri".
@@ -314,7 +334,12 @@ const ScenarioPage = React.memo(() => {
             <Button
               variant={canRoleplay && cur.roleplay ? "outline" : "green"}
               size="lg"
-              className="flex-1"
+              // Beside Main peran: as wide as its label, on one line.
+              className={
+                canRoleplay && cur.roleplay
+                  ? "shrink-0 whitespace-nowrap max-md:w-auto!"
+                  : "flex-1"
+              }
               onClick={playAll}
             >
               {playing ? (
@@ -322,7 +347,7 @@ const ScenarioPage = React.memo(() => {
               ) : (
                 <LuPlay aria-hidden size={18} />
               )}
-              {playing ? "Jeda" : "Putar semua"}
+              {playLabel}
             </Button>
             {canRoleplay && cur.roleplay && (
               <Button
@@ -442,7 +467,7 @@ const ScenarioPage = React.memo(() => {
                   ) : (
                     <LuPlay aria-hidden size={14} />
                   )}
-                  {playing ? "Jeda" : "Putar semua"}
+                  {playLabel}
                 </Button>
                 {canRoleplay && cur.roleplay && (
                   <Button

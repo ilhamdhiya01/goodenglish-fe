@@ -70,10 +70,6 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const [draft, setDraft] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
-  // Phones: forms, "Lebih natural", the actions and the note wait behind
-  // "Bentuk & catatan" (wider screens always show them).
-  const [more, setMore] = useState(false);
-  const phoneMore = !more && "max-md:hidden";
   // "Tandai hafal" asks for the word first (KnownProof).
   const [proving, setProving] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -172,7 +168,6 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   useEffect(() => {
     if (!focused) return;
     if (hasNoteFor) setNoteOpen(true);
-    setMore(true);
     // Where the card's top should land: under the sticky toolbar (which
     // itself sits under the phone's top bar, top = --shell-top).
     const wantTop = () => {
@@ -374,12 +369,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
             )}
             {/* Wider: in one muted line with "Lebih natural", further down. */}
             {hasForms && (
-              <div
-                className={classNames(
-                  "flex items-center gap-2 text-[13px] font-semibold text-ink-2 md:hidden",
-                  phoneMore,
-                )}
-              >
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-2 md:hidden">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="rounded-sm bg-chip px-2 py-0.5 text-xs leading-4 font-semibold text-ink-2">
                     {v?.[2] ? "Irregular" : "Regular"}
@@ -436,12 +426,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               </span>
             )}
             {hasSyn && (
-              <span
-                className={classNames(
-                  "text-sm text-ink-2 md:hidden",
-                  phoneMore,
-                )}
-              >
+              <span className="text-sm text-ink-2 md:hidden">
                 <span className="font-semibold text-ink">Lebih natural: </span>
                 {syn}
               </span>
@@ -473,12 +458,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               </div>
             )}
 
-            <div
-              className={classNames(
-                "flex flex-wrap items-center gap-x-4 gap-y-1.5 md:mt-1.5",
-                phoneMore,
-              )}
-            >
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 md:mt-1.5">
               {hasNoteFor && !hidden && (
                 <TextButton
                   aria-expanded={noteOpen}
@@ -548,7 +528,6 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                   "flex flex-col gap-4 rounded-lg border-2 border-line bg-sunken p-4 max-md:rounded-none max-md:border-x-0 max-md:border-b-0 max-md:bg-transparent max-md:px-0 max-md:pb-0 flat:border-t",
                   // Wider: a grid, the labels on the left, the text right.
                   "md:mt-2.5 md:grid md:grid-cols-[110px_minmax(0,1fr)] md:gap-x-3.5 md:gap-y-2.5 md:border-0! md:px-4 md:py-3.5",
-                  phoneMore,
                 )}
               >
                 <div className="flex flex-col gap-1 md:contents">
@@ -743,24 +722,10 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
             )}
           </div>
 
-          {/* Phones: "Bentuk & catatan" on the left, Hafal on the right.
-              Wider screens: Hafal alone at the top right; once known it is
-              green text with when the word comes back. */}
+          {/* Phones: Hafal on the right. Wider screens: Hafal alone at the
+              top right; once known it is green text with when the word
+              comes back. */}
           <div className="flex items-center justify-between gap-3 md:absolute md:top-[13px] md:right-1 md:gap-1.5">
-            {!hidden && (
-              <button
-                type="button"
-                data-guide="kalimatku"
-                aria-expanded={more}
-                onClick={() => {
-                  setMore(!more);
-                  if (hasNoteFor) setNoteOpen(!more);
-                }}
-                className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-link underline decoration-link-line decoration-2 underline-offset-[3px] focus-ring md:hidden"
-              >
-                {more ? "Tutup" : "Bentuk & catatan"}
-              </button>
-            )}
             {/* "X vs Y" is reading: nothing to memorise. */}
             {!isCompare(it) && (
               <Button

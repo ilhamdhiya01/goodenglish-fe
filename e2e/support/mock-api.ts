@@ -978,6 +978,41 @@ export const spyOnSpeech = (page: Page) =>
     (window as unknown as { __spoken: string[] }).__spoken = [];
   });
 
+/** A browser voice that takes 1 s per line, so "Putar semua" can be
+ * stopped midway (the real one is off in tests). Returns what it started. */
+export const slowVoice = async (page: Page) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "webdriver", { get: () => false });
+    const w = window as unknown as { __said: string[] };
+    w.__said = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let cur: SpeechSynthesisUtterance | null = null;
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        getVoices: () => [],
+        cancel: () => {
+          clearTimeout(timer);
+          const c = cur;
+          cur = null;
+          c?.onerror?.({} as SpeechSynthesisErrorEvent);
+        },
+        speak: (u: SpeechSynthesisUtterance) => {
+          cur = u;
+          w.__said.push(u.text);
+          setTimeout(() => u.onstart?.({} as SpeechSynthesisEvent), 10);
+          timer = setTimeout(() => {
+            cur = null;
+            u.onend?.({} as SpeechSynthesisEvent);
+          }, 1000);
+        },
+      },
+    });
+  });
+  return () =>
+    page.evaluate(() => (window as unknown as { __said: string[] }).__said);
+};
+
 export const spoken = (page: Page) =>
   page.evaluate(
     () => (window as unknown as { __spoken: string[] }).__spoken ?? [],

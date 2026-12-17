@@ -106,9 +106,6 @@ test("percakapan baru mengosongkan obrolan", async ({ page }) => {
 test("dibuka dari kartu kata: chip Kata ikut", async ({ page }) => {
   await openApp(page, "/vocab");
   const card = await beCard(page);
-  // Phone (Kosakata's mock): the card's actions are behind "Bentuk & catatan".
-  if ((page.viewportSize()?.width ?? 1280) < 700)
-    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "tanya AI" }).click();
   const panel = aiPanel(page);
   await expect(panel.getByText("Kata: be")).toBeVisible();
@@ -122,8 +119,6 @@ test("dibuka dari kartu kata dengan percakapan tersimpan: chip Kata tetap", asyn
   await page.addInitScript(() => localStorage.setItem("ge-ai-chat-v2", "c1"));
   await openApp(page, "/vocab");
   const card = await beCard(page);
-  if ((page.viewportSize()?.width ?? 1280) < 700)
-    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "tanya AI" }).click();
   const panel = aiPanel(page);
   await expect(

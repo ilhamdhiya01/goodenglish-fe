@@ -59,10 +59,7 @@ export const SCREENS: Screen[] = [
     name: "vocab-penjelasan",
     path: "/vocab",
     setup: async (page) => {
-      // Phone: the card's actions are behind "Bentuk & catatan".
       const card = await beCard(page);
-      const more = card.getByRole("button", { name: "Bentuk & catatan" });
-      if (await more.isVisible()) await more.click();
       await card.getByRole("button", { name: "Penjelasan" }).first().click();
       await expect(page.getByText("Memuat penjelasan…")).toHaveCount(0, {
         timeout: 15_000,

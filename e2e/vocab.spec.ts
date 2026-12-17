@@ -120,9 +120,6 @@ test("sembunyikan yang hafal + filter jenis", async ({ page, api }) => {
 test("kalimatku tersimpan ke progres", async ({ page, api }) => {
   await openApp(page, "/vocab");
   const card = page.locator("article").first();
-  // Phone: Kalimatku waits behind "Bentuk & catatan".
-  if (isPhone(page))
-    await card.getByRole("button", { name: "Bentuk & catatan" }).click();
   await card.getByRole("button", { name: "Kalimatku" }).click();
   const input = card.getByRole("textbox", { name: "Kalimatku" });
   await input.fill("I am happy today.");

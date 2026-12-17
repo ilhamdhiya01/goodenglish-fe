@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 
 import { openApp, roleplaySettings } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { roleplaySession, spoken } from "./support/mock-api";
+import { roleplaySession, slowVoice, spoken } from "./support/mock-api";
 
 // "Main peran": voice roleplay with the AI inside Skenario. Headless Chromium
 // can't hear, so the microphone is either removed (Firefox-like: type mode)
@@ -45,6 +45,27 @@ test.describe("token tanpa izin Main peran", () => {
 
 test.describe("dengan izin Main peran", () => {
   test.use({ mock: beginner });
+
+  test("Putar semua: Jeda lalu Lanjutkan dari baris itu", async ({ page }) => {
+    const said = await slowVoice(page);
+    await openApp(page, "/scenario");
+    const play = page.getByRole("button", {
+      name: /^(Putar semua|Jeda|Lanjutkan)$/,
+    });
+    // dispatchEvent: the voice-model toast may cover the button.
+    await play.dispatchEvent("click");
+    await expect.poll(async () => (await said()).length).toBe(3);
+    await play.dispatchEvent("click");
+    await expect(play).toHaveText("Lanjutkan");
+    await play.dispatchEvent("click");
+    // Goes on from the third line, not from the first.
+    await expect
+      .poll(async () => {
+        const s = await said();
+        return s.length > 3 && s[3] === s[2];
+      })
+      .toBe(true);
+  });
 
   test("tombol Main peran membuka layar persiapan", async ({ page }) => {
     await openApp(page, "/scenario");

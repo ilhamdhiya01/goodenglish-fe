@@ -11,7 +11,6 @@ import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
-import IconButton from "@/components/ui/icon-button";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import { LEVELS } from "@/const/levels.constant";
@@ -23,7 +22,12 @@ import {
   splitSentences,
   vocabIndex,
 } from "@/lib/helpers/reading.helper";
-import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
+import {
+  preparingText,
+  speakAll,
+  speakingText,
+  stopSpeaking,
+} from "@/lib/helpers/speech.helper";
 import type { SaveWordResult } from "@/lib/helpers/word-card.helper";
 import { useReadingTexts } from "@/lib/hooks/reading/useReading";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
@@ -338,16 +342,27 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
   // Leaving the page stops the voice.
   useEffect(() => () => stopSpeaking(), []);
 
+  // Berhenti remembers the sentence being read; the next play goes on from
+  // there. Read to the end, it starts over.
+  const [resumeAt, setResumeAt] = useState(0);
   const playAll = async () => {
     if (playing) {
+      const cur = speakingText() ?? preparingText();
+      const i = cur === null ? -1 : allSentences.indexOf(cur, resumeAt);
+      if (i >= 0) setResumeAt(i);
       stopSpeaking();
       setPlaying(false);
       return;
     }
     setPlaying(true);
-    await speakAll(allSentences);
+    if (await speakAll(allSentences.slice(resumeAt))) setResumeAt(0);
     setPlaying(false);
   };
+  const playLabel = playing
+    ? "Berhenti"
+    : resumeAt > 0
+      ? "Lanjutkan"
+      : "Putar semua";
 
   const onSaved = (r: SaveWordResult) => {
     if (r.status === "scheduled") setSaved((s) => new Set(s).add(r.key));
@@ -363,19 +378,6 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
         <FocusHeader
           title={`Bacaan harian · ${dailyLabel(text.day).replace(/^(Hari ini|Kemarin)$/, (d) => d.toLowerCase())}`}
           onBack={peek ? () => setPeek(false) : toList}
-          right={
-            <IconButton
-              aria-label={playing ? "Berhenti" : "Putar semua"}
-              onClick={() => void playAll()}
-              className="max-md:text-accent"
-            >
-              {playing ? (
-                <LuPause aria-hidden size={20} />
-              ) : (
-                <LuPlay aria-hidden size={20} />
-              )}
-            </IconButton>
-          }
           className="max-md:mb-1"
         />
       ) : checked ? (
@@ -415,8 +417,23 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
           {doneAt && " · ✓ sudah selesai"}
         </span>
       </div>
+      {/* Phone: Putar semua under the title, like each paragraph's Putar. */}
+      {reading && (
+        <Button
+          size="sm"
+          variant="outline"
+          className={classNames(PARA_BTN, "-my-2 self-start md:hidden")}
+          onClick={() => void playAll()}
+        >
+          {playing ? (
+            <LuPause aria-hidden size={14} />
+          ) : (
+            <LuPlay aria-hidden size={14} />
+          )}
+          {playLabel}
+        </Button>
+      )}
 
-      {/* Phone: Putar semua is in the header. */}
       <Card className="gap-2 max-md:hidden">
         <span className="text-[14px] leading-[19px] font-medium text-ink-2">
           Ketuk kata mana saja untuk melihat arti dan mendengarnya.
@@ -432,7 +449,7 @@ const ReadingBody = ({ text }: { text: ReadingText }) => {
           ) : (
             <LuPlay aria-hidden size={16} />
           )}
-          {playing ? "Berhenti" : "Putar semua"}
+          {playLabel}
         </Button>
       </Card>
 

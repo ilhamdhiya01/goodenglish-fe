@@ -12,6 +12,7 @@ import {
   adminSession,
   readingSession,
   readingText,
+  slowVoice,
   spoken,
   today,
   wibDay,
@@ -236,6 +237,27 @@ test.describe("pelajar", () => {
       .getByRole("button", { name: /Selesai membaca · jawab 5 soal/ })
       .click();
     await check("soal");
+  });
+
+  test("Putar semua: Berhenti lalu Lanjutkan dari kalimat itu", async ({
+    page,
+  }) => {
+    const said = await slowVoice(page);
+    await openApp(page, "/reading/rt1");
+    const play = page.getByRole("button", {
+      name: /^(Putar semua|Berhenti|Lanjutkan)$/,
+    });
+    // dispatchEvent: the voice-model toast may cover the button.
+    await play.dispatchEvent("click");
+    await expect.poll(async () => (await said()).length).toBe(3);
+    await play.dispatchEvent("click");
+    await expect(play).toHaveText("Lanjutkan");
+    await play.dispatchEvent("click");
+    await expect
+      .poll(async () => (await said())[3])
+      .toBe("It can be fun to jump in a puddle!");
+    // Read to the end, it starts over.
+    await expect(play).toHaveText("Putar semua", { timeout: 10_000 });
   });
 });
 
