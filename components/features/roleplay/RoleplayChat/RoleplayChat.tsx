@@ -434,7 +434,7 @@ const RoleplayChat = ({
           })}
           {s.pending === "turn" && (
             <li className="flex items-center gap-2 text-sm font-semibold text-ink-2 max-md:text-[13px]">
-              <Jalak mood="berpikir" size={48} className="max-md:hidden" />
+              <Jalak mood="berpikir" size={48} />
               AI sedang menjawab…
             </li>
           )}

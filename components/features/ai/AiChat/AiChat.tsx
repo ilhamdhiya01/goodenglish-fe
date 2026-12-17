@@ -88,7 +88,7 @@ const Bubble = React.memo(
       >
         {m.error ? (
           <div className="flex items-center gap-3">
-            <Jalak mood="sedih" size={48} className="max-md:hidden" />
+            <Jalak mood="sedih" size={48} />
             <div className="flex flex-col items-start gap-1.5">
               <AiText text={m.text} question={question} />
               {onRetry && (
@@ -110,9 +110,7 @@ const Bubble = React.memo(
           </>
         ) : (
           <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
-            {live && (
-              <Jalak mood="berpikir" size={48} className="max-md:hidden" />
-            )}
+            {live && <Jalak mood="berpikir" size={48} />}
             {busy ? "Sedang berpikir…" : "—"}
           </span>
         )}
@@ -553,9 +551,7 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
         {view === "chat" && messages.length === 0 && (
           <div className="flex flex-col gap-3">
             {/* With the quota gone, the sad face on the quota card is enough. */}
-            {!quotaOut && (
-              <Jalak3D mood="bicara" size={72} className="max-md:hidden" />
-            )}
+            {!quotaOut && <Jalak3D mood="bicara" size={72} />}
             <p className="m-0 text-[15px] leading-[22px] text-ink-2 max-md:text-sm max-md:leading-5 md:text-[12.5px] md:leading-normal">
               Tanya apa saja soal bahasa Inggris dan materi GoodEnglish, atau
               tulis kalimat bahasa Inggrismu untuk dicek apakah sudah benar.

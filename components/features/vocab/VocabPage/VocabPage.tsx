@@ -176,7 +176,7 @@ const VocabPage = React.memo(() => {
                 compare.length === 0 &&
                 (hideKnown ? (
                   <Card tone="greenBg" className="flex-row items-center gap-4">
-                    <Jalak mood="senang" className="max-md:hidden" />
+                    <Jalak mood="senang" />
                     <span className="text-[15px] font-semibold text-ink">
                       Semua item di filter ini sudah hafal. Lanjut ke minggu
                       berikutnya.
@@ -185,9 +185,7 @@ const VocabPage = React.memo(() => {
                 ) : (
                   <Card tone="dashed" className="items-center py-8 text-center">
                     {/* A type filter came up empty. */}
-                    {type !== "all" && (
-                      <Jalak mood="berpikir" className="max-md:hidden" />
-                    )}
+                    {type !== "all" && <Jalak mood="berpikir" />}
                     <span className="text-[15px] font-semibold text-ink-2">
                       {type === MINE_TYPE
                         ? "Belum ada kartu pribadi. Simpan kata dari Bacaan dengan “Simpan ke Ulang”."

@@ -719,7 +719,6 @@ const AskPractice = React.memo(
             <Jalak
               mood={P.score / P.qs.length >= 0.8 ? "senang" : "biasa"}
               size={96}
-              className={classNames(bar && "max-md:hidden")}
             />
             <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {P.score} / {P.qs.length}{" "}

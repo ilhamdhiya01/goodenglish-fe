@@ -640,7 +640,8 @@ const ReviewPage = React.memo(() => {
       {/* Nothing due and nothing reviewed today: the 5-question quiz. */}
       {queueEmpty && quizOffered && <ReviewQuiz />}
 
-      {queueEmpty && (
+      {/* Hidden while the quiz runs: one next step at a time. */}
+      {queueEmpty && !(quizOffered && !t.q1) && (
         <Card
           tone="dashed"
           // Phones: a green box after a session (phone mock), its button in
@@ -653,11 +654,7 @@ const ReviewPage = React.memo(() => {
         >
           {/* Nothing due: proud after a session today, happy otherwise. */}
           {scheduled > 0 && (
-            <Jalak
-              mood={doneToday > 0 ? "bangga" : "senang"}
-              size={96}
-              className="max-md:hidden"
-            />
+            <Jalak mood={doneToday > 0 ? "bangga" : "senang"} size={96} />
           )}
           {doneToday > 0 ? (
             <>

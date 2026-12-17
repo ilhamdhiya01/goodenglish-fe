@@ -174,7 +174,7 @@ const ReviewQuiz = ({
           <ActionBar>
             <Button
               variant="green"
-              className="self-start max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold"
+              className="max-md:min-h-13 max-md:rounded-lg max-md:text-base max-md:font-extrabold md:self-start"
               onClick={next}
             >
               {i + 1 >= qs.length ? "Selesai" : "Soal berikutnya →"}
