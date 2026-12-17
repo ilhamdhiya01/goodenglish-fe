@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
@@ -41,31 +41,39 @@ const VocabPage = React.memo(() => {
 
   const { plan, V } = data;
   const d = V[String(week)];
-  const weekCards: Flat[] = d ? d.items.map((it) => ({ w: week, it })) : [];
-  // The goal pack's cards come first, so the goal shows without scrolling
-  // past the core words (display order only; levelData keeps its order).
-  const packed = new Set(
-    (VOCAB_GOAL[level]?.[tujuan]?.[week] ?? []).map(
-      (it) => `${it[0]}|${it[1]}`,
-    ),
-  );
-  const isGoal = (x: Flat) => packed.has(`${x.it[0]}|${x.it[1]}`);
-  const goal = weekCards.filter(isGoal);
-  const src = [...goal, ...weekCards.filter((x) => !isGoal(x))];
+  // Memoized with counts below: the list grows over several frames, and new
+  // objects here would re-render the cover and toolbar on every one.
+  const { goal, src } = useMemo(() => {
+    const weekCards: Flat[] = d ? d.items.map((it) => ({ w: week, it })) : [];
+    // The goal pack's cards come first, so the goal shows without scrolling
+    // past the core words (display order only; levelData keeps its order).
+    const packed = new Set(
+      (VOCAB_GOAL[level]?.[tujuan]?.[week] ?? []).map(
+        (it) => `${it[0]}|${it[1]}`,
+      ),
+    );
+    const isGoal = (x: Flat) => packed.has(`${x.it[0]}|${x.it[1]}`);
+    const goal = weekCards.filter(isGoal);
+    return { goal, src: [...goal, ...weekCards.filter((x) => !isGoal(x))] };
+  }, [d, week, level, tujuan]);
   // "Kataku (pribadi)": cards saved from Bacaan, every week of this level.
   const personal = useMemo(() => {
     const keys = new Set(custom.filter((c) => c.personal).map((c) => c.key));
     return flatten(V).filter((x) => !!x.it[6] && keys.has(x.it[6]));
   }, [custom, V]);
 
-  const counts: Record<string, number> = {
-    all: src.length,
-    [MINE_TYPE]: personal.length,
-    [GOAL_TYPE]: goal.length,
-  };
-  src.forEach((x) => {
-    counts[x.it[0]] = (counts[x.it[0]] || 0) + 1;
-  });
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {
+      all: src.length,
+      [MINE_TYPE]: personal.length,
+      [GOAL_TYPE]: goal.length,
+    };
+    src.forEach((x) => {
+      c[x.it[0]] = (c[x.it[0]] || 0) + 1;
+    });
+    return c;
+  }, [src, goal, personal]);
+  const openFilter = useCallback(() => setFilter(true), []);
   let list =
     type === MINE_TYPE
       ? personal
@@ -101,7 +109,7 @@ const VocabPage = React.memo(() => {
   return (
     <div className="grid items-start gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex min-w-0 flex-col gap-4">
-        <WeekCover data={data} onFilter={() => setFilter(true)} />
+        <WeekCover data={data} onFilter={openFilter} />
         {filter && (
           <VocabFilterSheet
             counts={counts}
