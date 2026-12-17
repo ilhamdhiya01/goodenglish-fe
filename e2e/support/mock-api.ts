@@ -841,6 +841,11 @@ export const installMockApi = async (
       }
     }
 
+    // No server voice in tests: speaker buttons fall back as before (the
+    // model is aborted above), and window.__spoken still records them.
+    if (path === "/tts")
+      return json(route, { errors: [{ message: "tts_unavailable" }] }, 503);
+
     if (path === "/stt/transcribe" && method === "POST") {
       return json(route, {
         text: "She goes to school.",

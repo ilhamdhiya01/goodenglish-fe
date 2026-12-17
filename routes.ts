@@ -45,6 +45,7 @@ export const API_AI_CHECK_SENTENCES = `${API_BASE_URL}/ai/check-sentences`;
 
 // "Tanya AI" (Gemini, proxied by the backend)
 export const API_AI_CHAT = `${API_BASE_URL}/ai/chat`;
+export const API_TTS = `${API_BASE_URL}/tts`;
 export const API_AI_USAGE = `${API_BASE_URL}/ai/usage`;
 export const API_AI_CONVERSATIONS = `${API_BASE_URL}/ai/conversations`;
 export const API_AI_CONVERSATION = (id: string) =>

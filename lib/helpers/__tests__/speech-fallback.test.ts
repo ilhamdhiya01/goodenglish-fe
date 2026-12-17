@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const kokoroSay = vi.fn(async () => true);
+const kokoroSay = vi.fn(
+  async (..._a: unknown[]): Promise<boolean | null> => true,
+);
 vi.mock("@/lib/tts/kokoro", () => ({
   generate: vi.fn(async () => undefined),
   kokoroSay,
@@ -42,13 +44,23 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("voice fallback (pilot urutan 7)", () => {
-  it("uses the browser's voice while the AI voice isn't ready", async () => {
+  it("uses the browser's voice while the AI voice isn't ready and the server has none", async () => {
     useTtsStore.setState({ status: "loading" });
     expect(usesBrowserVoice()).toBe(true);
+    kokoroSay.mockResolvedValueOnce(null);
     speak("I work here.", { speed: 0.6 });
     await vi.waitFor(() => expect(spoken).toHaveLength(1));
     expect(spoken[0]).toEqual({ text: "I work here.", rate: 0.6 });
-    expect(kokoroSay).not.toHaveBeenCalled();
+    // Asked without the model: the server only, never the model download.
+    expect(kokoroSay.mock.calls[0]?.[4]).toBe(false);
+  });
+
+  it("plays the server's audio while the AI voice isn't ready", async () => {
+    useTtsStore.setState({ status: "loading" });
+    speak("I work here.");
+    await vi.waitFor(() => expect(kokoroSay).toHaveBeenCalledTimes(1));
+    expect(kokoroSay.mock.calls[0]?.[4]).toBe(false);
+    expect(spoken).toHaveLength(0);
   });
 
   it("uses the AI voice once it is ready", async () => {
