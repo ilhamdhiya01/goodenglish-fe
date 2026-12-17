@@ -23,6 +23,11 @@ export const KOKORO_VOICES = [
   ["bm_george", "George · pria · UK"],
 ] as const;
 
+// Slowest pace Kokoro speaks cleanly (tested: at 0.6 and 0.7 it adds a
+// sound before the first word, which Whisper hears as "It" / "And"; at 0.8
+// none). Slower lines are made at this pace and stretched (lib/tts/stretch).
+export const CLEAN_SPEED = 0.8;
+
 // Speaking speeds offered to learners; Kokoro's natural pace is 1. Steps
 // are wide on purpose: 0.85 vs 0.95 is only ~8% longer audio, too close to
 // hear. Measured on "Hello! I usually take the bus to the office.":

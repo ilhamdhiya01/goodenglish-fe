@@ -7,8 +7,9 @@ import {
 } from "@/lib/tts/kokoro";
 import { useTtsStore } from "@/stores/useTtsStore";
 
-// Reads English aloud with Kokoro (an AI voice that runs on the device, see
-// lib/tts). Every speaker button in the app goes through speak()/speakAll().
+// Reads English aloud with Kokoro (an AI voice made by the server, or on the
+// device when the server can't, see lib/tts). Every speaker button in the
+// app goes through speak()/speakAll().
 
 // What is being read right now, so speaker buttons can show it: "preparing"
 // while the model loads or the audio is being made, then "playing".
@@ -99,7 +100,9 @@ const say = async (
   speed?: number,
   voice?: string,
 ): Promise<boolean> => {
-  if (usesBrowserVoice()) return browserSay(text, id, speed);
+  // Model not ready: the server's audio if it has it, else the browser's
+  // voice (never wait for the model download).
+  const browser = usesBrowserVoice();
   setNow({ id, text, phase: "preparing" });
   try {
     const finished = await kokoroSay(
@@ -109,7 +112,10 @@ const say = async (
       },
       speed,
       voice,
+      !browser,
     );
+    // Awaited, so `finally` doesn't clear what browserSay shows.
+    if (finished === null) return await browserSay(text, id, speed);
     return finished;
   } catch {
     reportError();
@@ -148,8 +154,11 @@ export const speakAll = async (texts: SpeakLine[]): Promise<boolean> => {
     // Make the next line while this one plays, so there is no gap. Same
     // voice and speed as it will be played with, or the cache misses.
     const next = lines[i + 1];
-    if (next && !usesBrowserVoice())
-      generate(next.text, next.voice, next.speed).catch(() => {});
+    if (next)
+      (usesBrowserVoice()
+        ? generate(next.text, next.voice, next.speed, false)
+        : generate(next.text, next.voice, next.speed)
+      ).catch(() => {});
     const l = lines[i];
     const finished = await say(l.text, id, l.speed, l.voice);
     if (!finished) return false;

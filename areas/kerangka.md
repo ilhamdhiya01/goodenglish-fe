@@ -31,6 +31,8 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/axios.ts`
 - `lib/theme/`
 - `lib/tts/`
+- `../goodenglish-be/src/modules/tts/`
+- `../goodenglish-be/tts/`
 - `lib/sound/`
 - `lib/guide/`
 - `lib/install/`
@@ -116,6 +118,12 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   (`deviceMemory ≤ 4` atau `hardwareConcurrency ≤ 4`) tidak mengunduh model otomatis; contoh
   di "Suara pengucap" yang memulainya. Audio yang dibuat disimpan di Cache Storage
   `tts-audio-v1` (maks 400 entri).
+- Suara diambil dari server dulu (`GET /tts`, BE modul `tts` + container Kokoro `tts/`):
+  dibuat sekali per teks+voice+kecepatan dan dipakai bersama. `generate()` di
+  `lib/tts/kokoro.ts`: cache → server (batas 6 detik, dilewati saat offline) → model di HP.
+  Kecepatan di bawah `CLEAN_SPEED` (0,8) diminta 0,8 lalu di-`stretch` di HP. Model belum
+  siap: suara server kalau ada, kalau tidak suara browser (tidak menunggu unduhan model).
+  Di e2e `/tts` selalu 503, jadi alurnya sama seperti tanpa server.
 - Font: hanya subset latin yang di-preload (latin-ext tetap di CSS untuk simbol IPA); IBM Plex
   Mono tidak di-preload.
 

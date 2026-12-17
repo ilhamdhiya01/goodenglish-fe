@@ -1,10 +1,19 @@
+import { API_TTS } from "@/routes";
 import { useTtsStore } from "@/stores/useTtsStore";
 
-import type { KokoroDevice, KokoroIn, KokoroOut } from "./kokoro.types";
+import {
+  CLEAN_SPEED,
+  type KokoroDevice,
+  type KokoroIn,
+  type KokoroOut,
+} from "./kokoro.types";
+import { stretch } from "./stretch";
 
-// Page side of Kokoro TTS, the only voice of the app. The worker (and the
-// ±90 MB model it downloads once into Cache Storage) starts on first use or
-// on the background preload (TtsBootstrap).
+// Page side of Kokoro TTS, the only voice of the app. Audio comes from the
+// server first (GET /tts: made once, shared by every learner, so a weak
+// phone needn't run the model); when that fails, from the worker here (and
+// the ±90 MB model it downloads once into Cache Storage), which starts on
+// first use or on the background preload (TtsBootstrap).
 
 let worker: Worker | null = null;
 let nextId = 1;
@@ -174,22 +183,75 @@ export const storeAudio = async (key: string, buf: AudioBuffer) => {
   }
 };
 
+// Past this the server is given up on and the device makes the audio.
+const SERVER_WAIT_MS = 6000;
+
+/** The audio from the server, or null (offline, server off, busy, slow). */
+const fromServer = async (
+  text: string,
+  voice: string,
+  speed: number,
+): Promise<AudioBuffer | null> => {
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    return null;
+  // Same as the worker: a slower line is made at CLEAN_SPEED and stretched.
+  const made = Math.max(speed, CLEAN_SPEED);
+  try {
+    const q = new URLSearchParams({ text, voice, speed: String(made) });
+    const r = await fetch(`${API_TTS}?${q}`, {
+      credentials: "include",
+      signal: AbortSignal.timeout(SERVER_WAIT_MS),
+    });
+    if (!r.ok) return null;
+    const buf = await audioCtx().decodeAudioData(await r.arrayBuffer());
+    if (made === speed) return buf;
+    const data = stretch(buf.getChannelData(0), made / speed, buf.sampleRate);
+    const slow = audioCtx().createBuffer(1, data.length, buf.sampleRate);
+    slow.copyToChannel(new Float32Array(data), 0);
+    return slow;
+  } catch {
+    return null;
+  }
+};
+
 const remember = (key: string, buf: AudioBuffer) => {
   cache.set(key, buf);
   if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
 };
 
-export const generate = async (
+/** The audio of a text: kept, from the server, or made here by the model.
+ * With `model: false` the model is not used (not loaded yet: the caller
+ * reads with the browser's voice instead), and null means no audio. */
+export async function generate(
+  text: string,
+  voice?: string,
+  speed?: number,
+): Promise<AudioBuffer>;
+export async function generate(
+  text: string,
+  voice: string | undefined,
+  speed: number | undefined,
+  model: false,
+): Promise<AudioBuffer | null>;
+export async function generate(
   text: string,
   voice = useTtsStore.getState().voice,
   speed = useTtsStore.getState().speed,
-): Promise<AudioBuffer> => {
+  model = true,
+): Promise<AudioBuffer | null> {
   const key = voice + "|" + speed + "|" + text;
   const hit = cache.get(key) ?? (await readStored(key));
   if (hit) {
     if (!cache.has(key)) remember(key, hit);
     return hit;
   }
+  const served = await fromServer(text, voice, speed);
+  if (served) {
+    void storeAudio(key, served);
+    remember(key, served);
+    return served;
+  }
+  if (!model) return null;
   await loadKokoro();
   const id = nextId++;
   const buf = await new Promise<AudioBuffer>((resolve, reject) => {
@@ -205,7 +267,7 @@ export const generate = async (
   void storeAudio(key, buf);
   remember(key, buf);
   return buf;
-};
+}
 
 let current: { src: AudioBufferSourceNode; done: () => void } | null = null;
 let request = 0;
@@ -238,7 +300,8 @@ export const stopKokoro = () => {
 /**
  * Speak one text. onStart fires when sound begins. Resolves when playback
  * ends, or right away (false) if a newer call took over first; rejects if
- * the model or the audio can't be made.
+ * the model or the audio can't be made. With `model: false`, resolves null
+ * when the server has no audio (see generate).
  */
 export const kokoroSay = async (
   text: string,
@@ -247,15 +310,19 @@ export const kokoroSay = async (
   speed?: number,
   // Overrides the chosen voice (the second speaker of a dialogue).
   voice?: string,
-): Promise<boolean> => {
+  model = true,
+): Promise<boolean | null> => {
   stopKokoro();
   const mine = request;
   // Unlock audio now, inside the click: after the await below the browser
   // (Safari especially) no longer counts it as a user gesture.
   const ac = audioCtx();
   if (ac.state === "suspended") void ac.resume();
-  const buf = await generate(text, voice, speed);
+  const buf = model
+    ? await generate(text, voice, speed)
+    : await generate(text, voice, speed, false);
   if (mine !== request) return false;
+  if (!buf) return null;
   if (ac.state === "suspended") await ac.resume();
   return new Promise<boolean>((resolve) => {
     const src = ac.createBufferSource();

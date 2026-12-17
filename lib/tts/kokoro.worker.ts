@@ -4,14 +4,15 @@
 // Hugging Face once and keeps it in the browser's Cache Storage.
 import { KokoroTTS } from "kokoro-js";
 
-import type { KokoroDevice, KokoroIn, KokoroOut } from "./kokoro.types";
+import {
+  CLEAN_SPEED,
+  type KokoroDevice,
+  type KokoroIn,
+  type KokoroOut,
+} from "./kokoro.types";
 import { stretch } from "./stretch";
 
 const MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX";
-// Slowest pace Kokoro speaks cleanly (tested: at 0.6 and 0.7 it adds a
-// sound before the first word, which Whisper hears as "It" / "And"; at 0.8
-// none).
-const CLEAN_SPEED = 0.8;
 
 const post = (msg: KokoroOut, transfer: Transferable[] = []) =>
   (self as unknown as DedicatedWorkerGlobalScope).postMessage(msg, transfer);
