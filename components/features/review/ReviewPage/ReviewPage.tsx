@@ -644,16 +644,10 @@ const ReviewPage = React.memo(() => {
       {queueEmpty && !(quizOffered && !t.q1) && (
         <Card
           tone="dashed"
-          // Phones: a green box after a session (phone mock), its button in
-          // the bar at the bottom.
-          className={classNames(
-            "items-center gap-3 px-6 py-9 text-center max-md:items-start max-md:gap-1 max-md:px-[18px]! max-md:py-[18px]! max-md:text-left",
-            doneToday > 0 &&
-              "max-md:border-solid max-md:border-transparent max-md:bg-ok-bg",
-          )}
+          className="items-center gap-3 px-6 py-9 text-center"
         >
           {/* Nothing due: proud after a session today, happy otherwise. */}
-          {scheduled > 0 && (
+          {(scheduled > 0 || doneToday > 0) && (
             <Jalak mood={doneToday > 0 ? "bangga" : "senang"} size={96} />
           )}
           {doneToday > 0 ? (
@@ -675,12 +669,7 @@ const ReviewPage = React.memo(() => {
                 : "Belum ada kata terjadwal. Tandai 5 kata sebagai hafal hari ini, dan kata itu akan muncul di sini besok."}
             </span>
           )}
-          {/* Below the quiz it stays in the box: one bar at a time. */}
-          {quizOffered || quizFirst ? (
-            toVocab
-          ) : (
-            <ActionBar>{toVocab}</ActionBar>
-          )}
+          {toVocab}
         </Card>
       )}
 
