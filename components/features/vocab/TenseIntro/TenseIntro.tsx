@@ -64,16 +64,16 @@ const TenseIntro = React.memo(
             >
               <span
                 className={classNames(
-                  "font-semibold text-accent-edge",
-                  c ? "mr-1.5 text-[11px]" : "block text-xs",
+                  "block font-semibold text-accent-edge",
+                  c ? "text-[11px]" : "text-xs",
                 )}
               >
                 Rumus
               </span>
-              {/* A rule with two halves ("will … · going to …"): one per line. */}
+              {/* A rule with several parts ("will … · going to …"): one per
+                  line, so no part breaks in the middle. */}
               {d.tense.rule.split(" · ").map((r) => (
-                <span key={r} className={c ? "" : "block"}>
-                  {c && r !== d.tense!.rule!.split(" · ")[0] ? " · " : ""}
+                <span key={r} className="block">
                   {r}
                 </span>
               ))}
