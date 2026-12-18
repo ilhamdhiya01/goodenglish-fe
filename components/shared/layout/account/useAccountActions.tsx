@@ -8,6 +8,7 @@ import {
   LuDownload,
   LuGraduationCap,
   LuKeyRound,
+  LuLink,
   LuLogOut,
   LuPalette,
   LuSmartphone,
@@ -26,6 +27,7 @@ import {
   importProgressFile,
 } from "@/lib/helpers/progress-export.helper";
 import { useLogout } from "@/lib/hooks/auth/useLogout";
+import { useProviders } from "@/lib/hooks/auth/useProviders";
 import { useInstallOffer } from "@/lib/hooks/useInstallOffer";
 import { toast } from "@/lib/toast";
 import { ROUTES } from "@/routes";
@@ -34,6 +36,7 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import { useGuideStore } from "@/stores/useGuideStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
+import { GoogleDialog } from "./GoogleFields";
 import { ThemeDialog } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 
@@ -60,6 +63,8 @@ export const useAccountActions = () => {
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const [tujuanOpen, setTujuanOpen] = useState(false);
+  const [googleOpen, setGoogleOpen] = useState(false);
+  const google = useProviders()?.google;
 
   const actions = (
     [
@@ -104,6 +109,12 @@ export const useAccountActions = () => {
         label: "Tema",
         icon: LuPalette,
         onSelect: () => setThemeOpen(true),
+      },
+      !!google && {
+        id: "google",
+        label: "Akun Google",
+        icon: LuLink,
+        onSelect: () => setGoogleOpen(true),
       },
       {
         id: "guide",
@@ -179,6 +190,7 @@ export const useAccountActions = () => {
         </Modal>
       )}
       {themeOpen && <ThemeDialog onClose={() => setThemeOpen(false)} />}
+      {googleOpen && <GoogleDialog onClose={() => setGoogleOpen(false)} />}
       {tujuanOpen && (
         <Modal
           label="Ganti tujuan belajar"

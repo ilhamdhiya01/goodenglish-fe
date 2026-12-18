@@ -339,6 +339,8 @@ export interface MockApi {
   server: Record<string, { data: unknown; version: number }>;
   /** Every POST /ai/chat body. */
   chats: unknown[];
+  /** Google unlinks sent by the account menu. */
+  google: string[];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
   /** Every "Main peran" call, "METHOD /roleplay/…" with its body. */
@@ -391,6 +393,7 @@ export const installMockApi = async (
     server: {},
     chats: [],
     admin: [],
+    google: [],
     roleplay: [],
     listening: [],
     reading: [],
@@ -481,6 +484,10 @@ export const installMockApi = async (
       return json(route, fullSession);
     }
     if (path === "/auth/logout") return json(route, null);
+    if (path === "/auth/google" && method === "DELETE") {
+      api.google.push("unlink");
+      return json(route, null);
+    }
 
     // Rencana: activity log, week map, sentence check.
     if (path === "/me/laporan") {

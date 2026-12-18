@@ -1,6 +1,5 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { useSearchParams } from "next/navigation";
 import React, {
@@ -24,11 +23,10 @@ import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import { accessErrorText } from "@/const/access.constant";
 import { isInAppBrowser } from "@/lib/helpers/in-app-browser.helper";
-import { authKeys } from "@/lib/hooks/auth/queryKeys";
+import { useProviders } from "@/lib/hooks/auth/useProviders";
 import { useRedeemToken } from "@/lib/hooks/auth/useRedeemToken";
 import { useOnline } from "@/lib/hooks/useOnline";
 import { API_AUTH_GOOGLE_START, ROUTES } from "@/routes";
-import { getProviders } from "@/services/auth.service";
 import { clearAiChat } from "@/stores/useAiChatStore";
 
 // Only pages of this app. Checked by resolving the URL as the browser will,
@@ -193,12 +191,7 @@ const AccessForm = React.memo(() => {
     () => true,
     () => false,
   );
-  const { data: providers } = useQuery({
-    queryKey: authKeys.providers(),
-    queryFn: getProviders,
-    select: (r) => r.data,
-    staleTime: Infinity,
-  });
+  const providers = useProviders();
   const [inApp] = useState(
     () =>
       typeof navigator !== "undefined" && isInAppBrowser(navigator.userAgent),
