@@ -288,8 +288,9 @@ const ListeningHome = () => {
     const of = all.filter((i) => i.day === day);
     return { total: of.length, done: of.filter((i) => i.id in scores).length };
   };
-  const total = all.length;
-  const done = all.filter((i) => i.id in scores).length;
+  // A day counts with one audio done: the second one is extra.
+  const audioDays = days.filter((d) => doneOn(d).total > 0);
+  const doneDays = audioDays.filter((d) => doneOn(d).done > 0).length;
   const best = syarat?.nilai;
 
   const weekCard = !isLoading && !isError && (
@@ -298,26 +299,29 @@ const ListeningHome = () => {
       <div className="flex flex-col gap-3 rounded-[12px] border border-line bg-surface p-3.5 lg:gap-3.5 lg:p-4">
         <div className="flex items-baseline justify-between gap-2 lg:flex-col lg:items-start lg:justify-start lg:gap-0.5">
           <span className="text-[15px] font-bold text-ink lg:text-base">
-            {total ? `${done} dari ${total} audio selesai` : "Belum ada audio"}
+            {audioDays.length
+              ? `${doneDays} dari ${audioDays.length} hari menyimak`
+              : "Belum ada audio"}
           </span>
           <span className="text-xs text-ink-2 lg:hidden">
             Mulai dari awal tiap Senin
           </span>
           <span className="text-[13px] leading-[1.45] text-ink-2 max-lg:hidden">
-            Dua audio baru tiap hari. Tiap Senin daftar ini mulai dari awal.
+            Cukup satu audio sehari. Tiap Senin daftar ini mulai dari awal.
           </span>
         </div>
         <ol
-          aria-label="Audio selesai per hari"
+          aria-label="Hari menyimak"
           className="m-0 grid list-none grid-cols-7 gap-1 p-0 lg:gap-1.5"
         >
           {days.map((d, k) => {
             const { total: n, done: m } = doneOn(d);
+            const ok = m > 0;
             const isToday = d === today;
             return (
               <li
                 key={d}
-                aria-label={`${DAY_LONG[k]}${isToday ? ", hari ini" : ""}: ${n ? `${m} dari ${n} selesai` : "belum ada"}`}
+                aria-label={`${DAY_LONG[k]}${isToday ? ", hari ini" : ""}: ${!n ? "belum ada audio" : ok ? "selesai" : "belum"}`}
                 className="flex flex-col items-center gap-1"
               >
                 <span
@@ -335,13 +339,13 @@ const ListeningHome = () => {
                       ? "border-2 border-accent bg-accent-wash text-accent-edge"
                       : !n
                         ? "border border-dashed border-control/50 text-ink-2"
-                        : m === n
+                        : ok
                           ? "bg-ok-bg text-ok"
                           : "bg-sunken text-ink",
                     n > 0 && "font-bold",
                   )}
                 >
-                  {n ? `${m}/${n}` : "–"}
+                  {ok ? "✓" : "–"}
                 </span>
               </li>
             );
@@ -384,7 +388,7 @@ const ListeningHome = () => {
               </b>
               <span>
                 {best === undefined
-                  ? `Selesaikan satu audio dengan dikte minimal ${DIKTE_PASS * 100}%.`
+                  ? `Selesaikan satu audio dengan dikte minimal ${DIKTE_PASS * 100}% pada percobaan pertama.`
                   : `Skor dikte terbaik: ${Math.round(best * 100)}% (syarat ${DIKTE_PASS * 100}%)`}
               </span>
             </div>

@@ -30,7 +30,7 @@ export const RENCANA = {
   tesCepatLulus: 16 / 20,
   /** Checkpoint: hari dengan latihan grammar harian lulus, dalam minggu itu. */
   checkpointLatihanHari: 3,
-  /** Checkpoint: dikte satu audio Menyimak dengan bagian kata benar ≥ ini. */
+  /** Checkpoint: dikte satu audio Menyimak (percobaan pertama) dengan bagian kata benar ≥ ini. */
   dikteLulus: 0.8,
   /** Checkpoint lulus dengan syarat terpenuhi sebanyak ini (dari 4). */
   checkpointLulus: 3,
@@ -436,7 +436,7 @@ export const CHECKPOINT: DefCheckpoint[] = [
   {
     id: "menyimak",
     judul: "Menyimak",
-    isi: "Selesaikan satu audio Menyimak dengan dikte minimal 80% kata benar.",
+    isi: "Selesaikan satu audio Menyimak dengan dikte minimal 80% kata benar pada percobaan pertama.",
     tautan: "/listening",
     menu: "listening",
     jenis: ["dikte_selesai"],

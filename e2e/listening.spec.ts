@@ -60,9 +60,9 @@ test.describe("pelajar", () => {
     await expect(
       page.getByText("Checkpoint belum dikerjakan", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("0 dari 3 audio selesai")).toBeVisible();
+    await expect(page.getByText(/^0 dari \d hari menyimak$/)).toBeVisible();
     await expect(
-      page.getByRole("listitem", { name: /hari ini: 0 dari 1 selesai/ }),
+      page.getByRole("listitem", { name: /hari ini: belum$/ }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Sebelumnya minggu ini" }),
@@ -195,6 +195,64 @@ test.describe("pelajar", () => {
     await expect(page).toHaveURL(/\/listening$/);
     await expect(page.getByText("Checkpoint lulus")).toBeVisible();
     await expect(page.getByText(/dikte terbaik 90%/)).toBeVisible();
+  });
+
+  test("ulangan: tersimpan saat Periksa, tidak dihitung checkpoint", async ({
+    page,
+    api,
+  }) => {
+    // Steps 1-4 with any answers; the dictation decides the score.
+    const walk = async () => {
+      await page
+        .getByRole("button", { name: "Rencana rapat hari ini" })
+        .click();
+      await page.getByRole("button", { name: "Lanjut" }).click();
+      await page.getByRole("button", { name: "Sore ini" }).click();
+      await page.getByRole("button", { name: "Lanjut" }).click();
+      await page
+        .getByRole("button", { name: "Angka penjualan dari Maya" })
+        .click();
+      await page.getByRole("button", { name: "Lanjut" }).click();
+      for (const [a, b] of [
+        ["Did", "you"],
+        ["going", "to"],
+      ]) {
+        await page.getByRole("textbox", { name: "Kata pertama" }).fill(a);
+        await page.getByRole("textbox", { name: "Kata kedua" }).fill(b);
+        await page.getByRole("button", { name: "Periksa" }).click();
+        await page.getByRole("button", { name: "Lanjut" }).click();
+      }
+      await page
+        .getByRole("textbox", { name: "Tulis yang kamu dengar." })
+        .fill("I'm still waiting for the sales numbers from Maya.");
+      await page.getByRole("button", { name: "Periksa" }).click();
+    };
+    const baru = () =>
+      api.laporan
+        .filter((l) => l.jenis === "dikte_selesai")
+        .map((l) => (l.data as { baru?: boolean }).baru);
+
+    await openApp(page, "/listening/today");
+    await walk();
+    await page.getByRole("button", { name: "Lihat hasil" }).click();
+    await expect(page.getByText("Checkpoint terpenuhi")).toBeVisible();
+
+    // The answer has been seen: a repeat is practice only.
+    await page.getByRole("button", { name: "Ulangi dari awal" }).click();
+    await walk();
+    await expect.poll(baru).toEqual([true, false]);
+    // Already saved at "Periksa": leaving asks nothing.
+    await page.getByRole("button", { name: "Keluar" }).click();
+    await expect(page).toHaveURL(/\/listening$/);
+
+    // In-app, no reload: the mock server doesn't keep progress.
+    await page.locator('a[href="/listening/today"]').first().click();
+    await walk();
+    await page.getByRole("button", { name: "Lihat hasil" }).click();
+    await expect(page.getByText("Latihan ulang")).toBeVisible();
+    await expect(
+      page.getByText("Tidak dihitung untuk checkpoint (skor: 100%)."),
+    ).toBeVisible();
   });
 
   test("Keluar di tengah alur minta konfirmasi", async ({ page }) => {

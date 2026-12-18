@@ -113,9 +113,11 @@ interface ListeningState extends ListeningData {
   /**
    * Save an audio: its dictation as a result (best score per audio on the
    * home list), and tell Rencana both parts: the questions (dengar_selesai)
-   * and the dictation (dikte_selesai, the Menyimak checkpoint).
+   * and the dictation (dikte_selesai, the Menyimak checkpoint). Returns
+   * whether it was this audio's first dictation (the only one the
+   * checkpoint counts).
    */
-  finishAudio: (a: AudioDone) => void;
+  finishAudio: (a: AudioDone) => boolean;
   markSeen: (ids: string[]) => void;
   countPair: (pairId: string, right: boolean) => void;
   setAll: (f: (cur: ListeningData) => ListeningData) => void;
@@ -170,6 +172,9 @@ export const useListeningStore = create<ListeningState>((set, get) => {
     },
     finishAudio: (a) => {
       const cur = pick(get());
+      // Checked before `seen` is set: a repeat (answer already shown) is
+      // practice only, not the checkpoint.
+      const baru = !cur.seen[a.itemId];
       const result: ListeningResult = {
         id: uid(),
         date: new Date().toISOString(),
@@ -198,9 +203,11 @@ export const useListeningStore = create<ListeningState>((set, get) => {
       });
       laporAktivitas("dikte_selesai", {
         ...base,
+        data: { tahap: 0, baru },
         skor: a.dikte.score,
         total: a.dikte.total,
       });
+      return baru;
     },
     markSeen: (ids) => {
       const cur = pick(get());

@@ -48,7 +48,11 @@ Bersama: admin `components/features/admin/ListeningManager/`,
 - Selesai satu audio (`finishAudio`) melapor `dengar_selesai` dan
   `dikte_selesai`; dikte < 100% menambah kesalahan (sumber "Dikte").
 - Checkpoint Menyimak: dikte satu audio minimal 80% kata benar
-  (`DIKTE_PASS`). Tipis: hanya satu kalimat.
+  (`DIKTE_PASS`), hanya percobaan pertama tiap audio (`baru` di laporan
+  `dikte_selesai`, dari `seen`; laporan lama tanpa `baru` tetap dihitung).
+  Hasil disimpan saat dikte diperiksa, jadi keluar setelah Periksa tidak
+  membuat percobaan baru. Ulangan = "Latihan ulang". Tipis: hanya satu
+  kalimat.
 - URL lama `/listening/dikte` dan `/listening/dengar` dialihkan ke
   `/listening`; `/listening/bunyi` ke `/pronunciation?bagian=bunyi`.
 - Warna gelembung chat dari token tema (`bubble-a/b`, `wave-a/b`).

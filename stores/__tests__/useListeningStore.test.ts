@@ -194,6 +194,28 @@ describe("mergeListening and import", () => {
     ]);
   });
 
+  it("only an audio's first dictation is reported as new (checkpoint)", () => {
+    const before = useLaporanStore.getState().items.length;
+    const again = () =>
+      useListeningStore.getState().finishAudio({
+        itemId: "li9",
+        level: "pre",
+        week: 2,
+        dikte: { score: 9, total: 9 },
+        paham: { score: 3, total: 3 },
+      });
+    again();
+    again();
+    const dikte = useLaporanStore
+      .getState()
+      .items.slice(before)
+      .filter((l) => l.jenis === "dikte_selesai");
+    expect(dikte.map((l) => (l.data as { baru?: boolean }).baru)).toEqual([
+      true,
+      false,
+    ]);
+  });
+
   it("audioScores keeps the best dictation per audio", () => {
     const r = (score: number, itemId?: string) => ({
       ...set({ score, total: 10, itemId }),

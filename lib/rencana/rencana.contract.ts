@@ -39,8 +39,9 @@ export interface DataJenis {
   bacaan_selesai: { textId: string; baru: boolean };
   /** Soal satu audio Menyimak selesai. skor/total. tahap 0 = alur satu audio. */
   dengar_selesai: { tahap: number };
-  /** Dikte satu audio Menyimak selesai. skor/total = kata benar / semua kata. */
-  dikte_selesai: { tahap: number };
+  /** Dikte satu audio Menyimak selesai. skor/total = kata benar / semua kata.
+   * `baru`: percobaan pertama audio itu (hanya ini yang dihitung checkpoint). */
+  dikte_selesai: { tahap: number; baru?: boolean };
   /** Dialog Skenario diputar sampai baris terakhir. */
   dialog_diputar: { scenarioId: string };
   /** Satu baris dijawab di mode "jawab sendiri" Skenario. */

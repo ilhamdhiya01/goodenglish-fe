@@ -102,6 +102,8 @@ const fresh = () => ({
   gapChecked: [false, false],
   typed: "",
   check: null as DictationCheck | null,
+  /** Saved at "Periksa": this audio's first dictation (counts). */
+  first: true,
 });
 
 // "Menyimak": one audio in steps (mock "Menyimak satu audio"). All messages
@@ -156,7 +158,6 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
   const [run, setRun] = useState(0);
   const [blocked, setBlocked] = useState(false);
   const started = useRef(false);
-  const saved = useRef(false);
 
   const screen = screens[s.at];
   const stepAt = steps.indexOf(screen.step);
@@ -212,7 +213,6 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
     playLine(i, slow);
   };
 
-  // The result is saved once, when it shows.
   const hit = s.check?.correct ?? 0;
   const total = s.check?.total ?? 0;
   const pct = s.check?.score ?? 0;
@@ -221,17 +221,6 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
     (q, i) => s.answers[i] === q.answerIndex,
   ).length;
   const gapOk = gaps.map((g, k) => gapRight(g, ...s.gapIn[k]));
-  useEffect(() => {
-    if (!done || saved.current || !s.check) return;
-    saved.current = true;
-    finishAudio({
-      itemId: item.id,
-      level,
-      week,
-      dikte: { score: hit, total },
-      paham: { score: paham, total: item.questions.length },
-    });
-  }, [done, s.check, finishAudio, item, level, week, hit, total, paham]);
 
   const focus =
     screen.step === "kata"
@@ -279,7 +268,16 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
             category: "menyimak",
             level: level as LevelId,
           });
-        setS({ ...s, check });
+        // Saved now, not on the result screen: the answer is already shown,
+        // so leaving here must not make the next try a "first" one.
+        const first = finishAudio({
+          itemId: item.id,
+          level,
+          week,
+          dikte: { score: check.correct, total: check.total },
+          paham: { score: paham, total: item.questions.length },
+        });
+        setS({ ...s, check, first });
       } else setS({ ...s, at: s.at + 1 });
     }
   };
@@ -299,7 +297,7 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
 
   const exit = async () => {
     if (
-      !done &&
+      !s.check &&
       !(await confirmDialog({
         title: "Keluar dari latihan?",
         message: "Progres audio ini akan hilang dan tidak tersimpan.",
@@ -312,7 +310,6 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
     router.push(ROUTES.LISTENING);
   };
   const restart = () => {
-    saved.current = false;
     setS(fresh());
     setRun((r) => r + 1);
   };
@@ -563,10 +560,14 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
       <div
         className={classNames(
           "flex items-center gap-2.5 rounded-[12px] px-3.5 py-3",
-          lulus ? "bg-ok-bg text-ok" : "bg-warn-bg text-warn",
+          !s.first
+            ? "bg-sunken text-ink"
+            : lulus
+              ? "bg-ok-bg text-ok"
+              : "bg-warn-bg text-warn",
         )}
       >
-        {lulus && (
+        {lulus && s.first && (
           <svg aria-hidden width="20" height="20" viewBox="0 0 20 20">
             <circle cx="10" cy="10" r="10" className="fill-ok" />
             <path
@@ -581,10 +582,16 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
         )}
         <div className="flex flex-col gap-px">
           <span className="text-[15px] font-bold">
-            {lulus ? "Checkpoint terpenuhi" : "Checkpoint belum terpenuhi"}
+            {!s.first
+              ? "Latihan ulang"
+              : lulus
+                ? "Checkpoint terpenuhi"
+                : "Checkpoint belum terpenuhi"}
           </span>
           <span className="text-[13px]">
-            Dikte minimal {DIKTE_PASS * 100}% (skor: {pct}%).
+            {s.first
+              ? `Dikte minimal ${DIKTE_PASS * 100}% (skor: ${pct}%).`
+              : `Tidak dihitung untuk checkpoint (skor: ${pct}%).`}
           </span>
         </div>
       </div>

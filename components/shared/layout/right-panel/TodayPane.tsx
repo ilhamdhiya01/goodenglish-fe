@@ -42,7 +42,7 @@ const MARK: Record<CheckpointId, { icon: typeof LuBookOpen; ball: string }> = {
 const SHORT: Record<CheckpointId, string> = {
   kosakata: `Tes cepat minimal ${Math.round(RENCANA.tesCepatLulus * 20)}/20`,
   grammar: `Latihan harian lulus ${RENCANA.checkpointLatihanHari} hari`,
-  menyimak: `Satu set Dikte minimal ${Math.round(RENCANA.dikteLulus * 100)}%`,
+  menyimak: `Dikte pertama satu audio minimal ${Math.round(RENCANA.dikteLulus * 100)}%`,
   tugas: "Main peran penuh, misi tercapai",
 };
 

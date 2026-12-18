@@ -311,7 +311,10 @@ export const evaluasiCheckpoint = (k: KonteksCheckpoint): HasilCheckpoint => {
         .filter((l) => latihanLulus(l, latihanHarian(k.level, l.day)))
         .map((l) => l.day),
     ).size;
-    const dikte = jenis("dikte_selesai");
+    // Only an audio's first dictation (reports from before `baru` count).
+    const dikte = jenis("dikte_selesai").filter(
+      (l) => dataOf(l).baru !== false,
+    );
     const dikteBest = dikte.reduce((m, l) => Math.max(m, rasio(l)), 0);
     const mp = jenis("main_peran_selesai").filter((l) => {
       const d = dataOf(l);

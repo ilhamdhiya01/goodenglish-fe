@@ -455,6 +455,26 @@ describe("checkpoint", () => {
       ...o,
     });
 
+  it("Menyimak: a repeated dictation doesn't count, an old report does", () => {
+    const first = lap(
+      "dikte_selesai",
+      MON,
+      { tahap: 0, baru: true },
+      { skor: 50, total: 100 },
+    );
+    const redo = lap(
+      "dikte_selesai",
+      MON,
+      { tahap: 0, baru: false },
+      { skor: 100, total: 100 },
+    );
+    const m = (r: ReturnType<typeof cp>) =>
+      r.syarat.find((s) => s.id === "menyimak");
+    expect(m(cp(MON, [first, redo]))).toMatchObject({ ok: false, nilai: 0.5 });
+    // Reports from before the flag existed still count.
+    expect(m(cp(MON, [dikte(MON, 90)]))?.ok).toBe(true);
+  });
+
   it("a quick test counts on any day of the week", () => {
     const r = cp(WED, [tes(WED, 16)]);
     expect(r.syarat.find((s) => s.id === "kosakata")?.ok).toBe(true);
