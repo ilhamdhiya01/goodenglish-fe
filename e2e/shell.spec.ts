@@ -201,6 +201,20 @@ test("desktop: menu samping bisa diciutkan jadi rel ikon, dan diingat", async ({
   await expect.poll(width).toBeGreaterThan(180);
 });
 
+test("blok profil: nama token dan level · minggu", async ({ page }) => {
+  await openApp(page, "/plan");
+  const w = page.viewportSize()!.width;
+  test.skip(w >= 700 && w < 1100, "tablet: rel ikon, tanpa blok");
+  const box = isPhone(w)
+    ? await openMore(page)
+    : page.getByRole("complementary", { name: "Navigasi" });
+  await expect(box.getByText("E2E", { exact: true })).toBeVisible();
+  // Token without an end date: no token line.
+  await expect(box.getByText(/^Token/)).toHaveCount(0);
+  // Fresh learner: no streak yet, so no badge.
+  await expect(box.getByRole("img", { name: /hari beruntun/ })).toHaveCount(0);
+});
+
 test("tombol kembali ke atas muncul setelah menggulir", async ({ page }) => {
   await openApp(page, "/vocab");
   // aria-hidden while invisible, so not found by role until it shows.
@@ -238,14 +252,14 @@ test("Tanya AI: tombol di bar atas HP / tab di panel kanan", async ({
     ).toHaveCount(0);
 });
 
-test("HP: Pengaturan berisi Tujuan, Tema dan Suara sebagai layar sendiri", async ({
+test("HP: Pengaturan di Lainnya; Tujuan, Tema dan Suara layar sendiri", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "phone screens");
   await openApp(page, "/plan");
   const settings = await openSettings(page);
   const rows = settings.getByRole("button");
-  // Kembali, then the groups in the mock's order.
+  // Lainnya: Tes penempatan (Menu lain), then Pengaturan in the mock's order.
   await expect(rows.nth(1)).toHaveText(/^Tujuan belajar/);
   await expect(rows.nth(2)).toHaveText(/^Tema/);
   await expect(rows.nth(3)).toHaveText(/^Kecepatan suara/);
@@ -254,9 +268,7 @@ test("HP: Pengaturan berisi Tujuan, Tema dan Suara sebagai layar sendiri", async
   await theme.getByRole("radio", { name: "Gelap" }).check();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "gelap");
   await theme.getByRole("button", { name: "Kembali" }).click();
-  await expect(
-    page.getByRole("dialog", { name: "Pengaturan" }).getByText("Gelap"),
-  ).toBeVisible();
+  await expect(settings.getByText("Gelap")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

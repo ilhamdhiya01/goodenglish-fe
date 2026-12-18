@@ -6,13 +6,14 @@ import React from "react";
 
 import SectionLabel from "@/components/ui/section-label";
 
+import ProfileBlock from "../account/ProfileBlock";
 import { NavBadge } from "./NavParts";
 import { byGroup, useNavItems } from "./useNavItems";
 
 // ≥1100px, sidebar open: under the frame's bar, the menus with icon + label
 // in their groups (a label heads Latihan / Rujukan, a line sets off
 // Progres) and the due badge on "Ulang". The logo and level picker live in
-// the bar (DesktopBar).
+// the bar (DesktopBar). The profile block heads the column.
 const Sidebar = React.memo(({ className }: { className?: string }) => {
   const { items } = useNavItems();
   return (
@@ -23,6 +24,9 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
         className,
       )}
     >
+      <div className="mb-2.5">
+        <ProfileBlock variant="side" />
+      </div>
       <nav
         data-guide="menu-utama"
         aria-label="Menu utama"

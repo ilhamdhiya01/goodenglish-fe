@@ -18,9 +18,9 @@ import { ThemeFields, ThemePreview } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 import type { AccountAction } from "./useAccountActions";
 
-// Pengaturan on a phone: the account actions as rows, in groups. Tujuan
-// belajar, Tema and Suara open as their own screen inside it (one dialog,
-// not two stacked).
+// Pengaturan on a phone when there is no "Lainnya" (four menus or fewer):
+// the account actions as rows, in groups. Tujuan belajar, Tema and Suara
+// open as their own screen in its place (one dialog, not two stacked).
 const GROUPS = [
   { label: "Belajar", ids: ["tujuan", "placement"] },
   { label: "Tampilan & suara", ids: ["theme", "voice"] },
@@ -43,6 +43,90 @@ const useVoiceSummary = () => {
   return KOKORO_SPEEDS.find(([v]) => v === speed)?.[1] ?? "";
 };
 
+type SubView = "tujuan" | "theme" | "voice";
+const isSub = (id: string): id is SubView =>
+  id === "tujuan" || id === "theme" || id === "voice";
+
+/** Tujuan belajar, Tema and Suara as their own screen (one at a time). */
+export const useSettingsSub = () => {
+  const [view, setView] = useState<SubView | null>(null);
+  const back = () => setView(null);
+  const sub =
+    view === "tujuan" ? (
+      <PhoneScreen title="Tujuan belajar" onBack={back}>
+        <TujuanFields onDone={back} />
+      </PhoneScreen>
+    ) : view === "theme" ? (
+      <PhoneScreen title="Tema" onBack={back}>
+        <ThemeFields />
+        <ThemePreview />
+      </PhoneScreen>
+    ) : view === "voice" ? (
+      <PhoneScreen title="Kecepatan suara" onBack={back}>
+        <VoiceFields />
+      </PhoneScreen>
+    ) : null;
+  return { sub, open: setView };
+};
+
+/** The account actions as rows, in groups (a group without a label has no
+ * heading). Also inline in the phone "Lainnya" screen. */
+export const SettingsGroups = ({
+  actions,
+  groups,
+  withPlacement,
+  onOpen,
+  onDone,
+}: {
+  actions: AccountAction[];
+  groups: { label: string; ids: string[] }[];
+  withPlacement: boolean;
+  onOpen: (view: SubView) => void;
+  onDone: () => void;
+}) => {
+  const pref = useThemeStore((s) => s.pref);
+  const tujuan = useTujuan();
+  const voice = useVoiceSummary();
+  const googleEmail = useAccessStore((s) => s.session?.googleEmail);
+  const sub: Record<string, string> = {
+    ...SUB,
+    tujuan: tujuanLabel(tujuan),
+    theme: THEME_OPTIONS[pref].label,
+    voice,
+    google: googleEmail ?? "Belum tertaut",
+  };
+  return groups.map(({ label, ids }) => {
+    const rows = ids
+      .map((id) => actions.find((a) => a.id === id))
+      .filter(
+        (a): a is AccountAction =>
+          !!a && (a.id !== "placement" || withPlacement),
+      );
+    if (!rows.length) return null;
+    return (
+      <div key={label || ids[0]} className="flex flex-col">
+        {label && <SectionLabel>{label}</SectionLabel>}
+        {rows.map((a) => (
+          <MenuRow
+            key={a.id}
+            icon={a.icon}
+            title={TITLE[a.id] ?? a.label}
+            sub={sub[a.id]}
+            tone={a.tone}
+            disabled={a.disabled}
+            trailing={a.tone === "bad" ? null : undefined}
+            onClick={() => {
+              if (isSub(a.id)) return onOpen(a.id);
+              onDone();
+              a.onSelect();
+            }}
+          />
+        ))}
+      </div>
+    );
+  });
+};
+
 const SettingsScreen = ({
   actions,
   withPlacement,
@@ -55,77 +139,20 @@ const SettingsScreen = ({
   /** Back (‹): to where it was opened from. */
   onClose: () => void;
   /** An action was picked (Lihat panduan, Pasang aplikasi, …): back to the
-   * page itself, Lainnya included, so what it starts isn't hidden. */
+   * page itself, so what it starts isn't hidden. */
   onDone?: () => void;
 }) => {
-  const [view, setView] = useState<"menu" | "tujuan" | "theme" | "voice">(
-    "menu",
-  );
-  const pref = useThemeStore((s) => s.pref);
-  const tujuan = useTujuan();
-  const voice = useVoiceSummary();
-  const googleEmail = useAccessStore((s) => s.session?.googleEmail);
-
-  if (view === "tujuan")
-    return (
-      <PhoneScreen title="Tujuan belajar" onBack={() => setView("menu")}>
-        <TujuanFields onDone={() => setView("menu")} />
-      </PhoneScreen>
-    );
-  if (view === "theme")
-    return (
-      <PhoneScreen title="Tema" onBack={() => setView("menu")}>
-        <ThemeFields />
-        <ThemePreview />
-      </PhoneScreen>
-    );
-  if (view === "voice")
-    return (
-      <PhoneScreen title="Kecepatan suara" onBack={() => setView("menu")}>
-        <VoiceFields />
-      </PhoneScreen>
-    );
-
-  const sub: Record<string, string> = {
-    ...SUB,
-    tujuan: tujuanLabel(tujuan),
-    theme: THEME_OPTIONS[pref].label,
-    voice,
-    google: googleEmail ?? "Belum tertaut",
-  };
+  const { sub, open } = useSettingsSub();
+  if (sub) return sub;
   return (
     <PhoneScreen title="Pengaturan" onBack={onClose}>
-      {GROUPS.map(({ label, ids }) => {
-        const rows = ids
-          .map((id) => actions.find((a) => a.id === id))
-          .filter(
-            (a): a is AccountAction =>
-              !!a && (a.id !== "placement" || withPlacement),
-          );
-        if (!rows.length) return null;
-        return (
-          <div key={label} className="flex flex-col">
-            <SectionLabel>{label}</SectionLabel>
-            {rows.map((a) => (
-              <MenuRow
-                key={a.id}
-                icon={a.icon}
-                title={TITLE[a.id] ?? a.label}
-                sub={sub[a.id]}
-                tone={a.tone}
-                disabled={a.disabled}
-                trailing={a.tone === "bad" ? null : undefined}
-                onClick={() => {
-                  if (a.id === "tujuan" || a.id === "theme" || a.id === "voice")
-                    return setView(a.id);
-                  onDone();
-                  a.onSelect();
-                }}
-              />
-            ))}
-          </div>
-        );
-      })}
+      <SettingsGroups
+        actions={actions}
+        groups={GROUPS}
+        withPlacement={withPlacement}
+        onOpen={open}
+        onDone={onDone}
+      />
     </PhoneScreen>
   );
 };
