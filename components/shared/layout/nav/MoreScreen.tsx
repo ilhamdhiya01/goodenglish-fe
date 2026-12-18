@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { LuSettings } from "react-icons/lu";
 
 import MenuRow from "@/components/shared/patterns/menu-row";
 import PageHeading from "@/components/ui/page-heading";
@@ -52,6 +53,7 @@ const MoreScreen = ({
     <MenuRow
       key={m.id}
       href={m.path}
+      icon={m.icon}
       title={m.label}
       sub={SUB[m.id]}
       aria-current={m.active ? "page" : undefined}
@@ -79,6 +81,7 @@ const MoreScreen = ({
         {own.map(row)}
         {placement && (
           <MenuRow
+            icon={placement.icon}
             title={placement.label}
             onClick={() => {
               onClose();
@@ -87,6 +90,7 @@ const MoreScreen = ({
           />
         )}
         <MenuRow
+          icon={LuSettings}
           title="Pengaturan"
           sub="Tujuan belajar, tema, suara, ekspor & impor"
           onClick={() => setSettings(true)}

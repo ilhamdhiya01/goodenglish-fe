@@ -1,10 +1,13 @@
 import classNames from "classnames";
 import Link from "next/link";
 import React from "react";
+import type { IconType } from "react-icons";
 import { LuChevronRight } from "react-icons/lu";
 
 interface MenuRowProps {
   title: React.ReactNode;
+  /** Icon before the title (the menu's own icon). */
+  icon?: IconType;
   /** Second line ("Tema, suara, ekspor & impor progres"). */
   sub?: React.ReactNode;
   /** Navigates; otherwise a button, or plain text without onClick (a
@@ -23,6 +26,7 @@ interface MenuRowProps {
 // 56px plus its padding, as the phone mock renders its rows.
 const MenuRow = ({
   title,
+  icon: Icon,
   sub,
   href,
   onClick,
@@ -38,6 +42,16 @@ const MenuRow = ({
   );
   const body = (
     <>
+      {Icon && (
+        <Icon
+          aria-hidden
+          size={20}
+          className={classNames(
+            "shrink-0",
+            tone === "bad" ? "text-bad" : "text-ink-2",
+          )}
+        />
+      )}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-[15px] leading-[22px] font-bold">{title}</span>
         {sub && (

@@ -109,6 +109,7 @@ const SettingsScreen = ({
             {rows.map((a) => (
               <MenuRow
                 key={a.id}
+                icon={a.icon}
                 title={TITLE[a.id] ?? a.label}
                 sub={sub[a.id]}
                 tone={a.tone}
