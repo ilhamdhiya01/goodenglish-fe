@@ -29,24 +29,17 @@ export const openMore = async (page: Page): Promise<Locator> => {
   return page.getByRole("region", { name: "Lainnya" });
 };
 
-/** Phone: the Pengaturan screen, from Lainnya or the top bar's ⋯. */
+/** Phone: where the Pengaturan rows are: inline in Lainnya, or (four menus
+ * or fewer) the Pengaturan screen from the top bar's ⋯. */
 export const openSettings = async (page: Page): Promise<Locator> => {
   const more = page.getByRole("button", { name: "Lainnya" });
-  if (await more.isVisible()) {
-    await (
-      await openMore(page)
-    )
-      .getByRole("button", { name: /^Pengaturan/ })
-      .click();
-  } else {
-    await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
-  }
+  if (await more.isVisible()) return openMore(page);
+  await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
   return page.getByRole("dialog", { name: "Pengaturan" });
 };
 
-/** Account actions live in the ⋯ menu (computer); on a phone in Pengaturan,
- * opened from "Lainnya" (Tes penempatan sits in Lainnya itself) or, with
- * four menus or fewer, from the top bar's ⋯. */
+/** Account actions live in the ⋯ menu (computer); on a phone in "Lainnya"
+ * or, with four menus or fewer, in Pengaturan from the top bar's ⋯. */
 export const clickAccountAction = async (page: Page, name: string) => {
   if (!isPhone(page)) {
     await page.getByRole("button", { name: "Menu akun" }).click();

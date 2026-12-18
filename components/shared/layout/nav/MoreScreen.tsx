@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { LuSettings } from "react-icons/lu";
+import React, { useEffect, useRef } from "react";
 
 import MenuRow from "@/components/shared/patterns/menu-row";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 
-import SettingsScreen from "../account/SettingsScreen";
+import ProfileBlock from "../account/ProfileBlock";
+import { SettingsGroups, useSettingsSub } from "../account/SettingsScreen";
 import type { AccountAction } from "../account/useAccountActions";
-import { byGroup, type NavEntry } from "./useNavItems";
+import type { NavEntry } from "./useNavItems";
 
 const SUB: Partial<Record<NavEntry["id"], string>> = {
   listening: "Dikte, dengar & jawab, bunyi mirip",
@@ -17,9 +17,29 @@ const SUB: Partial<Record<NavEntry["id"], string>> = {
   scenario: "Percakapan & main peran",
 };
 
-// "Lainnya" on a phone: the menus that don't fit the bottom nav, then "Kamu"
-// (Progres, Tes penempatan, Pengaturan). A page between the top bar and the
-// bottom nav, which stay usable; Escape or picking a menu closes it.
+// The Pengaturan rows in Lainnya, in the mock's order; Keluar last, alone.
+const SETTINGS = [
+  {
+    label: "Pengaturan",
+    ids: [
+      "tujuan",
+      "theme",
+      "voice",
+      "google",
+      "install",
+      "export",
+      "import",
+      "guide",
+      "admin",
+    ],
+  },
+  { label: "", ids: ["logout"] },
+];
+
+// "Lainnya" on a phone: the profile block, "Menu lain" (the menus that don't
+// fit the bottom nav, Progres, Tes penempatan), then the Pengaturan rows and
+// Keluar. A page between the top bar and the bottom nav, which stay usable;
+// Escape or picking a menu closes it.
 const MoreScreen = ({
   id,
   more,
@@ -31,10 +51,9 @@ const MoreScreen = ({
   actions: AccountAction[];
   onClose: () => void;
 }) => {
-  const [settings, setSettings] = useState(false);
+  const { sub, open } = useSettingsSub();
   const headRef = useRef<HTMLHeadingElement>(null);
   const placement = actions.find((a) => a.id === "placement");
-  const own = more.filter((m) => m.group === "laporan");
 
   // Focus moves in, and back to the "Lainnya" button when it closes.
   useEffect(() => {
@@ -43,11 +62,11 @@ const MoreScreen = ({
     return () => prev?.focus();
   }, []);
   useEffect(() => {
-    if (settings) return;
+    if (sub) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [settings, onClose]);
+  }, [sub, onClose]);
 
   const row = (m: NavEntry) => (
     <MenuRow
@@ -67,18 +86,20 @@ const MoreScreen = ({
       aria-labelledby={`${id}-title`}
       className="fixed inset-x-0 top-(--shell-top) bottom-(--nav-h) z-20 flex flex-col gap-3 overflow-y-auto overscroll-contain bg-paper px-5 pt-[18px] pb-4 md:hidden"
     >
-      <PageHeading id={`${id}-title`} ref={headRef} tabIndex={-1}>
+      <PageHeading
+        id={`${id}-title`}
+        ref={headRef}
+        tabIndex={-1}
+        className="max-md:text-[20px]!"
+      >
         Lainnya
       </PageHeading>
-      {byGroup(more.filter((m) => m.group !== "laporan")).map((g) => (
-        <div key={g.group} className="flex flex-col">
-          {g.label && <SectionLabel>{g.label}</SectionLabel>}
-          {g.items.map(row)}
-        </div>
-      ))}
+      <div className="py-1">
+        <ProfileBlock variant="phone" />
+      </div>
       <div className="flex flex-col">
-        <SectionLabel>Kamu</SectionLabel>
-        {own.map(row)}
+        <SectionLabel>Menu lain</SectionLabel>
+        {more.map(row)}
         {placement && (
           <MenuRow
             icon={placement.icon}
@@ -89,21 +110,15 @@ const MoreScreen = ({
             }}
           />
         )}
-        <MenuRow
-          icon={LuSettings}
-          title="Pengaturan"
-          sub="Tujuan belajar, tema, suara, ekspor & impor"
-          onClick={() => setSettings(true)}
-        />
       </div>
-      {settings && (
-        <SettingsScreen
-          actions={actions}
-          withPlacement={false}
-          onClose={() => setSettings(false)}
-          onDone={onClose}
-        />
-      )}
+      <SettingsGroups
+        actions={actions}
+        groups={SETTINGS}
+        withPlacement={false}
+        onOpen={open}
+        onDone={onClose}
+      />
+      {sub}
     </section>
   );
 };

@@ -133,6 +133,10 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 - Font: hanya subset latin yang di-preload (latin-ext tetap di CSS untuk simbol IPA); IBM Plex
   Mono tidak di-preload.
 
+- Blok profil (`account/ProfileBlock`, api `ui/flame`) di atas sidebar desktop
+  dan layar Lainnya HP; bukan tombol. Nama = label token, streak = `streakOf`,
+  api menyala hanya bila hari ini selesai. Baris token hanya muncul bila
+  token habis dalam 14 hari ("Token habis …").
 - Satu komponen untuk semua lebar layar; HP hanya beda gaya (`max-md:`),
   tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
