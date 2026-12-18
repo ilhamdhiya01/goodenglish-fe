@@ -37,6 +37,8 @@ export interface SessionData {
   requireExam?: boolean;
   /** Learning-day time zone (IANA). Optional: older backends → Asia/Jakarta. */
   timeZone?: string;
+  /** Google account linked for "Masuk dengan Google". Optional: older backends. */
+  googleEmail?: string | null;
 }
 
 export interface RedeemPayload {

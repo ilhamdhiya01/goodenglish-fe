@@ -314,6 +314,8 @@ export interface MockOptions {
    * gets 409 progress_conflict. Off: a fixed snapshot without versions.
    */
   versionedProgress?: boolean;
+  /** GET /auth/providers says "Masuk dengan Google" is on. */
+  google?: boolean;
   /** Answer /auth/me with this status instead (e.g. 503 = server down). */
   sessionStatus?: number;
   /** Activity reports already on the server (Rencana). */
@@ -456,6 +458,8 @@ export const installMockApi = async (
         ? json(route, session)
         : json(route, { errors: [{ message: "session_invalid" }] }, 401);
     }
+    if (path === "/auth/providers")
+      return json(route, { google: opts.google ?? false });
     if (path === "/auth/redeem" && method === "POST") {
       const { token } = req.postDataJSON() as { token: string };
       // One token per backend refusal, to check every error message.

@@ -1,7 +1,12 @@
 import axiosInstance from "@/lib/axios";
 import type { ApiResponse } from "@/lib/types/api.types";
 import type { RedeemPayload, SessionData } from "@/lib/types/session.types";
-import { API_AUTH_LOGOUT, API_AUTH_ME, API_AUTH_REDEEM } from "@/routes";
+import {
+  API_AUTH_LOGOUT,
+  API_AUTH_ME,
+  API_AUTH_PROVIDERS,
+  API_AUTH_REDEEM,
+} from "@/routes";
 
 export const redeemToken = async (
   payload: RedeemPayload,
@@ -12,6 +17,13 @@ export const redeemToken = async (
 
 export const getSession = async (): Promise<ApiResponse<SessionData>> => {
   const res = await axiosInstance.get(API_AUTH_ME);
+  return res.data;
+};
+
+export const getProviders = async (): Promise<
+  ApiResponse<{ google: boolean }>
+> => {
+  const res = await axiosInstance.get(API_AUTH_PROVIDERS);
   return res.data;
 };
 

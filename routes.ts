@@ -34,6 +34,9 @@ export const API_AUTH = `${API_BASE_URL}/auth`;
 export const API_AUTH_REDEEM = `${API_AUTH}/redeem`;
 export const API_AUTH_LOGOUT = `${API_AUTH}/logout`;
 export const API_AUTH_ME = `${API_AUTH}/me`;
+export const API_AUTH_PROVIDERS = `${API_AUTH}/providers`;
+// Full-page navigations (not XHR): the backend redirects to Google and back.
+export const API_AUTH_GOOGLE_START = `${API_AUTH}/google/start`;
 
 // Learning progress (one document per former localStorage key)
 export const API_PROGRESS = `${API_BASE_URL}/me/progress`;

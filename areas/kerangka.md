@@ -66,6 +66,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `stores/useLevelStore.ts`
 - `stores/useProgressStore.ts`
 - `const/access.constant.ts`
+- `lib/helpers/in-app-browser.helper.ts`
 - `const/levels.constant.ts`
 - `const/nav.constant.ts`
 - `const/guide.constant.ts`
