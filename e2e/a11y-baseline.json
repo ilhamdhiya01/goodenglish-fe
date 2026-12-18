@@ -23,11 +23,18 @@
   "desktop/grammar-tense": {
     "region": 2
   },
+  "desktop/pembuka-level": {
+    "color-contrast": 2
+  },
+  "desktop/pembuka-tujuan": {
+    "color-contrast": 2
+  },
   "desktop/pencarian": {
     "region": 3
   },
   "desktop/plan": {
-    "region": 2
+    "region": 2,
+    "color-contrast": 2
   },
   "desktop/pronunciation": {
     "region": 2
@@ -71,8 +78,16 @@
   "mobile/grammar-been": {},
   "mobile/grammar-latihan": {},
   "mobile/grammar-tense": {},
+  "mobile/pembuka-level": {
+    "color-contrast": 2
+  },
+  "mobile/pembuka-tujuan": {
+    "color-contrast": 2
+  },
   "mobile/pencarian": {},
-  "mobile/plan": {},
+  "mobile/plan": {
+    "color-contrast": 2
+  },
   "mobile/pronunciation": {},
   "mobile/review": {},
   "mobile/review-jawaban": {},
