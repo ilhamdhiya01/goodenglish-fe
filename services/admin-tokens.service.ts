@@ -12,6 +12,7 @@ import {
   API_ADMIN_LEARNERS,
   API_ADMIN_TOKEN,
   API_ADMIN_TOKEN_ACTIVATE,
+  API_ADMIN_TOKEN_GOOGLE,
   API_ADMIN_TOKEN_PROGRESS,
   API_ADMIN_TOKEN_REGENERATE,
   API_ADMIN_TOKEN_REVOKE,
@@ -71,6 +72,13 @@ export const resetTokenSessions = async (
   id: string,
 ): Promise<ApiResponse<AccessTokenItem>> => {
   const res = await axiosInstance.delete(API_ADMIN_TOKEN_SESSIONS(id));
+  return res.data;
+};
+
+export const unlinkTokenGoogle = async (
+  id: string,
+): Promise<ApiResponse<AccessTokenItem>> => {
+  const res = await axiosInstance.delete(API_ADMIN_TOKEN_GOOGLE(id));
   return res.data;
 };
 

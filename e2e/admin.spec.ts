@@ -72,6 +72,7 @@ const ASKS = new Set([
   "Nonaktifkan",
   "Reset perangkat",
   "Buat ulang token",
+  "Lepas tautan Google",
   "Hapus",
 ]);
 
@@ -80,8 +81,15 @@ const ACTIONS: [string, string, string][] = [
   ["Sari", "Aktifkan", "POST /admin/tokens/t1/activate"],
   ["Budi", "Reset perangkat", "DELETE /admin/tokens/t0/sessions"],
   ["Budi", "Buat ulang token", "POST /admin/tokens/t0/regenerate"],
+  ["Sari", "Lepas tautan Google", "DELETE /admin/tokens/t1/google"],
   ["Kelas Sabtu", "Hapus", "DELETE /admin/tokens/t2"],
 ];
+
+test("email Google tampil di baris token yang tertaut", async ({ page }) => {
+  await openTokens(page);
+  await expect(page.getByText("Google: sari@gmail.com")).toBeVisible();
+  await expect(page.getByText(/^Google: /)).toHaveCount(1);
+});
 
 for (const [owner, item, call] of ACTIONS) {
   test(`aksi baris: ${item}`, async ({ page, api }) => {

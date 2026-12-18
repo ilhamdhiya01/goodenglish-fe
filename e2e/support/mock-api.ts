@@ -289,6 +289,7 @@ const ADMIN_TOKENS = (["active", "revoked", "expired"] as const).map(
     revokedAt: status === "revoked" ? new Date(now()).toISOString() : null,
     lastUsedAt: new Date(now()).toISOString(),
     createdAt: new Date(now()).toISOString(),
+    googleEmail: i === 1 ? "sari@gmail.com" : null,
   }),
 );
 
@@ -314,6 +315,8 @@ export interface MockOptions {
    * gets 409 progress_conflict. Off: a fixed snapshot without versions.
    */
   versionedProgress?: boolean;
+  /** GET /auth/providers says "Masuk dengan Google" is on. */
+  google?: boolean;
   /** Answer /auth/me with this status instead (e.g. 503 = server down). */
   sessionStatus?: number;
   /** Activity reports already on the server (Rencana). */
@@ -337,6 +340,8 @@ export interface MockApi {
   server: Record<string, { data: unknown; version: number }>;
   /** Every POST /ai/chat body. */
   chats: unknown[];
+  /** Google unlinks sent by the account menu. */
+  google: string[];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
   /** Every "Main peran" call, "METHOD /roleplay/…" with its body. */
@@ -389,6 +394,7 @@ export const installMockApi = async (
     server: {},
     chats: [],
     admin: [],
+    google: [],
     roleplay: [],
     listening: [],
     reading: [],
@@ -456,6 +462,8 @@ export const installMockApi = async (
         ? json(route, session)
         : json(route, { errors: [{ message: "session_invalid" }] }, 401);
     }
+    if (path === "/auth/providers")
+      return json(route, { google: opts.google ?? false });
     if (path === "/auth/redeem" && method === "POST") {
       const { token } = req.postDataJSON() as { token: string };
       // One token per backend refusal, to check every error message.
@@ -477,6 +485,10 @@ export const installMockApi = async (
       return json(route, fullSession);
     }
     if (path === "/auth/logout") return json(route, null);
+    if (path === "/auth/google" && method === "DELETE") {
+      api.google.push("unlink");
+      return json(route, null);
+    }
 
     // Rencana: activity log, week map, sentence check.
     if (path === "/me/laporan") {

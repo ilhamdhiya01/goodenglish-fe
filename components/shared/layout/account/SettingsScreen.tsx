@@ -9,6 +9,7 @@ import SectionLabel from "@/components/ui/section-label";
 import { tujuanLabel } from "@/const/tujuan.constant";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
 import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
+import { useAccessStore } from "@/stores/useAccessStore";
 import { useTujuan } from "@/stores/usePlanStore";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useTtsStore } from "@/stores/useTtsStore";
@@ -24,7 +25,7 @@ const GROUPS = [
   { label: "Belajar", ids: ["tujuan", "placement"] },
   { label: "Tampilan & suara", ids: ["theme", "voice"] },
   { label: "Aplikasi & data", ids: ["install", "export", "import"] },
-  { label: "Bantuan & akun", ids: ["guide", "admin", "logout"] },
+  { label: "Bantuan & akun", ids: ["guide", "google", "admin", "logout"] },
 ];
 const TITLE: Record<string, string> = {
   voice: "Kecepatan suara",
@@ -63,6 +64,7 @@ const SettingsScreen = ({
   const pref = useThemeStore((s) => s.pref);
   const tujuan = useTujuan();
   const voice = useVoiceSummary();
+  const googleEmail = useAccessStore((s) => s.session?.googleEmail);
 
   if (view === "tujuan")
     return (
@@ -89,6 +91,7 @@ const SettingsScreen = ({
     tujuan: tujuanLabel(tujuan),
     theme: THEME_OPTIONS[pref].label,
     voice,
+    google: googleEmail ?? "Belum tertaut",
   };
   return (
     <PhoneScreen title="Pengaturan" onBack={onClose}>

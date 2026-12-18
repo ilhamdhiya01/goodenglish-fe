@@ -6,7 +6,7 @@ import {
   openSettings,
 } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { limitedSession } from "./support/mock-api";
+import { fullSession, limitedSession } from "./support/mock-api";
 
 // The page frame: every element of the old header / tabs / level cards /
 // "Hari ini" bar is still reachable in at most two taps.
@@ -301,4 +301,65 @@ test("kecepatan halaman dikirim saat halaman disembunyikan", async ({
   expect(body.metrics.map((m: { name: string }) => m.name)).toEqual(
     expect.arrayContaining(["TTFB", "FCP"]),
   );
+});
+
+// "Akun Google": only when the backend has Google sign-in on.
+test.describe("Akun Google", () => {
+  test.use({ mock: { google: true } });
+
+  test("belum tertaut: tombol tautkan menuju Google", async ({ page }) => {
+    await openApp(page, "/plan");
+    await clickAccountAction(page, "Akun Google");
+    const dialog = page.getByRole("dialog", { name: "Akun Google" });
+    await page.route("**/auth/google/link", (r) => r.fulfill({ body: "g" }));
+    await dialog.getByRole("button", { name: "Tautkan akun Google" }).click();
+    await expect(page).toHaveURL(/\/auth\/google\/link$/);
+  });
+
+  test("kembali dari Google: toast lalu URL bersih", async ({ page }) => {
+    await openApp(page, "/plan?google=linked");
+    await expect(page.getByText("Akun Google tertaut")).toBeVisible();
+    await expect(page).toHaveURL(/\/plan$/);
+  });
+});
+
+test.describe("Akun Google tertaut", () => {
+  test.use({
+    mock: {
+      google: true,
+      session: { ...fullSession, googleEmail: "budi@gmail.com" },
+    },
+  });
+
+  test("lepas tautan setelah konfirmasi", async ({ page, api }) => {
+    await openApp(page, "/plan");
+    await clickAccountAction(page, "Akun Google");
+    const dialog = page.getByRole("dialog", { name: "Akun Google" });
+    await expect(dialog.getByText("budi@gmail.com")).toBeVisible();
+    await dialog.getByRole("button", { name: "Lepas tautan" }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Lepas tautan" })
+      .click();
+    await expect(page.getByText("Tautan Google dilepas")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Tautkan akun Google" }),
+    ).toBeVisible();
+    expect(api.google).toEqual(["unlink"]);
+  });
+});
+
+test("Akun Google tersembunyi bila fitur mati", async ({ page }) => {
+  await openApp(page, "/plan");
+  if (page.viewportSize()!.width < 700) {
+    const settings = await openSettings(page);
+    await expect(
+      settings.getByRole("button", { name: /^Akun Google/ }),
+    ).toHaveCount(0);
+  } else {
+    await page.getByRole("button", { name: "Menu akun" }).click();
+    await expect(
+      page.getByRole("menuitem", { name: "Akun Google" }),
+    ).toHaveCount(0);
+  }
 });

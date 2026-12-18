@@ -34,6 +34,12 @@ export const API_AUTH = `${API_BASE_URL}/auth`;
 export const API_AUTH_REDEEM = `${API_AUTH}/redeem`;
 export const API_AUTH_LOGOUT = `${API_AUTH}/logout`;
 export const API_AUTH_ME = `${API_AUTH}/me`;
+export const API_AUTH_PROVIDERS = `${API_AUTH}/providers`;
+// Full-page navigations (not XHR): the backend redirects to Google and back.
+export const API_AUTH_GOOGLE_START = `${API_AUTH}/google/start`;
+export const API_AUTH_GOOGLE_LINK = `${API_AUTH}/google/link`;
+// DELETE: unlink the signed-in token's Google account.
+export const API_AUTH_GOOGLE = `${API_AUTH}/google`;
 
 // Learning progress (one document per former localStorage key)
 export const API_PROGRESS = `${API_BASE_URL}/me/progress`;
@@ -115,6 +121,8 @@ export const API_ADMIN_TOKEN_REGENERATE = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/regenerate`;
 export const API_ADMIN_TOKEN_SESSIONS = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/sessions`;
+export const API_ADMIN_TOKEN_GOOGLE = (id: string) =>
+  `${API_ADMIN_TOKEN(id)}/google`;
 export const API_ADMIN_TOKEN_SUMMARY = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/summary`;
 

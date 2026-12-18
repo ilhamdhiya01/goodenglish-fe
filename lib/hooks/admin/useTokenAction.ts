@@ -9,16 +9,19 @@ import {
   deleteToken,
   resetTokenSessions,
   revokeToken,
+  unlinkTokenGoogle,
 } from "@/services/admin-tokens.service";
 
 import { adminTokenKeys } from "./queryKeys";
 
-export type TokenAction = "revoke" | "activate" | "reset" | "delete";
+export type TokenAction =
+  "revoke" | "activate" | "reset" | "unlinkGoogle" | "delete";
 
 const RUN: Record<TokenAction, (id: string) => Promise<unknown>> = {
   revoke: revokeToken,
   activate: activateToken,
   reset: resetTokenSessions,
+  unlinkGoogle: unlinkTokenGoogle,
   delete: deleteToken,
 };
 
@@ -26,6 +29,7 @@ const DONE: Record<TokenAction, string> = {
   revoke: "Token dinonaktifkan",
   activate: "Token diaktifkan lagi",
   reset: "Semua perangkat dikeluarkan",
+  unlinkGoogle: "Tautan Google dilepas",
   delete: "Token dihapus",
 };
 

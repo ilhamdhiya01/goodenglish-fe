@@ -44,6 +44,7 @@ import {
   simpanAntreLaporan,
   startLaporan,
 } from "@/lib/rencana/laporan-sync";
+import { toast } from "@/lib/toast";
 import type { ProgressKey, ProgressMap } from "@/lib/types/progress-sync.types";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
@@ -256,6 +257,21 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       window.removeEventListener("pagehide", onExit);
       document.removeEventListener("visibilitychange", onVisibility);
     };
+  }, [ready]);
+
+  // Back from linking a Google account: /plan?google=<result>.
+  useEffect(() => {
+    if (!ready) return;
+    const url = new URL(window.location.href);
+    const result = url.searchParams.get("google");
+    if (!result) return;
+    if (result === "linked") toast.success("Akun Google tertaut");
+    else if (result === "google_taken")
+      toast.error("Akun Google ini sudah tertaut ke token lain");
+    else if (result !== "google_cancelled")
+      toast.error("Gagal menautkan akun Google. Coba lagi.");
+    url.searchParams.delete("google");
+    window.history.replaceState(null, "", url);
   }, [ready]);
 
   const decideImport = useCallback(

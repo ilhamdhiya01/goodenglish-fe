@@ -54,3 +54,59 @@ test("token benar masuk, kembali ke halaman asal", async ({ page }) => {
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/review$/);
 });
+
+// "Masuk dengan Google": the button only when the backend has it on; the
+// backend sends the learner back with ?google=<result>.
+test("tombol Google tersembunyi bila fitur mati", async ({ page }) => {
+  await page.goto("/access");
+  await expect(
+    page.getByRole("textbox", { name: "Token akses" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Masuk dengan Google" }),
+  ).toHaveCount(0);
+});
+
+test.describe("Google aktif", () => {
+  test.use({ mock: { session: null, google: true } });
+
+  test("tombol menuju Google membawa halaman asal", async ({ page }) => {
+    await page.goto("/access?callbackUrl=%2Freview");
+    await page.route("**/auth/google/start**", (r) =>
+      r.fulfill({ body: "google" }),
+    );
+    await page.getByRole("button", { name: "Masuk dengan Google" }).click();
+    await expect(page).toHaveURL(/\/auth\/google\/start\?cb=%2Freview$/);
+  });
+
+  for (const [code, msg] of [
+    ["google_not_linked", /tautkan akun Google di menu akun/],
+    ["google_failed", /atau masuk dengan token/],
+    ["device_limit", /jumlah perangkat maksimal/],
+  ] as const) {
+    test(`kembali dari Google: ${code}`, async ({ page }) => {
+      await page.goto(`/access?google=${code}`);
+      const pop = page.getByRole("alertdialog");
+      await expect(pop.getByText(msg)).toBeVisible();
+      await pop.getByRole("button", { name: "Mengerti" }).click();
+      await expect(page).not.toHaveURL(/google=/);
+    });
+  }
+
+  test("dibatalkan: tanpa pop-up", async ({ page }) => {
+    await page.goto("/access?google=google_cancelled");
+    await expect(
+      page.getByRole("button", { name: "Masuk dengan Google" }),
+    ).toBeVisible();
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  });
+});
+
+test.describe("sudah masuk lewat Google", () => {
+  test.use({ mock: {} });
+
+  test("google=ok masuk ke halaman asal", async ({ page }) => {
+    await page.goto("/access?google=ok&callbackUrl=%2Freview");
+    await expect(page).toHaveURL(/\/review$/);
+  });
+});

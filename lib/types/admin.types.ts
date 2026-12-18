@@ -26,6 +26,8 @@ export interface AccessTokenItem {
   revokedAt: string | null;
   lastUsedAt: string | null;
   createdAt: string;
+  /** Google account linked for "Masuk dengan Google". Optional: older backends. */
+  googleEmail?: string | null;
 }
 
 export interface CreatedToken {
