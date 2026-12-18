@@ -95,6 +95,13 @@ const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
       "Semua perangkat yang memakai token ini akan keluar. Progresnya tetap aman.",
     confirmLabel: "Reset perangkat",
   },
+  unlinkGoogle: {
+    title: "Lepas tautan Google?",
+    message:
+      "Pemilik tidak bisa lagi masuk dengan akun Google ini. Token dan progresnya tetap.",
+    confirmLabel: "Lepas tautan",
+    tone: "danger",
+  },
   delete: {
     title: "Hapus token ini?",
     message:
@@ -312,6 +319,11 @@ const TokenManager = React.memo(() => {
                         <span className="font-mono text-xs text-ink-2">
                           {t.tokenPrefix}…
                         </span>
+                        {t.googleEmail && (
+                          <span className="text-xs break-all text-ink-2">
+                            Google: {t.googleEmail}
+                          </span>
+                        )}
                       </div>
                     </td>
                     <td className={classNames(TD, "lg:max-w-[300px]")}>
@@ -383,6 +395,15 @@ const TokenManager = React.memo(() => {
                                 label: "Buat ulang token",
                                 onSelect: () => void regenerate(t),
                               },
+                              ...(t.googleEmail
+                                ? [
+                                    {
+                                      label: "Lepas tautan Google",
+                                      tone: "red" as const,
+                                      onSelect: () => run(t.id, "unlinkGoogle"),
+                                    },
+                                  ]
+                                : []),
                               t.status === "revoked"
                                 ? {
                                     label: "Aktifkan",

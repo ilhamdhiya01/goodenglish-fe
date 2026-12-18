@@ -289,6 +289,7 @@ const ADMIN_TOKENS = (["active", "revoked", "expired"] as const).map(
     revokedAt: status === "revoked" ? new Date(now()).toISOString() : null,
     lastUsedAt: new Date(now()).toISOString(),
     createdAt: new Date(now()).toISOString(),
+    googleEmail: i === 1 ? "sari@gmail.com" : null,
   }),
 );
 

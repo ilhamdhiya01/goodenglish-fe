@@ -31,6 +31,7 @@ export const GoogleDialog = ({ onClose }: { onClose: () => void }) => {
       title: "Lepas tautan Google?",
       message: `${email} tidak bisa lagi dipakai untuk masuk. Token tetap bisa dipakai.`,
       confirmLabel: "Lepas tautan",
+      tone: "danger",
     });
     if (!ok || !session) return;
     setBusy(true);
@@ -65,7 +66,7 @@ export const GoogleDialog = ({ onClose }: { onClose: () => void }) => {
               Tertaut ke <strong className="text-ink">{email}</strong>. Di
               perangkat baru, cukup pilih &ldquo;Masuk dengan Google&rdquo;.
             </p>
-            <Button disabled={busy} onClick={unlink}>
+            <Button variant="danger" disabled={busy} onClick={unlink}>
               Lepas tautan
             </Button>
           </>

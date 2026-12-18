@@ -121,6 +121,8 @@ export const API_ADMIN_TOKEN_REGENERATE = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/regenerate`;
 export const API_ADMIN_TOKEN_SESSIONS = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/sessions`;
+export const API_ADMIN_TOKEN_GOOGLE = (id: string) =>
+  `${API_ADMIN_TOKEN(id)}/google`;
 export const API_ADMIN_TOKEN_SUMMARY = (id: string) =>
   `${API_ADMIN_TOKEN(id)}/summary`;
 
