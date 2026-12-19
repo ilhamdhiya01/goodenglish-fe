@@ -10,7 +10,7 @@ const cards: [string, Tense][] = [
   ...Object.keys(VOCAB).map(
     (w) => ["pre " + w, VOCAB[w].tense] as [string, Tense],
   ),
-  ...["beginner", "inter", "upper"].flatMap((l) =>
+  ...["beginner", "inter", "upper", "adv"].flatMap((l) =>
     Object.keys(VOCAB_L[l].weeks).map(
       (w) => [l + " " + w, VOCAB_L[l].weeks[w].tense] as [string, Tense],
     ),
@@ -18,8 +18,8 @@ const cards: [string, Tense][] = [
 ];
 
 describe("fokus tense", () => {
-  it("covers all 36 weeks", () => {
-    expect(cards).toHaveLength(36);
+  it("covers all 44 weeks", () => {
+    expect(cards).toHaveLength(44);
   });
 
   it.each(cards)("%s: formula, one example per row, short notes", (_, t) => {

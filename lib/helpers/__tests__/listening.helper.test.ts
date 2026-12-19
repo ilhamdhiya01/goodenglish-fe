@@ -31,7 +31,7 @@ describe("cleanSentence", () => {
 // sentence that had a meaning still finds one.
 describe("dictationMeaning", () => {
   it("finds a meaning for every pool sentence that has one", () => {
-    for (const level of ["beginner", "pre", "inter", "upper"]) {
+    for (const level of ["beginner", "pre", "inter", "upper", "adv"]) {
       const data = levelData(level, []);
       for (const s of dictationPool(data, SC, level, 99))
         if (s.meaning)
@@ -42,7 +42,7 @@ describe("dictationMeaning", () => {
 
 describe("dictation pool and stages", () => {
   it("has plenty of sentences on every level", () => {
-    for (const level of ["beginner", "pre", "inter", "upper"]) {
+    for (const level of ["beginner", "pre", "inter", "upper", "adv"]) {
       const data = levelData(level, []);
       expect(dictationPool(data, SC, level, 99).length).toBeGreaterThan(100);
     }

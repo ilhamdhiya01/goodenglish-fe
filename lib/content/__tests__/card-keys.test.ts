@@ -7,7 +7,7 @@ import { itemKey } from "@/lib/helpers/storage.helper";
 describe("card keys", () => {
   // Progress (memorised, review schedule, Kalimatku) is stored per key: two
   // cards with one key would share it.
-  it.each(["beginner", "pre", "inter", "upper"])(
+  it.each(["beginner", "pre", "inter", "upper", "adv"])(
     "%s: no two cards share a progress key",
     (lv) => {
       const seen = new Map<string, string>();
@@ -22,7 +22,7 @@ describe("card keys", () => {
   );
 
   it("every answer alternative belongs to a card", () => {
-    const cards = ["beginner", "pre", "inter", "upper"].flatMap((lv) =>
+    const cards = ["beginner", "pre", "inter", "upper", "adv"].flatMap((lv) =>
       flatten(levelData(lv, []).V).map((x) => x.it),
     );
     const lost = Object.keys(ALTERNATIVES).filter((k) => {
