@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { openApp, startPractice } from "./support/app";
 import { expect, test } from "./support/fixtures";
+import { fullSession } from "./support/mock-api";
 
 // Panduan grammar after the redesign: section navigation, the bank of
 // question sets, the Was/Have/Been timeline, and a full 20-question set in
@@ -159,3 +160,19 @@ for (const [stage, pill] of [
       .toBe(20);
   });
 }
+
+test.describe("kata sambung level C1", () => {
+  test.use({
+    mock: {
+      session: { ...fullSession, levels: [...fullSession.levels, "adv"] },
+      progress: { level: "adv", weeks: { adv: "1" } },
+    },
+  });
+  test("menampilkan kelompok kata sambung C1", async ({ page }) => {
+    await openApp(page, "/grammar/conj");
+    await expect(
+      page.getByText("Argumen & perbandingan").first(),
+    ).toBeVisible();
+    await expect(page.getByText("conversely").first()).toBeVisible();
+  });
+});

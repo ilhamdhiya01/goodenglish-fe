@@ -226,6 +226,40 @@ export const CONJ_L: Record<string, ConjGroupDef[]> = {
       ["the moment", "by then", "until then", "in the meantime"],
     ],
   ],
+  adv: [
+    [
+      "Argumen & perbandingan",
+      "Menimbang dua sisi",
+      [
+        "conversely",
+        "by contrast",
+        "even so",
+        "on the grounds that",
+        "in turn",
+      ],
+    ],
+    [
+      "Syarat & imbalan",
+      "Kesepakatan yang tegas",
+      ["on condition that", "so long as", "in return for", "in lieu of"],
+    ],
+    [
+      "Formal & resmi",
+      "Surat, laporan, kebijakan",
+      ["hereby", "henceforth", "with the exception of", "to that end"],
+    ],
+    [
+      "Dasar & sumber",
+      "Berkat, berdasarkan, konon",
+      ["by virtue of", "on the strength of", "purportedly", "ostensibly"],
+    ],
+    [
+      "Kiasan",
+      "Menandai ungkapan tidak harfiah",
+      ["so to speak", "figuratively speaking", "as the saying goes"],
+    ],
+    ["Narasi", "Waktu dalam cerita", ["all the while", "only then"]],
+  ],
 };
 export const CORE_L: Record<string, Record<string, 1>> = {
   beginner: {
@@ -255,6 +289,14 @@ export const CORE_L: Record<string, Record<string, 1>> = {
     "it's … that": 1,
     though: 1,
     "the moment": 1,
+  },
+  adv: {
+    conversely: 1,
+    "on condition that": 1,
+    henceforth: 1,
+    "by virtue of": 1,
+    "so to speak": 1,
+    "only then": 1,
   },
 };
 
