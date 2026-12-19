@@ -5308,5 +5308,767 @@
   "orders": [
    "When he arrived in Surabaya, my dad was exhausted because he had been driving since six o'clock."
   ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Dina sudah menunggu selama empat puluh menit ketika dokter akhirnya memanggil namanya.",
+  "prompt": "Dina ___ (wait) for forty minutes when the doctor finally called her name.",
+  "hint": "menunggu lama sebelum dipanggil",
+  "ans": "Dina had been waiting for forty minutes when the doctor finally called her name.",
+  "why": "For forty minutes + when (masa lalu) menunjukkan kegiatan yang sudah berlangsung lama sebelum momen lain di masa lalu → had been + -ing.",
+  "wrong": [
+   [
+    "Dina has been waiting for forty minutes when the doctor finally called her name.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Dina had been wait for forty minutes when the doctor finally called her name.",
+    "Setelah been harus bentuk -ing (waiting), bukan bentuk dasar."
+   ],
+   [
+    "Dina had waiting for forty minutes when the doctor finally called her name.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "When the doctor finally called her name, Dina had been waiting for forty minutes."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Baju Budi basah karena dia habis main bola di tengah hujan.",
+  "prompt": "Budi's shirt was wet because he ___ (play) football in the rain.",
+  "hint": "bekas terlihat: baju basah",
+  "ans": "Budi's shirt was wet because he had been playing football in the rain.",
+  "why": "Baju basah (masa lalu) adalah bekas kegiatan yang berlangsung sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "Budi's shirt was wet because he has been playing football in the rain.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Budi's shirt was wet because he had been play football in the rain.",
+    "Setelah been harus bentuk -ing (playing), bukan bentuk dasar."
+   ],
+   [
+    "Budi's shirt was wet because he had playing football in the rain.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Waktu rapatnya selesai, kami sudah ngobrol hampir empat jam.",
+  "prompt": "By the time the meeting ended, we ___ (talk) for almost four hours.",
+  "hint": "durasi sampai rapat selesai",
+  "ans": "By the time the meeting ended, we had been talking for almost four hours.",
+  "why": "By the time + for almost four hours menunjukkan kegiatan panjang sampai suatu momen di masa lalu → had been + -ing.",
+  "wrong": [
+   [
+    "By the time the meeting ended, we have been talking for almost four hours.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "By the time the meeting ended, we had been talk for almost four hours.",
+    "Setelah been harus bentuk -ing (talking), bukan bentuk dasar."
+   ],
+   [
+    "By the time the meeting ended, we were talking for almost four hours.",
+    "For almost four hours sampai momen lain di masa lalu butuh had been + -ing, bukan past continuous."
+   ]
+  ],
+  "alt": [
+   "By the time the meeting ended, we had talked for almost four hours."
+  ],
+  "orders": [
+   "We had been talking for almost four hours by the time the meeting ended."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Rina sudah bekerja di bank sejak 2010 waktu dia memutuskan membuka kafe sendiri.",
+  "prompt": "Rina ___ (work) at the bank since 2010 when she decided to open her own café.",
+  "hint": "sejak 2010 sampai momen lampau",
+  "ans": "Rina had been working at the bank since 2010 when she decided to open her own café.",
+  "why": "Since 2010 + when she decided (masa lalu) → kegiatan berlangsung sampai momen lampau itu, jadi had been + -ing.",
+  "wrong": [
+   [
+    "Rina has been working at the bank since 2010 when she decided to open her own café.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Rina was working at the bank since 2010 when she decided to open her own café.",
+    "Past continuous tidak dipakai dengan since untuk kegiatan yang berlangsung sampai momen lampau."
+   ],
+   [
+    "Rina had been work at the bank since 2010 when she decided to open her own café.",
+    "Setelah been harus bentuk -ing (working), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "Rina had worked at the bank since 2010 when she decided to open her own café."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Bayinya akhirnya tidur. Dia sudah menangis sepanjang sore.",
+  "prompt": "The baby finally fell asleep. She ___ (cry) all evening.",
+  "hint": "menangis sebelum tertidur",
+  "ans": "The baby finally fell asleep. She had been crying all evening.",
+  "why": "All evening sebelum bayi tertidur (masa lalu) → kegiatan panjang sebelum momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "The baby finally fell asleep. She has been crying all evening.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The baby finally fell asleep. She had cry all evening.",
+    "Setelah had harus ada been + -ing (had been crying)."
+   ],
+   [
+    "The baby finally fell asleep. She had been cried all evening.",
+    "Setelah been harus bentuk -ing (crying), bukan V3."
+   ]
+  ],
+  "alt": [
+   "The baby finally fell asleep. She had cried all evening."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Mata Andi capek karena dia menatap laptop seharian.",
+  "prompt": "Andi's eyes were tired because he ___ (stare) at his laptop all day.",
+  "hint": "bekas terlihat: mata capek",
+  "ans": "Andi's eyes were tired because he had been staring at his laptop all day.",
+  "why": "Mata capek (masa lalu) akibat kegiatan all day sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "Andi's eyes were tired because he has been staring at his laptop all day.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Andi's eyes were tired because he had been stare at his laptop all day.",
+    "Setelah been harus bentuk -ing (staring), bukan bentuk dasar."
+   ],
+   [
+    "Andi's eyes were tired because he had staring at his laptop all day.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Sudah berapa lama kamu tinggal di Bandung sebelum pindah ke Jakarta?",
+  "prompt": "How long ___ (you / live) in Bandung before you moved to Jakarta?",
+  "hint": "pertanyaan durasi masa lalu",
+  "ans": "How long had you been living in Bandung before you moved to Jakarta?",
+  "why": "How long + before you moved (masa lalu) menanyakan durasi sampai momen lampau → had you been + -ing.",
+  "wrong": [
+   [
+    "How long have you been living in Bandung before you moved to Jakarta?",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "How long did you been living in Bandung before you moved to Jakarta?",
+    "Did tidak dipakai bersama been; yang benar had you been living."
+   ],
+   [
+    "How long had you living in Bandung before you moved to Jakarta?",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "How long had you lived in Bandung before you moved to Jakarta?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Jalannya ditutup karena para pekerja sudah memperbaiki jembatan sejak Senin.",
+  "prompt": "The road was closed because the workers ___ (repair) the bridge since Monday.",
+  "hint": "sejak Senin sampai momen lampau",
+  "ans": "The road was closed because the workers had been repairing the bridge since Monday.",
+  "why": "Since Monday dengan cerita masa lalu (was closed) → kegiatan berlangsung sampai momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "The road was closed because the workers have been repairing the bridge since Monday.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The road was closed because the workers were repairing the bridge since Monday.",
+    "Past continuous tidak dipakai dengan since untuk kegiatan yang berlangsung sampai momen lampau."
+   ],
+   [
+    "The road was closed because the workers had been repair the bridge since Monday.",
+    "Setelah been harus bentuk -ing (repairing), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Waktu Pak Joko pensiun, dia sudah mengajar di sekolah yang sama selama tiga puluh lima tahun.",
+  "prompt": "When Pak Joko retired, he ___ (teach) at the same school for thirty-five years.",
+  "hint": "durasi sampai pensiun",
+  "ans": "When Pak Joko retired, he had been teaching at the same school for thirty-five years.",
+  "why": "When he retired + for thirty-five years → kegiatan panjang sampai momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "When Pak Joko retired, he has been teaching at the same school for thirty-five years.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "When Pak Joko retired, he was teaching at the same school for thirty-five years.",
+    "Durasi for thirty-five years sampai momen lampau butuh had been + -ing, bukan past continuous."
+   ],
+   [
+    "When Pak Joko retired, he had been teach at the same school for thirty-five years.",
+    "Setelah been harus bentuk -ing (teaching), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "When Pak Joko retired, he had taught at the same school for thirty-five years."
+  ],
+  "orders": [
+   "Pak Joko had been teaching at the same school for thirty-five years when he retired."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Dapurnya wangi karena Ibu sudah masak rendang sepanjang sore.",
+  "prompt": "The kitchen smelled great because Ibu ___ (cook) rendang all afternoon.",
+  "hint": "bekas terlihat: dapur wangi",
+  "ans": "The kitchen smelled great because Ibu had been cooking rendang all afternoon.",
+  "why": "Dapur wangi (masa lalu) akibat kegiatan all afternoon sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "The kitchen smelled great because Ibu has been cooking rendang all afternoon.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The kitchen smelled great because Ibu had been cook rendang all afternoon.",
+    "Setelah been harus bentuk -ing (cooking), bukan bentuk dasar."
+   ],
+   [
+    "The kitchen smelled great because Ibu had cooking rendang all afternoon.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Sari baru belajar bahasa Inggris enam bulan waktu dia lulus tes TOEFL.",
+  "prompt": "Sari ___ (study) English for only six months when she passed the TOEFL test.",
+  "hint": "durasi sebelum lulus tes",
+  "ans": "Sari had been studying English for only six months when she passed the TOEFL test.",
+  "why": "For only six months + when she passed (masa lalu) → durasi kegiatan sampai momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "Sari has been studying English for only six months when she passed the TOEFL test.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Sari was studying English for only six months when she passed the TOEFL test.",
+    "Durasi for six months sampai momen lampau butuh had been + -ing, bukan past continuous."
+   ],
+   [
+    "Sari had been study English for only six months when she passed the TOEFL test.",
+    "Setelah been harus bentuk -ing (studying), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "Sari had studied English for only six months when she passed the TOEFL test."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Kami berkeringat karena sudah mengangkat kardus naik tangga sepanjang pagi.",
+  "prompt": "We were sweating because we ___ (carry) boxes up the stairs all morning.",
+  "hint": "bekas terlihat: berkeringat",
+  "ans": "We were sweating because we had been carrying boxes up the stairs all morning.",
+  "why": "Berkeringat (masa lalu) akibat kegiatan all morning sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "We were sweating because we have been carrying boxes up the stairs all morning.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "We were sweating because we had been carry boxes up the stairs all morning.",
+    "Setelah been harus bentuk -ing (carrying), bukan bentuk dasar."
+   ],
+   [
+    "We were sweating because we had carrying boxes up the stairs all morning.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Kliennya marah karena dia sudah mencoba menelepon kami selama dua jam.",
+  "prompt": "The client was angry because he ___ (try) to call us for two hours.",
+  "hint": "berusaha lama sebelum marah",
+  "ans": "The client was angry because he had been trying to call us for two hours.",
+  "why": "For two hours sebelum klien marah (masa lalu) → kegiatan berulang yang berlangsung lama, had been + -ing.",
+  "wrong": [
+   [
+    "The client was angry because he has been trying to call us for two hours.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The client was angry because he had been try to call us for two hours.",
+    "Setelah been harus bentuk -ing (trying), bukan bentuk dasar."
+   ],
+   [
+    "The client was angry because he had trying to call us for two hours.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Sebelum perusahaan itu menerimanya, Maya sudah mencari kerja hampir setahun.",
+  "prompt": "Before the company hired her, Maya ___ (look) for a job for almost a year.",
+  "hint": "durasi sebelum diterima",
+  "ans": "Before the company hired her, Maya had been looking for a job for almost a year.",
+  "why": "Before the company hired her + for almost a year → durasi kegiatan sebelum momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "Before the company hired her, Maya has been looking for a job for almost a year.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Before the company hired her, Maya was looking for a job for almost a year.",
+    "Durasi for almost a year sebelum momen lampau butuh had been + -ing, bukan past continuous."
+   ],
+   [
+    "Before the company hired her, Maya had been look for a job for almost a year.",
+    "Setelah been harus bentuk -ing (looking), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "Before the company hired her, Maya had looked for a job for almost a year."
+  ],
+  "orders": [
+   "Maya had been looking for a job for almost a year before the company hired her."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Baterai HP-nya habis karena Dimas menonton video semalaman.",
+  "prompt": "The phone battery was dead because Dimas ___ (watch) videos on it all night.",
+  "hint": "bekas terlihat: baterai habis",
+  "ans": "The phone battery was dead because Dimas had been watching videos on it all night.",
+  "why": "Baterai habis (masa lalu) akibat kegiatan all night sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "The phone battery was dead because Dimas has been watching videos on it all night.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The phone battery was dead because Dimas had been watch videos on it all night.",
+    "Setelah been harus bentuk -ing (watching), bukan bentuk dasar."
+   ],
+   [
+    "The phone battery was dead because Dimas had watching videos on it all night.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Mereka sudah pacaran lima tahun sebelum akhirnya menikah.",
+  "prompt": "They ___ (date) for five years before they finally got married.",
+  "hint": "durasi sebelum menikah",
+  "ans": "They had been dating for five years before they finally got married.",
+  "why": "For five years + before they got married → kegiatan panjang sebelum momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "They have been dating for five years before they finally got married.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "They were dating for five years before they finally got married.",
+    "Durasi for five years sebelum momen lampau butuh had been + -ing, bukan past continuous."
+   ],
+   [
+    "They had been date for five years before they finally got married.",
+    "Setelah been harus bentuk -ing (dating), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "They had dated for five years before they finally got married."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Penumpangnya sudah duduk di pesawat selama dua jam sebelum pesawat lepas landas.",
+  "prompt": "The passengers ___ (sit) on the plane for two hours before it took off.",
+  "hint": "menunggu sebelum lepas landas",
+  "ans": "The passengers had been sitting on the plane for two hours before it took off.",
+  "why": "For two hours + before it took off → durasi kegiatan sebelum momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "The passengers have been sitting on the plane for two hours before it took off.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The passengers had been sit on the plane for two hours before it took off.",
+    "Setelah been harus bentuk -ing (sitting), bukan bentuk dasar."
+   ],
+   [
+    "The passengers had sitting on the plane for two hours before it took off.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "The passengers had sat on the plane for two hours before it took off."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Tetanggaku sudah bertengkar keras selama satu jam waktu satpam mengetuk pintu mereka.",
+  "prompt": "My neighbours ___ (argue) loudly for an hour when the security guard knocked on their door.",
+  "hint": "durasi sampai satpam datang",
+  "ans": "My neighbours had been arguing loudly for an hour when the security guard knocked on their door.",
+  "why": "For an hour + when the guard knocked (masa lalu) → kegiatan panjang sampai momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "My neighbours have been arguing loudly for an hour when the security guard knocked on their door.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "My neighbours had been argue loudly for an hour when the security guard knocked on their door.",
+    "Setelah been harus bentuk -ing (arguing), bukan bentuk dasar."
+   ],
+   [
+    "My neighbours had arguing loudly for an hour when the security guard knocked on their door.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "When the security guard knocked on their door, my neighbours had been arguing loudly for an hour."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Tangan Fajar penuh cat karena dia habis mengecat pagar.",
+  "prompt": "Fajar's hands were covered in paint because he ___ (paint) the fence.",
+  "hint": "bekas terlihat: tangan penuh cat",
+  "ans": "Fajar's hands were covered in paint because he had been painting the fence.",
+  "why": "Tangan penuh cat (masa lalu) adalah bekas kegiatan sebelumnya → had been + -ing.",
+  "wrong": [
+   [
+    "Fajar's hands were covered in paint because he has been painting the fence.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Fajar's hands were covered in paint because he had been paint the fence.",
+    "Setelah been harus bentuk -ing (painting), bukan bentuk dasar."
+   ],
+   [
+    "Fajar's hands were covered in paint because he had painting the fence.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Sudah berapa lama dia menunggu di bandara waktu kamu menjemputnya?",
+  "prompt": "How long ___ (she / wait) at the airport when you picked her up?",
+  "hint": "pertanyaan durasi masa lalu",
+  "ans": "How long had she been waiting at the airport when you picked her up?",
+  "why": "How long + when you picked her up (masa lalu) menanyakan durasi sampai momen lampau → had she been + -ing.",
+  "wrong": [
+   [
+    "How long has she been waiting at the airport when you picked her up?",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "How long was she been waiting at the airport when you picked her up?",
+    "Was tidak dipakai bersama been; yang benar had she been waiting."
+   ],
+   [
+    "How long had she waiting at the airport when you picked her up?",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [
+   "How long had she waited at the airport when you picked her up?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Lina tetap gugup sebelum presentasi, padahal dia sudah bersiap sejak minggu lalu.",
+  "prompt": "Lina was nervous before the presentation, even though she ___ (prepare) for it since last week.",
+  "hint": "sejak minggu lalu",
+  "ans": "Lina was nervous before the presentation, even though she had been preparing for it since last week.",
+  "why": "Since last week dengan cerita masa lalu (was nervous) → kegiatan berlangsung sampai momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "Lina was nervous before the presentation, even though she has been preparing for it since last week.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "Lina was nervous before the presentation, even though she was preparing for it since last week.",
+    "Past continuous tidak dipakai dengan since untuk kegiatan yang berlangsung sampai momen lampau."
+   ],
+   [
+    "Lina was nervous before the presentation, even though she had been prepare for it since last week.",
+    "Setelah been harus bentuk -ing (preparing), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [
+   "Lina was nervous before the presentation, even though she had prepared for it since last week."
+  ],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "AC-nya sudah berbunyi aneh berhari-hari sebelum akhirnya rusak.",
+  "prompt": "The air conditioner ___ (make) a strange noise for days before it finally broke down.",
+  "hint": "durasi sebelum rusak",
+  "ans": "The air conditioner had been making a strange noise for days before it finally broke down.",
+  "why": "For days + before it broke down → kegiatan berlangsung lama sebelum momen lampau, had been + -ing.",
+  "wrong": [
+   [
+    "The air conditioner has been making a strange noise for days before it finally broke down.",
+    "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
+   ],
+   [
+    "The air conditioner had been make a strange noise for days before it finally broke down.",
+    "Setelah been harus bentuk -ing (making), bukan bentuk dasar."
+   ],
+   [
+    "The air conditioner had making a strange noise for days before it finally broke down.",
+    "Setelah had harus ada been sebelum bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Waktu kami sampai di bioskop, filmnya sudah mulai.",
+  "prompt": "When we got to the cinema, the film ___ (already / start).",
+  "hint": "sudah selesai terjadi duluan",
+  "ans": "When we got to the cinema, the film had already started.",
+  "why": "Film sudah mulai (tuntas) sebelum kami datang, tanpa durasi → had + V3, bukan had been + -ing.",
+  "wrong": [
+   [
+    "When we got to the cinema, the film had already been starting.",
+    "Mulai adalah kejadian sekali yang sudah tuntas, jadi pakai had already started, bukan had been + -ing."
+   ],
+   [
+    "When we got to the cinema, the film has already started.",
+    "Ceritanya di masa lalu (got to), jadi pakai had already started, bukan has already started."
+   ],
+   [
+    "When we got to the cinema, the film had already start.",
+    "Setelah had harus V3 (started), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The film had already started when we got to the cinema."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Nina nggak bisa bayar di kasir karena dompetnya ketinggalan di rumah.",
+  "prompt": "Nina couldn't pay at the cashier because she ___ (leave) her wallet at home.",
+  "hint": "kejadian sekali, sudah tuntas",
+  "ans": "Nina couldn't pay at the cashier because she had left her wallet at home.",
+  "why": "Meninggalkan dompet adalah kejadian sekali yang sudah terjadi sebelum momen lampau → had + V3.",
+  "wrong": [
+   [
+    "Nina couldn't pay at the cashier because she had been leaving her wallet at home.",
+    "Meninggalkan dompet adalah kejadian sekali, bukan kegiatan berlangsung, jadi pakai had left."
+   ],
+   [
+    "Nina couldn't pay at the cashier because she has left her wallet at home.",
+    "Ceritanya di masa lalu (couldn't pay), jadi pakai had left, bukan has left."
+   ],
+   [
+    "Nina couldn't pay at the cashier because she had leave her wallet at home.",
+    "Setelah had harus V3 (left), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Waktu tamunya datang, Rudi sudah selesai memasak semua makanan.",
+  "prompt": "By the time the guests arrived, Rudi ___ (finish) cooking all the food.",
+  "hint": "sudah tuntas sebelum tamu datang",
+  "ans": "By the time the guests arrived, Rudi had finished cooking all the food.",
+  "why": "By the time + hasil tuntas (selesai memasak semua) → had + V3, bukan had been + -ing.",
+  "wrong": [
+   [
+    "By the time the guests arrived, Rudi had been finishing cooking all the food.",
+    "Finish menunjukkan hasil tuntas, jadi pakai had finished, bukan had been + -ing."
+   ],
+   [
+    "By the time the guests arrived, Rudi has finished cooking all the food.",
+    "Ceritanya di masa lalu (arrived), jadi pakai had finished, bukan has finished."
+   ],
+   [
+    "By the time the guests arrived, Rudi had finish cooking all the food.",
+    "Setelah had harus V3 (finished), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rudi had finished cooking all the food by the time the guests arrived."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Aku sudah membaca novel itu sampai habis tiga kali sebelum menonton filmnya.",
+  "prompt": "I ___ (read) the whole novel three times before I watched the movie.",
+  "hint": "jumlah kali, bukan durasi",
+  "ans": "I had read the whole novel three times before I watched the movie.",
+  "why": "Three times menghitung berapa kali kegiatan tuntas sebelum momen lampau → had + V3, bukan had been + -ing.",
+  "wrong": [
+   [
+    "I had been reading the whole novel three times before I watched the movie.",
+    "Jumlah kali (three times) dan the whole novel menunjukkan hasil tuntas, jadi pakai had read."
+   ],
+   [
+    "I have read the whole novel three times before I watched the movie.",
+    "Ceritanya di masa lalu (watched), jadi pakai had read, bukan have read."
+   ],
+   [
+    "I had reading the whole novel three times before I watched the movie.",
+    "Setelah had harus V3 (read), bukan bentuk -ing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Before I watched the movie, I had read the whole novel three times."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Kantornya kosong waktu aku datang karena semua orang sudah pulang.",
+  "prompt": "The office was empty when I arrived because everyone ___ (go) home.",
+  "hint": "sudah pergi sebelum aku datang",
+  "ans": "The office was empty when I arrived because everyone had gone home.",
+  "why": "Semua orang sudah pulang (tuntas) sebelum aku datang → had + V3.",
+  "wrong": [
+   [
+    "The office was empty when I arrived because everyone had been going home.",
+    "Pulang di sini kejadian yang sudah tuntas, jadi pakai had gone, bukan had been + -ing."
+   ],
+   [
+    "The office was empty when I arrived because everyone has gone home.",
+    "Ceritanya di masa lalu (was empty, arrived), jadi pakai had gone, bukan has gone."
+   ],
+   [
+    "The office was empty when I arrived because everyone had go home.",
+    "Setelah had harus V3 (gone), bukan bentuk dasar."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Aku lagi mandi waktu listriknya mati.",
+  "prompt": "I ___ (take) a shower when the electricity went off.",
+  "hint": "sedang berlangsung lalu terpotong",
+  "ans": "I was taking a shower when the electricity went off.",
+  "why": "Kegiatan sedang berlangsung lalu terpotong kejadian lain (when ... went off), tanpa durasi → was + -ing.",
+  "wrong": [
+   [
+    "I have been taking a shower when the electricity went off.",
+    "Ceritanya di masa lalu (went off), jadi tidak pakai have been."
+   ],
+   [
+    "I was take a shower when the electricity went off.",
+    "Setelah was harus bentuk -ing (taking), bukan bentuk dasar."
+   ],
+   [
+    "I had taking a shower when the electricity went off.",
+    "had tidak langsung diikuti -ing; untuk kegiatan yang terpotong pakai was taking."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "whb8",
+  "promptId": "Waktu Putri sedang masak makan malam, HP-nya berbunyi.",
+  "prompt": "While Putri ___ (cook) dinner, her phone rang.",
+  "hint": "while: sedang berlangsung",
+  "ans": "While Putri was cooking dinner, her phone rang.",
+  "why": "While + kejadian singkat (her phone rang) tanpa durasi → kegiatan sedang berlangsung, was + -ing.",
+  "wrong": [
+   [
+    "While Putri has been cooking dinner, her phone rang.",
+    "Ceritanya di masa lalu (rang), jadi tidak pakai has been."
+   ],
+   [
+    "While Putri was cook dinner, her phone rang.",
+    "Setelah was harus bentuk -ing (cooking), bukan bentuk dasar."
+   ],
+   [
+    "While Putri had cooking dinner, her phone rang.",
+    "had tidak langsung diikuti -ing; dengan while pakai was cooking."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Her phone rang while Putri was cooking dinner."
+  ]
+ },
+ {
+  "set": "whb8",
+  "promptId": "Jam delapan malam kemarin, kami sedang makan malam di restoran di Kemang.",
+  "prompt": "At 8 p.m. yesterday, we ___ (have) dinner at a restaurant in Kemang.",
+  "hint": "titik waktu tertentu",
+  "ans": "At 8 p.m. yesterday, we were having dinner at a restaurant in Kemang.",
+  "why": "At 8 p.m. yesterday adalah satu titik waktu, tanpa durasi sebelumnya → kegiatan sedang berlangsung, were + -ing.",
+  "wrong": [
+   [
+    "At 8 p.m. yesterday, we have been having dinner at a restaurant in Kemang.",
+    "Yesterday menunjukkan masa lalu, jadi tidak pakai have been."
+   ],
+   [
+    "At 8 p.m. yesterday, we were have dinner at a restaurant in Kemang.",
+    "Setelah were harus bentuk -ing (having), bukan bentuk dasar."
+   ],
+   [
+    "At 8 p.m. yesterday, we had having dinner at a restaurant in Kemang.",
+    "had tidak langsung diikuti -ing; untuk titik waktu di masa lalu pakai were having."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We were having dinner at a restaurant in Kemang at 8 p.m. yesterday."
+  ]
  }
 ]

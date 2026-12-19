@@ -29,7 +29,7 @@ export interface PracticeTopicDef {
 export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
   whb: {
     intro:
-      "Isi bagian kosong sesuai konteks dan arti Indonesianya. Mulai dari Set 1, lalu naik. Set 7 mencampur semua bentuk.",
+      "Isi bagian kosong sesuai konteks dan arti Indonesianya. Mulai dari Set 1, lalu naik. Set 8 mencampur semua bentuk.",
     sets: [
       [
         "whb1",
@@ -67,9 +67,16 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Had + V3 / had been",
         "Sudah terjadi sebelum kejadian lampau lain.",
       ],
+      // Shown before the mixed set; ids stay as released.
+      [
+        "whb8",
+        "SET 7",
+        "Had been + -ing",
+        "Kegiatan yang sudah berlangsung lama sebelum kejadian lampau lain: She had been waiting for an hour when the bus came.",
+      ],
       [
         "whb7",
-        "SET 7",
+        "SET 8",
         "Campuran",
         "Semua bentuk dicampur. Tentukan sendiri dari konteksnya.",
       ],
@@ -202,8 +209,14 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Past continuous (was / were + -ing) vs past simple: I was cooking when he called.",
       ],
       [
-        "tense4",
+        "tense6",
         "SET 5",
+        "Will be + -ing / will have + V3",
+        "Sedang berlangsung di waktu nanti (this time tomorrow) vs sudah selesai sebelum waktu nanti (by Friday).",
+      ],
+      [
+        "tense4",
+        "SET 6",
         "Campuran",
         "Semua tense inti dicampur. Tentukan dari penanda waktunya.",
       ],
@@ -364,6 +377,12 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Should have / could have / must have",
         "Modal + have + V3 untuk masa lampau: I should have called you.",
       ],
+      [
+        "modal6",
+        "SET 6",
+        "Can't have / might have / needn't have",
+        "Menebak masa lampau (can't have, might have) dan sudah dilakukan tapi ternyata tidak perlu (needn't have).",
+      ],
     ],
   },
   comp: {
@@ -473,9 +492,16 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "If + had V3, would have",
         "Andai dulu: If I had known, I would have come.",
       ],
+      // Shown before the mixed set; ids stay as released.
+      [
+        "cond5",
+        "SET 4",
+        "Mixed conditionals",
+        "Syarat lampau, akibat sekarang (If I had taken that job, I would live there now) dan sebaliknya.",
+      ],
       [
         "cond4",
-        "SET 4",
+        "SET 5",
         "Wish & campuran",
         "I wish I had a car, I wish I had studied, lalu semua tipe dicampur.",
       ],
@@ -485,7 +511,9 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
 
 /**
  * Level of each practice set, for the placement test and end-of-level exams
- * (the banks themselves carry no level). Based on what each set practises.
+ * (the banks themselves carry no level). Based on what each set practises,
+ * placed by the British Council/EAQUALS Core Inventory for the level's CEFR
+ * target (beginner A1, pre A2, inter B1, upper B2; docs/cefr-audit).
  */
 export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
   {
@@ -500,6 +528,7 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     prep1: "beginner",
     prep2: "beginner",
     tense1: "beginner",
+    tense2: "beginner",
     irr1: "beginner",
     bedo5: "beginner",
     pron1: "beginner",
@@ -512,7 +541,6 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     whb3: "pre",
     whb4: "pre",
     prep3: "pre",
-    tense2: "pre",
     tense3: "pre",
     irr2: "pre",
     conj1: "pre",
@@ -544,14 +572,18 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     ving2: "inter",
     ving3: "inter",
     cond2: "inter",
-    whb6: "upper",
+    whb6: "inter",
+    modal5: "inter",
+    cond3: "inter",
     whb7: "upper",
+    whb8: "upper",
+    tense6: "upper",
     irr5: "upper",
     conj4: "upper",
-    modal5: "upper",
+    modal6: "upper",
     ving4: "upper",
-    cond3: "upper",
     cond4: "upper",
+    cond5: "upper",
   };
 
 /** [topic, set id] of every practice set tagged with this level. */
