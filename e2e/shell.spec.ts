@@ -98,7 +98,7 @@ test("Hari ini: chip di HP; di layar lebar angka di panel kanan menuju langkah b
   }
   const panel = page.getByRole("complementary", { name: "Panel samping" });
   await panel
-    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah$/ })
+    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah →$/ })
     .click();
   // The day's first step is Ulang.
   await expect(page).toHaveURL(/\/review/);
