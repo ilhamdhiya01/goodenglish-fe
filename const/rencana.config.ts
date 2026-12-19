@@ -467,6 +467,10 @@ export const TOPIK_HALAMAN: Record<string, string> = {
   pasif: "pasif",
   ving: "ving",
   cond: "cond",
+  rel: "rel",
+  rep: "rep",
+  emph: "emph",
+  tag: "tag",
   conj: "conj",
   r: "ask",
 };

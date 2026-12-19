@@ -11,6 +11,10 @@ const TOPICS = [
   ["pasif", "Tabel ringkas · aktif ke pasif"],
   ["ving", "Tabel ringkas · bentuk kata kerja kedua"],
   ["cond", "Tabel ringkas · tiga jenis pengandaian"],
+  ["rel", "Tabel ringkas · kata penghubung klausa relatif"],
+  ["rep", "Tabel ringkas · tense mundur satu langkah"],
+  ["emph", "Tabel ringkas · pola penekanan"],
+  ["tag", "Tabel ringkas · kalimat dan tagnya"],
 ] as const;
 
 for (const [sub, table] of TOPICS) {

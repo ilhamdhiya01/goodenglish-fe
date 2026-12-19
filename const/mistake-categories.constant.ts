@@ -133,4 +133,8 @@ export const PRACTICE_CATEGORY: Record<PracticeTopic | "ask", string> = {
   pasif: "pasif",
   ving: "to-atau-ing",
   cond: "tense",
+  rel: "kata-tertukar",
+  rep: "tense",
+  emph: "urutan-kata",
+  tag: "pertanyaan",
 };

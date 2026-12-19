@@ -1,0 +1,2233 @@
+[
+ {
+  "set": "rep1",
+  "promptId": "Rina bilang dia capek malam itu.",
+  "prompt": "Rina said that she ___ (be) tired that night.",
+  "hint": "asli: \"I am tired.\"",
+  "ans": "Rina said that she was tired that night.",
+  "why": "Kata kerja pelapornya lampau (said), jadi am mundur satu langkah → was. Subjek she → was.",
+  "wrong": [
+   [
+    "Rina said that she is tired that night.",
+    "Is tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Is menjadi was."
+   ],
+   [
+    "Rina said that she were tired that night.",
+    "Were untuk you / we / they; subjeknya she, jadi was."
+   ],
+   [
+    "Rina said that she has been tired that night.",
+    "Has been bukan bentuk mundur dari am; am / is mundur menjadi was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Andi dan Sari bilang mereka sudah siap hari itu.",
+  "prompt": "Andi and Sari said that they ___ (be) ready that day.",
+  "hint": "asli: \"We are ready.\"",
+  "ans": "Andi and Sari said that they were ready that day.",
+  "why": "Setelah said, are mundur satu langkah → were. Subjek they → were.",
+  "wrong": [
+   [
+    "Andi and Sari said that they are ready that day.",
+    "Are tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Are menjadi were."
+   ],
+   [
+    "Andi and Sari said that they was ready that day.",
+    "Subjeknya they (jamak), jadi were, bukan was."
+   ],
+   [
+    "Andi and Sari said that they be ready that day.",
+    "Kalimat laporan tetap butuh kata kerja berbentuk lampau: were."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Pak Hadi bilang dia akan mengirim berkasnya keesokan harinya.",
+  "prompt": "Pak Hadi said he ___ (send) the files the next day.",
+  "hint": "asli: \"I will send the files tomorrow.\"",
+  "ans": "Pak Hadi said he would send the files the next day.",
+  "why": "Will mundur satu langkah → would, lalu V1: would send. Tomorrow juga sudah berubah menjadi the next day.",
+  "wrong": [
+   [
+    "Pak Hadi said he will send the files the next day.",
+    "Will mundur menjadi would; keterangan waktunya pun sudah bergeser ke the next day."
+   ],
+   [
+    "Pak Hadi said he would sent the files the next day.",
+    "Setelah would dipakai V1 (send), bukan V2."
+   ],
+   [
+    "Pak Hadi said he would to send the files the next day.",
+    "Setelah would langsung V1 tanpa to: would send."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Dewi bilang dia bisa membantu kami sore itu.",
+  "prompt": "Dewi said she ___ (can / help) us that afternoon.",
+  "hint": "asli: \"I can help you this afternoon.\"",
+  "ans": "Dewi said she could help us that afternoon.",
+  "why": "Can mundur satu langkah → could, lalu V1: could help.",
+  "wrong": [
+   [
+    "Dewi said she can help us that afternoon.",
+    "Can tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Can menjadi could."
+   ],
+   [
+    "Dewi said she could helped us that afternoon.",
+    "Setelah could dipakai V1 (help), bukan V2."
+   ],
+   [
+    "Dewi said she could to help us that afternoon.",
+    "Setelah could langsung V1 tanpa to: could help."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Bayu bilang waktu itu dia bekerja di sebuah bank di Medan.",
+  "prompt": "Bayu said he ___ (work) at a bank in Medan at that time.",
+  "hint": "asli: \"I work at a bank in Medan.\"",
+  "ans": "Bayu said he worked at a bank in Medan at that time.",
+  "why": "Present simple mundur satu langkah → past simple: work → worked.",
+  "wrong": [
+   [
+    "Bayu said he works at a bank in Medan at that time.",
+    "Present simple (works) tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Present simple (works) menjadi past simple: worked."
+   ],
+   [
+    "Bayu said he was work at a bank in Medan at that time.",
+    "Past simple tidak memakai was + V1; cukup worked."
+   ],
+   [
+    "Bayu said he work at a bank in Medan at that time.",
+    "Kata kerjanya harus mundur ke bentuk lampau: worked."
+   ]
+  ],
+  "alt": [
+   "Bayu said he was working at a bank in Medan at that time."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Sinta bilang saat itu dia sudah menyelesaikan laporannya.",
+  "prompt": "Sinta said she ___ (finish) the report by then.",
+  "hint": "asli: \"I have finished the report.\"",
+  "ans": "Sinta said she had finished the report by then.",
+  "why": "Present perfect mundur satu langkah → past perfect: have finished → had finished. By then juga menuntut had + V3.",
+  "wrong": [
+   [
+    "Sinta said she has finished the report by then.",
+    "Has mundur menjadi had; dengan by then dan said, pakai had finished."
+   ],
+   [
+    "Sinta said she had finish the report by then.",
+    "Setelah had dipakai V3 (finished), bukan V1."
+   ],
+   [
+    "Sinta said she have finished the report by then.",
+    "Have tidak mundur dan tidak cocok dengan she; pakai had finished."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Joko bilang dia bertemu Dina sehari sebelumnya.",
+  "prompt": "Joko said he ___ (meet) Dina the day before.",
+  "hint": "asli: \"I met Dina yesterday.\"",
+  "ans": "Joko said he had met Dina the day before.",
+  "why": "Past simple mundur satu langkah → past perfect: met → had met. Dalam percakapan, met juga sering dibiarkan.",
+  "wrong": [
+   [
+    "Joko said he has met Dina the day before.",
+    "Present perfect tidak dipakai dengan waktu lampau yang jelas (the day before); pakai had met."
+   ],
+   [
+    "Joko said he had meet Dina the day before.",
+    "Setelah had dipakai V3 (met), bukan V1."
+   ],
+   [
+    "Joko said he meets Dina the day before.",
+    "Kejadiannya sudah lewat (the day before), jadi bukan present simple: had met."
+   ]
+  ],
+  "alt": [
+   "Joko said he met Dina the day before."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Lina memberi tahu saya bahwa rapatnya dibatalkan.",
+  "prompt": "Lina ___ (say / tell) me that the meeting was cancelled.",
+  "hint": "ada orang setelahnya (me)",
+  "ans": "Lina told me that the meeting was cancelled.",
+  "why": "Ada orang setelah kata kerjanya (me), jadi pakai tell: told me.",
+  "wrong": [
+   [
+    "Lina said me that the meeting was cancelled.",
+    "Say tidak langsung diikuti orang; said me salah. Kalau ada orangnya, pakai told (atau said to)."
+   ],
+   [
+    "Lina told to me that the meeting was cancelled.",
+    "Tell langsung diikuti orang tanpa to: told me, told us."
+   ],
+   [
+    "Lina tell me that the meeting was cancelled.",
+    "Ceritanya lampau dan subjeknya Lina; pakai told."
+   ]
+  ],
+  "alt": [
+   "Lina said to me that the meeting was cancelled."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Pak Rudi bilang kantornya tutup hari itu.",
+  "prompt": "Pak Rudi ___ (say / tell) that the office was closed that day.",
+  "hint": "tidak ada orang setelahnya",
+  "ans": "Pak Rudi said that the office was closed that day.",
+  "why": "Tidak ada orang setelah kata kerjanya, jadi pakai say: said that.",
+  "wrong": [
+   [
+    "Pak Rudi told that the office was closed that day.",
+    "Told harus diikuti orang (told us, told me); tanpa orang, pakai said."
+   ],
+   [
+    "Pak Rudi said to that the office was closed that day.",
+    "Said to harus diikuti orang (said to me); di sini langsung that, jadi cukup said."
+   ],
+   [
+    "Pak Rudi say that the office was closed that day.",
+    "Ceritanya lampau; pakai said."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Maya bilang kepada kami dia akan pindah ke Bali.",
+  "prompt": "Maya ___ (say / tell) us she would move to Bali.",
+  "hint": "ada orang setelahnya (us)",
+  "ans": "Maya told us she would move to Bali.",
+  "why": "Ada orangnya (us), jadi pakai tell: told us. That boleh dihilangkan.",
+  "wrong": [
+   [
+    "Maya said us she would move to Bali.",
+    "Say tidak langsung diikuti orang; said us salah. Pakai told us (atau said to us)."
+   ],
+   [
+    "Maya told to us she would move to Bali.",
+    "Tell langsung diikuti orang tanpa to: told me, told us."
+   ],
+   [
+    "Maya tell us she would move to Bali.",
+    "Ceritanya lampau dan subjeknya Maya; pakai told."
+   ]
+  ],
+  "alt": [
+   "Maya said to us she would move to Bali."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Tono bilang mobilnya (mobil Tono) mogok.",
+  "prompt": "Tono said that ___ (my / his) car had broken down.",
+  "hint": "asli: \"My car has broken down.\"",
+  "ans": "Tono said that his car had broken down.",
+  "why": "Kata ganti ikut sudut pandang pelapor: my (milik Tono) menjadi his.",
+  "wrong": [
+   [
+    "Tono said that my car had broken down.",
+    "My berarti mobil orang yang melapor (saya); mobil Tono → his."
+   ],
+   [
+    "Tono said that her car had broken down.",
+    "Tono laki-laki, jadi his, bukan her."
+   ],
+   [
+    "Tono said that he car had broken down.",
+    "Sebelum kata benda dipakai kata ganti milik: his car."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Bulan lalu Rina bilang dia akan mengunjungi kami keesokan harinya.",
+  "prompt": "Last month, Rina said she would visit us ___ (tomorrow).",
+  "hint": "asli: \"I will visit you tomorrow.\"",
+  "ans": "Last month, Rina said she would visit us the next day.",
+  "why": "Ucapannya bulan lalu, jadi tomorrow bergeser menjadi the next day (atau the following day).",
+  "wrong": [
+   [
+    "Last month, Rina said she would visit us tomorrow.",
+    "Tomorrow dihitung dari hari ini; ucapan bulan lalu memakai the next day."
+   ],
+   [
+    "Last month, Rina said she would visit us next day.",
+    "Next day di sini butuh the: the next day."
+   ],
+   [
+    "Last month, Rina said she would visit us the tomorrow.",
+    "Tomorrow tidak memakai the; dalam laporan, pakai the next day."
+   ]
+  ],
+  "alt": [
+   "Last month, Rina said she would visit us the following day."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Fajar bilang saat itu dia sedang menyetir pulang.",
+  "prompt": "Fajar said he ___ (drive) home at that moment.",
+  "hint": "asli: \"I am driving home.\"",
+  "ans": "Fajar said he was driving home at that moment.",
+  "why": "Present continuous mundur satu langkah → past continuous: am driving → was driving.",
+  "wrong": [
+   [
+    "Fajar said he is driving home at that moment.",
+    "Is driving tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Is driving menjadi was driving."
+   ],
+   [
+    "Fajar said he was drive home at that moment.",
+    "Past continuous butuh V-ing: was driving."
+   ],
+   [
+    "Fajar said he were driving home at that moment.",
+    "Subjeknya he, jadi was, bukan were."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Wulan bilang waktu itu dia tidak suka kopi.",
+  "prompt": "Wulan said she ___ (not / like) coffee at that time.",
+  "hint": "asli: \"I don't like coffee.\"",
+  "ans": "Wulan said she didn't like coffee at that time.",
+  "why": "Present simple negatif mundur → past simple negatif: don't like → didn't like.",
+  "wrong": [
+   [
+    "Wulan said she doesn't like coffee at that time.",
+    "Doesn't like tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Doesn't like menjadi didn't like."
+   ],
+   [
+    "Wulan said she didn't liked coffee at that time.",
+    "Setelah didn't dipakai V1 (like), bukan V2."
+   ],
+   [
+    "Wulan said she not liked coffee at that time.",
+    "Negatif past simple butuh did: didn't like."
+   ]
+  ],
+  "alt": [
+   "Wulan said she did not like coffee at that time."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Rizal bilang dia tidak bisa datang ke rapat keesokan harinya.",
+  "prompt": "Rizal said he ___ (not / can / come) to the meeting the next day.",
+  "hint": "asli: \"I can't come to the meeting tomorrow.\"",
+  "ans": "Rizal said he couldn't come to the meeting the next day.",
+  "why": "Can't mundur satu langkah → couldn't, lalu V1: couldn't come.",
+  "wrong": [
+   [
+    "Rizal said he can't come to the meeting the next day.",
+    "Can't tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Can't menjadi couldn't."
+   ],
+   [
+    "Rizal said he couldn't came to the meeting the next day.",
+    "Setelah couldn't dipakai V1 (come), bukan V2."
+   ],
+   [
+    "Rizal said he didn't could come to the meeting the next day.",
+    "Could tidak memakai did; negatifnya cukup couldn't come."
+   ]
+  ],
+  "alt": [
+   "Rizal said he could not come to the meeting the next day."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Nina bilang dia akan menikah bulan berikutnya.",
+  "prompt": "Nina said she ___ (get) married the following month.",
+  "hint": "asli: \"I'm getting married next month.\"",
+  "ans": "Nina said she was getting married the following month.",
+  "why": "Present continuous untuk rencana mundur → past continuous: am getting → was getting.",
+  "wrong": [
+   [
+    "Nina said she is getting married the following month.",
+    "Is tidak mundur; ucapannya sudah lewat (the following month), jadi was getting."
+   ],
+   [
+    "Nina said she was get married the following month.",
+    "Past continuous butuh V-ing: was getting."
+   ],
+   [
+    "Nina said she were getting married the following month.",
+    "Subjeknya she, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "Nina said she would get married the following month.",
+   "Nina said she was going to get married the following month."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Pak Darto bilang saat itu dia sudah tinggal di Solo selama sepuluh tahun.",
+  "prompt": "Pak Darto said he ___ (live) in Solo for ten years by then.",
+  "hint": "asli: \"I have lived in Solo for ten years.\"",
+  "ans": "Pak Darto said he had lived in Solo for ten years by then.",
+  "why": "Have lived mundur satu langkah → had lived.",
+  "wrong": [
+   [
+    "Pak Darto said he has lived in Solo for ten years by then.",
+    "Has mundur menjadi had; dengan by then pakai had lived."
+   ],
+   [
+    "Pak Darto said he had live in Solo for ten years by then.",
+    "Setelah had dipakai V3 (lived), bukan V1."
+   ],
+   [
+    "Pak Darto said he lived in Solo for ten years by then.",
+    "Lamanya sampai titik lampau (for ten years by then) butuh had + V3: had lived."
+   ]
+  ],
+  "alt": [
+   "Pak Darto said he had been living in Solo for ten years by then."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Mbak Tari bilang dia kehilangan dompetnya sehari sebelumnya.",
+  "prompt": "Mbak Tari said she ___ (lose) her wallet the day before.",
+  "hint": "asli: \"I lost my wallet yesterday.\"",
+  "ans": "Mbak Tari said she had lost her wallet the day before.",
+  "why": "Past simple mundur → past perfect: lost → had lost. Lost saja juga sering dipakai.",
+  "wrong": [
+   [
+    "Mbak Tari said she has lost her wallet the day before.",
+    "Present perfect tidak dipakai dengan waktu lampau yang jelas (the day before); pakai had lost."
+   ],
+   [
+    "Mbak Tari said she had losed her wallet the day before.",
+    "Lose tidak beraturan: V3-nya lost, bukan losed."
+   ],
+   [
+    "Mbak Tari said she had lose her wallet the day before.",
+    "Setelah had dipakai V3 (lost), bukan V1."
+   ]
+  ],
+  "alt": [
+   "Mbak Tari said she lost her wallet the day before."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Hendra memberi tahu manajernya bahwa dia perlu cuti sehari.",
+  "prompt": "Hendra ___ (say / tell) his manager that he needed a day off.",
+  "hint": "ada orang setelahnya (his manager)",
+  "ans": "Hendra told his manager that he needed a day off.",
+  "why": "Ada orangnya (his manager), jadi pakai tell: told his manager.",
+  "wrong": [
+   [
+    "Hendra said his manager that he needed a day off.",
+    "Say tidak langsung diikuti orang; said his manager salah. Pakai told (atau said to)."
+   ],
+   [
+    "Hendra told to his manager that he needed a day off.",
+    "Tell langsung diikuti orang tanpa to: told his manager."
+   ],
+   [
+    "Hendra tell his manager that he needed a day off.",
+    "Ceritanya lampau dan subjeknya Hendra; pakai told."
+   ]
+  ],
+  "alt": [
+   "Hendra said to his manager that he needed a day off."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Ayu bilang pagi itu dia sudah merasa lebih baik.",
+  "prompt": "Ayu ___ (say / tell) she was feeling better that morning.",
+  "hint": "tidak ada orang setelahnya",
+  "ans": "Ayu said she was feeling better that morning.",
+  "why": "Tidak ada orang setelah kata kerjanya, jadi pakai said. That boleh ditambahkan.",
+  "wrong": [
+   [
+    "Ayu told she was feeling better that morning.",
+    "Told harus diikuti orang (told us, told me); tanpa orang, pakai said."
+   ],
+   [
+    "Ayu told that she was feeling better that morning.",
+    "Told harus diikuti orang (told us, told me); tanpa orang, pakai said."
+   ],
+   [
+    "Ayu say she was feeling better that morning.",
+    "Ceritanya lampau; pakai said."
+   ]
+  ],
+  "alt": [
+   "Ayu said that she was feeling better that morning."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Resepsionis bilang ke kami kamar kami akan siap jam dua siang itu.",
+  "prompt": "The receptionist told us that our room ___ (be) ready by two that afternoon.",
+  "hint": "asli: \"Your room will be ready by two.\"",
+  "ans": "The receptionist told us that our room would be ready by two that afternoon.",
+  "why": "Will be mundur satu langkah → would be.",
+  "wrong": [
+   [
+    "The receptionist told us that our room will be ready by two that afternoon.",
+    "Will tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Will menjadi would."
+   ],
+   [
+    "The receptionist told us that our room would been ready by two that afternoon.",
+    "Setelah would dipakai V1 (be), bukan V3."
+   ],
+   [
+    "The receptionist told us that our room would is ready by two that afternoon.",
+    "Setelah would selalu V1: would be."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Pak Bambang bilang keretanya sudah berangkat waktu kami tiba.",
+  "prompt": "Pak Bambang said the train ___ (leave) by the time we arrived.",
+  "hint": "asli: \"The train has left.\"",
+  "ans": "Pak Bambang said the train had left by the time we arrived.",
+  "why": "Has left mundur satu langkah → had left; by the time we arrived juga menuntut had + V3.",
+  "wrong": [
+   [
+    "Pak Bambang said the train has left by the time we arrived.",
+    "Has mundur menjadi had; sebelum titik lampau (we arrived) pakai had left."
+   ],
+   [
+    "Pak Bambang said the train had leave by the time we arrived.",
+    "Setelah had dipakai V3 (left), bukan V1."
+   ],
+   [
+    "Pak Bambang said the train left by the time we arrived.",
+    "Sudah terjadi sebelum kejadian lampau lain (we arrived), jadi had left."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Citra bilang ke saya hari itu dia tidak punya uang tunai.",
+  "prompt": "Citra told me she ___ (not / have) any cash that day.",
+  "hint": "asli: \"I don't have any cash today.\"",
+  "ans": "Citra told me she didn't have any cash that day.",
+  "why": "Don't have mundur satu langkah → didn't have.",
+  "wrong": [
+   [
+    "Citra told me she doesn't have any cash that day.",
+    "Doesn't have tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Doesn't have menjadi didn't have."
+   ],
+   [
+    "Citra told me she didn't had any cash that day.",
+    "Setelah didn't dipakai V1 (have), bukan V2."
+   ],
+   [
+    "Citra told me she not had any cash that day.",
+    "Negatif past simple butuh did: didn't have."
+   ]
+  ],
+  "alt": [
+   "Citra told me she did not have any cash that day."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Pak Yusuf bilang ke kami hari itu dia harus pulang lebih awal.",
+  "prompt": "Pak Yusuf told us he ___ (must / leave) early that day.",
+  "hint": "asli: \"I must leave early today.\"",
+  "ans": "Pak Yusuf told us he had to leave early that day.",
+  "why": "Must biasanya menjadi had to dalam laporan lampau; must juga boleh tetap.",
+  "wrong": [
+   [
+    "Pak Yusuf told us he has to leave early that day.",
+    "Has to tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Has to menjadi had to."
+   ],
+   [
+    "Pak Yusuf told us he had to left early that day.",
+    "Setelah had to dipakai V1 (leave), bukan V2."
+   ],
+   [
+    "Pak Yusuf told us he must to leave early that day.",
+    "Setelah must langsung V1 tanpa to: must leave, atau had to leave."
+   ]
+  ],
+  "alt": [
+   "Pak Yusuf told us he must leave early that day."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Eko bilang saat itu dia terjebak macet.",
+  "prompt": "Eko said he ___ (be) stuck in traffic at that moment.",
+  "hint": "asli: \"I'm stuck in traffic.\"",
+  "ans": "Eko said he was stuck in traffic at that moment.",
+  "why": "Am mundur satu langkah → was.",
+  "wrong": [
+   [
+    "Eko said he is stuck in traffic at that moment.",
+    "Is tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Is menjadi was."
+   ],
+   [
+    "Eko said he were stuck in traffic at that moment.",
+    "Subjeknya he, jadi was, bukan were."
+   ],
+   [
+    "Eko said he has stuck in traffic at that moment.",
+    "Stuck di sini keadaan, butuh be: was stuck."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Ratna bilang waktu itu kakaknya bekerja di Jakarta.",
+  "prompt": "Ratna said that her brother ___ (work) in Jakarta then.",
+  "hint": "asli: \"My brother works in Jakarta.\"",
+  "ans": "Ratna said that her brother worked in Jakarta then.",
+  "why": "Works mundur satu langkah → worked.",
+  "wrong": [
+   [
+    "Ratna said that her brother works in Jakarta then.",
+    "Works tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Works menjadi worked."
+   ],
+   [
+    "Ratna said that her brother was work in Jakarta then.",
+    "Past simple tidak memakai was + V1; cukup worked."
+   ],
+   [
+    "Ratna said that her brother work in Jakarta then.",
+    "Kata kerjanya harus mundur ke bentuk lampau: worked."
+   ]
+  ],
+  "alt": [
+   "Ratna said that her brother was working in Jakarta then."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Yogi bilang saat itu dia sudah makan siang.",
+  "prompt": "Yogi said he ___ (already / eat) lunch by then.",
+  "hint": "asli: \"I've already eaten lunch.\"",
+  "ans": "Yogi said he had already eaten lunch by then.",
+  "why": "Have already eaten mundur → had already eaten.",
+  "wrong": [
+   [
+    "Yogi said he has already eaten lunch by then.",
+    "Has mundur menjadi had; dengan by then pakai had already eaten."
+   ],
+   [
+    "Yogi said he had already ate lunch by then.",
+    "Setelah had dipakai V3 (eaten), bukan V2 (ate)."
+   ],
+   [
+    "Yogi said he had already eat lunch by then.",
+    "Setelah had dipakai V3 (eaten), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Sari memberi tahu murid-murid bahwa ujiannya ditunda.",
+  "prompt": "Sari ___ (say / tell) the class that the test had been postponed.",
+  "hint": "ada orang setelahnya (the class)",
+  "ans": "Sari told the class that the test had been postponed.",
+  "why": "Ada orangnya (the class), jadi pakai tell: told the class.",
+  "wrong": [
+   [
+    "Sari said the class that the test had been postponed.",
+    "Say tidak langsung diikuti orang; said the class salah. Pakai told (atau said to)."
+   ],
+   [
+    "Sari told to the class that the test had been postponed.",
+    "Tell langsung diikuti orang tanpa to: told the class."
+   ],
+   [
+    "Sari tell the class that the test had been postponed.",
+    "Ceritanya lampau dan subjeknya Sari; pakai told."
+   ]
+  ],
+  "alt": [
+   "Sari said to the class that the test had been postponed."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Dodi bilang dia akan menjemputku di stasiun hari itu.",
+  "prompt": "Dodi said he ___ (pick) me up at the station that day.",
+  "hint": "asli: \"I will pick you up at the station today.\"",
+  "ans": "Dodi said he would pick me up at the station that day.",
+  "why": "Will mundur satu langkah → would, lalu V1: would pick.",
+  "wrong": [
+   [
+    "Dodi said he will pick me up at the station that day.",
+    "Will tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Will menjadi would."
+   ],
+   [
+    "Dodi said he would picked me up at the station that day.",
+    "Setelah would dipakai V1 (pick), bukan V2."
+   ],
+   [
+    "Dodi said he would to pick me up at the station that day.",
+    "Setelah would langsung V1 tanpa to: would pick."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep1",
+  "promptId": "Hari Senin, Pak Agus bilang dia sudah mengirim tagihannya sehari sebelumnya.",
+  "prompt": "On Monday, Pak Agus said he had sent the invoice ___ (yesterday).",
+  "hint": "asli: \"I sent the invoice yesterday.\"",
+  "ans": "On Monday, Pak Agus said he had sent the invoice the day before.",
+  "why": "Yesterday dihitung dari hari Senin itu; dalam laporan berubah menjadi the day before (atau the previous day).",
+  "wrong": [
+   [
+    "On Monday, Pak Agus said he had sent the invoice yesterday.",
+    "Yesterday dihitung dari hari ini, bukan dari hari Senin itu; pakai the day before."
+   ],
+   [
+    "On Monday, Pak Agus said he had sent the invoice the yesterday.",
+    "Yesterday tidak memakai the; dalam laporan, pakai the day before."
+   ],
+   [
+    "On Monday, Pak Agus said he had sent the invoice before day.",
+    "Urutannya the day before, lengkap dengan the."
+   ]
+  ],
+  "alt": [
+   "On Monday, Pak Agus said he had sent the invoice the previous day."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Rina bertanya apakah saya ada waktu malam itu.",
+  "prompt": "Rina asked me ___ (I / be) free that evening.",
+  "hint": "asli: \"Are you free this evening?\"",
+  "ans": "Rina asked me if I was free that evening.",
+  "why": "Pertanyaan Yes/No → if, lalu urutan biasa; are mundur → was (subjek I).",
+  "wrong": [
+   [
+    "Rina asked me was I free that evening.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if I was."
+   ],
+   [
+    "Rina asked me if was I free that evening.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I was), bukan was I."
+   ],
+   [
+    "Rina asked me that I was free that evening.",
+    "That untuk pernyataan; pertanyaan Yes/No memakai if atau whether."
+   ]
+  ],
+  "alt": [
+   "Rina asked me whether I was free that evening."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pak Joko bertanya apakah saat itu kami sudah menyelesaikan proyeknya.",
+  "prompt": "Pak Joko asked us ___ (we / finish) the project by then.",
+  "hint": "asli: \"Have you finished the project?\"",
+  "ans": "Pak Joko asked us if we had finished the project by then.",
+  "why": "Yes/No → if; have finished mundur → had finished, dengan urutan biasa.",
+  "wrong": [
+   [
+    "Pak Joko asked us had we finished the project by then.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if we had finished."
+   ],
+   [
+    "Pak Joko asked us if we have finished the project by then.",
+    "Have mundur menjadi had; dengan by then pakai had finished."
+   ],
+   [
+    "Pak Joko asked us if had we finished the project by then.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (we had), bukan had we."
+   ]
+  ],
+  "alt": [
+   "Pak Joko asked us whether we had finished the project by then."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Bu Rina bertanya di mana saya tinggal waktu itu.",
+  "prompt": "Bu Rina asked me where ___ (I / live) at that time.",
+  "hint": "asli: \"Where do you live?\"",
+  "ans": "Bu Rina asked me where I lived at that time.",
+  "why": "Kata tanya where, lalu urutan biasa; do hilang dan live mundur → lived.",
+  "wrong": [
+   [
+    "Bu Rina asked me where did I live at that time.",
+    "Did hilang dalam laporan; urutannya normal dan kata kerjanya lampau: I lived."
+   ],
+   [
+    "Bu Rina asked me where do I live at that time.",
+    "Do hilang dan urutannya kembali normal: I lived."
+   ],
+   [
+    "Bu Rina asked me where I did live at that time.",
+    "Did tidak dipakai di laporan pertanyaan; cukup I lived."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Turis itu bertanya kepada saya di mana stasiunnya.",
+  "prompt": "The tourist asked me where ___ (the station / be).",
+  "hint": "asli: \"Where is the station?\"",
+  "ans": "The tourist asked me where the station was.",
+  "why": "Setelah where, urutan kembali normal: the station was. Is boleh tetap karena stasiunnya masih di sana.",
+  "wrong": [
+   [
+    "The tourist asked me where was the station.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (the station was), bukan was the station."
+   ],
+   [
+    "The tourist asked me where is the station.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (the station was), bukan is the station."
+   ],
+   [
+    "The tourist asked me where the station were.",
+    "The station tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "The tourist asked me where the station is."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Dimas bertanya jam berapa filmnya mulai malam itu.",
+  "prompt": "Dimas asked what time ___ (the film / start) that night.",
+  "hint": "asli: \"What time does the film start?\"",
+  "ans": "Dimas asked what time the film started that night.",
+  "why": "Does hilang, urutan biasa, dan start mundur → started.",
+  "wrong": [
+   [
+    "Dimas asked what time did the film start that night.",
+    "Did hilang dalam laporan; urutannya normal: the film started."
+   ],
+   [
+    "Dimas asked what time does the film start that night.",
+    "Does hilang dan urutan kembali normal: the film started."
+   ],
+   [
+    "Dimas asked what time the film starts that night.",
+    "Ucapannya sudah lewat (that night), jadi starts mundur → started."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Ibu bertanya apakah saya sudah makan malam.",
+  "prompt": "My mother asked me ___ (I / eat) dinner yet.",
+  "hint": "asli: \"Have you eaten dinner yet?\"",
+  "ans": "My mother asked me if I had eaten dinner yet.",
+  "why": "Yes/No → if; have eaten mundur → had eaten, urutan biasa.",
+  "wrong": [
+   [
+    "My mother asked me had I eaten dinner yet.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if I had eaten."
+   ],
+   [
+    "My mother asked me if I had ate dinner yet.",
+    "Setelah had dipakai V3 (eaten), bukan V2 (ate)."
+   ],
+   [
+    "My mother asked me if had I eaten dinner yet.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I had), bukan had I."
+   ]
+  ],
+  "alt": [
+   "My mother asked me whether I had eaten dinner yet."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pewawancara bertanya kenapa saya menginginkan pekerjaan itu.",
+  "prompt": "The interviewer asked me why ___ (I / want) the job.",
+  "hint": "asli: \"Why do you want this job?\"",
+  "ans": "The interviewer asked me why I wanted the job.",
+  "why": "Do hilang, urutan biasa, dan want mundur → wanted.",
+  "wrong": [
+   [
+    "The interviewer asked me why did I want the job.",
+    "Did hilang dalam laporan; urutannya normal: I wanted."
+   ],
+   [
+    "The interviewer asked me why do I want the job.",
+    "Do hilang dan urutan kembali normal: I wanted."
+   ],
+   [
+    "The interviewer asked me why I did want the job.",
+    "Did tidak dipakai di laporan pertanyaan; cukup I wanted."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Sari bertanya kepada Budi apakah dia bisa menyetir.",
+  "prompt": "Sari asked Budi ___ (he / can / drive).",
+  "hint": "asli: \"Can you drive?\"",
+  "ans": "Sari asked Budi if he could drive.",
+  "why": "Yes/No → if; can mundur → could, dengan urutan biasa: he could drive.",
+  "wrong": [
+   [
+    "Sari asked Budi could he drive.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if he could drive."
+   ],
+   [
+    "Sari asked Budi if could he drive.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (he could), bukan could he."
+   ],
+   [
+    "Sari asked Budi if he could drove.",
+    "Setelah could dipakai V1 (drive), bukan V2."
+   ]
+  ],
+  "alt": [
+   "Sari asked Budi whether he could drive."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Andi bertanya sudah berapa lama saya bekerja di sana.",
+  "prompt": "Andi asked me how long ___ (I / work) there.",
+  "hint": "asli: \"How long have you worked here?\"",
+  "ans": "Andi asked me how long I had worked there.",
+  "why": "How long, lalu urutan biasa; have worked mundur → had worked.",
+  "wrong": [
+   [
+    "Andi asked me how long had I worked there.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I had), bukan had I."
+   ],
+   [
+    "Andi asked me how long have I worked there.",
+    "Urutan kembali normal dan have mundur → had: I had worked."
+   ],
+   [
+    "Andi asked me how long I had work there.",
+    "Setelah had dipakai V3 (worked), bukan V1."
+   ]
+  ],
+  "alt": [
+   "Andi asked me how long I had been working there."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Petugas itu bertanya ke mana kami pergi.",
+  "prompt": "The officer asked us where ___ (we / go).",
+  "hint": "asli: \"Where are you going?\"",
+  "ans": "The officer asked us where we were going.",
+  "why": "Where, lalu urutan biasa; are going mundur → were going.",
+  "wrong": [
+   [
+    "The officer asked us where were we going.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (we were), bukan were we."
+   ],
+   [
+    "The officer asked us where are we going.",
+    "Urutan kembali normal dan are mundur → were: we were going."
+   ],
+   [
+    "The officer asked us where we was going.",
+    "Subjeknya we, jadi were, bukan was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pak Herman bertanya apakah laporannya sudah siap pagi itu.",
+  "prompt": "Pak Herman asked whether the report ___ (be) ready that morning.",
+  "hint": "asli: \"Is the report ready?\"",
+  "ans": "Pak Herman asked whether the report was ready that morning.",
+  "why": "Is mundur satu langkah → was, dengan urutan biasa setelah whether.",
+  "wrong": [
+   [
+    "Pak Herman asked whether the report is ready that morning.",
+    "Is tidak mundur; setelah kata kerja pelapor lampau dan keterangan waktu lampau, Is menjadi was."
+   ],
+   [
+    "Pak Herman asked whether the report were ready that morning.",
+    "The report tunggal, jadi was, bukan were."
+   ],
+   [
+    "Pak Herman asked whether the report has ready that morning.",
+    "Ready di sini keadaan, butuh be: was ready."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Lisa bertanya apakah saya akan datang ke pernikahannya.",
+  "prompt": "Lisa asked ___ (I / will / come) to her wedding.",
+  "hint": "asli: \"Will you come to my wedding?\"",
+  "ans": "Lisa asked if I would come to her wedding.",
+  "why": "Yes/No → if; will mundur → would, dengan urutan biasa.",
+  "wrong": [
+   [
+    "Lisa asked would I come to her wedding.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if I would come."
+   ],
+   [
+    "Lisa asked if would I come to her wedding.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I would), bukan would I."
+   ],
+   [
+    "Lisa asked if I would came to her wedding.",
+    "Setelah would dipakai V1 (come), bukan V2."
+   ]
+  ],
+  "alt": [
+   "Lisa asked whether I would come to her wedding."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Guru bertanya siapa yang memecahkan jendela sehari sebelumnya.",
+  "prompt": "The teacher asked who ___ (break) the window the day before.",
+  "hint": "asli: \"Who broke the window yesterday?\"",
+  "ans": "The teacher asked who had broken the window the day before.",
+  "why": "Who adalah subjek, jadi langsung kata kerja; broke mundur → had broken (broke saja juga boleh).",
+  "wrong": [
+   [
+    "The teacher asked who did break the window the day before.",
+    "Who adalah subjek, jadi tanpa did: had broken atau broke."
+   ],
+   [
+    "The teacher asked who has broken the window the day before.",
+    "Present perfect tidak dipakai dengan waktu lampau yang jelas (the day before)."
+   ],
+   [
+    "The teacher asked who had broke the window the day before.",
+    "Setelah had dipakai V3 (broken), bukan V2 (broke)."
+   ]
+  ],
+  "alt": [
+   "The teacher asked who broke the window the day before."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Nenek bertanya berapa umur saya waktu itu.",
+  "prompt": "Grandma asked me how old ___ (I / be) then.",
+  "hint": "asli: \"How old are you?\"",
+  "ans": "Grandma asked me how old I was then.",
+  "why": "How old, lalu urutan biasa; are mundur → was (subjek I).",
+  "wrong": [
+   [
+    "Grandma asked me how old was I then.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I was), bukan was I."
+   ],
+   [
+    "Grandma asked me how old am I then.",
+    "Urutan kembali normal dan am mundur → was: I was."
+   ],
+   [
+    "Grandma asked me how old I were then.",
+    "Subjek I memakai was, bukan were."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pembeli itu bertanya berapa harga tasnya.",
+  "prompt": "The customer asked how much ___ (the bag / cost).",
+  "hint": "asli: \"How much does this bag cost?\"",
+  "ans": "The customer asked how much the bag cost.",
+  "why": "Does hilang dan urutan kembali normal: the bag cost (cost lampau tetap cost). Costs juga boleh kalau harganya masih sama.",
+  "wrong": [
+   [
+    "The customer asked how much did the bag cost.",
+    "Did hilang dalam laporan; urutannya normal: the bag cost."
+   ],
+   [
+    "The customer asked how much does the bag cost.",
+    "Does hilang dan urutan kembali normal: the bag cost."
+   ],
+   [
+    "The customer asked how much the bag did cost.",
+    "Did tidak dipakai di laporan pertanyaan; cukup the bag cost."
+   ]
+  ],
+  "alt": [
+   "The customer asked how much the bag costs."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Rudi bertanya apakah saya melihat kuncinya.",
+  "prompt": "Rudi asked me ___ (I / see) his keys.",
+  "hint": "asli: \"Have you seen my keys?\"",
+  "ans": "Rudi asked me if I had seen his keys.",
+  "why": "Yes/No → if; have seen mundur → had seen.",
+  "wrong": [
+   [
+    "Rudi asked me had I seen his keys.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if I had seen."
+   ],
+   [
+    "Rudi asked me if I seen his keys.",
+    "Seen butuh had di depannya: if I had seen."
+   ],
+   [
+    "Rudi asked me if had I seen his keys.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I had), bukan had I."
+   ]
+  ],
+  "alt": [
+   "Rudi asked me whether I had seen his keys."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Mbak Wati bertanya apa yang saya lakukan saat akhir pekan.",
+  "prompt": "Mbak Wati asked what ___ (I / do) at the weekend.",
+  "hint": "asli: \"What did you do at the weekend?\"",
+  "ans": "Mbak Wati asked what I had done at the weekend.",
+  "why": "Did hilang, urutan biasa; did do mundur → had done (I did juga boleh).",
+  "wrong": [
+   [
+    "Mbak Wati asked what did I do at the weekend.",
+    "Did hilang dalam laporan; urutannya normal: I had done atau I did."
+   ],
+   [
+    "Mbak Wati asked what had I done at the weekend.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I had), bukan had I."
+   ],
+   [
+    "Mbak Wati asked what I had did at the weekend.",
+    "Setelah had dipakai V3 (done), bukan V2 (did)."
+   ]
+  ],
+  "alt": [
+   "Mbak Wati asked what I did at the weekend."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Dokter bertanya apakah saya merokok.",
+  "prompt": "The doctor asked ___ (I / smoke).",
+  "hint": "asli: \"Do you smoke?\"",
+  "ans": "The doctor asked if I smoked.",
+  "why": "Yes/No → if; do hilang dan smoke mundur → smoked.",
+  "wrong": [
+   [
+    "The doctor asked did I smoke.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Did hilang dan urutannya normal: if I smoked."
+   ],
+   [
+    "The doctor asked if did I smoke.",
+    "Did hilang dalam laporan; cukup if I smoked."
+   ],
+   [
+    "The doctor asked do I smoke.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Do hilang dan kata kerjanya mundur: if I smoked."
+   ]
+  ],
+  "alt": [
+   "The doctor asked whether I smoked."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Bayu bertanya bus mana yang ke Malioboro.",
+  "prompt": "Bayu asked which bus ___ (go) to Malioboro.",
+  "hint": "asli: \"Which bus goes to Malioboro?\"",
+  "ans": "Bayu asked which bus went to Malioboro.",
+  "why": "Which bus adalah subjek, jadi langsung kata kerja: went. Goes juga boleh karena rutenya masih sama.",
+  "wrong": [
+   [
+    "Bayu asked which bus did go to Malioboro.",
+    "Which bus adalah subjek, jadi tanpa did: went."
+   ],
+   [
+    "Bayu asked which bus does go to Malioboro.",
+    "Which bus adalah subjek, jadi tanpa does: went atau goes."
+   ],
+   [
+    "Bayu asked which bus going to Malioboro.",
+    "Butuh kata kerja lengkap: went."
+   ]
+  ],
+  "alt": [
+   "Bayu asked which bus goes to Malioboro."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pak Anton bertanya kepada timnya kapan mereka bisa mulai.",
+  "prompt": "Pak Anton asked his team when ___ (they / can / start).",
+  "hint": "asli: \"When can you start?\"",
+  "ans": "Pak Anton asked his team when they could start.",
+  "why": "When, lalu urutan biasa; can mundur → could.",
+  "wrong": [
+   [
+    "Pak Anton asked his team when could they start.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (they could), bukan could they."
+   ],
+   [
+    "Pak Anton asked his team when can they start.",
+    "Urutan kembali normal dan can mundur → could: they could start."
+   ],
+   [
+    "Pak Anton asked his team when they could started.",
+    "Setelah could dipakai V1 (start), bukan V2."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Ibu bertanya apakah saya mau teh.",
+  "prompt": "Ibu asked me ___ (I / want) some tea.",
+  "hint": "asli: \"Do you want some tea?\"",
+  "ans": "Ibu asked me if I wanted some tea.",
+  "why": "Yes/No → if; do hilang dan want mundur → wanted.",
+  "wrong": [
+   [
+    "Ibu asked me did I want some tea.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Did hilang dan urutannya normal: if I wanted."
+   ],
+   [
+    "Ibu asked me do I want some tea.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Do hilang dan kata kerjanya mundur: if I wanted."
+   ],
+   [
+    "Ibu asked me if did I want some tea.",
+    "Did hilang dalam laporan; cukup if I wanted."
+   ]
+  ],
+  "alt": [
+   "Ibu asked me whether I wanted some tea."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Manajer bertanya kenapa kami terlambat pagi itu.",
+  "prompt": "The manager asked us why ___ (we / be) late that morning.",
+  "hint": "asli: \"Why are you late?\"",
+  "ans": "The manager asked us why we were late that morning.",
+  "why": "Why, lalu urutan biasa; are mundur → were.",
+  "wrong": [
+   [
+    "The manager asked us why were we late that morning.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (we were), bukan were we."
+   ],
+   [
+    "The manager asked us why are we late that morning.",
+    "Urutan kembali normal dan are mundur → were: we were."
+   ],
+   [
+    "The manager asked us why we was late that morning.",
+    "Subjeknya we, jadi were, bukan was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Dina bertanya di mana saya membeli sepatu saya.",
+  "prompt": "Dina asked me where ___ (I / buy) my shoes.",
+  "hint": "asli: \"Where did you buy your shoes?\"",
+  "ans": "Dina asked me where I had bought my shoes.",
+  "why": "Did hilang, urutan biasa; bought mundur → had bought (I bought juga boleh).",
+  "wrong": [
+   [
+    "Dina asked me where did I buy my shoes.",
+    "Did hilang dalam laporan; urutannya normal: I had bought atau I bought."
+   ],
+   [
+    "Dina asked me where had I bought my shoes.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I had), bukan had I."
+   ],
+   [
+    "Dina asked me where I had buy my shoes.",
+    "Setelah had dipakai V3 (bought), bukan V1."
+   ]
+  ],
+  "alt": [
+   "Dina asked me where I bought my shoes."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Satpam bertanya apakah kami punya janji temu.",
+  "prompt": "The guard asked whether ___ (we / have) an appointment.",
+  "hint": "asli: \"Do you have an appointment?\"",
+  "ans": "The guard asked whether we had an appointment.",
+  "why": "Setelah whether, do hilang dan urutan biasa; have mundur → had.",
+  "wrong": [
+   [
+    "The guard asked whether do we have an appointment.",
+    "Do hilang dan urutan kembali normal: we had."
+   ],
+   [
+    "The guard asked whether did we have an appointment.",
+    "Did hilang dalam laporan; cukup we had."
+   ],
+   [
+    "The guard asked whether had we an appointment.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (we had), bukan had we."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Tika bertanya kepada temannya apa yang dia masak untuk makan malam itu.",
+  "prompt": "Tika asked her friend what ___ (she / cook) for dinner that night.",
+  "hint": "asli: \"What are you cooking for dinner tonight?\"",
+  "ans": "Tika asked her friend what she was cooking for dinner that night.",
+  "why": "What, lalu urutan biasa; are cooking mundur → was cooking.",
+  "wrong": [
+   [
+    "Tika asked her friend what was she cooking for dinner that night.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (she was), bukan was she."
+   ],
+   [
+    "Tika asked her friend what is she cooking for dinner that night.",
+    "Urutan kembali normal dan is mundur → was: she was cooking."
+   ],
+   [
+    "Tika asked her friend what she cooking for dinner that night.",
+    "Past continuous butuh was: she was cooking."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Bos saya bertanya apakah saya sudah mengirim emailnya.",
+  "prompt": "My boss asked ___ (I / send) the email yet.",
+  "hint": "asli: \"Have you sent the email yet?\"",
+  "ans": "My boss asked if I had sent the email yet.",
+  "why": "Yes/No → if; have sent mundur → had sent.",
+  "wrong": [
+   [
+    "My boss asked had I sent the email yet.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Urutannya juga kembali normal: if I had sent."
+   ],
+   [
+    "My boss asked if I had send the email yet.",
+    "Setelah had dipakai V3 (sent), bukan V1."
+   ],
+   [
+    "My boss asked did I send the email yet.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Did hilang dalam laporan: if I had sent."
+   ]
+  ],
+  "alt": [
+   "My boss asked whether I had sent the email yet."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Seorang asing bertanya kepada saya jam berapa saat itu.",
+  "prompt": "A stranger asked me what time ___ (it / be).",
+  "hint": "asli: \"What time is it?\"",
+  "ans": "A stranger asked me what time it was.",
+  "why": "What time, lalu urutan biasa; is mundur → was.",
+  "wrong": [
+   [
+    "A stranger asked me what time was it.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (it was), bukan was it."
+   ],
+   [
+    "A stranger asked me what time is it.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (it was), bukan is it."
+   ],
+   [
+    "A stranger asked me what time it were.",
+    "Subjeknya it, jadi was, bukan were."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Reza bertanya apakah saya akan ada di kantor keesokan harinya.",
+  "prompt": "Reza asked whether ___ (I / will / be) at the office the next day.",
+  "hint": "asli: \"Will you be at the office tomorrow?\"",
+  "ans": "Reza asked whether I would be at the office the next day.",
+  "why": "Setelah whether, urutan biasa; will mundur → would.",
+  "wrong": [
+   [
+    "Reza asked whether would I be at the office the next day.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I would), bukan would I."
+   ],
+   [
+    "Reza asked whether I will be at the office the next day.",
+    "Will mundur menjadi would; keterangan waktunya pun sudah bergeser ke the next day."
+   ],
+   [
+    "Reza asked whether I would been at the office the next day.",
+    "Setelah would dipakai V1 (be), bukan V3."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Pak Lurah bertanya berapa orang yang datang ke pertemuan sehari sebelumnya.",
+  "prompt": "Pak Lurah asked how many people ___ (come) to the meeting the day before.",
+  "hint": "asli: \"How many people came to the meeting yesterday?\"",
+  "ans": "Pak Lurah asked how many people had come to the meeting the day before.",
+  "why": "How many people adalah subjek, jadi langsung kata kerja; came mundur → had come (came juga boleh).",
+  "wrong": [
+   [
+    "Pak Lurah asked how many people did come to the meeting the day before.",
+    "How many people adalah subjek, jadi tanpa did: had come atau came."
+   ],
+   [
+    "Pak Lurah asked how many people have come to the meeting the day before.",
+    "Present perfect tidak dipakai dengan waktu lampau yang jelas (the day before)."
+   ],
+   [
+    "Pak Lurah asked how many people had came to the meeting the day before.",
+    "Setelah had dipakai V3 (come), bukan V2 (came)."
+   ]
+  ],
+  "alt": [
+   "Pak Lurah asked how many people came to the meeting the day before."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep2",
+  "promptId": "Fitri bertanya apakah saya suka tinggal di Bandung.",
+  "prompt": "Fitri asked me ___ (I / like) living in Bandung.",
+  "hint": "asli: \"Do you like living in Bandung?\"",
+  "ans": "Fitri asked me if I liked living in Bandung.",
+  "why": "Yes/No → if; do hilang dan like mundur → liked.",
+  "wrong": [
+   [
+    "Fitri asked me did I like living in Bandung.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Did hilang dan urutannya normal: if I liked."
+   ],
+   [
+    "Fitri asked me do I like living in Bandung.",
+    "Pertanyaan Yes/No dalam laporan butuh if atau whether. Do hilang dan kata kerjanya mundur: if I liked."
+   ],
+   [
+    "Fitri asked me if liked I living in Bandung.",
+    "Setelah asked, urutan kembali seperti kalimat biasa: subjek dulu, baru kata kerja (I liked), bukan liked I."
+   ]
+  ],
+  "alt": [
+   "Fitri asked me whether I liked living in Bandung."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Dokter menyuruh saya istirahat di rumah.",
+  "prompt": "The doctor told me ___ (rest) at home.",
+  "hint": "asli: \"Rest at home.\"",
+  "ans": "The doctor told me to rest at home.",
+  "why": "Perintah → told + orang + to V1: told me to rest.",
+  "wrong": [
+   [
+    "The doctor told me rest at home.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to rest."
+   ],
+   [
+    "The doctor told me resting at home.",
+    "Setelah told / asked + orang dipakai to + V1 (to rest), bukan V-ing."
+   ],
+   [
+    "The doctor told me that rest at home.",
+    "Perintah tidak memakai that; pakai to rest."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Bos kami melarang kami terlambat.",
+  "prompt": "Our boss told us ___ (not / be) late.",
+  "hint": "asli: \"Don't be late.\"",
+  "ans": "Our boss told us not to be late.",
+  "why": "Larangan → told + orang + not to V1: told us not to be late.",
+  "wrong": [
+   [
+    "Our boss told us don't be late.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to be."
+   ],
+   [
+    "Our boss told us not be late.",
+    "Not saja tidak cukup; larangan dalam laporan memakai not to be."
+   ],
+   [
+    "Our boss told us don't to be late.",
+    "Don't tidak dipakai di laporan; pakai not to be."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Rina meminta saya menutup jendela.",
+  "prompt": "Rina asked me ___ (close) the window.",
+  "hint": "asli: \"Could you close the window, please?\"",
+  "ans": "Rina asked me to close the window.",
+  "why": "Permintaan → asked + orang + to V1: asked me to close.",
+  "wrong": [
+   [
+    "Rina asked me close the window.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to close."
+   ],
+   [
+    "Rina asked me closing the window.",
+    "Setelah told / asked + orang dipakai to + V1 (to close), bukan V-ing."
+   ],
+   [
+    "Rina asked me for close the window.",
+    "Bukan for; permintaan dalam laporan memakai to + V1: to close."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pak Hadi menyuruh kami menunggu di luar.",
+  "prompt": "Pak Hadi ___ (tell / we) to wait outside.",
+  "hint": "asli: \"Wait outside.\"",
+  "ans": "Pak Hadi told us to wait outside.",
+  "why": "Perintah → told + orang (bentuk objek: us) + to V1.",
+  "wrong": [
+   [
+    "Pak Hadi said us to wait outside.",
+    "Say tidak langsung diikuti orang; untuk perintah pakai told us."
+   ],
+   [
+    "Pak Hadi told to us to wait outside.",
+    "Tell langsung diikuti orang tanpa to: told us."
+   ],
+   [
+    "Pak Hadi told we to wait outside.",
+    "Setelah told dipakai kata ganti objek: us, bukan we."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Bu Sari meminta murid-murid tidak memakai ponsel di kelas.",
+  "prompt": "Bu Sari asked the students ___ (not / use) their phones in class.",
+  "hint": "asli: \"Please don't use your phones in class.\"",
+  "ans": "Bu Sari asked the students not to use their phones in class.",
+  "why": "Permintaan negatif → asked + orang + not to V1.",
+  "wrong": [
+   [
+    "Bu Sari asked the students don't use their phones in class.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to use."
+   ],
+   [
+    "Bu Sari asked the students to don't use their phones in class.",
+    "Don't tidak dipakai di laporan; pakai not to use."
+   ],
+   [
+    "Bu Sari asked the students not using their phones in class.",
+    "Larangan dalam laporan memakai not to + V1: not to use."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Ibu menyuruh adik laki-lakiku membereskan kamarnya.",
+  "prompt": "Mum told my little brother ___ (tidy) his room.",
+  "hint": "asli: \"Tidy your room.\"",
+  "ans": "Mum told my little brother to tidy his room.",
+  "why": "Perintah → told + orang + to V1: to tidy.",
+  "wrong": [
+   [
+    "Mum told my little brother tidy his room.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to tidy."
+   ],
+   [
+    "Mum told my little brother tidies his room.",
+    "Setelah told + orang dipakai to + V1: to tidy."
+   ],
+   [
+    "Mum told my little brother to tidied his room.",
+    "Setelah to dipakai V1 (tidy), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Satpam menyuruh kami parkir di belakang gedung.",
+  "prompt": "The security guard told us ___ (park) behind the building.",
+  "hint": "asli: \"Park behind the building.\"",
+  "ans": "The security guard told us to park behind the building.",
+  "why": "Perintah → told + orang + to V1: to park.",
+  "wrong": [
+   [
+    "The security guard told us park behind the building.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to park."
+   ],
+   [
+    "The security guard told us parking behind the building.",
+    "Setelah told / asked + orang dipakai to + V1 (to park), bukan V-ing."
+   ],
+   [
+    "The security guard told us to parked behind the building.",
+    "Setelah to dipakai V1 (park), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Dina meminta rekan kerjanya membantunya membuat slide.",
+  "prompt": "Dina asked her colleague ___ (help) her with the slides.",
+  "hint": "asli: \"Can you help me with the slides?\"",
+  "ans": "Dina asked her colleague to help her with the slides.",
+  "why": "Permintaan → asked + orang + to V1: to help.",
+  "wrong": [
+   [
+    "Dina asked her colleague help her with the slides.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to help."
+   ],
+   [
+    "Dina asked her colleague helping her with the slides.",
+    "Setelah told / asked + orang dipakai to + V1 (to help), bukan V-ing."
+   ],
+   [
+    "Dina asked her colleague for help her with the slides.",
+    "Asked for help tidak diikuti her with …; pakai asked her colleague to help her."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pak Rudi meminta saya mengirim tagihannya sebelum hari Jumat.",
+  "prompt": "Pak Rudi ___ (ask / I) to send the invoice before Friday.",
+  "hint": "asli: \"Could you send the invoice before Friday?\"",
+  "ans": "Pak Rudi asked me to send the invoice before Friday.",
+  "why": "Permintaan → asked + orang (bentuk objek: me) + to V1.",
+  "wrong": [
+   [
+    "Pak Rudi said me to send the invoice before Friday.",
+    "Say tidak langsung diikuti orang; untuk permintaan pakai asked me."
+   ],
+   [
+    "Pak Rudi asked to me to send the invoice before Friday.",
+    "Ask langsung diikuti orang tanpa to: asked me."
+   ],
+   [
+    "Pak Rudi asked I to send the invoice before Friday.",
+    "Setelah asked dipakai kata ganti objek: me, bukan I."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Guru melarang murid-murid berbicara selama ujian.",
+  "prompt": "The teacher told the class ___ (not / talk) during the test.",
+  "hint": "asli: \"Don't talk during the test.\"",
+  "ans": "The teacher told the class not to talk during the test.",
+  "why": "Larangan → told + orang + not to V1.",
+  "wrong": [
+   [
+    "The teacher told the class don't talk during the test.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to talk."
+   ],
+   [
+    "The teacher told the class not talk during the test.",
+    "Not saja tidak cukup; larangan dalam laporan memakai not to talk."
+   ],
+   [
+    "The teacher told the class no talk during the test.",
+    "Larangan dalam laporan memakai not to + V1: not to talk."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Tetangga meminta kami mengecilkan musiknya.",
+  "prompt": "My neighbour asked us ___ (turn) the music down.",
+  "hint": "asli: \"Could you turn the music down?\"",
+  "ans": "My neighbour asked us to turn the music down.",
+  "why": "Permintaan → asked + orang + to V1: to turn.",
+  "wrong": [
+   [
+    "My neighbour asked us turn the music down.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to turn."
+   ],
+   [
+    "My neighbour asked us turning the music down.",
+    "Setelah told / asked + orang dipakai to + V1 (to turn), bukan V-ing."
+   ],
+   [
+    "My neighbour asked us that turn the music down.",
+    "Permintaan tidak memakai that; pakai to turn."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pilot menyuruh penumpang memasang sabuk pengaman.",
+  "prompt": "The pilot told the passengers ___ (fasten) their seatbelts.",
+  "hint": "asli: \"Fasten your seatbelts.\"",
+  "ans": "The pilot told the passengers to fasten their seatbelts.",
+  "why": "Perintah → told + orang + to V1: to fasten.",
+  "wrong": [
+   [
+    "The pilot told the passengers fasten their seatbelts.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to fasten."
+   ],
+   [
+    "The pilot told the passengers fastening their seatbelts.",
+    "Setelah told / asked + orang dipakai to + V1 (to fasten), bukan V-ing."
+   ],
+   [
+    "The pilot told the passengers to fastened their seatbelts.",
+    "Setelah to dipakai V1 (fasten), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Andi meminta saya tidak memberi tahu siapa pun tentang kejutan itu.",
+  "prompt": "Andi asked me ___ (not / tell) anyone about the surprise.",
+  "hint": "asli: \"Please don't tell anyone about the surprise.\"",
+  "ans": "Andi asked me not to tell anyone about the surprise.",
+  "why": "Permintaan negatif → asked + orang + not to V1.",
+  "wrong": [
+   [
+    "Andi asked me don't tell anyone about the surprise.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to tell."
+   ],
+   [
+    "Andi asked me not tell anyone about the surprise.",
+    "Not saja tidak cukup; larangan dalam laporan memakai not to tell."
+   ],
+   [
+    "Andi asked me to don't tell anyone about the surprise.",
+    "Don't tidak dipakai di laporan; pakai not to tell."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Bu Lina menyuruh staf baru memakai kartu identitas mereka.",
+  "prompt": "Bu Lina ___ (say / tell) the new staff to wear their ID cards.",
+  "hint": "perintah + orang",
+  "ans": "Bu Lina told the new staff to wear their ID cards.",
+  "why": "Perintah dengan orang → told + orang + to V1.",
+  "wrong": [
+   [
+    "Bu Lina said the new staff to wear their ID cards.",
+    "Say tidak langsung diikuti orang; untuk perintah pakai told the new staff."
+   ],
+   [
+    "Bu Lina told to the new staff to wear their ID cards.",
+    "Tell langsung diikuti orang tanpa to: told the new staff."
+   ],
+   [
+    "Bu Lina tell the new staff to wear their ID cards.",
+    "Ceritanya lampau dan subjeknya Bu Lina; pakai told."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pelayan meminta kami menunggu beberapa menit.",
+  "prompt": "The waiter asked us ___ (wait) a few minutes.",
+  "hint": "asli: \"Could you wait a few minutes?\"",
+  "ans": "The waiter asked us to wait a few minutes.",
+  "why": "Permintaan → asked + orang + to V1: to wait.",
+  "wrong": [
+   [
+    "The waiter asked us wait a few minutes.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to wait."
+   ],
+   [
+    "The waiter asked us waiting a few minutes.",
+    "Setelah told / asked + orang dipakai to + V1 (to wait), bukan V-ing."
+   ],
+   [
+    "The waiter asked us for wait a few minutes.",
+    "Bukan for; permintaan dalam laporan memakai to + V1: to wait."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Ayah melarang saya menyetir terlalu cepat.",
+  "prompt": "My father told me ___ (not / drive) too fast.",
+  "hint": "asli: \"Don't drive too fast.\"",
+  "ans": "My father told me not to drive too fast.",
+  "why": "Larangan → told + orang + not to V1.",
+  "wrong": [
+   [
+    "My father told me don't drive too fast.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to drive."
+   ],
+   [
+    "My father told me to don't drive too fast.",
+    "Don't tidak dipakai di laporan; pakai not to drive."
+   ],
+   [
+    "My father told me not driving too fast.",
+    "Larangan dalam laporan memakai not to + V1: not to drive."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Sari meminta Budi menjemputnya di bandara.",
+  "prompt": "Sari ___ (ask / Budi) to pick her up at the airport.",
+  "hint": "asli: \"Can you pick me up at the airport?\"",
+  "ans": "Sari asked Budi to pick her up at the airport.",
+  "why": "Permintaan → asked + orang + to V1: asked Budi to pick her up.",
+  "wrong": [
+   [
+    "Sari said Budi to pick her up at the airport.",
+    "Say tidak langsung diikuti orang; untuk permintaan pakai asked Budi."
+   ],
+   [
+    "Sari asked to Budi to pick her up at the airport.",
+    "Ask langsung diikuti orang tanpa to: asked Budi."
+   ],
+   [
+    "Sari told to Budi to pick her up at the airport.",
+    "Tell langsung diikuti orang tanpa to; untuk permintaan sopan pakai asked Budi."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Manajer menyuruh semua orang menyelesaikan laporan sebelum hari Jumat.",
+  "prompt": "The manager told everyone ___ (finish) the reports by Friday.",
+  "hint": "asli: \"Finish the reports by Friday.\"",
+  "ans": "The manager told everyone to finish the reports by Friday.",
+  "why": "Perintah → told + orang + to V1: to finish.",
+  "wrong": [
+   [
+    "The manager told everyone finish the reports by Friday.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to finish."
+   ],
+   [
+    "The manager told everyone finishing the reports by Friday.",
+    "Setelah told / asked + orang dipakai to + V1 (to finish), bukan V-ing."
+   ],
+   [
+    "The manager told everyone to finished the reports by Friday.",
+    "Setelah to dipakai V1 (finish), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Ibu meminta saya membeli telur di warung.",
+  "prompt": "Mum asked me ___ (buy) some eggs at the warung.",
+  "hint": "asli: \"Can you buy some eggs at the warung?\"",
+  "ans": "Mum asked me to buy some eggs at the warung.",
+  "why": "Permintaan → asked + orang + to V1: to buy.",
+  "wrong": [
+   [
+    "Mum asked me buy some eggs at the warung.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to buy."
+   ],
+   [
+    "Mum asked me buying some eggs at the warung.",
+    "Setelah told / asked + orang dipakai to + V1 (to buy), bukan V-ing."
+   ],
+   [
+    "Mum asked me to bought some eggs at the warung.",
+    "Setelah to dipakai V1 (buy), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Polisi menyuruh pengemudi itu menunjukkan SIM-nya.",
+  "prompt": "The police officer told the driver ___ (show) his licence.",
+  "hint": "asli: \"Show me your licence.\"",
+  "ans": "The police officer told the driver to show his licence.",
+  "why": "Perintah → told + orang + to V1: to show.",
+  "wrong": [
+   [
+    "The police officer told the driver show his licence.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to show."
+   ],
+   [
+    "The police officer told the driver showing his licence.",
+    "Setelah told / asked + orang dipakai to + V1 (to show), bukan V-ing."
+   ],
+   [
+    "The police officer told the driver that show his licence.",
+    "Perintah tidak memakai that; pakai to show."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Rani meminta kami tidak berisik karena bayinya sedang tidur.",
+  "prompt": "Rani asked us ___ (not / make) noise because the baby was sleeping.",
+  "hint": "asli: \"Please don't make noise. The baby is sleeping.\"",
+  "ans": "Rani asked us not to make noise because the baby was sleeping.",
+  "why": "Permintaan negatif → asked + orang + not to V1.",
+  "wrong": [
+   [
+    "Rani asked us don't make noise because the baby was sleeping.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to make."
+   ],
+   [
+    "Rani asked us not make noise because the baby was sleeping.",
+    "Not saja tidak cukup; larangan dalam laporan memakai not to make."
+   ],
+   [
+    "Rani asked us to don't make noise because the baby was sleeping.",
+    "Don't tidak dipakai di laporan; pakai not to make."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pelatih menyuruh kami minum lebih banyak air.",
+  "prompt": "The trainer told us ___ (drink) more water.",
+  "hint": "asli: \"Drink more water.\"",
+  "ans": "The trainer told us to drink more water.",
+  "why": "Perintah → told + orang + to V1: to drink.",
+  "wrong": [
+   [
+    "The trainer told us drink more water.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to drink."
+   ],
+   [
+    "The trainer told us drinking more water.",
+    "Setelah told / asked + orang dipakai to + V1 (to drink), bukan V-ing."
+   ],
+   [
+    "The trainer told us to drank more water.",
+    "Setelah to dipakai V1 (drink), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Bu Dewi bilang ke saya agar tidak mengkhawatirkan tenggatnya.",
+  "prompt": "Bu Dewi ___ (tell / I) not to worry about the deadline.",
+  "hint": "asli: \"Don't worry about the deadline.\"",
+  "ans": "Bu Dewi told me not to worry about the deadline.",
+  "why": "Larangan → told + orang (bentuk objek: me) + not to V1.",
+  "wrong": [
+   [
+    "Bu Dewi told I not to worry about the deadline.",
+    "Setelah told dipakai kata ganti objek: me, bukan I."
+   ],
+   [
+    "Bu Dewi said me not to worry about the deadline.",
+    "Say tidak langsung diikuti orang; pakai told me."
+   ],
+   [
+    "Bu Dewi told to me not to worry about the deadline.",
+    "Tell langsung diikuti orang tanpa to: told me."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pemilik kos meminta kami membayar sewa tepat waktu.",
+  "prompt": "Our landlord asked us ___ (pay) the rent on time.",
+  "hint": "asli: \"Please pay the rent on time.\"",
+  "ans": "Our landlord asked us to pay the rent on time.",
+  "why": "Permintaan → asked + orang + to V1: to pay.",
+  "wrong": [
+   [
+    "Our landlord asked us pay the rent on time.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to pay."
+   ],
+   [
+    "Our landlord asked us paying the rent on time.",
+    "Setelah told / asked + orang dipakai to + V1 (to pay), bukan V-ing."
+   ],
+   [
+    "Our landlord asked us to paid the rent on time.",
+    "Setelah to dipakai V1 (pay), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pustakawan melarang murid-murid makan di perpustakaan.",
+  "prompt": "The librarian told the students ___ (not / eat) in the library.",
+  "hint": "asli: \"Don't eat in the library.\"",
+  "ans": "The librarian told the students not to eat in the library.",
+  "why": "Larangan → told + orang + not to V1.",
+  "wrong": [
+   [
+    "The librarian told the students don't eat in the library.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to eat."
+   ],
+   [
+    "The librarian told the students to don't eat in the library.",
+    "Don't tidak dipakai di laporan; pakai not to eat."
+   ],
+   [
+    "The librarian told the students not eating in the library.",
+    "Larangan dalam laporan memakai not to + V1: not to eat."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Yuda meminta kakak perempuannya meminjaminya uang.",
+  "prompt": "Yuda asked his sister ___ (lend) him some money.",
+  "hint": "asli: \"Can you lend me some money?\"",
+  "ans": "Yuda asked his sister to lend him some money.",
+  "why": "Permintaan → asked + orang + to V1: to lend.",
+  "wrong": [
+   [
+    "Yuda asked his sister lend him some money.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to lend."
+   ],
+   [
+    "Yuda asked his sister lending him some money.",
+    "Setelah told / asked + orang dipakai to + V1 (to lend), bukan V-ing."
+   ],
+   [
+    "Yuda asked his sister lends him some money.",
+    "Setelah asked + orang dipakai to + V1: to lend."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Petugas HR menyuruh saya membawa KTP di hari pertama.",
+  "prompt": "The HR officer told me ___ (bring) my KTP on the first day.",
+  "hint": "asli: \"Bring your KTP on the first day.\"",
+  "ans": "The HR officer told me to bring my KTP on the first day.",
+  "why": "Perintah → told + orang + to V1: to bring.",
+  "wrong": [
+   [
+    "The HR officer told me bring my KTP on the first day.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to bring."
+   ],
+   [
+    "The HR officer told me bringing my KTP on the first day.",
+    "Setelah told / asked + orang dipakai to + V1 (to bring), bukan V-ing."
+   ],
+   [
+    "The HR officer told me to brought my KTP on the first day.",
+    "Setelah to dipakai V1 (bring), bukan bentuk lampau."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Mas Arif meminta sopir berhenti di dekat masjid.",
+  "prompt": "Mas Arif asked the driver ___ (stop) near the mosque.",
+  "hint": "asli: \"Could you stop near the mosque?\"",
+  "ans": "Mas Arif asked the driver to stop near the mosque.",
+  "why": "Permintaan → asked + orang + to V1: to stop.",
+  "wrong": [
+   [
+    "Mas Arif asked the driver stop near the mosque.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to stop."
+   ],
+   [
+    "Mas Arif asked the driver stopping near the mosque.",
+    "Setelah told / asked + orang dipakai to + V1 (to stop), bukan V-ing."
+   ],
+   [
+    "Mas Arif asked the driver for stop near the mosque.",
+    "Bukan for; permintaan dalam laporan memakai to + V1: to stop."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Pak Guru mengingatkan kami agar tidak lupa PR.",
+  "prompt": "Pak Guru told us ___ (not / forget) our homework.",
+  "hint": "asli: \"Don't forget your homework.\"",
+  "ans": "Pak Guru told us not to forget our homework.",
+  "why": "Larangan → told + orang + not to V1.",
+  "wrong": [
+   [
+    "Pak Guru told us don't forget our homework.",
+    "Larangan (Don't …) dalam laporan menjadi not to + V1: not to forget."
+   ],
+   [
+    "Pak Guru told us not forget our homework.",
+    "Not saja tidak cukup; larangan dalam laporan memakai not to forget."
+   ],
+   [
+    "Pak Guru told us to don't forget our homework.",
+    "Don't tidak dipakai di laporan; pakai not to forget."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rep3",
+  "promptId": "Rekan kerja saya meminta saya menggantikan shift-nya hari Sabtu.",
+  "prompt": "My colleague asked me ___ (cover) her shift on Saturday.",
+  "hint": "asli: \"Could you cover my shift on Saturday?\"",
+  "ans": "My colleague asked me to cover her shift on Saturday.",
+  "why": "Permintaan → asked + orang + to V1: to cover.",
+  "wrong": [
+   [
+    "My colleague asked me cover her shift on Saturday.",
+    "Perintah dan permintaan dalam laporan memakai to + V1: to cover."
+   ],
+   [
+    "My colleague asked me covering her shift on Saturday.",
+    "Setelah told / asked + orang dipakai to + V1 (to cover), bukan V-ing."
+   ],
+   [
+    "My colleague asked me covers her shift on Saturday.",
+    "Setelah asked + orang dipakai to + V1: to cover."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ }
+]

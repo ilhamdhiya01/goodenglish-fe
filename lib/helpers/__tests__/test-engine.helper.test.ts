@@ -11,11 +11,15 @@ import bedo from "@/lib/content/practice/bedo.json";
 import comp from "@/lib/content/practice/comp.json";
 import cond from "@/lib/content/practice/cond.json";
 import conj from "@/lib/content/practice/conj.json";
+import emph from "@/lib/content/practice/emph.json";
 import irr from "@/lib/content/practice/irr.json";
 import modal from "@/lib/content/practice/modal.json";
 import pasif from "@/lib/content/practice/pasif.json";
 import prep from "@/lib/content/practice/prep.json";
 import pron from "@/lib/content/practice/pron.json";
+import rel from "@/lib/content/practice/rel.json";
+import rep from "@/lib/content/practice/rep.json";
+import tag from "@/lib/content/practice/tag.json";
 import tense from "@/lib/content/practice/tense.json";
 import thit from "@/lib/content/practice/thit.json";
 import ving from "@/lib/content/practice/ving.json";
@@ -55,6 +59,10 @@ const BANKS: Record<PracticeTopic, unknown> = {
   pasif,
   ving,
   cond,
+  rel,
+  rep,
+  emph,
+  tag,
 };
 const gens = Object.fromEntries(
   (Object.keys(BANKS) as PracticeTopic[]).map((t) => [

@@ -1,0 +1,1518 @@
+[
+ {
+  "set": "rel1",
+  "promptId": "Pak Budi adalah guru yang mengajar bahasa Inggris di sekolah kami.",
+  "prompt": "Pak Budi is the teacher ___ (who / which / that / where) teaches English at our school.",
+  "hint": "orang (guru)",
+  "ans": "Pak Budi is the teacher who teaches English at our school.",
+  "why": "The teacher adalah orang dan langsung diikuti kata kerja (teaches), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "Pak Budi is the teacher which teaches English at our school.",
+    "Which untuk benda atau hewan, padahal The teacher adalah orang; pakai who (atau that)."
+   ],
+   [
+    "Pak Budi is the teacher what teaches English at our school.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "Pak Budi is the teacher where teaches English at our school.",
+    "Where untuk tempat terjadinya sesuatu; The teacher adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "Pak Budi is the teacher that teaches English at our school."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Perempuan yang tinggal di sebelah rumah kami bekerja di rumah sakit.",
+  "prompt": "The woman ___ (who / which / that / where) lives next to us works at a hospital.",
+  "hint": "orang (tetangga)",
+  "ans": "The woman who lives next to us works at a hospital.",
+  "why": "The woman adalah orang dan langsung diikuti kata kerja (lives), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "The woman which lives next to us works at a hospital.",
+    "Which untuk benda atau hewan, padahal The woman adalah orang; pakai who (atau that)."
+   ],
+   [
+    "The woman what lives next to us works at a hospital.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "The woman where lives next to us works at a hospital.",
+    "Where untuk tempat terjadinya sesuatu; The woman adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "The woman that lives next to us works at a hospital."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Aku punya teman yang bekerja di sebuah bank di Surabaya.",
+  "prompt": "I have a friend ___ (who / which / that / where) works at a bank in Surabaya.",
+  "hint": "orang (teman)",
+  "ans": "I have a friend who works at a bank in Surabaya.",
+  "why": "A friend adalah orang dan langsung diikuti kata kerja (works), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "I have a friend which works at a bank in Surabaya.",
+    "Which untuk benda atau hewan, padahal A friend adalah orang; pakai who (atau that)."
+   ],
+   [
+    "I have a friend what works at a bank in Surabaya.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "I have a friend where works at a bank in Surabaya.",
+    "Where untuk tempat terjadinya sesuatu; A friend adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "I have a friend that works at a bank in Surabaya."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Orang-orang yang datang terlambat harus menunggu di luar.",
+  "prompt": "The people ___ (who / which / that / where) came late had to wait outside.",
+  "hint": "orang (jamak)",
+  "ans": "The people who came late had to wait outside.",
+  "why": "The people adalah orang dan langsung diikuti kata kerja (came), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "The people which came late had to wait outside.",
+    "Which untuk benda atau hewan, padahal The people adalah orang; pakai who (atau that)."
+   ],
+   [
+    "The people what came late had to wait outside.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "The people where came late had to wait outside.",
+    "Where untuk tempat terjadinya sesuatu; The people adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "The people that came late had to wait outside."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Siapa nama laki-laki yang meneleponmu tadi pagi?",
+  "prompt": "What is the name of the man ___ (who / which / that / where) called you this morning?",
+  "hint": "orang (penelepon)",
+  "ans": "What is the name of the man who called you this morning?",
+  "why": "The man adalah orang dan langsung diikuti kata kerja (called), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "What is the name of the man which called you this morning?",
+    "Which untuk benda atau hewan, padahal The man adalah orang; pakai who (atau that)."
+   ],
+   [
+    "What is the name of the man what called you this morning?",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "What is the name of the man where called you this morning?",
+    "Where untuk tempat terjadinya sesuatu; The man adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "What is the name of the man that called you this morning?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kami butuh seseorang yang bisa berbahasa Jepang.",
+  "prompt": "We need someone ___ (who / which / that / where) can speak Japanese.",
+  "hint": "orang (seseorang)",
+  "ans": "We need someone who can speak Japanese.",
+  "why": "Someone adalah orang dan langsung diikuti kata kerja (can speak), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "We need someone which can speak Japanese.",
+    "Which untuk benda atau hewan, padahal Someone adalah orang; pakai who (atau that)."
+   ],
+   [
+    "We need someone what can speak Japanese.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "We need someone where can speak Japanese.",
+    "Where untuk tempat terjadinya sesuatu; Someone adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "We need someone that can speak Japanese."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Dokter yang memeriksa ayahku sangat ramah.",
+  "prompt": "The doctor ___ (who / which / that / where) examined my father was very friendly.",
+  "hint": "orang (dokter)",
+  "ans": "The doctor who examined my father was very friendly.",
+  "why": "The doctor adalah orang dan langsung diikuti kata kerja (examined), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "The doctor which examined my father was very friendly.",
+    "Which untuk benda atau hewan, padahal The doctor adalah orang; pakai who (atau that)."
+   ],
+   [
+    "The doctor what examined my father was very friendly.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "The doctor where examined my father was very friendly.",
+    "Where untuk tempat terjadinya sesuatu; The doctor adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "The doctor that examined my father was very friendly."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Rina adalah rekan kerja yang selalu membantuku.",
+  "prompt": "Rina is the colleague ___ (who / which / that / where) always helps me.",
+  "hint": "orang (rekan kerja)",
+  "ans": "Rina is the colleague who always helps me.",
+  "why": "The colleague adalah orang dan langsung diikuti kata kerja (helps), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "Rina is the colleague which always helps me.",
+    "Which untuk benda atau hewan, padahal The colleague adalah orang; pakai who (atau that)."
+   ],
+   [
+    "Rina is the colleague what always helps me.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "Rina is the colleague where always helps me.",
+    "Where untuk tempat terjadinya sesuatu; The colleague adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "Rina is the colleague that always helps me."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Pelanggan yang komplain kemarin sudah menerima pengembalian dana.",
+  "prompt": "The customer ___ (who / which / that / where) complained yesterday has received a refund.",
+  "hint": "orang (pelanggan)",
+  "ans": "The customer who complained yesterday has received a refund.",
+  "why": "The customer adalah orang dan langsung diikuti kata kerja (complained), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "The customer which complained yesterday has received a refund.",
+    "Which untuk benda atau hewan, padahal The customer adalah orang; pakai who (atau that)."
+   ],
+   [
+    "The customer what complained yesterday has received a refund.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "The customer where complained yesterday has received a refund.",
+    "Where untuk tempat terjadinya sesuatu; The customer adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "The customer that complained yesterday has received a refund."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Anak-anak yang bermain di taman itu tetangga kami.",
+  "prompt": "The children ___ (who / which / that / where) are playing in the park are our neighbors.",
+  "hint": "orang (anak-anak)",
+  "ans": "The children who are playing in the park are our neighbors.",
+  "why": "The children adalah orang dan langsung diikuti kata kerja (are playing), jadi pakai who. That juga benar.",
+  "wrong": [
+   [
+    "The children which are playing in the park are our neighbors.",
+    "Which untuk benda atau hewan, padahal The children adalah orang; pakai who (atau that)."
+   ],
+   [
+    "The children what are playing in the park are our neighbors.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; untuk orang pakai who (atau that)."
+   ],
+   [
+    "The children where are playing in the park are our neighbors.",
+    "Where untuk tempat terjadinya sesuatu; The children adalah orang, jadi pakai who (atau that)."
+   ]
+  ],
+  "alt": [
+   "The children that are playing in the park are our neighbors."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Ini bus yang pergi ke Bogor.",
+  "prompt": "This is the bus ___ (who / which / that / where) goes to Bogor.",
+  "hint": "benda (bus)",
+  "ans": "This is the bus which goes to Bogor.",
+  "why": "The bus adalah benda dan langsung diikuti kata kerja (goes), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "This is the bus who goes to Bogor.",
+    "Who hanya untuk orang, padahal The bus adalah benda; pakai which (atau that)."
+   ],
+   [
+    "This is the bus what goes to Bogor.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "This is the bus where goes to Bogor.",
+    "Where untuk tempat terjadinya sesuatu; The bus bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "This is the bus that goes to Bogor."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Laptop yang ada di meja itu milik Pak Andi.",
+  "prompt": "The laptop ___ (who / which / that / where) is on the desk belongs to Pak Andi.",
+  "hint": "benda (laptop)",
+  "ans": "The laptop which is on the desk belongs to Pak Andi.",
+  "why": "The laptop adalah benda dan langsung diikuti kata kerja (is), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The laptop who is on the desk belongs to Pak Andi.",
+    "Who hanya untuk orang, padahal The laptop adalah benda; pakai which (atau that)."
+   ],
+   [
+    "The laptop what is on the desk belongs to Pak Andi.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The laptop where is on the desk belongs to Pak Andi.",
+    "Where untuk tempat terjadinya sesuatu; The laptop bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The laptop that is on the desk belongs to Pak Andi."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Aku suka lagu yang diputar di radio tadi.",
+  "prompt": "I like the song ___ (who / which / that / where) was playing on the radio just now.",
+  "hint": "benda (lagu)",
+  "ans": "I like the song which was playing on the radio just now.",
+  "why": "The song adalah benda dan langsung diikuti kata kerja (was playing), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "I like the song who was playing on the radio just now.",
+    "Who hanya untuk orang, padahal The song adalah benda; pakai which (atau that)."
+   ],
+   [
+    "I like the song what was playing on the radio just now.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "I like the song where was playing on the radio just now.",
+    "Where untuk tempat terjadinya sesuatu; The song bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "I like the song that was playing on the radio just now."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kereta yang berangkat jam tujuh selalu penuh.",
+  "prompt": "The train ___ (who / which / that / where) leaves at seven is always full.",
+  "hint": "benda (kereta)",
+  "ans": "The train which leaves at seven is always full.",
+  "why": "The train adalah benda dan langsung diikuti kata kerja (leaves), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The train who leaves at seven is always full.",
+    "Who hanya untuk orang, padahal The train adalah benda; pakai which (atau that)."
+   ],
+   [
+    "The train what leaves at seven is always full.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The train where leaves at seven is always full.",
+    "Where untuk tempat terjadinya sesuatu; The train bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The train that leaves at seven is always full."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kami punya kucing yang suka tidur di atas laptopku.",
+  "prompt": "We have a cat ___ (who / which / that / where) likes to sleep on my laptop.",
+  "hint": "hewan (kucing)",
+  "ans": "We have a cat which likes to sleep on my laptop.",
+  "why": "A cat adalah hewan dan langsung diikuti kata kerja (likes), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "We have a cat whose likes to sleep on my laptop.",
+    "Whose harus diikuti kata benda milik kucing itu (whose tail); di sini langsung kata kerja, jadi pakai which (atau that)."
+   ],
+   [
+    "We have a cat what likes to sleep on my laptop.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "We have a cat where likes to sleep on my laptop.",
+    "Where untuk tempat terjadinya sesuatu; A cat bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "We have a cat that likes to sleep on my laptop."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Email yang masuk tadi pagi berasal dari klien.",
+  "prompt": "The email ___ (who / which / that / where) arrived this morning was from a client.",
+  "hint": "benda (email)",
+  "ans": "The email which arrived this morning was from a client.",
+  "why": "The email adalah benda dan langsung diikuti kata kerja (arrived), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The email who arrived this morning was from a client.",
+    "Who hanya untuk orang, padahal The email adalah benda; pakai which (atau that)."
+   ],
+   [
+    "The email what arrived this morning was from a client.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The email where arrived this morning was from a client.",
+    "Where untuk tempat terjadinya sesuatu; The email bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The email that arrived this morning was from a client."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Dia memesan nasi goreng yang tidak terlalu pedas.",
+  "prompt": "She ordered fried rice ___ (who / which / that / where) was not too spicy.",
+  "hint": "benda (makanan)",
+  "ans": "She ordered fried rice which was not too spicy.",
+  "why": "Fried rice adalah benda dan langsung diikuti kata kerja (was), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "She ordered fried rice who was not too spicy.",
+    "Who hanya untuk orang, padahal Fried rice adalah benda; pakai which (atau that)."
+   ],
+   [
+    "She ordered fried rice what was not too spicy.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "She ordered fried rice where was not too spicy.",
+    "Where untuk tempat terjadinya sesuatu; Fried rice bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "She ordered fried rice that was not too spicy."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Rapat yang dimulai jam sembilan berlangsung dua jam.",
+  "prompt": "The meeting ___ (who / which / that / where) started at nine lasted two hours.",
+  "hint": "benda (rapat)",
+  "ans": "The meeting which started at nine lasted two hours.",
+  "why": "The meeting adalah benda dan langsung diikuti kata kerja (started), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The meeting who started at nine lasted two hours.",
+    "Who hanya untuk orang, padahal The meeting adalah benda; pakai which (atau that)."
+   ],
+   [
+    "The meeting what started at nine lasted two hours.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The meeting where started at nine lasted two hours.",
+    "Where untuk tempat terjadinya sesuatu; The meeting bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The meeting that started at nine lasted two hours."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Aplikasi yang membantuku belajar bahasa Inggris ini gratis.",
+  "prompt": "The app ___ (who / which / that / where) helps me learn English is free.",
+  "hint": "benda (aplikasi)",
+  "ans": "The app which helps me learn English is free.",
+  "why": "The app adalah benda dan langsung diikuti kata kerja (helps), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The app who helps me learn English is free.",
+    "Who hanya untuk orang, padahal The app adalah benda; pakai which (atau that)."
+   ],
+   [
+    "The app what helps me learn English is free.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The app where helps me learn English is free.",
+    "Where untuk tempat terjadinya sesuatu; The app bukan tempat, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The app that helps me learn English is free."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Toko yang menjual kopi itu tutup setiap hari Minggu.",
+  "prompt": "The shop ___ (who / which / that / where) sells that coffee is closed on Sundays.",
+  "hint": "tempat sebagai pelaku (menjual)",
+  "ans": "The shop which sells that coffee is closed on Sundays.",
+  "why": "The shop memang tempat, tapi di sini tempat itu sendiri yang melakukan sesuatu (sells), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The shop who sells that coffee is closed on Sundays.",
+    "Who hanya untuk orang, padahal The shop adalah tempat; pakai which (atau that)."
+   ],
+   [
+    "The shop what sells that coffee is closed on Sundays.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The shop where sells that coffee is closed on Sundays.",
+    "Setelah where harus ada subjek baru (where we ...); di sini langsung kata kerja sells, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The shop that sells that coffee is closed on Sundays."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Mal yang baru buka di Bekasi selalu ramai.",
+  "prompt": "The mall ___ (who / which / that / where) just opened in Bekasi is always crowded.",
+  "hint": "tempat sebagai pelaku (buka)",
+  "ans": "The mall which just opened in Bekasi is always crowded.",
+  "why": "The mall memang tempat, tapi di sini tempat itu sendiri yang melakukan sesuatu (opened), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The mall who just opened in Bekasi is always crowded.",
+    "Who hanya untuk orang, padahal The mall adalah tempat; pakai which (atau that)."
+   ],
+   [
+    "The mall what just opened in Bekasi is always crowded.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The mall where just opened in Bekasi is always crowded.",
+    "Setelah where harus ada subjek baru (where we ...); di sini langsung kata kerja opened, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The mall that just opened in Bekasi is always crowded."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Restoran yang mendapat ulasan terbaik ada di Jalan Braga.",
+  "prompt": "The restaurant ___ (who / which / that / where) got the best reviews is on Jalan Braga.",
+  "hint": "tempat sebagai pelaku (mendapat)",
+  "ans": "The restaurant which got the best reviews is on Jalan Braga.",
+  "why": "The restaurant memang tempat, tapi di sini tempat itu sendiri yang melakukan sesuatu (got), jadi pakai which. That juga benar.",
+  "wrong": [
+   [
+    "The restaurant who got the best reviews is on Jalan Braga.",
+    "Who hanya untuk orang, padahal The restaurant adalah tempat; pakai which (atau that)."
+   ],
+   [
+    "The restaurant what got the best reviews is on Jalan Braga.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which (atau that)."
+   ],
+   [
+    "The restaurant where got the best reviews is on Jalan Braga.",
+    "Setelah where harus ada subjek baru (where we ...); di sini langsung kata kerja got, jadi pakai which (atau that)."
+   ]
+  ],
+  "alt": [
+   "The restaurant that got the best reviews is on Jalan Braga."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Ini kafe tempat kami pertama kali bertemu.",
+  "prompt": "This is the café ___ (who / which / that / where) we first met.",
+  "hint": "tempat (bertemu)",
+  "ans": "This is the café where we first met.",
+  "why": "The café adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (we met), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "This is the café which we first met.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "This is the café who we first met.",
+    "Who hanya untuk orang, padahal The café adalah tempat; pakai where."
+   ],
+   [
+    "This is the café what we first met.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Bandung adalah kota tempat aku dibesarkan.",
+  "prompt": "Bandung is the city ___ (who / which / that / where) I grew up.",
+  "hint": "tempat (kota)",
+  "ans": "Bandung is the city where I grew up.",
+  "why": "The city adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (I grew up), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "Bandung is the city which I grew up.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "Bandung is the city who I grew up.",
+    "Who hanya untuk orang, padahal The city adalah tempat; pakai where."
+   ],
+   [
+    "Bandung is the city what I grew up.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kantor tempat Dimas bekerja ada di lantai sepuluh.",
+  "prompt": "The office ___ (who / which / that / where) Dimas works is on the tenth floor.",
+  "hint": "tempat (kantor)",
+  "ans": "The office where Dimas works is on the tenth floor.",
+  "why": "The office adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (Dimas works), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "The office which Dimas works is on the tenth floor.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "The office who Dimas works is on the tenth floor.",
+    "Who hanya untuk orang, padahal The office adalah tempat; pakai where."
+   ],
+   [
+    "The office what Dimas works is on the tenth floor.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kami makan di warung tempat ayahku biasa sarapan.",
+  "prompt": "We ate at the food stall ___ (who / which / that / where) my father usually has breakfast.",
+  "hint": "tempat (warung)",
+  "ans": "We ate at the food stall where my father usually has breakfast.",
+  "why": "The food stall adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (my father has), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "We ate at the food stall which my father usually has breakfast.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "We ate at the food stall who my father usually has breakfast.",
+    "Who hanya untuk orang, padahal The food stall adalah tempat; pakai where."
+   ],
+   [
+    "We ate at the food stall what my father usually has breakfast.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Hotel tempat kami menginap dekat dengan pantai.",
+  "prompt": "The hotel ___ (who / which / that / where) we stayed was close to the beach.",
+  "hint": "tempat (hotel)",
+  "ans": "The hotel where we stayed was close to the beach.",
+  "why": "The hotel adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (we stayed), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "The hotel which we stayed was close to the beach.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "The hotel who we stayed was close to the beach.",
+    "Who hanya untuk orang, padahal The hotel adalah tempat; pakai where."
+   ],
+   [
+    "The hotel what we stayed was close to the beach.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Kamu tahu toko tempat aku bisa membeli charger ini?",
+  "prompt": "Do you know a shop ___ (who / which / that / where) I can buy this charger?",
+  "hint": "tempat (toko)",
+  "ans": "Do you know a shop where I can buy this charger?",
+  "why": "A shop adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (I can buy), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "Do you know a shop which I can buy this charger?",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "Do you know a shop who I can buy this charger?",
+    "Who hanya untuk orang, padahal A shop adalah tempat; pakai where."
+   ],
+   [
+    "Do you know a shop what I can buy this charger?",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Ruang rapat tempat kita presentasi besok cukup kecil.",
+  "prompt": "The meeting room ___ (who / which / that / where) we are presenting tomorrow is quite small.",
+  "hint": "tempat (ruang rapat)",
+  "ans": "The meeting room where we are presenting tomorrow is quite small.",
+  "why": "The meeting room adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (we are presenting), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "The meeting room which we are presenting tomorrow is quite small.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "The meeting room who we are presenting tomorrow is quite small.",
+    "Who hanya untuk orang, padahal The meeting room adalah tempat; pakai where."
+   ],
+   [
+    "The meeting room what we are presenting tomorrow is quite small.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel1",
+  "promptId": "Itu rumah sakit tempat adikku lahir.",
+  "prompt": "That is the hospital ___ (who / which / that / where) my little brother was born.",
+  "hint": "tempat (rumah sakit)",
+  "ans": "That is the hospital where my little brother was born.",
+  "why": "The hospital adalah tempat terjadinya sesuatu, dan setelahnya ada subjek + kata kerja lengkap (my little brother was born), jadi pakai where (= di tempat itu).",
+  "wrong": [
+   [
+    "That is the hospital which my little brother was born.",
+    "Which butuh preposisi di klausanya (which ... in/at); untuk tempat terjadinya sesuatu pakai where."
+   ],
+   [
+    "That is the hospital who my little brother was born.",
+    "Who hanya untuk orang, padahal The hospital adalah tempat; pakai where."
+   ],
+   [
+    "That is the hospital what my little brother was born.",
+    "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Dia rekan kerja yang laptopnya dicuri di kereta.",
+  "prompt": "She is the colleague ___ (who / whose / which) laptop was stolen on the train.",
+  "hint": "milik (laptopnya)",
+  "ans": "She is the colleague whose laptop was stolen on the train.",
+  "why": "Artinya \"yang laptop-nya\": laptop milik the colleague, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "She is the colleague who laptop was stolen on the train.",
+    "Setelah kata penghubung ada kata benda (laptop) milik the colleague; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "She is the colleague which laptop was stolen on the train.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang laptop-nya\" → whose."
+   ],
+   [
+    "She is the colleague who's laptop was stolen on the train.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Aku bertemu laki-laki yang anaknya kuliah di Yogyakarta.",
+  "prompt": "I met a man ___ (who / whose / which) son studies in Yogyakarta.",
+  "hint": "milik (anaknya)",
+  "ans": "I met a man whose son studies in Yogyakarta.",
+  "why": "Artinya \"yang son-nya\": son milik a man, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "I met a man who son studies in Yogyakarta.",
+    "Setelah kata penghubung ada kata benda (son) milik a man; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "I met a man which son studies in Yogyakarta.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang son-nya\" → whose."
+   ],
+   [
+    "I met a man who's son studies in Yogyakarta.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Laki-laki yang mobilnya mogok itu menelepon montir.",
+  "prompt": "The man ___ (who / whose / which) car broke down called a mechanic.",
+  "hint": "milik (mobilnya)",
+  "ans": "The man whose car broke down called a mechanic.",
+  "why": "Artinya \"yang car-nya\": car milik the man, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "The man who car broke down called a mechanic.",
+    "Setelah kata penghubung ada kata benda (car) milik the man; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "The man which car broke down called a mechanic.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang car-nya\" → whose."
+   ],
+   [
+    "The man who's car broke down called a mechanic.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Kami memilih pelamar yang pengalamannya paling mengesankan.",
+  "prompt": "We chose the applicant ___ (who / whose / which) experience impressed us most.",
+  "hint": "milik (pengalamannya)",
+  "ans": "We chose the applicant whose experience impressed us most.",
+  "why": "Artinya \"yang experience-nya\": experience milik the applicant, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "We chose the applicant who experience impressed us most.",
+    "Setelah kata penghubung ada kata benda (experience) milik the applicant; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "We chose the applicant which experience impressed us most.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang experience-nya\" → whose."
+   ],
+   [
+    "We chose the applicant who's experience impressed us most.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Siswa yang nilainya di atas 80 akan mendapat beasiswa.",
+  "prompt": "Students ___ (who / whose / which) scores are above 80 will get a scholarship.",
+  "hint": "milik (nilainya)",
+  "ans": "Students whose scores are above 80 will get a scholarship.",
+  "why": "Artinya \"yang scores-nya\": scores milik students, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "Students who scores are above 80 will get a scholarship.",
+    "Setelah kata penghubung ada kata benda (scores) milik students; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "Students which scores are above 80 will get a scholarship.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang scores-nya\" → whose."
+   ],
+   [
+    "Students who's scores are above 80 will get a scholarship.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Itu perusahaan yang kantornya di Jalan Sudirman.",
+  "prompt": "That is the company ___ (who / whose / which) office is on Jalan Sudirman.",
+  "hint": "milik (kantornya)",
+  "ans": "That is the company whose office is on Jalan Sudirman.",
+  "why": "Artinya \"yang office-nya\": office milik the company, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "That is the company who office is on Jalan Sudirman.",
+    "Setelah kata penghubung ada kata benda (office) milik the company; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "That is the company where office is on Jalan Sudirman.",
+    "Where untuk tempat terjadinya sesuatu; di sini office milik the company, jadi pakai whose."
+   ],
+   [
+    "That is the company which office is on Jalan Sudirman.",
+    "Which tidak menunjukkan kepemilikan; \"yang office-nya\" → whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Aku punya tetangga yang anjingnya menggonggong setiap malam.",
+  "prompt": "I have a neighbor ___ (who / whose / which) dog barks every night.",
+  "hint": "milik (anjingnya)",
+  "ans": "I have a neighbor whose dog barks every night.",
+  "why": "Artinya \"yang dog-nya\": dog milik a neighbor, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "I have a neighbor who dog barks every night.",
+    "Setelah kata penghubung ada kata benda (dog) milik a neighbor; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "I have a neighbor which dog barks every night.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang dog-nya\" → whose."
+   ],
+   [
+    "I have a neighbor who's dog barks every night.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Pelanggan yang pesanannya terlambat akan mendapat diskon.",
+  "prompt": "Customers ___ (who / whose / which) orders arrive late will get a discount.",
+  "hint": "milik (pesanannya)",
+  "ans": "Customers whose orders arrive late will get a discount.",
+  "why": "Artinya \"yang orders-nya\": orders milik customers, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "Customers who orders arrive late will get a discount.",
+    "Setelah kata penghubung ada kata benda (orders) milik customers; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "Customers which orders arrive late will get a discount.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang orders-nya\" → whose."
+   ],
+   [
+    "Customers who's orders arrive late will get a discount.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Bu Sari, yang suaminya dokter, tinggal di Malang.",
+  "prompt": "Bu Sari, ___ (who / whose / which) husband is a doctor, lives in Malang.",
+  "hint": "milik (suaminya), dengan koma",
+  "ans": "Bu Sari, whose husband is a doctor, lives in Malang.",
+  "why": "Artinya \"yang husband-nya\": husband milik Bu Sari, jadi pakai whose + kata benda.",
+  "wrong": [
+   [
+    "Bu Sari, who husband is a doctor, lives in Malang.",
+    "Setelah kata penghubung ada kata benda (husband) milik Bu Sari; untuk \"yang ...-nya\" pakai whose, bukan who."
+   ],
+   [
+    "Bu Sari, which husband is a doctor, lives in Malang.",
+    "Which untuk benda dan tidak menunjukkan kepemilikan; \"yang husband-nya\" → whose."
+   ],
+   [
+    "Bu Sari, who's husband is a doctor, lives in Malang.",
+    "Who's adalah singkatan who is/who has, bukan kepemilikan; tulis whose."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Buku yang kubeli minggu lalu sangat bagus.",
+  "prompt": "The book ___ (I / buy) last week is very good.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The book I bought last week is very good.",
+  "why": "The book adalah objek dari bought dan setelahnya langsung ada subjek baru (I), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "The book I bought it last week is very good.",
+    "The book sudah menjadi objek klausa itu; jangan diulang dengan it di ujung."
+   ],
+   [
+    "The book what I bought last week is very good.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "The book who I bought last week is very good.",
+    "Who hanya untuk orang, padahal The book adalah benda; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "The book which I bought last week is very good.",
+   "The book that I bought last week is very good."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Laki-laki yang kami temui kemarin adalah paman Dina.",
+  "prompt": "The man ___ (we / meet) yesterday is Dina's uncle.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The man we met yesterday is Dina's uncle.",
+  "why": "The man adalah objek dari met dan setelahnya langsung ada subjek baru (we), jadi kata penghubungnya boleh dihilangkan. Dengan that/who juga benar.",
+  "wrong": [
+   [
+    "The man we met him yesterday is Dina's uncle.",
+    "The man sudah menjadi objek klausa itu; jangan diulang dengan him di ujung."
+   ],
+   [
+    "The man what we met yesterday is Dina's uncle.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/who."
+   ],
+   [
+    "The man which we met yesterday is Dina's uncle.",
+    "Which untuk benda, padahal The man adalah orang; hilangkan kata penghubungnya, atau pakai who/that."
+   ]
+  ],
+  "alt": [
+   "The man who we met yesterday is Dina's uncle.",
+   "The man that we met yesterday is Dina's uncle.",
+   "The man whom we met yesterday is Dina's uncle."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Film yang kami tonton semalam membosankan.",
+  "prompt": "The film ___ (we / watch) last night was boring.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The film we watched last night was boring.",
+  "why": "The film adalah objek dari watched dan setelahnya langsung ada subjek baru (we), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "The film we watched it last night was boring.",
+    "The film sudah menjadi objek klausa itu; jangan diulang dengan it di ujung."
+   ],
+   [
+    "The film what we watched last night was boring.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "The film who we watched last night was boring.",
+    "Who hanya untuk orang, padahal The film adalah benda; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "The film which we watched last night was boring.",
+   "The film that we watched last night was boring."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Laporan yang kamu kirim tadi pagi masih ada kesalahannya.",
+  "prompt": "The report ___ (you / send) this morning still has some mistakes.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The report you sent this morning still has some mistakes.",
+  "why": "The report adalah objek dari sent dan setelahnya langsung ada subjek baru (you), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "The report you sent it this morning still has some mistakes.",
+    "The report sudah menjadi objek klausa itu; jangan diulang dengan it di ujung."
+   ],
+   [
+    "The report what you sent this morning still has some mistakes.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "The report who you sent this morning still has some mistakes.",
+    "Who hanya untuk orang, padahal The report adalah benda; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "The report which you sent this morning still has some mistakes.",
+   "The report that you sent this morning still has some mistakes."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Perempuan yang kamu lihat di lobi itu manajer baru kami.",
+  "prompt": "The woman ___ (you / see) in the lobby is our new manager.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The woman you saw in the lobby is our new manager.",
+  "why": "The woman adalah objek dari saw dan setelahnya langsung ada subjek baru (you), jadi kata penghubungnya boleh dihilangkan. Dengan that/who juga benar.",
+  "wrong": [
+   [
+    "The woman you saw her in the lobby is our new manager.",
+    "The woman sudah menjadi objek klausa itu; jangan diulang dengan her di ujung."
+   ],
+   [
+    "The woman what you saw in the lobby is our new manager.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/who."
+   ],
+   [
+    "The woman which you saw in the lobby is our new manager.",
+    "Which untuk benda, padahal The woman adalah orang; hilangkan kata penghubungnya, atau pakai who/that."
+   ]
+  ],
+  "alt": [
+   "The woman who you saw in the lobby is our new manager.",
+   "The woman that you saw in the lobby is our new manager.",
+   "The woman whom you saw in the lobby is our new manager."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Masakan yang dibuat ibuku selalu enak.",
+  "prompt": "The food ___ (my mother / cook) is always delicious.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The food my mother cooks is always delicious.",
+  "why": "The food adalah objek dari cooks dan setelahnya langsung ada subjek baru (my mother), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "The food my mother cooks it is always delicious.",
+    "The food sudah menjadi objek klausa itu; jangan diulang dengan it di ujung."
+   ],
+   [
+    "The food what my mother cooks is always delicious.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "The food who my mother cooks is always delicious.",
+    "Who hanya untuk orang, padahal The food adalah benda; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "The food which my mother cooks is always delicious.",
+   "The food that my mother cooks is always delicious."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Ini sepatu yang kubeli di Tanah Abang.",
+  "prompt": "These are the shoes ___ (I / buy) at Tanah Abang.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "These are the shoes I bought at Tanah Abang.",
+  "why": "The shoes adalah objek dari bought dan setelahnya langsung ada subjek baru (I), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "These are the shoes I bought them at Tanah Abang.",
+    "The shoes sudah menjadi objek klausa itu; jangan diulang dengan them di ujung."
+   ],
+   [
+    "These are the shoes what I bought at Tanah Abang.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "These are the shoes who I bought at Tanah Abang.",
+    "Who hanya untuk orang, padahal The shoes adalah benda; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "These are the shoes which I bought at Tanah Abang.",
+   "These are the shoes that I bought at Tanah Abang."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Klien yang kami hubungi kemarin belum membalas.",
+  "prompt": "The client ___ (we / contact) yesterday has not replied yet.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The client we contacted yesterday has not replied yet.",
+  "why": "The client adalah objek dari contacted dan setelahnya langsung ada subjek baru (we), jadi kata penghubungnya boleh dihilangkan. Dengan that/who juga benar.",
+  "wrong": [
+   [
+    "The client we contacted them yesterday has not replied yet.",
+    "The client sudah menjadi objek klausa itu; jangan diulang dengan them di ujung."
+   ],
+   [
+    "The client what we contacted yesterday has not replied yet.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/who."
+   ],
+   [
+    "The client which we contacted yesterday has not replied yet.",
+    "Which untuk benda, padahal The client adalah orang; hilangkan kata penghubungnya, atau pakai who/that."
+   ]
+  ],
+  "alt": [
+   "The client who we contacted yesterday has not replied yet.",
+   "The client that we contacted yesterday has not replied yet.",
+   "The client whom we contacted yesterday has not replied yet."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Hotel yang kami pesan ternyata dekat stasiun.",
+  "prompt": "The hotel ___ (we / book) turned out to be near the station.",
+  "hint": "objek: kata penghubung boleh hilang",
+  "ans": "The hotel we booked turned out to be near the station.",
+  "why": "The hotel adalah objek dari booked dan setelahnya langsung ada subjek baru (we), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
+  "wrong": [
+   [
+    "The hotel we booked it turned out to be near the station.",
+    "The hotel sudah menjadi objek klausa itu; jangan diulang dengan it di ujung."
+   ],
+   [
+    "The hotel what we booked turned out to be near the station.",
+    "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
+   ],
+   [
+    "The hotel where we booked turned out to be near the station.",
+    "Booked butuh objek (hotelnya yang dipesan), jadi tidak memakai where; hilangkan kata penghubungnya, atau pakai which/that."
+   ]
+  ],
+  "alt": [
+   "The hotel which we booked turned out to be near the station.",
+   "The hotel that we booked turned out to be near the station."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Ibuku, yang tinggal di Medan, meneleponku setiap hari.",
+  "prompt": "My mother, ___ (who / which / that) lives in Medan, calls me every day.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "My mother, who lives in Medan, calls me every day.",
+  "why": "Keterangan di antara koma hanya tambahan tentang orang (my mother), jadi pakai who; that tidak boleh di sini.",
+  "wrong": [
+   [
+    "My mother, that lives in Medan, calls me every day.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai who."
+   ],
+   [
+    "My mother, which lives in Medan, calls me every day.",
+    "Which untuk benda, padahal my mother adalah orang; pakai who."
+   ],
+   [
+    "My mother, what lives in Medan, calls me every day.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai who."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Bali, yang terkenal dengan pantainya, didatangi banyak turis.",
+  "prompt": "Bali, ___ (who / which / that) is famous for its beaches, attracts many tourists.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Bali, which is famous for its beaches, attracts many tourists.",
+  "why": "Keterangan tambahan tentang tempat yang langsung diikuti kata kerja (is), jadi pakai which; that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "Bali, that is famous for its beaches, attracts many tourists.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai which."
+   ],
+   [
+    "Bali, where is famous for its beaches, attracts many tourists.",
+    "Setelah where harus ada subjek baru; di sini Bali sendiri yang menjadi subjek (is), jadi pakai which."
+   ],
+   [
+    "Bali, who is famous for its beaches, attracts many tourists.",
+    "Who hanya untuk orang, padahal Bali adalah tempat; pakai which."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Pak Hadi, yang sudah bekerja di sini 20 tahun, akan pensiun bulan depan.",
+  "prompt": "Pak Hadi, ___ (who / which / that) has worked here for 20 years, is retiring next month.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Pak Hadi, who has worked here for 20 years, is retiring next month.",
+  "why": "Pak Hadi adalah orang dan menjadi subjek has worked, jadi pakai who; that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "Pak Hadi, that has worked here for 20 years, is retiring next month.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai who."
+   ],
+   [
+    "Pak Hadi, which has worked here for 20 years, is retiring next month.",
+    "Which untuk benda, padahal Pak Hadi adalah orang; pakai who."
+   ],
+   [
+    "Pak Hadi, whom has worked here for 20 years, is retiring next month.",
+    "Whom hanya untuk objek; di sini Pak Hadi adalah subjek (has worked), jadi pakai who."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Kantor kami, yang ada di lantai lima, baru saja direnovasi.",
+  "prompt": "Our office, ___ (who / which / that) is on the fifth floor, has just been renovated.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Our office, which is on the fifth floor, has just been renovated.",
+  "why": "Keterangan tambahan tentang benda/tempat yang menjadi subjek (is), jadi pakai which; that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "Our office, that is on the fifth floor, has just been renovated.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai which."
+   ],
+   [
+    "Our office, where is on the fifth floor, has just been renovated.",
+    "Setelah where harus ada subjek baru; di sini kantornya sendiri yang menjadi subjek (is), jadi pakai which."
+   ],
+   [
+    "Our office, who is on the fifth floor, has just been renovated.",
+    "Who hanya untuk orang, padahal our office adalah tempat; pakai which."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Yogyakarta, yang kukunjungi tahun lalu, penuh dengan mahasiswa.",
+  "prompt": "Yogyakarta, ___ (who / which / that) I visited last year, is full of students.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Yogyakarta, which I visited last year, is full of students.",
+  "why": "Yogyakarta adalah objek dari visited (visit something, tanpa preposisi), jadi pakai which; dalam keterangan tambahan kata penghubung tidak boleh hilang.",
+  "wrong": [
+   [
+    "Yogyakarta, that I visited last year, is full of students.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai which."
+   ],
+   [
+    "Yogyakarta, where I visited last year, is full of students.",
+    "Visit langsung diikuti objek (visit Yogyakarta), jadi bukan where; pakai which."
+   ],
+   [
+    "Yogyakarta, I visited last year, is full of students.",
+    "Dalam keterangan tambahan (dengan koma) kata penghubung tidak boleh dihilangkan; pakai which."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Pak Rudi, yang saya temui di seminar, ternyata dosen di UGM.",
+  "prompt": "Pak Rudi, ___ (who / whom / which / that) I met at the seminar, turns out to be a lecturer at UGM.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Pak Rudi, whom I met at the seminar, turns out to be a lecturer at UGM.",
+  "why": "Pak Rudi adalah objek dari met dan keterangannya hanya tambahan, jadi pakai whom (who juga diterima); that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "Pak Rudi, that I met at the seminar, turns out to be a lecturer at UGM.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai whom atau who."
+   ],
+   [
+    "Pak Rudi, which I met at the seminar, turns out to be a lecturer at UGM.",
+    "Which untuk benda, padahal Pak Rudi adalah orang; pakai whom atau who."
+   ],
+   [
+    "Pak Rudi, I met at the seminar, turns out to be a lecturer at UGM.",
+    "Dalam keterangan tambahan (dengan koma) kata penghubung tidak boleh dihilangkan; pakai whom atau who."
+   ]
+  ],
+  "alt": [
+   "Pak Rudi, who I met at the seminar, turns out to be a lecturer at UGM."
+  ],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Adikku, yang baru lulus kuliah, sedang mencari kerja.",
+  "prompt": "My younger sister, ___ (who / which / that) just graduated from university, is looking for a job.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "My younger sister, who just graduated from university, is looking for a job.",
+  "why": "Adik adalah orang dan menjadi subjek graduated, jadi pakai who; that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "My younger sister, that just graduated from university, is looking for a job.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai who."
+   ],
+   [
+    "My younger sister, which just graduated from university, is looking for a job.",
+    "Which untuk benda, padahal my younger sister adalah orang; pakai who."
+   ],
+   [
+    "My younger sister, whose just graduated from university, is looking for a job.",
+    "Whose harus diikuti kata benda milik orang itu (whose car); di sini langsung kata kerja, jadi pakai who."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Kopi Toraja, yang ditanam di Sulawesi, sangat populer di luar negeri.",
+  "prompt": "Toraja coffee, ___ (who / which / that) is grown in Sulawesi, is very popular abroad.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "Toraja coffee, which is grown in Sulawesi, is very popular abroad.",
+  "why": "Keterangan tambahan tentang benda yang menjadi subjek (is grown), jadi pakai which; that tidak boleh setelah koma.",
+  "wrong": [
+   [
+    "Toraja coffee, that is grown in Sulawesi, is very popular abroad.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai which."
+   ],
+   [
+    "Toraja coffee, where is grown in Sulawesi, is very popular abroad.",
+    "Setelah where harus ada subjek baru; di sini kopinya sendiri yang menjadi subjek, jadi pakai which."
+   ],
+   [
+    "Toraja coffee, who is grown in Sulawesi, is very popular abroad.",
+    "Who hanya untuk orang, padahal Toraja coffee adalah benda; pakai which."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Laptop baruku, yang kubeli bulan lalu, sudah lambat.",
+  "prompt": "My new laptop, ___ (who / which / that) I bought last month, is already slow.",
+  "hint": "keterangan tambahan, dengan koma",
+  "ans": "My new laptop, which I bought last month, is already slow.",
+  "why": "My new laptop adalah objek dari bought dan keterangannya hanya tambahan, jadi pakai which; kata penghubungnya tidak boleh hilang.",
+  "wrong": [
+   [
+    "My new laptop, that I bought last month, is already slow.",
+    "That tidak pernah dipakai setelah koma (keterangan tambahan); pakai which."
+   ],
+   [
+    "My new laptop, I bought last month, is already slow.",
+    "Dalam keterangan tambahan (dengan koma) kata penghubung tidak boleh dihilangkan; pakai which."
+   ],
+   [
+    "My new laptop, what I bought last month, is already slow.",
+    "What tidak dipakai untuk \"yang\" setelah kata benda; pakai which."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Dia terlambat lagi, dan itu membuat manajernya marah.",
+  "prompt": "He arrived late again, ___ (which / what / that) made the manager angry.",
+  "hint": "menunjuk seluruh kalimat",
+  "ans": "He arrived late again, which made the manager angry.",
+  "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
+  "wrong": [
+   [
+    "He arrived late again, what made the manager angry.",
+    "What tidak bisa menunjuk kalimat sebelumnya; untuk \"dan hal itu\" setelah koma pakai which."
+   ],
+   [
+    "He arrived late again, that made the manager angry.",
+    "That tidak dipakai setelah koma dan tidak bisa menunjuk seluruh kalimat; pakai which."
+   ],
+   [
+    "He arrived late again, it made the manager angry.",
+    "Dengan it, dua kalimat utuh hanya disambung koma; pakai which supaya menjadi satu kalimat."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Rapatnya dibatalkan, sehingga kami punya lebih banyak waktu untuk bersiap.",
+  "prompt": "The meeting was cancelled, ___ (which / what / that) gave us more time to prepare.",
+  "hint": "menunjuk seluruh kalimat",
+  "ans": "The meeting was cancelled, which gave us more time to prepare.",
+  "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
+  "wrong": [
+   [
+    "The meeting was cancelled, what gave us more time to prepare.",
+    "What tidak bisa menunjuk kalimat sebelumnya; untuk \"dan hal itu\" setelah koma pakai which."
+   ],
+   [
+    "The meeting was cancelled, that gave us more time to prepare.",
+    "That tidak dipakai setelah koma dan tidak bisa menunjuk seluruh kalimat; pakai which."
+   ],
+   [
+    "The meeting was cancelled, it gave us more time to prepare.",
+    "Dengan it, dua kalimat utuh hanya disambung koma; pakai which supaya menjadi satu kalimat."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "rel2",
+  "promptId": "Rani lulus ujian dengan nilai sempurna, dan itu mengejutkan semua orang.",
+  "prompt": "Rani passed the exam with a perfect score, ___ (which / what / that) surprised everyone.",
+  "hint": "menunjuk seluruh kalimat",
+  "ans": "Rani passed the exam with a perfect score, which surprised everyone.",
+  "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
+  "wrong": [
+   [
+    "Rani passed the exam with a perfect score, what surprised everyone.",
+    "What tidak bisa menunjuk kalimat sebelumnya; untuk \"dan hal itu\" setelah koma pakai which."
+   ],
+   [
+    "Rani passed the exam with a perfect score, that surprised everyone.",
+    "That tidak dipakai setelah koma dan tidak bisa menunjuk seluruh kalimat; pakai which."
+   ],
+   [
+    "Rani passed the exam with a perfect score, it surprised everyone.",
+    "Dengan it, dua kalimat utuh hanya disambung koma; pakai which supaya menjadi satu kalimat."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ }
+]

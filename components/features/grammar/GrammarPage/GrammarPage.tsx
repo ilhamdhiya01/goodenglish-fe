@@ -27,9 +27,13 @@ import Sheet from "@/components/ui/sheet";
 import { ART_DETAIL, ART_TABLE } from "@/const/articles.constant";
 import { COMP_DETAIL, COMP_TABLE } from "@/const/comparison.constant";
 import { COND_DETAIL, COND_TABLE } from "@/const/conditionals.constant";
+import { EMPH_DETAIL, EMPH_TABLE } from "@/const/emphasis.constant";
 import { MODAL_DETAIL, MODAL_TABLE } from "@/const/modals.constant";
 import { PASIF_DETAIL, PASIF_TABLE } from "@/const/passive.constant";
 import { PRON_DETAIL, PRON_TABLE } from "@/const/pronouns.constant";
+import { REL_DETAIL, REL_TABLE } from "@/const/relative.constant";
+import { REP_DETAIL, REP_TABLE } from "@/const/reported.constant";
+import { TAG_DETAIL, TAG_TABLE } from "@/const/tags.constant";
 import { VING_DETAIL, VING_TABLE } from "@/const/to-ing.constant";
 import {
   GRAMMAR_GROUPS,
@@ -59,6 +63,10 @@ const SUB: Record<GrammarSub, React.ComponentType> = {
   ),
   ving: () => <TopicGuide d={VING_DETAIL} table={VING_TABLE} topic="ving" />,
   cond: () => <TopicGuide d={COND_DETAIL} table={COND_TABLE} topic="cond" />,
+  rel: () => <TopicGuide d={REL_DETAIL} table={REL_TABLE} topic="rel" />,
+  rep: () => <TopicGuide d={REP_DETAIL} table={REP_TABLE} topic="rep" />,
+  emph: () => <TopicGuide d={EMPH_DETAIL} table={EMPH_TABLE} topic="emph" />,
+  tag: () => <TopicGuide d={TAG_DETAIL} table={TAG_TABLE} topic="tag" />,
 };
 
 // Halaman Panduan grammar — sub-tab di-URL-kan (/grammar/tense dsb), menggantikan
@@ -144,7 +152,7 @@ const GrammarPage = React.memo(({ sub }: { sub: GrammarSub }) => {
                       key={id}
                       href={"/grammar/" + id}
                       active={id === sub}
-                      // 36px rows: all 17 fit a 900px-high screen unscrolled.
+                      // 36px rows keep the list of tabs short.
                       className="lg:min-h-9 lg:py-1.5"
                     >
                       {label}

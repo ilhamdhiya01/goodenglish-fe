@@ -16,7 +16,11 @@ export type PracticeTopic =
   | "comp"
   | "pasif"
   | "ving"
-  | "cond";
+  | "cond"
+  | "rel"
+  | "rep"
+  | "emph"
+  | "tag";
 
 /** [id set, nomor, judul, keterangan] */
 export type PracticeSet = [string, string, string, string];
@@ -507,6 +511,88 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
       ],
     ],
   },
+
+  rel: {
+    intro:
+      "Isi bagian kosong dengan kata penghubung yang tepat. Tanya dulu: kata bendanya orang, benda, atau tempat? Lalu apakah keterangannya wajib, atau hanya tambahan dengan koma?",
+    sets: [
+      [
+        "rel1",
+        "SET 1",
+        "Who / which / that / where",
+        "Orang → who, benda → which, keduanya boleh that; tempat terjadinya sesuatu → where: the café where we met.",
+      ],
+      [
+        "rel2",
+        "SET 2",
+        "Whose, tanpa kata penghubung, dan koma",
+        "The man whose car broke down, the book I bought, dan keterangan tambahan dengan koma: My mother, who lives in Medan, …",
+      ],
+    ],
+  },
+
+  rep: {
+    intro:
+      "Isi bagian kosong untuk menyampaikan lagi ucapan orang lain. Tanya dulu: pernyataan, pertanyaan, atau perintah? Lalu mundurkan tense-nya satu langkah.",
+    sets: [
+      [
+        "rep1",
+        "SET 1",
+        "Said / told + tense mundur",
+        "Pernyataan: She said she was tired. Tell butuh orang (told me), lalu am → was, will → would.",
+      ],
+      [
+        "rep2",
+        "SET 2",
+        "Asked if / asked where",
+        "Pertanyaan: He asked if I was free, She asked where I lived. Urutan kata kembali normal.",
+      ],
+      [
+        "rep3",
+        "SET 3",
+        "Told / asked + to",
+        "Perintah dan permintaan: The doctor told me to rest, She asked us not to be late.",
+      ],
+    ],
+  },
+
+  emph: {
+    intro:
+      "Isi bagian kosong dengan bentuk yang tepat. Tanya dulu: bagian mana yang ditekankan, dan apakah kata bantunya harus pindah ke depan subjek?",
+    sets: [
+      [
+        "emph1",
+        "SET 1",
+        "Cleft: what … is / it was … that",
+        "Menonjolkan satu bagian: What we need is a clear plan. It was Budi that fixed it. The thing I like is … That tidak boleh hilang.",
+      ],
+      [
+        "emph2",
+        "SET 2",
+        "Inversi: never, rarely, only then",
+        "Kata negatif di depan + kata bantu + subjek: Never have I seen …, Rarely do we …, Only then did I …, Not only is it …",
+      ],
+    ],
+  },
+
+  tag: {
+    intro:
+      "Isi bagian kosong dengan tag atau jawaban pendek yang tepat. Tanya dulu: kalimatnya positif atau negatif, dan kata bantunya apa?",
+    sets: [
+      [
+        "tag1",
+        "SET 1",
+        "Question tags",
+        "Positif → tag negatif, negatif → tag positif: You've met Dani, haven't you? I'm … aren't I, let's … shall we.",
+      ],
+      [
+        "tag2",
+        "SET 2",
+        "Jawaban pendek & ellipsis",
+        "So do I, Neither can I, So did Dewi, I think so, I hope not, I'm afraid not, dan Sounds good.",
+      ],
+    ],
+  },
 };
 
 /**
@@ -584,6 +670,15 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     ving4: "upper",
     cond4: "upper",
     cond5: "upper",
+    rel1: "inter",
+    rel2: "upper",
+    rep1: "inter",
+    rep2: "inter",
+    rep3: "inter",
+    emph1: "upper",
+    emph2: "upper",
+    tag1: "upper",
+    tag2: "upper",
   };
 
 /** [topic, set id] of every practice set tagged with this level. */
@@ -614,4 +709,8 @@ const BANK_LOAD: Record<PracticeTopic, () => Promise<{ default: unknown }>> = {
   pasif: () => import("@/lib/content/practice/pasif.json"),
   ving: () => import("@/lib/content/practice/ving.json"),
   cond: () => import("@/lib/content/practice/cond.json"),
+  rel: () => import("@/lib/content/practice/rel.json"),
+  rep: () => import("@/lib/content/practice/rep.json"),
+  emph: () => import("@/lib/content/practice/emph.json"),
+  tag: () => import("@/lib/content/practice/tag.json"),
 };
