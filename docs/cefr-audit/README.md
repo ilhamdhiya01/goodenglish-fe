@@ -207,3 +207,30 @@ Panduan, form penilaian, dan penghitung ada di [`kalibrasi/`](kalibrasi/README.m
 - rencana validasi silang dengan EF SET.
 
 Pelaksanaannya (panel guru dan data pelajar) belum ada. Sampai selesai, klaim yang dipakai tetap "dirancang mengacu pada CEFR".
+
+## 8. Label CEFR frasa `beginner` dan `pre` (label model, belum divalidasi)
+
+### Cara
+
+- Level frasa **tidak bisa dihitung dari katanya**, dan kesalahannya bisa ke dua arah. Kalau dinilai dari kata tersulitnya, "Excuse me." terbaca B2 (excuse = B2), "living room" B1, dan "log in" C1. Sebaliknya, idiom seperti "hit the ground running" terbaca A1 karena katanya mudah semua. Daftar kata Oxford juga tidak memuat entri frasa.
+- Karena itu 2.013 kartu frasa (`col`, `ex`, `pv`, `st`, dan kata berspasi) di `beginner` dan `pre` dinilai **per frasa oleh model**. Acuannya deskriptor vocabulary range CEFR dan level yang biasa dipakai English Vocabulary Profile atau kamus Oxford. Hasilnya ada di `data/<level>-frasa-label.csv` (kolom `cefr_model`, `yakin`, `alasan`).
+- Frasa `inter` dan `upper` belum dinilai.
+
+### Hasil
+
+| Level         | Frasa | Sesuai atau di bawah target | Satu tingkat di atas | Lebih dari satu tingkat di atas |
+| ------------- | ----- | --------------------------- | -------------------- | ------------------------------- |
+| beginner (A1) | 442   | 188 (42%)                   | 153                  | 101 (inti 54, paket 47)         |
+| pre (A2)      | 1.571 | 569 (36%)                   | 606                  | 396 (inti 259, paket 137)       |
+
+- Pola umumnya sama dengan kosakata tunggal: isi frasa lebih berat daripada label level, bukan lebih ringan. Jadi label tidak mengklaim terlalu tinggi.
+- Di `pre`, banyak frasa C1/B2 berupa idiom kerja dan teknologi (under the hood, bottom line, bring to the table) dan phrasal verb dengan arti kiasan. Menurut aturan 1 di bagian 6, kosakata bidang yang sesuai topik minggunya tetap dipakai.
+- Di `beginner`, yang B2 berupa istilah khusus (nuclear family, marital status, annual leave, call in sick).
+
+### Keterbatasan dan validasi
+
+- Ini label model. Sampel memperlihatkan model **cenderung ketat**: "water the plants" dan "feed the pets" diberi B1, padahal lebih dekat ke A2.
+- Sebelum label frasa dipakai untuk memindahkan atau menghapus kartu, cek sampelnya dulu:
+  - `sampel-validasi-frasa-beginner.csv` dan `sampel-validasi-frasa-pre.csv` berisi 100 frasa acak per level.
+  - Isi kolom `cefr_manusia`.
+  - Kalau kecocokan (sama atau beda satu tingkat) di bawah 80%, label model jangan dipakai untuk keputusan per kartu. Angka 80% ini usulan, sama seperti di bagian 2–3.
