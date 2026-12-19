@@ -30,6 +30,8 @@ import type { PracticeStage } from "@/lib/types/ask-practice.types";
 import { useAskPracticeStore } from "@/stores/useAskPracticeStore";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
 
+import SetLevel from "./SetLevel";
+
 const STAGES: [PracticeStage, string, string][] = [
   [
     "mc",
@@ -159,6 +161,7 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
               >
                 {no} · {label}
               </span>
+              <SetLevel id={id} />
               {bank && (
                 <ProgressBar
                   pct={tot ? (done / tot) * 100 : 0}
@@ -260,6 +263,7 @@ const BankPractice = React.memo(({ topic }: { topic: PracticeTopic }) => {
                             </span>
                           )}
                         </span>
+                        <SetLevel id={id} />
                         <span className="-mt-1 text-[13px] leading-[18px] text-ink-2">
                           {desc}
                         </span>
