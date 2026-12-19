@@ -1,0 +1,118 @@
+# Audit materi GoodEnglish terhadap CEFR
+
+Ini tahap 2 dari rencana level CEFR. Level dipetakan 1:1 dengan id yang tetap: `beginner` = A1, `pre` = A2, `inter` = B1, `upper` = B2. Audit ini mengecek apakah isi tiap level memang sesuai targetnya, supaya label CEFR (tahap 4) tidak mengklaim lebih dari isinya. Kode aplikasi tidak diubah.
+
+Acuan yang dipakai:
+
+- Grammar: British Council/EAQUALS **Core Inventory for General English** ([PDF 2011](https://www.eaquals.org/wp-content/uploads/EAQUALS_British_Council_Core_Curriculum_April2011.pdf)).
+- Menyimak dan main peran: **CEFR Companion Volume 2020** ([PDF](https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4)), skala _Overall oral comprehension_ (hlm. 48) dan _Overall oral interaction_ (hlm. 72).
+- Ringkasan semua sumber ada di laporan riset BE: `goodenglish-be/reports/Standar level CEFR GoodEnglish.md` (lokal, tidak di-commit).
+
+## Status
+
+| Bagian                                    | Status                                                         |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| 1. Ekspor data kosakata                   | Selesai: `data/*.csv`                                          |
+| 2. Label CEFR kosakata                    | **Menunggu** pilihan model dan acuan Oxford 3000/5000 atau EVP |
+| 3. Validasi manusia (100 kartu per level) | **Menunggu** bagian 2                                          |
+| 4. Grammar                                | Selesai, lihat di bawah                                        |
+| 5. Menyimak dan main peran                | Selesai, lihat di bawah                                        |
+
+## 1. Data kosakata
+
+`node docs/cefr-audit/export-levels.mjs` (read-only) menulis satu CSV per level dari `levelData()`.
+
+- Kolom: `level, target_cefr, minggu, paket, tipe, en, arti, contoh`.
+- `paket` berisi `inti` atau nama paket tujuan (`harian`, `kerja`, `luar-negeri`).
+- Kartu "X vs Y" tidak ikut karena bukan satu kata.
+
+| Level    | Target | Minggu | Kartu inti | Paket tujuan | Total baris |
+| -------- | ------ | ------ | ---------- | ------------ | ----------- |
+| beginner | A1     | 8      | 1.418      | 283          | 1.701       |
+| pre      | A2     | 12     | 2.554      | 890          | 3.444       |
+| inter    | B1     | 8      | 929        | 597          | 1.526       |
+| upper    | B2     | 8      | 857        | 596          | 1.453       |
+
+Jumlah kartu inti sama dengan inventaris aplikasi. Kartu belum punya kolom level CEFR. Satu ejaan bisa muncul dengan arti berbeda, jadi pelabelan nanti dilakukan per baris (per arti), bukan per kata.
+
+## 2–3. Label CEFR kosakata (belum dikerjakan)
+
+Rencananya:
+
+- Tiap baris diberi label A1–C2 oleh model. Model harus didasarkan pada Oxford 3000/5000, dengan English Vocabulary Profile untuk kasus yang diperdebatkan.
+- Baris ditandai kalau labelnya lebih dari satu tingkat di atas target, misalnya C1 di `pre`.
+- Dibuat juga daftar kata A1/A2 Oxford 3000 yang belum ada di `beginner`/`pre`.
+- Daftar Oxford/EVP hanya dipakai sebagai acuan. Jangan simpan daftar itu di repo, karena lisensinya belum terverifikasi.
+- Validasi: sampel acak 100 baris per level dicek manusia. Kalau kesesuaiannya di bawah 80%, label model tidak dipakai. Angka ini default yang dipilih sendiri, bukan dari riset.
+
+## 4. Grammar
+
+### Kesimpulan per level
+
+| Level    | Target | Isi menurut Core Inventory                                                                                                                                                                                                                              | Penilaian                            |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| beginner | A1     | be (termasuk was/were), there is/are, have, present simple vs continuous, can/could, imperatives, past simple, going to, preposisi waktu/tempat, kata ganti, a/an. Semua A1. Hanya `will` (minggu 8) yang A2.                                           | **Sesuai A1**                        |
+| pre      | A2     | Present perfect, past continuous, will vs going to, must/have to, should, comparatives, countable/uncountable, to + V1, first conditional. Semua A2. Ada juga passive sederhana (`pasif1–2`), might/may, dan had + V3, yang di Core Inventory masuk B1. | **Sesuai A2**, sebagian sudah A2+/B1 |
+| inter    | B1     | Present perfect continuous, past perfect, second conditional, reported speech, used to, deduksi must be/can't be, although/despite. Semua B1. Relative clauses dan passive semua tense (`pasif4`) masuk B2.                                             | **Sesuai B1**, sebagian sudah B2     |
+| upper    | B2     | Mixed conditionals, wish, narrative tenses, modal perfect lanjutan. Semua B2. Inversion, cleft sentences, emphasis/rhetoric, dan wish/if only untuk penyesalan masuk C1.                                                                                | **Sesuai B2**, sebagian sudah C1     |
+
+Tidak ada level yang isinya di bawah target. Pemetaan 1:1 aman.
+
+### Temuan yang perlu dibereskan (tahap 3)
+
+1. **Set latihan bertanda level yang lebih tinggi dari rencana mingguan dan Core Inventory.** `SET_LEVEL` menentukan soal grammar di tes penempatan dan ujian akhir, jadi pelajar `inter` tidak pernah diuji materi yang mereka pelajari di rencana.
+   | Set      | Isi                     | `SET_LEVEL` sekarang | Rencana mingguan  | Core Inventory | Usulan                                 |
+   | -------- | ----------------------- | -------------------- | ----------------- | -------------- | -------------------------------------- |
+   | `whb6`   | past perfect (had + V3) | upper                | inter minggu 2    | B1             | inter                                  |
+   | `modal5` | should/could/must have  | upper                | inter minggu 6    | B1             | inter                                  |
+   | `cond3`  | third conditional       | upper                | tidak ada         | B1             | inter, lalu tambahkan ke rencana inter |
+   | `tense2` | past simple vs present  | pre                  | beginner minggu 7 | A1             | beginner                               |
+   | `tense3` | will vs going to        | pre                  | beginner minggu 8 | A1/A2          | tetap pre (`will` = A2)                |
+2. **Materi rencana yang belum punya set latihan**, sehingga tidak ikut diuji: reported speech (inter, B1), relative clauses (inter, B2), used to/would (inter; baru disinggung di `ving3`), inversion, cleft sentences, ellipsis/question tags (upper).
+3. **Materi B2 di Core Inventory yang belum ada di `upper`:** future perfect/continuous, past perfect continuous, can't have/needn't have, dan mixed conditionals sebagai set tersendiri (sekarang hanya ada `cond4`, wish dan campuran).
+4. **Deskripsi level di `const/levels.constant.ts`:** `pre` menyebut "12 tense", padahal aplikasi punya 8 tense (`const/tenses.constant.ts`). Ini dibereskan sekalian di tahap 4.
+
+## 5. Menyimak dan main peran
+
+### Menyimak
+
+Menurut CEFR, kesulitan menyimak naik terutama lewat kecepatan dan kejelasan:
+
+- A1: "very slow and carefully articulated, with long pauses"
+- A2: "articulate clearly and slowly"
+- B1: "clear standard language… on familiar matters"
+- B2: "extended discourse and complex lines of argument" (CV hlm. 48)
+
+Kondisi aplikasi sekarang:
+
+- **Panjang teks sama untuk semua level**: 40–120 kata, target 60–100 (`goodenglish-be/src/modules/listening/listening.prompts.ts`). Satu-satunya pembeda level adalah baris level di prompt. Sejak tahap 1, baris itu menyebut satu level CEFR.
+- **Kecepatan audio dipilih pelajar, bukan ditentukan level**: Normal 0.95 atau Pelan 0.6, defaultnya 0.95 untuk semua level. Pelajar A1 mendengar kecepatan normal kecuali memilih Pelan sendiri, padahal deskriptor A1 meminta ucapan sangat lambat dengan jeda panjang.
+- **Topik bergantung pada tujuan belajar, bukan level.** Ini tidak bertentangan dengan CEFR, karena yang membedakan level adalah keakraban topik dan kompleksitasnya.
+
+Usulan untuk diputuskan di tahap 3 (bukan fakta CEFR, angkanya perlu ditetapkan):
+
+- Kecepatan default per level, misalnya A1/A2 mulai dari Pelan.
+- Panjang teks per level, lebih pendek untuk A1 dan lebih panjang untuk B2.
+
+### Main peran
+
+- **Topik skenario sesuai level:**
+  - beginner: kenalan, pesan makanan, arah, hari pertama, izin sakit (fungsi A1).
+  - pre: rapat harian, basa-basi, hotel, dokter, retur barang, tenggat (rutinitas A2).
+  - inter: wawancara, beda pendapat, presentasi, sewa kamar, tetangga, restoran (opini dan setuju/tidak setuju B1).
+  - upper: feedback, negosiasi, cerita, budaya, menolak, klien, deposit (argumen dan negosiasi B2).
+- **Panjang kalimat dialog naik per level:** rata-rata 6,4 → 8,1 → 10,0 → 10,6 kata per baris. Ini sesuai arah CEFR.
+- **Cara AI membantu sama untuk semua level.** Aturannya maksimal 2 kalimat per balasan dan saran jawaban maksimal 12 kata, untuk semua level. Hanya kosakatanya yang disesuaikan level (`goodenglish-be/src/modules/roleplay/roleplay.prompts.ts`). Padahal CEFR membedakan ketergantungan pada lawan bicara:
+  - A1 "totally dependent on repetition at a slower rate, rephrasing and repair"
+  - B1 "enter unprepared into conversation on familiar topics"
+  - B2 "without imposing strain on either party" (CV hlm. 72)
+
+  Usulan tahap 3: untuk A1/A2, AI aktif mengulang dan menyederhanakan. Untuk B2, AI berhenti "menolong".
+
+- Satu skenario `inter` (restoran) topiknya lebih umum di A1/A2. Masih wajar kalau misinya menuntut keluhan atau negosiasi, tapi perlu dicek isinya.
+
+### Lama belajar per level
+
+- Jumlah minggu sekarang: A1 8, A2 12, B1 8, B2 8.
+- Menurut Cambridge, jam belajar terbimbing per langkah kira-kira A1 ~100, A2 +~100, B1 +~150–200, B2 +~150–200. CEFR sendiri menyebut naik dari A2 ke B1 bisa makan waktu "more than twice as long".
+- Jadi `inter` dan `upper` justru lebih pendek dari `pre`, padahal langkah B1 dan B2 lebih berat. Ini tidak membuat label salah, tapi pelajar yang menyelesaikan 8 minggu `inter` belum tentu sudah B1 secara utuh. Perlu diputuskan di tahap 3: tambah minggu, atau ujian akhir yang menentukan kelulusan.
