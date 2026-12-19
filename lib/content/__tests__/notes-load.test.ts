@@ -22,6 +22,7 @@ const OLD_ORDER = [
   ..."notes-v2-index notes-v2-goal-index extras2 ttt ex-id".split(" "),
   "extras3",
   "extras4",
+  "extras5",
   ..."beginner pre inter upper extra goal"
     .split(" ")
     .map((f) => `notes-v2-${f}`),

@@ -149,3 +149,45 @@ Usulan untuk diputuskan di tahap 3 (bukan fakta CEFR, angkanya perlu ditetapkan)
 - Jumlah minggu sekarang: A1 8, A2 12, B1 8, B2 8.
 - Menurut Cambridge, jam belajar terbimbing per langkah kira-kira A1 ~100, A2 +~100, B1 +~150–200, B2 +~150–200. CEFR sendiri menyebut naik dari A2 ke B1 bisa makan waktu "more than twice as long".
 - Jadi `inter` dan `upper` justru lebih pendek dari `pre`, padahal langkah B1 dan B2 lebih berat. Ini tidak membuat label salah, tapi pelajar yang menyelesaikan 8 minggu `inter` belum tentu sudah B1 secara utuh. Perlu diputuskan di tahap 3: tambah minggu, atau ujian akhir yang menentukan kelulusan.
+
+## 6. Perbaikan kosakata (diterapkan 2026-12-19)
+
+Aturan yang dipakai (diputuskan 2026-12-19):
+
+1. **Kosakata bidang yang sesuai topik minggunya tetap dipakai**, walaupun menurut Oxford di atas level. Contohnya deadline dan agenda di minggu kerja `pre`, deploy dan database di minggu tech, visa di minggu travel. CEFR menganjurkan kosakata sesuai kebutuhan bidang pelajar, sedangkan level Oxford mengukur frekuensi umum. Paket tujuan (`harian`, `kerja`, `luar-negeri`) juga tidak diubah.
+2. **Kata umum yang jarang atau kata khusus di `beginner` dihapus.** Kata yang tetap berguna untuk A1 dipertahankan walau label Oxford-nya tinggi, misalnya noon, elbow, receipt, dan mosque.
+3. **Kata inti A1/A2 Oxford yang belum ada ditambahkan, hanya yang penting.** Yang tidak dimasukkan: ejaan khusus Inggris (lorry, petrol, pub), kata yang sudah diajarkan lewat grammar (he, they, cannot, yours), benda usang (cd, dvd), dan kata kekerasan yang tidak cocok dengan tema minggu mana pun (gun, war, prison). Ejaan mengikuti kartu yang ada, yaitu Amerika (kilometer, mom, traveler).
+
+| Usulan                           | Jumlah   | File                                              |
+| -------------------------------- | -------- | ------------------------------------------------- |
+| Hapus dari kartu inti `beginner` | 171 kata | `usulan-hapus-beginner.csv` (alasan per kelompok) |
+| Tambah ke `beginner` (A1)        | 84 kata  | `usulan-tambah.csv`                               |
+| Tambah ke `pre` (A2)             | 191 kata | `usulan-tambah.csv`                               |
+
+Yang dihapus kebanyakan berasal dari `lib/content/raw/ttt.js`: warna turunan (turquoise, cobalt), bentuk geometri lanjutan (hexagon, sphere), cuaca langka (blizzard, monsoon), istilah keluarga jarang (widow, godfather), hobi khusus (pottery), sayuran jarang (artichoke), dan istilah transportasi khusus (hovercraft, propeller).
+
+Yang ditambah, dimasukkan ke minggu yang temanya cocok:
+
+- `beginner`: nama bulan yang belum ada (February, April, July, September, October, November), man/woman/boy/girl, dangerous, difficult, famous, very, dan lainnya.
+- `pre`: couple, guest, receive, leader, foreign, nature, achieve, especially, pollution, appear, dan lainnya.
+
+Biaya:
+
+- Status hafal pelajar untuk 171 kartu yang dihapus hilang.
+- Kartu baru perlu pelafalan, arti, contoh kalimat, dan terjemahan contoh (`ex-id.js`). Penjelasan kata (notes) untuk kartu baru menyusul.
+
+### Yang diterapkan
+
+- **Hapus 169 kata** dari `ttt.js`, sesuai `usulan-hapus-beginner.csv`.
+  - sometime dan somehow batal dihapus. Keduanya bagian dari rangkaian "some-" di `extras3.js` (something, someone, somewhere, someday), jadi kalau dihapus rangkaiannya bolong.
+  - Entri `alternatives.ts` (4) dan `meaning-context.ts` (28) untuk kartu yang hilang ikut dihapus.
+- **Tambah 275 kartu** di `lib/content/raw/extras5.js` (84 di `beginner`, 191 di `pre`), lengkap dengan terjemahan contoh. Pelafalan mengikuti data yang ada: "j" (bukan "dj"), "th" tak bersuara jadi "f", "th" bersuara jadi "d".
+
+Hasil pencocokan Oxford sesudahnya (kata tunggal):
+
+| Level    | Sesuai atau di bawah target | Lebih dari satu tingkat di atas        | Di luar Oxford 5000 |
+| -------- | --------------------------- | -------------------------------------- | ------------------- |
+| beginner | 67% → **72%**               | 133 → **104**                          | 436 → **297**       |
+| pre      | 54% → **60%**               | 391 → 391 (kata bidang, dipertahankan) | 551 → 552           |
+
+Kata inti Oxford yang belum ada kartunya turun dari 114 A1 dan 298 A2 menjadi **31 A1 dan 108 A2**. Sisanya kata yang sengaja tidak dimasukkan (aturan 3).
