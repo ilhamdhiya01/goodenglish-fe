@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
+import { itemKey } from "@/lib/helpers/storage.helper";
 
 import { clickAccountAction, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
@@ -14,6 +15,16 @@ const halfOfPre = () => {
     all
       .slice(0, Math.ceil(all.length / 2))
       .map((x) => [`${x.w}:${x.it[0]}:${x.it[1]}`, 1 as const]),
+  );
+};
+
+/** Half of Advanced (C1) memorised: enough to open its exam in week 8. */
+const halfOfAdv = () => {
+  const all = flatten(levelData("adv", []).V);
+  return Object.fromEntries(
+    all
+      .slice(0, Math.ceil(all.length / 2))
+      .map((x) => [itemKey("adv", x.w, x.it[0], x.it[1]), 1 as const]),
   );
 };
 
@@ -381,5 +392,32 @@ test.describe("admin", () => {
     ).toBeVisible();
     await expect(page.getByText("Ujian akhir level")).toBeVisible();
     await expect(page.getByText(/Lulus 82%/)).toBeVisible();
+  });
+});
+
+test.describe("level C1 pada token yang memuatnya", () => {
+  test.use({
+    mock: {
+      session: { ...fullSession, levels: [...fullSession.levels, "adv"] },
+      progress: { level: "adv", weeks: { adv: "8" }, known: halfOfAdv() },
+    },
+  });
+  test.describe.configure({ timeout: 120_000 });
+
+  test("C1 di pemilih level; ujian akhirnya terbuka dengan 40 soal", async ({
+    page,
+  }) => {
+    await openApp(page, "/plan");
+    await expect(
+      page.getByRole("button", { name: /^C1.*pilih level$/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/^Ujian akhir level C1 · Advanced/).first(),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Mulai ujian" }).first().click();
+    await expect(page.getByText(/Soal 1 dari 40/)).toBeVisible();
+    await expect(
+      page.getByText(/Ujian akhir level C1 · Advanced/).first(),
+    ).toBeVisible();
   });
 });
