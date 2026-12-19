@@ -197,3 +197,13 @@ Kata inti Oxford yang belum ada kartunya turun dari 114 A1 dan 298 A2 menjadi **
 - 236 penjelasan baru ditambahkan di `notes-v2-extra.js`, dengan indeks kata ke id di `extras5.js`. Isinya: inti arti, pola, 3 contoh pemakaian, jebakan umum pelajar Indonesia, dan kata terkait.
 - Terjemahan 708 kalimat contoh penjelasan juga ditambahkan.
 - 39 kata lain sudah punya penjelasan dari level lain (penjelasan berlaku per ejaan), jadi penjelasan lama dipakai. Contohnya very, level, pollution, dan exciting (penjelasan gabungan excited/exciting).
+
+## 7. Kalibrasi ujian akhir level (kit disiapkan, belum dilaksanakan)
+
+Panduan, form penilaian, dan penghitung ada di [`kalibrasi/`](kalibrasi/README.md). Isinya:
+
+- form ujian tetap per level (40 soal, seed 2026), dengan setiap soal dipetakan ke skala dan deskriptor CEFR;
+- prosedur Angoff untuk panel guru, beserta penghitung batas lulus;
+- rencana validasi silang dengan EF SET.
+
+Pelaksanaannya (panel guru dan data pelajar) belum ada. Sampai selesai, klaim yang dipakai tetap "dirancang mengacu pada CEFR".
