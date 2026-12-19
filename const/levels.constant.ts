@@ -1,4 +1,5 @@
-// Each level aims at one CEFR level: beginner A1, pre A2, inter B1, upper B2.
+// Each level aims at one CEFR level: beginner A1, pre A2, inter B1, upper B2,
+// adv C1.
 // The material is designed with reference to the CEFR; it is not a CEFR
 // certificate (docs/cefr-audit). The ids stay as released (progress keys).
 export const LEVEL_CEFR: Record<string, string> = {
@@ -6,6 +7,7 @@ export const LEVEL_CEFR: Record<string, string> = {
   pre: "A2",
   inter: "B1",
   upper: "B2",
+  adv: "C1",
 };
 
 const PLAIN: Record<string, string> = {
@@ -13,6 +15,7 @@ const PLAIN: Record<string, string> = {
   pre: "Pre-intermediate",
   inter: "Intermediate",
   upper: "Upper-intermediate",
+  adv: "Advanced",
 };
 
 const name = (id: string) => `${LEVEL_CEFR[id]} · ${PLAIN[id]}`;
@@ -39,6 +42,11 @@ export const LEVELS: [string, string, string][] = [
     "upper",
     name("upper"),
     "Bisa ngobrol lancar tanpa bikin lawan bicara repot, juga soal topik abstrak. Idiom, register formal vs santai, hedging.",
+  ],
+  [
+    "adv",
+    name("adv"),
+    "Bisa berargumen, bernegosiasi, dan menangkap makna tersirat dengan fasih dan spontan. Bahasa formal, kiasan, pasif lanjutan, inversi.",
   ],
 ];
 

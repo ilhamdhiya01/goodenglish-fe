@@ -19,7 +19,7 @@ export type MenuId =
   // "Progres": the learner's progress charts (a tab).
   | "progress";
 
-export type LevelId = "beginner" | "pre" | "inter" | "upper";
+export type LevelId = "beginner" | "pre" | "inter" | "upper" | "adv";
 
 export type RoleId = "admin" | "learner";
 

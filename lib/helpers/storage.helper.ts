@@ -9,7 +9,7 @@ import type { ProgressKey, ProgressMap } from "@/lib/types/progress-sync.types";
 // rendering; writes update the snapshot and are queued for PUT. Device-only
 // preferences (the TTS voice) stay in localStorage.
 
-const LEVEL_IDS = ["beginner", "pre", "inter", "upper"] as const;
+const LEVEL_IDS = ["beginner", "pre", "inter", "upper", "adv"] as const;
 const WEEK_PREFIX = "vocab-week-";
 
 // localStorage key -> server document. `vocab-week-<level>` keys share one

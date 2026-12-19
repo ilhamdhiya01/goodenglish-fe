@@ -208,7 +208,7 @@ const GrammarDetail = React.memo(
   }: Props) => {
     const level = useLevelStore((s) => s.level);
     const [advOpen, setAdvOpen] = useState(
-      level === "inter" || level === "upper",
+      level === "inter" || level === "upper" || level === "adv",
     );
     const [drillOpen, setDrillOpen] = useState(false);
     // Phones: Penjelasan and Jebakan as two tabs (the jump links wider).

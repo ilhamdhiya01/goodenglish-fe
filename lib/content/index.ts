@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- the content packs are untyped JS data (see raw/*.js); typing them is phase-2 work when content moves to the database. */
 import { MEANING_CONTEXT } from "./meaning-context";
 import { PRON_WORD_PAIRS } from "./pron-extra";
+import adv from "./raw/adv.js";
 import ask from "./raw/ask.js";
 import askgen from "./raw/askgen.js";
 import beginner from "./raw/beginner.js";
@@ -65,6 +66,7 @@ let exIdBase: Record<string, string> = {};
   beginner,
   inter,
   upper,
+  adv,
   extras,
   forms,
   pron,
@@ -200,6 +202,7 @@ const NOTE_FILES = {
   pre: () => import("./raw/notes-v2-pre.js"),
   inter: () => import("./raw/notes-v2-inter.js"),
   upper: () => import("./raw/notes-v2-upper.js"),
+  adv: () => import("./raw/notes-v2-adv.js"),
   extra: () => import("./raw/notes-v2-extra.js"),
   goal: () => import("./raw/notes-v2-goal.js"),
 };

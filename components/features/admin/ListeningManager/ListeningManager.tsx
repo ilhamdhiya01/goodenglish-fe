@@ -45,7 +45,7 @@ interface Draft {
   questions: ListeningQuestion[];
 }
 
-// Edit one item; the backend re-checks every rule (40–120 words, A/B, 3×4).
+// Edit one item; the backend re-checks every rule (40–160 words, A/B, 3×4).
 const ItemEditor = ({
   item,
   saving,
@@ -110,10 +110,10 @@ const ItemEditor = ({
       <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
         <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-2">
           Baris audio ·{" "}
-          <span className={words < 40 || words > 120 ? "text-bad" : "text-ok"}>
+          <span className={words < 40 || words > 160 ? "text-bad" : "text-ok"}>
             {words} kata
           </span>{" "}
-          (harus 40–120)
+          (harus 40–160)
         </legend>
         {d.lines.map((l, i) => (
           <div key={i} className="flex items-start gap-2">

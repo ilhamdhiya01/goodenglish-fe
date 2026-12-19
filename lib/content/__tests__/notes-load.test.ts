@@ -18,12 +18,14 @@ const raw = import.meta.glob("../raw/*.js", { eager: true }) as Record<
 >;
 const OLD_ORDER = [
   ..."w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 x1 x2 x3 x4 x5 x6 x7".split(" "),
-  ..."beginner inter upper extras forms pron ask askgen id notes".split(" "),
+  ..."beginner inter upper adv extras forms pron ask askgen id notes".split(
+    " ",
+  ),
   ..."notes-v2-index notes-v2-goal-index extras2 ttt ex-id".split(" "),
   "extras3",
   "extras4",
   "extras5",
-  ..."beginner pre inter upper extra goal"
+  ..."beginner pre inter upper adv extra goal"
     .split(" ")
     .map((f) => `notes-v2-${f}`),
 ];
