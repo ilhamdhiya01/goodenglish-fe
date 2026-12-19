@@ -251,5 +251,17 @@ Level baru `adv` = C1 · Advanced. Upper tidak diubah: materi C1 yang sudah ada 
 ### Label CEFR kosakata
 
 - Kata tunggal dicocokkan ke Oxford 3000/5000 dengan cara yang sama seperti bagian 2–3: **394 dari 394 kata yang ada di daftar berlabel C1**. 7 kata di luar Oxford 5000.
-- 312 frasa belum dinilai. Sampel 100 frasa acak (seed 2026) ada di `sampel-validasi-frasa-adv.csv`, kolom `cefr_manusia` untuk diisi, dengan aturan 80% yang sama seperti bagian 8.
+- 312 frasa dinilai per frasa oleh model, dengan cara yang sama seperti bagian 8. Hasilnya di `data/adv-frasa-label.csv`.
+
+  | Label model | Frasa     |
+  | ----------- | --------- |
+  | C2          | 59 (19%)  |
+  | C1          | 147 (47%) |
+  | B2          | 97 (31%)  |
+  | B1          | 9 (3%)    |
+  | A1–A2       | 0         |
+
+- 9 frasa B1 diganti dengan frasa C1 bertema minggu yang sama, misalnya "no comment" menjadi "decline to comment" dan "No offense, but …" menjadi "I mean this in the nicest possible way, but …". Di file label, kartu pengganti ditandai "pengganti frasa B1". Penilaian C1 untuk kartu pengganti juga dari model.
+- Frasa B2 dipertahankan karena hanya satu tingkat di bawah target, sama seperti aturan untuk level lain. Jumlahnya 31%, sedikit di atas batas tinjau 30% yang disepakati.
+- Ini label model. Sampel 100 frasa acak ada di `sampel-validasi-frasa-adv.csv` (3 frasa yang terganti sudah diganti dengan frasa acak lain). Kolom `cefr_manusia` untuk diisi, dengan aturan 80% yang sama seperti bagian 8.
 - Ekspor: `data/adv.csv`. Form ujian tetap: `kalibrasi/form-adv.csv`.
