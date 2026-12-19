@@ -84,7 +84,9 @@ export const ThemePreview = () => {
       <SectionLabel>Pratinjau · {o.label}</SectionLabel>
       <div inert aria-hidden>
         <Card>
-          <SectionLabel tone="green">Pre-intermediate · Minggu 1</SectionLabel>
+          <SectionLabel tone="green">
+            A2 · Pre-intermediate · Minggu 1
+          </SectionLabel>
           <span className="flex items-center gap-3">
             <span className="font-display text-[30px] leading-9 [font-weight:var(--display-weight)] text-ink">
               have

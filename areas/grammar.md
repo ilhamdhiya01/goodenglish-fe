@@ -26,11 +26,15 @@ buatan generator), bank latihan per topik, dan Cheat sheet.
 - `const/comparison.constant.ts`
 - `const/conditionals.constant.ts`
 - `const/conjunctions.constant.ts`
+- `const/emphasis.constant.ts`
 - `const/glossary.constant.ts`
 - `const/modals.constant.ts`
 - `const/passive.constant.ts`
 - `const/prepositions.constant.ts`
 - `const/pronouns.constant.ts`
+- `const/relative.constant.ts`
+- `const/reported.constant.ts`
+- `const/tags.constant.ts`
 - `const/this-it.constant.ts`
 - `const/to-ing.constant.ts`
 - `const/was-have-been.constant.ts`
@@ -46,8 +50,8 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
 
 ## Data
 
-- `lib/content/practice/*.json`: 14 bank soal (art, bedo, comp, cond, conj,
-  irr, modal, pasif, prep, pron, tense, thit, ving, whb). Tiap set diberi
+- `lib/content/practice/*.json`: 18 bank soal (art, bedo, comp, cond, conj,
+  emph, irr, modal, pasif, prep, pron, rel, rep, tag, tense, thit, ving, whb). Tiap set diberi
   level di `SET_LEVEL` (`const/practice-sets.constant.ts`), dibaca lewat
   `setsForLevel`.
 - Bertanya: rumus di `ask.js`, soal dibuat `askgen.js`.

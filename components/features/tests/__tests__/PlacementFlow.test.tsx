@@ -61,27 +61,29 @@ describe("PlacementFlow", () => {
   it("shows a passed level's score before the next level starts", async () => {
     render(<PlacementFlow onClose={() => {}} />);
     expect(
-      await screen.findByText("Tes penempatan · Pemula"),
+      await screen.findByText("Tes penempatan A1 · Beginner"),
     ).toBeInTheDocument();
     await finishLevel(9);
 
-    expect(screen.getByText("Level Pemula lolos")).toBeInTheDocument();
+    expect(screen.getByText("Level A1 · Beginner lolos")).toBeInTheDocument();
     expect(screen.getByText("9/10 benar (90%)")).toBeInTheDocument();
     await act(async () =>
       fireEvent.click(
-        screen.getByRole("button", { name: "Lanjut ke Pre-intermediate" }),
+        screen.getByRole("button", { name: "Lanjut ke A2 · Pre-intermediate" }),
       ),
     );
     expect(
-      await screen.findByText("Tes penempatan · Pre-intermediate"),
+      await screen.findByText("Tes penempatan A2 · Pre-intermediate"),
     ).toBeInTheDocument();
 
     // Below 70%: the test ends, and every level tried is in the result.
     await finishLevel(5);
     expect(screen.getByText("Hasil tes penempatan")).toBeInTheDocument();
-    expect(screen.getByText("Pemula: 9/10 benar (90%)")).toBeInTheDocument();
     expect(
-      screen.getByText("Pre-intermediate: 5/10 benar (50%)"),
+      screen.getByText("A1 · Beginner: 9/10 benar (90%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("A2 · Pre-intermediate: 5/10 benar (50%)"),
     ).toBeInTheDocument();
   });
 
@@ -92,6 +94,8 @@ describe("PlacementFlow", () => {
       screen.getByRole("button", { name: "Lihat hasil sekarang" }),
     );
     expect(screen.getByText("Hasil tes penempatan")).toBeInTheDocument();
-    expect(screen.getByText("Pemula: 8/10 benar (80%)")).toBeInTheDocument();
+    expect(
+      screen.getByText("A1 · Beginner: 8/10 benar (80%)"),
+    ).toBeInTheDocument();
   });
 });

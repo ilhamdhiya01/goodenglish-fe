@@ -1,3 +1,4 @@
+import { LEVELS } from "@/const/levels.constant";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 
 // Backend error codes (errors[0].message) → what the learner reads.
@@ -120,9 +121,6 @@ export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
 // Menus that are not pages: a learner token needs at least one other one.
 export const NON_TAB_MENUS: MenuId[] = ["ai", "roleplay"];
 
-export const LEVEL_OPTIONS: { id: LevelId; label: string }[] = [
-  { id: "beginner", label: "Pemula" },
-  { id: "pre", label: "Pre-intermediate" },
-  { id: "inter", label: "Intermediate" },
-  { id: "upper", label: "Upper-intermediate" },
-];
+export const LEVEL_OPTIONS: { id: LevelId; label: string }[] = LEVELS.map(
+  ([id, label]) => ({ id: id as LevelId, label }),
+);

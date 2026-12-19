@@ -3166,5 +3166,791 @@
   "orders": [
    "I would not be so hungry now if I had eaten breakfast this morning."
   ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya dulu saya ambil pekerjaan itu, sekarang saya tinggal di Jakarta.",
+  "prompt": "If I had taken that job, I ___ (live) in Jakarta now.",
+  "hint": "syarat lampau, akibat sekarang",
+  "ans": "If I had taken that job, I would live in Jakarta now.",
+  "why": "Syaratnya di masa lalu (had taken), tapi akibatnya sekarang (now), jadi pakai would + V1.",
+  "wrong": [
+   [
+    "If I had taken that job, I would have lived in Jakarta now.",
+    "Would have + V3 untuk akibat lampau; ada kata now, jadi pakai would live."
+   ],
+   [
+    "If I had taken that job, I will live in Jakarta now.",
+    "Will untuk kemungkinan nyata; ini andai-andai yang tidak terjadi, jadi pakai would live."
+   ],
+   [
+    "If I had taken that job, I would lived in Jakarta now.",
+    "Setelah would langsung V1 (live), bukan V2/V3."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would live in Jakarta now if I had taken that job."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Budi tidak ketinggalan pesawat kemarin, sekarang dia sudah di Bali.",
+  "prompt": "If Budi ___ (not / miss) the flight yesterday, he would be in Bali now.",
+  "hint": "klausa if, kejadian kemarin",
+  "ans": "If Budi had not missed the flight yesterday, he would be in Bali now.",
+  "why": "Kejadiannya kemarin (yesterday), jadi klausa if memakai had + V3 walaupun akibatnya sekarang.",
+  "wrong": [
+   [
+    "If Budi did not miss the flight yesterday, he would be in Bali now.",
+    "Bentuk V2 di klausa if untuk andai-andai sekarang; kejadiannya kemarin, jadi pakai had not missed."
+   ],
+   [
+    "If Budi would not have missed the flight yesterday, he would be in Bali now.",
+    "Would tidak dipakai di klausa if; pakai had not missed."
+   ],
+   [
+    "If Budi has not missed the flight yesterday, he would be in Bali now.",
+    "Has + V3 bukan bentuk pengandaian; untuk andai-andai lampau pakai had not missed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Budi would be in Bali now if he had not missed the flight yesterday."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Sari menabung lebih banyak tahun lalu, sekarang dia tidak perlu pinjaman.",
+  "prompt": "If Sari had saved more money last year, she ___ (not / need) a loan now.",
+  "hint": "akibat sekarang",
+  "ans": "If Sari had saved more money last year, she would not need a loan now.",
+  "why": "Syaratnya tahun lalu (had saved), akibatnya sekarang (now), jadi pakai would not + V1.",
+  "wrong": [
+   [
+    "If Sari had saved more money last year, she would not have needed a loan now.",
+    "Would have + V3 untuk akibat lampau; akibatnya terjadi sekarang (now), jadi pakai would + V1."
+   ],
+   [
+    "If Sari had saved more money last year, she will not need a loan now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would not need."
+   ],
+   [
+    "If Sari had saved more money last year, she would not needed a loan now.",
+    "Setelah would not langsung V1 (need), bukan V3."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya kita pesan hotelnya lebih awal, malam ini kita dapat kamar.",
+  "prompt": "If we ___ (book) the hotel earlier, we would have a room tonight.",
+  "hint": "klausa if, dulu tidak dilakukan",
+  "ans": "If we had booked the hotel earlier, we would have a room tonight.",
+  "why": "Pemesanan itu seharusnya sudah dilakukan dulu (earlier), jadi klausa if memakai had + V3; akibatnya malam ini.",
+  "wrong": [
+   [
+    "If we booked the hotel earlier, we would have a room tonight.",
+    "V2 di klausa if untuk andai-andai sekarang; pemesanannya di masa lalu (earlier), jadi pakai had booked."
+   ],
+   [
+    "If we would have booked the hotel earlier, we would have a room tonight.",
+    "Would tidak dipakai di klausa if; pakai had booked."
+   ],
+   [
+    "If we have booked the hotel earlier, we would have a room tonight.",
+    "Have + V3 bukan bentuk pengandaian; pakai had booked."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would have a room tonight if we had booked the hotel earlier."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Dimas tidur lebih awal, hari ini dia tidak secapek ini.",
+  "prompt": "If Dimas had gone to bed earlier, he ___ (not / feel) so tired today.",
+  "hint": "perasaan hari ini",
+  "ans": "If Dimas had gone to bed earlier, he would not feel so tired today.",
+  "why": "Syaratnya tadi malam (had gone), tapi capeknya hari ini (today), jadi pakai would not + V1.",
+  "wrong": [
+   [
+    "If Dimas had gone to bed earlier, he would not have felt so tired today.",
+    "Would have + V3 untuk akibat lampau; capeknya hari ini (today), jadi pakai would not feel."
+   ],
+   [
+    "If Dimas had gone to bed earlier, he will not feel so tired today.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would not feel."
+   ],
+   [
+    "If Dimas had gone to bed earlier, he would not felt so tired today.",
+    "Setelah would not langsung V1 (feel), bukan V2/V3."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Andi belajar bahasa Inggris sejak kecil, sekarang dia bisa kerja di luar negeri.",
+  "prompt": "If Andi had learned English as a child, he ___ (could / work) abroad now.",
+  "hint": "kemampuan sekarang",
+  "ans": "If Andi had learned English as a child, he could work abroad now.",
+  "why": "Syaratnya waktu kecil (had learned), tapi kemampuannya sekarang (now), jadi pakai could + V1.",
+  "wrong": [
+   [
+    "If Andi had learned English as a child, he could have worked abroad now.",
+    "Could have + V3 untuk kemampuan di masa lalu; ada kata now, jadi pakai could work."
+   ],
+   [
+    "If Andi had learned English as a child, he can work abroad now.",
+    "Can untuk kemampuan nyata; ini andai-andai, jadi pakai could work."
+   ],
+   [
+    "If Andi had learned English as a child, he could worked abroad now.",
+    "Setelah could langsung V1 (work), bukan V2/V3."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Andi could work abroad now if he had learned English as a child."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Rina tidak makan jajanan itu tadi malam, hari ini dia tidak sakit.",
+  "prompt": "If Rina ___ (not / eat) that street food last night, she wouldn't be sick today.",
+  "hint": "klausa if, tadi malam",
+  "ans": "If Rina had not eaten that street food last night, she wouldn't be sick today.",
+  "why": "Kejadiannya tadi malam (last night), jadi klausa if memakai had not + V3; akibatnya hari ini.",
+  "wrong": [
+   [
+    "If Rina did not eat that street food last night, she wouldn't be sick today.",
+    "V2 di klausa if untuk andai-andai sekarang; kejadiannya tadi malam, jadi pakai had not eaten."
+   ],
+   [
+    "If Rina would not have eaten that street food last night, she wouldn't be sick today.",
+    "Would tidak dipakai di klausa if; pakai had not eaten."
+   ],
+   [
+    "If Rina had not ate that street food last night, she wouldn't be sick today.",
+    "Setelah had dipakai V3 (eaten), bukan V2 (ate)."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rina wouldn't be sick today if she had not eaten that street food last night."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya kantor merekrut lebih banyak staf tahun lalu, sekarang kita tidak lembur tiap hari.",
+  "prompt": "If the company had hired more staff last year, we ___ (not / work) overtime every day now.",
+  "hint": "kebiasaan sekarang",
+  "ans": "If the company had hired more staff last year, we would not be working overtime every day now.",
+  "why": "Syaratnya tahun lalu (had hired), tapi lemburnya sekarang (now), jadi pakai would not (be) + V1/V-ing.",
+  "wrong": [
+   [
+    "If the company had hired more staff last year, we would not have worked overtime every day now.",
+    "Would have + V3 untuk akibat lampau; akibatnya terjadi sekarang (now), jadi pakai would + V1."
+   ],
+   [
+    "If the company had hired more staff last year, we will not work overtime every day now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would not be working."
+   ],
+   [
+    "If the company had hired more staff last year, we would not worked overtime every day now.",
+    "Setelah would not langsung V1 (work) atau be working, bukan V3."
+   ]
+  ],
+  "alt": [
+   "If the company had hired more staff last year, we would not work overtime every day now."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Putri pindah ke Bandung, mungkin sekarang dia lebih bahagia.",
+  "prompt": "If Putri had moved to Bandung, she ___ (might / be) happier now.",
+  "hint": "kemungkinan sekarang",
+  "ans": "If Putri had moved to Bandung, she might be happier now.",
+  "why": "Syaratnya di masa lalu (had moved), akibatnya sekarang (now), jadi pakai might + V1.",
+  "wrong": [
+   [
+    "If Putri had moved to Bandung, she might have been happier now.",
+    "Might have + V3 untuk kemungkinan di masa lalu; ada kata now, jadi pakai might be."
+   ],
+   [
+    "If Putri had moved to Bandung, she will be happier now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai might be."
+   ],
+   [
+    "If Putri had moved to Bandung, she might been happier now.",
+    "Setelah might langsung V1 (be), bukan V3."
+   ]
+  ],
+  "alt": [
+   "If Putri had moved to Bandung, she could be happier now."
+  ],
+  "orders": [
+   "Putri might be happier now if she had moved to Bandung."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya kamu dengar kata dokter, sekarang kamu lebih sehat.",
+  "prompt": "If you had listened to the doctor, you ___ (be) healthier now.",
+  "hint": "keadaan sekarang",
+  "ans": "If you had listened to the doctor, you would be healthier now.",
+  "why": "Syaratnya di masa lalu (had listened), keadaannya sekarang (now), jadi pakai would + V1.",
+  "wrong": [
+   [
+    "If you had listened to the doctor, you would have been healthier now.",
+    "Would have + V3 untuk akibat lampau; ada kata now, jadi pakai would be."
+   ],
+   [
+    "If you had listened to the doctor, you will be healthier now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would be."
+   ],
+   [
+    "If you had listened to the doctor, you would been healthier now.",
+    "Setelah would langsung V1 (be), bukan V3."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "You would be healthier now if you had listened to the doctor."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Fajar memperbaiki atapnya bulan lalu, sekarang air tidak masuk ke rumah.",
+  "prompt": "If Fajar ___ (fix) the roof last month, water would not be coming in now.",
+  "hint": "klausa if, bulan lalu",
+  "ans": "If Fajar had fixed the roof last month, water would not be coming in now.",
+  "why": "Perbaikannya seharusnya bulan lalu (last month), jadi klausa if memakai had + V3 walau akibatnya sekarang.",
+  "wrong": [
+   [
+    "If Fajar fixed the roof last month, water would not be coming in now.",
+    "V2 di klausa if untuk andai-andai sekarang; kejadiannya bulan lalu, jadi pakai had fixed."
+   ],
+   [
+    "If Fajar would have fixed the roof last month, water would not be coming in now.",
+    "Would tidak dipakai di klausa if; pakai had fixed."
+   ],
+   [
+    "If Fajar has fixed the roof last month, water would not be coming in now.",
+    "Has + V3 bukan bentuk pengandaian; pakai had fixed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya kita pulang kantor tepat waktu, sekarang kita tidak terjebak macet begini.",
+  "prompt": "If we had left the office on time, we ___ (not / sit) in this traffic jam right now.",
+  "hint": "sedang terjadi sekarang",
+  "ans": "If we had left the office on time, we would not be sitting in this traffic jam right now.",
+  "why": "Syaratnya tadi (had left), tapi akibatnya sedang terjadi sekarang (right now), jadi pakai would not be + V-ing.",
+  "wrong": [
+   [
+    "If we had left the office on time, we would not have sat in this traffic jam right now.",
+    "Would have + V3 untuk akibat lampau; ada right now, jadi pakai would not be sitting."
+   ],
+   [
+    "If we had left the office on time, we will not be sitting in this traffic jam right now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would not be sitting."
+   ],
+   [
+    "If we had left the office on time, we would not sitting in this traffic jam right now.",
+    "Setelah would not perlu be sebelum V-ing: would not be sitting."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We would not be sitting in this traffic jam right now if we had left the office on time."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Maya menerima lamaran Reza, sekarang dia tinggal di Medan bersamanya.",
+  "prompt": "If Maya had accepted Reza's proposal, she ___ (live) in Medan with him now.",
+  "hint": "akibat sekarang",
+  "ans": "If Maya had accepted Reza's proposal, she would be living in Medan with him now.",
+  "why": "Syaratnya di masa lalu (had accepted), akibatnya sekarang (now), jadi pakai would be + V-ing atau would + V1.",
+  "wrong": [
+   [
+    "If Maya had accepted Reza's proposal, she would have lived in Medan with him now.",
+    "Would have + V3 untuk akibat lampau; akibatnya terjadi sekarang (now), jadi pakai would + V1."
+   ],
+   [
+    "If Maya had accepted Reza's proposal, she will live in Medan with him now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would be living."
+   ],
+   [
+    "If Maya had accepted Reza's proposal, she would living in Medan with him now.",
+    "Setelah would perlu be sebelum V-ing: would be living."
+   ]
+  ],
+  "alt": [
+   "If Maya had accepted Reza's proposal, she would live in Medan with him now."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya saya mengecas HP tadi malam, sekarang saya bisa pesan taksi.",
+  "prompt": "If I ___ (charge) my phone last night, I could call a taxi now.",
+  "hint": "klausa if, tadi malam",
+  "ans": "If I had charged my phone last night, I could call a taxi now.",
+  "why": "Mengecasnya seharusnya tadi malam (last night), jadi klausa if memakai had + V3; akibatnya sekarang.",
+  "wrong": [
+   [
+    "If I charged my phone last night, I could call a taxi now.",
+    "V2 di klausa if untuk andai-andai sekarang; kejadiannya tadi malam, jadi pakai had charged."
+   ],
+   [
+    "If I would have charged my phone last night, I could call a taxi now.",
+    "Would tidak dipakai di klausa if; pakai had charged."
+   ],
+   [
+    "If I have charged my phone last night, I could call a taxi now.",
+    "Have + V3 bukan bentuk pengandaian; pakai had charged."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I could call a taxi now if I had charged my phone last night."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Nadia tidak kehilangan paspor minggu lalu, sekarang dia sedang ikut konferensi di Singapura.",
+  "prompt": "If Nadia had not lost her passport last week, she ___ (attend) the conference in Singapore right now.",
+  "hint": "sedang terjadi sekarang",
+  "ans": "If Nadia had not lost her passport last week, she would be attending the conference in Singapore right now.",
+  "why": "Syaratnya minggu lalu (had not lost), tapi konferensinya sedang berlangsung (right now), jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If Nadia had not lost her passport last week, she would have attended the conference in Singapore right now.",
+    "Would have + V3 untuk akibat lampau; ada right now, jadi pakai would be attending."
+   ],
+   [
+    "If Nadia had not lost her passport last week, she will attend the conference in Singapore right now.",
+    "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would be attending."
+   ],
+   [
+    "If Nadia had not lost her passport last week, she would attending the conference in Singapore right now.",
+    "Setelah would perlu be sebelum V-ing: would be attending."
+   ]
+  ],
+  "alt": [
+   "If Nadia had not lost her passport last week, she could be attending the conference in Singapore right now."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya saya orangnya lebih teratur, saya tidak akan telat deadline Jumat lalu.",
+  "prompt": "If I were more organised, I ___ (not / miss) the deadline last Friday.",
+  "hint": "sifat sekarang, akibat lampau",
+  "ans": "If I were more organised, I would not have missed the deadline last Friday.",
+  "why": "Syaratnya sifat sekarang (were), tapi deadline-nya Jumat lalu (last Friday), jadi pakai would not have + V3.",
+  "wrong": [
+   [
+    "If I were more organised, I would not miss the deadline last Friday.",
+    "Would + V1 untuk akibat sekarang; deadline-nya sudah lewat (last Friday), jadi pakai would not have missed."
+   ],
+   [
+    "If I were more organised, I would not missed the deadline last Friday.",
+    "Setelah would not harus ada have dulu sebelum V3: would not have missed."
+   ],
+   [
+    "If I were more organised, I would not have miss the deadline last Friday.",
+    "Setelah would not have dipakai V3 (missed), bukan V1."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not have missed the deadline last Friday if I were more organised."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Yoga pengemudi yang lebih baik, dia tidak akan menabrak motor itu kemarin.",
+  "prompt": "If Yoga ___ (be) a better driver, he wouldn't have hit that motorbike yesterday.",
+  "hint": "klausa if, keadaan sekarang",
+  "ans": "If Yoga were a better driver, he wouldn't have hit that motorbike yesterday.",
+  "why": "Kemampuan menyetirnya keadaan sekarang, jadi klausa if memakai were walaupun akibatnya kemarin.",
+  "wrong": [
+   [
+    "If Yoga is a better driver, he wouldn't have hit that motorbike yesterday.",
+    "Is menyatakan keadaan nyata; untuk andai-andai pakai were."
+   ],
+   [
+    "If Yoga would be a better driver, he wouldn't have hit that motorbike yesterday.",
+    "Would tidak dipakai di klausa if; pakai were."
+   ],
+   [
+    "If Yoga has been a better driver, he wouldn't have hit that motorbike yesterday.",
+    "Has been bukan bentuk pengandaian; untuk keadaan sekarang yang tidak nyata pakai were."
+   ]
+  ],
+  "alt": [
+   "If Yoga was a better driver, he wouldn't have hit that motorbike yesterday.",
+   "If Yoga had been a better driver, he wouldn't have hit that motorbike yesterday."
+  ],
+  "orders": [
+   "Yoga wouldn't have hit that motorbike yesterday if he were a better driver."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Sari bisa bahasa Jepang, dia pasti paham pemandu wisata di Kyoto minggu lalu.",
+  "prompt": "If Sari spoke Japanese, she ___ (understand) the tour guide in Kyoto last week.",
+  "hint": "akibat minggu lalu",
+  "ans": "If Sari spoke Japanese, she would have understood the tour guide in Kyoto last week.",
+  "why": "Syaratnya kemampuan sekarang (spoke), tapi kejadiannya minggu lalu (last week), jadi pakai would have + V3.",
+  "wrong": [
+   [
+    "If Sari spoke Japanese, she would understand the tour guide in Kyoto last week.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If Sari spoke Japanese, she would have understand the tour guide in Kyoto last week.",
+    "Setelah would have dipakai V3 (understood), bukan V1."
+   ],
+   [
+    "If Sari spoke Japanese, she would understood the tour guide in Kyoto last week.",
+    "Setelah would harus ada have dulu sebelum V3: would have understood."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Sari would have understood the tour guide in Kyoto last week if she spoke Japanese."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya saya tidak pemalu, saya pasti sudah mengajaknya kencan di pesta tadi malam.",
+  "prompt": "If I ___ (not / be) so shy, I would have asked her out at the party last night.",
+  "hint": "klausa if, sifat sekarang",
+  "ans": "If I were not so shy, I would have asked her out at the party last night.",
+  "why": "Pemalu adalah sifat sekarang, jadi klausa if memakai were not walaupun akibatnya tadi malam.",
+  "wrong": [
+   [
+    "If I am not so shy, I would have asked her out at the party last night.",
+    "Am menyatakan keadaan nyata; untuk andai-andai pakai were not."
+   ],
+   [
+    "If I would not be so shy, I would have asked her out at the party last night.",
+    "Would tidak dipakai di klausa if; pakai were not."
+   ],
+   [
+    "If I have not been so shy, I would have asked her out at the party last night.",
+    "Have been bukan bentuk pengandaian; untuk sifat sekarang yang tidak nyata pakai were not."
+   ]
+  ],
+  "alt": [
+   "If I was not so shy, I would have asked her out at the party last night.",
+   "If I had not been so shy, I would have asked her out at the party last night."
+  ],
+  "orders": [
+   "I would have asked her out at the party last night if I were not so shy."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Andi bisa masak, dia tidak akan pesan makanan online tiap malam minggu lalu.",
+  "prompt": "If Andi knew how to cook, he ___ (not / order) food online every night last week.",
+  "hint": "akibat minggu lalu",
+  "ans": "If Andi knew how to cook, he would not have ordered food online every night last week.",
+  "why": "Syaratnya kemampuan sekarang (knew), tapi kejadiannya minggu lalu (last week), jadi pakai would not have + V3.",
+  "wrong": [
+   [
+    "If Andi knew how to cook, he would not order food online every night last week.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If Andi knew how to cook, he would not ordered food online every night last week.",
+    "Setelah would not harus ada have dulu sebelum V3: would not have ordered."
+   ],
+   [
+    "If Andi knew how to cook, he will not order food online every night last week.",
+    "Will untuk kemungkinan nyata; ini andai-andai yang sudah lewat, jadi pakai would not have ordered."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya rumahmu lebih dekat ke kantor, kamu tidak akan telat tadi pagi.",
+  "prompt": "If you ___ (live) closer to the office, you wouldn't have been late this morning.",
+  "hint": "klausa if, keadaan sekarang",
+  "ans": "If you lived closer to the office, you wouldn't have been late this morning.",
+  "why": "Tempat tinggal adalah keadaan sekarang, jadi klausa if memakai V2 (lived) walaupun akibatnya tadi pagi.",
+  "wrong": [
+   [
+    "If you live closer to the office, you wouldn't have been late this morning.",
+    "V1 di klausa if untuk kondisi nyata; ini andai-andai, jadi pakai lived."
+   ],
+   [
+    "If you would live closer to the office, you wouldn't have been late this morning.",
+    "Would tidak dipakai di klausa if; pakai lived."
+   ],
+   [
+    "If you have lived closer to the office, you wouldn't have been late this morning.",
+    "Have + V3 bukan bentuk pengandaian; untuk keadaan sekarang yang tidak nyata pakai lived."
+   ]
+  ],
+  "alt": [
+   "If you had lived closer to the office, you wouldn't have been late this morning."
+  ],
+  "orders": [
+   "You wouldn't have been late this morning if you lived closer to the office."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya tim kita lebih besar, kita pasti sudah selesai proyeknya bulan lalu.",
+  "prompt": "If our team were bigger, we ___ (finish) the project last month.",
+  "hint": "akibat bulan lalu",
+  "ans": "If our team were bigger, we would have finished the project last month.",
+  "why": "Syaratnya keadaan sekarang (were), tapi akibatnya bulan lalu (last month), jadi pakai would have + V3.",
+  "wrong": [
+   [
+    "If our team were bigger, we would finish the project last month.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If our team were bigger, we would have finish the project last month.",
+    "Setelah would have dipakai V3 (finished), bukan V1."
+   ],
+   [
+    "If our team were bigger, we will finish the project last month.",
+    "Will untuk kemungkinan nyata; ini andai-andai yang sudah lewat, jadi pakai would have finished."
+   ]
+  ],
+  "alt": [
+   "If our team were bigger, we could have finished the project last month."
+  ],
+  "orders": [
+   "We would have finished the project last month if our team were bigger."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Tika tidak takut ketinggian, dia pasti ikut kami mendaki Gunung Bromo kemarin.",
+  "prompt": "If Tika weren't afraid of heights, she ___ (join) us on the hike up Mount Bromo yesterday.",
+  "hint": "akibat kemarin",
+  "ans": "If Tika weren't afraid of heights, she would have joined us on the hike up Mount Bromo yesterday.",
+  "why": "Takut ketinggian adalah sifat sekarang (weren't), tapi pendakiannya kemarin (yesterday), jadi pakai would have + V3.",
+  "wrong": [
+   [
+    "If Tika weren't afraid of heights, she would join us on the hike up Mount Bromo yesterday.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If Tika weren't afraid of heights, she would joined us on the hike up Mount Bromo yesterday.",
+    "Setelah would harus ada have dulu sebelum V3: would have joined."
+   ],
+   [
+    "If Tika weren't afraid of heights, she will join us on the hike up Mount Bromo yesterday.",
+    "Will untuk kemungkinan nyata; ini andai-andai yang sudah lewat, jadi pakai would have joined."
+   ]
+  ],
+  "alt": [
+   "If Tika weren't afraid of heights, she could have joined us on the hike up Mount Bromo yesterday."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya saya punya mobil, saya bisa mengantarmu ke bandara kemarin.",
+  "prompt": "If I had a car, I ___ (could / drive) you to the airport yesterday.",
+  "hint": "kemampuan di masa lalu",
+  "ans": "If I had a car, I could have driven you to the airport yesterday.",
+  "why": "Punya mobil adalah keadaan sekarang (had), tapi kejadiannya kemarin (yesterday), jadi pakai could have + V3.",
+  "wrong": [
+   [
+    "If I had a car, I could drive you to the airport yesterday.",
+    "Could + V1 untuk kemampuan sekarang; kejadiannya kemarin, jadi pakai could have driven."
+   ],
+   [
+    "If I had a car, I could have drove you to the airport yesterday.",
+    "Setelah could have dipakai V3 (driven), bukan V2 (drove)."
+   ],
+   [
+    "If I had a car, I could driven you to the airport yesterday.",
+    "Setelah could harus ada have dulu sebelum V3: could have driven."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I could have driven you to the airport yesterday if I had a car."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Reza lebih sabar, dia tidak akan membentak klien tadi pagi.",
+  "prompt": "If Reza ___ (have) more patience, he wouldn't have shouted at the client this morning.",
+  "hint": "klausa if, sifat sekarang",
+  "ans": "If Reza had more patience, he wouldn't have shouted at the client this morning.",
+  "why": "Sabar adalah sifat sekarang, jadi klausa if memakai V2 (had) walaupun akibatnya tadi pagi.",
+  "wrong": [
+   [
+    "If Reza has more patience, he wouldn't have shouted at the client this morning.",
+    "Has menyatakan keadaan nyata; untuk andai-andai pakai had."
+   ],
+   [
+    "If Reza would have more patience, he wouldn't have shouted at the client this morning.",
+    "Would tidak dipakai di klausa if; pakai had."
+   ],
+   [
+    "If Reza have more patience, he wouldn't have shouted at the client this morning.",
+    "Subjek Reza tidak memakai have, dan untuk andai-andai pakai had."
+   ]
+  ],
+  "alt": [
+   "If Reza had had more patience, he wouldn't have shouted at the client this morning."
+  ],
+  "orders": [
+   "Reza wouldn't have shouted at the client this morning if he had more patience."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Dimas lebih tinggi, mungkin dia sudah masuk tim basket tahun lalu.",
+  "prompt": "If Dimas were taller, he ___ (might / get) into the basketball team last year.",
+  "hint": "kemungkinan di masa lalu",
+  "ans": "If Dimas were taller, he might have got into the basketball team last year.",
+  "why": "Tinggi badan adalah keadaan sekarang (were), tapi akibatnya tahun lalu (last year), jadi pakai might have + V3.",
+  "wrong": [
+   [
+    "If Dimas were taller, he might get into the basketball team last year.",
+    "Might + V1 untuk kemungkinan sekarang atau nanti; kejadiannya tahun lalu, jadi pakai might have got."
+   ],
+   [
+    "If Dimas were taller, he might got into the basketball team last year.",
+    "Setelah might harus ada have dulu sebelum V3: might have got."
+   ],
+   [
+    "If Dimas were taller, he might have get into the basketball team last year.",
+    "Setelah might have dipakai V3 (got/gotten), bukan V1."
+   ]
+  ],
+  "alt": [
+   "If Dimas were taller, he might have gotten into the basketball team last year."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya printernya berfungsi dengan baik, saya tidak perlu ke tempat fotokopi tadi pagi.",
+  "prompt": "If the printer worked properly, I ___ (not / need) to go to the print shop this morning.",
+  "hint": "akibat tadi pagi",
+  "ans": "If the printer worked properly, I would not have needed to go to the print shop this morning.",
+  "why": "Printer rusak adalah keadaan sekarang (worked), tapi kejadiannya tadi pagi (this morning), jadi pakai would not have + V3.",
+  "wrong": [
+   [
+    "If the printer worked properly, I would not need to go to the print shop this morning.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If the printer worked properly, I would not needed to go to the print shop this morning.",
+    "Setelah would not harus ada have dulu sebelum V3: would not have needed."
+   ],
+   [
+    "If the printer worked properly, I will not need to go to the print shop this morning.",
+    "Will untuk kemungkinan nyata; ini andai-andai yang sudah lewat, jadi pakai would not have needed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Ayu tidak punya banyak kerjaan, dia pasti datang ke pesta ulang tahun saya hari Sabtu.",
+  "prompt": "If Ayu ___ (not / have) so much work, she would have come to my birthday party on Saturday.",
+  "hint": "klausa if, keadaan sekarang",
+  "ans": "If Ayu did not have so much work, she would have come to my birthday party on Saturday.",
+  "why": "Banyak kerjaan adalah keadaan sekarang, jadi klausa if memakai did not + V1 (bentuk lampau) walaupun akibatnya Sabtu lalu.",
+  "wrong": [
+   [
+    "If Ayu does not have so much work, she would have come to my birthday party on Saturday.",
+    "Does not have menyatakan keadaan nyata; untuk andai-andai pakai did not have."
+   ],
+   [
+    "If Ayu would not have so much work, she would have come to my birthday party on Saturday.",
+    "Would tidak dipakai di klausa if; pakai did not have."
+   ],
+   [
+    "If Ayu did not had so much work, she would have come to my birthday party on Saturday.",
+    "Setelah did not dipakai V1 (have), bukan V2 (had)."
+   ]
+  ],
+  "alt": [
+   "If Ayu had not had so much work, she would have come to my birthday party on Saturday."
+  ],
+  "orders": [
+   "Ayu would have come to my birthday party on Saturday if she did not have so much work."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya saya lebih percaya insting saya, saya tidak akan tanda tangan kontrak itu bulan lalu.",
+  "prompt": "If I trusted my instincts more, I ___ (not / sign) that contract last month.",
+  "hint": "akibat bulan lalu",
+  "ans": "If I trusted my instincts more, I would not have signed that contract last month.",
+  "why": "Syaratnya kebiasaan sekarang (trusted), tapi tanda tangannya bulan lalu (last month), jadi pakai would not have + V3.",
+  "wrong": [
+   [
+    "If I trusted my instincts more, I would not sign that contract last month.",
+    "Would + V1 untuk akibat sekarang; akibatnya sudah lewat, jadi pakai would have + V3."
+   ],
+   [
+    "If I trusted my instincts more, I would not have sign that contract last month.",
+    "Setelah would not have dipakai V3 (signed), bukan V1."
+   ],
+   [
+    "If I trusted my instincts more, I would not signed that contract last month.",
+    "Setelah would not harus ada have dulu sebelum V3: would not have signed."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I would not have signed that contract last month if I trusted my instincts more."
+  ]
+ },
+ {
+  "set": "cond5",
+  "promptId": "Seandainya Maya kenal daerah itu, dia tidak akan tersesat di Yogyakarta kemarin.",
+  "prompt": "If Maya ___ (know) the area well, she wouldn't have got lost in Yogyakarta yesterday.",
+  "hint": "klausa if, keadaan sekarang",
+  "ans": "If Maya knew the area well, she wouldn't have got lost in Yogyakarta yesterday.",
+  "why": "Kenal daerah adalah keadaan sekarang, jadi klausa if memakai V2 (knew) walaupun akibatnya kemarin.",
+  "wrong": [
+   [
+    "If Maya knows the area well, she wouldn't have got lost in Yogyakarta yesterday.",
+    "Knows menyatakan keadaan nyata; untuk andai-andai pakai knew."
+   ],
+   [
+    "If Maya would know the area well, she wouldn't have got lost in Yogyakarta yesterday.",
+    "Would tidak dipakai di klausa if; pakai knew."
+   ],
+   [
+    "If Maya has known the area well, she wouldn't have got lost in Yogyakarta yesterday.",
+    "Has + V3 bukan bentuk pengandaian; untuk keadaan sekarang yang tidak nyata pakai knew."
+   ]
+  ],
+  "alt": [
+   "If Maya had known the area well, she wouldn't have got lost in Yogyakarta yesterday."
+  ],
+  "orders": []
  }
 ]

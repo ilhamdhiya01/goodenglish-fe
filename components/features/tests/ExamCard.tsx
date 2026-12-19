@@ -54,7 +54,7 @@ const ExamCard = ({
       {/* Bare (the right panel), the panel names the part itself. */}
       {!bare && (
         <SectionLabel tone={passed ? "ok" : "green"}>
-          Ujian akhir level · {levelName(level)}
+          Ujian akhir level {levelName(level)}
         </SectionLabel>
       )}
       {passed ? (

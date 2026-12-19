@@ -224,7 +224,7 @@ const ScenarioPage = React.memo(() => {
           className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring"
         >
           <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-            Skenario · {String(levelName)}
+            Skenario {String(levelName)}
             {mine && cur.level === mine.lv ? " · levelmu" : ""}
           </span>
           {/* The ▾ rides on the title's line (also when it wraps). */}

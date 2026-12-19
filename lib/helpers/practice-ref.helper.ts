@@ -35,6 +35,10 @@ const TOPIC_SUB: Record<PracticeTopic, GrammarSub> = {
   pasif: "pasif",
   ving: "ving",
   cond: "cond",
+  rel: "rel",
+  rep: "rep",
+  emph: "emph",
+  tag: "tag",
 };
 
 const labelOf = (sub: GrammarSub) =>

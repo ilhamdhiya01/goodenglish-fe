@@ -45,7 +45,7 @@ const WeekSidebar = React.memo(
           <SectionLabel
             className={compact ? "px-1 pb-1 text-[11px]!" : "px-1 pb-1.5"}
           >
-            Rencana belajar · {levelName(level)}
+            Rencana belajar {levelName(level)}
           </SectionLabel>
         )}
         {plan.map(([n, title, tense]) => {

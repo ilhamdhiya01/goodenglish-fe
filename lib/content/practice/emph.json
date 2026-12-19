@@ -1,0 +1,1478 @@
+[
+ {
+  "set": "emph1",
+  "promptId": "Yang kami butuhkan adalah jadwal yang jelas.",
+  "prompt": "___ (what / we / need) is a clear schedule.",
+  "hint": "what-cleft, subjek we",
+  "ans": "What we need is a clear schedule.",
+  "why": "What-cleft: What + subjek + kata kerja dengan urutan biasa, lalu is + bagian yang ditekankan.",
+  "wrong": [
+   [
+    "What do we need is a clear schedule.",
+    "Setelah what dipakai urutan biasa (we need), bukan urutan tanya (do we need)."
+   ],
+   [
+    "What we needs is a clear schedule.",
+    "Subjeknya we, jadi kata kerjanya tanpa -s: need."
+   ],
+   [
+    "That we need is a clear schedule.",
+    "Bagian yang berarti \"yang …\" di depan kalimat memakai what, bukan that."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang aku hargai dari Dimas adalah kejujurannya.",
+  "prompt": "What I appreciate about Dimas ___ (be) his honesty.",
+  "hint": "be setelah bagian what",
+  "ans": "What I appreciate about Dimas is his honesty.",
+  "why": "Bagian what dihitung tunggal, jadi be-nya is.",
+  "wrong": [
+   [
+    "What I appreciate about Dimas are his honesty.",
+    "Bagian what dihitung tunggal, jadi be-nya is, bukan are."
+   ],
+   [
+    "What I appreciate about Dimas it is his honesty.",
+    "Tidak perlu it lagi; bagian what sudah menjadi subjeknya: … is his honesty."
+   ],
+   [
+    "What I appreciate about Dimas being his honesty.",
+    "Kalimat butuh kata kerja utama: is, bukan being."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang rusak itu prosesnya, bukan orangnya.",
+  "prompt": "It's the process ___ (that / be) broken, not the people.",
+  "hint": "it-cleft, yang ditekankan pelakunya",
+  "ans": "It's the process that is broken, not the people.",
+  "why": "It-cleft: It is + bagian yang ditekankan + that + sisa kalimat. That tidak boleh hilang.",
+  "wrong": [
+   [
+    "It's the process is broken, not the people.",
+    "That tidak boleh dihilangkan di it-cleft: It's the process that is broken."
+   ],
+   [
+    "It's the process what is broken, not the people.",
+    "It-cleft memakai that, bukan what: It's the process that is broken."
+   ],
+   [
+    "It's the process that are broken, not the people.",
+    "Yang ditekankan the process (tunggal), jadi that is."
+   ]
+  ],
+  "alt": [
+   "It's the process that's broken, not the people."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Cache-lah yang menyebabkan bug itu.",
+  "prompt": "It was the cache ___ (that / cause) the bug.",
+  "hint": "it-cleft, lampau",
+  "ans": "It was the cache that caused the bug.",
+  "why": "It was + bagian yang ditekankan + that + V2. Sama dengan akhiran -lah: cache-lah yang menyebabkan.",
+  "wrong": [
+   [
+    "It was the cache caused the bug.",
+    "That tidak boleh dihilangkan kalau yang ditekankan adalah pelakunya: that caused."
+   ],
+   [
+    "It was the cache what caused the bug.",
+    "It-cleft memakai that, bukan what."
+   ],
+   [
+    "It was the cache that cause the bug.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: caused."
+   ]
+  ],
+  "alt": [
+   "It was the cache which caused the bug."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Pak Hendra-lah yang menyetujui anggaran itu.",
+  "prompt": "It was Pak Hendra ___ (who / approve) the budget.",
+  "hint": "it-cleft, yang ditekankan orang",
+  "ans": "It was Pak Hendra who approved the budget.",
+  "why": "Untuk orang, it-cleft boleh memakai who atau that, lalu V2 karena sudah lewat.",
+  "wrong": [
+   [
+    "It was Pak Hendra approved the budget.",
+    "Who / that tidak boleh dihilangkan kalau yang ditekankan adalah pelakunya."
+   ],
+   [
+    "It was Pak Hendra which approved the budget.",
+    "Which dipakai untuk benda; untuk orang pakai who atau that."
+   ],
+   [
+    "It was Pak Hendra who approve the budget.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: approved."
+   ]
+  ],
+  "alt": [
+   "It was Pak Hendra that approved the budget."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Hal yang paling aku suka dari kantor ini adalah suasananya.",
+  "prompt": "___ (the thing / I / like) most about this office is the atmosphere.",
+  "hint": "the thing … is",
+  "ans": "The thing I like most about this office is the atmosphere.",
+  "why": "The thing + subjek + kata kerja + is: sama seperti what-cleft, terasa lebih santai.",
+  "wrong": [
+   [
+    "The thing what I like most about this office is the atmosphere.",
+    "Setelah the thing tidak dipakai what; langsung the thing I like (atau the thing that I like)."
+   ],
+   [
+    "The thing do I like most about this office is the atmosphere.",
+    "Setelah the thing dipakai urutan biasa: I like, bukan do I like."
+   ],
+   [
+    "The thing I likes most about this office is the atmosphere.",
+    "Subjeknya I, jadi kata kerjanya tanpa -s: like."
+   ]
+  ],
+  "alt": [
+   "The thing that I like most about this office is the atmosphere.",
+   "What I like most about this office is the atmosphere."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Masalahnya, kita kekurangan orang.",
+  "prompt": "The thing ___ (be), we're short-staffed.",
+  "hint": "the thing is",
+  "ans": "The thing is, we're short-staffed.",
+  "why": "The thing is, … = masalahnya, … Be-nya is karena the thing tunggal.",
+  "wrong": [
+   [
+    "The thing are, we're short-staffed.",
+    "The thing tunggal, jadi be-nya is."
+   ],
+   [
+    "The thing it is, we're short-staffed.",
+    "Tidak perlu it; the thing sudah menjadi subjeknya: The thing is, …"
+   ],
+   [
+    "The thing being, we're short-staffed.",
+    "Kalimat butuh kata kerja utama: is, bukan being."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang Sari lakukan adalah langsung menelepon klien.",
+  "prompt": "What Sari did ___ (be / call) the client right away.",
+  "hint": "what … did was + V1",
+  "ans": "What Sari did was call the client right away.",
+  "why": "What … did was + V1: setelah was cukup V1 (atau to + V1).",
+  "wrong": [
+   [
+    "What Sari did was called the client right away.",
+    "Was called berarti dipanggil (pasif); untuk yang Sari lakukan pakai was + V1: was call."
+   ],
+   [
+    "What Sari did were call the client right away.",
+    "Bagian what dihitung tunggal, jadi was, bukan were."
+   ],
+   [
+    "What Sari did was calls the client right away.",
+    "Setelah was dipakai V1 tanpa -s: was call."
+   ]
+  ],
+  "alt": [
+   "What Sari did was to call the client right away."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Hari Senin-lah kami meluncurkan aplikasinya.",
+  "prompt": "It was on Monday ___ (that / we / launch) the app.",
+  "hint": "it-cleft, menekankan waktu",
+  "ans": "It was on Monday that we launched the app.",
+  "why": "It was + waktu yang ditekankan + that + subjek + V2.",
+  "wrong": [
+   [
+    "It was on Monday that we launch the app.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: launched."
+   ],
+   [
+    "It was on Monday that did we launch the app.",
+    "Setelah that dipakai urutan biasa: we launched, bukan did we launch."
+   ],
+   [
+    "It was on Monday what we launched the app.",
+    "It-cleft memakai that, bukan what."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang membuat aku khawatir adalah tenggatnya.",
+  "prompt": "What ___ (worry) me is the deadline.",
+  "hint": "what sebagai pelaku",
+  "ans": "What worries me is the deadline.",
+  "why": "Di sini what sendiri menjadi pelakunya (orang ketiga tunggal), jadi kata kerjanya memakai -s: worries.",
+  "wrong": [
+   [
+    "What worry me is the deadline.",
+    "What dihitung orang ketiga tunggal, jadi kata kerjanya butuh -s: worries."
+   ],
+   [
+    "What worrying me is the deadline.",
+    "Bagian what butuh kata kerja utama: worries, bukan worrying."
+   ],
+   [
+    "What is worried me is the deadline.",
+    "Is worried berarti merasa khawatir; di sini yang membuat khawatir: worries me."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Andi-lah yang lupa mengunci pintu, bukan aku.",
+  "prompt": "It was Andi, not me, ___ (who / forget) to lock the door.",
+  "hint": "it-cleft, orang, lampau",
+  "ans": "It was Andi, not me, who forgot to lock the door.",
+  "why": "It was + orang yang ditekankan + who / that + V2.",
+  "wrong": [
+   [
+    "It was Andi, not me, forgot to lock the door.",
+    "Who / that tidak boleh dihilangkan kalau yang ditekankan adalah pelakunya."
+   ],
+   [
+    "It was Andi, not me, who forget to lock the door.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: forgot."
+   ],
+   [
+    "It was Andi, not me, which forgot to lock the door.",
+    "Which dipakai untuk benda; untuk orang pakai who atau that."
+   ]
+  ],
+  "alt": [
+   "It was Andi, not me, that forgot to lock the door."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang kita perlukan sekarang bukan rapat lagi, tapi keputusan.",
+  "prompt": "What we need now ___ (be) not another meeting but a decision.",
+  "hint": "be setelah bagian what",
+  "ans": "What we need now is not another meeting but a decision.",
+  "why": "Bagian what dihitung tunggal dan kalimatnya tentang sekarang, jadi is.",
+  "wrong": [
+   [
+    "What we need now are not another meeting but a decision.",
+    "Bagian what dihitung tunggal, jadi be-nya is."
+   ],
+   [
+    "What we need now it is not another meeting but a decision.",
+    "Tidak perlu it lagi; bagian what sudah menjadi subjeknya."
+   ],
+   [
+    "What we need now being not another meeting but a decision.",
+    "Kalimat butuh kata kerja utama: is, bukan being."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang belum aku pahami adalah kenapa klien membatalkan pesanannya.",
+  "prompt": "___ (what / I / not / understand) is why the client cancelled the order.",
+  "hint": "what-cleft, negatif",
+  "ans": "What I don't understand is why the client cancelled the order.",
+  "why": "What + subjek + don't + V1 dengan urutan biasa, lalu is.",
+  "wrong": [
+   [
+    "What don't I understand is why the client cancelled the order.",
+    "Setelah what dipakai urutan biasa (I don't understand), bukan urutan tanya."
+   ],
+   [
+    "What I not understand is why the client cancelled the order.",
+    "Kalimat negatif present butuh do not / don't: What I don't understand."
+   ],
+   [
+    "That I don't understand is why the client cancelled the order.",
+    "Bagian yang berarti \"yang …\" di depan kalimat memakai what, bukan that."
+   ]
+  ],
+  "alt": [
+   "What I do not understand is why the client cancelled the order."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Di Bandung-lah aku pertama kali bertemu dengannya.",
+  "prompt": "It was in Bandung ___ (that / I / first / meet) her.",
+  "hint": "it-cleft, menekankan tempat",
+  "ans": "It was in Bandung that I first met her.",
+  "why": "It was + tempat yang ditekankan + that + subjek + V2.",
+  "wrong": [
+   [
+    "It was in Bandung that I first meet her.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: met."
+   ],
+   [
+    "It was in Bandung which I first met her.",
+    "Setelah tempat dengan preposisi (in Bandung) pakai that, bukan which."
+   ],
+   [
+    "It was in Bandung what I first met her.",
+    "It-cleft memakai that, bukan what."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang paling penting adalah tim tetap sehat.",
+  "prompt": "___ (what / matter) most is that the team stays healthy.",
+  "hint": "what sebagai pelaku",
+  "ans": "What matters most is that the team stays healthy.",
+  "why": "What di sini pelakunya (orang ketiga tunggal), jadi matters memakai -s.",
+  "wrong": [
+   [
+    "What matter most is that the team stays healthy.",
+    "What dihitung orang ketiga tunggal, jadi kata kerjanya butuh -s: matters."
+   ],
+   [
+    "That matters most is that the team stays healthy.",
+    "Bagian yang berarti \"yang …\" di depan kalimat memakai what, bukan that."
+   ],
+   [
+    "What is matter most is that the team stays healthy.",
+    "Matter sudah kata kerja; tidak perlu is: What matters."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Laporan keuangan-lah yang harus diperiksa ulang.",
+  "prompt": "It is the financial report that ___ (need) to be checked again.",
+  "hint": "kata kerja setelah that",
+  "ans": "It is the financial report that needs to be checked again.",
+  "why": "Kata kerja setelah that mengikuti bagian yang ditekankan: the financial report (tunggal) → needs.",
+  "wrong": [
+   [
+    "It is the financial report that need to be checked again.",
+    "Yang ditekankan the financial report (tunggal), jadi kata kerjanya butuh -s: needs."
+   ],
+   [
+    "It is the financial report that is need to be checked again.",
+    "Need sudah kata kerja; tidak perlu is: needs."
+   ],
+   [
+    "It is the financial report that needing to be checked again.",
+    "Setelah that butuh kata kerja utama: needs, bukan needing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Klien-klien besar itulah yang paling sering mengeluh.",
+  "prompt": "It is the big clients that ___ (complain) the most.",
+  "hint": "kata kerja setelah that",
+  "ans": "It is the big clients that complain the most.",
+  "why": "Kata kerja setelah that mengikuti bagian yang ditekankan: the big clients (jamak) → complain tanpa -s.",
+  "wrong": [
+   [
+    "It is the big clients that complains the most.",
+    "Yang ditekankan the big clients (jamak), jadi kata kerjanya tanpa -s: complain."
+   ],
+   [
+    "It is the big clients that is complain the most.",
+    "Complain sudah kata kerja; tidak perlu is."
+   ],
+   [
+    "It is the big clients that complaining the most.",
+    "Setelah that butuh kata kerja utama: complain, bukan complaining."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang dia (pr) inginkan adalah sedikit penghargaan.",
+  "prompt": "The thing she ___ (want) is a little recognition.",
+  "hint": "the thing … is, subjek she",
+  "ans": "The thing she wants is a little recognition.",
+  "why": "The thing + subjek + kata kerja + is. Subjeknya she, jadi wants.",
+  "wrong": [
+   [
+    "The thing she want is a little recognition.",
+    "Subjeknya she (orang ketiga tunggal), jadi kata kerjanya butuh -s: wants."
+   ],
+   [
+    "The thing she is want is a little recognition.",
+    "Want sudah kata kerja; tidak perlu is: she wants."
+   ],
+   [
+    "The thing she wanting is a little recognition.",
+    "Bagian the thing butuh kata kerja utama: she wants."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang harus kamu lakukan adalah memperbarui aplikasinya.",
+  "prompt": "What you have to do is ___ (update) the app.",
+  "hint": "setelah what … do is",
+  "ans": "What you have to do is update the app.",
+  "why": "What … do is + V1: setelah is cukup V1 (atau to + V1).",
+  "wrong": [
+   [
+    "What you have to do is updates the app.",
+    "Setelah what … do is dipakai V1 tanpa -s: update."
+   ],
+   [
+    "What you have to do is updated the app.",
+    "Ini saran untuk sekarang, jadi V1: update, bukan V2."
+   ],
+   [
+    "What you have to do is be update the app.",
+    "Tidak perlu be; langsung V1: is update the app."
+   ]
+  ],
+  "alt": [
+   "What you have to do is to update the app."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang sebenarnya terjadi adalah servernya mati.",
+  "prompt": "What actually ___ (happen) was that the server went down.",
+  "hint": "what sebagai pelaku, lampau",
+  "ans": "What actually happened was that the server went down.",
+  "why": "What di sini pelakunya, dan kejadiannya sudah lewat (was), jadi happened.",
+  "wrong": [
+   [
+    "What actually happen was that the server went down.",
+    "Kejadiannya sudah lewat (was … went down), jadi V2: happened."
+   ],
+   [
+    "What actually was happen was that the server went down.",
+    "Happen sudah kata kerja; tidak perlu was: happened."
+   ],
+   [
+    "What actually happening was that the server went down.",
+    "Bagian what butuh kata kerja utama: happened, bukan happening."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Dewi-lah yang memimpin presentasi kemarin.",
+  "prompt": "___ (it / be) Dewi who led the presentation yesterday.",
+  "hint": "pembuka it-cleft, lampau",
+  "ans": "It was Dewi who led the presentation yesterday.",
+  "why": "It-cleft dibuka dengan It is / It was. Kejadiannya kemarin, jadi It was.",
+  "wrong": [
+   [
+    "It were Dewi who led the presentation yesterday.",
+    "It selalu memakai was, bukan were."
+   ],
+   [
+    "Was it Dewi who led the presentation yesterday.",
+    "Ini kalimat pernyataan, jadi urutannya It was, bukan urutan tanya."
+   ],
+   [
+    "It has Dewi who led the presentation yesterday.",
+    "It-cleft memakai be: It was Dewi who …, bukan has."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang kami tawarkan adalah layanan 24 jam.",
+  "prompt": "What we ___ (offer) is 24-hour service.",
+  "hint": "kata kerja di bagian what, subjek we",
+  "ans": "What we offer is 24-hour service.",
+  "why": "What + subjek + kata kerja: subjeknya we, jadi offer tanpa -s.",
+  "wrong": [
+   [
+    "What we offers is 24-hour service.",
+    "Subjeknya we, jadi kata kerjanya tanpa -s: offer."
+   ],
+   [
+    "What we are offer is 24-hour service.",
+    "Offer sudah kata kerja; tidak perlu are."
+   ],
+   [
+    "What we offering is 24-hour service.",
+    "Bagian what butuh kata kerja utama: we offer."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Karena hujanlah kami terlambat.",
+  "prompt": "It was because of the rain ___ (that / we / be) late.",
+  "hint": "it-cleft, menekankan sebab",
+  "ans": "It was because of the rain that we were late.",
+  "why": "It was + sebab yang ditekankan + that + subjek + kata kerja. We → were.",
+  "wrong": [
+   [
+    "It was because of the rain that we was late.",
+    "Subjeknya we, jadi be lampaunya were."
+   ],
+   [
+    "It was because of the rain that were we late.",
+    "Setelah that dipakai urutan biasa: we were."
+   ],
+   [
+    "It was because of the rain what we were late.",
+    "It-cleft memakai that, bukan what."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Hal yang paling menggangguku adalah kebisingannya.",
+  "prompt": "The thing ___ (that / annoy) me most is the noise.",
+  "hint": "the thing that + kata kerja",
+  "ans": "The thing that annoys me most is the noise.",
+  "why": "Kalau the thing menjadi pelakunya, that tidak boleh hilang, dan kata kerjanya memakai -s: annoys.",
+  "wrong": [
+   [
+    "The thing annoys me most is the noise.",
+    "The thing di sini pelakunya, jadi that tidak boleh dihilangkan: the thing that annoys me."
+   ],
+   [
+    "The thing that annoy me most is the noise.",
+    "The thing tunggal, jadi kata kerjanya butuh -s: annoys."
+   ],
+   [
+    "The thing what annoys me most is the noise.",
+    "Setelah the thing tidak dipakai what; pakai that."
+   ]
+  ],
+  "alt": [
+   "The thing which annoys me most is the noise."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang Rudi katakan adalah proyeknya sudah ditunda.",
+  "prompt": "What Rudi ___ (say) was that the project had been postponed.",
+  "hint": "kata kerja di bagian what, lampau",
+  "ans": "What Rudi said was that the project had been postponed.",
+  "why": "Bagian what memakai urutan biasa dan V2 karena sudah lewat (was): What Rudi said.",
+  "wrong": [
+   [
+    "What Rudi say was that the project had been postponed.",
+    "Kejadiannya sudah lewat (was), jadi V2: said."
+   ],
+   [
+    "What Rudi was say was that the project had been postponed.",
+    "Say sudah kata kerja; tidak perlu was: Rudi said."
+   ],
+   [
+    "What Rudi saying was that the project had been postponed.",
+    "Bagian what butuh kata kerja utama: Rudi said."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Baru minggu lalu aku tahu soal itu.",
+  "prompt": "It was only last week ___ (that / I / find) out about it.",
+  "hint": "it-cleft, menekankan waktu",
+  "ans": "It was only last week that I found out about it.",
+  "why": "It was only + waktu + that + subjek + V2: baru minggu lalu aku tahu.",
+  "wrong": [
+   [
+    "It was only last week that I find out about it.",
+    "Kejadiannya sudah lewat (last week), jadi V2: found."
+   ],
+   [
+    "It was only last week that found I out about it.",
+    "Setelah that dipakai urutan biasa: I found."
+   ],
+   [
+    "It was only last week what I found out about it.",
+    "It-cleft memakai that, bukan what."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang paling sulit adalah meyakinkan atasan.",
+  "prompt": "What ___ (be) hardest was convincing the boss.",
+  "hint": "be di bagian what",
+  "ans": "What was hardest was convincing the boss.",
+  "why": "What di sini pelakunya (tunggal) dan kalimatnya lampau, jadi was.",
+  "wrong": [
+   [
+    "What were hardest was convincing the boss.",
+    "What dihitung tunggal, jadi was, bukan were."
+   ],
+   [
+    "What it was hardest was convincing the boss.",
+    "Tidak perlu it; what sudah menjadi subjeknya: What was hardest."
+   ],
+   [
+    "What being hardest was convincing the boss.",
+    "Bagian what butuh kata kerja utama: was, bukan being."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Tim IT-lah yang memasang sistem baru itu.",
+  "prompt": "It was the IT team ___ (that / install) the new system.",
+  "hint": "it-cleft, yang ditekankan pelakunya",
+  "ans": "It was the IT team that installed the new system.",
+  "why": "It was + pelaku yang ditekankan + that + V2.",
+  "wrong": [
+   [
+    "It was the IT team installed the new system.",
+    "That tidak boleh dihilangkan kalau yang ditekankan adalah pelakunya."
+   ],
+   [
+    "It was the IT team what installed the new system.",
+    "It-cleft memakai that, bukan what."
+   ],
+   [
+    "It was the IT team that install the new system.",
+    "Kejadiannya sudah lewat (it was), jadi kata kerjanya V2: installed."
+   ]
+  ],
+  "alt": [
+   "It was the IT team who installed the new system.",
+   "It was the IT team which installed the new system."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang diinginkan pelanggan adalah jawaban yang cepat.",
+  "prompt": "What customers ___ (want) is a quick answer.",
+  "hint": "kata kerja di bagian what, subjek jamak",
+  "ans": "What customers want is a quick answer.",
+  "why": "What + subjek + kata kerja: customers jamak, jadi want tanpa -s.",
+  "wrong": [
+   [
+    "What customers wants is a quick answer.",
+    "Subjeknya customers (jamak), jadi kata kerjanya tanpa -s: want."
+   ],
+   [
+    "What customers are want is a quick answer.",
+    "Want sudah kata kerja; tidak perlu are."
+   ],
+   [
+    "What customers wanting is a quick answer.",
+    "Bagian what butuh kata kerja utama: customers want."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph1",
+  "promptId": "Yang Budi lakukan adalah memperbaiki laporannya sendiri.",
+  "prompt": "What Budi did was ___ (fix) the report himself.",
+  "hint": "what … did was + V1",
+  "ans": "What Budi did was fix the report himself.",
+  "why": "What … did was + V1: walaupun lampau, setelah was cukup V1 (atau to + V1).",
+  "wrong": [
+   [
+    "What Budi did was fixed the report himself.",
+    "Lampaunya sudah ditandai did dan was; setelahnya cukup V1: fix."
+   ],
+   [
+    "What Budi did was fixes the report himself.",
+    "Setelah was dipakai V1 tanpa -s: fix."
+   ],
+   [
+    "What Budi did was he fixed the report himself.",
+    "Tidak perlu subjek lagi; langsung V1: was fix the report."
+   ]
+  ],
+  "alt": [
+   "What Budi did was to fix the report himself."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Belum pernah aku melihat kekacauan seperti ini.",
+  "prompt": "Never ___ (I / see) such a mess.",
+  "hint": "never di depan, present perfect",
+  "ans": "Never have I seen such a mess.",
+  "why": "Never di depan kalimat → kata bantu (have) pindah ke depan subjek, lalu V3.",
+  "wrong": [
+   [
+    "Never I have seen such a mess.",
+    "Kalau never di depan, urutannya dibalik: have I seen."
+   ],
+   [
+    "Never have I saw such a mess.",
+    "Setelah have dipakai V3: seen, bukan V2."
+   ],
+   [
+    "Never did I have seen such a mess.",
+    "Present perfect sudah punya kata bantu have; tidak perlu did: have I seen."
+   ]
+  ],
+  "alt": [
+   "Never did I see such a mess."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali kami mendapat masukan seberguna itu.",
+  "prompt": "Rarely ___ (we / get) such useful feedback.",
+  "hint": "rarely di depan, tanpa kata bantu",
+  "ans": "Rarely do we get such useful feedback.",
+  "why": "Rarely di depan → urutan seperti kalimat tanya. Tidak ada kata bantu, jadi tambahkan do: do we get.",
+  "wrong": [
+   [
+    "Rarely we get such useful feedback.",
+    "Kalau rarely di depan, urutannya dibalik dan butuh do: do we get."
+   ],
+   [
+    "Rarely do we got such useful feedback.",
+    "Setelah do dipakai V1: get."
+   ],
+   [
+    "Rarely we do get such useful feedback.",
+    "Do harus di depan subjek: do we get."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru saat itu aku memahami masalahnya.",
+  "prompt": "Only then ___ (I / understand) the problem.",
+  "hint": "only then, lampau",
+  "ans": "Only then did I understand the problem.",
+  "why": "Only then di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Only then I understood the problem.",
+    "Kalau only then di depan, urutannya dibalik: did I understand."
+   ],
+   [
+    "Only then did I understood the problem.",
+    "Setelah did dipakai V1: understand."
+   ],
+   [
+    "Only then I did understand the problem.",
+    "Did harus di depan subjek: did I understand."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Rapatnya tidak hanya panjang, tapi juga membosankan.",
+  "prompt": "Not only ___ (the meeting / be) long, but it was also boring.",
+  "hint": "not only, be lampau",
+  "ans": "Not only was the meeting long, but it was also boring.",
+  "why": "Not only di depan → be pindah ke depan subjek: was the meeting.",
+  "wrong": [
+   [
+    "Not only the meeting was long, but it was also boring.",
+    "Kalau not only di depan, urutannya dibalik: was the meeting."
+   ],
+   [
+    "Not only did the meeting be long, but it was also boring.",
+    "Be tidak memakai did; cukup dibalik: was the meeting."
+   ],
+   [
+    "Not only were the meeting long, but it was also boring.",
+    "The meeting tunggal, jadi was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali Pak Joko datang terlambat.",
+  "prompt": "Seldom ___ (Pak Joko / arrive) late.",
+  "hint": "seldom, subjek tunggal",
+  "ans": "Seldom does Pak Joko arrive late.",
+  "why": "Seldom di depan → does + subjek + V1. -s pindah ke does.",
+  "wrong": [
+   [
+    "Seldom Pak Joko arrives late.",
+    "Kalau seldom di depan, urutannya dibalik: does Pak Joko arrive."
+   ],
+   [
+    "Seldom does Pak Joko arrives late.",
+    "Setelah does dipakai V1 tanpa -s: arrive."
+   ],
+   [
+    "Seldom do Pak Joko arrive late.",
+    "Pak Joko orang ketiga tunggal, jadi does."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Sedikit pun dia (pr) tidak tahu bahwa timnya sedang menyiapkan kejutan.",
+  "prompt": "Little ___ (she / know) that her team was planning a surprise.",
+  "hint": "little = sama sekali tidak",
+  "ans": "Little did she know that her team was planning a surprise.",
+  "why": "Little di depan berarti sama sekali tidak; urutannya did + subjek + V1.",
+  "wrong": [
+   [
+    "Little she knew that her team was planning a surprise.",
+    "Kalau little di depan, urutannya dibalik: did she know."
+   ],
+   [
+    "Little did she knew that her team was planning a surprise.",
+    "Setelah did dipakai V1: know."
+   ],
+   [
+    "Little she did know that her team was planning a surprise.",
+    "Did harus di depan subjek: did she know."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Rina tidak hanya menyelesaikan laporannya lebih awal, tapi juga membantu yang lain.",
+  "prompt": "Not only ___ (Rina / finish) her report early, but she also helped the others.",
+  "hint": "not only, lampau",
+  "ans": "Not only did Rina finish her report early, but she also helped the others.",
+  "why": "Not only di depan → did + subjek + V1. Bagian setelah but tetap urutan biasa.",
+  "wrong": [
+   [
+    "Not only Rina finished her report early, but she also helped the others.",
+    "Kalau not only di depan, urutannya dibalik: did Rina finish."
+   ],
+   [
+    "Not only did Rina finished her report early, but she also helped the others.",
+    "Setelah did dipakai V1: finish."
+   ],
+   [
+    "Not only Rina did finish her report early, but she also helped the others.",
+    "Did harus di depan subjek: did Rina finish."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Belum pernah perusahaan ini mencatat penjualan setinggi ini.",
+  "prompt": "Never before ___ (the company / record) such high sales.",
+  "hint": "never before, present perfect",
+  "ans": "Never before has the company recorded such high sales.",
+  "why": "Never before di depan → has + subjek + V3.",
+  "wrong": [
+   [
+    "Never before the company has recorded such high sales.",
+    "Kalau never before di depan, urutannya dibalik: has the company recorded."
+   ],
+   [
+    "Never before has the company record such high sales.",
+    "Setelah has dipakai V3: recorded."
+   ],
+   [
+    "Never before have the company recorded such high sales.",
+    "The company tunggal, jadi has."
+   ]
+  ],
+  "alt": [
+   "Never before had the company recorded such high sales."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali hujan sebanyak ini di bulan Juli.",
+  "prompt": "Rarely ___ (it / rain) this much in July.",
+  "hint": "rarely, subjek it",
+  "ans": "Rarely does it rain this much in July.",
+  "why": "Rarely di depan → does + it + V1.",
+  "wrong": [
+   [
+    "Rarely it rains this much in July.",
+    "Kalau rarely di depan, urutannya dibalik: does it rain."
+   ],
+   [
+    "Rarely does it rains this much in July.",
+    "Setelah does dipakai V1 tanpa -s: rain."
+   ],
+   [
+    "Rarely do it rain this much in July.",
+    "It orang ketiga tunggal, jadi does."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru ketika manajer datang, masalahnya terselesaikan.",
+  "prompt": "Only when the manager arrived ___ (the problem / get) solved.",
+  "hint": "only when, inversi di bagian utama",
+  "ans": "Only when the manager arrived did the problem get solved.",
+  "why": "Setelah only when + klausa, bagian utamanya yang dibalik: did the problem get solved.",
+  "wrong": [
+   [
+    "Only when the manager arrived the problem got solved.",
+    "Setelah only when …, bagian utama dibalik: did the problem get."
+   ],
+   [
+    "Only when the manager arrived did the problem got solved.",
+    "Setelah did dipakai V1: get."
+   ],
+   [
+    "Only when the manager arrived was the problem got solved.",
+    "Get tidak memakai was; pakai did: did the problem get."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Tidak sekali pun dia (lk) mengeluh soal pekerjaan tambahan itu.",
+  "prompt": "Not once ___ (he / complain) about the extra work.",
+  "hint": "not once, lampau",
+  "ans": "Not once did he complain about the extra work.",
+  "why": "Not once di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Not once he complained about the extra work.",
+    "Kalau not once di depan, urutannya dibalik: did he complain."
+   ],
+   [
+    "Not once did he complained about the extra work.",
+    "Setelah did dipakai V1: complain."
+   ],
+   [
+    "Not once he did complain about the extra work.",
+    "Did harus di depan subjek: did he complain."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Belum pernah aku sesibuk ini.",
+  "prompt": "Never ___ (I / be) this busy.",
+  "hint": "never, present perfect",
+  "ans": "Never have I been this busy.",
+  "why": "Never di depan → have + subjek + been.",
+  "wrong": [
+   [
+    "Never I have been this busy.",
+    "Kalau never di depan, urutannya dibalik: have I been."
+   ],
+   [
+    "Never have I be this busy.",
+    "Setelah have dipakai V3: been."
+   ],
+   [
+    "Never did I be this busy.",
+    "Be tidak memakai did; pakai have I been."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang ada tamu yang menginap lebih dari seminggu di hotel kami di Ubud.",
+  "prompt": "Rarely ___ (guests / stay) longer than a week at our hotel in Ubud.",
+  "hint": "rarely, subjek jamak",
+  "ans": "Rarely do guests stay longer than a week at our hotel in Ubud.",
+  "why": "Rarely di depan → do + subjek jamak + V1.",
+  "wrong": [
+   [
+    "Rarely guests stay longer than a week at our hotel in Ubud.",
+    "Kalau rarely di depan, urutannya dibalik: do guests stay."
+   ],
+   [
+    "Rarely does guests stay longer than a week at our hotel in Ubud.",
+    "Guests jamak, jadi do."
+   ],
+   [
+    "Rarely do guests stays longer than a week at our hotel in Ubud.",
+    "Setelah do dipakai V1 tanpa -s: stay."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru setelah membaca kontraknya, kami sadar ada kesalahan.",
+  "prompt": "Only after reading the contract ___ (we / realize) there was a mistake.",
+  "hint": "only after, lampau",
+  "ans": "Only after reading the contract did we realize there was a mistake.",
+  "why": "Only after … di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Only after reading the contract we realized there was a mistake.",
+    "Setelah only after …, urutannya dibalik: did we realize."
+   ],
+   [
+    "Only after reading the contract did we realized there was a mistake.",
+    "Setelah did dipakai V1: realize."
+   ],
+   [
+    "Only after reading the contract we did realize there was a mistake.",
+    "Did harus di depan subjek: did we realize."
+   ]
+  ],
+  "alt": [
+   "Only after reading the contract did we realise there was a mistake."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Layanannya tidak hanya cepat, tapi juga murah.",
+  "prompt": "Not only ___ (the service / be) fast, but it is also cheap.",
+  "hint": "not only, be sekarang",
+  "ans": "Not only is the service fast, but it is also cheap.",
+  "why": "Not only di depan → be pindah ke depan subjek: is the service.",
+  "wrong": [
+   [
+    "Not only the service is fast, but it is also cheap.",
+    "Kalau not only di depan, urutannya dibalik: is the service."
+   ],
+   [
+    "Not only does the service be fast, but it is also cheap.",
+    "Be tidak memakai does; cukup dibalik: is the service."
+   ],
+   [
+    "Not only are the service fast, but it is also cheap.",
+    "The service tunggal, jadi is."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali Bu Sinta membalas email di akhir pekan.",
+  "prompt": "Seldom ___ (Bu Sinta / reply) to emails on weekends.",
+  "hint": "seldom, subjek tunggal",
+  "ans": "Seldom does Bu Sinta reply to emails on weekends.",
+  "why": "Seldom di depan → does + subjek + V1.",
+  "wrong": [
+   [
+    "Seldom Bu Sinta replies to emails on weekends.",
+    "Kalau seldom di depan, urutannya dibalik: does Bu Sinta reply."
+   ],
+   [
+    "Seldom does Bu Sinta replies to emails on weekends.",
+    "Setelah does dipakai V1 tanpa -s: reply."
+   ],
+   [
+    "Seldom is Bu Sinta reply to emails on weekends.",
+    "Reply bukan bentuk be; pakai does: does Bu Sinta reply."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Mereka sama sekali tidak menyadari betapa sulitnya proyek itu nanti.",
+  "prompt": "Little ___ (they / realize) how difficult the project would be.",
+  "hint": "little, lampau",
+  "ans": "Little did they realize how difficult the project would be.",
+  "why": "Little di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Little they realized how difficult the project would be.",
+    "Kalau little di depan, urutannya dibalik: did they realize."
+   ],
+   [
+    "Little did they realized how difficult the project would be.",
+    "Setelah did dipakai V1: realize."
+   ],
+   [
+    "Little does they realize how difficult the project would be.",
+    "They bukan orang ketiga tunggal, dan kalimatnya lampau: did they realize."
+   ]
+  ],
+  "alt": [
+   "Little did they realise how difficult the project would be."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru saat itulah Andi sadar dompetnya hilang.",
+  "prompt": "Only then ___ (Andi / notice) that his wallet was missing.",
+  "hint": "only then, lampau",
+  "ans": "Only then did Andi notice that his wallet was missing.",
+  "why": "Only then di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Only then Andi noticed that his wallet was missing.",
+    "Kalau only then di depan, urutannya dibalik: did Andi notice."
+   ],
+   [
+    "Only then did Andi noticed that his wallet was missing.",
+    "Setelah did dipakai V1: notice."
+   ],
+   [
+    "Only then Andi did notice that his wallet was missing.",
+    "Did harus di depan subjek: did Andi notice."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Belum pernah kami menerima keluhan sebanyak ini.",
+  "prompt": "Never ___ (we / receive) so many complaints.",
+  "hint": "never, present perfect",
+  "ans": "Never have we received so many complaints.",
+  "why": "Never di depan → have + subjek + V3.",
+  "wrong": [
+   [
+    "Never we have received so many complaints.",
+    "Kalau never di depan, urutannya dibalik: have we received."
+   ],
+   [
+    "Never have we receive so many complaints.",
+    "Setelah have dipakai V3: received."
+   ],
+   [
+    "Never has we received so many complaints.",
+    "Subjeknya we, jadi have."
+   ]
+  ],
+  "alt": [
+   "Never did we receive so many complaints."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Dia (lk) tidak hanya bisa bahasa Inggris, tapi juga bahasa Jepang.",
+  "prompt": "Not only ___ (he / speak) English, but he also speaks Japanese.",
+  "hint": "not only, sekarang",
+  "ans": "Not only does he speak English, but he also speaks Japanese.",
+  "why": "Not only di depan → does + subjek + V1.",
+  "wrong": [
+   [
+    "Not only he speaks English, but he also speaks Japanese.",
+    "Kalau not only di depan, urutannya dibalik: does he speak."
+   ],
+   [
+    "Not only does he speaks English, but he also speaks Japanese.",
+    "Setelah does dipakai V1 tanpa -s: speak."
+   ],
+   [
+    "Not only do he speak English, but he also speaks Japanese.",
+    "He orang ketiga tunggal, jadi does."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang kami harus lembur sampai tengah malam.",
+  "prompt": "Rarely ___ (we / have to) work until midnight.",
+  "hint": "rarely + have to",
+  "ans": "Rarely do we have to work until midnight.",
+  "why": "Have to bukan kata bantu, jadi setelah rarely tetap butuh do: do we have to.",
+  "wrong": [
+   [
+    "Rarely we have to work until midnight.",
+    "Kalau rarely di depan, urutannya dibalik: do we have to."
+   ],
+   [
+    "Rarely have we to work until midnight.",
+    "Have to dibalik dengan do, bukan dengan have: do we have to."
+   ],
+   [
+    "Rarely do we has to work until midnight.",
+    "Setelah do dipakai V1: have to."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru tahun lalu kantor kami pindah ke Surabaya.",
+  "prompt": "Only last year ___ (our office / move) to Surabaya.",
+  "hint": "only + waktu, lampau",
+  "ans": "Only last year did our office move to Surabaya.",
+  "why": "Only last year di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Only last year our office moved to Surabaya.",
+    "Kalau only last year di depan, urutannya dibalik: did our office move."
+   ],
+   [
+    "Only last year did our office moved to Surabaya.",
+    "Setelah did dipakai V1: move."
+   ],
+   [
+    "Only last year was our office move to Surabaya.",
+    "Move tidak memakai was; pakai did: did our office move."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Sama sekali tidak kami sangka hasilnya sebagus ini.",
+  "prompt": "Little ___ (we / expect) the results to be this good.",
+  "hint": "little, lampau",
+  "ans": "Little did we expect the results to be this good.",
+  "why": "Little di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Little we expected the results to be this good.",
+    "Kalau little di depan, urutannya dibalik: did we expect."
+   ],
+   [
+    "Little did we expected the results to be this good.",
+    "Setelah did dipakai V1: expect."
+   ],
+   [
+    "Little we did expect the results to be this good.",
+    "Did harus di depan subjek: did we expect."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Belum pernah Pak Agus menolak permintaan klien.",
+  "prompt": "Never ___ (Pak Agus / refuse) a client's request.",
+  "hint": "never, present perfect",
+  "ans": "Never has Pak Agus refused a client's request.",
+  "why": "Never di depan → has + subjek + V3.",
+  "wrong": [
+   [
+    "Never Pak Agus has refused a client's request.",
+    "Kalau never di depan, urutannya dibalik: has Pak Agus refused."
+   ],
+   [
+    "Never have Pak Agus refused a client's request.",
+    "Pak Agus orang ketiga tunggal, jadi has."
+   ],
+   [
+    "Never has Pak Agus refuse a client's request.",
+    "Setelah has dipakai V3: refused."
+   ]
+  ],
+  "alt": [
+   "Never did Pak Agus refuse a client's request."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Keretanya tidak hanya datang terlambat, tapi AC-nya juga mati.",
+  "prompt": "Not only ___ (the train / arrive) late, but the air conditioning was also broken.",
+  "hint": "not only, lampau",
+  "ans": "Not only did the train arrive late, but the air conditioning was also broken.",
+  "why": "Not only di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Not only the train arrived late, but the air conditioning was also broken.",
+    "Kalau not only di depan, urutannya dibalik: did the train arrive."
+   ],
+   [
+    "Not only did the train arrived late, but the air conditioning was also broken.",
+    "Setelah did dipakai V1: arrive."
+   ],
+   [
+    "Not only was the train arrive late, but the air conditioning was also broken.",
+    "Arrive tidak memakai was; pakai did: did the train arrive."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali aku makan di luar saat tanggal tua.",
+  "prompt": "Seldom ___ (I / eat) out at the end of the month.",
+  "hint": "seldom, subjek I",
+  "ans": "Seldom do I eat out at the end of the month.",
+  "why": "Seldom di depan → do + subjek + V1.",
+  "wrong": [
+   [
+    "Seldom I eat out at the end of the month.",
+    "Kalau seldom di depan, urutannya dibalik: do I eat."
+   ],
+   [
+    "Seldom does I eat out at the end of the month.",
+    "Subjeknya I, jadi do."
+   ],
+   [
+    "Seldom am I eat out at the end of the month.",
+    "Eat tidak memakai am; pakai do: do I eat."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Baru setelah Lina menjelaskannya, semua orang paham.",
+  "prompt": "Only after Lina explained it ___ (everyone / understand).",
+  "hint": "only after, inversi di bagian utama",
+  "ans": "Only after Lina explained it did everyone understand.",
+  "why": "Setelah only after + klausa, bagian utamanya dibalik: did everyone understand.",
+  "wrong": [
+   [
+    "Only after Lina explained it everyone understood.",
+    "Setelah only after …, bagian utama dibalik: did everyone understand."
+   ],
+   [
+    "Only after Lina explained it did everyone understood.",
+    "Setelah did dipakai V1: understand."
+   ],
+   [
+    "Only after Lina explained it everyone did understand.",
+    "Did harus di depan subjek: did everyone understand."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali tim ini melewatkan tenggat.",
+  "prompt": "Rarely ___ (the team / miss) a deadline.",
+  "hint": "rarely, subjek tunggal",
+  "ans": "Rarely does the team miss a deadline.",
+  "why": "Rarely di depan → does + subjek + V1.",
+  "wrong": [
+   [
+    "Rarely the team misses a deadline.",
+    "Kalau rarely di depan, urutannya dibalik: does the team miss."
+   ],
+   [
+    "Rarely does the team misses a deadline.",
+    "Setelah does dipakai V1 tanpa -s: miss."
+   ],
+   [
+    "Rarely is the team miss a deadline.",
+    "Miss tidak memakai is; pakai does: does the team miss."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Aplikasinya tidak hanya sering error, tapi layanan pelanggannya juga lambat.",
+  "prompt": "Not only ___ (the app / crash) often, but customer support is also slow.",
+  "hint": "not only, sekarang",
+  "ans": "Not only does the app crash often, but customer support is also slow.",
+  "why": "Not only di depan → does + subjek + V1.",
+  "wrong": [
+   [
+    "Not only the app crashes often, but customer support is also slow.",
+    "Kalau not only di depan, urutannya dibalik: does the app crash."
+   ],
+   [
+    "Not only does the app crashes often, but customer support is also slow.",
+    "Setelah does dipakai V1 tanpa -s: crash."
+   ],
+   [
+    "Not only is the app crash often, but customer support is also slow.",
+    "Crash tidak memakai is; pakai does: does the app crash."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph2",
+  "promptId": "Jarang sekali kita menemukan kandidat sebagus Fajar.",
+  "prompt": "Rarely ___ (we / find) a candidate as strong as Fajar.",
+  "hint": "rarely, subjek we",
+  "ans": "Rarely do we find a candidate as strong as Fajar.",
+  "why": "Rarely di depan → do + subjek + V1.",
+  "wrong": [
+   [
+    "Rarely we find a candidate as strong as Fajar.",
+    "Kalau rarely di depan, urutannya dibalik: do we find."
+   ],
+   [
+    "Rarely do we found a candidate as strong as Fajar.",
+    "Setelah do dipakai V1: find."
+   ],
+   [
+    "Rarely does we find a candidate as strong as Fajar.",
+    "Subjeknya we, jadi do."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ }
+]

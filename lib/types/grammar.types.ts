@@ -17,7 +17,11 @@ export type GrammarSub =
   | "comp"
   | "pasif"
   | "ving"
-  | "cond";
+  | "cond"
+  | "rel"
+  | "rep"
+  | "emph"
+  | "tag";
 
 /** Where a section sits in the list: what to start with, what comes next,
  * and what is only looked up. */
@@ -49,6 +53,10 @@ export const GRAMMAR_SUBS: {
   { id: "pasif", label: "Pasif (di-)", group: "Lanjut" },
   { id: "ving", label: "To + V1 / V-ing", group: "Lanjut" },
   { id: "cond", label: "Pengandaian (if)", group: "Lanjut" },
+  { id: "rel", label: "Klausa relatif (who, which)", group: "Lanjut" },
+  { id: "rep", label: "Kalimat tidak langsung", group: "Lanjut" },
+  { id: "emph", label: "Penekanan (cleft & inversi)", group: "Lanjut" },
+  { id: "tag", label: "Question tag & ellipsis", group: "Lanjut" },
   { id: "num", label: "Angka", group: "Referensi" },
   { id: "istilah", label: "Istilah (S, V1…)", group: "Referensi" },
 ];

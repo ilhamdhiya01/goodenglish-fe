@@ -14,6 +14,7 @@ const OLD_ORDER = [
   ..."notes-v2-index notes-v2-goal-index extras2 ttt ex-id".split(" "),
   "extras3",
   "extras4",
+  "extras5",
 ];
 
 it("gives the same example translations as before, once loaded", async () => {

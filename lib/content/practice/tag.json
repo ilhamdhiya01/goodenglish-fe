@@ -1,0 +1,1514 @@
+[
+ {
+  "set": "tag1",
+  "promptId": "Kamu sudah pernah bertemu Dani, kan?",
+  "prompt": "You've met Dani, ___ (have)?",
+  "hint": "tag, kalimat present perfect",
+  "ans": "You've met Dani, haven't you?",
+  "why": "Kalimatnya positif dengan kata bantu have ('ve), jadi tagnya negatif dengan have yang sama: haven't you.",
+  "wrong": [
+   [
+    "You've met Dani, have you?",
+    "Kalimatnya positif, jadi tagnya negatif: haven't you."
+   ],
+   [
+    "You've met Dani, didn't you?",
+    "Kalimatnya memakai kata bantu have ('ve met), jadi tagnya memakai have, bukan did: haven't you."
+   ],
+   [
+    "You've met Dani, isn't it?",
+    "Isn't it bukan 'kan?' untuk semua kalimat; tag mengikuti subjek you dan kata bantu have: haven't you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Hari ini panas sekali, ya?",
+  "prompt": "It's really hot today, ___ (be)?",
+  "hint": "tag, kalimat dengan is",
+  "ans": "It's really hot today, isn't it?",
+  "why": "Kalimatnya positif dengan is ('s), jadi tagnya isn't, dan subjeknya tetap it.",
+  "wrong": [
+   [
+    "It's really hot today, is it?",
+    "Kalimatnya positif, jadi tagnya negatif: isn't it."
+   ],
+   [
+    "It's really hot today, doesn't it?",
+    "Kalimatnya sudah punya kata bantu is ('s), jadi tagnya memakai is, bukan does: isn't it."
+   ],
+   [
+    "It's really hot today, isn't this?",
+    "Subjek kalimatnya it, jadi tag juga memakai it: isn't it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Rina kerja di bank di Bandung, kan?",
+  "prompt": "Rina works at a bank in Bandung, ___ (do)?",
+  "hint": "tag, tanpa kata bantu",
+  "ans": "Rina works at a bank in Bandung, doesn't she?",
+  "why": "Kalimatnya tidak punya kata bantu (works), jadi tag memakai does; Rina diganti she: doesn't she.",
+  "wrong": [
+   [
+    "Rina works at a bank in Bandung, isn't she?",
+    "Works tidak memakai is; kalimat tanpa kata bantu memakai do/does di tag: doesn't she."
+   ],
+   [
+    "Rina works at a bank in Bandung, don't she?",
+    "Subjeknya she (orang ketiga tunggal), jadi pakai does: doesn't she."
+   ],
+   [
+    "Rina works at a bank in Bandung, doesn't it?",
+    "Rina perempuan, jadi kata gantinya she, bukan it: doesn't she."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kamu tidak makan babi, kan?",
+  "prompt": "You don't eat pork, ___ (do)?",
+  "hint": "tag, kalimat negatif",
+  "ans": "You don't eat pork, do you?",
+  "why": "Kalimatnya negatif (don't eat), jadi tagnya positif dengan kata bantu yang sama: do you.",
+  "wrong": [
+   [
+    "You don't eat pork, don't you?",
+    "Kalimatnya negatif, jadi tagnya positif: do you."
+   ],
+   [
+    "You don't eat pork, are you?",
+    "Kalimatnya memakai do (don't eat), jadi tagnya memakai do, bukan are: do you."
+   ],
+   [
+    "You don't eat pork, does you?",
+    "Subjeknya you, jadi pakai do, bukan does: do you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Rapatnya mulai jam sembilan, kan?",
+  "prompt": "The meeting starts at nine, ___ (do)?",
+  "hint": "tag, tanpa kata bantu",
+  "ans": "The meeting starts at nine, doesn't it?",
+  "why": "Starts tidak punya kata bantu, jadi tag memakai does; the meeting diganti it: doesn't it.",
+  "wrong": [
+   [
+    "The meeting starts at nine, isn't it?",
+    "Starts tidak memakai is; kalimat tanpa kata bantu memakai does di tag: doesn't it."
+   ],
+   [
+    "The meeting starts at nine, does it?",
+    "Kalimatnya positif, jadi tagnya negatif: doesn't it."
+   ],
+   [
+    "The meeting starts at nine, don't it?",
+    "The meeting = it (orang ketiga tunggal), jadi pakai does: doesn't it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Budi tidak datang ke kantor kemarin, kan?",
+  "prompt": "Budi didn't come to the office yesterday, ___ (do)?",
+  "hint": "tag, kalimat lampau negatif",
+  "ans": "Budi didn't come to the office yesterday, did he?",
+  "why": "Kalimatnya negatif dengan didn't, jadi tagnya positif dengan did; Budi diganti he.",
+  "wrong": [
+   [
+    "Budi didn't come to the office yesterday, didn't he?",
+    "Kalimatnya negatif, jadi tagnya positif: did he."
+   ],
+   [
+    "Budi didn't come to the office yesterday, was he?",
+    "Kalimatnya memakai did (didn't come), bukan was: did he."
+   ],
+   [
+    "Budi didn't come to the office yesterday, does he?",
+    "Kalimatnya lampau (didn't, yesterday), jadi tag juga lampau: did he."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kamu bisa menyetir, kan?",
+  "prompt": "You can drive, ___ (can)?",
+  "hint": "tag, kalimat dengan modal",
+  "ans": "You can drive, can't you?",
+  "why": "Kalimatnya positif dengan can, jadi tagnya negatif dengan can yang sama: can't you.",
+  "wrong": [
+   [
+    "You can drive, can you?",
+    "Kalimatnya positif, jadi tagnya negatif: can't you."
+   ],
+   [
+    "You can drive, don't you?",
+    "Kalimatnya punya modal can, jadi tag memakai can, bukan do: can't you."
+   ],
+   [
+    "You can drive, isn't it?",
+    "Tag mengikuti subjek you dan kata bantu can: can't you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Sari tidak akan terlambat, kan?",
+  "prompt": "Sari won't be late, ___ (will)?",
+  "hint": "tag, kalimat negatif dengan will",
+  "ans": "Sari won't be late, will she?",
+  "why": "Kalimatnya negatif (won't = will not), jadi tagnya positif: will she.",
+  "wrong": [
+   [
+    "Sari won't be late, won't she?",
+    "Kalimatnya negatif, jadi tagnya positif: will she."
+   ],
+   [
+    "Sari won't be late, is she?",
+    "Kata bantu utamanya will (won't), bukan is: will she."
+   ],
+   [
+    "Sari won't be late, does she?",
+    "Kalimatnya memakai will, jadi tag memakai will, bukan does: will she."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kita sebaiknya berangkat sekarang, kan?",
+  "prompt": "We should leave now, ___ (should)?",
+  "hint": "tag, kalimat dengan should",
+  "ans": "We should leave now, shouldn't we?",
+  "why": "Kalimatnya positif dengan should, jadi tagnya negatif dengan should: shouldn't we.",
+  "wrong": [
+   [
+    "We should leave now, should we?",
+    "Kalimatnya positif, jadi tagnya negatif: shouldn't we."
+   ],
+   [
+    "We should leave now, don't we?",
+    "Kalimatnya punya modal should, jadi tag memakai should: shouldn't we."
+   ],
+   [
+    "We should leave now, shouldn't us?",
+    "Di tag dipakai kata ganti subjek (we), bukan objek (us): shouldn't we."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Namaku ada di daftar, kan?",
+  "prompt": "I'm on the list, ___ (be)?",
+  "hint": "tag untuk I'm",
+  "ans": "I'm on the list, aren't I?",
+  "why": "Tag untuk I am yang positif adalah aren't I. Am I not juga benar, tapi terdengar formal.",
+  "wrong": [
+   [
+    "I'm on the list, amn't I?",
+    "Amn't tidak dipakai dalam bahasa Inggris standar; untuk I'm, tagnya aren't I."
+   ],
+   [
+    "I'm on the list, isn't it?",
+    "Tag mengikuti subjek I, bukan it: aren't I."
+   ],
+   [
+    "I'm on the list, am I?",
+    "Kalimatnya positif, jadi tagnya negatif: aren't I."
+   ]
+  ],
+  "alt": [
+   "I'm on the list, am I not?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kita pesan martabak, yuk?",
+  "prompt": "Let's order some martabak, ___ (ajakan)?",
+  "hint": "tag untuk let's",
+  "ans": "Let's order some martabak, shall we?",
+  "why": "Untuk ajakan yang diawali let's, tagnya shall we.",
+  "wrong": [
+   [
+    "Let's order some martabak, don't we?",
+    "Let's bukan kalimat dengan do; tag untuk ajakan let's adalah shall we."
+   ],
+   [
+    "Let's order some martabak, shall us?",
+    "Di tag dipakai kata ganti subjek we, bukan us: shall we."
+   ],
+   [
+    "Let's order some martabak, aren't we?",
+    "Let's tidak memakai be; tag untuk ajakan let's adalah shall we."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Tolong tutup jendelanya, ya?",
+  "prompt": "Close the window, ___ (will)?",
+  "hint": "tag untuk kalimat perintah",
+  "ans": "Close the window, will you?",
+  "why": "Kalimat perintah memakai tag will you (atau yang lebih halus: would you, could you, can you).",
+  "wrong": [
+   [
+    "Close the window, don't you?",
+    "Kalimat perintah tidak memakai tag do; pakai will you."
+   ],
+   [
+    "Close the window, do you?",
+    "Kalimat perintah tidak memakai tag do; pakai will you."
+   ],
+   [
+    "Close the window, will it?",
+    "Perintah ditujukan ke lawan bicara, jadi subjek tag adalah you: will you."
+   ]
+  ],
+  "alt": [
+   "Close the window, won't you?",
+   "Close the window, would you?",
+   "Close the window, could you?",
+   "Close the window, can you?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Ada rapat sore ini, kan?",
+  "prompt": "There's a meeting this afternoon, ___ (be)?",
+  "hint": "tag untuk there is",
+  "ans": "There's a meeting this afternoon, isn't there?",
+  "why": "Untuk there is, there tetap dipakai di tag: isn't there.",
+  "wrong": [
+   [
+    "There's a meeting this afternoon, isn't it?",
+    "Kalimat there is memakai there juga di tag, bukan it: isn't there."
+   ],
+   [
+    "There's a meeting this afternoon, is there?",
+    "Kalimatnya positif, jadi tagnya negatif: isn't there."
+   ],
+   [
+    "There's a meeting this afternoon, doesn't there?",
+    "Kalimatnya memakai is ('s), jadi tag memakai is: isn't there."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Orang tuamu tinggal di Surabaya, kan?",
+  "prompt": "Your parents live in Surabaya, ___ (do)?",
+  "hint": "tag, subjek jamak",
+  "ans": "Your parents live in Surabaya, don't they?",
+  "why": "Live tidak punya kata bantu, jadi tag memakai do; your parents diganti they: don't they.",
+  "wrong": [
+   [
+    "Your parents live in Surabaya, doesn't they?",
+    "Subjeknya jamak (they), jadi pakai do, bukan does: don't they."
+   ],
+   [
+    "Your parents live in Surabaya, aren't they?",
+    "Live tidak memakai are; kalimat tanpa kata bantu memakai do di tag: don't they."
+   ],
+   [
+    "Your parents live in Surabaya, do they?",
+    "Kalimatnya positif, jadi tagnya negatif: don't they."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Dimas sudah menyelesaikan laporannya, kan?",
+  "prompt": "Dimas has finished the report, ___ (have)?",
+  "hint": "tag, present perfect",
+  "ans": "Dimas has finished the report, hasn't he?",
+  "why": "Kalimatnya positif dengan has, jadi tagnya hasn't; Dimas diganti he.",
+  "wrong": [
+   [
+    "Dimas has finished the report, doesn't he?",
+    "Kalimatnya punya kata bantu has, jadi tag memakai has, bukan does: hasn't he."
+   ],
+   [
+    "Dimas has finished the report, has he?",
+    "Kalimatnya positif, jadi tagnya negatif: hasn't he."
+   ],
+   [
+    "Dimas has finished the report, isn't he?",
+    "Has finished tidak memakai is; tagnya mengikuti has: hasn't he."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kamu tidak lihat charger-ku, kan?",
+  "prompt": "You haven't seen my charger, ___ (have)?",
+  "hint": "tag, present perfect negatif",
+  "ans": "You haven't seen my charger, have you?",
+  "why": "Kalimatnya negatif (haven't seen), jadi tagnya positif dengan have: have you.",
+  "wrong": [
+   [
+    "You haven't seen my charger, haven't you?",
+    "Kalimatnya negatif, jadi tagnya positif: have you."
+   ],
+   [
+    "You haven't seen my charger, did you?",
+    "Kalimatnya memakai have (haven't seen), bukan did: have you."
+   ],
+   [
+    "You haven't seen my charger, do you?",
+    "Kalimatnya memakai have, bukan do: have you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Tidak ada yang menelepon tadi pagi, kan?",
+  "prompt": "Nobody called this morning, ___ (do)?",
+  "hint": "tag untuk nobody",
+  "ans": "Nobody called this morning, did they?",
+  "why": "Nobody sudah bermakna negatif, jadi tagnya positif; untuk nobody, kata ganti di tag adalah they: did they.",
+  "wrong": [
+   [
+    "Nobody called this morning, didn't they?",
+    "Nobody sudah negatif, jadi tagnya positif: did they."
+   ],
+   [
+    "Nobody called this morning, did he?",
+    "Untuk nobody, kata ganti di tag adalah they: did they."
+   ],
+   [
+    "Nobody called this morning, didn't it?",
+    "Nobody sudah negatif dan kata gantinya they: did they."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Dia (lk) tidak pernah minum kopi, kan?",
+  "prompt": "He never drinks coffee, ___ (do)?",
+  "hint": "tag untuk never",
+  "ans": "He never drinks coffee, does he?",
+  "why": "Never sudah bermakna negatif, jadi tagnya positif: does he.",
+  "wrong": [
+   [
+    "He never drinks coffee, doesn't he?",
+    "Never sudah negatif, jadi tagnya positif: does he."
+   ],
+   [
+    "He never drinks coffee, is he?",
+    "Drinks tidak memakai is; kalimat tanpa kata bantu memakai does: does he."
+   ],
+   [
+    "He never drinks coffee, do he?",
+    "Subjeknya he, jadi pakai does: does he."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Presentasinya bagus sekali, ya?",
+  "prompt": "That was a great presentation, ___ (be)?",
+  "hint": "tag, kalimat lampau dengan was",
+  "ans": "That was a great presentation, wasn't it?",
+  "why": "Kalimatnya positif dengan was; that di tag diganti it: wasn't it.",
+  "wrong": [
+   [
+    "That was a great presentation, wasn't that?",
+    "That di tag diganti kata ganti it: wasn't it."
+   ],
+   [
+    "That was a great presentation, isn't it?",
+    "Kalimatnya lampau (was), jadi tag juga lampau: wasn't it."
+   ],
+   [
+    "That was a great presentation, was it?",
+    "Kalimatnya positif, jadi tagnya negatif: wasn't it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Mereka datang ke pernikahan di Yogyakarta, kan?",
+  "prompt": "They were at the wedding in Yogyakarta, ___ (be)?",
+  "hint": "tag, kalimat dengan were",
+  "ans": "They were at the wedding in Yogyakarta, weren't they?",
+  "why": "Kalimatnya positif dengan were, jadi tagnya weren't they.",
+  "wrong": [
+   [
+    "They were at the wedding in Yogyakarta, wasn't they?",
+    "Subjeknya they, jadi pakai were: weren't they."
+   ],
+   [
+    "They were at the wedding in Yogyakarta, didn't they?",
+    "Kalimatnya memakai were, jadi tag memakai were, bukan did: weren't they."
+   ],
+   [
+    "They were at the wedding in Yogyakarta, were they?",
+    "Kalimatnya positif, jadi tagnya negatif: weren't they."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Mira tidak bisa bahasa Jepang, kan?",
+  "prompt": "Mira can't speak Japanese, ___ (can)?",
+  "hint": "tag, modal negatif",
+  "ans": "Mira can't speak Japanese, can she?",
+  "why": "Kalimatnya negatif (can't), jadi tagnya positif dengan can: can she.",
+  "wrong": [
+   [
+    "Mira can't speak Japanese, can't she?",
+    "Kalimatnya negatif, jadi tagnya positif: can she."
+   ],
+   [
+    "Mira can't speak Japanese, does she?",
+    "Kalimatnya punya modal can, jadi tag memakai can: can she."
+   ],
+   [
+    "Mira can't speak Japanese, can her?",
+    "Di tag dipakai kata ganti subjek she, bukan her: can she."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kamu mau bantu aku pindahan hari Minggu, kan?",
+  "prompt": "You'll help me move on Sunday, ___ (will)?",
+  "hint": "tag, kalimat dengan will",
+  "ans": "You'll help me move on Sunday, won't you?",
+  "why": "Kalimatnya positif dengan will ('ll), jadi tagnya won't you.",
+  "wrong": [
+   [
+    "You'll help me move on Sunday, don't you?",
+    "Kalimatnya punya kata bantu will ('ll), jadi tag memakai will: won't you."
+   ],
+   [
+    "You'll help me move on Sunday, aren't you?",
+    "Kalimatnya memakai will ('ll), bukan are: won't you."
+   ],
+   [
+    "You'll help me move on Sunday, isn't it?",
+    "Tag mengikuti subjek you dan kata bantu will ('ll): won't you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Tidak ada kejadian apa-apa selama shift malam, kan?",
+  "prompt": "Nothing happened during the night shift, ___ (do)?",
+  "hint": "tag untuk nothing",
+  "ans": "Nothing happened during the night shift, did it?",
+  "why": "Nothing sudah bermakna negatif, jadi tagnya positif; nothing diganti it: did it.",
+  "wrong": [
+   [
+    "Nothing happened during the night shift, didn't it?",
+    "Nothing sudah negatif, jadi tagnya positif: did it."
+   ],
+   [
+    "Nothing happened during the night shift, was it?",
+    "Happened tidak memakai was; kalimat lampau tanpa kata bantu memakai did: did it."
+   ],
+   [
+    "Nothing happened during the night shift, did they?",
+    "Untuk nothing, kata ganti di tag adalah it: did it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kereta ke Bogor sudah berangkat, kan?",
+  "prompt": "The train to Bogor has left, ___ (have)?",
+  "hint": "tag, present perfect",
+  "ans": "The train to Bogor has left, hasn't it?",
+  "why": "Kalimatnya positif dengan has, jadi tagnya hasn't; the train diganti it.",
+  "wrong": [
+   [
+    "The train to Bogor has left, isn't it?",
+    "Has left tidak memakai is; tag mengikuti has: hasn't it."
+   ],
+   [
+    "The train to Bogor has left, doesn't it?",
+    "Kalimatnya punya kata bantu has, jadi tag memakai has: hasn't it."
+   ],
+   [
+    "The train to Bogor has left, has it?",
+    "Kalimatnya positif, jadi tagnya negatif: hasn't it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Andi ingin ikut dengan kita, kan?",
+  "prompt": "Andi would like to join us, ___ (would)?",
+  "hint": "tag, kalimat dengan would",
+  "ans": "Andi would like to join us, wouldn't he?",
+  "why": "Kalimatnya positif dengan would, jadi tagnya wouldn't he.",
+  "wrong": [
+   [
+    "Andi would like to join us, doesn't he?",
+    "Kalimatnya punya modal would, jadi tag memakai would: wouldn't he."
+   ],
+   [
+    "Andi would like to join us, won't he?",
+    "Kata bantunya would, bukan will: wouldn't he."
+   ],
+   [
+    "Andi would like to join us, would he?",
+    "Kalimatnya positif, jadi tagnya negatif: wouldn't he."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Jangan lupa tiketnya, ya?",
+  "prompt": "Don't forget the tickets, ___ (will)?",
+  "hint": "tag untuk larangan",
+  "ans": "Don't forget the tickets, will you?",
+  "why": "Larangan (Don't …) memakai tag will you.",
+  "wrong": [
+   [
+    "Don't forget the tickets, don't you?",
+    "Larangan tidak memakai tag do; pakai will you."
+   ],
+   [
+    "Don't forget the tickets, do you?",
+    "Larangan tidak memakai tag do; pakai will you."
+   ],
+   [
+    "Don't forget the tickets, won't you?",
+    "Larangan sudah negatif, jadi tagnya positif: will you."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Printernya rusak lagi, ya?",
+  "prompt": "The printer isn't working again, ___ (be)?",
+  "hint": "tag, kalimat negatif dengan is",
+  "ans": "The printer isn't working again, is it?",
+  "why": "Kalimatnya negatif (isn't working), jadi tagnya positif dengan is: is it.",
+  "wrong": [
+   [
+    "The printer isn't working again, isn't it?",
+    "Kalimatnya negatif, jadi tagnya positif: is it."
+   ],
+   [
+    "The printer isn't working again, does it?",
+    "Kalimatnya memakai is (isn't working), bukan does: is it."
+   ],
+   [
+    "The printer isn't working again, was it?",
+    "Kalimatnya sekarang (isn't), jadi tag juga sekarang: is it."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Lina beli laptop baru, kan?",
+  "prompt": "Lina bought a new laptop, ___ (do)?",
+  "hint": "tag, kalimat lampau tanpa kata bantu",
+  "ans": "Lina bought a new laptop, didn't she?",
+  "why": "Bought tidak punya kata bantu dan bentuknya lampau, jadi tag memakai did: didn't she.",
+  "wrong": [
+   [
+    "Lina bought a new laptop, doesn't she?",
+    "Bought itu lampau, jadi tag juga lampau: didn't she."
+   ],
+   [
+    "Lina bought a new laptop, wasn't she?",
+    "Bought tidak memakai was; kalimat lampau tanpa kata bantu memakai did: didn't she."
+   ],
+   [
+    "Lina bought a new laptop, hadn't she?",
+    "Kalimatnya past simple, tanpa had: didn't she."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Kursinya sudah habis, kan?",
+  "prompt": "There aren't any seats left, ___ (be)?",
+  "hint": "tag untuk there are",
+  "ans": "There aren't any seats left, are there?",
+  "why": "Kalimatnya negatif (aren't), jadi tagnya positif, dan there tetap dipakai: are there.",
+  "wrong": [
+   [
+    "There aren't any seats left, aren't there?",
+    "Kalimatnya negatif, jadi tagnya positif: are there."
+   ],
+   [
+    "There aren't any seats left, are they?",
+    "Kalimat there are memakai there juga di tag: are there."
+   ],
+   [
+    "There aren't any seats left, is there?",
+    "Seats jamak (there are), jadi tagnya are: are there."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag1",
+  "promptId": "Semua orang menikmati perjalanan ke Lombok, kan?",
+  "prompt": "Everyone enjoyed the trip to Lombok, ___ (do)?",
+  "hint": "tag untuk everyone",
+  "ans": "Everyone enjoyed the trip to Lombok, didn't they?",
+  "why": "Untuk everyone, kata ganti di tag adalah they; enjoyed lampau tanpa kata bantu, jadi didn't they.",
+  "wrong": [
+   [
+    "Everyone enjoyed the trip to Lombok, didn't he?",
+    "Untuk everyone, kata ganti di tag adalah they: didn't they."
+   ],
+   [
+    "Everyone enjoyed the trip to Lombok, did they?",
+    "Kalimatnya positif, jadi tagnya negatif: didn't they."
+   ],
+   [
+    "Everyone enjoyed the trip to Lombok, wasn't it?",
+    "Enjoyed tidak memakai was, dan subjeknya everyone (they): didn't they."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku suka durian. B: Aku juga.",
+  "prompt": "A: I love durian. B: ___ (so / I).",
+  "hint": "setuju, kalimat positif",
+  "ans": "A: I love durian. B: So do I.",
+  "why": "Love tidak punya kata bantu, jadi pakai do: So do I. Versi santainya Me too.",
+  "wrong": [
+   [
+    "A: I love durian. B: So am I.",
+    "Love tidak memakai am; kalimat tanpa kata bantu memakai do: So do I."
+   ],
+   [
+    "A: I love durian. B: Neither do I.",
+    "Kalimat A positif, jadi pakai so, bukan neither: So do I."
+   ],
+   [
+    "A: I love durian. B: So do me.",
+    "Setelah so + kata bantu dipakai kata ganti subjek I, bukan me: So do I."
+   ]
+  ],
+  "alt": [
+   "A: I love durian. B: Me too.",
+   "A: I love durian. B: I do too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku capek. B: Aku juga.",
+  "prompt": "A: I'm tired. B: ___ (so / I).",
+  "hint": "setuju, kalimat dengan am",
+  "ans": "A: I'm tired. B: So am I.",
+  "why": "Kalimat A positif dengan am, jadi jawabannya so + am + subjek. Versi santainya Me too.",
+  "wrong": [
+   [
+    "A: I'm tired. B: So do I.",
+    "Kalimat A memakai am ('m), jadi jawabannya memakai am: So am I."
+   ],
+   [
+    "A: I'm tired. B: Neither am I.",
+    "Kalimat A positif, jadi pakai so: So am I."
+   ],
+   [
+    "A: I'm tired. B: So is I.",
+    "Subjeknya I, jadi pakai am: So am I."
+   ]
+  ],
+  "alt": [
+   "A: I'm tired. B: Me too.",
+   "A: I'm tired. B: I am too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku tidak bisa berenang. B: Aku juga tidak.",
+  "prompt": "A: I can't swim. B: ___ (neither / I).",
+  "hint": "setuju, kalimat negatif",
+  "ans": "A: I can't swim. B: Neither can I.",
+  "why": "Kalimat A negatif dengan can, jadi jawabannya neither + can + subjek. Neither sudah negatif, jadi can tidak diberi n't.",
+  "wrong": [
+   [
+    "A: I can't swim. B: Neither can't I.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither can I."
+   ],
+   [
+    "A: I can't swim. B: So can I.",
+    "Kalimat A negatif, jadi pakai neither, bukan so: Neither can I."
+   ],
+   [
+    "A: I can't swim. B: Neither do I.",
+    "Kalimat A memakai can, jadi jawabannya memakai can: Neither can I."
+   ]
+  ],
+  "alt": [
+   "A: I can't swim. B: Me neither.",
+   "A: I can't swim. B: Nor can I.",
+   "A: I can't swim. B: I can't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Semalam aku tidak tidur nyenyak. B: Aku juga tidak.",
+  "prompt": "A: I didn't sleep well last night. B: ___ (neither / I).",
+  "hint": "setuju, lampau negatif",
+  "ans": "A: I didn't sleep well last night. B: Neither did I.",
+  "why": "Kalimat A negatif dengan did, jadi jawabannya neither + did + subjek. Kata bantunya lampau, mengikuti didn't.",
+  "wrong": [
+   [
+    "A: I didn't sleep well last night. B: Neither didn't I.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither did I."
+   ],
+   [
+    "A: I didn't sleep well last night. B: So did I.",
+    "Kalimat A negatif, jadi pakai neither: Neither did I."
+   ],
+   [
+    "A: I didn't sleep well last night. B: Neither do I.",
+    "Kalimat A lampau (didn't), jadi pakai did: Neither did I."
+   ]
+  ],
+  "alt": [
+   "A: I didn't sleep well last night. B: Me neither.",
+   "A: I didn't sleep well last night. B: Nor did I.",
+   "A: I didn't sleep well last night. B: I didn't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Rina ke Bali bulan lalu. B: Dewi juga.",
+  "prompt": "A: Rina went to Bali last month. B: ___ (so / Dewi).",
+  "hint": "setuju, lampau positif",
+  "ans": "A: Rina went to Bali last month. B: So did Dewi.",
+  "why": "Went lampau tanpa kata bantu, jadi pakai did: So did Dewi.",
+  "wrong": [
+   [
+    "A: Rina went to Bali last month. B: So does Dewi.",
+    "Kalimat A lampau (went), jadi pakai did: So did Dewi."
+   ],
+   [
+    "A: Rina went to Bali last month. B: So went Dewi.",
+    "Setelah so dipakai kata bantu, bukan kata kerja utamanya: So did Dewi."
+   ],
+   [
+    "A: Rina went to Bali last month. B: Neither did Dewi.",
+    "Kalimat A positif, jadi pakai so: So did Dewi."
+   ]
+  ],
+  "alt": [
+   "A: Rina went to Bali last month. B: Dewi did too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Budi sudah pernah ke Jepang. B: Anton juga.",
+  "prompt": "A: Budi has been to Japan. B: ___ (so / Anton).",
+  "hint": "setuju, present perfect",
+  "ans": "A: Budi has been to Japan. B: So has Anton.",
+  "why": "Kalimat A positif dengan has, jadi jawabannya so + has + subjek. Subjeknya Anton, jadi tetap has.",
+  "wrong": [
+   [
+    "A: Budi has been to Japan. B: So did Anton.",
+    "Kalimat A memakai has (has been), jadi pakai has: So has Anton."
+   ],
+   [
+    "A: Budi has been to Japan. B: So is Anton.",
+    "Has been tidak memakai is; kata bantunya has: So has Anton."
+   ],
+   [
+    "A: Budi has been to Japan. B: So does Anton.",
+    "Kalimat A memakai has, bukan does: So has Anton."
+   ]
+  ],
+  "alt": [
+   "A: Budi has been to Japan. B: Anton has too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Kakakku tidak makan daging. B: Adikku juga tidak.",
+  "prompt": "A: My brother doesn't eat meat. B: ___ (neither / my sister).",
+  "hint": "setuju, kalimat negatif",
+  "ans": "A: My brother doesn't eat meat. B: Neither does my sister.",
+  "why": "Kalimat A negatif dengan does, jadi jawabannya neither + does + subjek. My sister orang ketiga tunggal, jadi does.",
+  "wrong": [
+   [
+    "A: My brother doesn't eat meat. B: Neither doesn't my sister.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither does my sister."
+   ],
+   [
+    "A: My brother doesn't eat meat. B: So does my sister.",
+    "Kalimat A negatif, jadi pakai neither: Neither does my sister."
+   ],
+   [
+    "A: My brother doesn't eat meat. B: Neither my sister does.",
+    "Setelah neither, kata bantu dulu baru subjek: Neither does my sister."
+   ]
+  ],
+  "alt": [
+   "A: My brother doesn't eat meat. B: Nor does my sister.",
+   "A: My brother doesn't eat meat. B: My sister doesn't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku belum siap untuk ujiannya. B: Aku juga belum.",
+  "prompt": "A: I'm not ready for the test. B: ___ (neither / I).",
+  "hint": "setuju, negatif dengan am",
+  "ans": "A: I'm not ready for the test. B: Neither am I.",
+  "why": "Kalimat A negatif dengan am, jadi jawabannya neither + am + subjek. Versi santainya Me neither.",
+  "wrong": [
+   [
+    "A: I'm not ready for the test. B: Neither do I.",
+    "Kalimat A memakai am ('m not), jadi pakai am: Neither am I."
+   ],
+   [
+    "A: I'm not ready for the test. B: So am I.",
+    "Kalimat A negatif, jadi pakai neither: Neither am I."
+   ],
+   [
+    "A: I'm not ready for the test. B: Neither I am.",
+    "Setelah neither, kata bantu dulu baru subjek: Neither am I."
+   ]
+  ],
+  "alt": [
+   "A: I'm not ready for the test. B: Me neither.",
+   "A: I'm not ready for the test. B: Nor am I.",
+   "A: I'm not ready for the test. B: I'm not either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku akan di kantor hari Sabtu. B: Aku juga.",
+  "prompt": "A: I'll be at the office on Saturday. B: ___ (so / I).",
+  "hint": "setuju, kalimat dengan will",
+  "ans": "A: I'll be at the office on Saturday. B: So will I.",
+  "why": "Kalimat A positif dengan will ('ll), jadi jawabannya so + will ('ll) + subjek.",
+  "wrong": [
+   [
+    "A: I'll be at the office on Saturday. B: So do I.",
+    "Kalimat A memakai will ('ll), jadi pakai will: So will I."
+   ],
+   [
+    "A: I'll be at the office on Saturday. B: Neither will I.",
+    "Kalimat A positif, jadi pakai so: So will I."
+   ],
+   [
+    "A: I'll be at the office on Saturday. B: So will me.",
+    "Setelah so + kata bantu dipakai kata ganti subjek I: So will I."
+   ]
+  ],
+  "alt": [
+   "A: I'll be at the office on Saturday. B: Me too.",
+   "A: I'll be at the office on Saturday. B: I will too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Apa nanti sore akan hujan? B: Kayaknya iya.",
+  "prompt": "A: Will it rain this afternoon? B: ___ (think / so).",
+  "hint": "jawaban pendek, dugaan ya",
+  "ans": "A: Will it rain this afternoon? B: I think so.",
+  "why": "So menggantikan seluruh jawaban (it will rain), jadi cukup I think so.",
+  "wrong": [
+   [
+    "A: Will it rain this afternoon? B: I think yes.",
+    "Bahasa Inggris tidak memakai I think yes; jawaban pendeknya I think so."
+   ],
+   [
+    "A: Will it rain this afternoon? B: I think it.",
+    "It tidak bisa menggantikan jawabannya; pakai so: I think so."
+   ],
+   [
+    "A: Will it rain this afternoon? B: I so think.",
+    "Urutannya I think so, so di akhir."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Tokonya buka hari Minggu? B: Mudah-mudahan iya.",
+  "prompt": "A: Is the shop open on Sunday? B: ___ (hope / so).",
+  "hint": "jawaban pendek, harapan ya",
+  "ans": "A: Is the shop open on Sunday? B: I hope so.",
+  "why": "So menggantikan seluruh jawaban (it is open), jadi cukup I hope so.",
+  "wrong": [
+   [
+    "A: Is the shop open on Sunday? B: I hope yes.",
+    "Bahasa Inggris tidak memakai I hope yes; jawaban pendeknya I hope so."
+   ],
+   [
+    "A: Is the shop open on Sunday? B: I hope it.",
+    "It tidak bisa menggantikan jawabannya; pakai so: I hope so."
+   ],
+   [
+    "A: Is the shop open on Sunday? B: I hope that.",
+    "That harus diikuti kalimat lengkap; untuk jawaban pendek pakai so: I hope so."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Apa penerbangannya akan ditunda? B: Mudah-mudahan tidak.",
+  "prompt": "A: Will the flight be delayed? B: ___ (hope / not).",
+  "hint": "jawaban pendek, harapan tidak",
+  "ans": "A: Will the flight be delayed? B: I hope not.",
+  "why": "Not menggantikan jawaban negatif (it won't be delayed), jadi cukup I hope not.",
+  "wrong": [
+   [
+    "A: Will the flight be delayed? B: I hope no.",
+    "Jawaban pendek negatif memakai not, bukan no: I hope not."
+   ],
+   [
+    "A: Will the flight be delayed? B: I don't hope so.",
+    "Hope tidak dibuat negatif seperti think; yang benar I hope not."
+   ],
+   [
+    "A: Will the flight be delayed? B: I hope not so.",
+    "Not sudah menggantikan seluruh jawaban, tanpa so: I hope not."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Pak Hadi ikut rapat? B: Kayaknya tidak.",
+  "prompt": "A: Is Pak Hadi coming to the meeting? B: ___ (don't / think).",
+  "hint": "jawaban pendek, dugaan tidak",
+  "ans": "A: Is Pak Hadi coming to the meeting? B: I don't think so.",
+  "why": "Untuk dugaan negatif, yang paling umum I don't think so; so menggantikan seluruh jawaban.",
+  "wrong": [
+   [
+    "A: Is Pak Hadi coming to the meeting? B: I don't think.",
+    "Tanpa so, kalimatnya berarti 'aku tidak berpikir'; tambahkan so: I don't think so."
+   ],
+   [
+    "A: Is Pak Hadi coming to the meeting? B: I think no.",
+    "Bahasa Inggris tidak memakai I think no; pakai I don't think so."
+   ],
+   [
+    "A: Is Pak Hadi coming to the meeting? B: I don't think it.",
+    "It tidak bisa menggantikan jawabannya; pakai so: I don't think so."
+   ]
+  ],
+  "alt": [
+   "A: Is Pak Hadi coming to the meeting? B: I think not."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Kita dapat kontraknya? B: Sayangnya tidak.",
+  "prompt": "A: Did we get the contract? B: ___ (afraid / not).",
+  "hint": "kabar buruk, sopan",
+  "ans": "A: Did we get the contract? B: I'm afraid not.",
+  "why": "I'm afraid not menyampaikan jawaban 'tidak' yang mengecewakan dengan sopan.",
+  "wrong": [
+   [
+    "A: Did we get the contract? B: I'm afraid no.",
+    "Jawaban pendek negatif memakai not, bukan no: I'm afraid not."
+   ],
+   [
+    "A: Did we get the contract? B: I afraid not.",
+    "Afraid adalah kata sifat, jadi butuh am ('m): I'm afraid not."
+   ],
+   [
+    "A: Did we get the contract? B: I'm not afraid.",
+    "I'm not afraid berarti 'aku tidak takut'; untuk kabar buruk pakai I'm afraid not."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Kita harus lembur malam ini? B: Sayangnya iya.",
+  "prompt": "A: Do we have to work overtime tonight? B: ___ (afraid / so).",
+  "hint": "kabar buruk, jawaban ya",
+  "ans": "A: Do we have to work overtime tonight? B: I'm afraid so.",
+  "why": "I'm afraid so menyampaikan jawaban 'iya' yang tidak menyenangkan dengan sopan.",
+  "wrong": [
+   [
+    "A: Do we have to work overtime tonight? B: I'm afraid yes.",
+    "Bahasa Inggris tidak memakai I'm afraid yes; pakai I'm afraid so."
+   ],
+   [
+    "A: Do we have to work overtime tonight? B: I afraid so.",
+    "Afraid adalah kata sifat, jadi butuh am ('m): I'm afraid so."
+   ],
+   [
+    "A: Do we have to work overtime tonight? B: I'm afraid it.",
+    "It tidak bisa menggantikan jawabannya; pakai so: I'm afraid so."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "Aku baru bikin kopi. Mau?",
+  "prompt": "I just made coffee. ___ (want / some)?",
+  "hint": "ellipsis, tawaran santai",
+  "ans": "I just made coffee. Want some?",
+  "why": "Do you want some? disingkat jadi Want some?; do dan you dibuang, kata kerjanya tetap want.",
+  "wrong": [
+   [
+    "I just made coffee. Wants some?",
+    "Yang dibuang adalah do you, jadi kata kerjanya tetap want tanpa -s: Want some?"
+   ],
+   [
+    "I just made coffee. Wanting some?",
+    "Kalimat lengkapnya Do you want some?, jadi bentuknya want, bukan wanting: Want some?"
+   ],
+   [
+    "I just made coffee. You wants some?",
+    "Subjek you tidak memakai -s; versi singkatnya cukup Want some?"
+   ]
+  ],
+  "alt": [
+   "I just made coffee. Do you want some?"
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Makan siang di warung dekat kantor, yuk. B: Oke, boleh.",
+  "prompt": "A: Let's have lunch at the warung near the office. B: ___ (sound / good).",
+  "hint": "ellipsis, setuju",
+  "ans": "A: Let's have lunch at the warung near the office. B: Sounds good.",
+  "why": "That sounds good disingkat jadi Sounds good; that dibuang, tapi sounds tetap memakai -s.",
+  "wrong": [
+   [
+    "A: Let's have lunch at the warung near the office. B: Sound good.",
+    "Kalimat lengkapnya That sounds good, jadi -s tetap ada: Sounds good."
+   ],
+   [
+    "A: Let's have lunch at the warung near the office. B: Is sound good.",
+    "Sound adalah kata kerja, tidak memakai is: Sounds good."
+   ],
+   [
+    "A: Let's have lunch at the warung near the office. B: Good sounds.",
+    "Good sounds berarti 'suara-suara bagus'; urutannya Sounds good."
+   ]
+  ],
+  "alt": [
+   "A: Let's have lunch at the warung near the office. B: That sounds good."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Slide-nya sudah selesai? B: Belum. Hampir selesai.",
+  "prompt": "A: Have you finished the slides? B: Not yet. ___ (almost / done).",
+  "hint": "ellipsis, hampir selesai",
+  "ans": "A: Have you finished the slides? B: Not yet. Almost done.",
+  "why": "I'm almost done disingkat jadi Almost done; done tetap bentuk V3.",
+  "wrong": [
+   [
+    "A: Have you finished the slides? B: Not yet. Almost do.",
+    "Kalimat lengkapnya I'm almost done, jadi pakai V3: Almost done."
+   ],
+   [
+    "A: Have you finished the slides? B: Not yet. Almost doing.",
+    "Kalimat lengkapnya I'm almost done (selesai), bukan doing: Almost done."
+   ],
+   [
+    "A: Have you finished the slides? B: Not yet. Done almost.",
+    "Almost diletakkan sebelum done: Almost done."
+   ]
+  ],
+  "alt": [
+   "A: Have you finished the slides? B: Not yet. I'm almost done."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Sinta bisa main gitar. B: Kakaknya juga.",
+  "prompt": "A: Sinta can play the guitar. B: ___ (so / her brother).",
+  "hint": "setuju, kalimat dengan can",
+  "ans": "A: Sinta can play the guitar. B: So can her brother.",
+  "why": "Kalimat A positif dengan can, jadi jawabannya so + can + subjek.",
+  "wrong": [
+   [
+    "A: Sinta can play the guitar. B: So does her brother.",
+    "Kalimat A memakai can, jadi pakai can: So can her brother."
+   ],
+   [
+    "A: Sinta can play the guitar. B: So can't her brother.",
+    "Kalimat A positif, jadi kata bantunya positif: So can her brother."
+   ],
+   [
+    "A: Sinta can play the guitar. B: Neither can her brother.",
+    "Kalimat A positif, jadi pakai so: So can her brother."
+   ]
+  ],
+  "alt": [
+   "A: Sinta can play the guitar. B: Her brother can too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku belum menyelesaikan laporannya. B: Aku juga belum.",
+  "prompt": "A: I haven't finished the report yet. B: ___ (neither / I).",
+  "hint": "setuju, present perfect negatif",
+  "ans": "A: I haven't finished the report yet. B: Neither have I.",
+  "why": "Kalimat A negatif dengan have, jadi jawabannya neither + have + subjek.",
+  "wrong": [
+   [
+    "A: I haven't finished the report yet. B: Neither did I.",
+    "Kalimat A memakai have (haven't finished), jadi pakai have: Neither have I."
+   ],
+   [
+    "A: I haven't finished the report yet. B: So have I.",
+    "Kalimat A negatif, jadi pakai neither: Neither have I."
+   ],
+   [
+    "A: I haven't finished the report yet. B: Neither haven't I.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither have I."
+   ]
+  ],
+  "alt": [
+   "A: I haven't finished the report yet. B: Me neither.",
+   "A: I haven't finished the report yet. B: Nor have I.",
+   "A: I haven't finished the report yet. B: I haven't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku gugup sekali sebelum wawancara. B: Aku juga.",
+  "prompt": "A: I was really nervous before the interview. B: ___ (so / I).",
+  "hint": "setuju, lampau dengan was",
+  "ans": "A: I was really nervous before the interview. B: So was I.",
+  "why": "Kalimat A positif dengan was, jadi jawabannya so + was + subjek. Versi santainya Me too.",
+  "wrong": [
+   [
+    "A: I was really nervous before the interview. B: So did I.",
+    "Kalimat A memakai was, jadi pakai was: So was I."
+   ],
+   [
+    "A: I was really nervous before the interview. B: So am I.",
+    "Kalimat A lampau (was), jadi pakai was: So was I."
+   ],
+   [
+    "A: I was really nervous before the interview. B: Neither was I.",
+    "Kalimat A positif, jadi pakai so: So was I."
+   ]
+  ],
+  "alt": [
+   "A: I was really nervous before the interview. B: Me too.",
+   "A: I was really nervous before the interview. B: I was too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Tim kami tidak mencapai target bulan ini. B: Tim kami juga tidak.",
+  "prompt": "A: Our team didn't hit the target this month. B: ___ (neither / ours).",
+  "hint": "setuju, lampau negatif",
+  "ans": "A: Our team didn't hit the target this month. B: Neither did ours.",
+  "why": "Kalimat A negatif dengan did, jadi jawabannya neither + did + subjek. Ours = our team.",
+  "wrong": [
+   [
+    "A: Our team didn't hit the target this month. B: Neither ours did.",
+    "Setelah neither, kata bantu dulu baru subjek: Neither did ours."
+   ],
+   [
+    "A: Our team didn't hit the target this month. B: So did ours.",
+    "Kalimat A negatif, jadi pakai neither: Neither did ours."
+   ],
+   [
+    "A: Our team didn't hit the target this month. B: Neither didn't ours.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither did ours."
+   ]
+  ],
+  "alt": [
+   "A: Our team didn't hit the target this month. B: Nor did ours.",
+   "A: Our team didn't hit the target this month. B: Ours didn't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku tidak suka bangun pagi. B: Aku juga tidak.",
+  "prompt": "A: I don't like waking up early. B: ___ (neither / I).",
+  "hint": "setuju, present negatif",
+  "ans": "A: I don't like waking up early. B: Neither do I.",
+  "why": "Kalimat A negatif dengan do, jadi jawabannya neither + do + subjek. Versi santainya Me neither.",
+  "wrong": [
+   [
+    "A: I don't like waking up early. B: So do I.",
+    "Kalimat A negatif, jadi pakai neither: Neither do I."
+   ],
+   [
+    "A: I don't like waking up early. B: Neither am I.",
+    "Kalimat A memakai do (don't like), jadi pakai do: Neither do I."
+   ],
+   [
+    "A: I don't like waking up early. B: Neither don't I.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither do I."
+   ]
+  ],
+  "alt": [
+   "A: I don't like waking up early. B: Me neither.",
+   "A: I don't like waking up early. B: Nor do I.",
+   "A: I don't like waking up early. B: I don't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Pak Joko kerja dari rumah setiap Jumat. B: Manajerku juga.",
+  "prompt": "A: Pak Joko works from home on Fridays. B: ___ (so / my manager).",
+  "hint": "setuju, orang ketiga tunggal",
+  "ans": "A: Pak Joko works from home on Fridays. B: So does my manager.",
+  "why": "Works tidak punya kata bantu, dan my manager orang ketiga tunggal, jadi pakai does: So does my manager.",
+  "wrong": [
+   [
+    "A: Pak Joko works from home on Fridays. B: So is my manager.",
+    "Works tidak memakai is; kalimat tanpa kata bantu memakai does: So does my manager."
+   ],
+   [
+    "A: Pak Joko works from home on Fridays. B: So do my manager.",
+    "My manager orang ketiga tunggal, jadi pakai does: So does my manager."
+   ],
+   [
+    "A: Pak Joko works from home on Fridays. B: Neither does my manager.",
+    "Kalimat A positif, jadi pakai so: So does my manager."
+   ]
+  ],
+  "alt": [
+   "A: Pak Joko works from home on Fridays. B: My manager does too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Suatu hari aku ingin ke Raja Ampat. B: Aku juga.",
+  "prompt": "A: I'd love to visit Raja Ampat one day. B: ___ (so / I).",
+  "hint": "setuju, kalimat dengan would",
+  "ans": "A: I'd love to visit Raja Ampat one day. B: So would I.",
+  "why": "Kalimat A positif dengan would ('d), jadi jawabannya so + would ('d) + subjek. Versi santainya Me too.",
+  "wrong": [
+   [
+    "A: I'd love to visit Raja Ampat one day. B: So do I.",
+    "Kalimat A memakai would ('d love), jadi pakai would: So would I."
+   ],
+   [
+    "A: I'd love to visit Raja Ampat one day. B: So had I.",
+    "'d di sini adalah would (I'd love), bukan had: So would I."
+   ],
+   [
+    "A: I'd love to visit Raja Ampat one day. B: Neither would I.",
+    "Kalimat A positif, jadi pakai so: So would I."
+   ]
+  ],
+  "alt": [
+   "A: I'd love to visit Raja Ampat one day. B: Me too.",
+   "A: I'd love to visit Raja Ampat one day. B: I would too."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Menurutmu bos akan setuju? B: Kurasa iya.",
+  "prompt": "A: Do you think the boss will agree? B: ___ (suppose / so).",
+  "hint": "jawaban pendek, dugaan ya",
+  "ans": "A: Do you think the boss will agree? B: I suppose so.",
+  "why": "So menggantikan seluruh jawaban (the boss will agree), jadi cukup I suppose so.",
+  "wrong": [
+   [
+    "A: Do you think the boss will agree? B: I suppose yes.",
+    "Bahasa Inggris tidak memakai I suppose yes; pakai I suppose so."
+   ],
+   [
+    "A: Do you think the boss will agree? B: I suppose it.",
+    "It tidak bisa menggantikan jawabannya; pakai so: I suppose so."
+   ],
+   [
+    "A: Do you think the boss will agree? B: I suppose that.",
+    "That harus diikuti kalimat lengkap; untuk jawaban pendek pakai so: I suppose so."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Kamu bisa datang ke reuni di Semarang? B: Sayangnya tidak. Aku harus kerja.",
+  "prompt": "A: Can you come to the reunion in Semarang? B: ___ (afraid / not). I have to work.",
+  "hint": "menolak dengan sopan",
+  "ans": "A: Can you come to the reunion in Semarang? B: I'm afraid not. I have to work.",
+  "why": "I'm afraid not menolak dengan sopan; not menggantikan I can't come.",
+  "wrong": [
+   [
+    "A: Can you come to the reunion in Semarang? B: I'm afraid no. I have to work.",
+    "Jawaban pendek negatif memakai not, bukan no: I'm afraid not."
+   ],
+   [
+    "A: Can you come to the reunion in Semarang? B: I'm not afraid. I have to work.",
+    "I'm not afraid berarti 'aku tidak takut'; untuk menolak dengan sopan pakai I'm afraid not."
+   ],
+   [
+    "A: Can you come to the reunion in Semarang? B: I afraid not. I have to work.",
+    "Afraid adalah kata sifat, jadi butuh am ('m): I'm afraid not."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Laptopku tidak mau mengisi daya. B: Laptopku juga.",
+  "prompt": "A: My laptop isn't charging. B: ___ (neither / mine).",
+  "hint": "setuju, negatif dengan is",
+  "ans": "A: My laptop isn't charging. B: Neither is mine.",
+  "why": "Kalimat A negatif dengan is, jadi jawabannya neither + is + subjek. Mine = my laptop.",
+  "wrong": [
+   [
+    "A: My laptop isn't charging. B: Neither does mine.",
+    "Kalimat A memakai is (isn't charging), jadi pakai is: Neither is mine."
+   ],
+   [
+    "A: My laptop isn't charging. B: So is mine.",
+    "Kalimat A negatif, jadi pakai neither: Neither is mine."
+   ],
+   [
+    "A: My laptop isn't charging. B: Neither mine is.",
+    "Setelah neither, kata bantu dulu baru subjek: Neither is mine."
+   ]
+  ],
+  "alt": [
+   "A: My laptop isn't charging. B: Nor is mine.",
+   "A: My laptop isn't charging. B: Mine isn't either."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Fajar belum pernah mencoba gudeg. B: Maya juga belum.",
+  "prompt": "A: Fajar has never tried gudeg. B: ___ (neither / Maya).",
+  "hint": "setuju, never",
+  "ans": "A: Fajar has never tried gudeg. B: Neither has Maya.",
+  "why": "Never membuat kalimat A negatif, dan kata bantunya has, jadi Neither has Maya.",
+  "wrong": [
+   [
+    "A: Fajar has never tried gudeg. B: So has Maya.",
+    "Never membuat kalimat A negatif, jadi pakai neither: Neither has Maya."
+   ],
+   [
+    "A: Fajar has never tried gudeg. B: Neither hasn't Maya.",
+    "Neither sudah bermakna negatif, jadi kata bantunya positif: Neither has Maya."
+   ],
+   [
+    "A: Fajar has never tried gudeg. B: Neither did Maya.",
+    "Kalimat A memakai has (has never tried), jadi pakai has: Neither has Maya."
+   ]
+  ],
+  "alt": [
+   "A: Fajar has never tried gudeg. B: Nor has Maya."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tag2",
+  "promptId": "A: Aku mau ke gym sepulang kerja. B: Aku juga.",
+  "prompt": "A: I'm going to the gym after work. B: ___ (so / I).",
+  "hint": "setuju, kalimat dengan am",
+  "ans": "A: I'm going to the gym after work. B: So am I.",
+  "why": "Kalimat A positif dengan am ('m going), jadi jawabannya so + am ('m going) + subjek. Versi santainya Me too.",
+  "wrong": [
+   [
+    "A: I'm going to the gym after work. B: So do I.",
+    "Kalimat A memakai am ('m going), jadi pakai am: So am I."
+   ],
+   [
+    "A: I'm going to the gym after work. B: So I'm.",
+    "Singkatan seperti I'm tidak dipakai di akhir kalimat, dan urutannya kata bantu dulu: So am I."
+   ],
+   [
+    "A: I'm going to the gym after work. B: Neither am I.",
+    "Kalimat A positif, jadi pakai so: So am I."
+   ]
+  ],
+  "alt": [
+   "A: I'm going to the gym after work. B: Me too.",
+   "A: I'm going to the gym after work. B: I am too."
+  ],
+  "orders": []
+ }
+]

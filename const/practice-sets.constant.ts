@@ -16,7 +16,11 @@ export type PracticeTopic =
   | "comp"
   | "pasif"
   | "ving"
-  | "cond";
+  | "cond"
+  | "rel"
+  | "rep"
+  | "emph"
+  | "tag";
 
 /** [id set, nomor, judul, keterangan] */
 export type PracticeSet = [string, string, string, string];
@@ -29,7 +33,7 @@ export interface PracticeTopicDef {
 export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
   whb: {
     intro:
-      "Isi bagian kosong sesuai konteks dan arti Indonesianya. Mulai dari Set 1, lalu naik. Set 7 mencampur semua bentuk.",
+      "Isi bagian kosong sesuai konteks dan arti Indonesianya. Mulai dari Set 1, lalu naik. Set 8 mencampur semua bentuk.",
     sets: [
       [
         "whb1",
@@ -67,9 +71,16 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Had + V3 / had been",
         "Sudah terjadi sebelum kejadian lampau lain.",
       ],
+      // Shown before the mixed set; ids stay as released.
+      [
+        "whb8",
+        "SET 7",
+        "Had been + -ing",
+        "Kegiatan yang sudah berlangsung lama sebelum kejadian lampau lain: She had been waiting for an hour when the bus came.",
+      ],
       [
         "whb7",
-        "SET 7",
+        "SET 8",
         "Campuran",
         "Semua bentuk dicampur. Tentukan sendiri dari konteksnya.",
       ],
@@ -202,8 +213,14 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Past continuous (was / were + -ing) vs past simple: I was cooking when he called.",
       ],
       [
-        "tense4",
+        "tense6",
         "SET 5",
+        "Will be + -ing / will have + V3",
+        "Sedang berlangsung di waktu nanti (this time tomorrow) vs sudah selesai sebelum waktu nanti (by Friday).",
+      ],
+      [
+        "tense4",
+        "SET 6",
         "Campuran",
         "Semua tense inti dicampur. Tentukan dari penanda waktunya.",
       ],
@@ -364,6 +381,12 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "Should have / could have / must have",
         "Modal + have + V3 untuk masa lampau: I should have called you.",
       ],
+      [
+        "modal6",
+        "SET 6",
+        "Can't have / might have / needn't have",
+        "Menebak masa lampau (can't have, might have) dan sudah dilakukan tapi ternyata tidak perlu (needn't have).",
+      ],
     ],
   },
   comp: {
@@ -473,11 +496,100 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
         "If + had V3, would have",
         "Andai dulu: If I had known, I would have come.",
       ],
+      // Shown before the mixed set; ids stay as released.
+      [
+        "cond5",
+        "SET 4",
+        "Mixed conditionals",
+        "Syarat lampau, akibat sekarang (If I had taken that job, I would live there now) dan sebaliknya.",
+      ],
       [
         "cond4",
-        "SET 4",
+        "SET 5",
         "Wish & campuran",
         "I wish I had a car, I wish I had studied, lalu semua tipe dicampur.",
+      ],
+    ],
+  },
+
+  rel: {
+    intro:
+      "Isi bagian kosong dengan kata penghubung yang tepat. Tanya dulu: kata bendanya orang, benda, atau tempat? Lalu apakah keterangannya wajib, atau hanya tambahan dengan koma?",
+    sets: [
+      [
+        "rel1",
+        "SET 1",
+        "Who / which / that / where",
+        "Orang → who, benda → which, keduanya boleh that; tempat terjadinya sesuatu → where: the café where we met.",
+      ],
+      [
+        "rel2",
+        "SET 2",
+        "Whose, tanpa kata penghubung, dan koma",
+        "The man whose car broke down, the book I bought, dan keterangan tambahan dengan koma: My mother, who lives in Medan, …",
+      ],
+    ],
+  },
+
+  rep: {
+    intro:
+      "Isi bagian kosong untuk menyampaikan lagi ucapan orang lain. Tanya dulu: pernyataan, pertanyaan, atau perintah? Lalu mundurkan tense-nya satu langkah.",
+    sets: [
+      [
+        "rep1",
+        "SET 1",
+        "Said / told + tense mundur",
+        "Pernyataan: She said she was tired. Tell butuh orang (told me), lalu am → was, will → would.",
+      ],
+      [
+        "rep2",
+        "SET 2",
+        "Asked if / asked where",
+        "Pertanyaan: He asked if I was free, She asked where I lived. Urutan kata kembali normal.",
+      ],
+      [
+        "rep3",
+        "SET 3",
+        "Told / asked + to",
+        "Perintah dan permintaan: The doctor told me to rest, She asked us not to be late.",
+      ],
+    ],
+  },
+
+  emph: {
+    intro:
+      "Isi bagian kosong dengan bentuk yang tepat. Tanya dulu: bagian mana yang ditekankan, dan apakah kata bantunya harus pindah ke depan subjek?",
+    sets: [
+      [
+        "emph1",
+        "SET 1",
+        "Cleft: what … is / it was … that",
+        "Menonjolkan satu bagian: What we need is a clear plan. It was Budi that fixed it. The thing I like is … That tidak boleh hilang.",
+      ],
+      [
+        "emph2",
+        "SET 2",
+        "Inversi: never, rarely, only then",
+        "Kata negatif di depan + kata bantu + subjek: Never have I seen …, Rarely do we …, Only then did I …, Not only is it …",
+      ],
+    ],
+  },
+
+  tag: {
+    intro:
+      "Isi bagian kosong dengan tag atau jawaban pendek yang tepat. Tanya dulu: kalimatnya positif atau negatif, dan kata bantunya apa?",
+    sets: [
+      [
+        "tag1",
+        "SET 1",
+        "Question tags",
+        "Positif → tag negatif, negatif → tag positif: You've met Dani, haven't you? I'm … aren't I, let's … shall we.",
+      ],
+      [
+        "tag2",
+        "SET 2",
+        "Jawaban pendek & ellipsis",
+        "So do I, Neither can I, So did Dewi, I think so, I hope not, I'm afraid not, dan Sounds good.",
       ],
     ],
   },
@@ -485,7 +597,9 @@ export const PRACTICE: Record<PracticeTopic, PracticeTopicDef> = {
 
 /**
  * Level of each practice set, for the placement test and end-of-level exams
- * (the banks themselves carry no level). Based on what each set practises.
+ * (the banks themselves carry no level). Based on what each set practises,
+ * placed by the British Council/EAQUALS Core Inventory for the level's CEFR
+ * target (beginner A1, pre A2, inter B1, upper B2; docs/cefr-audit).
  */
 export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
   {
@@ -500,6 +614,7 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     prep1: "beginner",
     prep2: "beginner",
     tense1: "beginner",
+    tense2: "beginner",
     irr1: "beginner",
     bedo5: "beginner",
     pron1: "beginner",
@@ -512,7 +627,6 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     whb3: "pre",
     whb4: "pre",
     prep3: "pre",
-    tense2: "pre",
     tense3: "pre",
     irr2: "pre",
     conj1: "pre",
@@ -544,14 +658,27 @@ export const SET_LEVEL: Record<string, "beginner" | "pre" | "inter" | "upper"> =
     ving2: "inter",
     ving3: "inter",
     cond2: "inter",
-    whb6: "upper",
+    whb6: "inter",
+    modal5: "inter",
+    cond3: "inter",
     whb7: "upper",
+    whb8: "upper",
+    tense6: "upper",
     irr5: "upper",
     conj4: "upper",
-    modal5: "upper",
+    modal6: "upper",
     ving4: "upper",
-    cond3: "upper",
     cond4: "upper",
+    cond5: "upper",
+    rel1: "inter",
+    rel2: "upper",
+    rep1: "inter",
+    rep2: "inter",
+    rep3: "inter",
+    emph1: "upper",
+    emph2: "upper",
+    tag1: "upper",
+    tag2: "upper",
   };
 
 /** [topic, set id] of every practice set tagged with this level. */
@@ -582,4 +709,8 @@ const BANK_LOAD: Record<PracticeTopic, () => Promise<{ default: unknown }>> = {
   pasif: () => import("@/lib/content/practice/pasif.json"),
   ving: () => import("@/lib/content/practice/ving.json"),
   cond: () => import("@/lib/content/practice/cond.json"),
+  rel: () => import("@/lib/content/practice/rel.json"),
+  rep: () => import("@/lib/content/practice/rep.json"),
+  emph: () => import("@/lib/content/practice/emph.json"),
+  tag: () => import("@/lib/content/practice/tag.json"),
 };

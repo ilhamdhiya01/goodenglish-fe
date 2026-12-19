@@ -1,4 +1,4 @@
-import { levelName } from "@/const/levels.constant";
+import { LEVEL_CEFR, levelPlain } from "@/const/levels.constant";
 import { formatDate } from "@/lib/helpers/date.helper";
 import { pctOf, totalOf } from "@/lib/helpers/test-engine.helper";
 import {
@@ -57,9 +57,16 @@ export const drawCertificate = (
   g.fillStyle = soft;
   g.font = font(700, 34);
   g.fillText(
-    `telah lulus Ujian akhir level ${levelName(attempt.level)}`,
+    `telah lulus Ujian akhir level ${levelPlain(attempt.level)} GoodEnglish`,
     W / 2,
     560,
+  );
+  // The level's CEFR target, never a CEFR certificate (no body issues one).
+  g.font = font(700, 24);
+  g.fillText(
+    `Materi level ini dirancang mengacu pada CEFR ${LEVEL_CEFR[attempt.level]}`,
+    W / 2,
+    610,
   );
 
   const parts = (Object.keys(attempt.sections) as SectionId[]).map(

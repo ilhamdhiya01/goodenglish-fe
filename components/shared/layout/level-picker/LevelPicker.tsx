@@ -7,7 +7,7 @@ import { LuChevronDown, LuLock } from "react-icons/lu";
 import Menu from "@/components/ui/menu";
 import ProgressBar from "@/components/ui/progress-bar";
 import Sheet from "@/components/ui/sheet";
-import { levelName, LEVELS } from "@/const/levels.constant";
+import { levelName, LEVELS, levelShort } from "@/const/levels.constant";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
 import { useGoalPacks } from "@/lib/hooks/useGoalPacks";
@@ -110,7 +110,8 @@ const LevelPicker = React.memo(
     const open = useUnlockedLevels();
     const [sheet, setSheet] = useState(false);
 
-    const label = `${levelName(level)} · M${week}`;
+    // Phone: just the CEFR code, the top bar has little room.
+    const label = `${variant === "phone" ? levelShort(level) : levelName(level)} · M${week}`;
     const triggerCls = classNames(
       "inline-flex max-w-full min-w-0 press cursor-pointer items-center justify-between border-2 border-control bg-surface text-sm font-semibold text-ink edge focus-ring [--edge:var(--color-control)] hover:bg-sunken",
       // Phone: as small as the search and Tanya AI buttons beside it, with

@@ -59,9 +59,9 @@ describe("Pembuka", () => {
     click(/Lanjut/);
     click(/Aku sudah tahu levelku/);
     // Only the token's levels are offered.
-    expect(screen.queryByRole("button", { name: /Pemula/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Beginner/ })).toBeNull();
     expect(screen.getByRole("button", { name: /Lanjut/ })).toBeDisabled();
-    click(/^Intermediate/);
+    click(/^B1 · Intermediate/);
     click(/Lanjut/);
     click(/40 menit/);
     click(/Mulai belajar/);

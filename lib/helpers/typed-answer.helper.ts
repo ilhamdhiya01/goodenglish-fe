@@ -197,8 +197,8 @@ const judgeOne = (enRaw: string, typedRaw: string): TypedResult => {
  * out; spaces and hyphens may differ ("work space"), unless that makes
  * another word (SPACING_MATTERS: bad). near: a slip, one letter per 12
  * ("leson"), none under 5 letters. bad: anything else. Any form from
- * answerForms counts, and so does an answer in ALTERNATIVES ("brave" for
- * courageous); the best result wins. A formal / casual pair ("commence /
+ * answerForms counts, and so does an answer in ALTERNATIVES ("mad" for
+ * angry); the best result wins. A formal / casual pair ("commence /
  * start", meaning "memulai (formal / santai)") is taught for its formal word:
  * the casual one alone is only near.
  */

@@ -88,7 +88,7 @@ const WordSheet = ({
   const meaning = v ? v.it[3] : (gloss?.meaningId ?? ai?.meaningId ?? "");
   const pron = v ? v.it[2] : (ai?.pron ?? "");
   const source = v
-    ? `Kosakata · ${levelName(v.lid)} minggu ${v.w}`
+    ? `Kosakata ${levelName(v.lid)} minggu ${v.w}`
     : gloss
       ? "Glosarium bacaan ini"
       : ai

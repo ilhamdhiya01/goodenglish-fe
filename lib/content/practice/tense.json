@@ -3769,5 +3769,773 @@
    ]
   ],
   "alt": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Besok jam segini, Dina sedang dalam penerbangan ke Bali.",
+  "prompt": "This time tomorrow, Dina ___ (fly) to Bali.",
+  "hint": "sedang terjadi besok",
+  "ans": "This time tomorrow, Dina will be flying to Bali.",
+  "why": "Ada 'this time tomorrow' → kegiatan sedang berlangsung di waktu itu, jadi will be + -ing: will be flying.",
+  "wrong": [
+   [
+    "This time tomorrow, Dina will be flew to Bali.",
+    "Setelah will be, pakai bentuk -ing, bukan V2: will be flying."
+   ],
+   [
+    "This time tomorrow, Dina will flying to Bali.",
+    "Kurang be; future continuous adalah will be + -ing."
+   ],
+   [
+    "This time tomorrow, Dina will have flown to Bali.",
+    "Will have flown berarti sudah selesai terbang; 'this time tomorrow' menunjukkan sedang terbang."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Dina will be flying to Bali this time tomorrow."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jam 8 malam nanti, kami sedang nonton final di rumah Budi.",
+  "prompt": "At 8 pm tonight, we ___ (watch) the final match at Budi's house.",
+  "hint": "sedang berlangsung jam 8",
+  "ans": "At 8 pm tonight, we will be watching the final match at Budi's house.",
+  "why": "'At 8 pm tonight' menunjuk satu titik waktu saat kegiatan sedang berjalan → will be watching.",
+  "wrong": [
+   [
+    "At 8 pm tonight, we will be watch the final match at Budi's house.",
+    "Setelah will be, kata kerja harus bentuk -ing: watching."
+   ],
+   [
+    "At 8 pm tonight, we will watching the final match at Budi's house.",
+    "Kurang be; yang benar will be watching."
+   ],
+   [
+    "At 8 pm tonight, we will be watched the final match at Budi's house.",
+    "Will be watched itu bentuk pasif (ditonton); kami yang menonton, jadi will be watching."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We will be watching the final match at Budi's house at 8 pm tonight."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jangan telepon aku besok jam 9 sampai 11. Aku sedang rapat dengan direktur.",
+  "prompt": "Don't call me between 9 and 11 tomorrow morning. I ___ (sit) in a meeting with the director.",
+  "hint": "sedang rapat besok pagi",
+  "ans": "Don't call me between 9 and 11 tomorrow morning. I will be sitting in a meeting with the director.",
+  "why": "Rentang 'between 9 and 11 tomorrow morning' menunjukkan kegiatan yang sedang berlangsung → will be sitting.",
+  "wrong": [
+   [
+    "Don't call me between 9 and 11 tomorrow morning. I will be sat in a meeting with the director.",
+    "Setelah will be, pakai bentuk -ing: will be sitting."
+   ],
+   [
+    "Don't call me between 9 and 11 tomorrow morning. I will sitting in a meeting with the director.",
+    "Kurang be; future continuous adalah will be + -ing."
+   ],
+   [
+    "Don't call me between 9 and 11 tomorrow morning. I will be sit in a meeting with the director.",
+    "Setelah will be, kata kerja tidak boleh bentuk dasar; pakai sitting."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Minggu depan jam segini, Rina sedang berbaring di pantai di Lombok.",
+  "prompt": "This time next week, Rina ___ (lie) on the beach in Lombok.",
+  "hint": "sedang santai minggu depan",
+  "ans": "This time next week, Rina will be lying on the beach in Lombok.",
+  "why": "'This time next week' → kegiatan sedang berlangsung pada saat itu, jadi will be lying.",
+  "wrong": [
+   [
+    "This time next week, Rina will be lie on the beach in Lombok.",
+    "Setelah will be, kata kerja harus bentuk -ing: lying."
+   ],
+   [
+    "This time next week, Rina will lying on the beach in Lombok.",
+    "Kurang be; yang benar will be lying."
+   ],
+   [
+    "This time next week, Rina will be laid on the beach in Lombok.",
+    "Laid adalah V3 dari lay (meletakkan); untuk berbaring yang sedang berlangsung pakai will be lying."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Rina will be lying on the beach in Lombok this time next week."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Tengah malam nanti, timnya masih mengerjakan update aplikasi baru.",
+  "prompt": "At midnight tonight, the team ___ (still / work) on the new app update.",
+  "hint": "masih berlangsung tengah malam",
+  "ans": "At midnight tonight, the team will still be working on the new app update.",
+  "why": "'At midnight tonight' + still → kegiatan masih berlangsung pada saat itu, jadi will still be working.",
+  "wrong": [
+   [
+    "At midnight tonight, the team will still working on the new app update.",
+    "Kurang be; yang benar will still be working."
+   ],
+   [
+    "At midnight tonight, the team will be still work on the new app update.",
+    "Setelah be, kata kerja harus bentuk -ing: working."
+   ],
+   [
+    "At midnight tonight, the team will still being working on the new app update.",
+    "Setelah will pakai be, bukan being: will still be working."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The team will still be working on the new app update at midnight tonight."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jangan datang jam 7 malam ya. Anak-anak sedang mengerjakan PR saat itu.",
+  "prompt": "Please don't visit at 7 pm. The kids ___ (do) their homework then.",
+  "hint": "sedang berlangsung jam 7",
+  "ans": "Please don't visit at 7 pm. The kids will be doing their homework then.",
+  "why": "'At 7 pm ... then' menunjuk titik waktu saat PR sedang dikerjakan → will be doing.",
+  "wrong": [
+   [
+    "Please don't visit at 7 pm. The kids will be do their homework then.",
+    "Setelah will be, kata kerja harus bentuk -ing: doing."
+   ],
+   [
+    "Please don't visit at 7 pm. The kids will doing their homework then.",
+    "Kurang be; yang benar will be doing."
+   ],
+   [
+    "Please don't visit at 7 pm. The kids will be done their homework then.",
+    "Will be done itu pasif (dikerjakan); anak-anak yang mengerjakan, jadi will be doing."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Tahun depan pada waktu ini, Andi sedang kuliah di Melbourne.",
+  "prompt": "At this time next year, Andi ___ (study) in Melbourne.",
+  "hint": "sedang kuliah tahun depan",
+  "ans": "At this time next year, Andi will be studying in Melbourne.",
+  "why": "'At this time next year' → kegiatan yang sedang berjalan pada waktu itu, jadi will be studying.",
+  "wrong": [
+   [
+    "At this time next year, Andi will be studied in Melbourne.",
+    "Setelah will be, pakai bentuk -ing, bukan V3: studying."
+   ],
+   [
+    "At this time next year, Andi will studying in Melbourne.",
+    "Kurang be; yang benar will be studying."
+   ],
+   [
+    "At this time next year, Andi will be study in Melbourne.",
+    "Setelah will be, kata kerja tidak boleh bentuk dasar; pakai studying."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Andi will be studying in Melbourne at this time next year."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Besok siang aku sedang nyetir ke Bandung, jadi kirim pesan saja, jangan telepon.",
+  "prompt": "Tomorrow at noon, I ___ (drive) to Bandung, so text me instead of calling.",
+  "hint": "sedang di jalan besok",
+  "ans": "Tomorrow at noon, I will be driving to Bandung, so text me instead of calling.",
+  "why": "'Tomorrow at noon' menunjuk saat aku sedang menyetir → will be driving.",
+  "wrong": [
+   [
+    "Tomorrow at noon, I will be drove to Bandung, so text me instead of calling.",
+    "Setelah will be, pakai bentuk -ing, bukan V2: driving."
+   ],
+   [
+    "Tomorrow at noon, I will driving to Bandung, so text me instead of calling.",
+    "Kurang be; yang benar will be driving."
+   ],
+   [
+    "Tomorrow at noon, I will be drive to Bandung, so text me instead of calling.",
+    "Setelah will be, kata kerja harus bentuk -ing: driving."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jumat jam 1 sampai 3 siang, Pak Hendra sedang mewawancarai kandidat baru.",
+  "prompt": "From 1 to 3 pm on Friday, Pak Hendra ___ (interview) new candidates.",
+  "hint": "sedang wawancara Jumat",
+  "ans": "From 1 to 3 pm on Friday, Pak Hendra will be interviewing new candidates.",
+  "why": "Rentang 'from 1 to 3 pm on Friday' → kegiatan sedang berlangsung, jadi will be interviewing.",
+  "wrong": [
+   [
+    "From 1 to 3 pm on Friday, Pak Hendra will be interviewed new candidates.",
+    "Will be interviewed itu pasif (diwawancarai); Pak Hendra yang mewawancarai, jadi will be interviewing."
+   ],
+   [
+    "From 1 to 3 pm on Friday, Pak Hendra will interviewing new candidates.",
+    "Kurang be; yang benar will be interviewing."
+   ],
+   [
+    "From 1 to 3 pm on Friday, Pak Hendra will being interview new candidates.",
+    "Setelah will pakai be, lalu kata kerja -ing: will be interviewing."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Pak Hendra will be interviewing new candidates from 1 to 3 pm on Friday."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Kamu mau pakai mobilnya nanti sore? Aku perlu ke apotek.",
+  "prompt": "___ (you / use) the car this evening? I need to go to the pharmacy.",
+  "hint": "bertanya sopan soal rencana",
+  "ans": "Will you be using the car this evening? I need to go to the pharmacy.",
+  "why": "Bertanya sopan tentang kegiatan 'this evening' → Will you be + -ing: Will you be using.",
+  "wrong": [
+   [
+    "Will you using the car this evening? I need to go to the pharmacy.",
+    "Kurang be; yang benar Will you be using."
+   ],
+   [
+    "Will you be use the car this evening? I need to go to the pharmacy.",
+    "Setelah be, kata kerja harus bentuk -ing: using."
+   ],
+   [
+    "Will be you using the car this evening? I need to go to the pharmacy.",
+    "Urutan pertanyaan: Will + subjek + be + -ing: Will you be using."
+   ]
+  ],
+  "alt": [
+   "Are you using the car this evening? I need to go to the pharmacy."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Tenang soal berisiknya jam 9 malam. Kami belum tidur kok jam segitu.",
+  "prompt": "Don't worry about the noise at 9 pm. We ___ (not / sleep) yet.",
+  "hint": "belum tidur jam 9",
+  "ans": "Don't worry about the noise at 9 pm. We will not be sleeping yet.",
+  "why": "'At 9 pm' + yet → kegiatan yang tidak sedang berlangsung pada saat itu, jadi will not be sleeping.",
+  "wrong": [
+   [
+    "Don't worry about the noise at 9 pm. We will not sleeping yet.",
+    "Kurang be; yang benar will not be sleeping."
+   ],
+   [
+    "Don't worry about the noise at 9 pm. We will be not sleeping yet.",
+    "Not diletakkan setelah will: will not be sleeping."
+   ],
+   [
+    "Don't worry about the noise at 9 pm. We will not be sleep yet.",
+    "Setelah be, kata kerja harus bentuk -ing: sleeping."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Besok sekitar jam 10 pagi, Sari sedang masak untuk acara keluarga, jadi dia tidak bisa menjemputmu.",
+  "prompt": "Around 10 am tomorrow, Sari ___ (cook) for the family gathering, so she can't pick you up.",
+  "hint": "sedang masak besok pagi",
+  "ans": "Around 10 am tomorrow, Sari will be cooking for the family gathering, so she can't pick you up.",
+  "why": "'Around 10 am tomorrow' menunjuk saat Sari sedang memasak → will be cooking.",
+  "wrong": [
+   [
+    "Around 10 am tomorrow, Sari will be cooked for the family gathering, so she can't pick you up.",
+    "Will be cooked itu pasif (dimasak); Sari yang memasak, jadi will be cooking."
+   ],
+   [
+    "Around 10 am tomorrow, Sari will cooking for the family gathering, so she can't pick you up.",
+    "Kurang be; yang benar will be cooking."
+   ],
+   [
+    "Around 10 am tomorrow, Sari will be cook for the family gathering, so she can't pick you up.",
+    "Setelah will be, kata kerja harus bentuk -ing: cooking."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Minggu jam 6 pagi, ribuan pelari sedang berlari melewati Jalan Sudirman.",
+  "prompt": "At 6 am on Sunday, thousands of runners ___ (run) along Jalan Sudirman.",
+  "hint": "sedang berlari Minggu pagi",
+  "ans": "At 6 am on Sunday, thousands of runners will be running along Jalan Sudirman.",
+  "why": "'At 6 am on Sunday' → kegiatan sedang berlangsung pada saat itu, jadi will be running.",
+  "wrong": [
+   [
+    "At 6 am on Sunday, thousands of runners will be ran along Jalan Sudirman.",
+    "Setelah will be, pakai bentuk -ing, bukan V2: running."
+   ],
+   [
+    "At 6 am on Sunday, thousands of runners will running along Jalan Sudirman.",
+    "Kurang be; yang benar will be running."
+   ],
+   [
+    "At 6 am on Sunday, thousands of runners will be run along Jalan Sudirman.",
+    "Setelah will be, kata kerja harus bentuk -ing: running."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Thousands of runners will be running along Jalan Sudirman at 6 am on Sunday."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu kamu pulang kerja jam 5, aku masih terjebak macet di tol.",
+  "prompt": "When you finish work at 5, I ___ (still / sit) in traffic on the toll road.",
+  "hint": "masih macet jam 5",
+  "ans": "When you finish work at 5, I will still be sitting in traffic on the toll road.",
+  "why": "'When you finish work at 5' + still → kegiatan masih berlangsung pada saat itu, jadi will still be sitting.",
+  "wrong": [
+   [
+    "When you finish work at 5, I will still sitting in traffic on the toll road.",
+    "Kurang be; yang benar will still be sitting."
+   ],
+   [
+    "When you finish work at 5, I will be still sit in traffic on the toll road.",
+    "Setelah be, kata kerja harus bentuk -ing: sitting."
+   ],
+   [
+    "When you finish work at 5, I will still sat in traffic on the toll road.",
+    "Setelah will tidak boleh V2; pakai will still be sitting."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will still be sitting in traffic on the toll road when you finish work at 5."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu kamu sampai di Juanda nanti malam, aku sedang menunggu di pintu kedatangan.",
+  "prompt": "When you land at Juanda tonight, I ___ (wait) at the arrival gate.",
+  "hint": "sedang menunggu saat kamu tiba",
+  "ans": "When you land at Juanda tonight, I will be waiting at the arrival gate.",
+  "why": "'When you land ... tonight' menunjuk saat aku sedang menunggu → will be waiting.",
+  "wrong": [
+   [
+    "When you land at Juanda tonight, I will be waited at the arrival gate.",
+    "Setelah will be, pakai bentuk -ing, bukan V3: waiting."
+   ],
+   [
+    "When you land at Juanda tonight, I will waiting at the arrival gate.",
+    "Kurang be; yang benar will be waiting."
+   ],
+   [
+    "When you land at Juanda tonight, I will being wait at the arrival gate.",
+    "Setelah will pakai be, lalu kata kerja -ing: will be waiting."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will be waiting at the arrival gate when you land at Juanda tonight."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Hari Jumat nanti, laporannya sudah kami selesaikan.",
+  "prompt": "By Friday, we ___ (finish) the report.",
+  "hint": "sudah selesai sebelum Jumat",
+  "ans": "By Friday, we will have finished the report.",
+  "why": "'By Friday' → selesai sebelum titik waktu di masa depan, jadi will have + V3: will have finished.",
+  "wrong": [
+   [
+    "By Friday, we will have finish the report.",
+    "Setelah will have, pakai V3: finished."
+   ],
+   [
+    "By Friday, we will have finishing the report.",
+    "Setelah will have, pakai V3, bukan -ing: finished."
+   ],
+   [
+    "By Friday, we will be finished the report.",
+    "Will be finished tidak bisa diikuti objek the report; yang benar will have finished."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "We will have finished the report by Friday."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu kamu sampai di kantor, rapatnya pasti sudah mulai.",
+  "prompt": "By the time you get to the office, the meeting ___ (already / start).",
+  "hint": "sudah terjadi sebelumnya",
+  "ans": "By the time you get to the office, the meeting will already have started.",
+  "why": "'By the time you get to the office' → rapat sudah dimulai sebelum saat itu, jadi will already have started.",
+  "wrong": [
+   [
+    "By the time you get to the office, the meeting will already started.",
+    "Kurang have; future perfect adalah will have + V3."
+   ],
+   [
+    "By the time you get to the office, the meeting will already have start.",
+    "Setelah have, pakai V3: started."
+   ],
+   [
+    "By the time you get to the office, the meeting will already has started.",
+    "Setelah will, pakai have, bukan has."
+   ]
+  ],
+  "alt": [
+   "By the time you get to the office, the meeting will have already started."
+  ],
+  "orders": [
+   "The meeting will already have started by the time you get to the office."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Bulan depan, Fajar sudah sepuluh tahun bekerja di sini.",
+  "prompt": "By next month, Fajar ___ (work) here for ten years.",
+  "hint": "durasi sampai bulan depan",
+  "ans": "By next month, Fajar will have worked here for ten years.",
+  "why": "'By next month' + for ten years → lama kegiatan sampai titik waktu itu, jadi will have worked.",
+  "wrong": [
+   [
+    "By next month, Fajar will has worked here for ten years.",
+    "Setelah will, pakai have, bukan has."
+   ],
+   [
+    "By next month, Fajar will be worked here for ten years.",
+    "Will be worked itu pasif; yang benar will have worked."
+   ],
+   [
+    "By next month, Fajar will have work here for ten years.",
+    "Setelah will have, pakai V3: worked."
+   ]
+  ],
+  "alt": [
+   "By next month, Fajar will have been working here for ten years."
+  ],
+  "orders": [
+   "Fajar will have worked here for ten years by next month."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Tahun 2027 nanti, mereka sudah melunasi KPR rumahnya.",
+  "prompt": "By 2027, they ___ (pay off) their house loan.",
+  "hint": "lunas sebelum 2027",
+  "ans": "By 2027, they will have paid off their house loan.",
+  "why": "'By 2027' → selesai sebelum tahun itu, jadi will have + V3: will have paid off.",
+  "wrong": [
+   [
+    "By 2027, they will have pay off their house loan.",
+    "Setelah will have, pakai V3: paid off."
+   ],
+   [
+    "By 2027, they will paid off their house loan.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By 2027, they will be paid off their house loan.",
+    "Will be paid off itu pasif dan tidak bisa diikuti objek their house loan; yang benar will have paid off."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "They will have paid off their house loan by 2027."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Akhir tahun ini, aku sudah membaca dua puluh buku.",
+  "prompt": "By the end of this year, I ___ (read) twenty books.",
+  "hint": "jumlah sampai akhir tahun",
+  "ans": "By the end of this year, I will have read twenty books.",
+  "why": "'By the end of this year' → jumlah yang sudah tercapai sebelum titik itu, jadi will have read.",
+  "wrong": [
+   [
+    "By the end of this year, I will have readed twenty books.",
+    "V3 dari read adalah read, bukan readed."
+   ],
+   [
+    "By the end of this year, I will has read twenty books.",
+    "Setelah will, pakai have, bukan has."
+   ],
+   [
+    "By the end of this year, I will be read twenty books.",
+    "Will be read itu pasif (dibaca); aku yang membaca, jadi will have read."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "I will have read twenty books by the end of this year."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu tamu datang jam 7, Ibu sudah selesai memasak semua makanan.",
+  "prompt": "By the time the guests come at 7, Ibu ___ (cook) all the food.",
+  "hint": "selesai sebelum tamu datang",
+  "ans": "By the time the guests come at 7, Ibu will have cooked all the food.",
+  "why": "'By the time the guests come at 7' → masakan sudah selesai sebelum tamu datang, jadi will have cooked.",
+  "wrong": [
+   [
+    "By the time the guests come at 7, Ibu will cooking all the food.",
+    "Will tidak diikuti -ing; yang benar will have cooked."
+   ],
+   [
+    "By the time the guests come at 7, Ibu will have cook all the food.",
+    "Setelah will have, pakai V3: cooked."
+   ],
+   [
+    "By the time the guests come at 7, Ibu will be cooked all the food.",
+    "Will be cooked itu pasif dan tidak bisa diikuti objek all the food; yang benar will have cooked."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Ibu will have cooked all the food by the time the guests come at 7."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Telepon aku jam 9 ya. Saat itu aku sudah mendarat di Surabaya.",
+  "prompt": "Call me at 9. By then, I ___ (land) in Surabaya.",
+  "hint": "sudah mendarat jam 9",
+  "ans": "Call me at 9. By then, I will have landed in Surabaya.",
+  "why": "'By then' (jam 9) → pendaratan sudah terjadi sebelum saat itu, jadi will have landed.",
+  "wrong": [
+   [
+    "Call me at 9. By then, I will have land in Surabaya.",
+    "Setelah will have, pakai V3: landed."
+   ],
+   [
+    "Call me at 9. By then, I will landed in Surabaya.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "Call me at 9. By then, I will be landed in Surabaya.",
+    "Will be landed tidak tepat; untuk kegiatan yang sudah selesai pakai will have landed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Senin depan, para pekerja sudah selesai memperbaiki jembatan di desa kami.",
+  "prompt": "By next Monday, the workers ___ (repair) the bridge in our village.",
+  "hint": "selesai sebelum Senin",
+  "ans": "By next Monday, the workers will have repaired the bridge in our village.",
+  "why": "'By next Monday' → perbaikan selesai sebelum hari itu, jadi will have repaired.",
+  "wrong": [
+   [
+    "By next Monday, the workers will have repair the bridge in our village.",
+    "Setelah will have, pakai V3: repaired."
+   ],
+   [
+    "By next Monday, the workers will repaired the bridge in our village.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By next Monday, the workers will be repaired the bridge in our village.",
+    "Will be repaired itu pasif dan tidak bisa diikuti objek the bridge; yang benar will have repaired."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The workers will have repaired the bridge in our village by next Monday."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jangan datang jam 8. Aku belum selesai berkemas saat itu.",
+  "prompt": "Don't come at 8. I ___ (not / finish) packing by then.",
+  "hint": "belum selesai jam 8",
+  "ans": "Don't come at 8. I will not have finished packing by then.",
+  "why": "'By then' (jam 8) → sesuatu yang belum selesai sebelum titik itu, jadi will not have finished.",
+  "wrong": [
+   [
+    "Don't come at 8. I will not finished packing by then.",
+    "Kurang have; yang benar will not have finished."
+   ],
+   [
+    "Don't come at 8. I will not have finish packing by then.",
+    "Setelah have, pakai V3: finished."
+   ],
+   [
+    "Don't come at 8. I will not be finish packing by then.",
+    "Pakai will not have + V3: will not have finished."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Pelatihannya sudah kamu selesaikan sebelum akhir Juni?",
+  "prompt": "___ (you / complete) the training by the end of June?",
+  "hint": "bertanya sudah selesai belum",
+  "ans": "Will you have completed the training by the end of June?",
+  "why": "'By the end of June' → bertanya apakah sudah selesai sebelum titik itu, jadi Will you have completed.",
+  "wrong": [
+   [
+    "Will you completed the training by the end of June?",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "Will you have complete the training by the end of June?",
+    "Setelah have, pakai V3: completed."
+   ],
+   [
+    "Have you will completed the training by the end of June?",
+    "Urutan pertanyaan: Will + subjek + have + V3: Will you have completed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu Rudi bangun, istrinya sudah berangkat kerja.",
+  "prompt": "By the time Rudi wakes up, his wife ___ (leave) for work.",
+  "hint": "sudah pergi sebelumnya",
+  "ans": "By the time Rudi wakes up, his wife will have left for work.",
+  "why": "'By the time Rudi wakes up' → istrinya sudah berangkat sebelum saat itu, jadi will have left.",
+  "wrong": [
+   [
+    "By the time Rudi wakes up, his wife will have leaved for work.",
+    "V3 dari leave adalah left, bukan leaved."
+   ],
+   [
+    "By the time Rudi wakes up, his wife will left for work.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By the time Rudi wakes up, his wife will has left for work.",
+    "Setelah will, pakai have, bukan has."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "His wife will have left for work by the time Rudi wakes up."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu semester mulai, Maya sudah dapat kamar kos dekat kampus.",
+  "prompt": "By the time the semester starts, Maya ___ (find) a room near campus.",
+  "hint": "sudah dapat sebelum semester",
+  "ans": "By the time the semester starts, Maya will have found a room near campus.",
+  "why": "'By the time the semester starts' → sudah terjadi sebelum titik itu, jadi will have found.",
+  "wrong": [
+   [
+    "By the time the semester starts, Maya will have find a room near campus.",
+    "Setelah will have, pakai V3: found."
+   ],
+   [
+    "By the time the semester starts, Maya will found a room near campus.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By the time the semester starts, Maya will have finded a room near campus.",
+    "V3 dari find adalah found, bukan finded."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Maya will have found a room near campus by the time the semester starts."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Jam 5 sore ini, kurirnya sudah mengantar semua paket di Bekasi.",
+  "prompt": "By 5 pm today, the courier ___ (deliver) all the packages in Bekasi.",
+  "hint": "selesai sebelum jam 5",
+  "ans": "By 5 pm today, the courier will have delivered all the packages in Bekasi.",
+  "why": "'By 5 pm today' → pengantaran selesai sebelum jam itu, jadi will have delivered.",
+  "wrong": [
+   [
+    "By 5 pm today, the courier will have deliver all the packages in Bekasi.",
+    "Setelah will have, pakai V3: delivered."
+   ],
+   [
+    "By 5 pm today, the courier will delivered all the packages in Bekasi.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By 5 pm today, the courier will be delivered all the packages in Bekasi.",
+    "Will be delivered itu pasif dan tidak bisa diikuti objek all the packages; yang benar will have delivered."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The courier will have delivered all the packages in Bekasi by 5 pm today."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Waktu kita sampai di bioskop, tiketnya pasti sudah habis terjual.",
+  "prompt": "By the time we reach the cinema, the tickets ___ (sell out).",
+  "hint": "sudah habis sebelumnya",
+  "ans": "By the time we reach the cinema, the tickets will have sold out.",
+  "why": "'By the time we reach the cinema' → tiket sudah habis sebelum kita tiba, jadi will have sold out.",
+  "wrong": [
+   [
+    "By the time we reach the cinema, the tickets will have sell out.",
+    "Setelah will have, pakai V3: sold out."
+   ],
+   [
+    "By the time we reach the cinema, the tickets will has sold out.",
+    "Setelah will, pakai have, bukan has."
+   ],
+   [
+    "By the time we reach the cinema, the tickets will selling out.",
+    "Will tidak diikuti -ing; yang benar will have sold out."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "The tickets will have sold out by the time we reach the cinema."
+  ]
+ },
+ {
+  "set": "tense6",
+  "promptId": "Bulan Desember nanti, Lina sudah menabung cukup uang untuk laptop baru.",
+  "prompt": "By December, Lina ___ (save) enough money for a new laptop.",
+  "hint": "terkumpul sebelum Desember",
+  "ans": "By December, Lina will have saved enough money for a new laptop.",
+  "why": "'By December' → tabungan sudah terkumpul sebelum titik itu, jadi will have saved.",
+  "wrong": [
+   [
+    "By December, Lina will have save enough money for a new laptop.",
+    "Setelah will have, pakai V3: saved."
+   ],
+   [
+    "By December, Lina will saved enough money for a new laptop.",
+    "Kurang have; setelah will tidak boleh V2/V3 langsung."
+   ],
+   [
+    "By December, Lina will be saved enough money for a new laptop.",
+    "Will be saved itu pasif dan tidak bisa diikuti objek enough money; yang benar will have saved."
+   ]
+  ],
+  "alt": [],
+  "orders": [
+   "Lina will have saved enough money for a new laptop by December."
+  ]
  }
 ]

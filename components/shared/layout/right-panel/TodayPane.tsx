@@ -80,7 +80,7 @@ const ExamPart = () => {
       className="flex flex-col gap-3 px-4 pt-5 pb-4 max-md:px-0"
     >
       <Label>
-        <span id="panel-exam">Ujian akhir level · {levelName(level)}</span>
+        <span id="panel-exam">Ujian akhir level {levelName(level)}</span>
       </Label>
       {locked ? (
         <div className="flex gap-3 px-0">

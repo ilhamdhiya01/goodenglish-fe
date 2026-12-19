@@ -4,7 +4,7 @@ import classNames from "classnames";
 import React, { useState } from "react";
 
 import Flame from "@/components/ui/flame";
-import { levelName } from "@/const/levels.constant";
+import { levelName, levelShort } from "@/const/levels.constant";
 import { formatDate } from "@/lib/helpers/date.helper";
 import { dayDone, streakOf } from "@/lib/helpers/streak.helper";
 import { useSession } from "@/lib/hooks/auth/useSession";
@@ -120,7 +120,9 @@ const ProfileBlock = ({ variant }: { variant: "side" | "phone" }) => {
             side ? "text-[12px]" : "text-[13px]",
           )}
         >
-          {levelName(level)} · {side ? `M${week}` : `Minggu ${week}`}
+          {side
+            ? `${levelShort(level)} · M${week}`
+            : `${levelName(level)} · Minggu ${week}`}
         </span>
         {expiring && (
           <span className="truncate text-[12px] text-ink-2">

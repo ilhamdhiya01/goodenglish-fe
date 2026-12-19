@@ -117,7 +117,7 @@ test.describe("pelajar baru", () => {
       await answerAny(page);
     }
     await expect(placementResult(page)).toBeVisible();
-    await expect(page.getByText(/Pemula · minggu 1/)).toBeVisible();
+    await expect(page.getByText(/A1 · Beginner · minggu 1/)).toBeVisible();
     expect(played).toBe(true);
     await axe(page, "hasil");
     await page.getByRole("button", { name: "Mulai di sini" }).click();
@@ -155,7 +155,7 @@ test.describe("alur pembuka sampai selesai", () => {
     await hello.getByRole("button", { name: /Untuk kerja/ }).click();
     await hello.getByRole("button", { name: "Lanjut" }).click();
     await hello.getByRole("button", { name: /Aku sudah tahu levelku/ }).click();
-    await hello.getByRole("button", { name: /^Intermediate/ }).click();
+    await hello.getByRole("button", { name: /^B1 · Intermediate/ }).click();
     await axe(page, "level");
     await hello.getByRole("button", { name: "Lanjut" }).click();
     await hello.getByRole("button", { name: /40 menit/ }).click();
@@ -184,7 +184,7 @@ test.describe("pelajar lama", () => {
       page.getByRole("dialog", { name: "Selamat datang" }),
     ).toHaveCount(0);
     await expect(
-      page.getByText("Ujian akhir level · Pre-intermediate"),
+      page.getByText("Ujian akhir level A2 · Pre-intermediate"),
     ).toBeVisible();
     await expect(page.getByText(/Terbuka saat 80% kata/)).toBeVisible();
   });
@@ -377,7 +377,7 @@ test.describe("admin", () => {
 
     await rowAction(page, "Budi", "Lihat progres");
     await expect(
-      page.getByText(/Tes penempatan .*: Intermediate minggu 5/),
+      page.getByText(/Tes penempatan .*: B1 · Intermediate minggu 5/),
     ).toBeVisible();
     await expect(page.getByText("Ujian akhir level")).toBeVisible();
     await expect(page.getByText(/Lulus 82%/)).toBeVisible();

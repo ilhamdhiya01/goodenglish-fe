@@ -16,7 +16,7 @@ test.describe("skenario", () => {
     await openApp(page, "/scenario");
     // Phone (mock HP): the title is the button that opens the list.
     const title = isPhone(page)
-      ? page.getByRole("button", { name: /^Skenario ·/ })
+      ? page.getByRole("button", { name: /^Skenario [AB][12] · / })
       : page.locator("span.text-xl").first();
     const before = await title.textContent();
     if (isPhone(page)) {
@@ -54,17 +54,17 @@ test.describe("skenario", () => {
   }) => {
     await openApp(page, "/scenario");
     const title = isPhone(page)
-      ? page.getByRole("button", { name: /^Skenario ·/ })
+      ? page.getByRole("button", { name: /^Skenario [AB][12] · / })
       : page.locator("span.text-xl").first();
     // No goal yet = Sehari-hari: Pre opens on its first everyday scenario.
     await expect(title).toContainText("Komplain di hotel");
     await page.getByRole("button", { name: /pilih level$/ }).click();
     await page
-      .getByRole("menuitemradio", { name: /Pemula/ })
+      .getByRole("menuitemradio", { name: /Beginner/ })
       .or(
         page
           .getByRole("dialog", { name: "Pilih level" })
-          .getByRole("button", { name: /Pemula/ }),
+          .getByRole("button", { name: /Beginner/ }),
       )
       .click();
     await expect(title).toContainText("Kenalan pertama kali");
@@ -132,15 +132,17 @@ test.describe("kesalahan umum", () => {
     await expect(page.getByTestId("error-option").first()).toBeVisible();
     await page.getByRole("button", { name: /pilih level$/ }).click();
     await page
-      .getByRole("menuitemradio", { name: /Pemula/ })
+      .getByRole("menuitemradio", { name: /Beginner/ })
       .or(
         page
           .getByRole("dialog", { name: "Pilih level" })
-          .getByRole("button", { name: /Pemula/ }),
+          .getByRole("button", { name: /Beginner/ }),
       )
       .click();
     // The page names the level (phone: over the title; wider: in the lead).
-    await expect(page.locator("main").getByText(/^Pemula/)).toBeVisible();
+    await expect(
+      page.locator("main").getByText(/^A1 · Beginner/),
+    ).toBeVisible();
     await expect(page.getByTestId("error-option")).toHaveCount(0);
     await expect(errorsPart(page, /^Baca/)).toHaveAttribute(
       "aria-selected",
