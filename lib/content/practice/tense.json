@@ -4537,5 +4537,760 @@
   "orders": [
    "Lina will have saved enough money for a new laptop by December."
   ]
+ },
+ {
+  "set": "tense7",
+  "promptId": "Saat auditor tiba di Makassar, tim keuangan sudah menyiapkan dokumen selama tiga minggu.",
+  "prompt": "By the time the auditors arrived in Makassar, the finance team ___ (prepare) the documents for three weeks.",
+  "hint": "sudah berlangsung sebelum itu",
+  "ans": "By the time the auditors arrived in Makassar, the finance team had been preparing the documents for three weeks.",
+  "why": "Kegiatan berlangsung terus selama tiga minggu sampai titik lampau (arrived): had been + -ing (preparing).",
+  "wrong": [
+   [
+    "By the time the auditors arrived in Makassar, the finance team had been prepare the documents for three weeks.",
+    "Setelah had been pakai bentuk -ing: preparing."
+   ],
+   [
+    "By the time the auditors arrived in Makassar, the finance team was preparing the documents for three weeks.",
+    "Ada durasi 'for three weeks' sampai titik lampau, jadi had been preparing."
+   ],
+   [
+    "By the time the auditors arrived in Makassar, the finance team have been preparing the documents for three weeks.",
+    "Ceritanya lampau (arrived), jadi had been, bukan have been."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Mata Arif merah karena dia sudah menatap spreadsheet sejak subuh.",
+  "prompt": "Arif's eyes were red because he ___ (stare) at spreadsheets since dawn.",
+  "hint": "sudah lama, ada akibatnya",
+  "ans": "Arif's eyes were red because he had been staring at spreadsheets since dawn.",
+  "why": "Matanya merah (lampau) akibat kegiatan panjang sejak subuh: had been + -ing (staring).",
+  "wrong": [
+   [
+    "Arif's eyes were red because he has been staring at spreadsheets since dawn.",
+    "Ceritanya lampau (were red), jadi had been, bukan has been."
+   ],
+   [
+    "Arif's eyes were red because he had been stared at spreadsheets since dawn.",
+    "Setelah had been pakai bentuk -ing (staring), bukan V3."
+   ],
+   [
+    "Arif's eyes were red because he was staring at spreadsheets since dawn.",
+    "Ada 'since dawn' yang menunjukkan durasi sampai titik lampau, jadi had been staring."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Warga desa sudah bertahun-tahun menunggu air bersih ketika pipa akhirnya sampai di Sumba.",
+  "prompt": "The villagers ___ (wait) for clean water for years when the pipeline finally reached Sumba.",
+  "hint": "menunggu lama sebelum itu",
+  "ans": "The villagers had been waiting for clean water for years when the pipeline finally reached Sumba.",
+  "why": "Penantian bertahun-tahun berlangsung sampai pipa tiba (lampau): had been + -ing (waiting).",
+  "wrong": [
+   [
+    "The villagers have been waiting for clean water for years when the pipeline finally reached Sumba.",
+    "Ceritanya lampau (reached), jadi had been, bukan have been."
+   ],
+   [
+    "The villagers had been waited for clean water for years when the pipeline finally reached Sumba.",
+    "Setelah had been pakai bentuk -ing (waiting), bukan V3."
+   ],
+   [
+    "The villagers had waiting for clean water for years when the pipeline finally reached Sumba.",
+    "Kurang been; bentuknya had been waiting."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Ketika wali kota akhirnya memegang mikrofon, massa sudah meneriakkan yel-yel hampir satu jam.",
+  "prompt": "When the mayor finally took the microphone, the crowd ___ (chant) for almost an hour.",
+  "hint": "sudah satu jam berlangsung",
+  "ans": "When the mayor finally took the microphone, the crowd had been chanting for almost an hour.",
+  "why": "Yel-yel berlangsung hampir satu jam sampai wali kota bicara (lampau): had been + -ing (chanting).",
+  "wrong": [
+   [
+    "When the mayor finally took the microphone, the crowd has been chanting for almost an hour.",
+    "Ceritanya lampau (took), jadi had been, bukan has been."
+   ],
+   [
+    "When the mayor finally took the microphone, the crowd had been chant for almost an hour.",
+    "Setelah had been pakai bentuk -ing: chanting."
+   ],
+   [
+    "When the mayor finally took the microphone, the crowd was chanted for almost an hour.",
+    "Itu bentuk pasif; massa yang meneriakkan dan sudah lama, jadi had been chanting."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Putri kelelahan; dia sudah bernegosiasi dengan serikat pekerja semalaman.",
+  "prompt": "Putri was exhausted; she ___ (negotiate) with the union all night.",
+  "hint": "semalaman, penyebab lelah",
+  "ans": "Putri was exhausted; she had been negotiating with the union all night.",
+  "why": "Kelelahan (lampau) disebabkan kegiatan panjang sebelumnya: had been + -ing (negotiating).",
+  "wrong": [
+   [
+    "Putri was exhausted; she has been negotiating with the union all night.",
+    "Ceritanya lampau (was exhausted), jadi had been, bukan has been."
+   ],
+   [
+    "Putri was exhausted; she had been negotiate with the union all night.",
+    "Setelah had been pakai bentuk -ing: negotiating."
+   ],
+   [
+    "Putri was exhausted; she had negotiating with the union all night.",
+    "Kurang been; bentuknya had been negotiating."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Jalanan banjir karena hujan sudah turun tanpa henti sejak Selasa.",
+  "prompt": "The roads were flooded because it ___ (rain) non-stop since Tuesday.",
+  "hint": "hujan lama sebelum banjir",
+  "ans": "The roads were flooded because it had been raining non-stop since Tuesday.",
+  "why": "Hujan berlangsung sejak Selasa sampai titik lampau (were flooded): had been + -ing (raining).",
+  "wrong": [
+   [
+    "The roads were flooded because it has been raining non-stop since Tuesday.",
+    "Ceritanya lampau (were flooded), jadi had been, bukan has been."
+   ],
+   [
+    "The roads were flooded because it was raining non-stop since Tuesday.",
+    "Ada 'since Tuesday' yang menunjukkan durasi sampai titik lampau, jadi had been raining."
+   ],
+   [
+    "The roads were flooded because it had been rained non-stop since Tuesday.",
+    "Rain tidak dipakai pasif; bentuknya had been raining."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Tak seorang pun di konferensi pers diberi tahu bahwa menteri sudah mengundurkan diri.",
+  "prompt": "Nobody at the press conference ___ (tell) that the minister had resigned.",
+  "hint": "diberi tahu, sebelum itu",
+  "ans": "Nobody at the press conference had been told that the minister had resigned.",
+  "why": "Orang-orang tidak diberi tahu (pasif) sebelum konferensi pers: had been + V3 (told).",
+  "wrong": [
+   [
+    "Nobody at the press conference had told that the minister had resigned.",
+    "Itu bentuk aktif (memberi tahu); mereka yang diberi tahu, jadi had been told."
+   ],
+   [
+    "Nobody at the press conference was been told that the minister had resigned.",
+    "Was tidak diikuti been; bentuknya had been told."
+   ],
+   [
+    "Nobody at the press conference had been tell that the minister had resigned.",
+    "Setelah been harus V3: told."
+   ]
+  ],
+  "alt": [
+   "Nobody at the press conference was told that the minister had resigned."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Saat Dimas sampai di kantor, mejanya sudah dikosongkan dan kartu aksesnya sudah tidak berfungsi.",
+  "prompt": "When Dimas reached the office, his desk ___ (already / clear) and his badge had stopped working.",
+  "hint": "sudah dikosongkan orang lain",
+  "ans": "When Dimas reached the office, his desk had already been cleared and his badge had stopped working.",
+  "why": "Meja dikosongkan orang lain (pasif) sebelum Dimas tiba: had already been + V3 (cleared).",
+  "wrong": [
+   [
+    "When Dimas reached the office, his desk had already cleared and his badge had stopped working.",
+    "Itu bentuk aktif (meja yang mengosongkan); meja dikosongkan, jadi had already been cleared."
+   ],
+   [
+    "When Dimas reached the office, his desk had already been clear and his badge had stopped working.",
+    "Setelah been harus V3: cleared."
+   ],
+   [
+    "When Dimas reached the office, his desk was already been cleared and his badge had stopped working.",
+    "Was tidak diikuti been; bentuknya had already been cleared."
+   ]
+  ],
+  "alt": [
+   "When Dimas reached the office, his desk was already cleared and his badge had stopped working."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Kontraknya sudah ditandatangani sebelum para pengacara menyadari kesalahan di pasal tujuh.",
+  "prompt": "The contract ___ (sign) before the lawyers noticed the error in clause seven.",
+  "hint": "sudah ditandatangani lebih dulu",
+  "ans": "The contract had been signed before the lawyers noticed the error in clause seven.",
+  "why": "Kontrak ditandatangani (pasif) sebelum kejadian lampau lain (noticed): had been + V3 (signed).",
+  "wrong": [
+   [
+    "The contract had signed before the lawyers noticed the error in clause seven.",
+    "Itu bentuk aktif (kontrak yang menandatangani); kontrak ditandatangani, jadi had been signed."
+   ],
+   [
+    "The contract had been sign before the lawyers noticed the error in clause seven.",
+    "Setelah been harus V3: signed."
+   ],
+   [
+    "The contract has been signed before the lawyers noticed the error in clause seven.",
+    "Ceritanya lampau (noticed), jadi had been, bukan has been."
+   ]
+  ],
+  "alt": [
+   "The contract was signed before the lawyers noticed the error in clause seven."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Saat tim penyelamat tiba, semua penumpang sudah dipindahkan ke balai desa.",
+  "prompt": "By the time the rescue team arrived, all the passengers ___ (move) to the village hall.",
+  "hint": "sudah dipindahkan sebelumnya",
+  "ans": "By the time the rescue team arrived, all the passengers had been moved to the village hall.",
+  "why": "Penumpang dipindahkan (pasif) sebelum tim penyelamat tiba: had been + V3 (moved).",
+  "wrong": [
+   [
+    "By the time the rescue team arrived, all the passengers had been move to the village hall.",
+    "Setelah been harus V3: moved."
+   ],
+   [
+    "By the time the rescue team arrived, all the passengers have been moved to the village hall.",
+    "Ceritanya lampau (arrived), jadi had been, bukan have been."
+   ],
+   [
+    "By the time the rescue team arrived, all the passengers were been moved to the village hall.",
+    "Were tidak diikuti been; bentuknya had been moved."
+   ]
+  ],
+  "alt": [
+   "By the time the rescue team arrived, all the passengers had moved to the village hall.",
+   "By the time the rescue team arrived, all the passengers were moved to the village hall."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Para wartawan mengetahui bahwa dana itu sudah ditransfer ke rekening pribadi berbulan-bulan sebelumnya.",
+  "prompt": "The journalists learned that the funds ___ (transfer) to a private account months earlier.",
+  "hint": "sudah ditransfer jauh sebelumnya",
+  "ans": "The journalists learned that the funds had been transferred to a private account months earlier.",
+  "why": "Dana ditransfer (pasif) jauh sebelum wartawan tahu: had been + V3 (transferred).",
+  "wrong": [
+   [
+    "The journalists learned that the funds had transferred to a private account months earlier.",
+    "Itu bentuk aktif (dana yang mentransfer); dana ditransfer, jadi had been transferred."
+   ],
+   [
+    "The journalists learned that the funds had been transfer to a private account months earlier.",
+    "Setelah been harus V3: transferred."
+   ],
+   [
+    "The journalists learned that the funds have been transferred to a private account months earlier.",
+    "Ceritanya lampau (learned), jadi had been, bukan have been."
+   ]
+  ],
+  "alt": [
+   "The journalists learned that the funds were transferred to a private account months earlier."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Sari tidak bisa menghadiri upacara karena undangannya sudah terkirim ke alamat yang salah.",
+  "prompt": "Sari couldn't attend the ceremony because her invitation ___ (send) to the wrong address.",
+  "hint": "sudah dikirim sebelumnya",
+  "ans": "Sari couldn't attend the ceremony because her invitation had been sent to the wrong address.",
+  "why": "Undangan dikirim (pasif) sebelum upacara: had been + V3 (sent).",
+  "wrong": [
+   [
+    "Sari couldn't attend the ceremony because her invitation had sent to the wrong address.",
+    "Itu bentuk aktif (undangan yang mengirim); undangan dikirim, jadi had been sent."
+   ],
+   [
+    "Sari couldn't attend the ceremony because her invitation had been send to the wrong address.",
+    "Setelah been harus V3: sent."
+   ],
+   [
+    "Sari couldn't attend the ceremony because her invitation was been sent to the wrong address.",
+    "Was tidak diikuti been; bentuknya had been sent."
+   ]
+  ],
+  "alt": [
+   "Sari couldn't attend the ceremony because her invitation was sent to the wrong address."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Budi merasa aneh, seolah sedang dibuntuti saat berjalan kembali ke hotelnya di Yogyakarta.",
+  "prompt": "Budi had the strange feeling that he ___ (follow) as he walked back to his hotel in Yogyakarta.",
+  "hint": "sedang dibuntuti orang",
+  "ans": "Budi had the strange feeling that he was being followed as he walked back to his hotel in Yogyakarta.",
+  "why": "Budi sedang dibuntuti (pasif) saat berjalan: was being + V3 (followed).",
+  "wrong": [
+   [
+    "Budi had the strange feeling that he was following as he walked back to his hotel in Yogyakarta.",
+    "Itu bentuk aktif (dia yang membuntuti); dia dibuntuti, jadi was being followed."
+   ],
+   [
+    "Budi had the strange feeling that he was been followed as he walked back to his hotel in Yogyakarta.",
+    "Setelah was untuk pasif sedang berlangsung pakai being: was being followed."
+   ],
+   [
+    "Budi had the strange feeling that he had being followed as he walked back to his hotel in Yogyakarta.",
+    "Had tidak diikuti being; bentuknya was being followed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Kami tidak bisa memakai aula utama karena saat itu aulanya sedang direnovasi.",
+  "prompt": "We couldn't use the main hall because it ___ (renovate) at the time.",
+  "hint": "sedang direnovasi saat itu",
+  "ans": "We couldn't use the main hall because it was being renovated at the time.",
+  "why": "Aula sedang direnovasi (pasif, sedang berlangsung) saat itu: was being + V3 (renovated).",
+  "wrong": [
+   [
+    "We couldn't use the main hall because it was renovating at the time.",
+    "Itu bentuk aktif (aula yang merenovasi); aula direnovasi, jadi was being renovated."
+   ],
+   [
+    "We couldn't use the main hall because it was been renovated at the time.",
+    "Untuk pasif sedang berlangsung pakai being: was being renovated."
+   ],
+   [
+    "We couldn't use the main hall because it is being renovated at the time.",
+    "Ceritanya lampau (couldn't, at the time), jadi was, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Ketika tersangka sedang diinterogasi, pengacaranya datang membawa bukti baru.",
+  "prompt": "While the suspect ___ (question), his lawyer arrived with new evidence.",
+  "hint": "sedang diinterogasi",
+  "ans": "While the suspect was being questioned, his lawyer arrived with new evidence.",
+  "why": "Tersangka sedang diinterogasi (pasif) saat kejadian lain terjadi: was being + V3 (questioned).",
+  "wrong": [
+   [
+    "While the suspect was questioning, his lawyer arrived with new evidence.",
+    "Itu bentuk aktif (tersangka yang menginterogasi); dia diinterogasi, jadi was being questioned."
+   ],
+   [
+    "While the suspect was been questioned, his lawyer arrived with new evidence.",
+    "Untuk pasif sedang berlangsung pakai being: was being questioned."
+   ],
+   [
+    "While the suspect was being question, his lawyer arrived with new evidence.",
+    "Setelah being harus V3: questioned."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Surat suara sedang dihitung ketika listrik padam di seluruh kabupaten.",
+  "prompt": "The ballots ___ (count) when the power went out across the district.",
+  "hint": "sedang dihitung saat itu",
+  "ans": "The ballots were being counted when the power went out across the district.",
+  "why": "Surat suara (jamak) sedang dihitung saat listrik padam: were being + V3 (counted).",
+  "wrong": [
+   [
+    "The ballots were counting when the power went out across the district.",
+    "Itu bentuk aktif (surat suara yang menghitung); surat suara dihitung, jadi were being counted."
+   ],
+   [
+    "The ballots was being counted when the power went out across the district.",
+    "Subjeknya jamak (the ballots), jadi were, bukan was."
+   ],
+   [
+    "The ballots were been counted when the power went out across the district.",
+    "Untuk pasif sedang berlangsung pakai being: were being counted."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Rina bisa mendengar bahwa proposalnya sedang dibahas di ruang sebelah.",
+  "prompt": "Rina could hear that her proposal ___ (discuss) in the next room.",
+  "hint": "sedang dibahas saat itu",
+  "ans": "Rina could hear that her proposal was being discussed in the next room.",
+  "why": "Proposal sedang dibahas orang lain (pasif) saat Rina mendengar: was being + V3 (discussed).",
+  "wrong": [
+   [
+    "Rina could hear that her proposal was discussing in the next room.",
+    "Itu bentuk aktif (proposal yang membahas); proposal dibahas, jadi was being discussed."
+   ],
+   [
+    "Rina could hear that her proposal was been discussed in the next room.",
+    "Untuk pasif sedang berlangsung pakai being: was being discussed."
+   ],
+   [
+    "Rina could hear that her proposal was being discuss in the next room.",
+    "Setelah being harus V3: discussed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Pada saat itu, jembatan baru sedang diperiksa oleh insinyur dari kementerian.",
+  "prompt": "At that moment, the new bridge ___ (inspect) by engineers from the ministry.",
+  "hint": "sedang diperiksa saat itu",
+  "ans": "At that moment, the new bridge was being inspected by engineers from the ministry.",
+  "why": "'At that moment' dan 'by engineers' menunjukkan pasif yang sedang berlangsung: was being + V3 (inspected).",
+  "wrong": [
+   [
+    "At that moment, the new bridge was inspecting by engineers from the ministry.",
+    "Itu bentuk aktif; jembatan diperiksa (by engineers), jadi was being inspected."
+   ],
+   [
+    "At that moment, the new bridge was been inspected by engineers from the ministry.",
+    "Untuk pasif sedang berlangsung pakai being: was being inspected."
+   ],
+   [
+    "At that moment, the new bridge is being inspected by engineers from the ministry.",
+    "'At that moment' di sini lampau, jadi was, bukan is."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Waktu itu Ayu belum tahu bahwa pekerjaan kecil ini akan mengubah kariernya.",
+  "prompt": "Ayu didn't know then that this small job ___ (change) her career.",
+  "hint": "akan terjadi, dilihat dari lampau",
+  "ans": "Ayu didn't know then that this small job would change her career.",
+  "why": "Masa depan dilihat dari masa lampau (didn't know then): would + V1 (change).",
+  "wrong": [
+   [
+    "Ayu didn't know then that this small job will change her career.",
+    "Ceritanya lampau (didn't know then), jadi masa depannya memakai would, bukan will."
+   ],
+   [
+    "Ayu didn't know then that this small job would changed her career.",
+    "Setelah would selalu V1: change."
+   ],
+   [
+    "Ayu didn't know then that this small job would to change her career.",
+    "Would tidak diikuti to: would change."
+   ]
+  ],
+  "alt": [
+   "Ayu didn't know then that this small job was going to change her career."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Para pendiri yakin aplikasi mereka akan menjangkau setiap desa di Indonesia dalam sepuluh tahun.",
+  "prompt": "The founders believed that their app ___ (reach) every village in Indonesia within ten years.",
+  "hint": "keyakinan lampau tentang nanti",
+  "ans": "The founders believed that their app would reach every village in Indonesia within ten years.",
+  "why": "Keyakinan di masa lampau (believed) tentang masa depan: would + V1 (reach).",
+  "wrong": [
+   [
+    "The founders believed that their app will reach every village in Indonesia within ten years.",
+    "Kata kerja utamanya lampau (believed), jadi would, bukan will."
+   ],
+   [
+    "The founders believed that their app would reached every village in Indonesia within ten years.",
+    "Setelah would selalu V1: reach."
+   ],
+   [
+    "The founders believed that their app would reaching every village in Indonesia within ten years.",
+    "Setelah would selalu V1, bukan bentuk -ing: reach."
+   ]
+  ],
+  "alt": [
+   "The founders believed that their app was going to reach every village in Indonesia within ten years."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Tim sama sekali tidak menyadari bahwa kesepakatan itu akan gagal hanya seminggu kemudian.",
+  "prompt": "Little did the team realise that the deal ___ (collapse) only a week later.",
+  "hint": "akan gagal, dari sudut lampau",
+  "ans": "Little did the team realise that the deal would collapse only a week later.",
+  "why": "'Little did the team realise' adalah sudut pandang lampau tentang kejadian sesudahnya: would + V1 (collapse).",
+  "wrong": [
+   [
+    "Little did the team realise that the deal will collapse only a week later.",
+    "Sudut pandangnya lampau (did ... realise), jadi would, bukan will."
+   ],
+   [
+    "Little did the team realise that the deal would collapsed only a week later.",
+    "Setelah would selalu V1: collapse."
+   ],
+   [
+    "Little did the team realise that the deal would be collapse only a week later.",
+    "Tidak perlu be; bentuknya would collapse."
+   ]
+  ],
+  "alt": [
+   "Little did the team realise that the deal was going to collapse only a week later."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Fajar berjanji kepada manajernya bahwa dia akan menyelesaikan laporan itu paling lambat Jumat.",
+  "prompt": "Fajar promised his manager that he ___ (finish) the report by Friday.",
+  "hint": "janji lampau tentang nanti",
+  "ans": "Fajar promised his manager that he would finish the report by Friday.",
+  "why": "Janji diucapkan di masa lampau (promised), jadi masa depannya would + V1 (finish).",
+  "wrong": [
+   [
+    "Fajar promised his manager that he would finished the report by Friday.",
+    "Setelah would selalu V1: finish."
+   ],
+   [
+    "Fajar promised his manager that he would finishing the report by Friday.",
+    "Setelah would selalu V1, bukan bentuk -ing: finish."
+   ],
+   [
+    "Fajar promised his manager that he will finished the report by Friday.",
+    "Setelah will tidak boleh V3, dan kata kerja utamanya lampau: would finish."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Pada malam hujan di Bogor itu, Dewi bertemu pria yang kelak menjadi mitra bisnisnya.",
+  "prompt": "On that rainy evening in Bogor, Dewi met the man who ___ (later / become) her business partner.",
+  "hint": "kelak terjadi sesudahnya",
+  "ans": "On that rainy evening in Bogor, Dewi met the man who would later become her business partner.",
+  "why": "Kejadian sesudahnya dilihat dari malam itu (lampau): would later + V1 (become).",
+  "wrong": [
+   [
+    "On that rainy evening in Bogor, Dewi met the man who will later become her business partner.",
+    "Ceritanya lampau (met), jadi would, bukan will."
+   ],
+   [
+    "On that rainy evening in Bogor, Dewi met the man who would later became her business partner.",
+    "Setelah would selalu V1: become."
+   ],
+   [
+    "On that rainy evening in Bogor, Dewi met the man who would later becoming her business partner.",
+    "Setelah would selalu V1, bukan bentuk -ing: become."
+   ]
+  ],
+  "alt": [
+   "On that rainy evening in Bogor, Dewi met the man who later became her business partner."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Prakiraan cuaca menyebutkan badai akan menghantam pantai Jawa keesokan paginya.",
+  "prompt": "The forecast said the storm ___ (hit) the coast of Java the next morning.",
+  "hint": "prakiraan lampau tentang nanti",
+  "ans": "The forecast said the storm would hit the coast of Java the next morning.",
+  "why": "'Said' dan 'the next morning' menunjukkan masa depan dari sudut lampau: would + V1 (hit).",
+  "wrong": [
+   [
+    "The forecast said the storm will hit the coast of Java the next morning.",
+    "Kata kerja utamanya lampau (said) dan ada 'the next morning', jadi would hit."
+   ],
+   [
+    "The forecast said the storm would hits the coast of Java the next morning.",
+    "Setelah would selalu V1 tanpa -s: hit."
+   ],
+   [
+    "The forecast said the storm would hitting the coast of Java the next morning.",
+    "Setelah would selalu V1, bukan bentuk -ing: hit."
+   ]
+  ],
+  "alt": [
+   "The forecast said the storm was going to hit the coast of Java the next morning."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Pak Hendra baru saja akan meninggalkan kantor ketika teleponnya berdering.",
+  "prompt": "Pak Hendra ___ (be about to / leave) the office when the phone rang.",
+  "hint": "hampir pergi, lalu terganggu",
+  "ans": "Pak Hendra was about to leave the office when the phone rang.",
+  "why": "Dia hampir pergi tepat sebelum telepon berdering (lampau): was about to + V1 (leave).",
+  "wrong": [
+   [
+    "Pak Hendra was about leave the office when the phone rang.",
+    "Kurang to: was about to leave."
+   ],
+   [
+    "Pak Hendra was about to left the office when the phone rang.",
+    "Setelah to selalu V1: leave."
+   ],
+   [
+    "Pak Hendra is about to leave the office when the phone rang.",
+    "Ceritanya lampau (rang), jadi was, bukan is."
+   ]
+  ],
+  "alt": [
+   "Pak Hendra was just about to leave the office when the phone rang."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Kami baru saja akan naik feri ketika kapten membatalkan penyeberangan.",
+  "prompt": "We ___ (be about to / board) the ferry when the captain cancelled the crossing.",
+  "hint": "hampir naik, lalu batal",
+  "ans": "We were about to board the ferry when the captain cancelled the crossing.",
+  "why": "Subjeknya we dan kejadiannya lampau: were about to + V1 (board).",
+  "wrong": [
+   [
+    "We was about to board the ferry when the captain cancelled the crossing.",
+    "Subjeknya we, jadi were, bukan was."
+   ],
+   [
+    "We were about boarding the ferry when the captain cancelled the crossing.",
+    "Bentuknya about to + V1: were about to board."
+   ],
+   [
+    "We were about to boarded the ferry when the captain cancelled the crossing.",
+    "Setelah to selalu V1: board."
+   ]
+  ],
+  "alt": [
+   "We were just about to board the ferry when the captain cancelled the crossing."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Tepat saat panitia akan mengumumkan pemenang, layarnya mati.",
+  "prompt": "Just as the committee ___ (be about to / announce) the winner, the screen went black.",
+  "hint": "hampir mengumumkan",
+  "ans": "Just as the committee was about to announce the winner, the screen went black.",
+  "why": "Panitia hampir mengumumkan tepat sebelum layar mati (lampau): was about to + V1 (announce).",
+  "wrong": [
+   [
+    "Just as the committee was about announce the winner, the screen went black.",
+    "Kurang to: was about to announce."
+   ],
+   [
+    "Just as the committee is about to announce the winner, the screen went black.",
+    "Ceritanya lampau (went black), jadi was, bukan is."
+   ],
+   [
+    "Just as the committee was about to announced the winner, the screen went black.",
+    "Setelah to selalu V1: announce."
+   ]
+  ],
+  "alt": [
+   "Just as the committee was just about to announce the winner, the screen went black."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Lina baru saja akan menandatangani kontrak sewa ketika dia melihat biaya tersembunyi.",
+  "prompt": "Lina ___ (be about to / sign) the lease when she noticed the hidden fee.",
+  "hint": "hampir tanda tangan",
+  "ans": "Lina was about to sign the lease when she noticed the hidden fee.",
+  "why": "Lina hampir menandatangani tepat sebelum melihat biaya itu (lampau): was about to + V1 (sign).",
+  "wrong": [
+   [
+    "Lina was about to signed the lease when she noticed the hidden fee.",
+    "Setelah to selalu V1: sign."
+   ],
+   [
+    "Lina was about sign the lease when she noticed the hidden fee.",
+    "Kurang to: was about to sign."
+   ],
+   [
+    "Lina had about to sign the lease when she noticed the hidden fee.",
+    "Bentuknya memakai be, bukan have: was about to sign."
+   ]
+  ],
+  "alt": [
+   "Lina was just about to sign the lease when she noticed the hidden fee."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Para tamu hampir menyerah menunggu pembicara ketika dia akhirnya muncul.",
+  "prompt": "The guests ___ (be about to / give up) on the speaker when he finally appeared.",
+  "hint": "hampir menyerah",
+  "ans": "The guests were about to give up on the speaker when he finally appeared.",
+  "why": "Subjeknya jamak (the guests) dan kejadiannya lampau: were about to + V1 (give up).",
+  "wrong": [
+   [
+    "The guests were about to gave up on the speaker when he finally appeared.",
+    "Setelah to selalu V1: give up."
+   ],
+   [
+    "The guests were about giving up on the speaker when he finally appeared.",
+    "Bentuknya about to + V1: were about to give up."
+   ],
+   [
+    "The guests was about to give up on the speaker when he finally appeared.",
+    "Subjeknya jamak (the guests), jadi were, bukan was."
+   ]
+  ],
+  "alt": [
+   "The guests were just about to give up on the speaker when he finally appeared."
+  ],
+  "orders": []
+ },
+ {
+  "set": "tense7",
+  "promptId": "Saya baru saja mau meneleponmu; kamu pasti bisa membaca pikiranku!",
+  "prompt": "I ___ (be about to / call) you; you must have read my mind!",
+  "hint": "baru saja mau",
+  "ans": "I was about to call you; you must have read my mind!",
+  "why": "Saya hampir menelepon tepat sebelum kamu menghubungi: was about to + V1 (call).",
+  "wrong": [
+   [
+    "I was about call you; you must have read my mind!",
+    "Kurang to: was about to call."
+   ],
+   [
+    "I was about to called you; you must have read my mind!",
+    "Setelah to selalu V1: call."
+   ],
+   [
+    "I were about to call you; you must have read my mind!",
+    "Subjeknya I, jadi was, bukan were."
+   ]
+  ],
+  "alt": [
+   "I was just about to call you; you must have read my mind!"
+  ],
+  "orders": []
  }
 ]

@@ -135,7 +135,7 @@ export const PASIF_DETAIL: Detail = {
     ["Aku lahir di Medan.", "I was born in Medan.", "lahir → was born"],
   ],
   advanced: {
-    title: "pasif di tense lain",
+    title: "pasif di tense lain, pelaporan, dan have something done",
     steps: [
       {
         t: "Akan di- → will be + V3. Harus di- → must be + V3",
@@ -162,6 +162,34 @@ export const PASIF_DETAIL: Detail = {
         ex: [
           ["The road is being repaired.", "Jalannya sedang diperbaiki."],
           ["Your order is being prepared.", "Pesananmu sedang disiapkan."],
+        ],
+      },
+      {
+        t: "Dilaporkan / diyakini → It is said that … / He is said to …",
+        b: "Bahasa berita dan laporan sering menyembunyikan sumbernya. Pola pertama: It is said / believed / reported + that + kalimat. Pola kedua: subjek + is said / believed + to V1, atau to have + V3 kalau kejadiannya lebih dulu.",
+        ex: [
+          [
+            "It is believed that the fire started in the kitchen.",
+            "Diyakini bahwa kebakaran itu bermula di dapur.",
+          ],
+          [
+            "The minister is said to have resigned.",
+            "Sang menteri dikabarkan sudah mengundurkan diri.",
+          ],
+        ],
+      },
+      {
+        t: "Menyuruh orang lain → have / get + objek + V3",
+        b: "Kalau pekerjaannya dilakukan orang lain untukmu (diservis, dipotong, diperbaiki), pakai have atau get + benda + V3. Have lebih netral, get lebih santai.",
+        ex: [
+          [
+            "We had the roof repaired last month.",
+            "Kami memperbaiki atap bulan lalu (oleh tukang).",
+          ],
+          [
+            "I need to get my laptop fixed.",
+            "Aku perlu memperbaiki laptopku (ke tukang servis).",
+          ],
         ],
       },
     ],

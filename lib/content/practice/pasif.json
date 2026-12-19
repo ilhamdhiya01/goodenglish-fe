@@ -2965,5 +2965,1455 @@
    ]
   ],
   "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Laporan audit itu akan sudah diselesaikan sebelum direksi rapat hari Jumat.",
+  "prompt": "The audit report ___ (will / complete) by the time the board meets on Friday.",
+  "hint": "akan sudah di- (by Friday)",
+  "ans": "The audit report will have been completed by the time the board meets on Friday.",
+  "why": "By the time + masa depan dan laporan diselesaikan orang → future perfect pasif: will have been + V3.",
+  "wrong": [
+   [
+    "The audit report will have completed by the time the board meets on Friday.",
+    "Will have completed (aktif) berarti laporan itu yang menyelesaikan sesuatu. Pasif: will have been completed."
+   ],
+   [
+    "The audit report will has been completed by the time the board meets on Friday.",
+    "Setelah will selalu bentuk dasar have, bukan has."
+   ],
+   [
+    "The audit report will have being completed by the time the board meets on Friday.",
+    "Setelah have dipakai been, bukan being: will have been completed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Rina seharusnya sudah diberi tahu soal perubahan jadwal itu; tidak ada yang mengabarinya.",
+  "prompt": "Rina ___ (should / tell) about the schedule change; nobody mentioned it to her.",
+  "hint": "seharusnya sudah di- (lampau)",
+  "ans": "Rina should have been told about the schedule change; nobody mentioned it to her.",
+  "why": "Penyesalan tentang masa lalu dan Rina yang diberi tahu → should have been + V3: should have been told.",
+  "wrong": [
+   [
+    "Rina should have told about the schedule change; nobody mentioned it to her.",
+    "Should have told (aktif) berarti Rina yang seharusnya memberi tahu. Ia yang diberi tahu → should have been told."
+   ],
+   [
+    "Rina should have been tell about the schedule change; nobody mentioned it to her.",
+    "Setelah been pada kalimat pasif harus V3 (told), bukan bentuk dasar tell."
+   ],
+   [
+    "Rina should have be told about the schedule change; nobody mentioned it to her.",
+    "Setelah have dipakai been, bukan be: should have been told."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Pak Hendra keberatan diperlakukan seperti pegawai baru setelah dua puluh tahun bekerja di firma itu.",
+  "prompt": "Pak Hendra objects to ___ (treat) like a new recruit after twenty years at the firm.",
+  "hint": "setelah preposisi: being + V3",
+  "ans": "Pak Hendra objects to being treated like a new recruit after twenty years at the firm.",
+  "why": "To di sini preposisi (object to), jadi diikuti -ing; Pak Hendra yang diperlakukan → being treated.",
+  "wrong": [
+   [
+    "Pak Hendra objects to be treated like a new recruit after twenty years at the firm.",
+    "To pada object to adalah preposisi, bukan bagian infinitif, jadi bukan be treated melainkan being treated."
+   ],
+   [
+    "Pak Hendra objects to treating like a new recruit after twenty years at the firm.",
+    "Treating (aktif) berarti Pak Hendra yang memperlakukan orang lain. Ia yang diperlakukan → being treated."
+   ],
+   [
+    "Pak Hendra objects to been treated like a new recruit after twenty years at the firm.",
+    "Been tidak bisa berdiri setelah preposisi; yang benar being treated."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Kontrak itu sedang ditinjau tim hukum ketika beritanya bocor.",
+  "prompt": "The contract ___ (review) by the legal team when the news leaked.",
+  "hint": "sedang di- di masa lampau",
+  "ans": "The contract was being reviewed by the legal team when the news leaked.",
+  "why": "Proses yang sedang berlangsung saat kejadian lampau lain dan kontrak ditinjau orang → was being + V3.",
+  "wrong": [
+   [
+    "The contract was reviewing by the legal team when the news leaked.",
+    "Was reviewing (aktif) berarti kontrak itu yang sedang meninjau. Pasif: was being reviewed."
+   ],
+   [
+    "The contract was been reviewed by the legal team when the news leaked.",
+    "Setelah was untuk makna sedang, dipakai being, bukan been: was being reviewed."
+   ],
+   [
+    "The contract were being reviewed by the legal team when the news leaked.",
+    "The contract tunggal, jadi was, bukan were."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Kami memperbaiki atap kantor (lewat tukang) bulan lalu setelah hujan deras.",
+  "prompt": "We ___ (have / the office roof / repair) last month after the heavy rains.",
+  "hint": "have + objek + V3",
+  "ans": "We had the office roof repaired last month after the heavy rains.",
+  "why": "Pekerjaannya dilakukan orang lain untuk kami → kausatif have + objek + V3; last month → had the office roof repaired.",
+  "wrong": [
+   [
+    "We had repaired the office roof last month after the heavy rains.",
+    "Had repaired the office roof adalah past perfect aktif: kami sendiri yang memperbaiki. Kausatif: had the office roof repaired."
+   ],
+   [
+    "We had the office roof repair last month after the heavy rains.",
+    "Pada kausatif, setelah objek dipakai V3 (repaired), bukan bentuk dasar."
+   ],
+   [
+    "We had the office roof to repair last month after the heavy rains.",
+    "Had + objek + to repair berarti ada atap yang harus kami perbaiki sendiri. Kausatif: had the office roof repaired."
+   ]
+  ],
+  "alt": [
+   "We got the office roof repaired last month after the heavy rains."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Dewi perlu memperpanjang paspornya sebelum konferensi di Jenewa.",
+  "prompt": "Dewi needs to ___ (get / her passport / renew) before the conference in Geneva.",
+  "hint": "get + objek + V3",
+  "ans": "Dewi needs to get her passport renewed before the conference in Geneva.",
+  "why": "Paspor diperpanjang oleh kantor imigrasi, bukan Dewi sendiri → get + objek + V3: get her passport renewed.",
+  "wrong": [
+   [
+    "Dewi needs to get renewed her passport before the conference in Geneva.",
+    "Pada kausatif objek datang lebih dulu, lalu V3: get her passport renewed."
+   ],
+   [
+    "Dewi needs to get her passport renew before the conference in Geneva.",
+    "Setelah objek pada kausatif dipakai V3 (renewed), bukan bentuk dasar."
+   ],
+   [
+    "Dewi needs to get her passport renewing before the conference in Geneva.",
+    "Get + objek + -ing berarti membuat paspor itu mulai memperpanjang sesuatu. Kausatif: get her passport renewed."
+   ]
+  ],
+  "alt": [
+   "Dewi needs to have her passport renewed before the conference in Geneva."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Proposal itu mungkin sudah ditolak tanpa ada yang memberi tahu kami.",
+  "prompt": "The proposal ___ (may / reject) without anyone telling us.",
+  "hint": "mungkin sudah di-",
+  "ans": "The proposal may have been rejected without anyone telling us.",
+  "why": "Dugaan tentang masa lalu dan proposal ditolak orang → may have been + V3.",
+  "wrong": [
+   [
+    "The proposal may have rejected without anyone telling us.",
+    "May have rejected (aktif) berarti proposal itu yang menolak. Pasif: may have been rejected."
+   ],
+   [
+    "The proposal may have be rejected without anyone telling us.",
+    "Setelah have dipakai been, bukan be: may have been rejected."
+   ],
+   [
+    "The proposal may been rejected without anyone telling us.",
+    "Have hilang. Dugaan lampau pasif: may have been rejected."
+   ]
+  ],
+  "alt": [
+   "The proposal might have been rejected without anyone telling us.",
+   "The proposal could have been rejected without anyone telling us."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Terminal baru itu akan sudah diresmikan Presiden pada bulan Maret.",
+  "prompt": "The new terminal ___ (will / inaugurate) by the President by March.",
+  "hint": "akan sudah di- (by March)",
+  "ans": "The new terminal will have been inaugurated by the President by March.",
+  "why": "By March = batas waktu di masa depan; terminal diresmikan Presiden → will have been inaugurated.",
+  "wrong": [
+   [
+    "The new terminal will have inaugurated by the President by March.",
+    "Will have inaugurated (aktif) berarti terminal itu yang meresmikan. Pasif: will have been inaugurated."
+   ],
+   [
+    "The new terminal will be inaugurating by the President by March.",
+    "Will be inaugurating aktif dan bermakna sedang meresmikan. Terminal diresmikan → will have been inaugurated."
+   ],
+   [
+    "The new terminal will have been inaugurate by the President by March.",
+    "Setelah been pada kalimat pasif harus V3 (inaugurated)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Jalan tol itu terus dibangun sejak 2023 dan sampai sekarang belum selesai.",
+  "prompt": "The toll road ___ (build) since 2023 and is still unfinished.",
+  "hint": "terus di- sejak … (proses)",
+  "ans": "The toll road has been being built since 2023 and is still unfinished.",
+  "why": "Proses yang berlangsung sejak 2023 sampai sekarang dan jalan dibangun orang → present perfect continuous pasif: has been being built.",
+  "wrong": [
+   [
+    "The toll road has been building since 2023 and is still unfinished.",
+    "Has been building (aktif) berarti jalan itu yang membangun. Pasif: has been being built."
+   ],
+   [
+    "The toll road is being built since 2023 and is still unfinished.",
+    "Since 2023 menuntut bentuk perfect; is being built tidak bisa dipakai dengan since."
+   ],
+   [
+    "The toll road has being built since 2023 and is still unfinished.",
+    "Setelah has dipakai been dulu: has been being built."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Saya benci disela saat sedang presentasi.",
+  "prompt": "I hate ___ (interrupt) when I'm giving a presentation.",
+  "hint": "dikenai: being + V3",
+  "ans": "I hate being interrupted when I'm giving a presentation.",
+  "why": "Saya yang disela orang → gerund pasif setelah hate: being interrupted.",
+  "wrong": [
+   [
+    "I hate interrupting when I'm giving a presentation.",
+    "Interrupting (aktif) berarti saya yang menyela orang. Saya yang disela → being interrupted."
+   ],
+   [
+    "I hate to interrupted when I'm giving a presentation.",
+    "Setelah to harus bentuk dasar; pasifnya to be interrupted, bukan to interrupted."
+   ],
+   [
+    "I hate been interrupted when I'm giving a presentation.",
+    "Been tidak bisa langsung setelah hate; yang benar being interrupted."
+   ]
+  ],
+  "alt": [
+   "I hate to be interrupted when I'm giving a presentation."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Para tamu masuk ke gedung kementerian tanpa digeledah di gerbang.",
+  "prompt": "The visitors entered the ministry building without ___ (search) at the gate.",
+  "hint": "setelah without: being + V3",
+  "ans": "The visitors entered the ministry building without being searched at the gate.",
+  "why": "Without preposisi, jadi diikuti -ing; tamu yang digeledah petugas → being searched.",
+  "wrong": [
+   [
+    "The visitors entered the ministry building without searching at the gate.",
+    "Searching (aktif) berarti para tamu yang menggeledah. Mereka digeledah → being searched."
+   ],
+   [
+    "The visitors entered the ministry building without be searched at the gate.",
+    "Setelah preposisi without tidak dipakai bentuk dasar be; yang benar being searched."
+   ],
+   [
+    "The visitors entered the ministry building without searched at the gate.",
+    "Setelah without perlu bentuk -ing; pasifnya being searched."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Surat-surat itu pasti sudah dikirim ke alamat yang salah.",
+  "prompt": "The letters ___ (must / send) to the wrong address.",
+  "hint": "pasti sudah di-",
+  "ans": "The letters must have been sent to the wrong address.",
+  "why": "Kesimpulan kuat tentang masa lalu dan surat dikirim orang → must have been + V3: must have been sent.",
+  "wrong": [
+   [
+    "The letters must have sent to the wrong address.",
+    "Must have sent (aktif) berarti surat-surat itu yang mengirim. Pasif: must have been sent."
+   ],
+   [
+    "The letters must have been send to the wrong address.",
+    "Setelah been pada kalimat pasif harus V3 (sent), bukan bentuk dasar send."
+   ],
+   [
+    "The letters must had been sent to the wrong address.",
+    "Setelah must selalu bentuk dasar have, bukan had."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Data pelanggan seharusnya tidak dibagikan ke pihak ketiga tahun lalu, tetapi ternyata dibagikan.",
+  "prompt": "Customer data ___ (should / not / share) with third parties last year, but it was.",
+  "hint": "seharusnya tidak di- (lampau)",
+  "ans": "Customer data should not have been shared with third parties last year, but it was.",
+  "why": "Kritik atas kejadian lampau dan data dibagikan orang → should not have been + V3.",
+  "wrong": [
+   [
+    "Customer data should not have shared with third parties last year, but it was.",
+    "Should not have shared (aktif) berarti data itu yang membagikan. Pasif: should not have been shared."
+   ],
+   [
+    "Customer data should not be shared with third parties last year, but it was.",
+    "Should not be shared untuk aturan sekarang, padahal kejadiannya tahun lalu → should not have been shared."
+   ],
+   [
+    "Customer data should not have been share with third parties last year, but it was.",
+    "Setelah been pada kalimat pasif harus V3 (shared)."
+   ]
+  ],
+  "alt": [
+   "Customer data shouldn't have been shared with third parties last year, but it was."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Andi memangkas rambutnya (di tukang cukur) sebelum wawancara kerja kemarin.",
+  "prompt": "Andi ___ (have / his hair / cut) before the job interview yesterday.",
+  "hint": "have + objek + V3",
+  "ans": "Andi had his hair cut before the job interview yesterday.",
+  "why": "Rambutnya dipotong tukang cukur, bukan Andi sendiri → kausatif had + objek + V3 (cut).",
+  "wrong": [
+   [
+    "Andi had cut his hair before the job interview yesterday.",
+    "Had cut his hair adalah past perfect aktif: Andi sendiri yang memotong. Kausatif: had his hair cut."
+   ],
+   [
+    "Andi had his hair cutted before the job interview yesterday.",
+    "Cut tidak beraturan; V3-nya cut, bukan cutted."
+   ],
+   [
+    "Andi has his hair cut before the job interview yesterday.",
+    "Kejadiannya kemarin, jadi had, bukan has."
+   ]
+  ],
+  "alt": [
+   "Andi got his hair cut before the job interview yesterday."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Para pegawai ingin dilibatkan dalam keputusan yang memengaruhi mereka.",
+  "prompt": "Employees want ___ (involve) in decisions that affect them.",
+  "hint": "ingin di-: to be + V3",
+  "ans": "Employees want to be involved in decisions that affect them.",
+  "why": "Pegawai yang dilibatkan pimpinan → infinitif pasif setelah want: to be involved.",
+  "wrong": [
+   [
+    "Employees want to involve in decisions that affect them.",
+    "To involve (aktif) berarti pegawai yang melibatkan. Mereka dilibatkan → to be involved."
+   ],
+   [
+    "Employees want being involved in decisions that affect them.",
+    "Want diikuti to-infinitive, bukan -ing: to be involved."
+   ],
+   [
+    "Employees want to be involve in decisions that affect them.",
+    "Setelah be pada kalimat pasif harus V3 (involved)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Semua dokumen harus sudah ditandatangani paling lambat jam lima, atau tendernya batal.",
+  "prompt": "All documents ___ (must / sign) by five o'clock, or the tender is void.",
+  "hint": "harus sudah di- (batas waktu)",
+  "ans": "All documents must have been signed by five o'clock, or the tender is void.",
+  "why": "By five o'clock = batas waktu; dokumen ditandatangani orang → must have been + V3 (atau must be signed).",
+  "wrong": [
+   [
+    "All documents must have signed by five o'clock, or the tender is void.",
+    "Must have signed (aktif) berarti dokumen itu yang menandatangani. Pasif: must have been signed."
+   ],
+   [
+    "All documents must have been sign by five o'clock, or the tender is void.",
+    "Setelah been pada kalimat pasif harus V3 (signed)."
+   ],
+   [
+    "All documents must being signed by five o'clock, or the tender is void.",
+    "Setelah must dipakai bentuk dasar be, bukan being."
+   ]
+  ],
+  "alt": [
+   "All documents must be signed by five o'clock, or the tender is void."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Saat auditor tiba, file-file itu sudah dihapus.",
+  "prompt": "By the time the auditors arrived, the files ___ (delete).",
+  "hint": "sudah di- sebelum kejadian lampau",
+  "ans": "By the time the auditors arrived, the files had been deleted.",
+  "why": "Penghapusan terjadi sebelum auditor tiba (lampau) dan file dihapus orang → past perfect pasif: had been deleted.",
+  "wrong": [
+   [
+    "By the time the auditors arrived, the files had deleted.",
+    "Had deleted (aktif) berarti file-file itu yang menghapus. Pasif: had been deleted."
+   ],
+   [
+    "By the time the auditors arrived, the files have been deleted.",
+    "Kejadian acuannya lampau (arrived), jadi had been, bukan have been."
+   ],
+   [
+    "By the time the auditors arrived, the files had been delete.",
+    "Setelah been pada kalimat pasif harus V3 (deleted)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Masalah ini seharusnya sudah dilaporkan jauh lebih awal.",
+  "prompt": "This problem ___ (ought to / report) much earlier.",
+  "hint": "seharusnya sudah di-",
+  "ans": "This problem ought to have been reported much earlier.",
+  "why": "Kritik atas masa lalu dan masalah dilaporkan orang → ought to have been + V3.",
+  "wrong": [
+   [
+    "This problem ought to have reported much earlier.",
+    "Ought to have reported (aktif) berarti masalah itu yang melapor. Pasif: ought to have been reported."
+   ],
+   [
+    "This problem ought have been reported much earlier.",
+    "Ought selalu diikuti to: ought to have been reported."
+   ],
+   [
+    "This problem ought to have been report much earlier.",
+    "Setelah been pada kalimat pasif harus V3 (reported)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Setelah dipromosikan menjadi manajer regional, Sari pindah ke kantor Jakarta.",
+  "prompt": "After ___ (promote) to regional manager, Sari moved to the Jakarta office.",
+  "hint": "setelah after: being + V3",
+  "ans": "After being promoted to regional manager, Sari moved to the Jakarta office.",
+  "why": "After preposisi, jadi diikuti -ing; Sari yang dipromosikan → being promoted (atau having been promoted).",
+  "wrong": [
+   [
+    "After promoting to regional manager, Sari moved to the Jakarta office.",
+    "Promoting (aktif) berarti Sari yang mempromosikan orang. Ia dipromosikan → being promoted."
+   ],
+   [
+    "After been promoted to regional manager, Sari moved to the Jakarta office.",
+    "Been tidak bisa berdiri sendiri setelah after; yang benar being promoted."
+   ],
+   [
+    "After be promoted to regional manager, Sari moved to the Jakarta office.",
+    "Setelah preposisi after dipakai bentuk -ing: being promoted."
+   ]
+  ],
+  "alt": [
+   "After having been promoted to regional manager, Sari moved to the Jakarta office."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Kami akan mencetak brosurnya di percetakan di Bandung.",
+  "prompt": "We'll ___ (get / the brochures / print) at a shop in Bandung.",
+  "hint": "get + objek + V3",
+  "ans": "We'll get the brochures printed at a shop in Bandung.",
+  "why": "Brosur dicetak oleh percetakan → kausatif get + objek + V3: get the brochures printed.",
+  "wrong": [
+   [
+    "We'll get printed the brochures at a shop in Bandung.",
+    "Pada kausatif objek datang dulu, baru V3: get the brochures printed."
+   ],
+   [
+    "We'll get the brochures print at a shop in Bandung.",
+    "Setelah objek pada kausatif dipakai V3 (printed)."
+   ],
+   [
+    "We'll get the brochures to print at a shop in Bandung.",
+    "Get + objek + to print berarti menyuruh brosur itu mencetak. Kausatif: get the brochures printed."
+   ]
+  ],
+  "alt": [
+   "We'll have the brochures printed at a shop in Bandung."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Rumah Pak Budi dibobol pencuri saat ia sedang dinas ke luar kota.",
+  "prompt": "Pak Budi ___ (have / his house / burgle) while he was away on business.",
+  "hint": "have + objek + V3 (musibah)",
+  "ans": "Pak Budi had his house burgled while he was away on business.",
+  "why": "Have + objek + V3 juga dipakai untuk musibah yang dilakukan orang lain: had his house burgled.",
+  "wrong": [
+   [
+    "Pak Budi burgled his house while he was away on business.",
+    "Burgled his house berarti Pak Budi sendiri yang membobol rumahnya. Yang benar: had his house burgled."
+   ],
+   [
+    "Pak Budi had burgled his house while he was away on business.",
+    "Had burgled his house adalah past perfect aktif: ia yang membobol. Yang benar: had his house burgled."
+   ],
+   [
+    "Pak Budi had his house burgle while he was away on business.",
+    "Setelah objek pada struktur ini dipakai V3 (burgled)."
+   ]
+  ],
+  "alt": [
+   "Pak Budi had his house burglarized while he was away on business.",
+   "Pak Budi had his house broken into while he was away on business."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Kasus ini sedang diselidiki oleh KPK.",
+  "prompt": "The case ___ (currently / investigate) by the Corruption Eradication Commission.",
+  "hint": "sedang di- (sekarang)",
+  "ans": "The case is currently being investigated by the Corruption Eradication Commission.",
+  "why": "Sedang berlangsung sekarang dan kasus diselidiki KPK → is being + V3, dengan currently di antaranya.",
+  "wrong": [
+   [
+    "The case is currently investigating by the Corruption Eradication Commission.",
+    "Is investigating (aktif) berarti kasus itu yang menyelidiki. Pasif: is currently being investigated."
+   ],
+   [
+    "The case is currently been investigated by the Corruption Eradication Commission.",
+    "Untuk makna sedang dipakai being, bukan been."
+   ],
+   [
+    "The case currently investigates by the Corruption Eradication Commission.",
+    "Currently investigates aktif: kasus yang menyelidiki. Pasif: is currently being investigated."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Ia membantah telah disuap oleh kontraktor itu.",
+  "prompt": "He denied ___ (bribe) by the contractor.",
+  "hint": "setelah deny: having been + V3",
+  "ans": "He denied having been bribed by the contractor.",
+  "why": "Deny diikuti -ing; ia yang disuap, sebelum membantah → having been bribed (atau being bribed).",
+  "wrong": [
+   [
+    "He denied having bribed by the contractor.",
+    "Having bribed (aktif) berarti dia yang menyuap. Ia disuap → having been bribed."
+   ],
+   [
+    "He denied to have been bribed by the contractor.",
+    "Deny tidak diikuti to-infinitive; yang benar having been bribed."
+   ],
+   [
+    "He denied having been bribe by the contractor.",
+    "Setelah been pada kalimat pasif harus V3 (bribed)."
+   ]
+  ],
+  "alt": [
+   "He denied being bribed by the contractor."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Proyek itu tentu sudah disetujui seandainya anggarannya lebih kecil.",
+  "prompt": "The project ___ (would / approve) if the budget had been smaller.",
+  "hint": "andaikan lampau: would have been",
+  "ans": "The project would have been approved if the budget had been smaller.",
+  "why": "Kondisional tipe 3 dan proyek disetujui orang → would have been + V3.",
+  "wrong": [
+   [
+    "The project would have approved if the budget had been smaller.",
+    "Would have approved (aktif) berarti proyek itu yang menyetujui. Pasif: would have been approved."
+   ],
+   [
+    "The project would had been approved if the budget had been smaller.",
+    "Setelah would selalu bentuk dasar have, bukan had."
+   ],
+   [
+    "The project would have been approve if the budget had been smaller.",
+    "Setelah been pada kalimat pasif harus V3 (approved)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Printer kantor perlu diservis; hasil cetaknya bergaris.",
+  "prompt": "The office printer needs ___ (service); the prints are streaky.",
+  "hint": "perlu di-",
+  "ans": "The office printer needs to be serviced; the prints are streaky.",
+  "why": "Printer yang diservis teknisi → need + to be + V3 (atau need + -ing yang bermakna pasif).",
+  "wrong": [
+   [
+    "The office printer needs to service; the prints are streaky.",
+    "To service (aktif) berarti printer itu yang menyervis sesuatu. Pasif: to be serviced."
+   ],
+   [
+    "The office printer needs being serviced; the prints are streaky.",
+    "Need + being + V3 tidak lazim; pakai to be serviced atau servicing."
+   ],
+   [
+    "The office printer needs to be service; the prints are streaky.",
+    "Setelah be pada kalimat pasif harus V3 (serviced)."
+   ]
+  ],
+  "alt": [
+   "The office printer needs servicing; the prints are streaky."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Apakah email kita sedang dipantau oleh bagian TI?",
+  "prompt": "Are our emails ___ (monitor) by the IT department?",
+  "hint": "sedang di- (tanya)",
+  "ans": "Are our emails being monitored by the IT department?",
+  "why": "Email dipantau bagian TI dan prosesnya sedang berlangsung → are + being + V3.",
+  "wrong": [
+   [
+    "Are our emails monitoring by the IT department?",
+    "Are our emails monitoring berarti email itu yang memantau. Pasif: being monitored."
+   ],
+   [
+    "Are our emails been monitored by the IT department?",
+    "Setelah are dipakai being, bukan been: Are our emails being monitored."
+   ],
+   [
+    "Are our emails be monitored by the IT department?",
+    "Setelah are tidak bisa ada be lagi; yang benar being monitored."
+   ]
+  ],
+  "alt": [
+   "Are our emails monitored by the IT department?"
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Bu Lestari menerjemahkan laporan itu ke bahasa Inggris (lewat penerjemah) untuk para investor minggu lalu.",
+  "prompt": "Bu Lestari ___ (have / the report / translate) into English for the investors last week.",
+  "hint": "have + objek + V3",
+  "ans": "Bu Lestari had the report translated into English for the investors last week.",
+  "why": "Laporan diterjemahkan penerjemah, bukan Bu Lestari → kausatif had + objek + V3.",
+  "wrong": [
+   [
+    "Bu Lestari had translated the report into English for the investors last week.",
+    "Had translated the report adalah past perfect aktif: ia sendiri yang menerjemahkan. Kausatif: had the report translated."
+   ],
+   [
+    "Bu Lestari had the report translate into English for the investors last week.",
+    "Setelah objek pada kausatif dipakai V3 (translated)."
+   ],
+   [
+    "Bu Lestari had the report translating into English for the investors last week.",
+    "Have + objek + -ing berarti membuat laporan itu terus menerjemahkan. Kausatif: had the report translated."
+   ]
+  ],
+  "alt": [
+   "Bu Lestari got the report translated into English for the investors last week."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Menurut penyelidik, kecelakaan itu tidak mungkin dihindari.",
+  "prompt": "The accident ___ (could not / avoid), according to the investigators.",
+  "hint": "tidak mungkin di- (lampau)",
+  "ans": "The accident could not have been avoided, according to the investigators.",
+  "why": "Penilaian tentang masa lalu dan kecelakaan (tidak) dihindari orang → could not have been + V3.",
+  "wrong": [
+   [
+    "The accident could not have avoided, according to the investigators.",
+    "Could not have avoided (aktif) berarti kecelakaan itu yang menghindar. Pasif: could not have been avoided."
+   ],
+   [
+    "The accident could not has been avoided, according to the investigators.",
+    "Setelah could selalu bentuk dasar have, bukan has."
+   ],
+   [
+    "The accident could not have been avoid, according to the investigators.",
+    "Setelah been pada kalimat pasif harus V3 (avoided)."
+   ]
+  ],
+  "alt": [
+   "The accident couldn't have been avoided, according to the investigators."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Saya merasa terhormat telah diundang berbicara di forum ini.",
+  "prompt": "I am honoured ___ (invite) to speak at this forum.",
+  "hint": "merasa terhormat telah di-",
+  "ans": "I am honoured to have been invited to speak at this forum.",
+  "why": "Saya diundang panitia sebelum saat ini → infinitif perfek pasif setelah honoured: to have been invited (atau to be invited).",
+  "wrong": [
+   [
+    "I am honoured to have invited to speak at this forum.",
+    "To have invited (aktif) berarti saya yang mengundang. Saya diundang → to have been invited."
+   ],
+   [
+    "I am honoured being invited to speak at this forum.",
+    "Honoured diikuti to-infinitive: to have been invited."
+   ],
+   [
+    "I am honoured to been invited to speak at this forum.",
+    "Have hilang. Yang benar to have been invited."
+   ]
+  ],
+  "alt": [
+   "I am honoured to be invited to speak at this forum."
+  ]
+ },
+ {
+  "set": "pasif5",
+  "promptId": "Sang menteri bersikeras diajak berkonsultasi sebelum pengumuman apa pun dibuat.",
+  "prompt": "The minister insisted on ___ (consult) before any announcement was made.",
+  "hint": "setelah preposisi on: being + V3",
+  "ans": "The minister insisted on being consulted before any announcement was made.",
+  "why": "On preposisi, jadi diikuti -ing; menteri yang dimintai pendapat → being consulted.",
+  "wrong": [
+   [
+    "The minister insisted on consulting before any announcement was made.",
+    "Consulting (aktif) berarti menteri yang berkonsultasi ke pihak lain. Ia yang diajak berkonsultasi → being consulted."
+   ],
+   [
+    "The minister insisted on be consulted before any announcement was made.",
+    "Setelah preposisi on dipakai -ing: being consulted."
+   ],
+   [
+    "The minister insisted on been consulted before any announcement was made.",
+    "Been tidak bisa berdiri sendiri setelah on; yang benar being consulted."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diyakini bahwa api berasal dari dapur gudang.",
+  "prompt": "It ___ (believe) that the fire started in the warehouse kitchen.",
+  "hint": "diyakini bahwa …",
+  "ans": "It is believed that the fire started in the warehouse kitchen.",
+  "why": "Pola pelaporan impersonal: It + is + V3 + that: It is believed that …",
+  "wrong": [
+   [
+    "It believes that the fire started in the warehouse kitchen.",
+    "It believes berarti 'itu' yang meyakini. Pola pelaporan: It is believed that."
+   ],
+   [
+    "It is belief that the fire started in the warehouse kitchen.",
+    "Belief kata benda; setelah is pada pola ini dipakai V3: believed."
+   ],
+   [
+    "It is believing that the fire started in the warehouse kitchen.",
+    "Believe tidak dipakai dalam bentuk -ing di sini; pola pasif: is believed."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Pak Wijaya dikatakan sebagai orang terkaya di Surabaya.",
+  "prompt": "Pak Wijaya ___ (say / be) the richest man in Surabaya.",
+  "hint": "dikatakan + to + V1",
+  "ans": "Pak Wijaya is said to be the richest man in Surabaya.",
+  "why": "Subjek + is said + to-infinitive; keadaan sekarang → to be.",
+  "wrong": [
+   [
+    "Pak Wijaya is said being the richest man in Surabaya.",
+    "Setelah is said dipakai to-infinitive, bukan -ing: is said to be."
+   ],
+   [
+    "Pak Wijaya says to be the richest man in Surabaya.",
+    "Says to be aktif dan tidak berterima; pola pelaporan pasif: is said to be."
+   ],
+   [
+    "Pak Wijaya is saying to be the richest man in Surabaya.",
+    "Pola pelaporan memakai pasif is said, bukan is saying."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Perusahaan itu dilaporkan merugi lebih dari dua miliar rupiah tahun lalu.",
+  "prompt": "The company ___ (report / lose) over two billion rupiah last year.",
+  "hint": "dilaporkan + kejadian lampau",
+  "ans": "The company is reported to have lost over two billion rupiah last year.",
+  "why": "Laporannya sekarang, kerugiannya tahun lalu → is reported + to have + V3: to have lost.",
+  "wrong": [
+   [
+    "The company is reported to lose over two billion rupiah last year.",
+    "Kerugiannya terjadi tahun lalu, jadi perlu to have lost, bukan to lose."
+   ],
+   [
+    "The company is reported to have lose over two billion rupiah last year.",
+    "Setelah to have harus V3 (lost)."
+   ],
+   [
+    "The company reports to have lost over two billion rupiah last year.",
+    "Reports aktif berarti perusahaan yang melapor. Pola pelaporan pasif: is reported to have lost."
+   ]
+  ],
+  "alt": [
+   "The company was reported to have lost over two billion rupiah last year."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Korban penipuan itu diperkirakan lebih dari lima ratus orang.",
+  "prompt": "There ___ (think / be) more than five hundred victims of the scam.",
+  "hint": "there + dipikir + to be",
+  "ans": "There are thought to be more than five hundred victims of the scam.",
+  "why": "There + be + V3 + to be; victims jamak → are thought to be.",
+  "wrong": [
+   [
+    "There is thought to be more than five hundred victims of the scam.",
+    "Victims jamak, jadi are, bukan is."
+   ],
+   [
+    "There are thought being more than five hundred victims of the scam.",
+    "Setelah are thought dipakai to be, bukan being."
+   ],
+   [
+    "There are think to be more than five hundred victims of the scam.",
+    "Pola pasif memakai V3: thought, bukan think."
+   ]
+  ],
+  "alt": [
+   "There are believed to be more than five hundred victims of the scam."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Telah dilaporkan bahwa gubernur akan berkunjung ke Labuan Bajo minggu depan.",
+  "prompt": "It ___ (report) that the governor will visit Labuan Bajo next week.",
+  "hint": "telah dilaporkan bahwa …",
+  "ans": "It has been reported that the governor will visit Labuan Bajo next week.",
+  "why": "Pola pelaporan impersonal dengan present perfect: It has been reported that …",
+  "wrong": [
+   [
+    "It has reported that the governor will visit Labuan Bajo next week.",
+    "It has reported (aktif) berarti 'itu' yang melapor. Pola pasif: has been reported."
+   ],
+   [
+    "It has been report that the governor will visit Labuan Bajo next week.",
+    "Setelah been pada kalimat pasif harus V3 (reported)."
+   ],
+   [
+    "It is reporting that the governor will visit Labuan Bajo next week.",
+    "Is reporting aktif; pola pelaporan memakai pasif: has been reported."
+   ]
+  ],
+  "alt": [
+   "It is reported that the governor will visit Labuan Bajo next week."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Tersangka diyakini telah kabur ke Malaysia dua hari lalu.",
+  "prompt": "The suspect ___ (believe / flee) to Malaysia two days ago.",
+  "hint": "diyakini telah …",
+  "ans": "The suspect is believed to have fled to Malaysia two days ago.",
+  "why": "Keyakinannya sekarang, kaburnya dua hari lalu → is believed to have + V3 (fled).",
+  "wrong": [
+   [
+    "The suspect is believed to flee to Malaysia two days ago.",
+    "Kaburnya sudah terjadi (two days ago), jadi to have fled, bukan to flee."
+   ],
+   [
+    "The suspect is believed to have fleed to Malaysia two days ago.",
+    "Flee tidak beraturan; V3-nya fled."
+   ],
+   [
+    "The suspect believes to have fled to Malaysia two days ago.",
+    "Believes aktif berarti tersangka yang meyakini. Pola pasif: is believed to have fled."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Konon pernah ada kesepakatan rahasia antara kedua partai sebelum pemilu.",
+  "prompt": "There ___ (say / be) a secret agreement between the two parties before the election.",
+  "hint": "there + konon + dulu",
+  "ans": "There is said to have been a secret agreement between the two parties before the election.",
+  "why": "Kabarnya sekarang, kesepakatannya sebelum pemilu → There is said to have been.",
+  "wrong": [
+   [
+    "There is said to be a secret agreement between the two parties before the election.",
+    "Kesepakatannya terjadi sebelum pemilu (lampau), jadi to have been, bukan to be."
+   ],
+   [
+    "There is said to had been a secret agreement between the two parties before the election.",
+    "Setelah to selalu bentuk dasar have, bukan had."
+   ],
+   [
+    "There says to have been a secret agreement between the two parties before the election.",
+    "Pola pelaporan memakai pasif is said, bukan says."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diperkirakan inflasi akan turun di bawah tiga persen tahun depan.",
+  "prompt": "It ___ (expect) that inflation will fall below three percent next year.",
+  "hint": "diperkirakan bahwa …",
+  "ans": "It is expected that inflation will fall below three percent next year.",
+  "why": "Pola pelaporan impersonal: It is expected that …",
+  "wrong": [
+   [
+    "It expects that inflation will fall below three percent next year.",
+    "It expects berarti 'itu' yang memperkirakan. Pola pasif: It is expected that."
+   ],
+   [
+    "It is expecting that inflation will fall below three percent next year.",
+    "Is expecting aktif; pola pelaporan memakai pasif: is expected."
+   ],
+   [
+    "It is expect that inflation will fall below three percent next year.",
+    "Setelah is pada kalimat pasif harus V3 (expected)."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Bandara baru di Kulon Progo diperkirakan melayani dua puluh juta penumpang per tahun.",
+  "prompt": "The new airport in Kulon Progo ___ (expect / handle) twenty million passengers a year.",
+  "hint": "diperkirakan + to + V1",
+  "ans": "The new airport in Kulon Progo is expected to handle twenty million passengers a year.",
+  "why": "Subjek + is expected + to-infinitive; perkiraan untuk sekarang/ke depan → to handle.",
+  "wrong": [
+   [
+    "The new airport in Kulon Progo is expected handling twenty million passengers a year.",
+    "Setelah is expected dipakai to-infinitive: to handle."
+   ],
+   [
+    "The new airport in Kulon Progo expects to handle twenty million passengers a year.",
+    "Expects (aktif) berarti bandara itu yang berharap. Pola pasif: is expected to handle."
+   ],
+   [
+    "The new airport in Kulon Progo is expected to handled twenty million passengers a year.",
+    "Setelah to harus bentuk dasar: to handle."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Candi kuno itu diperkirakan dibangun pada abad kesembilan.",
+  "prompt": "The ancient temple ___ (think / build) in the ninth century.",
+  "hint": "diperkirakan telah di-",
+  "ans": "The ancient temple is thought to have been built in the ninth century.",
+  "why": "Perkiraannya sekarang, pembangunannya dulu dan candi dibangun orang → is thought to have been built.",
+  "wrong": [
+   [
+    "The ancient temple is thought to be built in the ninth century.",
+    "Pembangunannya di masa lalu, jadi to have been built, bukan to be built."
+   ],
+   [
+    "The ancient temple is thought to have built in the ninth century.",
+    "To have built aktif berarti candi itu yang membangun. Pasif: to have been built."
+   ],
+   [
+    "The ancient temple thinks to have been built in the ninth century.",
+    "Pola pelaporan memakai pasif is thought, bukan thinks."
+   ]
+  ],
+  "alt": [
+   "The ancient temple is believed to have been built in the ninth century."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Dr. Ratna dianggap salah satu pakar terkemuka penyakit tropis.",
+  "prompt": "Dr. Ratna ___ (consider) one of the leading experts on tropical diseases.",
+  "hint": "dianggap …",
+  "ans": "Dr. Ratna is considered one of the leading experts on tropical diseases.",
+  "why": "Ia dianggap orang lain → is + V3: is considered.",
+  "wrong": [
+   [
+    "Dr. Ratna considers one of the leading experts on tropical diseases.",
+    "Considers aktif berarti Dr. Ratna yang menganggap. Ia dianggap → is considered."
+   ],
+   [
+    "Dr. Ratna is considering one of the leading experts on tropical diseases.",
+    "Is considering aktif (sedang mempertimbangkan). Ia dianggap → is considered."
+   ],
+   [
+    "Dr. Ratna is consider one of the leading experts on tropical diseases.",
+    "Setelah is pada kalimat pasif harus V3 (considered)."
+   ]
+  ],
+  "alt": [
+   "Dr. Ratna is regarded as one of the leading experts on tropical diseases."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diperkirakan dua juta orang menghadiri aksi di Monas.",
+  "prompt": "It ___ (estimate) that two million people attended the rally at Monas.",
+  "hint": "diperkirakan bahwa …",
+  "ans": "It is estimated that two million people attended the rally at Monas.",
+  "why": "Pola pelaporan impersonal: It is estimated that … (perkiraan bisa juga lampau: was estimated).",
+  "wrong": [
+   [
+    "It estimates that two million people attended the rally at Monas.",
+    "It estimates berarti 'itu' yang memperkirakan. Pola pasif: It is estimated that."
+   ],
+   [
+    "It is estimating that two million people attended the rally at Monas.",
+    "Is estimating aktif; pola pelaporan memakai pasif: is estimated."
+   ],
+   [
+    "It is estimate that two million people attended the rally at Monas.",
+    "Setelah is pada kalimat pasif harus V3 (estimated)."
+   ]
+  ],
+  "alt": [
+   "It was estimated that two million people attended the rally at Monas.",
+   "It has been estimated that two million people attended the rally at Monas."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Sang direktur dipahami sedang berunding dengan investor asing.",
+  "prompt": "The director ___ (understand / be) in talks with a foreign investor.",
+  "hint": "dipahami + to be",
+  "ans": "The director is understood to be in talks with a foreign investor.",
+  "why": "Subjek + is understood + to be untuk keadaan yang sedang berlangsung.",
+  "wrong": [
+   [
+    "The director is understood being in talks with a foreign investor.",
+    "Setelah is understood dipakai to-infinitive: to be."
+   ],
+   [
+    "The director understands to be in talks with a foreign investor.",
+    "Understands aktif berarti direktur yang memahami. Pola pasif: is understood to be."
+   ],
+   [
+    "The director is understand to be in talks with a foreign investor.",
+    "Pola pasif memakai V3: understood."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Penipu itu diketahui telah memakai sedikitnya lima nama berbeda.",
+  "prompt": "The fraudster ___ (know / use) at least five different names.",
+  "hint": "diketahui telah …",
+  "ans": "The fraudster is known to have used at least five different names.",
+  "why": "Pengetahuannya sekarang, pemakaian namanya di masa lalu → is known to have + V3 (used).",
+  "wrong": [
+   [
+    "The fraudster is known using at least five different names.",
+    "Setelah is known dipakai to-infinitive: to have used."
+   ],
+   [
+    "The fraudster is known to have use at least five different names.",
+    "Setelah to have harus V3 (used)."
+   ],
+   [
+    "The fraudster knows to have used at least five different names.",
+    "Knows aktif berarti penipu itu yang tahu. Pola pasif: is known to have used."
+   ]
+  ],
+  "alt": [
+   "The fraudster is known to use at least five different names."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Belum diketahui bagaimana dokumen itu bocor ke media.",
+  "prompt": "It ___ (not / know) how the documents were leaked to the press.",
+  "hint": "tidak diketahui …",
+  "ans": "It is not known how the documents were leaked to the press.",
+  "why": "Pola impersonal negatif: It is not known how …",
+  "wrong": [
+   [
+    "It does not know how the documents were leaked to the press.",
+    "It does not know berarti 'itu' yang tidak tahu. Pola pasif: It is not known."
+   ],
+   [
+    "It is not knowing how the documents were leaked to the press.",
+    "Know tidak dipakai dalam bentuk -ing di sini; pola pasif: is not known."
+   ],
+   [
+    "It is not knew how the documents were leaked to the press.",
+    "Knew adalah V2; kalimat pasif memakai V3: known."
+   ]
+  ],
+  "alt": [
+   "It isn't known how the documents were leaked to the press."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diyakini tidak ada korban selamat dari kecelakaan kapal di lepas pantai Bali.",
+  "prompt": "There ___ (believe / be) no survivors from the boat accident off Bali.",
+  "hint": "there + diyakini + to be",
+  "ans": "There are believed to be no survivors from the boat accident off Bali.",
+  "why": "There + be + V3 + to be; survivors jamak → are believed to be.",
+  "wrong": [
+   [
+    "There is believed to be no survivors from the boat accident off Bali.",
+    "Survivors jamak, jadi are, bukan is."
+   ],
+   [
+    "There are believed being no survivors from the boat accident off Bali.",
+    "Setelah are believed dipakai to be, bukan being."
+   ],
+   [
+    "There are believe to be no survivors from the boat accident off Bali.",
+    "Pola pasif memakai V3: believed."
+   ]
+  ],
+  "alt": [
+   "There are thought to be no survivors from the boat accident off Bali."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "CEO itu diduga telah menerima suap dari beberapa kontraktor.",
+  "prompt": "The CEO ___ (allege / accept) bribes from several contractors.",
+  "hint": "diduga telah …",
+  "ans": "The CEO is alleged to have accepted bribes from several contractors.",
+  "why": "Dugaannya sekarang, penerimaan suapnya di masa lalu → is alleged to have + V3.",
+  "wrong": [
+   [
+    "The CEO alleges to have accepted bribes from several contractors.",
+    "Alleges aktif berarti CEO itu yang menuduh. Pola pasif: is alleged to have accepted."
+   ],
+   [
+    "The CEO is alleged to have accept bribes from several contractors.",
+    "Setelah to have harus V3 (accepted)."
+   ],
+   [
+    "The CEO is alleged having accepted bribes from several contractors.",
+    "Setelah is alleged dipakai to-infinitive: to have accepted."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diklaim bahwa kebijakan baru itu mengurangi kemacetan di Jakarta dua puluh persen.",
+  "prompt": "It ___ (claim) that the new policy has reduced traffic in Jakarta by twenty percent.",
+  "hint": "diklaim bahwa …",
+  "ans": "It is claimed that the new policy has reduced traffic in Jakarta by twenty percent.",
+  "why": "Pola pelaporan impersonal: It is claimed that …",
+  "wrong": [
+   [
+    "It claims that the new policy has reduced traffic in Jakarta by twenty percent.",
+    "It claims berarti 'itu' yang mengklaim. Pola pasif: It is claimed that."
+   ],
+   [
+    "It is claiming that the new policy has reduced traffic in Jakarta by twenty percent.",
+    "Is claiming aktif; pola pelaporan memakai pasif: is claimed."
+   ],
+   [
+    "It is claim that the new policy has reduced traffic in Jakarta by twenty percent.",
+    "Setelah is pada kalimat pasif harus V3 (claimed)."
+   ]
+  ],
+  "alt": [
+   "It has been claimed that the new policy has reduced traffic in Jakarta by twenty percent."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Kedua perusahaan itu dikabarkan sedang merencanakan merger.",
+  "prompt": "The two companies ___ (rumour / plan) a merger.",
+  "hint": "dikabarkan sedang …",
+  "ans": "The two companies are rumoured to be planning a merger.",
+  "why": "Kabarnya sekarang dan rencananya sedang berlangsung → are rumoured to be + -ing.",
+  "wrong": [
+   [
+    "The two companies is rumoured to be planning a merger.",
+    "The two companies jamak, jadi are, bukan is."
+   ],
+   [
+    "The two companies are rumoured planning a merger.",
+    "Setelah are rumoured dipakai to-infinitive: to be planning."
+   ],
+   [
+    "The two companies rumour to be planning a merger.",
+    "Pola pelaporan memakai pasif are rumoured, bukan rumour."
+   ]
+  ],
+  "alt": [
+   "The two companies are rumored to be planning a merger."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Pak Darmawan konon bekerja di perusahaan itu lebih dari empat puluh tahun sebelum pensiun.",
+  "prompt": "Pak Darmawan ___ (say / work) for the company for over forty years before he retired.",
+  "hint": "konon telah …",
+  "ans": "Pak Darmawan is said to have worked for the company for over forty years before he retired.",
+  "why": "Kabarnya sekarang, masa kerjanya sudah lewat → is said to have + V3 (worked).",
+  "wrong": [
+   [
+    "Pak Darmawan is said to work for the company for over forty years before he retired.",
+    "Ia sudah pensiun, jadi to have worked, bukan to work."
+   ],
+   [
+    "Pak Darmawan is said to have work for the company for over forty years before he retired.",
+    "Setelah to have harus V3 (worked)."
+   ],
+   [
+    "Pak Darmawan says to have worked for the company for over forty years before he retired.",
+    "Pola pelaporan memakai pasif is said, bukan says."
+   ]
+  ],
+  "alt": [
+   "Pak Darmawan is said to have been working for the company for over forty years before he retired."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Diduga ada masalah pada pembaruan perangkat lunak minggu lalu.",
+  "prompt": "There ___ (think / be) a problem with the software update last week.",
+  "hint": "there + diduga + dulu",
+  "ans": "There is thought to have been a problem with the software update last week.",
+  "why": "Dugaannya sekarang, masalahnya minggu lalu, dan a problem tunggal → There is thought to have been.",
+  "wrong": [
+   [
+    "There is thought to be a problem with the software update last week.",
+    "Masalahnya terjadi minggu lalu, jadi to have been, bukan to be."
+   ],
+   [
+    "There are thought to have been a problem with the software update last week.",
+    "A problem tunggal, jadi is, bukan are."
+   ],
+   [
+    "There is thinking to have been a problem with the software update last week.",
+    "Pola pelaporan memakai pasif is thought, bukan is thinking."
+   ]
+  ],
+  "alt": [
+   "There is believed to have been a problem with the software update last week."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Secara umum diterima bahwa kebijakan itu gagal.",
+  "prompt": "It ___ (generally / accept) that the policy failed.",
+  "hint": "secara umum diterima bahwa …",
+  "ans": "It is generally accepted that the policy failed.",
+  "why": "Pola impersonal: It is generally accepted that …, dengan generally di antara is dan V3.",
+  "wrong": [
+   [
+    "It generally accepts that the policy failed.",
+    "It generally accepts berarti 'itu' yang menerima. Pola pasif: is generally accepted."
+   ],
+   [
+    "It is generally accept that the policy failed.",
+    "Setelah is pada kalimat pasif harus V3 (accepted)."
+   ],
+   [
+    "It generally is accepting that the policy failed.",
+    "Pola pelaporan memakai pasif is generally accepted, bukan bentuk -ing."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Lukisan itu diyakini bernilai lebih dari sepuluh miliar rupiah.",
+  "prompt": "The painting ___ (believe / be) worth more than ten billion rupiah.",
+  "hint": "diyakini + to be",
+  "ans": "The painting is believed to be worth more than ten billion rupiah.",
+  "why": "Subjek + is believed + to be untuk keadaan sekarang.",
+  "wrong": [
+   [
+    "The painting is believed being worth more than ten billion rupiah.",
+    "Setelah is believed dipakai to-infinitive: to be."
+   ],
+   [
+    "The painting believes to be worth more than ten billion rupiah.",
+    "Believes aktif berarti lukisan itu yang meyakini. Pola pasif: is believed to be."
+   ],
+   [
+    "The painting is belief to be worth more than ten billion rupiah.",
+    "Belief kata benda; pola pasif memakai V3: believed."
+   ]
+  ],
+  "alt": [
+   "The painting is thought to be worth more than ten billion rupiah."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Para pendaki dilaporkan dalam keadaan selamat setelah ditemukan di dekat Gunung Rinjani.",
+  "prompt": "The hikers ___ (report / be) safe and well after being found near Mount Rinjani.",
+  "hint": "dilaporkan + to be",
+  "ans": "The hikers are reported to be safe and well after being found near Mount Rinjani.",
+  "why": "Subjek jamak + are reported + to be untuk keadaan sekarang.",
+  "wrong": [
+   [
+    "The hikers is reported to be safe and well after being found near Mount Rinjani.",
+    "The hikers jamak, jadi are, bukan is."
+   ],
+   [
+    "The hikers are reporting to be safe and well after being found near Mount Rinjani.",
+    "Pola pelaporan memakai pasif are reported, bukan are reporting."
+   ],
+   [
+    "The hikers report to be safe and well after being found near Mount Rinjani.",
+    "Report aktif berarti para pendaki yang melapor. Pola pasif: are reported to be."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Kemarin diumumkan bahwa kementerian akan direstrukturisasi.",
+  "prompt": "It ___ (announce) yesterday that the ministry would be restructured.",
+  "hint": "diumumkan bahwa … (lampau)",
+  "ans": "It was announced yesterday that the ministry would be restructured.",
+  "why": "Pola impersonal lampau (yesterday): It was announced that …",
+  "wrong": [
+   [
+    "It announced yesterday that the ministry would be restructured.",
+    "It announced berarti 'itu' yang mengumumkan. Pola pasif: It was announced."
+   ],
+   [
+    "It was announce yesterday that the ministry would be restructured.",
+    "Setelah was pada kalimat pasif harus V3 (announced)."
+   ],
+   [
+    "It is announced yesterday that the ministry would be restructured.",
+    "Kejadiannya kemarin, jadi was, bukan is."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Sang menteri diperkirakan akan mengumumkan anggaran baru besok.",
+  "prompt": "The minister ___ (expect / announce) the new budget tomorrow.",
+  "hint": "diperkirakan + to + V1",
+  "ans": "The minister is expected to announce the new budget tomorrow.",
+  "why": "Menteri yang akan mengumumkan (aktif) dan ia yang diperkirakan → is expected to announce.",
+  "wrong": [
+   [
+    "The minister is expected to be announced the new budget tomorrow.",
+    "To be announced berarti menteri itu yang akan diumumkan. Ia yang mengumumkan → to announce."
+   ],
+   [
+    "The minister is expected announcing the new budget tomorrow.",
+    "Setelah is expected dipakai to-infinitive: to announce."
+   ],
+   [
+    "The minister is expected to announced the new budget tomorrow.",
+    "Setelah to harus bentuk dasar: announce."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Konon ada lebih dari dua ratus bahasa yang dituturkan di Papua.",
+  "prompt": "There ___ (say / be) over two hundred languages spoken in Papua.",
+  "hint": "there + konon + to be",
+  "ans": "There are said to be over two hundred languages spoken in Papua.",
+  "why": "There + be + V3 + to be; languages jamak → are said to be.",
+  "wrong": [
+   [
+    "There is said to be over two hundred languages spoken in Papua.",
+    "Languages jamak, jadi are, bukan is."
+   ],
+   [
+    "There are said being over two hundred languages spoken in Papua.",
+    "Setelah are said dipakai to be, bukan being."
+   ],
+   [
+    "There are saying to be over two hundred languages spoken in Papua.",
+    "Pola pelaporan memakai pasif are said, bukan are saying."
+   ]
+  ],
+  "alt": []
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Telah diusulkan agar rapat ditunda sampai setelah pemilu.",
+  "prompt": "It ___ (suggest) that the meeting be postponed until after the election.",
+  "hint": "telah diusulkan agar …",
+  "ans": "It has been suggested that the meeting be postponed until after the election.",
+  "why": "Pola impersonal dengan present perfect: It has been suggested that …",
+  "wrong": [
+   [
+    "It has suggested that the meeting be postponed until after the election.",
+    "It has suggested berarti 'itu' yang mengusulkan. Pola pasif: has been suggested."
+   ],
+   [
+    "It has been suggest that the meeting be postponed until after the election.",
+    "Setelah been pada kalimat pasif harus V3 (suggested)."
+   ],
+   [
+    "It has being suggested that the meeting be postponed until after the election.",
+    "Setelah has dipakai been, bukan being."
+   ]
+  ],
+  "alt": [
+   "It was suggested that the meeting be postponed until after the election.",
+   "It is suggested that the meeting be postponed until after the election."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Dokumen-dokumen itu diduga telah dimusnahkan sebelum penyidik datang.",
+  "prompt": "The documents ___ (think / destroy) before the investigators arrived.",
+  "hint": "diduga telah di-",
+  "ans": "The documents are thought to have been destroyed before the investigators arrived.",
+  "why": "Dugaannya sekarang, pemusnahannya dulu dan dokumen dimusnahkan orang → are thought to have been destroyed.",
+  "wrong": [
+   [
+    "The documents are thought to be destroyed before the investigators arrived.",
+    "Pemusnahannya sudah terjadi, jadi to have been destroyed."
+   ],
+   [
+    "The documents are thought to have destroyed before the investigators arrived.",
+    "To have destroyed aktif berarti dokumen itu yang memusnahkan. Pasif: to have been destroyed."
+   ],
+   [
+    "The documents is thought to have been destroyed before the investigators arrived.",
+    "The documents jamak, jadi are, bukan is."
+   ]
+  ],
+  "alt": [
+   "The documents are believed to have been destroyed before the investigators arrived."
+  ]
+ },
+ {
+  "set": "pasif6",
+  "promptId": "Bu Halim dilaporkan telah ditawari jabatan duta besar minggu lalu.",
+  "prompt": "Ms. Halim ___ (report / offer) the post of ambassador last week.",
+  "hint": "dilaporkan telah di-",
+  "ans": "Ms. Halim is reported to have been offered the post of ambassador last week.",
+  "why": "Laporannya sekarang, tawarannya minggu lalu, dan Bu Halim yang ditawari → is reported to have been offered.",
+  "wrong": [
+   [
+    "Ms. Halim is reported to have offered the post of ambassador last week.",
+    "To have offered aktif berarti Bu Halim yang menawarkan. Ia ditawari → to have been offered."
+   ],
+   [
+    "Ms. Halim is reported to be offered the post of ambassador last week.",
+    "Tawarannya minggu lalu, jadi to have been offered, bukan to be offered."
+   ],
+   [
+    "Ms. Halim is reported to have been offer the post of ambassador last week.",
+    "Setelah been pada kalimat pasif harus V3 (offered)."
+   ]
+  ],
+  "alt": [
+   "Ms. Halim was reported to have been offered the post of ambassador last week."
+  ]
  }
 ]

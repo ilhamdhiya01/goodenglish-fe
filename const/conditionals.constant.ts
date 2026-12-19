@@ -158,7 +158,7 @@ export const COND_DETAIL: Detail = {
     ],
   ],
   advanced: {
-    title: "andai dulu, campuran, dan wish",
+    title: "andai dulu, campuran, wish, dan bentuk formal",
     steps: [
       {
         t: "Andai dulu → if + had + V3, would have + V3",
@@ -193,6 +193,20 @@ export const COND_DETAIL: Detail = {
           [
             "I wish I had studied harder.",
             "Andai dulu aku belajar lebih giat.",
+          ],
+        ],
+      },
+      {
+        t: "Akibat nanti, dan tanpa if: but for, had I known, should you",
+        b: "Campuran juga bisa: sebab dulu, akibat nanti (If she hadn't resigned, she would be leading the project next year). Dalam bahasa formal, if bisa diganti: but for + kata benda (kalau bukan karena), Had I known (= If I had known), dan Should you need (= If you need).",
+        ex: [
+          [
+            "But for your help, we would have failed.",
+            "Kalau bukan karena bantuanmu, kami pasti gagal.",
+          ],
+          [
+            "Should you need anything, please call me.",
+            "Kalau Anda butuh sesuatu, silakan hubungi saya.",
           ],
         ],
       },

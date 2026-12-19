@@ -1474,5 +1474,748 @@
   ],
   "alt": [],
   "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Begitu menteri selesai berpidato, wartawan langsung mengerumuninya.",
+  "prompt": "No sooner ___ (the minister / finish) his speech than reporters surrounded him.",
+  "hint": "no sooner, past perfect",
+  "ans": "No sooner had the minister finished his speech than reporters surrounded him.",
+  "why": "No sooner di depan → had pindah ke depan subjek, lalu V3, dan dipasangkan dengan than.",
+  "wrong": [
+   [
+    "No sooner the minister had finished his speech than reporters surrounded him.",
+    "Kalau no sooner di depan, urutannya dibalik: had the minister finished."
+   ],
+   [
+    "No sooner had the minister finish his speech than reporters surrounded him.",
+    "Setelah had dipakai V3: finished."
+   ],
+   [
+    "No sooner has the minister finished his speech than reporters surrounded him.",
+    "Kejadiannya lampau, jadi pakai had, bukan has."
+   ]
+  ],
+  "alt": [
+   "No sooner did the minister finish his speech than reporters surrounded him."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru saja kami memulai rapat, listriknya padam.",
+  "prompt": "Hardly ___ (we / start) the meeting when the power went out.",
+  "hint": "hardly … when",
+  "ans": "Hardly had we started the meeting when the power went out.",
+  "why": "Hardly di depan → had + subjek + V3, lalu when untuk kejadian berikutnya.",
+  "wrong": [
+   [
+    "Hardly we had started the meeting when the power went out.",
+    "Kalau hardly di depan, urutannya dibalik: had we started."
+   ],
+   [
+    "Hardly had we start the meeting when the power went out.",
+    "Setelah had dipakai V3: started."
+   ],
+   [
+    "Hardly have we started the meeting when the power went out.",
+    "Kejadiannya lampau, jadi pakai had, bukan have."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru saja kebijakan baru itu berlaku, keluhan mulai berdatangan.",
+  "prompt": "Scarcely ___ (the new policy / take) effect when complaints began to arrive.",
+  "hint": "scarcely … when",
+  "ans": "Scarcely had the new policy taken effect when complaints began to arrive.",
+  "why": "Scarcely di depan → had + subjek + V3: had the new policy taken.",
+  "wrong": [
+   [
+    "Scarcely the new policy had taken effect when complaints began to arrive.",
+    "Kalau scarcely di depan, urutannya dibalik: had the new policy taken."
+   ],
+   [
+    "Scarcely had the new policy took effect when complaints began to arrive.",
+    "Setelah had dipakai V3: taken, bukan took."
+   ],
+   [
+    "Scarcely has the new policy taken effect when complaints began to arrive.",
+    "Kejadiannya lampau, jadi pakai had, bukan has."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Dalam keadaan apa pun, staf tidak boleh membagikan kata sandi klien.",
+  "prompt": "Under no circumstances ___ (staff / should / share) client passwords.",
+  "hint": "under no circumstances, aturan",
+  "ans": "Under no circumstances should staff share client passwords.",
+  "why": "Under no circumstances di depan → should pindah ke depan subjek, lalu V1.",
+  "wrong": [
+   [
+    "Under no circumstances staff should share client passwords.",
+    "Kalau under no circumstances di depan, urutannya dibalik: should staff share."
+   ],
+   [
+    "Under no circumstances should staff to share client passwords.",
+    "Setelah should tidak dipakai to: should staff share."
+   ],
+   [
+    "Under no circumstances should staff shared client passwords.",
+    "Setelah should dipakai V1: share."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Tidak sekali pun perusahaan memberi tahu kami soal risikonya.",
+  "prompt": "At no time ___ (the company / inform) us about the risks.",
+  "hint": "at no time, lampau",
+  "ans": "At no time did the company inform us about the risks.",
+  "why": "At no time di depan → urutan seperti kalimat tanya; tidak ada kata bantu, jadi pakai did + V1.",
+  "wrong": [
+   [
+    "At no time the company informed us about the risks.",
+    "Kalau at no time di depan, urutannya dibalik dan butuh did: did the company inform."
+   ],
+   [
+    "At no time did the company informed us about the risks.",
+    "Setelah did dipakai V1: inform."
+   ],
+   [
+    "At no time the company did inform us about the risks.",
+    "Did harus di depan subjek: did the company inform."
+   ]
+  ],
+  "alt": [
+   "At no time had the company informed us about the risks."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru setelah audit selesai kami sadar berapa banyak uang yang hilang.",
+  "prompt": "Not until the audit was finished ___ (we / realize) how much money was missing.",
+  "hint": "not until … did",
+  "ans": "Not until the audit was finished did we realize how much money was missing.",
+  "why": "Not until + klausa di depan → inversi di klausa utama: did we realize.",
+  "wrong": [
+   [
+    "Not until the audit was finished we realized how much money was missing.",
+    "Setelah not until … di depan, klausa utamanya dibalik: did we realize."
+   ],
+   [
+    "Not until the audit was finished did we realized how much money was missing.",
+    "Setelah did dipakai V1: realize."
+   ],
+   [
+    "Not until the audit was finished we did realize how much money was missing.",
+    "Did harus di depan subjek: did we realize."
+   ]
+  ],
+  "alt": [
+   "Not until the audit was finished did we realise how much money was missing."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Hanya dengan bekerja sama kita bisa memenuhi tenggat.",
+  "prompt": "Only by working together ___ (we / can / meet) the deadline.",
+  "hint": "only by, kata bantu can",
+  "ans": "Only by working together can we meet the deadline.",
+  "why": "Only by … di depan → kata bantu can pindah ke depan subjek: can we meet.",
+  "wrong": [
+   [
+    "Only by working together we can meet the deadline.",
+    "Kalau only by … di depan, urutannya dibalik: can we meet."
+   ],
+   [
+    "Only by working together can we to meet the deadline.",
+    "Setelah can tidak dipakai to: can we meet."
+   ],
+   [
+    "Only by working together we meet the deadline.",
+    "Perlu inversi dengan kata bantu: can we meet."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Banjirnya begitu parah sampai bandara ditutup.",
+  "prompt": "So serious ___ (the flooding / be) that the airport was closed.",
+  "hint": "so … that, to be",
+  "ans": "So serious was the flooding that the airport was closed.",
+  "why": "So + adjektiva di depan → be pindah ke depan subjek: was the flooding.",
+  "wrong": [
+   [
+    "So serious the flooding was that the airport was closed.",
+    "Kalau so serious di depan, urutannya dibalik: was the flooding."
+   ],
+   [
+    "So serious did the flooding be that the airport was closed.",
+    "Be tidak memakai did; langsung was the flooding."
+   ],
+   [
+    "So serious were the flooding that the airport was closed.",
+    "The flooding tunggal, jadi pakai was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Begitu Pak Darmawan mengumumkan pensiun, harga sahamnya langsung turun.",
+  "prompt": "No sooner ___ (Pak Darmawan / announce) his retirement than the shares fell.",
+  "hint": "no sooner … than",
+  "ans": "No sooner had Pak Darmawan announced his retirement than the shares fell.",
+  "why": "No sooner di depan → had + subjek + V3, lalu than.",
+  "wrong": [
+   [
+    "No sooner Pak Darmawan had announced his retirement than the shares fell.",
+    "Kalau no sooner di depan, urutannya dibalik: had Pak Darmawan announced."
+   ],
+   [
+    "No sooner had Pak Darmawan announce his retirement than the shares fell.",
+    "Setelah had dipakai V3: announced."
+   ],
+   [
+    "No sooner has Pak Darmawan announced his retirement than the shares fell.",
+    "Kejadiannya lampau, jadi pakai had, bukan has."
+   ]
+  ],
+  "alt": [
+   "No sooner did Pak Darmawan announce his retirement than the shares fell."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru saja Sinta membuka laptopnya, atasannya menelepon.",
+  "prompt": "Hardly ___ (Sinta / open) her laptop when her boss called.",
+  "hint": "hardly … when",
+  "ans": "Hardly had Sinta opened her laptop when her boss called.",
+  "why": "Hardly di depan → had + subjek + V3: had Sinta opened.",
+  "wrong": [
+   [
+    "Hardly Sinta had opened her laptop when her boss called.",
+    "Kalau hardly di depan, urutannya dibalik: had Sinta opened."
+   ],
+   [
+    "Hardly had Sinta open her laptop when her boss called.",
+    "Setelah had dipakai V3: opened."
+   ],
+   [
+    "Hardly has Sinta opened her laptop when her boss called.",
+    "Kejadiannya lampau, jadi pakai had, bukan has."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Dalam keadaan apa pun, pintu ini tidak boleh dibiarkan tidak terkunci.",
+  "prompt": "Under no circumstances ___ (the door / should / be left) unlocked.",
+  "hint": "under no circumstances, pasif",
+  "ans": "Under no circumstances should the door be left unlocked.",
+  "why": "Under no circumstances di depan → should pindah ke depan subjek, lalu be + V3 untuk pasif.",
+  "wrong": [
+   [
+    "Under no circumstances the door should be left unlocked.",
+    "Kalau under no circumstances di depan, urutannya dibalik: should the door be left."
+   ],
+   [
+    "Under no circumstances should the door left unlocked.",
+    "Pasif perlu be: should the door be left."
+   ],
+   [
+    "Under no circumstances should the door be leave unlocked.",
+    "Pasif memakai V3: be left."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Tidak sekali pun menteri mengakui kesalahan.",
+  "prompt": "At no time ___ (the minister / admit) any wrongdoing.",
+  "hint": "at no time, tanpa kata bantu",
+  "ans": "At no time did the minister admit any wrongdoing.",
+  "why": "At no time di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "At no time the minister admitted any wrongdoing.",
+    "Kalau at no time di depan, urutannya dibalik dan butuh did: did the minister admit."
+   ],
+   [
+    "At no time did the minister admitted any wrongdoing.",
+    "Setelah did dipakai V1: admit."
+   ],
+   [
+    "At no time the minister did admit any wrongdoing.",
+    "Did harus di depan subjek: did the minister admit."
+   ]
+  ],
+  "alt": [
+   "At no time has the minister admitted any wrongdoing."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru pada 2019 desa itu mendapat listrik.",
+  "prompt": "Not until 2019 ___ (the village / get) electricity.",
+  "hint": "not until + tahun",
+  "ans": "Not until 2019 did the village get electricity.",
+  "why": "Not until 2019 di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "Not until 2019 the village got electricity.",
+    "Kalau not until di depan, urutannya dibalik dan butuh did: did the village get."
+   ],
+   [
+    "Not until 2019 did the village got electricity.",
+    "Setelah did dipakai V1: get."
+   ],
+   [
+    "Not until 2019 the village did get electricity.",
+    "Did harus di depan subjek: did the village get."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Hanya dengan memangkas biaya pabrik itu bisa bertahan melewati krisis.",
+  "prompt": "Only by cutting costs ___ (the factory / could / survive) the crisis.",
+  "hint": "only by, kata bantu could",
+  "ans": "Only by cutting costs could the factory survive the crisis.",
+  "why": "Only by … di depan → could pindah ke depan subjek: could the factory survive.",
+  "wrong": [
+   [
+    "Only by cutting costs the factory could survive the crisis.",
+    "Kalau only by … di depan, urutannya dibalik: could the factory survive."
+   ],
+   [
+    "Only by cutting costs could the factory survived the crisis.",
+    "Setelah could dipakai V1: survive."
+   ],
+   [
+    "Only by cutting costs could survive the factory the crisis.",
+    "Subjek harus tepat setelah could: could the factory survive."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Acara itu begitu populer sampai tiketnya habis dalam satu jam.",
+  "prompt": "So popular ___ (the event / become) that tickets sold out in an hour.",
+  "hint": "so … that, kata kerja biasa",
+  "ans": "So popular did the event become that tickets sold out in an hour.",
+  "why": "So popular di depan, kata kerjanya bukan be → pakai did + subjek + V1.",
+  "wrong": [
+   [
+    "So popular the event became that tickets sold out in an hour.",
+    "Kalau so popular di depan, urutannya dibalik: did the event become."
+   ],
+   [
+    "So popular did the event became that tickets sold out in an hour.",
+    "Setelah did dipakai V1: become."
+   ],
+   [
+    "So popular became the event that tickets sold out in an hour.",
+    "Inversi kata kerja biasa memakai did: did the event become."
+   ]
+  ],
+  "alt": [
+   "So popular had the event become that tickets sold out in an hour."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru saja delegasi tiba di Jakarta, KTT-nya ditunda.",
+  "prompt": "Scarcely ___ (the delegation / arrive) in Jakarta when the summit was postponed.",
+  "hint": "scarcely … when",
+  "ans": "Scarcely had the delegation arrived in Jakarta when the summit was postponed.",
+  "why": "Scarcely di depan → had + subjek + V3: had the delegation arrived.",
+  "wrong": [
+   [
+    "Scarcely the delegation had arrived in Jakarta when the summit was postponed.",
+    "Kalau scarcely di depan, urutannya dibalik: had the delegation arrived."
+   ],
+   [
+    "Scarcely had the delegation arrive in Jakarta when the summit was postponed.",
+    "Setelah had dipakai V3: arrived."
+   ],
+   [
+    "Scarcely has the delegation arrived in Jakarta when the summit was postponed.",
+    "Kejadiannya lampau, jadi pakai had, bukan has."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Begitu kami meluncurkan kampanye, penjualan langsung naik dua kali lipat.",
+  "prompt": "No sooner ___ (we / launch) the campaign than sales doubled.",
+  "hint": "no sooner … than",
+  "ans": "No sooner had we launched the campaign than sales doubled.",
+  "why": "No sooner di depan → had + subjek + V3, lalu than.",
+  "wrong": [
+   [
+    "No sooner we had launched the campaign than sales doubled.",
+    "Kalau no sooner di depan, urutannya dibalik: had we launched."
+   ],
+   [
+    "No sooner had we launch the campaign than sales doubled.",
+    "Setelah had dipakai V3: launched."
+   ],
+   [
+    "No sooner have we launched the campaign than sales doubled.",
+    "Kejadiannya lampau, jadi pakai had, bukan have."
+   ]
+  ],
+  "alt": [
+   "No sooner did we launch the campaign than sales doubled."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Dalam keadaan apa pun, Anda tidak boleh terlambat datang wawancara.",
+  "prompt": "Under no circumstances ___ (you / must / be) late for the interview.",
+  "hint": "under no circumstances, must",
+  "ans": "Under no circumstances must you be late for the interview.",
+  "why": "Under no circumstances di depan → must pindah ke depan subjek, lalu be.",
+  "wrong": [
+   [
+    "Under no circumstances you must be late for the interview.",
+    "Kalau under no circumstances di depan, urutannya dibalik: must you be."
+   ],
+   [
+    "Under no circumstances must you to be late for the interview.",
+    "Setelah must tidak dipakai to: must you be."
+   ],
+   [
+    "Under no circumstances must you are late for the interview.",
+    "Setelah must dipakai V1: be."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Tidak sekali pun para pasien berada dalam bahaya.",
+  "prompt": "At no time ___ (the patients / be) in danger.",
+  "hint": "at no time, to be",
+  "ans": "At no time were the patients in danger.",
+  "why": "At no time di depan → be pindah ke depan subjek: were the patients.",
+  "wrong": [
+   [
+    "At no time the patients were in danger.",
+    "Kalau at no time di depan, urutannya dibalik: were the patients."
+   ],
+   [
+    "At no time was the patients in danger.",
+    "The patients jamak, jadi pakai were."
+   ],
+   [
+    "At no time did the patients be in danger.",
+    "Be tidak memakai did; langsung were the patients."
+   ]
+  ],
+  "alt": [
+   "At no time had the patients been in danger."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru setelah CEO meminta maaf para karyawan kembali bekerja.",
+  "prompt": "Not until the CEO apologised ___ (the employees / return) to work.",
+  "hint": "not until + klausa",
+  "ans": "Not until the CEO apologised did the employees return to work.",
+  "why": "Not until + klausa di depan → inversi di klausa utama: did the employees return.",
+  "wrong": [
+   [
+    "Not until the CEO apologised the employees returned to work.",
+    "Setelah not until … di depan, klausa utamanya dibalik: did the employees return."
+   ],
+   [
+    "Not until the CEO apologised did the employees returned to work.",
+    "Setelah did dipakai V1: return."
+   ],
+   [
+    "Not until the CEO apologised returned the employees to work.",
+    "Inversi kata kerja biasa memakai did: did the employees return."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Hanya dengan memperbaiki transportasi umum Jakarta akan bisa mengurangi kemacetan.",
+  "prompt": "Only by improving public transport ___ (Jakarta / will / reduce) traffic jams.",
+  "hint": "only by, kata bantu will",
+  "ans": "Only by improving public transport will Jakarta reduce traffic jams.",
+  "why": "Only by … di depan → will pindah ke depan subjek: will Jakarta reduce.",
+  "wrong": [
+   [
+    "Only by improving public transport Jakarta will reduce traffic jams.",
+    "Kalau only by … di depan, urutannya dibalik: will Jakarta reduce."
+   ],
+   [
+    "Only by improving public transport will Jakarta reduces traffic jams.",
+    "Setelah will dipakai V1: reduce."
+   ],
+   [
+    "Only by improving public transport will reduce Jakarta traffic jams.",
+    "Subjek harus tepat setelah will: will Jakarta reduce."
+   ]
+  ],
+  "alt": [
+   "Only by improving public transport can Jakarta reduce traffic jams."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Buktinya begitu kuat sampai terdakwa mengaku bersalah.",
+  "prompt": "So strong ___ (the evidence / be) that the defendant pleaded guilty.",
+  "hint": "so … that, to be",
+  "ans": "So strong was the evidence that the defendant pleaded guilty.",
+  "why": "So strong di depan → be pindah ke depan subjek: was the evidence.",
+  "wrong": [
+   [
+    "So strong the evidence was that the defendant pleaded guilty.",
+    "Kalau so strong di depan, urutannya dibalik: was the evidence."
+   ],
+   [
+    "So strong did the evidence be that the defendant pleaded guilty.",
+    "Be tidak memakai did; langsung was the evidence."
+   ],
+   [
+    "So strong were the evidence that the defendant pleaded guilty.",
+    "The evidence tunggal, jadi pakai was."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru saja laporan itu diterbitkan, wartawan menemukan kesalahan.",
+  "prompt": "Hardly ___ (the report / be / publish) when journalists found an error.",
+  "hint": "hardly, pasif past perfect",
+  "ans": "Hardly had the report been published when journalists found an error.",
+  "why": "Hardly di depan → had + subjek + been + V3 untuk pasif.",
+  "wrong": [
+   [
+    "Hardly the report had been published when journalists found an error.",
+    "Kalau hardly di depan, urutannya dibalik: had the report been published."
+   ],
+   [
+    "Hardly had the report published when journalists found an error.",
+    "Laporan diterbitkan orang, jadi perlu pasif: had the report been published."
+   ],
+   [
+    "Hardly had the report been publish when journalists found an error.",
+    "Pasif memakai V3: published."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Baru setelah membaca ulang emailnya Ayu menyadari kesalahannya.",
+  "prompt": "Not until she read the email again ___ (Ayu / notice) the mistake.",
+  "hint": "not until + klausa",
+  "ans": "Not until she read the email again did Ayu notice the mistake.",
+  "why": "Not until + klausa di depan → did + subjek + V1 di klausa utama.",
+  "wrong": [
+   [
+    "Not until she read the email again Ayu noticed the mistake.",
+    "Setelah not until … di depan, klausa utamanya dibalik: did Ayu notice."
+   ],
+   [
+    "Not until she read the email again did Ayu noticed the mistake.",
+    "Setelah did dipakai V1: notice."
+   ],
+   [
+    "Not until she read the email again Ayu did notice the mistake.",
+    "Did harus di depan subjek: did Ayu notice."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Dalam keadaan apa pun, perusahaan tidak akan menerima pembayaran tunai.",
+  "prompt": "Under no circumstances ___ (the company / will / accept) cash payments.",
+  "hint": "under no circumstances, will",
+  "ans": "Under no circumstances will the company accept cash payments.",
+  "why": "Under no circumstances di depan → will pindah ke depan subjek, lalu V1.",
+  "wrong": [
+   [
+    "Under no circumstances the company will accept cash payments.",
+    "Kalau under no circumstances di depan, urutannya dibalik: will the company accept."
+   ],
+   [
+    "Under no circumstances will the company accepts cash payments.",
+    "Setelah will dipakai V1: accept."
+   ],
+   [
+    "Under no circumstances the company accepts cash payments.",
+    "Perlu inversi dengan kata bantu: will the company accept."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Hanya dengan mendengarkan petani kementerian bisa memahami masalah mereka.",
+  "prompt": "Only by listening to farmers ___ (the ministry / can / understand) their problems.",
+  "hint": "only by, kata bantu can",
+  "ans": "Only by listening to farmers can the ministry understand their problems.",
+  "why": "Only by … di depan → can pindah ke depan subjek: can the ministry understand.",
+  "wrong": [
+   [
+    "Only by listening to farmers the ministry can understand their problems.",
+    "Kalau only by … di depan, urutannya dibalik: can the ministry understand."
+   ],
+   [
+    "Only by listening to farmers can the ministry understands their problems.",
+    "Setelah can dipakai V1: understand."
+   ],
+   [
+    "Only by listening to farmers can the ministry to understand their problems.",
+    "Setelah can tidak dipakai to: can the ministry understand."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Kabar itu menyebar begitu cepat sampai menteri harus menanggapinya malam itu juga.",
+  "prompt": "So quickly ___ (the news / spread) that the minister had to respond that night.",
+  "hint": "so + adverbia, lampau",
+  "ans": "So quickly did the news spread that the minister had to respond that night.",
+  "why": "So quickly di depan, kata kerjanya bukan be → did + subjek + V1.",
+  "wrong": [
+   [
+    "So quickly the news spread that the minister had to respond that night.",
+    "Kalau so quickly di depan, urutannya dibalik: did the news spread."
+   ],
+   [
+    "So quickly did the news spreads that the minister had to respond that night.",
+    "Setelah did dipakai V1 tanpa -s: spread."
+   ],
+   [
+    "So quickly does the news spread that the minister had to respond that night.",
+    "Kejadiannya lampau (had to respond), jadi pakai did."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Begitu kontrak ditandatangani, pemasok langsung menaikkan harga.",
+  "prompt": "No sooner ___ (the contract / be / sign) than the supplier raised its prices.",
+  "hint": "no sooner, pasif",
+  "ans": "No sooner had the contract been signed than the supplier raised its prices.",
+  "why": "No sooner di depan → had + subjek + been + V3 untuk pasif.",
+  "wrong": [
+   [
+    "No sooner the contract had been signed than the supplier raised its prices.",
+    "Kalau no sooner di depan, urutannya dibalik: had the contract been signed."
+   ],
+   [
+    "No sooner had the contract signed than the supplier raised its prices.",
+    "Kontrak ditandatangani orang, jadi perlu pasif: had the contract been signed."
+   ],
+   [
+    "No sooner had the contract been sign than the supplier raised its prices.",
+    "Pasif memakai V3: signed."
+   ]
+  ],
+  "alt": [
+   "No sooner was the contract signed than the supplier raised its prices."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Tidak sekali pun kami berencana menutup cabang Bandung.",
+  "prompt": "At no time ___ (we / plan) to close the Bandung branch.",
+  "hint": "at no time, lampau",
+  "ans": "At no time did we plan to close the Bandung branch.",
+  "why": "At no time di depan → did + subjek + V1.",
+  "wrong": [
+   [
+    "At no time we planned to close the Bandung branch.",
+    "Kalau at no time di depan, urutannya dibalik dan butuh did: did we plan."
+   ],
+   [
+    "At no time did we planned to close the Bandung branch.",
+    "Setelah did dipakai V1: plan."
+   ],
+   [
+    "At no time we did plan to close the Bandung branch.",
+    "Did harus di depan subjek: did we plan."
+   ]
+  ],
+  "alt": [
+   "At no time had we planned to close the Bandung branch.",
+   "At no time have we planned to close the Bandung branch."
+  ],
+  "orders": []
+ },
+ {
+  "set": "emph3",
+  "promptId": "Tim itu begitu sedikit tahu tentang pasar sampai peluncurannya gagal.",
+  "prompt": "So little ___ (the team / know) about the market that the launch failed.",
+  "hint": "so little … that",
+  "ans": "So little did the team know about the market that the launch failed.",
+  "why": "So little di depan → did + subjek + V1: did the team know.",
+  "wrong": [
+   [
+    "So little the team knew about the market that the launch failed.",
+    "Kalau so little di depan, urutannya dibalik: did the team know."
+   ],
+   [
+    "So little did the team knew about the market that the launch failed.",
+    "Setelah did dipakai V1: know."
+   ],
+   [
+    "So little knew the team about the market that the launch failed.",
+    "Inversi kata kerja biasa memakai did: did the team know."
+   ]
+  ],
+  "alt": [],
+  "orders": []
  }
 ]

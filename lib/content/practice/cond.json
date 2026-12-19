@@ -3952,5 +3952,779 @@
    "If Maya had known the area well, she wouldn't have got lost in Yogyakarta yesterday."
   ],
   "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya Bu Ratna tidak mengundurkan diri bulan Maret, tahun depan dia sedang memimpin ekspansi ke Surabaya.",
+  "prompt": "If Bu Ratna had not resigned in March, she ___ (lead) the Surabaya expansion next year.",
+  "hint": "syarat lampau, akibat depan",
+  "ans": "If Bu Ratna had not resigned in March, she would be leading the Surabaya expansion next year.",
+  "why": "Syaratnya lampau (had not resigned) tetapi akibatnya di masa depan (next year), jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If Bu Ratna had not resigned in March, she would have led the Surabaya expansion next year.",
+    "Would have + V3 untuk akibat lampau; ada next year, jadi pakai would be leading."
+   ],
+   [
+    "If Bu Ratna had not resigned in March, she will be leading the Surabaya expansion next year.",
+    "Will untuk hal nyata; ini andai-andai yang tidak terjadi, jadi pakai would be leading."
+   ],
+   [
+    "If Bu Ratna had not resigned in March, she would be lead the Surabaya expansion next year.",
+    "Setelah would be dipakai V-ing: would be leading."
+   ]
+  ],
+  "alt": [
+   "If Bu Ratna had not resigned in March, she would lead the Surabaya expansion next year."
+  ],
+  "orders": [
+   "She would be leading the Surabaya expansion next year if Bu Ratna had not resigned in March."
+  ]
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya kementerian menyetujui izinnya bulan lalu, pembangunan akan dimulai minggu depan.",
+  "prompt": "If the ministry had approved the permit last month, construction ___ (start) next week.",
+  "hint": "akibat di minggu depan",
+  "ans": "If the ministry had approved the permit last month, construction would be starting next week.",
+  "why": "Izinnya tidak disetujui bulan lalu, dan akibatnya ada di masa depan (next week), jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If the ministry had approved the permit last month, construction would have started next week.",
+    "Would have + V3 untuk akibat lampau; ada next week, jadi pakai would be starting."
+   ],
+   [
+    "If the ministry had approved the permit last month, construction will start next week.",
+    "Will untuk hal nyata; izinnya tidak disetujui, jadi pakai would be starting."
+   ],
+   [
+    "If the ministry had approved the permit last month, construction had started next week.",
+    "Had + V3 dipakai di klausa if, bukan di klausa akibat."
+   ]
+  ],
+  "alt": [
+   "If the ministry had approved the permit last month, construction would start next week."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya Pak Hasan tidak menandatangani kesepakatan itu tahun 2023, tahun depan kami tidak sedang berekspansi ke Makassar.",
+  "prompt": "If Pak Hasan ___ (not / sign) that deal in 2023, we would not be expanding to Makassar next year.",
+  "hint": "klausa if, kejadian 2023",
+  "ans": "If Pak Hasan had not signed that deal in 2023, we would not be expanding to Makassar next year.",
+  "why": "Kejadiannya tahun 2023, jadi klausa if memakai had + V3 walaupun akibatnya di masa depan.",
+  "wrong": [
+   [
+    "If Pak Hasan did not sign that deal in 2023, we would not be expanding to Makassar next year.",
+    "V2 di klausa if untuk andai-andai sekarang; kejadiannya 2023, jadi pakai had not signed."
+   ],
+   [
+    "If Pak Hasan would not have signed that deal in 2023, we would not be expanding to Makassar next year.",
+    "Would tidak dipakai di klausa if; pakai had not signed."
+   ],
+   [
+    "If Pak Hasan has not signed that deal in 2023, we would not be expanding to Makassar next year.",
+    "Has + V3 bukan bentuk pengandaian; untuk andai-andai lampau pakai had not signed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya dewan memilih Dimas, dialah yang akan mempresentasikan laporan tahunan di rapat bulan depan.",
+  "prompt": "If the board had chosen Dimas, he ___ (present) the annual report at next month's meeting.",
+  "hint": "akibat di bulan depan",
+  "ans": "If the board had chosen Dimas, he would be presenting the annual report at next month's meeting.",
+  "why": "Pemilihannya sudah lewat, tetapi rapatnya bulan depan, jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If the board had chosen Dimas, he would have presented the annual report at next month's meeting.",
+    "Would have + V3 untuk akibat lampau; rapatnya bulan depan, jadi pakai would be presenting."
+   ],
+   [
+    "If the board had chosen Dimas, he will present the annual report at next month's meeting.",
+    "Will untuk hal nyata; Dimas tidak dipilih, jadi pakai would be presenting."
+   ],
+   [
+    "If the board had chosen Dimas, he would presenting the annual report at next month's meeting.",
+    "Sebelum V-ing perlu be: would be presenting."
+   ]
+  ],
+  "alt": [
+   "If the board had chosen Dimas, he would present the annual report at next month's meeting."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya kami mendapat pendanaan bulan Januari, kami akan meluncurkan aplikasinya kuartal depan.",
+  "prompt": "If we had secured the funding in January, we ___ (launch) the app next quarter.",
+  "hint": "akibat di kuartal depan",
+  "ans": "If we had secured the funding in January, we would be launching the app next quarter.",
+  "why": "Pendanaan gagal di bulan Januari, tetapi akibatnya kuartal depan, jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If we had secured the funding in January, we would have launched the app next quarter.",
+    "Would have + V3 untuk akibat lampau; ada next quarter, jadi pakai would be launching."
+   ],
+   [
+    "If we had secured the funding in January, we will launch the app next quarter.",
+    "Will untuk hal nyata; pendanaannya tidak didapat, jadi pakai would be launching."
+   ],
+   [
+    "If we had secured the funding in January, we had launched the app next quarter.",
+    "Had + V3 dipakai di klausa if, bukan di klausa akibat."
+   ]
+  ],
+  "alt": [
+   "If we had secured the funding in January, we would launch the app next quarter."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya Nadia tidak gagal ujian sertifikasi, bulan depan dia sudah bergabung dengan tim audit.",
+  "prompt": "If Nadia ___ (not / fail) the certification exam, she would be joining the audit team next month.",
+  "hint": "klausa if, ujian sudah lewat",
+  "ans": "If Nadia had not failed the certification exam, she would be joining the audit team next month.",
+  "why": "Ujiannya sudah lewat, jadi klausa if memakai had not + V3 walaupun akibatnya bulan depan.",
+  "wrong": [
+   [
+    "If Nadia did not fail the certification exam, she would be joining the audit team next month.",
+    "V2 di klausa if untuk andai-andai sekarang; ujiannya sudah lewat, jadi pakai had not failed."
+   ],
+   [
+    "If Nadia would not have failed the certification exam, she would be joining the audit team next month.",
+    "Would tidak dipakai di klausa if; pakai had not failed."
+   ],
+   [
+    "If Nadia had not fail the certification exam, she would be joining the audit team next month.",
+    "Setelah had dipakai V3: failed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya DPRD mengesahkan anggarannya, jalur bus baru akan dibuka tahun depan.",
+  "prompt": "If the city council had passed the budget, the new bus lanes ___ (open) next year.",
+  "hint": "akibat di tahun depan",
+  "ans": "If the city council had passed the budget, the new bus lanes would be opening next year.",
+  "why": "Anggarannya tidak disahkan, dan akibatnya tahun depan, jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If the city council had passed the budget, the new bus lanes would have opened next year.",
+    "Would have + V3 untuk akibat lampau; ada next year, jadi pakai would be opening."
+   ],
+   [
+    "If the city council had passed the budget, the new bus lanes will open next year.",
+    "Will untuk hal nyata; anggarannya tidak disahkan, jadi pakai would be opening."
+   ],
+   [
+    "If the city council had passed the budget, the new bus lanes would opened next year.",
+    "Setelah would tidak dipakai V2; pakai would be opening."
+   ]
+  ],
+  "alt": [
+   "If the city council had passed the budget, the new bus lanes would open next year."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya saya menerima mutasi ke Balikpapan, bulan depan saya pindah ke sana.",
+  "prompt": "If I had accepted the transfer to Balikpapan, I ___ (move) there next month.",
+  "hint": "akibat di bulan depan",
+  "ans": "If I had accepted the transfer to Balikpapan, I would be moving there next month.",
+  "why": "Tawarannya sudah ditolak, tetapi pindahnya bulan depan, jadi pakai would be + V-ing.",
+  "wrong": [
+   [
+    "If I had accepted the transfer to Balikpapan, I would have moved there next month.",
+    "Would have + V3 untuk akibat lampau; ada next month, jadi pakai would be moving."
+   ],
+   [
+    "If I had accepted the transfer to Balikpapan, I will move there next month.",
+    "Will untuk hal nyata; mutasinya ditolak, jadi pakai would be moving."
+   ],
+   [
+    "If I had accepted the transfer to Balikpapan, I would be move there next month.",
+    "Setelah would be dipakai V-ing: moving."
+   ]
+  ],
+  "alt": [
+   "If I had accepted the transfer to Balikpapan, I would move there next month."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena subsidi pemerintah, banyak petani kecil sudah bangkrut tahun lalu.",
+  "prompt": "But for the government's subsidy, many small farmers ___ (go) bankrupt last year.",
+  "hint": "but for, akibat lampau",
+  "ans": "But for the government's subsidy, many small farmers would have gone bankrupt last year.",
+  "why": "But for + kata benda artinya 'kalau bukan karena'; akibatnya tahun lalu, jadi pakai would have + V3.",
+  "wrong": [
+   [
+    "But for the government's subsidy, many small farmers would go bankrupt last year.",
+    "Would + V1 untuk akibat sekarang; ada last year, jadi pakai would have gone."
+   ],
+   [
+    "But for the government's subsidy, many small farmers had gone bankrupt last year.",
+    "Had + V3 tidak dipakai di klausa akibat; pakai would have gone."
+   ],
+   [
+    "But for the government's subsidy, many small farmers would have went bankrupt last year.",
+    "Setelah have dipakai V3: gone, bukan went."
+   ]
+  ],
+  "alt": [
+   "But for the government's subsidy, many small farmers could have gone bankrupt last year.",
+   "But for the government's subsidy, many small farmers might have gone bankrupt last year."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Tanpa rekomendasimu, saya tidak akan mendapat posisi itu tahun lalu.",
+  "prompt": "Without your recommendation, I ___ (not / get) the position last year.",
+  "hint": "without, akibat lampau",
+  "ans": "Without your recommendation, I would not have got the position last year.",
+  "why": "Without + kata benda menggantikan klausa if; akibatnya tahun lalu, jadi pakai would not have + V3.",
+  "wrong": [
+   [
+    "Without your recommendation, I would not get the position last year.",
+    "Would + V1 untuk akibat sekarang; ada last year, jadi pakai would not have got."
+   ],
+   [
+    "Without your recommendation, I will not have got the position last year.",
+    "Will tidak dipakai untuk pengandaian; pakai would not have got."
+   ],
+   [
+    "Without your recommendation, I would not have get the position last year.",
+    "Setelah have dipakai V3: got/gotten."
+   ]
+  ],
+  "alt": [
+   "Without your recommendation, I would not have gotten the position last year.",
+   "Without your recommendation, I could not have got the position last year.",
+   "Without your recommendation, I could not have gotten the position last year."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena hujan deras, upacaranya sudah diadakan di luar ruangan kemarin.",
+  "prompt": "But for the heavy rain, the ceremony ___ (hold) outdoors yesterday.",
+  "hint": "but for, pasif lampau",
+  "ans": "But for the heavy rain, the ceremony would have been held outdoors yesterday.",
+  "why": "Upacara diadakan orang (pasif) dan kejadiannya kemarin, jadi pakai would have been + V3.",
+  "wrong": [
+   [
+    "But for the heavy rain, the ceremony would have held outdoors yesterday.",
+    "Upacara tidak mengadakan sesuatu; perlu pasif: would have been held."
+   ],
+   [
+    "But for the heavy rain, the ceremony would be held outdoors yesterday.",
+    "Would be + V3 untuk sekarang; ada yesterday, jadi pakai would have been held."
+   ],
+   [
+    "But for the heavy rain, the ceremony had been held outdoors yesterday.",
+    "Had been + V3 tidak dipakai di klausa akibat; pakai would have been held."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Tanpa aturan baru itu, sampah plastik di Bali pasti jauh lebih parah sekarang.",
+  "prompt": "Without the new regulations, plastic waste in Bali ___ (be) much worse now.",
+  "hint": "without, akibat sekarang",
+  "ans": "Without the new regulations, plastic waste in Bali would be much worse now.",
+  "why": "Without + kata benda, akibatnya sekarang (now), jadi pakai would + V1: would be.",
+  "wrong": [
+   [
+    "Without the new regulations, plastic waste in Bali will be much worse now.",
+    "Will untuk hal nyata; aturannya ada, jadi pengandaian pakai would be."
+   ],
+   [
+    "Without the new regulations, plastic waste in Bali would have been much worse now.",
+    "Would have been untuk akibat lampau; ada now, jadi pakai would be."
+   ],
+   [
+    "Without the new regulations, plastic waste in Bali is much worse now.",
+    "Kalimat ini pengandaian, jadi perlu would be, bukan is."
+   ]
+  ],
+  "alt": [
+   "Without the new regulations, plastic waste in Bali might be much worse now."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena dukungan Pak Wahyu, koperasi itu sudah tutup bertahun-tahun lalu.",
+  "prompt": "___ (but for / Pak Wahyu's support), the cooperative would have closed years ago.",
+  "hint": "but for + kata benda",
+  "ans": "But for Pak Wahyu's support, the cooperative would have closed years ago.",
+  "why": "But for langsung diikuti kata benda (Pak Wahyu's support), tanpa subjek dan kata kerja.",
+  "wrong": [
+   [
+    "But for Pak Wahyu supported us, the cooperative would have closed years ago.",
+    "Setelah but for dipakai kata benda, bukan klausa: But for Pak Wahyu's support."
+   ],
+   [
+    "Unless Pak Wahyu's support, the cooperative would have closed years ago.",
+    "Unless harus diikuti klausa; dengan kata benda pakai but for."
+   ],
+   [
+    "If not Pak Wahyu's support, the cooperative would have closed years ago.",
+    "If not bukan bentuk yang benar; pakai But for Pak Wahyu's support."
+   ]
+  ],
+  "alt": [
+   "Without Pak Wahyu's support, the cooperative would have closed years ago.",
+   "If it had not been for Pak Wahyu's support, the cooperative would have closed years ago.",
+   "Had it not been for Pak Wahyu's support, the cooperative would have closed years ago."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Tanpa penerjemah, delegasi tidak akan memahami sepatah kata pun dalam negosiasi kemarin.",
+  "prompt": "Without the interpreter, the delegation ___ (not / understand) a word of yesterday's negotiation.",
+  "hint": "without, kejadian kemarin",
+  "ans": "Without the interpreter, the delegation would not have understood a word of yesterday's negotiation.",
+  "why": "Negosiasinya kemarin, jadi akibat yang dibayangkan pakai would not have + V3.",
+  "wrong": [
+   [
+    "Without the interpreter, the delegation would not understand a word of yesterday's negotiation.",
+    "Would + V1 untuk akibat sekarang; negosiasinya kemarin, jadi pakai would not have understood."
+   ],
+   [
+    "Without the interpreter, the delegation had not understood a word of yesterday's negotiation.",
+    "Had + V3 tidak dipakai di klausa akibat; pakai would not have understood."
+   ],
+   [
+    "Without the interpreter, the delegation would not have understand a word of yesterday's negotiation.",
+    "Setelah have dipakai V3: understood."
+   ]
+  ],
+  "alt": [
+   "Without the interpreter, the delegation could not have understood a word of yesterday's negotiation."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena macet di Jalan Sudirman, kami sudah tiba sebelum menteri kemarin.",
+  "prompt": "But for the traffic on Jalan Sudirman, we ___ (arrive) before the minister yesterday.",
+  "hint": "but for, kejadian kemarin",
+  "ans": "But for the traffic on Jalan Sudirman, we would have arrived before the minister yesterday.",
+  "why": "But for + kata benda, akibatnya kemarin, jadi pakai would have + V3.",
+  "wrong": [
+   [
+    "But for the traffic on Jalan Sudirman, we would arrive before the minister yesterday.",
+    "Would + V1 untuk akibat sekarang; ada yesterday, jadi pakai would have arrived."
+   ],
+   [
+    "But for the traffic on Jalan Sudirman, we had arrived before the minister yesterday.",
+    "Had + V3 tidak dipakai di klausa akibat; pakai would have arrived."
+   ],
+   [
+    "But for the traffic on Jalan Sudirman, we will have arrived before the minister yesterday.",
+    "Will tidak dipakai untuk pengandaian; pakai would have arrived."
+   ]
+  ],
+  "alt": [
+   "But for the traffic on Jalan Sudirman, we could have arrived before the minister yesterday."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya saya tahu soal merger itu, saya sudah menjual saham saya.",
+  "prompt": "___ (I / know) about the merger, I would have sold my shares.",
+  "hint": "inversi tanpa if, lampau",
+  "ans": "Had I known about the merger, I would have sold my shares.",
+  "why": "Tanpa if, had pindah ke depan subjek: Had I known = If I had known.",
+  "wrong": [
+   [
+    "Did I know about the merger, I would have sold my shares.",
+    "Inversi pengandaian lampau memakai had, bukan did: Had I known."
+   ],
+   [
+    "Had I knew about the merger, I would have sold my shares.",
+    "Setelah had dipakai V3: known."
+   ],
+   [
+    "If I would have known about the merger, I would have sold my shares.",
+    "Would tidak dipakai di klausa if; pakai Had I known."
+   ]
+  ],
+  "alt": [
+   "If I had known about the merger, I would have sold my shares."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena para relawan, festival di Solo itu pasti berantakan.",
+  "prompt": "___ (it / not / be) for the volunteers, the festival in Solo would have been a disaster.",
+  "hint": "inversi, kalau bukan karena",
+  "ans": "Had it not been for the volunteers, the festival in Solo would have been a disaster.",
+  "why": "Akibatnya lampau, jadi pakai Had it not been for = If it had not been for.",
+  "wrong": [
+   [
+    "Had it not be for the volunteers, the festival in Solo would have been a disaster.",
+    "Setelah had dipakai V3: been."
+   ],
+   [
+    "Has it not been for the volunteers, the festival in Solo would have been a disaster.",
+    "Inversi pengandaian memakai had, bukan has."
+   ],
+   [
+    "Were it not been for the volunteers, the festival in Solo would have been a disaster.",
+    "Were it not for untuk sekarang dan tanpa been; untuk lampau pakai Had it not been."
+   ]
+  ],
+  "alt": [
+   "If it had not been for the volunteers, the festival in Solo would have been a disaster."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Kalau bukan karena pengalamannya, dewan tidak akan menyetujui rencana ini.",
+  "prompt": "___ (it / not / be) for her experience, the board would not approve this plan.",
+  "hint": "inversi, keadaan sekarang",
+  "ans": "Were it not for her experience, the board would not approve this plan.",
+  "why": "Akibatnya sekarang (would approve), jadi pakai Were it not for = If it were not for.",
+  "wrong": [
+   [
+    "Was it not for her experience, the board would not approve this plan.",
+    "Inversi pengandaian memakai were, bukan was: Were it not for."
+   ],
+   [
+    "Were not it for her experience, the board would not approve this plan.",
+    "Not diletakkan setelah subjek: Were it not."
+   ],
+   [
+    "Had it not for her experience, the board would not approve this plan.",
+    "Had it not perlu been dan untuk lampau; di sini pakai Were it not."
+   ]
+  ],
+  "alt": [
+   "If it were not for her experience, the board would not approve this plan.",
+   "If it was not for her experience, the board would not approve this plan."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Jika Anda memerlukan informasi lebih lanjut, silakan hubungi kantor kami di Medan.",
+  "prompt": "___ (you / need) any further information, please contact our office in Medan.",
+  "hint": "inversi should, formal",
+  "ans": "Should you need any further information, please contact our office in Medan.",
+  "why": "Should di depan subjek adalah cara formal menulis 'jika': Should you need = If you need.",
+  "wrong": [
+   [
+    "Should you needed any further information, please contact our office in Medan.",
+    "Setelah should dipakai V1: need."
+   ],
+   [
+    "Should you to need any further information, please contact our office in Medan.",
+    "Setelah should tidak dipakai to: Should you need."
+   ],
+   [
+    "Would you need any further information, please contact our office in Medan.",
+    "Inversi pengandaian ini memakai should, bukan would."
+   ]
+  ],
+  "alt": [
+   "If you need any further information, please contact our office in Medan.",
+   "If you should need any further information, please contact our office in Medan."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Jika klien membatalkan pesanan, kami akan mengembalikan uang muka dalam 14 hari.",
+  "prompt": "___ (the client / cancel) the order, we will refund the deposit within 14 days.",
+  "hint": "inversi should, kontrak",
+  "ans": "Should the client cancel the order, we will refund the deposit within 14 days.",
+  "why": "Should di depan subjek berarti 'jika', lalu V1: Should the client cancel.",
+  "wrong": [
+   [
+    "Should the client cancels the order, we will refund the deposit within 14 days.",
+    "Setelah should dipakai V1 tanpa -s: cancel."
+   ],
+   [
+    "Should the client cancelled the order, we will refund the deposit within 14 days.",
+    "Setelah should dipakai V1: cancel."
+   ],
+   [
+    "The client should cancel the order, we will refund the deposit within 14 days.",
+    "Tanpa inversi artinya 'seharusnya', bukan 'jika'; pakai Should the client cancel."
+   ]
+  ],
+  "alt": [
+   "If the client cancels the order, we will refund the deposit within 14 days.",
+   "If the client should cancel the order, we will refund the deposit within 14 days."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya pemerintah menaikkan harga BBM lagi, tarif angkutan umum akan naik tajam.",
+  "prompt": "___ (the government / raise) fuel prices again, public transport fares would rise sharply.",
+  "hint": "inversi were to",
+  "ans": "Were the government to raise fuel prices again, public transport fares would rise sharply.",
+  "why": "Were + subjek + to V1 adalah bentuk formal untuk andai-andai: = If the government raised.",
+  "wrong": [
+   [
+    "Were the government raise fuel prices again, public transport fares would rise sharply.",
+    "Setelah subjek perlu to: Were the government to raise."
+   ],
+   [
+    "Was the government to raise fuel prices again, public transport fares would rise sharply.",
+    "Inversi pengandaian memakai were, bukan was."
+   ],
+   [
+    "Did the government raise fuel prices again, public transport fares would rise sharply.",
+    "Did tidak dipakai untuk inversi pengandaian; pakai Were the government to raise."
+   ]
+  ],
+  "alt": [
+   "If the government raised fuel prices again, public transport fares would rise sharply.",
+   "If the government were to raise fuel prices again, public transport fares would rise sharply."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya kami menerima dokumennya lebih awal, visanya sudah terbit tepat waktu.",
+  "prompt": "___ (we / receive) the documents earlier, the visa would have been issued on time.",
+  "hint": "inversi had, lampau",
+  "ans": "Had we received the documents earlier, the visa would have been issued on time.",
+  "why": "Akibatnya lampau, jadi tanpa if pakai Had + subjek + V3.",
+  "wrong": [
+   [
+    "Have we received the documents earlier, the visa would have been issued on time.",
+    "Inversi pengandaian lampau memakai had, bukan have."
+   ],
+   [
+    "Had we receive the documents earlier, the visa would have been issued on time.",
+    "Setelah had dipakai V3: received."
+   ],
+   [
+    "Did we receive the documents earlier, the visa would have been issued on time.",
+    "Did tidak dipakai untuk inversi pengandaian; pakai Had we received."
+   ]
+  ],
+  "alt": [
+   "If we had received the documents earlier, the visa would have been issued on time."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Seandainya Pak Budi tidak turun tangan, sengketa itu sudah sampai ke pengadilan.",
+  "prompt": "___ (Pak Budi / not / intervene), the dispute would have reached the court.",
+  "hint": "inversi had, negatif",
+  "ans": "Had Pak Budi not intervened, the dispute would have reached the court.",
+  "why": "Bentuk negatif inversi: Had + subjek + not + V3, tanpa singkatan hadn't.",
+  "wrong": [
+   [
+    "Hadn't Pak Budi intervened, the dispute would have reached the court.",
+    "Inversi pengandaian tidak memakai singkatan; not diletakkan setelah subjek."
+   ],
+   [
+    "Had Pak Budi not intervene, the dispute would have reached the court.",
+    "Setelah had dipakai V3: intervened."
+   ],
+   [
+    "Did Pak Budi not intervene, the dispute would have reached the court.",
+    "Did tidak dipakai untuk inversi pengandaian; pakai Had Pak Budi not intervened."
+   ]
+  ],
+  "alt": [
+   "If Pak Budi had not intervened, the dispute would have reached the court."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Jika ada masalah selama audit, Bu Lestari akan menanganinya sendiri.",
+  "prompt": "___ (any problems / arise) during the audit, Bu Lestari will handle them personally.",
+  "hint": "inversi should, formal",
+  "ans": "Should any problems arise during the audit, Bu Lestari will handle them personally.",
+  "why": "Should di depan subjek berarti 'jika', lalu V1: Should any problems arise.",
+  "wrong": [
+   [
+    "Should any problems arisen during the audit, Bu Lestari will handle them personally.",
+    "Setelah should dipakai V1: arise."
+   ],
+   [
+    "Should any problems arises during the audit, Bu Lestari will handle them personally.",
+    "Setelah should dipakai V1 tanpa -s: arise."
+   ],
+   [
+    "Would any problems arise during the audit, Bu Lestari will handle them personally.",
+    "Inversi pengandaian ini memakai should, bukan would."
+   ]
+  ],
+  "alt": [
+   "If any problems arise during the audit, Bu Lestari will handle them personally.",
+   "If any problems should arise during the audit, Bu Lestari will handle them personally."
+  ],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Andai saja tahun lalu saya tidak setuju menjadi ketua panitia; itu menyita hidup saya.",
+  "prompt": "I wish I ___ (not / agree) to chair the committee last year; it has taken over my life.",
+  "hint": "wish, penyesalan lampau",
+  "ans": "I wish I had not agreed to chair the committee last year; it has taken over my life.",
+  "why": "Penyesalan tentang masa lalu (last year) setelah wish memakai had not + V3.",
+  "wrong": [
+   [
+    "I wish I did not agree to chair the committee last year; it has taken over my life.",
+    "V2 setelah wish untuk keadaan sekarang; ini tahun lalu, jadi pakai had not agreed."
+   ],
+   [
+    "I wish I would not agree to chair the committee last year; it has taken over my life.",
+    "Would setelah wish untuk keinginan agar sesuatu berubah; untuk penyesalan lampau pakai had not agreed."
+   ],
+   [
+    "I wish I have not agreed to chair the committee last year; it has taken over my life.",
+    "Have + V3 tidak dipakai setelah wish; pakai had not agreed."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Andai saja menteri berkonsultasi dengan warga sebelum menyetujui jalan tol itu tahun lalu.",
+  "prompt": "If only the minister ___ (consult) local residents before approving the toll road last year.",
+  "hint": "if only, penyesalan lampau",
+  "ans": "If only the minister had consulted local residents before approving the toll road last year.",
+  "why": "Penyesalan tentang masa lalu (last year) setelah if only memakai had + V3.",
+  "wrong": [
+   [
+    "If only the minister consulted local residents before approving the toll road last year.",
+    "V2 setelah if only untuk keadaan sekarang; ini tahun lalu, jadi pakai had consulted."
+   ],
+   [
+    "If only the minister would have consulted local residents before approving the toll road last year.",
+    "Would tidak dipakai setelah if only; pakai had consulted."
+   ],
+   [
+    "If only the minister has consulted local residents before approving the toll road last year.",
+    "Has + V3 tidak dipakai setelah if only; pakai had consulted."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Rina menyesal tidak bersuara di rapat dan malah diam saja.",
+  "prompt": "Rina wishes she ___ (speak up) at the meeting instead of staying silent.",
+  "hint": "wish, rapat sudah lewat",
+  "ans": "Rina wishes she had spoken up at the meeting instead of staying silent.",
+  "why": "Rapatnya sudah lewat, jadi penyesalan setelah wish memakai had + V3.",
+  "wrong": [
+   [
+    "Rina wishes she spoke up at the meeting instead of staying silent.",
+    "V2 setelah wish untuk keadaan sekarang; rapatnya sudah lewat, jadi pakai had spoken up."
+   ],
+   [
+    "Rina wishes she would speak up at the meeting instead of staying silent.",
+    "Would setelah wish untuk keinginan ke depan; untuk penyesalan lampau pakai had spoken up."
+   ],
+   [
+    "Rina wishes she has spoken up at the meeting instead of staying silent.",
+    "Has + V3 tidak dipakai setelah wish; pakai had spoken up."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Saya berharap manajer kami berhenti mengubah tenggat setiap minggu.",
+  "prompt": "I wish our manager ___ (stop) changing the deadlines every week.",
+  "hint": "wish, kebiasaan menjengkelkan",
+  "ans": "I wish our manager would stop changing the deadlines every week.",
+  "why": "Untuk kebiasaan orang lain yang menjengkelkan dan ingin diubah, setelah wish pakai would + V1.",
+  "wrong": [
+   [
+    "I wish our manager stops changing the deadlines every week.",
+    "Setelah wish tidak dipakai bentuk sekarang; pakai would stop."
+   ],
+   [
+    "I wish our manager will stop changing the deadlines every week.",
+    "Will tidak dipakai setelah wish; pakai would stop."
+   ],
+   [
+    "I wish our manager had stopped changing the deadlines every week.",
+    "Had + V3 untuk penyesalan lampau; ini kebiasaan yang masih terjadi, jadi pakai would stop."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Andai saja kita berinvestasi di keamanan siber sebelum kebocoran data itu.",
+  "prompt": "If only we ___ (invest) in cybersecurity before the data breach.",
+  "hint": "if only, sebelum kejadian",
+  "ans": "If only we had invested in cybersecurity before the data breach.",
+  "why": "Kebocoran datanya sudah terjadi, jadi penyesalan setelah if only memakai had + V3.",
+  "wrong": [
+   [
+    "If only we invested in cybersecurity before the data breach.",
+    "V2 setelah if only untuk keadaan sekarang; kebocorannya sudah terjadi, jadi pakai had invested."
+   ],
+   [
+    "If only we would invest in cybersecurity before the data breach.",
+    "Would setelah if only untuk keinginan ke depan; untuk penyesalan lampau pakai had invested."
+   ],
+   [
+    "If only we have invested in cybersecurity before the data breach.",
+    "Have + V3 tidak dipakai setelah if only; pakai had invested."
+   ]
+  ],
+  "alt": [],
+  "orders": []
+ },
+ {
+  "set": "cond6",
+  "promptId": "Banyak warga kini menyesal kota membangun mal di atas bekas sawah itu.",
+  "prompt": "Many residents now wish the city ___ (not / build) the mall on the old rice fields.",
+  "hint": "wish, mal sudah dibangun",
+  "ans": "Many residents now wish the city had not built the mall on the old rice fields.",
+  "why": "Malnya sudah dibangun, jadi penyesalan setelah wish memakai had not + V3.",
+  "wrong": [
+   [
+    "Many residents now wish the city did not build the mall on the old rice fields.",
+    "V2 setelah wish untuk keadaan sekarang; malnya sudah dibangun, jadi pakai had not built."
+   ],
+   [
+    "Many residents now wish the city will not build the mall on the old rice fields.",
+    "Will tidak dipakai setelah wish; pakai had not built."
+   ],
+   [
+    "Many residents now wish the city has not built the mall on the old rice fields.",
+    "Has + V3 tidak dipakai setelah wish; pakai had not built."
+   ]
+  ],
+  "alt": [],
+  "orders": []
  }
 ]

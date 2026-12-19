@@ -134,7 +134,7 @@ export const MODAL_DETAIL: Detail = {
     ],
   ],
   advanced: {
-    title: "menebak, dan modal untuk masa lampau",
+    title: "menebak, modal untuk masa lampau, dan bentuk lanjutan",
     steps: [
       {
         t: "Menebak: must be, might be, can't be",
@@ -161,6 +161,20 @@ export const MODAL_DETAIL: Detail = {
           ],
           ["We could have taken a taxi.", "Sebenarnya kita bisa naik taksi."],
           ["She must have forgotten.", "Dia (pr) pasti lupa."],
+        ],
+      },
+      {
+        t: "Bentuk lanjutan: would have had to, might well have, needn't have",
+        b: "Would have had to berarti terpaksa harus (seandainya). Might well have berarti sangat mungkin sudah. Needn't have + V3 berarti sudah dilakukan tapi ternyata tidak perlu, berbeda dengan didn't need to yang berarti tidak perlu dan memang tidak dilakukan.",
+        ex: [
+          [
+            "Without the extension, we would have had to cancel the event.",
+            "Tanpa perpanjangan, kami terpaksa membatalkan acaranya.",
+          ],
+          [
+            "You needn't have brought a gift, but thank you.",
+            "Kamu sebenarnya tidak perlu membawa hadiah, tapi terima kasih.",
+          ],
         ],
       },
     ],
