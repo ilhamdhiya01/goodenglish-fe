@@ -490,4 +490,184 @@ export const SCENARIO_ROLEPLAY: Record<string, ScenarioRoleplay> = {
       { en: "Suggest a solution", id: "Usulkan jalan keluar" },
     ],
   },
+  contract: {
+    roleAi: "Pak Hendra, a packaging supplier who wants a 12% price increase",
+    roleUser: "a procurement manager renewing the supplier contract",
+    mission:
+      "Acknowledge the supplier's position, push back on the 12% increase, offer a longer commitment in exchange for a lower price, and agree on terms you can take to your finance team.",
+    missionId:
+      "Akui posisi pemasok, tolak kenaikan 12% dengan halus, tawarkan komitmen lebih lama sebagai ganti harga lebih rendah, lalu sepakati syarat yang bisa kamu bawa ke tim keuangan.",
+    steps: [
+      {
+        en: "Acknowledge their position and push back on 12%",
+        id: "Akui posisinya dan tolak 12% dengan halus",
+      },
+      {
+        en: "Offer a longer contract in exchange for a lower price",
+        id: "Tawarkan kontrak lebih lama sebagai ganti harga lebih rendah",
+      },
+      { en: "Make a conditional concession", id: "Beri konsesi bersyarat" },
+      {
+        en: "Summarise the agreed terms",
+        id: "Rangkum syarat yang disepakati",
+      },
+    ],
+  },
+  badnews: {
+    roleAi:
+      "Ms Tan, a key client whose marketing campaign depends on the launch date",
+    roleUser: "the project lead who must announce a three-week delay",
+    mission:
+      "Break the news of the delay clearly and early in the call, explain the reason honestly, take responsibility for the late warning, and offer concrete steps to limit the impact.",
+    missionId:
+      "Sampaikan kabar mundurnya peluncuran dengan jelas di awal, jelaskan alasannya dengan jujur, akui keterlambatan memberi kabar, lalu tawarkan langkah konkret untuk membatasi dampaknya.",
+    steps: [
+      {
+        en: "Break the news clearly and give the new date",
+        id: "Sampaikan kabarnya dengan jelas dan beri tanggal baru",
+      },
+      {
+        en: "Explain the reason honestly",
+        id: "Jelaskan alasannya dengan jujur",
+      },
+      {
+        en: "Take responsibility for the late warning",
+        id: "Akui keterlambatan memberi kabar",
+      },
+      {
+        en: "Offer concrete steps to soften the impact",
+        id: "Tawarkan langkah konkret untuk meringankan dampaknya",
+      },
+    ],
+  },
+  mediate: {
+    roleAi:
+      "Dimas and Sari, two colleagues who are frustrated with each other over late design changes",
+    roleUser: "the team lead mediating between them",
+    mission:
+      "Set a neutral tone, let each person explain their side, reframe the conflict as a shared problem, and get both of them to agree on a concrete way of working.",
+    missionId:
+      "Ciptakan suasana netral, biarkan tiap orang menjelaskan sisinya, bingkai ulang konflik sebagai masalah bersama, lalu ajak keduanya menyepakati cara kerja yang konkret.",
+    steps: [
+      {
+        en: "Set a neutral tone for the conversation",
+        id: "Ciptakan suasana netral",
+      },
+      {
+        en: "Summarise each side to show you've listened",
+        id: "Rangkum tiap sisi untuk menunjukkan kamu mendengar",
+      },
+      {
+        en: "Reframe it as a shared problem",
+        id: "Bingkai ulang sebagai masalah bersama",
+      },
+      {
+        en: "Get agreement on a concrete next step",
+        id: "Dapatkan kesepakatan langkah konkret",
+      },
+    ],
+  },
+  "interview-media": {
+    roleAi:
+      "a foreign journalist asking tough questions about a community recycling programme",
+    roleUser: "the founder of a recycling programme in Yogyakarta",
+    mission:
+      "Explain what the programme does and why it works, respond to criticism without getting defensive, correct a false claim calmly, and finish with a clear message about the future.",
+    missionId:
+      "Jelaskan apa yang dilakukan program dan mengapa berhasil, tanggapi kritik tanpa defensif, luruskan klaim yang keliru dengan tenang, lalu tutup dengan pesan yang jelas soal masa depan.",
+    steps: [
+      {
+        en: "Explain how the programme works",
+        id: "Jelaskan cara kerja program",
+      },
+      {
+        en: "Respond to criticism without getting defensive",
+        id: "Tanggapi kritik tanpa defensif",
+      },
+      {
+        en: "Correct a false claim calmly",
+        id: "Luruskan klaim yang keliru dengan tenang",
+      },
+      {
+        en: "Finish with a clear message about the future",
+        id: "Tutup dengan pesan jelas soal masa depan",
+      },
+    ],
+  },
+  policy: {
+    roleAi: "a friend who strongly opposes extending Car Free Day in Jakarta",
+    roleUser: "a friend who supports the policy",
+    mission:
+      "Find out why your friend disagrees, acknowledge their valid points, defend your view with reasons or examples, and end the discussion on good terms.",
+    missionId:
+      "Cari tahu kenapa temanmu tidak setuju, akui poin-poinnya yang masuk akal, pertahankan pendapatmu dengan alasan atau contoh, lalu akhiri diskusi dengan baik.",
+    steps: [
+      {
+        en: "Ask why your friend disagrees",
+        id: "Tanya kenapa temanmu tidak setuju",
+      },
+      {
+        en: "Acknowledge a valid point they make",
+        id: "Akui poin yang masuk akal darinya",
+      },
+      {
+        en: "Defend your view with a reason or example",
+        id: "Pertahankan pendapatmu dengan alasan atau contoh",
+      },
+      {
+        en: "End the discussion on good terms",
+        id: "Akhiri diskusi dengan baik",
+      },
+    ],
+  },
+  "complaint-formal": {
+    roleAi: "Mark Davies, manager of a renovation company in Melbourne",
+    roleUser: "an apartment owner unhappy with a botched kitchen renovation",
+    mission:
+      "Escalate your complaint firmly but politely, describe the defects specifically, reject the claim that they were fixed, state the outcome you want, and get a written commitment with a deadline.",
+    missionId:
+      "Eskalasi komplainmu dengan tegas tapi sopan, jelaskan kerusakannya secara spesifik, bantah klaim bahwa sudah diperbaiki, sebutkan hasil yang kamu mau, lalu dapatkan komitmen tertulis dengan tenggat.",
+    steps: [
+      {
+        en: "Explain the defects specifically",
+        id: "Jelaskan kerusakannya secara spesifik",
+      },
+      {
+        en: "Politely reject the claim that they were fixed",
+        id: "Bantah dengan sopan klaim bahwa sudah diperbaiki",
+      },
+      { en: "State the outcome you want", id: "Sebutkan hasil yang kamu mau" },
+      {
+        en: "Get a written commitment with a deadline",
+        id: "Dapatkan komitmen tertulis dengan tenggat",
+      },
+    ],
+  },
+  "culture-talk": {
+    roleAi:
+      "Lotte, a Dutch colleague curious about Indonesian communication styles",
+    roleUser: "an Indonesian colleague explaining cultural differences",
+    mission:
+      "Explain how indirect communication works in Indonesia, discuss a stereotype in a balanced way without overgeneralising, share your own perspective, and give your colleague tactful practical advice.",
+    missionId:
+      "Jelaskan cara komunikasi tidak langsung di Indonesia, bahas satu stereotip secara seimbang tanpa menggeneralisasi, bagikan sudut pandangmu sendiri, lalu beri kolegamu saran praktis dengan halus.",
+    steps: [
+      {
+        en: "Explain how indirect communication works",
+        id: "Jelaskan cara kerja komunikasi tidak langsung",
+      },
+      {
+        en: "Discuss a stereotype in a balanced way",
+        id: "Bahas stereotip secara seimbang",
+      },
+      {
+        en: "Share your own perspective",
+        id: "Bagikan sudut pandangmu sendiri",
+      },
+      {
+        en: "Give tactful practical advice",
+        id: "Beri saran praktis dengan halus",
+      },
+    ],
+  },
 };
