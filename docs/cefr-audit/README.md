@@ -234,3 +234,22 @@ Pelaksanaannya (panel guru dan data pelajar) belum ada. Sampai selesai, klaim ya
   - `sampel-validasi-frasa-beginner.csv` dan `sampel-validasi-frasa-pre.csv` berisi 100 frasa acak per level.
   - Isi kolom `cefr_manusia`.
   - Kalau kecocokan (sama atau beda satu tingkat) di bawah 80%, label model jangan dipakai untuk keputusan per kartu. Angka 80% ini usulan, sama seperti di bagian 2–3.
+
+## 9. Level C1 (`adv`, ditambahkan 2026-12-19)
+
+Level baru `adv` = C1 · Advanced. Upper tidak diubah: materi C1 yang sudah ada di upper tetap di sana. Klaimnya tetap "dirancang mengacu pada CEFR C1".
+
+### Isi
+
+| Bagian       | Jumlah                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| Kartu inti   | 713 dalam 8 minggu (`lib/content/raw/adv.js`), semuanya punya penjelasan (`notes-v2-adv.js`) |
+| Grammar      | 6 set, 180 soal: `pasif5`, `pasif6`, `cond6`, `emph3`, `modal7`, `tense7`                    |
+| Skenario     | 7 skenario main peran, setiap tujuan belajar tercakup 4 kali                                 |
+| Paket tujuan | Belum ada, menyusul. Level jalan dengan kartu inti saja                                      |
+
+### Label CEFR kosakata
+
+- Kata tunggal dicocokkan ke Oxford 3000/5000 dengan cara yang sama seperti bagian 2–3: **394 dari 394 kata yang ada di daftar berlabel C1**. 7 kata di luar Oxford 5000.
+- 312 frasa belum dinilai. Sampel 100 frasa acak (seed 2026) ada di `sampel-validasi-frasa-adv.csv`, kolom `cefr_manusia` untuk diisi, dengan aturan 80% yang sama seperti bagian 8.
+- Ekspor: `data/adv.csv`. Form ujian tetap: `kalibrasi/form-adv.csv`.

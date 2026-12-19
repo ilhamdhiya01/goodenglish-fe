@@ -22,6 +22,12 @@ Bersama: kartu ujian di panel kanan (`ExamPart` di
   `lib/helpers/__tests__/` (exam, test-engine).
 - E2E: `exams.spec.ts`.
 
+## Aturan dan keputusan
+
+- Level C1 (`adv`) memakai mesin ujian dan tes penempatan yang sama. Level
+  itu hanya muncul di pemilih level dan tes penempatan bila token pelajar
+  memuat `adv`; e2e "level C1 pada token yang memuatnya".
+
 ## Fokus audit
 
 - Syarat buka ujian, skor dan batas lulus, soal berulang, sertifikat dengan

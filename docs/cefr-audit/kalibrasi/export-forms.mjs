@@ -76,7 +76,7 @@ const text = (q) => {
 };
 const csv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
-for (const level of ["beginner", "pre", "inter", "upper"]) {
+for (const level of ["beginner", "pre", "inter", "upper", "adv"]) {
   const cefr = LEVEL_CEFR[level];
   const qs = examQuestions({
     data: levelData(level, []),

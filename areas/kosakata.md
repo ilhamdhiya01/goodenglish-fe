@@ -67,6 +67,9 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   `notes-v2-goal-index.js` (indeks, langsung); kata paket yang sudah punya
   penjelasan di level lain memakai yang lama. Pemula/Pre paket tanpa
   penjelasan.
+- `adv.js` (C1 · Advanced, 8 minggu, 713 kartu inti) belum punya paket tujuan;
+  penjelasannya di `notes-v2-adv.js`, indeks kata→id ditempel di akhir
+  `adv.js` (`R.M`).
 - `goal/<level>-<tujuan>.js`: paket kata per tujuan belajar
   (`VOCAB_GOAL[level][tujuan][minggu]`), terjemahan contohnya di file yang
   sama. Tidak ikut bundle awal: `loadGoalPacks(tujuan)` memuat paket satu
@@ -87,7 +90,7 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
 
 ## Aturan dan keputusan
 
-- Penjelasan kata ada di 6 file (`NOTE_FILES` di `lib/content/index.ts`). AppShell memuat
+- Penjelasan kata ada di 7 file (`NOTE_FILES` di `lib/content/index.ts`). AppShell memuat
   file level aktif + `extra` di latar; `useNote(kata)` memuat sisanya bila penjelasan
   yang diminta belum ada. Terjemahan contoh dari file-file itu digabung mengikuti urutan
   lama (beginner → goal), apa pun yang selesai dulu; dijaga `notes-load.test.ts`.

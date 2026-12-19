@@ -26,8 +26,14 @@ for (const f of fs.readdirSync(path.join(root, "lib/content/raw/goal"))) {
   (mod.default || mod)({ VOCAB_GOAL });
 }
 
-const LEVELS = ["beginner", "pre", "inter", "upper"];
-const CEFR = { beginner: "A1", pre: "A2", inter: "B1", upper: "B2" };
+const LEVELS = ["beginner", "pre", "inter", "upper", "adv"];
+const CEFR = {
+  beginner: "A1",
+  pre: "A2",
+  inter: "B1",
+  upper: "B2",
+  adv: "C1",
+};
 const TUJUAN = ["harian", "kerja", "luar-negeri"];
 const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 

@@ -53,7 +53,9 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
 - `lib/content/practice/*.json`: 18 bank soal (art, bedo, comp, cond, conj,
   emph, irr, modal, pasif, prep, pron, rel, rep, tag, tense, thit, ving, whb). Tiap set diberi
   level di `SET_LEVEL` (`const/practice-sets.constant.ts`), dibaca lewat
-  `setsForLevel`.
+  `setsForLevel`. Set C1 (`adv`): pasif5, pasif6, cond6, emph3, modal7,
+  tense7; diajarkan di langkah lanjutan panduan passive, conditionals, dan
+  modals (terbuka untuk upper dan adv).
 - Bertanya: rumus di `ask.js`, soal dibuat `askgen.js`.
 - Cheat sheet: `const/cheatsheet.constant.ts` (FE) dan
   `src/common/cheat-rules.ts` (BE) harus punya id aturan yang sama.

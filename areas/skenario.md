@@ -34,6 +34,9 @@ Bersama: skenario per minggu dari Peta minggu ([rencana](rencana.md),
   tujuan belajar (`tujuan` di `raw/extras.js`; tanpa tag = semua tujuan;
   tidak ada yang cocok = semua skenario level). Pilihan admin di peta hanya
   dipakai kalau cocok dengan tujuan pelajar.
+- Level C1 (`adv`) punya 7 skenario (contract, badnews, mediate,
+  interview-media, policy, complaint-formal, culture-talk); setiap tujuan
+  tercakup minimal 3 kali, dijaga `roleplay.test.ts`.
 
 ## Tes
 
