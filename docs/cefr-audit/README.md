@@ -10,13 +10,13 @@ Acuan yang dipakai:
 
 ## Status
 
-| Bagian                                    | Status                                                         |
-| ----------------------------------------- | -------------------------------------------------------------- |
-| 1. Ekspor data kosakata                   | Selesai: `data/*.csv`                                          |
-| 2. Label CEFR kosakata                    | **Menunggu** pilihan model dan acuan Oxford 3000/5000 atau EVP |
-| 3. Validasi manusia (100 kartu per level) | **Menunggu** bagian 2                                          |
-| 4. Grammar                                | Selesai, lihat di bawah                                        |
-| 5. Menyimak dan main peran                | Selesai, lihat di bawah                                        |
+| Bagian                                    | Status                                                   |
+| ----------------------------------------- | -------------------------------------------------------- |
+| 1. Ekspor data kosakata                   | Selesai: `data/*.csv`                                    |
+| 2. Label CEFR kosakata                    | Kata tunggal selesai (Oxford 3000/5000). Frasa **belum** |
+| 3. Validasi manusia (100 kartu per level) | Untuk frasa, setelah frasa dilabeli                      |
+| 4. Grammar                                | Selesai, lihat di bawah                                  |
+| 5. Menyimak dan main peran                | Selesai, lihat di bawah                                  |
 
 ## 1. Data kosakata
 
@@ -35,15 +35,48 @@ Acuan yang dipakai:
 
 Jumlah kartu inti sama dengan inventaris aplikasi. Kartu belum punya kolom level CEFR. Satu ejaan bisa muncul dengan arti berbeda, jadi pelabelan nanti dilakukan per baris (per arti), bukan per kata.
 
-## 2–3. Label CEFR kosakata (belum dikerjakan)
+## 2–3. Label CEFR kosakata
 
-Rencananya:
+### Cara
 
-- Tiap baris diberi label A1–C2 oleh model. Model harus didasarkan pada Oxford 3000/5000, dengan English Vocabulary Profile untuk kasus yang diperdebatkan.
-- Baris ditandai kalau labelnya lebih dari satu tingkat di atas target, misalnya C1 di `pre`.
-- Dibuat juga daftar kata A1/A2 Oxford 3000 yang belum ada di `beginner`/`pre`.
-- Daftar Oxford/EVP hanya dipakai sebagai acuan. Jangan simpan daftar itu di repo, karena lisensinya belum terverifikasi.
-- Validasi: sampel acak 100 baris per level dicek manusia. Kalau kesesuaiannya di bawah 80%, label model tidak dipakai. Angka ini default yang dipilih sendiri, bukan dari riset.
+- Kartu kata tunggal (tipe `w` dan `cj`) dicocokkan dengan level CEFR di **Oxford 3000/5000 by CEFR level** (PDF resmi OUP). Daftar ini mencakup A1–C1, sekitar 4.940 kata.
+- Normalisasi sebelum dicocokkan: bentuk jamak ke tunggal, ejaan Amerika ke Inggris (color → colour), dan angka serta ordinal dianggap A1 (di Core Inventory, angka termasuk fungsi A1). Kalau satu kata punya beberapa level, yang dipakai level terendah, jadi hasilnya cenderung lunak.
+- Keterbatasan: level Oxford berlaku per kata, bukan per arti. OUP sendiri menyebut level per kata hanya panduan.
+- Frasa, kolokasi, ungkapan, dan phrasal verb (tipe `col`, `ex`, `pv`, `st`) **belum** dilabeli, karena tidak ada di daftar kata Oxford. Ini perlu cara lain, misalnya Oxford Phrase List atau model ditambah validasi manusia.
+- Daftar Oxford tidak disimpan di repo, karena lisensinya belum terverifikasi. Skrip pencocokan dan daftarnya ada di luar repo.
+
+### Hasil per level
+
+Persentase dihitung dari kata yang ditemukan di Oxford.
+
+| Level    | Target | Kata tunggal ditemukan | Sesuai atau di bawah target | Satu tingkat di atas | Lebih dari satu tingkat di atas | Di luar Oxford 5000 | Frasa (belum) |
+| -------- | ------ | ---------------------- | --------------------------- | -------------------- | ------------------------------- | ------------------- | ------------- |
+| beginner | A1     | 823                    | 550 (67%)                   | 140 (17%)            | **133 (16%)**                   | 436                 | 442           |
+| pre      | A2     | 1.322                  | 719 (54%)                   | 212 (16%)            | **391 (30%)**                   | 551                 | 1.571         |
+| inter    | B1     | 396                    | 183 (46%)                   | 144 (36%)            | **69 (17%)**                    | 428                 | 702           |
+| upper    | B2     | 219                    | 164 (75%)                   | 55 (25%)             | 0 (Oxford berhenti di C1)       | 305                 | 929           |
+
+Rincian per kartu yang ditandai (lebih dari satu tingkat di atas, atau di luar Oxford 5000) ada di `data/<level>-flags.csv`, dengan kolom `temuan`.
+
+### Temuan
+
+1. **Kosakata tiap level lebih sulit dari targetnya, terutama `pre`.** 30% kata tunggal `pre` yang ditemukan sudah B2 atau C1. Contohnya deadline, feedback, submit, agenda, postpone, entrepreneur, dan awkward.
+   - Kata-kata ini tersebar di semua minggu. 208 dari kartu inti, sisanya dari paket tujuan (`kerja` 70, `luar-negeri` 70, `harian` 43).
+   - Di `beginner`, 133 kata sudah B1 ke atas, misalnya sibling, ceiling, curriculum, scholarship, dan bagian tubuh seperti elbow dan wrist.
+   - Ini **tidak** membuat label mengklaim terlalu tinggi, karena isinya justru di atas label. Masalahnya pedagogis: beban kata untuk pelajar di level itu terlalu berat.
+2. **Kata di luar Oxford 5000 kebanyakan kosakata topik atau khusus.** Contohnya warna (turquoise, cobalt), cuaca (blizzard, monsoon), dapur (spatula, colander), kerja dan teknologi (onboarding, debug, phishing), dan bahasa santai (gonna, bestie). Sebagian kecil bentuk lampau (wrote, tried). Ini perlu review: kata topik wajar ada, tapi kata khusus seperti hovercraft atau woodworking di `beginner` terlalu jauh dari A1.
+3. **Cakupan inti A1/A2 belum lengkap.** 114 kata A1 dan 298 kata A2 Oxford tidak punya kartu di `beginner` maupun `pre`, termasuk kata di dalam kartu frasa. Contohnya man, woman, boy, girl, animal, dangerous, difficult, famous, dan nama bulan.
+   - Sebagian sudah diajarkan lewat grammar, misalnya kata ganti he, him, they.
+   - Jadi angka ini mengukur cakupan kartu, bukan seluruh pengajaran.
+   - Daftar lengkapnya tidak disimpan di repo, karena isinya potongan daftar Oxford.
+
+### Artinya untuk label CEFR
+
+- Tidak ada level yang kosakatanya di bawah target. Pemetaan 1:1 tidak mengklaim terlalu tinggi.
+- Yang perlu diputuskan sebelum atau sesudah label tampil:
+  - kata yang terlalu tinggi dipindah ke level atas atau ditandai sebagai pengayaan;
+  - kata khusus di `beginner` dikurangi;
+  - kata inti A1/A2 yang belum ada ditambahkan.
 
 ## 4. Grammar
 
