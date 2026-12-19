@@ -174,7 +174,7 @@ Yang ditambah, dimasukkan ke minggu yang temanya cocok:
 Biaya:
 
 - Status hafal pelajar untuk 171 kartu yang dihapus hilang.
-- Kartu baru perlu pelafalan, arti, contoh kalimat, dan terjemahan contoh (`ex-id.js`). Penjelasan kata (notes) untuk kartu baru menyusul.
+- Kartu baru perlu pelafalan, arti, contoh kalimat, dan terjemahan contoh (`ex-id.js`). Penjelasan kata (notes) untuk kartu baru ditambahkan belakangan (lihat di bawah).
 
 ### Yang diterapkan
 
@@ -191,3 +191,9 @@ Hasil pencocokan Oxford sesudahnya (kata tunggal):
 | pre      | 54% → **60%**               | 391 → 391 (kata bidang, dipertahankan) | 551 → 552           |
 
 Kata inti Oxford yang belum ada kartunya turun dari 114 A1 dan 298 A2 menjadi **31 A1 dan 108 A2**. Sisanya kata yang sengaja tidak dimasukkan (aturan 3).
+
+### Penjelasan kata kartu baru
+
+- 236 penjelasan baru ditambahkan di `notes-v2-extra.js`, dengan indeks kata ke id di `extras5.js`. Isinya: inti arti, pola, 3 contoh pemakaian, jebakan umum pelajar Indonesia, dan kata terkait.
+- Terjemahan 708 kalimat contoh penjelasan juga ditambahkan.
+- 39 kata lain sudah punya penjelasan dari level lain (penjelasan berlaku per ejaan), jadi penjelasan lama dipakai. Contohnya very, level, pollution, dan exciting (penjelasan gabungan excited/exciting).
