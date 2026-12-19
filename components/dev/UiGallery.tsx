@@ -186,8 +186,8 @@ const UiGallery = () => {
         </FieldLabel>
         <FieldLabel label="Level" className="w-[280px]">
           <Select defaultValue="pre">
-            <option value="beginner">Pemula</option>
-            <option value="pre">Pre-intermediate</option>
+            <option value="beginner">A1 · Beginner</option>
+            <option value="pre">A2 · Pre-intermediate</option>
           </Select>
         </FieldLabel>
       </Section>

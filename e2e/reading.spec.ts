@@ -131,7 +131,7 @@ test.describe("pelajar", () => {
     await expect(
       kv.getByText("punya / makan (mis. sarapan, makan siang)"),
     ).toBeVisible();
-    await expect(kv.getByText(/Kosakata · .* minggu 1/)).toBeVisible();
+    await expect(kv.getByText(/Kosakata [AB][12] · .* minggu 1/)).toBeVisible();
     await page.keyboard.press("Escape");
     expect(
       api.reading.filter((c) => c.call === "POST /reading/lookup"),

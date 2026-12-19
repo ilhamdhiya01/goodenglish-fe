@@ -66,23 +66,23 @@ test("pemilih level membuka keempat level dan mengganti level", async ({
   await openApp(page, "/vocab");
   await page.getByRole("button", { name: /pilih level$/ }).click();
   const pemula = page
-    .getByRole("menuitemradio", { name: /Pemula/ })
+    .getByRole("menuitemradio", { name: /Beginner/ })
     .or(
       page
         .getByRole("dialog", { name: "Pilih level" })
-        .getByRole("button", { name: /Pemula/ }),
+        .getByRole("button", { name: /Beginner/ }),
     );
   await expect(pemula).toBeVisible();
   for (const name of [
-    "Pre-intermediate",
-    "Intermediate",
-    "Upper-intermediate",
+    "A2 · Pre-intermediate",
+    "B1 · Intermediate",
+    "B2 · Upper-intermediate",
   ]) {
     await expect(page.getByText(name, { exact: true }).last()).toBeVisible();
   }
   await pemula.click();
   await expect(
-    page.getByRole("button", { name: /^Pemula.*pilih level$/ }),
+    page.getByRole("button", { name: /^A1.*pilih level$/ }),
   ).toBeVisible();
 });
 
@@ -98,7 +98,7 @@ test("Hari ini: chip di HP; di layar lebar angka di panel kanan menuju langkah b
   }
   const panel = page.getByRole("complementary", { name: "Panel samping" });
   await panel
-    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah$/ })
+    .getByRole("link", { name: /^Hari ini\s*\d+\/\d+ langkah →$/ })
     .click();
   // The day's first step is Ulang.
   await expect(page).toHaveURL(/\/review/);
@@ -120,7 +120,7 @@ test("panel kanan: Hari ini berisi checkpoint dan ujian; bisa disembunyikan dan 
     await expect(
       panel.locator("summary").filter({ hasText: name }),
     ).toBeVisible();
-  await expect(panel.getByText(/^Ujian akhir level · /)).toBeVisible();
+  await expect(panel.getByText(/^Ujian akhir level [AB][12] · /)).toBeVisible();
   await page.getByRole("button", { name: "Sembunyikan panel kanan" }).click();
   await expect(panel).toHaveCount(0);
   await page.reload();

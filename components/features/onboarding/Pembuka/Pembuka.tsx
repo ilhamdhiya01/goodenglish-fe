@@ -194,8 +194,8 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
                   on={mode === "baru"}
                   onClick={() => setMode("baru")}
                   title="Baru banget mulai"
-                  desc="Mulai dari Pemula minggu 1: kata dasar dan kalimat paling sederhana. Tanpa tes."
-                  descHp="Mulai dari Pemula minggu 1. Tanpa tes."
+                  desc="Mulai dari A1 · Beginner minggu 1: kata dasar dan kalimat paling sederhana. Tanpa tes."
+                  descHp="Mulai dari A1 minggu 1. Tanpa tes."
                   gambar="baru"
                 />
               )}

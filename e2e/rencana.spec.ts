@@ -101,7 +101,7 @@ test.describe("hari kerja", () => {
     await expect(
       isPhone(page)
         ? page.getByText("0/6 langkah", { exact: true })
-        : page.getByRole("link", { name: /^Hari ini\s*0\/6 langkah$/ }),
+        : page.getByRole("link", { name: /^Hari ini\s*0\/6 langkah →$/ }),
     ).toBeVisible();
     await expect(langkah(page)).toHaveCount(6);
     await expect(page.getByText("Selesai", { exact: true })).toHaveCount(0);
@@ -284,9 +284,11 @@ test.describe("data lama", () => {
 
   test("hari lama tetap dihitung untuk streak", async ({ page }) => {
     await at(page, TUESDAY);
-    // Phones: the line over the orbit; wider, the right panel.
+    // Phones: the line over the orbit; wider, the avatar's streak badge.
     await expect(
-      page.getByText(/Streak\s*1\s*hari/).filter({ visible: true }),
+      isPhone(page)
+        ? page.getByText(/Streak\s*1\s*hari/).filter({ visible: true })
+        : page.getByRole("img", { name: "1 hari beruntun" }).first(),
     ).toBeVisible();
   });
 });

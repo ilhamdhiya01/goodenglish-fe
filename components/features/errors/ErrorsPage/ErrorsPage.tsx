@@ -15,7 +15,7 @@ import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import Tabs from "@/components/ui/tabs";
-import { LEVELS, LV_SHORT } from "@/const/levels.constant";
+import { LEVELS, levelShort } from "@/const/levels.constant";
 import {
   ERROR_GROUP_CATEGORY,
   ERROR_GROUP_RULE,
@@ -348,7 +348,7 @@ const ErrorsPage = React.memo(
                       {g.cat}
                     </span>
                     <span className="text-[13px] font-semibold text-ink-2">
-                      {g.items.length} butir · {LV_SHORT[g.lv] || "PRE"}
+                      {g.items.length} butir · {levelShort(g.lv)}
                     </span>
                   </div>
                   {g.items.map(([wrong, right, why], k) => (

@@ -306,7 +306,7 @@ const GrammarDetail = React.memo(
           <Fold
             id="lanjutan"
             title={`Lanjutan · ${adv.title}`}
-            note="untuk level Menengah ke atas"
+            note="untuk level B1 ke atas"
             open={advOpen}
             onToggle={() => setAdvOpen(!advOpen)}
           >

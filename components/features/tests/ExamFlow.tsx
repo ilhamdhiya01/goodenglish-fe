@@ -191,7 +191,7 @@ const ExamFlow = ({
       return (
         <>
           <FocusHeader
-            title={`Ujian akhir level · ${levelName(level)}`}
+            title={`Ujian akhir level ${levelName(level)}`}
             onBack={onClose}
           />
           <div
@@ -291,7 +291,7 @@ const ExamFlow = ({
           />
           <div className="flex min-w-0 flex-col gap-1.5">
             <SectionLabel tone={attempt.passed ? "ok" : "muted"}>
-              Ujian akhir level · {levelName(level)}
+              Ujian akhir level {levelName(level)}
             </SectionLabel>
             <span className="text-2xl font-bold text-ink">{verdict}</span>
             <span className="text-sm leading-5 text-ink-2">{note}</span>
@@ -371,7 +371,7 @@ const ExamFlow = ({
 
   return (
     <TestRunner
-      title={`Ujian akhir level · ${levelName(level)}`}
+      title={`Ujian akhir level ${levelName(level)}`}
       questions={qs}
       gens={gens}
       quitMessage={(answered) =>

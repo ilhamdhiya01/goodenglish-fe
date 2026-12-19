@@ -424,7 +424,7 @@ const PlacementFlow = ({
   return (
     <TestRunner
       key={level}
-      title={`Tes penempatan · ${levelName(level)}`}
+      title={`Tes penempatan ${levelName(level)}`}
       questions={qs}
       gens={gens}
       onQuit={onClose}
