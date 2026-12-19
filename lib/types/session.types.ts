@@ -39,6 +39,8 @@ export interface SessionData {
   timeZone?: string;
   /** Google account linked for "Masuk dengan Google". Optional: older backends. */
   googleEmail?: string | null;
+  /** Its profile photo URL: the avatar; null/absent = the initial. */
+  googlePicture?: string | null;
 }
 
 export interface RedeemPayload {

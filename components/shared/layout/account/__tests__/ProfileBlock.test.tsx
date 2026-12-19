@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SessionData } from "@/lib/types/session.types";
@@ -63,5 +63,20 @@ describe("ProfileBlock", () => {
     const { container } = render(<ProfileBlock variant="side" />);
     expect(screen.getByRole("img", { name: "1 hari beruntun" })).toBeTruthy();
     expect(container.querySelector(".flame-ember")).toBeNull();
+  });
+
+  it("linked Google account: its photo; the initial if it fails to load", () => {
+    session = {
+      label: "budi santoso",
+      expiresAt: null,
+      googlePicture: "https://lh3.googleusercontent.com/a/budi",
+    };
+    const { container } = render(<ProfileBlock variant="side" />);
+    const img = container.querySelector("img")!;
+    expect(img.getAttribute("src")).toBe(session.googlePicture);
+    expect(screen.queryByText("B")).toBeNull();
+    fireEvent.error(img);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("B")).toBeTruthy();
   });
 });

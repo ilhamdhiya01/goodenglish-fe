@@ -37,7 +37,7 @@ export const GoogleDialog = ({ onClose }: { onClose: () => void }) => {
     setBusy(true);
     try {
       await unlinkGoogle();
-      const next = { ...session, googleEmail: null };
+      const next = { ...session, googleEmail: null, googlePicture: null };
       useAccessStore.getState().setSession(next);
       queryClient.setQueryData<ApiResponse<SessionData>>(
         authKeys.session(),

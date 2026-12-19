@@ -27,8 +27,6 @@ import { useRencana } from "@/lib/rencana/useRencana";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 
-import { useNavItems } from "../nav/useNavItems";
-
 // Each requirement as a ball with its icon (the orbit balls' look,
 // orb-ball), in the pastel of the matching Rencana step.
 const MARK: Record<CheckpointId, { icon: typeof LuBookOpen; ball: string }> = {
@@ -57,33 +55,6 @@ const Label = ({ children }: { children: React.ReactNode }) => (
     {children}
   </h3>
 );
-
-const Stat = ({
-  label,
-  value,
-  href,
-}: {
-  label: string;
-  value: string;
-  href?: string;
-}) => {
-  const inner = (
-    <>
-      <span className="text-[11px] font-semibold text-ink-3">{label}</span>
-      <b className="text-[13px] font-bold text-ink">{value}</b>
-    </>
-  );
-  return href ? (
-    <Link
-      href={href}
-      className="flex flex-col rounded-md no-underline focus-ring hover:[&>b]:text-link"
-    >
-      {inner}
-    </Link>
-  ) : (
-    <span className="flex flex-col">{inner}</span>
-  );
-};
 
 // "Ujian akhir level": while locked, a grey lock ball, "Masih terkunci", and
 // the share of words known on a bar towards the target; once open, waiting
@@ -273,11 +244,11 @@ export const TodayChecks = () => {
   );
 };
 
-// "Hari ini" in the right panel: the checkpoint and the exam, then today's
-// numbers. The numbers' "Hari ini" leads to the next step of the day.
+// "Hari ini" in the right panel: the checkpoint and the exam, then one line
+// of today's steps that leads to the next one. Streak and due cards are not
+// repeated here: the profile badge and the Review nav badge show them.
 const TodayPane = () => {
-  const { hari, streak } = useRencana();
-  const due = useNavItems().items.find((n) => n.id === "review")?.badge ?? 0;
+  const { hari } = useRencana();
   const next = hari.berikutnya;
   const nextHref = next
     ? next.tautan.startsWith("#")
@@ -289,15 +260,17 @@ const TodayPane = () => {
     <div className="flex min-h-full flex-col">
       <TodayChecks />
 
-      <div className="mt-auto grid grid-cols-3 gap-2 border-t border-line px-4 py-3.5">
-        <Stat label="Streak" value={`${streak} hari`} />
-        <Stat
-          label="Hari ini"
-          value={`${hari.selesai}/${hari.jumlah} langkah`}
-          href={nextHref}
-        />
-        <Stat label="Jatuh tempo" value={`${due} kartu`} href="/review" />
-      </div>
+      <Link
+        href={nextHref}
+        className="mt-auto flex items-center justify-between gap-2 border-t border-line px-4 py-3.5 no-underline focus-ring hover:[&>b]:text-link"
+      >
+        <span className="text-[11px] font-semibold text-ink-3">Hari ini</span>
+        <b className="text-[13px] font-bold text-ink">
+          {next
+            ? `${hari.selesai}/${hari.jumlah} langkah →`
+            : "Selesai hari ini"}
+        </b>
+      </Link>
     </div>
   );
 };

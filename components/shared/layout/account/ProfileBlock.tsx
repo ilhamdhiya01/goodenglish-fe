@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "classnames";
-import React from "react";
+import React, { useState } from "react";
 
 import Flame from "@/components/ui/flame";
 import { levelName } from "@/const/levels.constant";
@@ -12,7 +12,7 @@ import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
-// Who is signed in: initial, streak badge, name (token label), level ·
+// Who is signed in: Google photo (else the initial), streak badge, name (token label), level ·
 // week, and the token's end date when it is near. Top of the desktop sidebar
 // ("side") and of the phone "Lainnya" screen ("phone"); not a button.
 const DAY_MS = 86_400_000;
@@ -24,11 +24,17 @@ const ProfileBlock = ({ variant }: { variant: "side" | "phone" }) => {
   const week = useLevelStore((s) => s.week);
   const days = usePlanStore((s) => s.plan.days);
   const T = useToday();
+  // A photo URL that failed to load: show the initial instead.
+  const [broken, setBroken] = useState<string | null>(null);
   if (!session) return null;
 
   const side = variant === "side";
   const streak = streakOf(days, T);
   const lit = dayDone(days, T);
+  const photo =
+    session.googlePicture && session.googlePicture !== broken
+      ? session.googlePicture
+      : null;
   // Only near the end: then the learner should ask the admin to extend it.
   const expiring =
     session.expiresAt != null &&
@@ -55,7 +61,19 @@ const ProfileBlock = ({ variant }: { variant: "side" | "phone" }) => {
             side ? "text-[13.5px]" : "text-[21px]",
           )}
         >
-          {session.label.trim().charAt(0).toUpperCase()}
+          {photo ? (
+            // Google's photo host refuses some requests that carry a referrer.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setBroken(photo)}
+              className="size-full rounded-full object-cover"
+            />
+          ) : (
+            session.label.trim().charAt(0).toUpperCase()
+          )}
         </span>
         {streak > 0 && (
           <span
