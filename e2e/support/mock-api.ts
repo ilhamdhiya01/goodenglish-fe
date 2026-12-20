@@ -834,6 +834,34 @@ export const installMockApi = async (
       (opts.sharedWords ??= []).push(w);
       return json(route, w);
     }
+    if (path.startsWith("/admin/shared-words")) {
+      const body = req.postData() ? req.postDataJSON() : null;
+      api.reading.push({ call: `${method} ${path}`, body });
+      const list = (opts.sharedWords ??= []);
+      const id = path.split("/")[3];
+      if (!id && method === "GET") {
+        const level = new URL(req.url()).searchParams.get("level");
+        return json(
+          route,
+          list.filter((w) => !level || w.level === level),
+        );
+      }
+      const w = list.find((x) => x.id === id);
+      if (!w)
+        return json(
+          route,
+          { errors: [{ message: "shared_word_not_found" }] },
+          404,
+        );
+      if (method === "PATCH") {
+        Object.assign(w, body);
+        return json(route, w);
+      }
+      if (method === "DELETE") {
+        list.splice(list.indexOf(w), 1);
+        return json(route, null);
+      }
+    }
     if (path === "/vocab/shared-words") {
       const level = new URL(req.url()).searchParams.get("level");
       return json(
