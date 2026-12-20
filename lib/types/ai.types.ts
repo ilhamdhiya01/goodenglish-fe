@@ -13,6 +13,10 @@ export interface AiContext {
   word?: string;
   meaning?: string;
   note?: string;
+  /** The card's example sentence, its Indonesian meaning and word type. */
+  example?: string;
+  exampleId?: string;
+  wordType?: string;
   /** An Ulang mistake card, flattened to text (instead of word/meaning/note). */
   mistake?: string;
   /** That card's right sentence, stored with the question. */
@@ -23,6 +27,11 @@ export interface AiContext {
 export interface AiWord {
   word: string;
   meaning?: string;
+  /** The card's example sentence and its Indonesian meaning. */
+  example?: string;
+  exampleId?: string;
+  /** Its type as the app names it ("Phrasal verb", "Kata dasar", …). */
+  type?: string;
   /** Set when it is an Ulang mistake card: the card as text, sent as
    * context.mistake; `word` is then its right sentence. */
   mistake?: string;

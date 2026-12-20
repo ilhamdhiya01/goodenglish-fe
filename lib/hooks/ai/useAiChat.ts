@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useCallback } from "react";
 
 import { accessErrorText } from "@/const/access.constant";
-import type { WordNote } from "@/lib/content";
+import { typeDef } from "@/const/vocab-types.constant";
+import { idOf, type WordNote } from "@/lib/content";
 import { useNote } from "@/lib/hooks/useNote";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type {
@@ -16,6 +17,7 @@ import type {
 } from "@/lib/types/ai.types";
 import type { ErrorResponse } from "@/lib/types/api.types";
 import type { LevelId } from "@/lib/types/session.types";
+import type { Item } from "@/lib/types/vocab.types";
 import {
   AiError,
   deleteAiConversation,
@@ -65,8 +67,22 @@ export const cardContext = (word: AiWord, note: WordNote | null): AiContext =>
     : {
         word: word.word,
         meaning: word.meaning,
+        example: word.example,
+        exampleId: word.exampleId,
+        wordType: word.type,
         note: note ? noteText(note) : undefined,
       };
+
+/** A Kosakata card as the word Tanya AI is asked about: with its example
+ * (and that sentence's meaning) and type, so a word with several senses is
+ * explained in the one the card uses. */
+export const aiWordOf = ([t, en, , id, ex]: Item): AiWord => ({
+  word: en,
+  meaning: id,
+  example: ex ? ex.slice(0, 300) : undefined,
+  exampleId: ex ? idOf(ex)?.slice(0, 300) || undefined : undefined,
+  type: typeDef(t).label,
+});
 
 // Stored messages → what Gemini sees. Failed replies are dropped, and
 // same-role neighbours are merged so the turns alternate and start with the

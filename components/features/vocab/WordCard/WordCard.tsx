@@ -25,6 +25,7 @@ import { isCompare } from "@/lib/helpers/level-data.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
 import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
+import { aiWordOf } from "@/lib/hooks/ai/useAiChat";
 import { useExId } from "@/lib/hooks/useExId";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
 import { useNote } from "@/lib/hooks/useNote";
@@ -59,7 +60,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const custom = useProgressStore((s) => s.custom);
   const removeCustomWord = useProgressStore((s) => s.removeCustomWord);
   const hasAi = useAccessStore((s) => !!s.session?.menus.includes("ai"));
-  const aiWord = { word: en, meaning: id };
+  const aiWord = aiWordOf(it);
 
   const quiz = useVocabUiStore((s) => s.quiz);
   const flip = useVocabUiStore((s) => s.flip);
