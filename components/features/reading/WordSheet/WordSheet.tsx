@@ -8,6 +8,7 @@ import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import { LEVELS } from "@/const/levels.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
+import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import {
   findGlossary,
   findVocab,
@@ -124,6 +125,8 @@ const WordSheet = ({
     );
     setSaved(r);
     onSaved(r);
+    // The AI's explanation of the word, kept with the new card.
+    if (r.card) void ensurePersonalNote(r.card);
   };
 
   return (

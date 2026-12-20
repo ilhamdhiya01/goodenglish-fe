@@ -803,6 +803,31 @@ export const installMockApi = async (
         cached: false,
       });
     }
+    if (path === "/reading/word-note") {
+      const body = req.postDataJSON() as { lemma: string };
+      api.reading.push({ call: `${method} ${path}`, body });
+      // A verb gets an explanation; a plain noun needs none.
+      return json(
+        route,
+        body.lemma === "jump"
+          ? {
+              needsNote: true,
+              note: {
+                core: "Jump artinya melompat.",
+                forms: [["jumped", "bentuk lampau"]],
+                use: [
+                  [
+                    "The cat jumped onto the table.",
+                    "Kucing itu melompat ke meja.",
+                  ],
+                ],
+                traps: [],
+              },
+              cached: false,
+            }
+          : { needsNote: false, note: null, cached: true },
+      );
+    }
     // Admin › Bacaan › Arti kata (in memory).
     if (path.startsWith("/admin/word-meanings")) {
       const body = req.postData() ? req.postDataJSON() : null;

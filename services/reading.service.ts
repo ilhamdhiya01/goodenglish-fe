@@ -9,6 +9,7 @@ import type {
   WordMeaning,
 } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
+import type { WordNote } from "@/lib/types/vocab.types";
 import {
   API_ADMIN_READING,
   API_ADMIN_READING_PUBLISH,
@@ -18,6 +19,7 @@ import {
   API_ADMIN_WORD_MEANINGS,
   API_READING_LOOKUP,
   API_READING_TEXTS,
+  API_READING_WORD_NOTE,
 } from "@/routes";
 
 // "Bacaan" texts (goodenglish-be reading).
@@ -37,6 +39,17 @@ export const lookupWord = async (body: {
   sentence?: string;
 }): Promise<ApiResponse<LookupResult>> =>
   (await axiosInstance.post(API_READING_LOOKUP, body, { timeout: 40_000 }))
+    .data;
+
+/** "Simpan ke Ulang": the saved word's explanation, from the AI once and
+ * shared by every learner. `needsNote: false` = the word needs none. */
+export const getWordNote = async (body: {
+  lemma: string;
+  meaningId: string;
+  level: string;
+  sentence?: string;
+}): Promise<ApiResponse<{ needsNote: boolean; note: WordNote | null }>> =>
+  (await axiosInstance.post(API_READING_WORD_NOTE, body, { timeout: 40_000 }))
     .data;
 
 /** Admin: everything, drafts included. */

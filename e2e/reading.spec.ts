@@ -217,6 +217,19 @@ test.describe("pelajar", () => {
       .toEqual([
         expect.objectContaining({ en: "jump", v2: "jumped", v3: "jumped" }),
       ]);
+    // The AI's explanation is kept with the card.
+    await expect
+      .poll(
+        () =>
+          (
+            api.lastPut("custom") as
+              { note?: { core: string }; noteChecked?: boolean }[] | undefined
+          )?.[0],
+      )
+      .toMatchObject({
+        noteChecked: true,
+        note: { core: "Jump artinya melompat." },
+      });
   });
 
   test("axe: daftar, layar baca, popup kata, soal", async ({ page }) => {

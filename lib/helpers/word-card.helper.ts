@@ -33,6 +33,8 @@ export interface SaveWordResult {
   key: string;
   /** A new personal card was made. */
   created: boolean;
+  /** That card (to fetch its explanation). */
+  card?: CustomWord;
 }
 
 export const saveToReview = (
@@ -75,5 +77,5 @@ export const saveToReview = (
   P.setCustom((cs) => [...cs, card]);
   const key = itemKey(input.level, input.week, type, en);
   P.markKnown(key);
-  return { status: "scheduled", key, created: true };
+  return { status: "scheduled", key, created: true, card };
 };
