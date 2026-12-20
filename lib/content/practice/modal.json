@@ -4621,21 +4621,21 @@
  {
   "set": "modal7",
   "promptId": "Seandainya feri dibatalkan, delegasi itu terpaksa menginap semalam lagi di Labuan Bajo.",
-  "prompt": "Had the ferry been cancelled, the delegation ___ (would / have to / stay) another night in Labuan Bajo.",
+  "prompt": "Had the ferry been canceled, the delegation ___ (would / have to / stay) another night in Labuan Bajo.",
   "hint": "terpaksa menginap, andai saja",
-  "ans": "Had the ferry been cancelled, the delegation would have had to stay another night in Labuan Bajo.",
-  "why": "Had the ferry been cancelled adalah pengandaian masa lampau (inversi if), jadi kewajibannya would have had to + V1 (stay).",
+  "ans": "Had the ferry been canceled, the delegation would have had to stay another night in Labuan Bajo.",
+  "why": "Had the ferry been canceled adalah pengandaian masa lampau (inversi if), jadi kewajibannya would have had to + V1 (stay).",
   "wrong": [
    [
-    "Had the ferry been cancelled, the delegation would have to stayed another night in Labuan Bajo.",
+    "Had the ferry been canceled, the delegation would have to stayed another night in Labuan Bajo.",
     "Setelah to selalu V1, dan pengandaian lampau butuh have had: would have had to stay."
    ],
    [
-    "Had the ferry been cancelled, the delegation would had to stay another night in Labuan Bajo.",
+    "Had the ferry been canceled, the delegation would had to stay another night in Labuan Bajo.",
     "Setelah would harus have, bukan had: would have had to stay."
    ],
    [
-    "Had the ferry been cancelled, the delegation would have had to stayed another night in Labuan Bajo.",
+    "Had the ferry been canceled, the delegation would have had to stayed another night in Labuan Bajo.",
     "Setelah to selalu V1 (stay), bukan V2."
    ]
   ],
@@ -4916,22 +4916,22 @@
  },
  {
   "set": "modal7",
-  "promptId": "Dewi hampir tidak mungkin berharap dewan menyetujui anggaran sebesar itu.",
-  "prompt": "Dewi ___ (could hardly / expect) the board to approve a budget that size.",
+  "promptId": "Tahun lalu, Dewi hampir tidak mungkin berharap dewan menyetujui anggaran sebesar itu.",
+  "prompt": "Dewi ___ (could hardly / expect) the board to approve a budget that size last year.",
   "hint": "hampir mustahil berharap",
-  "ans": "Dewi could hardly have expected the board to approve a budget that size.",
+  "ans": "Dewi could hardly have expected the board to approve a budget that size last year.",
   "why": "Penilaian tentang harapan di masa lampau yang tidak masuk akal: could hardly have + V3 (expected).",
   "wrong": [
    [
-    "Dewi could hardly expected the board to approve a budget that size.",
+    "Dewi could hardly expected the board to approve a budget that size last year.",
     "Di antara could hardly dan V3 harus ada have: could hardly have expected."
    ],
    [
-    "Dewi could hardly have expect the board to approve a budget that size.",
+    "Dewi could hardly have expect the board to approve a budget that size last year.",
     "Setelah have harus V3: expected."
    ],
    [
-    "Dewi could hardly have expecting the board to approve a budget that size.",
+    "Dewi could hardly have expecting the board to approve a budget that size last year.",
     "Setelah have pakai V3 (expected), bukan bentuk -ing."
    ]
   ],
@@ -5210,7 +5210,7 @@
   "why": "Mereka tetap pulang dan tidak membatalkan rencana karena memang tidak perlu: didn't need to + V1 (cancel).",
   "wrong": [
    [
-    "As the deadline had been extended by a week, the team needn't have cancelled their holiday plans, so they went home on Friday afternoon.",
+    "As the deadline had been extended by a week, the team needn't have canceled their holiday plans, so they went home on Friday afternoon.",
     "Needn't have berarti sudah dibatalkan tapi sia-sia; padahal rencananya tidak dibatalkan: didn't need to cancel."
    ],
    [

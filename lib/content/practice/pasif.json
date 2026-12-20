@@ -3422,7 +3422,7 @@
  },
  {
   "set": "pasif5",
-  "promptId": "Kami akan mencetak brosurnya di percetakan di Bandung.",
+  "promptId": "Kami akan meminta percetakan di Bandung mencetakkan brosurnya.",
   "prompt": "We'll ___ (get / the brochures / print) at a shop in Bandung.",
   "hint": "get + objek + V3",
   "ans": "We'll get the brochures printed at a shop in Bandung.",
@@ -3450,20 +3450,20 @@
   "promptId": "Rumah Pak Budi dibobol pencuri saat ia sedang dinas ke luar kota.",
   "prompt": "Pak Budi ___ (have / his house / burgle) while he was away on business.",
   "hint": "have + objek + V3 (musibah)",
-  "ans": "Pak Budi had his house burgled while he was away on business.",
-  "why": "Have + objek + V3 juga dipakai untuk musibah yang dilakukan orang lain: had his house burgled.",
+  "ans": "Pak Budi had his house burglarized while he was away on business.",
+  "why": "Have + objek + V3 juga dipakai untuk musibah yang dilakukan orang lain: had his house burglarized.",
   "wrong": [
    [
-    "Pak Budi burgled his house while he was away on business.",
-    "Burgled his house berarti Pak Budi sendiri yang membobol rumahnya. Yang benar: had his house burgled."
+    "Pak Budi burglarized his house while he was away on business.",
+    "Burgled his house berarti Pak Budi sendiri yang membobol rumahnya. Yang benar: had his house burglarized."
    ],
    [
-    "Pak Budi had burgled his house while he was away on business.",
-    "Had burgled his house adalah past perfect aktif: ia yang membobol. Yang benar: had his house burgled."
+    "Pak Budi had burglarized his house while he was away on business.",
+    "Had burglarized his house adalah past perfect aktif: ia yang membobol. Yang benar: had his house burglarized."
    ],
    [
     "Pak Budi had his house burgle while he was away on business.",
-    "Setelah objek pada struktur ini dipakai V3 (burgled)."
+    "Setelah objek pada struktur ini dipakai V3 (burglarized)."
    ]
   ],
   "alt": [
@@ -3645,26 +3645,26 @@
  {
   "set": "pasif5",
   "promptId": "Saya merasa terhormat telah diundang berbicara di forum ini.",
-  "prompt": "I am honoured ___ (invite) to speak at this forum.",
+  "prompt": "I am honored ___ (invite) to speak at this forum.",
   "hint": "merasa terhormat telah di-",
-  "ans": "I am honoured to have been invited to speak at this forum.",
-  "why": "Saya diundang panitia sebelum saat ini → infinitif perfek pasif setelah honoured: to have been invited (atau to be invited).",
+  "ans": "I am honored to have been invited to speak at this forum.",
+  "why": "Saya diundang panitia sebelum saat ini → infinitif perfek pasif setelah honored: to have been invited (atau to be invited).",
   "wrong": [
    [
-    "I am honoured to have invited to speak at this forum.",
+    "I am honored to have invited to speak at this forum.",
     "To have invited (aktif) berarti saya yang mengundang. Saya diundang → to have been invited."
    ],
    [
-    "I am honoured being invited to speak at this forum.",
+    "I am honored being invited to speak at this forum.",
     "Honoured diikuti to-infinitive: to have been invited."
    ],
    [
-    "I am honoured to been invited to speak at this forum.",
+    "I am honored to been invited to speak at this forum.",
     "Have hilang. Yang benar to have been invited."
    ]
   ],
   "alt": [
-   "I am honoured to be invited to speak at this forum."
+   "I am honored to be invited to speak at this forum."
   ]
  },
  {
@@ -4128,22 +4128,22 @@
  {
   "set": "pasif6",
   "promptId": "Kedua perusahaan itu dikabarkan sedang merencanakan merger.",
-  "prompt": "The two companies ___ (rumour / plan) a merger.",
+  "prompt": "The two companies ___ (rumor / plan) a merger.",
   "hint": "dikabarkan sedang …",
-  "ans": "The two companies are rumoured to be planning a merger.",
-  "why": "Kabarnya sekarang dan rencananya sedang berlangsung → are rumoured to be + -ing.",
+  "ans": "The two companies are rumored to be planning a merger.",
+  "why": "Kabarnya sekarang dan rencananya sedang berlangsung → are rumored to be + -ing.",
   "wrong": [
    [
-    "The two companies is rumoured to be planning a merger.",
+    "The two companies is rumored to be planning a merger.",
     "The two companies jamak, jadi are, bukan is."
    ],
    [
-    "The two companies are rumoured planning a merger.",
-    "Setelah are rumoured dipakai to-infinitive: to be planning."
+    "The two companies are rumored planning a merger.",
+    "Setelah are rumored dipakai to-infinitive: to be planning."
    ],
    [
-    "The two companies rumour to be planning a merger.",
-    "Pola pelaporan memakai pasif are rumoured, bukan rumour."
+    "The two companies rumor to be planning a merger.",
+    "Pola pelaporan memakai pasif are rumored, bukan rumor."
    ]
   ],
   "alt": [
