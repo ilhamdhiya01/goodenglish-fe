@@ -131,7 +131,7 @@ const AskGuide = React.memo(() => {
 
       {phone ? (
         <Steps
-          key={R.id}
+          key={`steps-${R.id}`}
           steps={R.steps}
           extra={Object.fromEntries(
             R.steps.map((st, i) => [
