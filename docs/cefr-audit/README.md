@@ -265,3 +265,58 @@ Level baru `adv` = C1 · Advanced. Upper tidak diubah: materi C1 yang sudah ada 
 - Frasa B2 dipertahankan karena hanya satu tingkat di bawah target, sama seperti aturan untuk level lain. Jumlahnya 31%, sedikit di atas batas tinjau 30% yang disepakati.
 - Ini label model. Sampel 100 frasa acak ada di `sampel-validasi-frasa-adv.csv` (3 frasa yang terganti sudah diganti dengan frasa acak lain). Kolom `cefr_manusia` untuk diisi, dengan aturan 80% yang sama seperti bagian 8.
 - Ekspor: `data/adv.csv`. Form ujian tetap: `kalibrasi/form-adv.csv`.
+
+## 10. Grammar C1 (audit 2026-12-20)
+
+Acuan: Core Inventory for General English, inventori C1 hlm. 68–71 (PDF dibaca langsung), dengan English Grammar Profile sebagai pembanding sekunder. Yang dicek: 6 set C1 (180 soal) dan langkah panduan lanjutan.
+
+### Item C1 Core Inventory
+
+| Item C1                                              | Status                                                                                   |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 66 Narrative tenses termasuk pasif                   | Tercakup C1 (`tense7`, sebagian `pasif5`)                                                |
+| 67–69 Past simple, past continuous, used to (narasi) | Tercakup di level lebih rendah (`tense2`, `tense5`, `ving3–4`)                           |
+| 70 Would untuk kebiasaan lampau                      | **Belum ada**                                                                            |
+| 71–72 Past perfect dan past perfect continuous       | Tercakup C1 (`tense7`) dan B1–B2 (`whb6`, `whb8`)                                        |
+| 76 Future continuous dan future perfect              | Tercakup B2 (`tense6`), tanpa panduan                                                    |
+| 76 Future perfect continuous                         | **Belum ada** (hanya jawaban alternatif satu soal)                                       |
+| 92 Mixed conditionals masa lalu, kini, dan depan     | Tercakup C1 (`cond6`) dan B2 (`cond5`)                                                   |
+| 93 Wish / if only                                    | Tercakup C1 (`cond6`) dan B2 (`cond4`); if only tidak dijelaskan di panduan              |
+| 96 Phrasal verb yang bisa dipisah                    | **Belum ada** di grammar, hanya disinggung di penjelasan kata                            |
+| 99 Semua bentuk pasif                                | Tercakup C1 (`pasif5–6`) dan B1 (`pasif4`); will be being dan going to be + V3 belum ada |
+| 118 Modal masa lampau                                | Tercakup C1 (`modal7`) dan B1–B2 (`modal5–6`)                                            |
+| 159 Inversi setelah kata negatif                     | Tercakup C1 (`emph3`); `emph2` yang ditandai B2 sebenarnya isi C1                        |
+| 54 Kata penghubung wacana                            | Hanya di daftar kata sambung (`CONJ_L`), tanpa set latihan                               |
+
+Hitungan: 7 tercakup di C1, 3 hanya di level lebih rendah, 1 hanya di panduan, 3 belum ada.
+
+### Temuan lain
+
+- **Panduan tertinggal dari soal.** Panduan lanjutan baru mengajarkan bentuk intinya saja (no sooner, under no circumstances, but for, should you, needn't have, is said to). Sementara itu banyak bentuk yang diuji belum diajarkan di panduan mana pun:
+  - scarcely, not until, only by, so … that (`emph3`);
+  - may as well have, could hardly have, should have been + -ing, was to have + V3 (`modal7`);
+  - without, had it not been for, were … to, if only (`cond6`);
+  - will have been, modal + have been, having been, to have been, there is said to be (`pasif5–6`);
+  - was being + V3, had been + V3, would sebagai masa depan dari masa lampau, was about to (`tense7`). Panduan tense belum punya satu pun bentuk ini.
+- **Soal yang levelnya di bawah C1.** Sekitar 14 dari 180 soal menguji bentuk B1–B2:
+  - didn't need to (`modal7`), wajar sebagai pembanding needn't have;
+  - would dalam kalimat laporan (`tense7`);
+  - pasif gerund/infinitif dan present continuous passive (`pasif5`);
+  - satu soal present simple passive (`pasif6`).
+
+  Selain itu, 6 soal have/get something done (`pasif5`) tidak tercantum di C1 Core Inventory. Soal-soal ini dibiarkan karena hanya sebagian kecil set.
+
+- **Kunci yang bisa diperdebatkan:** `pasif5` "has been being built" gramatikal, tapi jarang dipakai.
+
+### Cek kunci jawaban (sampel 60 soal, 10 per set)
+
+Agen terpisah mengerjakan sampel tanpa melihat kunci. Hasilnya, semua 60 soal punya tepat satu jawaban benar. Yang diperbaiki:
+
+- dua pengecoh "would have + V3 … next year" yang masih diterima penutur asli diganti;
+- satu soal ditambah penanda lampau ("last year");
+- satu arti Indonesia diperbaiki;
+- ejaan British di semua soal C1 diganti ke ejaan Amerika (burglarized, rumored, canceled, realize, apologized, gotten, honored).
+
+### Rotasi latihan harian
+
+Mulai 2026-12-28, rumus Bertanya hanya masuk rotasi latihan harian beginner dan pre (`BERTANYA_TERBATAS_MULAI` di `lib/rencana/latihan-harian.ts`). Hari-hari sebelumnya tetap memakai rotasi lama supaya checkpoint minggu berjalan tidak bergeser. Rotasi C1 sekarang berisi 6 set.
