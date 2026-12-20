@@ -11,15 +11,17 @@ import WeekCover from "@/components/features/vocab/WeekCover/WeekCover";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
 import WordCard from "@/components/features/vocab/WordCard/WordCard";
 import Card from "@/components/ui/card";
-import { VOCAB_GOAL } from "@/lib/content";
+import { sharedItemsOf, VOCAB_GOAL } from "@/lib/content";
 import { type Flat, flatten } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { useTujuan } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
+import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 import {
   GOAL_TYPE,
   MINE_TYPE,
+  SHARED_TYPE,
   useVocabUiStore,
 } from "@/stores/useVocabUiStore";
 
@@ -62,24 +64,35 @@ const VocabPage = React.memo(() => {
     return flatten(V).filter((x) => !!x.it[6] && keys.has(x.it[6]));
   }, [custom, V]);
 
+  // "Dari bacaan": words admins added from Bacaan for this level (week 0,
+  // outside the level's cards and counts).
+  const sharedWords = useSharedWordsStore((s) => s.byLevel[level]);
+  const shared = useMemo<Flat[]>(
+    () => (sharedWords ? sharedItemsOf(level).map((it) => ({ w: 0, it })) : []),
+    [sharedWords, level],
+  );
+
   const counts = useMemo(() => {
     const c: Record<string, number> = {
       all: src.length,
       [MINE_TYPE]: personal.length,
+      [SHARED_TYPE]: shared.length,
       [GOAL_TYPE]: goal.length,
     };
     src.forEach((x) => {
       c[x.it[0]] = (c[x.it[0]] || 0) + 1;
     });
     return c;
-  }, [src, goal, personal]);
+  }, [src, goal, personal, shared]);
   const openFilter = useCallback(() => setFilter(true), []);
   let list =
     type === MINE_TYPE
       ? personal
-      : type === GOAL_TYPE
-        ? goal
-        : src.filter((x) => type === "all" || x.it[0] === type);
+      : type === SHARED_TYPE
+        ? shared
+        : type === GOAL_TYPE
+          ? goal
+          : src.filter((x) => type === "all" || x.it[0] === type);
   if (hideKnown)
     list = list.filter((x) => !known[itemKey(level, x.w, x.it[0], x.it[1])]);
   // "X vs Y" cards: read after the week's cards, not memorised or counted.
@@ -139,9 +152,16 @@ const VocabPage = React.memo(() => {
           </details>
         )}
 
-        {(d || type === MINE_TYPE) && (
+        {(d || type === MINE_TYPE || type === SHARED_TYPE) && (
           <>
             <VocabToolbar counts={counts} plan={plan} data={data} />
+            {type === SHARED_TYPE && (
+              <p className="m-0 text-[13px] leading-[18px] font-medium text-ink-2">
+                Kata tambahan dari bacaan, dipilih admin untuk semua pelajar
+                level ini. Boleh dihafal; tidak dihitung ke target level dan
+                tidak keluar di ujian.
+              </p>
+            )}
             <div className="flex flex-col gap-3 md:gap-0">
               {list.slice(0, limit).map((x) => {
                 const ik = itemKey(level, x.w, x.it[0], x.it[1]);

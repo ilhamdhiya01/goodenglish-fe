@@ -119,11 +119,12 @@ const laporKata = (jenis: "kata_ditandai" | "kata_batal", key: string) => {
   const { known, custom } = useProgressStore.getState();
   const all = allLevelsCached(custom);
   const hit = resolveItemKey(all, key);
-  const week = hit ? Number(hit.w) : null;
-  const sisa = hit
-    ? all[hit.lid].V[hit.w].items.filter(
-        (it) => !known[itemKey(hit.lid, hit.w, it[0], it[1])],
-      ).length
+  // A shared word ("Dari bacaan", week 0) belongs to no week of the level.
+  const items = hit ? all[hit.lid].V[hit.w]?.items : undefined;
+  const week = items ? Number(hit!.w) : null;
+  const sisa = items
+    ? items.filter((it) => !known[itemKey(hit!.lid, hit!.w, it[0], it[1])])
+        .length
     : null;
   laporAktivitas(jenis, {
     level: hit?.lid ?? null,

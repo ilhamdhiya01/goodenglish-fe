@@ -18,6 +18,7 @@ import { useTujuan } from "@/stores/usePlanStore";
 import {
   GOAL_TYPE,
   MINE_TYPE,
+  SHARED_TYPE,
   useVocabUiStore,
 } from "@/stores/useVocabUiStore";
 
@@ -84,6 +85,7 @@ const TYPE_TABS: [string, string][] = [
   ["all", "Semua"],
   [GOAL_TYPE, ""],
   ...Object.keys(TYPES).map((k) => [k, TYPES[k].label] as [string, string]),
+  [SHARED_TYPE, "Dari bacaan"],
   [MINE_TYPE, "Kataku (pribadi)"],
 ];
 
@@ -117,9 +119,9 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
     hideKnown && "Sembunyikan yang hafal",
     // Wider, the word type is the tab that is on; Kataku still says it
     // spans every week.
-    type === MINE_TYPE
+    type === MINE_TYPE || type === SHARED_TYPE
       ? phone
-        ? "Kataku (pribadi) · semua minggu"
+        ? `${type === MINE_TYPE ? "Kataku (pribadi)" : "Dari bacaan"} · semua minggu`
         : "semua minggu"
       : phone && type === GOAL_TYPE
         ? goalLabel
@@ -149,7 +151,7 @@ const VocabToolbar = React.memo(({ counts, plan, data }: Props) => {
             onChange={(k) => ui().setType(k)}
             // No goal tab while the packs are not loaded (offline).
             items={TYPE_TABS.filter(
-              ([k]) => k !== GOAL_TYPE || counts[k] > 0,
+              ([k]) => (k !== GOAL_TYPE && k !== SHARED_TYPE) || counts[k] > 0,
             ).map(([k, label]) => ({
               id: k,
               label: (

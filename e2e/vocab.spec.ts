@@ -247,3 +247,56 @@ for (const word of ["family", "otherwise"]) {
     }
   });
 }
+
+test.describe("Dari bacaan: kata bersama dari admin", () => {
+  test.use({
+    mock: {
+      sharedWords: [
+        {
+          id: "s1",
+          level: "pre",
+          type: "w",
+          en: "hoist",
+          pron: "HOIST",
+          meaningId: "mengerek",
+          example: "They hoisted the flag.",
+          v2: "hoisted",
+          v3: "hoisted",
+          source: "Bacaan: Flag day",
+          note: null,
+        },
+      ],
+    },
+  });
+
+  test("tampil di tab sendiri, bisa dihafal, dan tidak menambah total level", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/vocab");
+    // The week's count ("304 item · 0 hafal") stays as it is: the shared
+    // word is neither one of its cards nor counted when memorised.
+    const summary = page.getByText(/\d+ item · \d+ hafal/).first();
+    const before = (await summary.innerText()).match(
+      /\d+ item · \d+ hafal/,
+    )![0];
+    await pickVocabType(page, "Dari bacaan");
+    await expect(
+      page.getByText(/tidak dihitung ke target level/),
+    ).toBeVisible();
+    // Found by its meaning: the proof hides the English word.
+    const card = page.locator("article", { hasText: "mengerek" });
+    await expect(card).toContainText("hoist");
+    await expect(card).toContainText("hoisted");
+    await markKnown(card);
+    await expect
+      .poll(
+        () =>
+          (api.lastPut("known") as Record<string, 1> | undefined)?.[
+            "0:w:hoist"
+          ],
+      )
+      .toBe(1);
+    await expect(summary).toContainText(before);
+  });
+});

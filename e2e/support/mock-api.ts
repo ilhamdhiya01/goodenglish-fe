@@ -309,6 +309,8 @@ export interface MockOptions {
   listeningItems?: unknown[];
   /** Published Bacaan texts the learner gets (default: today's and yesterday's). */
   readingTexts?: unknown[];
+  /** "Dari bacaan": words admins added for a level (GET /vocab/shared-words). */
+  sharedWords?: { level: string; [k: string]: unknown }[];
   /**
    * Behave like the real progress API: documents have versions, saves
    * update them (a reload sees them) and a save from an outdated version
@@ -823,6 +825,13 @@ export const installMockApi = async (
         v3: w === "jump" ? "jumped" : "",
         cached: false,
       });
+    }
+    if (path === "/vocab/shared-words") {
+      const level = new URL(req.url()).searchParams.get("level");
+      return json(
+        route,
+        (opts.sharedWords ?? []).filter((w) => w.level === level),
+      );
     }
     if (path === "/reading/word-note") {
       const body = req.postDataJSON() as { lemma: string };

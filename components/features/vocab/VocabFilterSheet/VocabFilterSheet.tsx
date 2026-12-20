@@ -17,6 +17,7 @@ import { useQuizStore } from "@/stores/useQuizStore";
 import {
   GOAL_TYPE,
   MINE_TYPE,
+  SHARED_TYPE,
   useVocabUiStore,
 } from "@/stores/useVocabUiStore";
 
@@ -51,6 +52,9 @@ const VocabFilterSheet = ({
       ? [[GOAL_TYPE, goalLabel] as [string, string]]
       : []),
     ...Object.keys(TYPES).map((k) => [k, TYPES[k].label] as [string, string]),
+    ...(counts[SHARED_TYPE] > 0
+      ? [[SHARED_TYPE, "Dari bacaan"] as [string, string]]
+      : []),
     [MINE_TYPE, "Kataku"],
   ];
 
