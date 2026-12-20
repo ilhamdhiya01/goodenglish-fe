@@ -3955,16 +3955,12 @@
  },
  {
   "set": "cond6",
-  "promptId": "Seandainya Bu Ratna tidak mengundurkan diri bulan Maret, tahun depan dia sedang memimpin ekspansi ke Surabaya.",
+  "promptId": "Seandainya Bu Ratna tidak mengundurkan diri bulan Maret, tahun depan dialah yang akan memimpin ekspansi ke Surabaya.",
   "prompt": "If Bu Ratna had not resigned in March, she ___ (lead) the Surabaya expansion next year.",
   "hint": "syarat lampau, akibat depan",
   "ans": "If Bu Ratna had not resigned in March, she would be leading the Surabaya expansion next year.",
   "why": "Syaratnya lampau (had not resigned) tetapi akibatnya di masa depan (next year), jadi pakai would be + V-ing.",
   "wrong": [
-   [
-    "If Bu Ratna had not resigned in March, she would have led the Surabaya expansion next year.",
-    "Would have + V3 untuk akibat lampau; ada next year, jadi pakai would be leading."
-   ],
    [
     "If Bu Ratna had not resigned in March, she will be leading the Surabaya expansion next year.",
     "Will untuk hal nyata; ini andai-andai yang tidak terjadi, jadi pakai would be leading."
@@ -3972,6 +3968,10 @@
    [
     "If Bu Ratna had not resigned in March, she would be lead the Surabaya expansion next year.",
     "Setelah would be dipakai V-ing: would be leading."
+   ],
+   [
+    "If Bu Ratna had not resigned in March, she had led the Surabaya expansion next year.",
+    "Had led adalah past perfect, bukan akibat; akibat di masa depan memakai would be leading."
    ]
   ],
   "alt": [
@@ -4040,16 +4040,16 @@
   "why": "Pemilihannya sudah lewat, tetapi rapatnya bulan depan, jadi pakai would be + V-ing.",
   "wrong": [
    [
-    "If the board had chosen Dimas, he would have presented the annual report at next month's meeting.",
-    "Would have + V3 untuk akibat lampau; rapatnya bulan depan, jadi pakai would be presenting."
-   ],
-   [
     "If the board had chosen Dimas, he will present the annual report at next month's meeting.",
     "Will untuk hal nyata; Dimas tidak dipilih, jadi pakai would be presenting."
    ],
    [
     "If the board had chosen Dimas, he would presenting the annual report at next month's meeting.",
     "Sebelum V-ing perlu be: would be presenting."
+   ],
+   [
+    "If the board had chosen Dimas, he had presented the annual report at next month's meeting.",
+    "Had presented adalah past perfect, bukan akibat; akibat di bulan depan memakai would be presenting."
    ]
   ],
   "alt": [
@@ -4191,16 +4191,16 @@
   "promptId": "Tanpa rekomendasimu, saya tidak akan mendapat posisi itu tahun lalu.",
   "prompt": "Without your recommendation, I ___ (not / get) the position last year.",
   "hint": "without, akibat lampau",
-  "ans": "Without your recommendation, I would not have got the position last year.",
+  "ans": "Without your recommendation, I would not have gotten the position last year.",
   "why": "Without + kata benda menggantikan klausa if; akibatnya tahun lalu, jadi pakai would not have + V3.",
   "wrong": [
    [
     "Without your recommendation, I would not get the position last year.",
-    "Would + V1 untuk akibat sekarang; ada last year, jadi pakai would not have got."
+    "Would + V1 untuk akibat sekarang; ada last year, jadi pakai would not have gotten."
    ],
    [
     "Without your recommendation, I will not have got the position last year.",
-    "Will tidak dipakai untuk pengandaian; pakai would not have got."
+    "Will tidak dipakai untuk pengandaian; pakai would not have gotten."
    ],
    [
     "Without your recommendation, I would not have get the position last year.",
@@ -4463,7 +4463,7 @@
     "Setelah should dipakai V1 tanpa -s: cancel."
    ],
    [
-    "Should the client cancelled the order, we will refund the deposit within 14 days.",
+    "Should the client canceled the order, we will refund the deposit within 14 days.",
     "Setelah should dipakai V1: cancel."
    ],
    [

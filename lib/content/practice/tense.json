@@ -5038,26 +5038,26 @@
  {
   "set": "tense7",
   "promptId": "Tim sama sekali tidak menyadari bahwa kesepakatan itu akan gagal hanya seminggu kemudian.",
-  "prompt": "Little did the team realise that the deal ___ (collapse) only a week later.",
+  "prompt": "Little did the team realize that the deal ___ (collapse) only a week later.",
   "hint": "akan gagal, dari sudut lampau",
-  "ans": "Little did the team realise that the deal would collapse only a week later.",
-  "why": "'Little did the team realise' adalah sudut pandang lampau tentang kejadian sesudahnya: would + V1 (collapse).",
+  "ans": "Little did the team realize that the deal would collapse only a week later.",
+  "why": "'Little did the team realize' adalah sudut pandang lampau tentang kejadian sesudahnya: would + V1 (collapse).",
   "wrong": [
    [
-    "Little did the team realise that the deal will collapse only a week later.",
-    "Sudut pandangnya lampau (did ... realise), jadi would, bukan will."
+    "Little did the team realize that the deal will collapse only a week later.",
+    "Sudut pandangnya lampau (did ... realize), jadi would, bukan will."
    ],
    [
-    "Little did the team realise that the deal would collapsed only a week later.",
+    "Little did the team realize that the deal would collapsed only a week later.",
     "Setelah would selalu V1: collapse."
    ],
    [
-    "Little did the team realise that the deal would be collapse only a week later.",
+    "Little did the team realize that the deal would be collapse only a week later.",
     "Tidak perlu be; bentuknya would collapse."
    ]
   ],
   "alt": [
-   "Little did the team realise that the deal was going to collapse only a week later."
+   "Little did the team realize that the deal was going to collapse only a week later."
   ],
   "orders": []
  },
@@ -5166,26 +5166,26 @@
  {
   "set": "tense7",
   "promptId": "Kami baru saja akan naik feri ketika kapten membatalkan penyeberangan.",
-  "prompt": "We ___ (be about to / board) the ferry when the captain cancelled the crossing.",
+  "prompt": "We ___ (be about to / board) the ferry when the captain canceled the crossing.",
   "hint": "hampir naik, lalu batal",
-  "ans": "We were about to board the ferry when the captain cancelled the crossing.",
+  "ans": "We were about to board the ferry when the captain canceled the crossing.",
   "why": "Subjeknya we dan kejadiannya lampau: were about to + V1 (board).",
   "wrong": [
    [
-    "We was about to board the ferry when the captain cancelled the crossing.",
+    "We was about to board the ferry when the captain canceled the crossing.",
     "Subjeknya we, jadi were, bukan was."
    ],
    [
-    "We were about boarding the ferry when the captain cancelled the crossing.",
+    "We were about boarding the ferry when the captain canceled the crossing.",
     "Bentuknya about to + V1: were about to board."
    ],
    [
-    "We were about to boarded the ferry when the captain cancelled the crossing.",
+    "We were about to boarded the ferry when the captain canceled the crossing.",
     "Setelah to selalu V1: board."
    ]
   ],
   "alt": [
-   "We were just about to board the ferry when the captain cancelled the crossing."
+   "We were just about to board the ferry when the captain canceled the crossing."
   ],
   "orders": []
  },

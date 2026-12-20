@@ -192,6 +192,57 @@ export const PASIF_DETAIL: Detail = {
           ],
         ],
       },
+      {
+        t: "Will / modal + have been + V3 → (nanti) sudah di- / seharusnya sudah di-",
+        b: "Will have been + V3 untuk sesuatu yang sudah selesai dikerjakan sebelum waktu tertentu nanti, biasanya dengan by. Modal (should, must, might, could) + have been + V3 untuk menilai atau menebak kejadian pasif di masa lalu.",
+        ex: [
+          [
+            "The report will have been completed by Friday.",
+            "Paling lambat Jumat, laporannya sudah selesai dikerjakan.",
+          ],
+          [
+            "Rina should have been told about the change.",
+            "Seharusnya Rina diberi tahu soal perubahan itu.",
+          ],
+          [
+            "Someone might have been hurt.",
+            "Bisa saja ada orang yang terluka.",
+          ],
+        ],
+      },
+      {
+        t: "Being + V3 / having been + V3 → di- setelah preposisi dan kata kerja tertentu",
+        b: "Setelah preposisi (without, after, on) dan kata kerja seperti hate, avoid, deny, bentuk pasifnya being + V3. Kalau kejadiannya lebih dulu, pakai having been + V3.",
+        ex: [
+          ["I hate being interrupted.", "Aku tidak suka disela."],
+          [
+            "They entered without being searched.",
+            "Mereka masuk tanpa digeledah.",
+          ],
+          [
+            "He denied having been bribed.",
+            "Dia (lk) membantah pernah disuap.",
+          ],
+        ],
+      },
+      {
+        t: "To be / to have been + V3, there is said to be → ingin di- / konon ada",
+        b: "Setelah kata kerja seperti want, expect, hope, pasifnya to be + V3; kalau sudah terjadi, to have been + V3. Untuk berita tentang keberadaan sesuatu: there is / are + said / thought / believed + to be (sekarang) atau to have been (dulu).",
+        ex: [
+          [
+            "She expects to be promoted next year.",
+            "Dia (pr) berharap dipromosikan tahun depan.",
+          ],
+          [
+            "The temple is thought to have been built in the ninth century.",
+            "Candi itu diperkirakan dibangun pada abad kesembilan.",
+          ],
+          [
+            "There are said to be over two hundred languages in Papua.",
+            "Konon ada lebih dari dua ratus bahasa di Papua.",
+          ],
+        ],
+      },
     ],
     traps: [
       [
@@ -208,6 +259,16 @@ export const PASIF_DETAIL: Detail = {
         "The road is been repaired.",
         "The road is being repaired.",
         "sedang di- → is being",
+      ],
+      [
+        "The report will have completed by Friday.",
+        "The report will have been completed by Friday.",
+        "sudah di- sebelum waktu nanti → will have been + V3",
+      ],
+      [
+        "I hate interrupted.",
+        "I hate being interrupted.",
+        "di- setelah hate → being + V3",
       ],
     ],
   },

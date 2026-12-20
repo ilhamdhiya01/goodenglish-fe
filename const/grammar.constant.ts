@@ -114,6 +114,89 @@ export const DETAIL: Record<string, Detail> = {
         "rencana → going to",
       ],
     ],
+    advanced: {
+      title: "narasi dan masa depan tingkat lanjut",
+      steps: [
+        {
+          t: "Was being + V3 / had been + V3 → sedang di- / sudah di- (dalam cerita lampau)",
+          b: "Untuk pasif dalam cerita masa lalu. Was / were being + V3 berarti sedang dikerjakan saat itu. Had been + V3 berarti sudah dikerjakan sebelum kejadian lain di masa lalu.",
+          ex: [
+            [
+              "We couldn't use the hall because it was being renovated.",
+              "Kami tidak bisa memakai aulanya karena sedang direnovasi.",
+            ],
+            [
+              "By the time the rescue team arrived, the passengers had been moved.",
+              "Saat tim penyelamat tiba, para penumpang sudah dipindahkan.",
+            ],
+          ],
+        },
+        {
+          t: "Would / was going to / was about to → akan / hampir (dilihat dari masa lalu)",
+          b: "Untuk sesuatu yang masih nanti dari sudut masa lalu. Would untuk yang kemudian terjadi atau yang dijanjikan, was going to untuk rencana saat itu, dan was about to untuk yang hampir terjadi, sering disusul when.",
+          ex: [
+            [
+              "Ayu didn't know then that this job would change her career.",
+              "Waktu itu Ayu tidak tahu pekerjaan ini akan mengubah kariernya.",
+            ],
+            [
+              "I was going to call you, but my phone died.",
+              "Tadinya aku mau meneleponmu, tapi HP-ku mati.",
+            ],
+            [
+              "We were about to board the ferry when the crossing was canceled.",
+              "Kami hampir naik kapal ketika penyeberangannya dibatalkan.",
+            ],
+          ],
+        },
+        {
+          t: "Would vs used to → dulu sering / dulu",
+          b: "Untuk kebiasaan yang berulang di masa lalu, would dan used to sama-sama bisa. Untuk keadaan (be, have, live, like, know), hanya used to yang benar.",
+          ex: [
+            [
+              "Every Sunday, my grandfather would take us to the market.",
+              "Dulu setiap Minggu kakekku sering mengajak kami ke pasar.",
+            ],
+            ["We used to live in Medan.", "Dulu kami tinggal di Medan."],
+          ],
+        },
+        {
+          t: "Will be + -ing / will have + V3 / will have been + -ing → sedang / sudah / sudah selama (nanti)",
+          b: "Will be + -ing untuk yang sedang berlangsung pada waktu tertentu nanti. Will have + V3 untuk yang sudah selesai sebelum waktu itu, biasanya dengan by. Will have been + -ing untuk lamanya sesuatu berlangsung sampai waktu itu.",
+          ex: [
+            [
+              "This time tomorrow, Dina will be flying to Bali.",
+              "Besok jam segini, Dina sedang terbang ke Bali.",
+            ],
+            [
+              "By Friday, we will have finished the report.",
+              "Paling lambat Jumat, kami sudah menyelesaikan laporannya.",
+            ],
+            [
+              "By June, Fajar will have been working here for ten years.",
+              "Pada bulan Juni nanti, Fajar sudah bekerja di sini selama sepuluh tahun.",
+            ],
+          ],
+        },
+      ],
+      traps: [
+        [
+          "The ballots were counting when the power went out.",
+          "The ballots were being counted when the power went out.",
+          "sedang di- saat itu → were being + V3",
+        ],
+        [
+          "We would live in Medan.",
+          "We used to live in Medan.",
+          "keadaan → used to, bukan would",
+        ],
+        [
+          "By next month, Fajar will work here for ten years.",
+          "By next month, Fajar will have worked here for ten years.",
+          "lama sampai waktu nanti → will have + V3 atau will have been + -ing",
+        ],
+      ],
+    },
   },
   bedo: {
     label: "KATA BANTU",

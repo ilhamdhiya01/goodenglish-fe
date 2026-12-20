@@ -228,6 +228,56 @@ export const EMPH_DETAIL: Detail = {
           ],
         ],
       },
+      {
+        t: "Scarcely … when / Little did → baru saja … / sama sekali tidak",
+        b: "Scarcely sama dengan hardly: had + subjek + V3, lalu when. Little did + subjek + V1 berarti sama sekali tidak tahu atau sadar, biasanya dengan know, realize, atau expect.",
+        ex: [
+          [
+            "Scarcely had the policy taken effect when complaints began to arrive.",
+            "Baru saja aturan itu berlaku, keluhan langsung berdatangan.",
+          ],
+          [
+            "Little did we know that the shop would close a week later.",
+            "Kami sama sekali tidak tahu tokonya akan tutup seminggu kemudian.",
+          ],
+        ],
+      },
+      {
+        t: "Not until / Only by / Only when / Only after → baru … / hanya dengan …",
+        b: "Bagian setelah not until atau only memakai urutan biasa. Inversinya ada di klausa utama: kata bantu (did, can, could, will) + subjek + V1.",
+        ex: [
+          [
+            "Not until the audit was finished did we realize how much money was missing.",
+            "Baru setelah audit selesai kami sadar berapa banyak uang yang hilang.",
+          ],
+          [
+            "Only by working together can we meet the deadline.",
+            "Hanya dengan bekerja sama kita bisa memenuhi tenggatnya.",
+          ],
+          [
+            "Only after the CEO apologized did the workers return.",
+            "Baru setelah direkturnya minta maaf, para pekerja kembali.",
+          ],
+        ],
+      },
+      {
+        t: "So … that / Such was … that → begitu … sampai …",
+        b: "Untuk menekankan seberapa kuat sesuatu dan akibatnya. So + kata sifat + was / were + subjek + that. Dengan kata kerja biasa: so + kata sifat atau adverbia + did + subjek + V1. Such was + kata benda + that berarti begitu besar … sampai.",
+        ex: [
+          [
+            "So serious was the flooding that the airport was closed.",
+            "Banjirnya begitu parah sampai bandaranya ditutup.",
+          ],
+          [
+            "So quickly did the news spread that the minister had to respond that night.",
+            "Beritanya menyebar begitu cepat sampai menterinya harus menanggapi malam itu.",
+          ],
+          [
+            "Such was the demand that the tickets sold out in an hour.",
+            "Peminatnya begitu banyak sampai tiketnya habis dalam satu jam.",
+          ],
+        ],
+      },
     ],
     traps: [
       [
@@ -249,6 +299,16 @@ export const EMPH_DETAIL: Detail = {
         "If had I known, I would have come.",
         "Had I known, I would have come.",
         "inversi → if dihilangkan",
+      ],
+      [
+        "Not until the audit was finished we realized the loss.",
+        "Not until the audit was finished did we realize the loss.",
+        "inversi di klausa utama: did + subjek + V1",
+      ],
+      [
+        "So serious the flooding was that the airport closed.",
+        "So serious was the flooding that the airport closed.",
+        "was sebelum subjek",
       ],
     ],
   },

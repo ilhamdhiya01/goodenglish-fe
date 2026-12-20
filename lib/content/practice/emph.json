@@ -1621,7 +1621,7 @@
    ]
   ],
   "alt": [
-   "Not until the audit was finished did we realise how much money was missing."
+   "Not until the audit was finished did we realize how much money was missing."
   ],
   "orders": []
  },
@@ -1950,21 +1950,21 @@
  {
   "set": "emph3",
   "promptId": "Baru setelah CEO meminta maaf para karyawan kembali bekerja.",
-  "prompt": "Not until the CEO apologised ___ (the employees / return) to work.",
+  "prompt": "Not until the CEO apologized ___ (the employees / return) to work.",
   "hint": "not until + klausa",
-  "ans": "Not until the CEO apologised did the employees return to work.",
+  "ans": "Not until the CEO apologized did the employees return to work.",
   "why": "Not until + klausa di depan → inversi di klausa utama: did the employees return.",
   "wrong": [
    [
-    "Not until the CEO apologised the employees returned to work.",
+    "Not until the CEO apologized the employees returned to work.",
     "Setelah not until … di depan, klausa utamanya dibalik: did the employees return."
    ],
    [
-    "Not until the CEO apologised did the employees returned to work.",
+    "Not until the CEO apologized did the employees returned to work.",
     "Setelah did dipakai V1: return."
    ],
    [
-    "Not until the CEO apologised returned the employees to work.",
+    "Not until the CEO apologized returned the employees to work.",
     "Inversi kata kerja biasa memakai did: did the employees return."
    ]
   ],
