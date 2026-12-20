@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useCallback } from "react";
 
 import { accessErrorText } from "@/const/access.constant";
-import type { WordNote } from "@/lib/content";
-import { useNote } from "@/lib/hooks/useNote";
+import { typeDef } from "@/const/vocab-types.constant";
+import { hasNote, idOf, loadNotes, noteOf, type WordNote } from "@/lib/content";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type {
   AiContext,
@@ -16,6 +16,7 @@ import type {
 } from "@/lib/types/ai.types";
 import type { ErrorResponse } from "@/lib/types/api.types";
 import type { LevelId } from "@/lib/types/session.types";
+import type { Item } from "@/lib/types/vocab.types";
 import {
   AiError,
   deleteAiConversation,
@@ -65,8 +66,22 @@ export const cardContext = (word: AiWord, note: WordNote | null): AiContext =>
     : {
         word: word.word,
         meaning: word.meaning,
+        example: word.example,
+        exampleId: word.exampleId,
+        wordType: word.type,
         note: note ? noteText(note) : undefined,
       };
+
+/** A Kosakata card as the word Tanya AI is asked about: with its example
+ * (and that sentence's meaning) and type, so a word with several senses is
+ * explained in the one the card uses. */
+export const aiWordOf = ([t, en, , id, ex]: Item): AiWord => ({
+  word: en,
+  meaning: id,
+  example: ex ? ex.slice(0, 300) : undefined,
+  exampleId: ex ? idOf(ex)?.slice(0, 300) || undefined : undefined,
+  type: typeDef(t).label,
+});
 
 // Stored messages → what Gemini sees. Failed replies are dropped, and
 // same-role neighbours are merged so the turns alternate and start with the
@@ -139,17 +154,17 @@ export const useAiChat = () => {
   const week = useLevelStore((s) => s.week);
   const tujuan = useTujuan();
   const word = useAiChatStore((s) => s.word);
-  const note = useNote(word?.word);
 
+  // Read when the question goes, after its note file has loaded (ask).
   const context = useCallback((): AiContext => {
     return {
       page: pathname.split("/")[1] || undefined,
       level,
       week,
       tujuan,
-      ...(word ? cardContext(word, note) : {}),
+      ...(word ? cardContext(word, noteOf(word.word)) : {}),
     };
-  }, [pathname, level, week, tujuan, word, note]);
+  }, [pathname, level, week, tujuan, word]);
 
   const ask = useCallback(
     async (text: string, from?: AiPending["mistake"]) => {
@@ -171,6 +186,11 @@ export const useAiChat = () => {
       store.setBusy(true);
       const controller = new AbortController();
       streaming = controller;
+      // A word whose note file isn't loaded yet (another level, Cari): wait
+      // for it once, so the note goes with the question.
+      const w = store.word;
+      if (w && !w.mistake && !noteOf(w.word) && hasNote(w.word))
+        await loadNotes().catch(() => undefined);
 
       let answer = "";
       try {

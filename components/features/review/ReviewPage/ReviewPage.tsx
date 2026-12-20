@@ -37,6 +37,7 @@ import {
   viaAlternative,
 } from "@/lib/helpers/typed-answer.helper";
 import { formsOf } from "@/lib/helpers/verb-forms.helper";
+import { aiWordOf } from "@/lib/hooks/ai/useAiChat";
 import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
@@ -550,9 +551,7 @@ const ReviewPage = React.memo(() => {
                 <TextButton
                   title="Tanya AI soal kata ini"
                   onClick={() =>
-                    useAiChatStore
-                      .getState()
-                      .openWith({ word: item.it[1], meaning: item.it[3] }, {})
+                    useAiChatStore.getState().openWith(aiWordOf(item.it), {})
                   }
                   className="self-start"
                 >

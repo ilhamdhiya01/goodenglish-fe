@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { AiMessage } from "@/lib/types/ai.types";
 
-import { cardContext, toHistory } from "../useAiChat";
+import { aiWordOf, cardContext, toHistory } from "../useAiChat";
 
 const msg = (role: AiMessage["role"], text: string, extra = {}): AiMessage => ({
   id: Math.random().toString(36),
@@ -55,6 +55,28 @@ describe("cardContext", () => {
     });
   });
 
+  it("sends the card's example, its meaning and the word type", () => {
+    expect(
+      cardContext(
+        {
+          word: "settle",
+          meaning: "menyelesaikan",
+          example: "They settled the dispute.",
+          exampleId: "Mereka menyelesaikan sengketa itu.",
+          type: "Kata dasar",
+        },
+        null,
+      ),
+    ).toEqual({
+      word: "settle",
+      meaning: "menyelesaikan",
+      example: "They settled the dispute.",
+      exampleId: "Mereka menyelesaikan sengketa itu.",
+      wordType: "Kata dasar",
+      note: undefined,
+    });
+  });
+
   // Not as `word`: the server would store the sentence as a word.
   it("sends a mistake card as text and its sentence as the card", () => {
     expect(
@@ -63,5 +85,30 @@ describe("cardContext", () => {
         null,
       ),
     ).toEqual({ mistake: "Yang benar: …", card: "She goes to school." });
+  });
+});
+
+describe("aiWordOf", () => {
+  it("takes the word, meaning, example and type label from a card", () => {
+    const w = aiWordOf([
+      "pv",
+      "give up",
+      "giv ap",
+      "menyerah",
+      "Don't give up now.",
+      "",
+    ]);
+    expect(w).toMatchObject({
+      word: "give up",
+      meaning: "menyerah",
+      example: "Don't give up now.",
+      type: "Phrasal verb",
+    });
+  });
+
+  it("leaves the example out when the card has none", () => {
+    expect(aiWordOf(["w", "cat", "ket", "kucing", "", ""]).example).toBe(
+      undefined,
+    );
   });
 });
