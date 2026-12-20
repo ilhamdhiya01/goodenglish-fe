@@ -797,6 +797,9 @@ export const installMockApi = async (
         lemma: w,
         meaningId: `arti-${w}`,
         pron: "KWOK-a",
+        // A verb in the sentence gets its forms; anything else none.
+        v2: w === "jump" ? "jumped" : "",
+        v3: w === "jump" ? "jumped" : "",
         cached: false,
       });
     }

@@ -9,6 +9,7 @@ const { allLevelData, resolveItemKey } =
 const { today } = await import("@/lib/helpers/storage.helper");
 const { useProgressStore } = await import("@/stores/useProgressStore");
 const { saveToReview } = await import("../word-card.helper");
+const { formsOf } = await import("../verb-forms.helper");
 
 const base = {
   example: "Rina bought a chicken.",
@@ -104,5 +105,40 @@ describe("markKnown", () => {
       st: 3,
       due: 99,
     });
+  });
+
+  it("keeps the AI verb forms on a private card and shows them like a Kosakata card's", () => {
+    const r = saveToReview(
+      {
+        ...base,
+        en: "lift",
+        meaningId: "mengangkat",
+        v2: "lifted",
+        v3: "lifted",
+      },
+      all(),
+    );
+    const c = useProgressStore.getState().custom.find((x) => x.en === "lift")!;
+    expect(c).toMatchObject({ v2: "lifted", v3: "lifted" });
+    const it = Object.values(allLevelData([c]).pre.V)
+      .flatMap((w) => w.items)
+      .find((x) => x[6] === c.key)!;
+    expect(formsOf(it)).toMatchObject({
+      v2: "lifted",
+      v3: "lifted",
+      irregular: false,
+    });
+    expect(r.created).toBe(true);
+  });
+
+  it("leaves the forms out when the word is not a verb there", () => {
+    saveToReview(
+      { ...base, en: "elevator", meaningId: "lift", v2: "", v3: "" },
+      all(),
+    );
+    const c = useProgressStore
+      .getState()
+      .custom.find((x) => x.en === "elevator")!;
+    expect(c.v2).toBeUndefined();
   });
 });

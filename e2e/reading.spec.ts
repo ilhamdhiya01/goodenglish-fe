@@ -84,6 +84,8 @@ test.describe("pelajar", () => {
     const sheet = page.getByRole("dialog", { name: 'Arti kata "quokka"' });
     await expect(sheet.getByText("arti-quokka")).toBeVisible();
     await expect(sheet.getByText("Arti dari AI")).toBeVisible();
+    // A noun: no verb forms.
+    await expect(sheet.getByText(/^Bentuk:/)).toHaveCount(0);
     await sheet.getByRole("button", { name: "Simpan ke Ulang" }).click();
     await expect(
       sheet.getByText(/Disimpan sebagai kartu pribadi/),
@@ -199,6 +201,22 @@ test.describe("pelajar", () => {
     await expect(
       page.getByText("Bacaan: A rainy morning").filter({ visible: true }),
     ).toHaveCount(1);
+  });
+
+  test("kata kerja dari AI: bentuk V2/V3 tampil dan ikut tersimpan", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/reading/rt1");
+    await page.getByRole("button", { name: "jump", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: 'Arti kata "jump"' });
+    await expect(sheet.getByText("jump → jumped → jumped")).toBeVisible();
+    await sheet.getByRole("button", { name: "Simpan ke Ulang" }).click();
+    await expect
+      .poll(() => api.lastPut("custom") as { en: string }[] | undefined)
+      .toEqual([
+        expect.objectContaining({ en: "jump", v2: "jumped", v3: "jumped" }),
+      ]);
   });
 
   test("axe: daftar, layar baca, popup kata, soal", async ({ page }) => {

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { setPersonalCards } from "@/lib/content";
 import {
   allLevelData,
   migrateProgress,
@@ -303,3 +304,9 @@ export const useProgressStore = create<ProgressState>((set, get) => ({
     });
   },
 }));
+
+// Personal cards' AI verb forms and notes, for formsOf / noteOf everywhere.
+setPersonalCards(useProgressStore.getState().custom);
+useProgressStore.subscribe((s, prev) => {
+  if (s.custom !== prev.custom) setPersonalCards(s.custom);
+});

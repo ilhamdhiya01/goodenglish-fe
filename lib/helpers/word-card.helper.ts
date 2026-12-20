@@ -22,6 +22,9 @@ export interface SaveWordInput {
   week: number;
   /** Known Kosakata card (when the meaning came from it). */
   key?: string;
+  /** Verb forms from the AI lookup ("" = not a verb in that sentence). */
+  v2?: string;
+  v3?: string;
 }
 
 export interface SaveWordResult {
@@ -67,6 +70,7 @@ export const saveToReview = (
     ex: input.example.trim(),
     personal: true,
     source: input.source,
+    ...(input.v2 && input.v3 ? { v2: input.v2, v3: input.v3 } : {}),
   };
   P.setCustom((cs) => [...cs, card]);
   const key = itemKey(input.level, input.week, type, en);

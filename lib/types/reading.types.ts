@@ -80,6 +80,10 @@ export interface WordMeaning {
   lemma: string;
   meaningId: string;
   pron: string;
+  /** Past simple / past participle when a verb in that sentence ("" = not a
+   * verb there; missing = looked up before forms existed). */
+  v2?: string;
+  v3?: string;
 }
 
 /** Admin › Bacaan › Arti kata: a meaning saved from a learner's tap. */

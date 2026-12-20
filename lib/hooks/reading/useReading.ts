@@ -71,8 +71,8 @@ export const useWordLookup = (
     ),
     queryFn: async () => {
       const r = await lookupWord({ word, level, sentence });
-      const { lemma, meaningId, pron } = r.data;
-      cacheLookup(level, word, { lemma, meaningId, pron }, sentence);
+      const { lemma, meaningId, pron, v2 = "", v3 = "" } = r.data;
+      cacheLookup(level, word, { lemma, meaningId, pron, v2, v3 }, sentence);
       return r.data;
     },
     enabled: enabled && !!word,

@@ -68,13 +68,18 @@ const WordSheet = ({
   const cached = useReadingStore(
     (s) => s.lookups[lookupKey(text.level, tap.word, tap.sentence)],
   );
+  // Saved on this device before verb forms existed: asked again once.
+  const stale = !!cached && cached.v2 === undefined;
   const lookup = useWordLookup(
     text.level,
     tap.word,
     tap.sentence,
-    !vocab && !gloss && !cached,
+    !vocab && !gloss && (!cached || stale),
   );
-  const ai = vocab || gloss ? null : (cached ?? lookup.result ?? null);
+  const ai =
+    vocab || gloss
+      ? null
+      : ((stale ? lookup.result : null) ?? cached ?? lookup.result ?? null);
   // "went" looked up → lemma "go", which may be a Kosakata card after all.
   const aiVocab =
     ai && ai.lemma ? findVocab(index, ai.lemma, text.level, text.week) : null;
@@ -87,6 +92,8 @@ const WordSheet = ({
       : (ai?.lemma ?? tap.word);
   const meaning = v ? v.it[3] : (gloss?.meaningId ?? ai?.meaningId ?? "");
   const pron = v ? v.it[2] : (ai?.pron ?? "");
+  // A verb in this sentence, as the AI gave it: "lift → lifted → lifted".
+  const forms = !v && ai?.v2 && ai.v3 ? [headword, ai.v2, ai.v3] : null;
   const source = v
     ? `Kosakata ${levelName(v.lid)} minggu ${v.w}`
     : gloss
@@ -110,6 +117,8 @@ const WordSheet = ({
         level: text.level,
         week: text.week,
         key: v?.key,
+        v2: forms?.[1],
+        v3: forms?.[2],
       },
       allLevels,
     );
@@ -169,6 +178,11 @@ const WordSheet = ({
             </Button>
           </div>
         ) : null}
+        {forms && (
+          <span className="text-[14px] font-semibold text-ink-2">
+            Bentuk: <span className="text-ink">{forms.join(" → ")}</span>
+          </span>
+        )}
         {!!source && (
           <span className="text-[13px] font-semibold text-ink-2 max-md:font-bold">
             {source}
