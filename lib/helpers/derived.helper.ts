@@ -1,5 +1,6 @@
 import { LEVELS } from "@/const/levels.constant";
 import type { Tujuan } from "@/const/tujuan.constant";
+import { sharedItem } from "@/lib/content";
 import { RENAMED_KEYS } from "@/lib/content/renamed-keys";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
@@ -50,10 +51,14 @@ export const resolveItemKey = (
   const type = m[3];
   const en = m[4];
   const d = allLevels[lid];
+  // Week 0: a shared word an admin added from Bacaan (outside the level's
+  // cards).
   const it =
-    d &&
-    d.V[w] &&
-    d.V[w].items.find((i) => i[1] === en && (!type || i[0] === type));
+    w === "0"
+      ? sharedItem(lid, type, en)
+      : d &&
+        d.V[w] &&
+        d.V[w].items.find((i) => i[1] === en && (!type || i[0] === type));
   return it ? { lid, w, it } : null;
 };
 

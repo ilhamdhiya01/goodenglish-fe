@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- the content packs are untyped JS data (see raw/*.js); typing them is phase-2 work when content moves to the database. */
+import type { Item } from "@/lib/types/vocab.types";
+
 import { MEANING_CONTEXT } from "./meaning-context";
 import { PRON_WORD_PAIRS } from "./pron-extra";
 import adv from "./raw/adv.js";
@@ -223,18 +225,92 @@ export const setPersonalCards = (
   notesVersion++;
   notesListeners.forEach((fn) => fn());
 };
+// Kata bersama dari admin ("Dari bacaan"): disimpan per level di luar
+// LevelData, jadi tidak masuk total, ujian, atau latihan. Ulang menemukannya
+// lewat sharedItem (minggu 0); bentuk kata lewat VERB_CARDS seperti kartu
+// bawaan, penjelasan lewat noteOf.
+const SHARED_ITEMS = new Map<string, Item[]>();
+const SHARED_NOTES = new Map<string, Map<string, WordNote>>();
+const SHARED_VERBS = new Map<string, string[]>();
+
+export const setSharedWords = (
+  level: string,
+  words: {
+    type: string;
+    en: string;
+    pron: string;
+    meaningId: string;
+    example: string;
+    v2: string;
+    v3: string;
+    note: WordNote | null;
+  }[],
+) => {
+  for (const k of SHARED_VERBS.get(level) ?? []) delete VERB_CARDS[k];
+  const verbs: string[] = [];
+  const notes = new Map<string, WordNote>();
+  SHARED_ITEMS.set(
+    level,
+    words.map((w) => {
+      if (w.v2 && w.v3) {
+        const k = `${w.type}|${w.en}|${w.meaningId}`;
+        if (!VERB_CARDS[k]) {
+          VERB_CARDS[k] = [w.v2, w.v3, 0];
+          verbs.push(k);
+        }
+      }
+      if (w.note?.core) {
+        notes.set(w.en.toLowerCase(), w.note);
+        for (const [en, id] of w.note.use ?? [])
+          if (id) PERSONAL_ID.set(exKey(en), id);
+      }
+      return [w.type, w.en, w.pron, w.meaningId, w.example, ""] as Item;
+    }),
+  );
+  SHARED_VERBS.set(level, verbs);
+  SHARED_NOTES.set(level, notes);
+  notesVersion++;
+  notesListeners.forEach((fn) => fn());
+};
+/** Kata bersama satu level, urut ditambahkan. */
+export const sharedItemsOf = (level: string): Item[] =>
+  SHARED_ITEMS.get(level) ?? [];
+/** Satu kata bersama (untuk kunci minggu 0 di Ulang). */
+export const sharedItem = (
+  level: string,
+  type: string | undefined,
+  en: string,
+): Item | null =>
+  sharedItemsOf(level).find((i) => i[1] === en && (!type || i[0] === type)) ??
+  null;
+const sharedNote = (en: string): WordNote | null => {
+  const k = en.toLowerCase();
+  for (const m of SHARED_NOTES.values()) {
+    const n = m.get(k);
+    if (n) return n;
+  }
+  return null;
+};
+
 /** V2/V3 kartu pribadi (kunci kartunya), atau null. */
 export const personalFormsOf = (key: string): [string, string] | null =>
   PERSONAL_FORMS.get(key) ?? null;
 
 /** Ada penjelasan untuk kata ini? Langsung tersedia, tanpa menunggu file penjelasannya. */
 export const hasNote = (en?: string): boolean =>
-  en ? VOCAB_NOTES.has(en) || PERSONAL_NOTES.has(en.toLowerCase()) : false;
+  en
+    ? VOCAB_NOTES.has(en) ||
+      !!sharedNote(en) ||
+      PERSONAL_NOTES.has(en.toLowerCase())
+    : false;
 /** Isi penjelasan; null sampai file yang memuatnya selesai dimuat. Penjelasan
  * bawaan menang atas penjelasan kartu pribadi. */
 export const noteOf = (en?: string): WordNote | null =>
   en
-    ? (VOCAB_NOTES.get(en) ?? PERSONAL_NOTES.get(en.toLowerCase()) ?? null)
+    ? (VOCAB_NOTES.get(en) ??
+      sharedNote(en) ??
+      PERSONAL_NOTES.get(en.toLowerCase()) ??
+      null)
     : null;
 
 // One file per level, the cross-level extras and the goal packs. Each note

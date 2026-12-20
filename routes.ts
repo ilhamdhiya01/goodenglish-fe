@@ -83,6 +83,10 @@ export const API_ADMIN_LISTENING_UNPUBLISH = (id: string) =>
 export const API_READING_TEXTS = `${API_BASE_URL}/reading/texts`;
 export const API_READING_LOOKUP = `${API_BASE_URL}/reading/lookup`;
 export const API_READING_WORD_NOTE = `${API_BASE_URL}/reading/word-note`;
+export const API_VOCAB_SHARED_WORDS = `${API_BASE_URL}/vocab/shared-words`;
+export const API_ADMIN_SHARED_WORDS = `${API_BASE_URL}/admin/shared-words`;
+export const API_ADMIN_SHARED_WORD = (id: string) =>
+  `${API_ADMIN_SHARED_WORDS}/${id}`;
 export const API_ADMIN_READING = `${API_BASE_URL}/admin/reading`;
 export const API_ADMIN_READING_TEXT = (id: string) =>
   `${API_ADMIN_READING}/${id}`;

@@ -80,3 +80,19 @@ export interface ScenKey {
   phrases: [string, string, string][];
   variants: [string, string][];
 }
+
+/** Kata yang ditambahkan admin dari Bacaan untuk semua pelajar satu level
+ * ("Dari bacaan" di Kosakata). Tidak dihitung ke total, ujian, maupun latihan. */
+export interface SharedWord {
+  id: string;
+  level: string;
+  type: string;
+  en: string;
+  pron: string;
+  meaningId: string;
+  example: string;
+  v2: string;
+  v3: string;
+  source: string;
+  note: WordNote | null;
+}
