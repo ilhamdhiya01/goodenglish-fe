@@ -16,42 +16,11 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { idOf, VOCAB_ASK } from "@/lib/content";
 import { useExId } from "@/lib/hooks/useExId";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
 
-const speakable = (b: string) =>
-  b
-    .replace(/\s*\(.*$/, "")
-    .replace(/^…\s*/, "")
-    .replace(/\s*\/.*$/, "");
-
-const Pair = ({ a, b, size = 14 }: { a: string; b: string; size?: number }) => {
-  const ia = idOf(a);
-  const ib = idOf(b);
-  const tr = ia && ib && ia !== ib ? ia + " → " + ib : ib || ia;
-  return (
-    <div
-      className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)_auto] items-center gap-x-2 gap-y-0.5"
-      style={{ fontSize: size }}
-    >
-      <span className="font-medium text-ink-2">{a}</span>
-      <span aria-hidden className="font-semibold text-ink-3">
-        →
-      </span>
-      <span
-        className="leading-[22px] font-semibold text-ink"
-        style={{ fontSize: size + 1 }}
-      >
-        {b}
-      </span>
-      <SpeakButton size="sm" text={speakable(b)} />
-      {!!tr && (
-        <span className="col-span-full -mt-0.5 text-[13px] text-ink-2">
-          {tr}
-        </span>
-      )}
-    </div>
-  );
-};
+import AskPhone from "./AskPhone";
+import { Pair, type Rule } from "./Pair";
 
 // ✕ wrong → ✓ right (speakable) → translation + reason, as a Correction.
 const Wrong = ({ e, dash = "border-line" }: { e: string[]; dash?: string }) => (
@@ -72,19 +41,6 @@ const Wrong = ({ e, dash = "border-line" }: { e: string[]; dash?: string }) => (
   </div>
 );
 
-interface Rule {
-  id: string;
-  no: string;
-  title: string;
-  formula: string;
-  short: string;
-  idea: string;
-  steps: { t: string; b: string; ex: [string, string][] }[];
-  traps: string[][];
-  summary: string;
-  drill: [string, string, string][];
-}
-
 // Sub-tab "Bertanya": cheat sheet 4 rumus + bedah per rumus + latihan otomatis.
 const AskGuide = React.memo(() => {
   useExId();
@@ -94,6 +50,7 @@ const AskGuide = React.memo(() => {
   // A Rencana link ("?latihan", "&set=r2") opens its rule; without one, the
   // last rule or Rumus 1.
   const params = useSearchParams();
+  const phone = useMediaQuery("(width < 43.75rem)");
   const latihan = params.get("latihan");
   const linkSet = params.get("set");
   useEffect(() => {
@@ -110,6 +67,21 @@ const AskGuide = React.memo(() => {
   const idx = rules.findIndex((r) => r.id === cur);
   const R = idx >= 0 ? rules[idx] : null;
   const pick = (id: string | null) => setTopicSet("ask", id || "");
+  // Phones: the layout of the other topics (tabs, rows, practice bar).
+  if (phone)
+    return (
+      <AskPhone
+        data={D}
+        rules={rules}
+        link={
+          latihan === null
+            ? null
+            : rules.some((r) => r.id === linkSet)
+              ? linkSet
+              : cur || rules[0].id
+        }
+      />
+    );
 
   return (
     <>
