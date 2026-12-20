@@ -5,6 +5,7 @@ import type {
   LookupResult,
   ReadingText,
   SavedWordMeaning,
+  SavedWordNote,
   UpdateReadingBody,
   WordMeaning,
 } from "@/lib/types/reading.types";
@@ -17,6 +18,8 @@ import {
   API_ADMIN_READING_UNPUBLISH,
   API_ADMIN_WORD_MEANING,
   API_ADMIN_WORD_MEANINGS,
+  API_ADMIN_WORD_NOTE,
+  API_ADMIN_WORD_NOTES,
   API_READING_LOOKUP,
   API_READING_TEXTS,
   API_READING_WORD_NOTE,
@@ -105,3 +108,25 @@ export const deleteWordMeaning = async (
   id: string,
 ): Promise<ApiResponse<null>> =>
   (await axiosInstance.delete(API_ADMIN_WORD_MEANING(id))).data;
+
+export const getWordNotes = async (q: {
+  level?: LevelId;
+  q?: string;
+}): Promise<ApiResponse<SavedWordNote[]>> =>
+  (
+    await axiosInstance.get(API_ADMIN_WORD_NOTES, {
+      params: {
+        ...(q.level ? { level: q.level } : {}),
+        ...(q.q?.trim() ? { q: q.q.trim() } : {}),
+      },
+    })
+  ).data;
+
+export const updateWordNote = async (
+  id: string,
+  body: { needsNote?: boolean; note?: WordNote },
+): Promise<ApiResponse<SavedWordNote>> =>
+  (await axiosInstance.patch(API_ADMIN_WORD_NOTE(id), body)).data;
+
+export const deleteWordNote = async (id: string): Promise<ApiResponse<null>> =>
+  (await axiosInstance.delete(API_ADMIN_WORD_NOTE(id))).data;

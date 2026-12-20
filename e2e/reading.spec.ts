@@ -444,6 +444,7 @@ test.describe("admin: arti kata", () => {
       )
       .toMatchObject({ meaningId: "padam" });
     await expect(row).toContainText("= padam");
+    await expect(row).toContainText("go → went → gone");
 
     await row.getByRole("button", { name: "Hapus" }).click();
     await acceptConfirm(page, "Hapus");
@@ -452,6 +453,47 @@ test.describe("admin: arti kata", () => {
       .toContain("DELETE /admin/word-meanings/wm1");
     await expect(
       page.getByText("Belum ada arti kata tersimpan di level ini."),
+    ).toBeVisible();
+  });
+});
+
+test.describe("admin: penjelasan kata", () => {
+  test.use({ mock: { session: adminSession } });
+
+  test("penjelasan dari AI bisa diubah, ditandai tidak perlu, dan dihapus", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/admin/reading");
+    const list = page.getByRole("list", { name: "Penjelasan kata tersimpan" });
+    const row = list.locator("li", { hasText: "lift" });
+    await expect(row).toContainText("bahasa Inggris Amerika");
+    await row.getByRole("button", { name: "Ubah" }).click();
+    await row
+      .getByLabel("Inti penjelasan")
+      .fill("Lift artinya elevator (bahasa Inggris British).");
+    await row.getByRole("button", { name: "Simpan" }).click();
+    await expect
+      .poll(
+        () =>
+          api.reading.find((c) => c.call === "PATCH /admin/word-notes/wn1")
+            ?.body,
+      )
+      .toMatchObject({
+        note: {
+          core: "Lift artinya elevator (bahasa Inggris British).",
+          use: [["We took the lift.", "Kami naik lift."]],
+        },
+      });
+    await expect(row).toContainText("bahasa Inggris British");
+
+    await row.getByRole("button", { name: "Hapus" }).click();
+    await acceptConfirm(page, "Hapus");
+    await expect
+      .poll(() => api.reading.map((c) => c.call))
+      .toContain("DELETE /admin/word-notes/wn1");
+    await expect(
+      page.getByText("Belum ada penjelasan kata di level ini."),
     ).toBeVisible();
   });
 });

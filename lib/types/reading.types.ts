@@ -1,5 +1,6 @@
 import type { Tujuan } from "@/const/tujuan.constant";
 import type { LevelId } from "@/lib/types/session.types";
+import type { WordNote } from "@/lib/types/vocab.types";
 
 // "Bacaan" (graded reading). Texts come from goodenglish-be reading.
 
@@ -124,4 +125,17 @@ export interface ReadingData {
   done: Record<string, string>;
   /** "level|word" → meaning from /reading/lookup (local cache). */
   lookups: Record<string, WordMeaning>;
+}
+
+/** Admin › Bacaan › Penjelasan kata: an explanation the AI wrote for a word
+ * learners saved (shared by every learner). */
+export interface SavedWordNote {
+  id: string;
+  lemma: string;
+  meaningId: string;
+  level: LevelId;
+  needsNote: boolean;
+  note: WordNote | null;
+  createdAt: string;
+  updatedAt: string;
 }

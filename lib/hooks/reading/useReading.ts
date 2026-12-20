@@ -6,16 +6,20 @@ import { toast } from "@/lib/toast";
 import type { ErrorResponse } from "@/lib/types/api.types";
 import type { UpdateReadingBody, WordMeaning } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
+import type { WordNote } from "@/lib/types/vocab.types";
 import {
   deleteReading,
   deleteWordMeaning,
+  deleteWordNote,
   getAdminReading,
   getReadingTexts,
   getWordMeanings,
+  getWordNotes,
   lookupWord,
   setReadingPublished,
   updateReading,
   updateWordMeaning,
+  updateWordNote,
 } from "@/services/reading.service";
 import { useTujuan } from "@/stores/usePlanStore";
 import { sentenceHash, useReadingStore } from "@/stores/useReadingStore";
@@ -186,6 +190,50 @@ export const useAdminWordMeanings = (level: LevelId, q: string) => {
   });
   return {
     meanings: list.data,
+    isLoading: list.isLoading,
+    isError: list.isError,
+    update: update.mutateAsync,
+    isSaving: update.isPending,
+    remove: remove.mutateAsync,
+  };
+};
+
+/** Admin › Bacaan › Penjelasan kata. */
+export const useAdminWordNotes = (level: LevelId, q: string) => {
+  const qc = useQueryClient();
+  const list = useQuery({
+    queryKey: [...readingKeys.all, "notes", level, q.trim()] as const,
+    queryFn: () => getWordNotes({ level, q }),
+    select: (r) => r.data ?? [],
+  });
+  const refresh = () =>
+    void qc.invalidateQueries({ queryKey: [...readingKeys.all, "notes"] });
+  const onError = (e: AxiosError<ErrorResponse>) =>
+    toast.error(accessErrorText(e.message));
+  const update = useMutation({
+    mutationFn: ({
+      id,
+      body,
+    }: {
+      id: string;
+      body: { needsNote?: boolean; note?: WordNote };
+    }) => updateWordNote(id, body),
+    onSuccess: () => {
+      refresh();
+      toast.success("Penjelasan disimpan");
+    },
+    onError,
+  });
+  const remove = useMutation({
+    mutationFn: (id: string) => deleteWordNote(id),
+    onSuccess: () => {
+      refresh();
+      toast.success("Penjelasan dihapus");
+    },
+    onError,
+  });
+  return {
+    notes: list.data,
     isLoading: list.isLoading,
     isError: list.isError,
     update: update.mutateAsync,
