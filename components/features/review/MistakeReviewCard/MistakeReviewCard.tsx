@@ -3,7 +3,7 @@
 import type { AxiosError } from "axios";
 import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
-import { LuLoaderCircle, LuMic, LuSquare } from "react-icons/lu";
+import { LuLoaderCircle, LuMic, LuSparkles, LuSquare } from "react-icons/lu";
 
 import {
   PlayToggle,
@@ -425,8 +425,13 @@ const MistakeReviewCard = ({
           )}
           {!listen && ruleLink}
           {hasAi && (
-            <TextButton onClick={askAi} className="self-start">
-              Tanya AI soal ini
+            <TextButton
+              onClick={askAi}
+              title="Tanya AI soal ini"
+              aria-label="Tanya AI soal ini"
+              className="inline-flex items-center self-start"
+            >
+              <LuSparkles aria-hidden size={18} />
             </TextButton>
           )}
           {/* On a phone Lanjut stays above the bottom nav. */}

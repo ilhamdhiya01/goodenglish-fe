@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import React, { useEffect } from "react";
+import { LuSparkles } from "react-icons/lu";
 
 import AiChat from "@/components/features/ai/AiChat";
 import { useAiChatStore } from "@/stores/useAiChatStore";
@@ -34,9 +35,20 @@ const RightPanel = React.memo(
       useAiChatStore.getState().setOpen(t === "ai");
       useShellStore.getState().showTab(t);
     };
-    const tabs: { id: RightTab; label: string; show: boolean }[] = [
+    // Tanya AI shows as the AI icon only; its name stays for screen readers.
+    const tabs: {
+      id: RightTab;
+      label: React.ReactNode;
+      name?: string;
+      show: boolean;
+    }[] = [
       { id: "today", label: "Hari ini", show: hasPlan },
-      { id: "ai", label: "Tanya AI", show: hasAi },
+      {
+        id: "ai",
+        label: <LuSparkles aria-hidden size={18} />,
+        name: "Tanya AI",
+        show: hasAi,
+      },
     ];
 
     return (
@@ -62,13 +74,15 @@ const RightPanel = React.memo(
                 id={`panel-tab-${t.id}`}
                 aria-selected={tab === t.id}
                 aria-controls={`panel-${t.id}`}
+                aria-label={t.name}
+                title={t.name}
                 // The guide's "Tanya AI" step, and (like the phone's top-bar
                 // button) not a press "outside" the chat.
                 data-guide={t.id === "ai" ? "tanya-ai" : undefined}
                 data-ai-trigger={t.id === "ai" ? "" : undefined}
                 onClick={() => pick(t.id)}
                 className={classNames(
-                  "-mb-px cursor-pointer border-b-2 py-2.5 text-[13.5px] focus-ring",
+                  "-mb-px inline-flex cursor-pointer items-center border-b-2 py-2.5 text-[13.5px] focus-ring",
                   tab === t.id
                     ? "border-accent font-extrabold text-ink"
                     : "border-transparent font-semibold text-ink-2 hover:text-ink",

@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { LuCheck, LuPencil, LuPlus } from "react-icons/lu";
+import { LuCheck, LuPencil, LuPlus, LuSparkles } from "react-icons/lu";
 
 import KnownProof from "@/components/features/vocab/KnownProof";
 import Correction from "@/components/shared/patterns/correction";
@@ -496,9 +496,11 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
               {hasAi && (
                 <TextButton
                   title="Tanya AI soal kata ini"
+                  aria-label="Tanya AI soal kata ini"
                   onClick={() => useAiChatStore.getState().openWith(aiWord, {})}
+                  className="inline-flex items-center"
                 >
-                  Tanya AI
+                  <LuSparkles aria-hidden size={18} />
                 </TextButton>
               )}
               {isMine && (

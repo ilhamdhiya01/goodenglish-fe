@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
-import { LuEllipsis } from "react-icons/lu";
+import { LuEllipsis, LuSparkles } from "react-icons/lu";
 
 import Jalak from "@/components/brand/Jalak";
 import SwitchRow from "@/components/shared/patterns/switch-row";
@@ -550,12 +550,13 @@ const ReviewPage = React.memo(() => {
               {hasAi && (
                 <TextButton
                   title="Tanya AI soal kata ini"
+                  aria-label="Tanya AI soal kata ini"
                   onClick={() =>
                     useAiChatStore.getState().openWith(aiWordOf(item.it), {})
                   }
-                  className="self-start"
+                  className="inline-flex items-center self-start"
                 >
-                  tanya AI
+                  <LuSparkles aria-hidden size={18} />
                 </TextButton>
               )}
               {typing ? continueButton : answerButtons}
