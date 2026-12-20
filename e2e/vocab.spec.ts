@@ -6,6 +6,7 @@ import {
   markKnown,
   openApp,
   pickVocabType,
+  searchResults,
   startQuickTest,
   toggleVocabMode,
 } from "./support/app";
@@ -298,5 +299,20 @@ test.describe("Dari bacaan: kata bersama dari admin", () => {
       )
       .toBe(1);
     await expect(summary).toContainText(before);
+  });
+
+  test("ketemu di Cari kata dan membuka tab Dari bacaan", async ({ page }) => {
+    await openApp(page, "/plan");
+    await (await globalSearchInput(page)).fill("hoist");
+    const hit = searchResults(page).filter({ hasText: "hoist" }).first();
+    await expect(hit).toContainText("Dari bacaan");
+    await hit.click();
+    await expect(page).toHaveURL(/\/vocab/);
+    await expect(
+      page.locator("article", { hasText: "mengerek" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/tidak dihitung ke target level/),
+    ).toBeVisible();
   });
 });

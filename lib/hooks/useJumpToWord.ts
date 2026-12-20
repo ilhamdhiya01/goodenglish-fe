@@ -3,6 +3,7 @@ import { useCallback } from "react";
 
 import { LEVELS } from "@/const/levels.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
+import { sharedItemsOf } from "@/lib/content";
 import { allLevelData } from "@/lib/helpers/derived.helper";
 import { flatten } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
@@ -13,7 +14,7 @@ import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { useQuizStore } from "@/stores/useQuizStore";
-import { useVocabUiStore } from "@/stores/useVocabUiStore";
+import { SHARED_TYPE, useVocabUiStore } from "@/stores/useVocabUiStore";
 
 // Lompat ke satu kata: pindah level & minggu bila perlu, buka halaman Kosakata,
 // dan sorot kartunya sesaat (penjelasan kata terbuka otomatis).
@@ -24,9 +25,11 @@ export const useJumpToWord = () => {
     (lv: string, w: number, it: Item) => {
       const lvl = useLevelStore.getState();
       if (lv !== lvl.level) lvl.setLevel(lv);
-      lvl.setWeek(w);
       const ui = useVocabUiStore.getState();
       ui.resetBrowse();
+      // Week 0 is a shared word: its own tab, the learner's week unchanged.
+      if (w === 0) ui.setType(SHARED_TYPE);
+      else lvl.setWeek(w);
       useQuizStore.getState().close();
       router.push("/vocab");
       ui.flashFocus(itemKey(lv, w, it[0], it[1]));
@@ -56,6 +59,11 @@ export const useJumpToWord = () => {
           (x) => x.it[1].toLowerCase() === low,
         );
         if (h) return jumpTo(id, h.w, h.it);
+      }
+      // Then the words admins added from Bacaan ("Dari bacaan").
+      for (const id of [lvl, ...open.filter((x) => x !== lvl)]) {
+        const it = sharedItemsOf(id).find((i) => i[1].toLowerCase() === low);
+        if (it) return jumpTo(id, 0, it);
       }
       // Tidak ketemu di level yang terbuka: beri tahu saja.
       toast.info(`"${en}" belum ada di materi yang bisa kamu buka.`);

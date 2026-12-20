@@ -9,6 +9,7 @@ import Pill from "@/components/ui/pill";
 import TypeBadge from "@/components/ui/type-badge";
 import { LEVELS } from "@/const/levels.constant";
 import { typeDef } from "@/const/vocab-types.constant";
+import { sharedItemsOf } from "@/lib/content";
 import type { Flat } from "@/lib/helpers/level-data.helper";
 import { flatten } from "@/lib/helpers/level-data.helper";
 import {
@@ -26,6 +27,7 @@ import {
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { useUnlockedLevels } from "@/lib/hooks/useUnlockedLevels";
+import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 
 interface GlobalSearchProps {
   /** bar: field in the top row with a dropdown · screen: the phone's
@@ -56,6 +58,8 @@ const GlobalSearch = React.memo(
     // token's levels, and with "Wajib lulus ujian" only the opened ones.
     const allowed = useUnlockedLevels();
 
+    // Shared words ("Dari bacaan", week 0) live outside the level's cards.
+    const shared = useSharedWordsStore((s) => s.byLevel);
     const pool = useMemo<Flat[]>(
       () =>
         (scope === "level"
@@ -63,10 +67,15 @@ const GlobalSearch = React.memo(
           : LEVELS.map(([id]) => id).filter((id) =>
               allowed.includes(id as never),
             )
-        ).flatMap((id) =>
-          flatten(allLevels[id]?.V || {}).map((x) => ({ ...x, lv: id })),
-        ),
-      [allLevels, scope, level, allowed],
+        ).flatMap((id) => [
+          ...flatten(allLevels[id]?.V || {}).map((x) => ({ ...x, lv: id })),
+          ...(shared[id] ? sharedItemsOf(id) : []).map((it) => ({
+            w: 0,
+            it,
+            lv: id,
+          })),
+        ]),
+      [allLevels, scope, level, allowed, shared],
     );
     // Indeks (termasuk bentuk V2/V3 per kartu) dihitung sekali per kumpulan kata, bukan per ketikan.
     const index = useMemo(() => buildSearchIndex(pool), [pool]);
@@ -119,7 +128,7 @@ const GlobalSearch = React.memo(
             "underline decoration-line decoration-2 underline-offset-[3px] hover:text-accent-edge hover:decoration-accent-line",
         )}
       >
-        {lvName(p.lv)} · M{p.w}
+        {lvName(p.lv)} · {p.w === 0 ? "Dari bacaan" : `M${p.w}`}
       </span>
     );
     const listId = "global-search-results-" + variant;
