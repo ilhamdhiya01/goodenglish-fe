@@ -6,6 +6,7 @@ import { default as PetaMingguManager } from "./PetaMingguManager";
 import { default as ReadingManager } from "./ReadingManager";
 import { default as TokenManager } from "./TokenManager";
 import { default as WordMeaningManager } from "./WordMeaningManager";
+import { default as WordNoteManager } from "./WordNoteManager";
 
 export const Admin = {
   AdminShell,
@@ -16,4 +17,5 @@ export const Admin = {
   ReadingManager,
   TokenManager,
   WordMeaningManager,
+  WordNoteManager,
 } as const;

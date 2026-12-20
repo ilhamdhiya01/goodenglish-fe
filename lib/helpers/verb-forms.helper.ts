@@ -1,5 +1,5 @@
 import { LEVELS } from "@/const/levels.constant";
-import { VERB_CARDS, VERB_FORMS } from "@/lib/content";
+import { personalFormsOf, VERB_CARDS, VERB_FORMS } from "@/lib/content";
 import { type Flat, sameWord } from "@/lib/helpers/level-data.helper";
 import type { Item } from "@/lib/types/vocab.types";
 
@@ -36,6 +36,16 @@ export const formsOf = (it: Item): VerbForms | null => {
   const lw = en.toLowerCase();
   const card = VERB_CARDS[t + "|" + en + "|" + id];
   const isMine = !!it[6];
+  // A card saved from Bacaan: the forms the AI gave for its sentence.
+  const own = !card && isMine ? personalFormsOf(it[6]!) : null;
+  if (own)
+    return {
+      v2: own[0],
+      v3: own[1],
+      irregular: !!VERB_FORMS.IRREG[lw],
+      same: own.every((x) => x.toLowerCase() === lw),
+      ing: VERB_FORMS.IRREG[lw]?.[2] || VERB_FORMS.SPELL[lw]?.[1] || "",
+    };
   const irrF = !card && isMine && t === "w" ? VERB_FORMS.IRREG[lw] : null;
   const spF =
     !card && isMine && t === "w" && !irrF ? VERB_FORMS.SPELL[lw] : null;

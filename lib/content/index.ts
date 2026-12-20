@@ -165,7 +165,8 @@ for (const [k, shown] of Object.entries(MEANING_CONTEXT)) {
 export const VOCAB_ID: { get: (en: string) => string } = W.VOCAB_ID || {
   get: () => "",
 };
-export const idOf = (en?: string): string => (en ? VOCAB_ID.get(en) : "");
+export const idOf = (en?: string): string =>
+  en ? VOCAB_ID.get(en) || PERSONAL_ID.get(exKey(en)) || "" : "";
 
 // Penjelasan detail per kata: mekanisme di notes.js, indeks kata di notes-v2-index.js (langsung),
 // isi penjelasan di notes-v2-<file>.js (±3,7 MB semuanya) yang dimuat belakangan: level aktif di
@@ -188,12 +189,53 @@ export const VOCAB_NOTES: {
   count: 0,
   refresh: () => {},
 };
+// Kartu pribadi dari Bacaan membawa V2/V3 dan penjelasannya sendiri (dari
+// AI). Didaftarkan di sini oleh useProgressStore, supaya formsOf, hasNote,
+// noteOf dan idOf memakainya di Kosakata, Ulang, Bacaan dan Tanya AI.
+const PERSONAL_FORMS = new Map<string, [string, string]>();
+const PERSONAL_NOTES = new Map<string, WordNote>();
+const PERSONAL_ID = new Map<string, string>();
+const exKey = (s: string) =>
+  s
+    .replace(/\s*\(.*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export const setPersonalCards = (
+  cards: {
+    key: string;
+    en: string;
+    v2?: string;
+    v3?: string;
+    note?: WordNote;
+  }[],
+) => {
+  PERSONAL_FORMS.clear();
+  PERSONAL_NOTES.clear();
+  PERSONAL_ID.clear();
+  for (const c of cards) {
+    if (c.v2 && c.v3) PERSONAL_FORMS.set(c.key, [c.v2, c.v3]);
+    if (!c.note?.core) continue;
+    PERSONAL_NOTES.set(c.en.toLowerCase(), c.note);
+    for (const [en, id] of c.note.use ?? [])
+      if (id) PERSONAL_ID.set(exKey(en), id);
+  }
+  notesVersion++;
+  notesListeners.forEach((fn) => fn());
+};
+/** V2/V3 kartu pribadi (kunci kartunya), atau null. */
+export const personalFormsOf = (key: string): [string, string] | null =>
+  PERSONAL_FORMS.get(key) ?? null;
+
 /** Ada penjelasan untuk kata ini? Langsung tersedia, tanpa menunggu file penjelasannya. */
 export const hasNote = (en?: string): boolean =>
-  en ? VOCAB_NOTES.has(en) : false;
-/** Isi penjelasan; null sampai file yang memuatnya selesai dimuat. */
+  en ? VOCAB_NOTES.has(en) || PERSONAL_NOTES.has(en.toLowerCase()) : false;
+/** Isi penjelasan; null sampai file yang memuatnya selesai dimuat. Penjelasan
+ * bawaan menang atas penjelasan kartu pribadi. */
 export const noteOf = (en?: string): WordNote | null =>
-  en ? VOCAB_NOTES.get(en) : null;
+  en
+    ? (VOCAB_NOTES.get(en) ?? PERSONAL_NOTES.get(en.toLowerCase()) ?? null)
+    : null;
 
 // One file per level, the cross-level extras and the goal packs. Each note
 // lives in exactly one file; the key order is the order they used to load in.

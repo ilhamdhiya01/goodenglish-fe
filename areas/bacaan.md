@@ -9,13 +9,15 @@ bacaan, dan arti kata yang dikelola admin.
 - `components/features/reading/`
 - `lib/helpers/reading.helper.ts`
 - `lib/helpers/word-card.helper.ts`
+- `lib/helpers/personal-note.helper.ts`
 - `lib/hooks/reading/`
 - `stores/useReadingStore.ts`
 - `lib/types/reading.types.ts`
 - `../goodenglish-be/src/modules/reading/`
 - `e2e/reading.spec.ts`
 
-Bersama: admin `ReadingManager`, `WordMeaningManager`, `app/admin/reading/`
+Bersama: admin `ReadingManager`, `WordMeaningManager`, `WordNoteManager`,
+`app/admin/reading/`
 ([admin](admin.md)); konten harian `src/common/daily-content.ts`
 ([menyimak](menyimak.md)).
 
@@ -32,6 +34,15 @@ Bersama: admin `ReadingManager`, `WordMeaningManager`, `app/admin/reading/`
   per level × tujuan. Pelajar melihat konten NULL dan konten tujuannya; konten
   khusus tujuan menggantikan konten NULL di tempat yang sama (`preferGoal` di
   BE `src/common/tujuan.ts`).
+
+- Kata yang diketuk: arti, lafal, dan V2/V3 (hanya bila kata kerja di kalimat
+  itu) dari satu panggilan AI, disimpan bersama per kata dan kalimat
+  (`WordMeaning`). Kartu pribadi yang disimpan membawa V2/V3 dan penjelasan
+  dari AI (`WordNoteShared`, satu per lemma × arti × level, dibuat hanya bila
+  AI menilai kata itu perlu dijelaskan). Keduanya didaftarkan lewat
+  `setPersonalCards` (lib/content) supaya `formsOf`/`noteOf`/`idOf` memakainya
+  di Kosakata, Ulang, Bacaan, dan Tanya AI. Penjelasan bawaan menang. Admin
+  bisa mengoreksi keduanya; kartu yang sudah tersimpan memegang salinannya.
 
 ## Tes
 

@@ -22,6 +22,7 @@ import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
 import { hasNote, idOf } from "@/lib/content";
 import { isCompare } from "@/lib/helpers/level-data.helper";
+import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
 import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
@@ -86,6 +87,10 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const personal = isMine
     ? custom.find((c) => c.key === it[6] && c.personal)
     : undefined;
+  // A card saved from Bacaan whose explanation hasn't arrived yet.
+  useEffect(() => {
+    if (personal) void ensurePersonalNote(personal);
+  }, [personal]);
   const vf = formsOf(it);
   const v: [string, string, boolean] | null = vf
     ? [vf.v2, vf.v3, vf.irregular]

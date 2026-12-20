@@ -82,6 +82,7 @@ export const API_ADMIN_LISTENING_UNPUBLISH = (id: string) =>
 // "Bacaan": published texts + tap-a-word meanings (learners), admin texts
 export const API_READING_TEXTS = `${API_BASE_URL}/reading/texts`;
 export const API_READING_LOOKUP = `${API_BASE_URL}/reading/lookup`;
+export const API_READING_WORD_NOTE = `${API_BASE_URL}/reading/word-note`;
 export const API_ADMIN_READING = `${API_BASE_URL}/admin/reading`;
 export const API_ADMIN_READING_TEXT = (id: string) =>
   `${API_ADMIN_READING}/${id}`;
@@ -92,6 +93,9 @@ export const API_ADMIN_READING_UNPUBLISH = (id: string) =>
 export const API_ADMIN_WORD_MEANINGS = `${API_BASE_URL}/admin/word-meanings`;
 export const API_ADMIN_WORD_MEANING = (id: string) =>
   `${API_ADMIN_WORD_MEANINGS}/${id}`;
+export const API_ADMIN_WORD_NOTES = `${API_BASE_URL}/admin/word-notes`;
+export const API_ADMIN_WORD_NOTE = (id: string) =>
+  `${API_ADMIN_WORD_NOTES}/${id}`;
 
 // Speech-to-text for "Betulkan kalimat" cards in Ulang
 export const API_STT_TRANSCRIBE = `${API_BASE_URL}/stt/transcribe`;

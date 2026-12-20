@@ -21,7 +21,13 @@ const Row = ({
   saving,
 }: {
   m: SavedWordMeaning;
-  onSave: (body: { lemma: string; meaningId: string; pron: string }) => void;
+  onSave: (body: {
+    lemma: string;
+    meaningId: string;
+    pron: string;
+    v2: string;
+    v3: string;
+  }) => void;
   onRemove: () => void;
   saving: boolean;
 }) => {
@@ -29,6 +35,8 @@ const Row = ({
   const [lemma, setLemma] = useState(m.lemma);
   const [meaningId, setMeaningId] = useState(m.meaningId);
   const [pron, setPron] = useState(m.pron);
+  const [v2, setV2] = useState(m.v2 ?? "");
+  const [v3, setV3] = useState(m.v3 ?? "");
 
   return (
     <li className="flex flex-col gap-2 border-b-2 border-line py-3 last:border-b-0">
@@ -41,6 +49,12 @@ const Row = ({
           <span className="font-semibold text-ink"> = {m.meaningId}</span>
           {m.pron && (
             <span className="font-medium text-ink-2"> /{m.pron}/</span>
+          )}
+          {!!m.v2 && (
+            <span className="font-medium text-ink-2">
+              {" "}
+              · {m.lemma} → {m.v2} → {m.v3}
+            </span>
           )}
         </span>
         {!edit && (
@@ -71,13 +85,27 @@ const Row = ({
           <FieldLabel label="Ucapan">
             <Input value={pron} onChange={(e) => setPron(e.target.value)} />
           </FieldLabel>
+          <FieldLabel label="V2 (kosongkan bila bukan kata kerja)">
+            <Input value={v2} onChange={(e) => setV2(e.target.value)} />
+          </FieldLabel>
+          <FieldLabel label="V3">
+            <Input value={v3} onChange={(e) => setV3(e.target.value)} />
+          </FieldLabel>
           <span className="flex gap-2 md:col-span-3">
             <Button
               size="sm"
               variant="green"
               disabled={saving || !lemma.trim() || !meaningId.trim()}
               onClick={() => {
-                onSave({ lemma, meaningId, pron });
+                // Both or neither: one form alone is not a verb's forms.
+                const verb = !!v2.trim() && !!v3.trim();
+                onSave({
+                  lemma,
+                  meaningId,
+                  pron,
+                  v2: verb ? v2 : "",
+                  v3: verb ? v3 : "",
+                });
                 setEdit(false);
               }}
             >

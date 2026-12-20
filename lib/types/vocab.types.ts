@@ -46,6 +46,13 @@ export interface CustomWord {
   personal?: boolean;
   /** Asal kartu pribadi, mis. "Bacaan: A busy Monday". */
   source?: string;
+  /** V2/V3 dari AI saat disimpan dari Bacaan (hanya bila kata kerja di kalimatnya). */
+  v2?: string;
+  v3?: string;
+  /** Penjelasan dari AI saat disimpan (hanya bila kata itu perlu dijelaskan). */
+  note?: WordNote;
+  /** Penjelasan sudah ditanyakan ke server (ada atau memang tidak perlu). */
+  noteChecked?: boolean;
 }
 
 /** State form tambah/ubah Kataku. */

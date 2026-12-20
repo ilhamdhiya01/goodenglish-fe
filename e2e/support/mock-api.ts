@@ -427,6 +427,27 @@ export const installMockApi = async (
       lemma: "go",
       meaningId: "pergi",
       pron: "went",
+      v2: "went",
+      v3: "gone",
+      createdAt: new Date(now()).toISOString(),
+      updatedAt: new Date(now()).toISOString(),
+    },
+  ];
+
+  // Explanations the AI wrote for saved words (Admin › Bacaan › Penjelasan kata).
+  const wordNotes = [
+    {
+      id: "wn1",
+      lemma: "lift",
+      meaningId: "elevator",
+      level: "pre",
+      needsNote: true,
+      note: {
+        core: "Lift artinya elevator (bahasa Inggris Amerika).",
+        forms: [["take the lift", "naik lift"]],
+        use: [["We took the lift.", "Kami naik lift."]],
+        traps: [],
+      },
       createdAt: new Date(now()).toISOString(),
       updatedAt: new Date(now()).toISOString(),
     },
@@ -797,8 +818,58 @@ export const installMockApi = async (
         lemma: w,
         meaningId: `arti-${w}`,
         pron: "KWOK-a",
+        // A verb in the sentence gets its forms; anything else none.
+        v2: w === "jump" ? "jumped" : "",
+        v3: w === "jump" ? "jumped" : "",
         cached: false,
       });
+    }
+    if (path === "/reading/word-note") {
+      const body = req.postDataJSON() as { lemma: string };
+      api.reading.push({ call: `${method} ${path}`, body });
+      // A verb gets an explanation; a plain noun needs none.
+      return json(
+        route,
+        body.lemma === "jump"
+          ? {
+              needsNote: true,
+              note: {
+                core: "Jump artinya melompat.",
+                forms: [["jumped", "bentuk lampau"]],
+                use: [
+                  [
+                    "The cat jumped onto the table.",
+                    "Kucing itu melompat ke meja.",
+                  ],
+                ],
+                traps: [],
+              },
+              cached: false,
+            }
+          : { needsNote: false, note: null, cached: true },
+      );
+    }
+    // Admin › Bacaan › Penjelasan kata (in memory).
+    if (path.startsWith("/admin/word-notes")) {
+      const body = req.postData() ? req.postDataJSON() : null;
+      api.reading.push({ call: `${method} ${path}`, body });
+      const id = path.split("/")[3];
+      if (!id && method === "GET") return json(route, wordNotes);
+      const n = wordNotes.find((x) => x.id === id);
+      if (!n)
+        return json(
+          route,
+          { errors: [{ message: "word_note_not_found" }] },
+          404,
+        );
+      if (method === "PATCH") {
+        Object.assign(n, body);
+        return json(route, n);
+      }
+      if (method === "DELETE") {
+        wordNotes.splice(wordNotes.indexOf(n), 1);
+        return json(route, null);
+      }
     }
     // Admin › Bacaan › Arti kata (in memory).
     if (path.startsWith("/admin/word-meanings")) {
