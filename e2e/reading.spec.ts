@@ -86,6 +86,10 @@ test.describe("pelajar", () => {
     await expect(sheet.getByText("Arti dari AI")).toBeVisible();
     // A noun: no verb forms.
     await expect(sheet.getByText(/^Bentuk:/)).toHaveCount(0);
+    // Only admins can add a word for every learner.
+    await expect(
+      sheet.getByRole("button", { name: "Tambahkan untuk semua pelajar" }),
+    ).toHaveCount(0);
     await sheet.getByRole("button", { name: "Simpan ke Ulang" }).click();
     await expect(
       sheet.getByText(/Disimpan sebagai kartu pribadi/),
@@ -494,6 +498,93 @@ test.describe("admin: penjelasan kata", () => {
       .toContain("DELETE /admin/word-notes/wn1");
     await expect(
       page.getByText("Belum ada penjelasan kata di level ini."),
+    ).toBeVisible();
+  });
+});
+
+test.describe("admin: kata untuk semua pelajar", () => {
+  // An admin reading as a learner does (admins get every menu).
+  test.use({
+    mock: {
+      session: { ...readingSession, role: "admin" },
+      progress: { level: "pre" },
+    },
+  });
+
+  test("kata dari bacaan ditambahkan untuk semua pelajar level itu", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/reading/rt1");
+    await page.getByRole("button", { name: "jump", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: 'Arti kata "jump"' });
+    await sheet
+      .getByRole("button", { name: "Tambahkan untuk semua pelajar" })
+      .click();
+    await expect(
+      sheet.getByText("Ditambahkan untuk semua pelajar level ini."),
+    ).toBeVisible();
+    expect(
+      api.reading.find((c) => c.call === "POST /admin/shared-words")?.body,
+    ).toMatchObject({
+      level: "pre",
+      en: "jump",
+      meaningId: "arti-jump",
+      v2: "jumped",
+      v3: "jumped",
+      example: expect.stringContaining("jump") as unknown,
+      source: "Bacaan: A rainy morning",
+    });
+  });
+});
+
+test.describe("admin: kata bersama", () => {
+  test.use({
+    mock: {
+      session: adminSession,
+      sharedWords: [
+        {
+          id: "s1",
+          level: "pre",
+          type: "w",
+          en: "hoist",
+          pron: "HOIST",
+          meaningId: "mengerek",
+          example: "They hoisted the flag.",
+          v2: "hoisted",
+          v3: "hoisted",
+          source: "Bacaan: Flag day",
+          note: null,
+        },
+      ],
+    },
+  });
+
+  test("kata bersama bisa diubah dan dihapus", async ({ page, api }) => {
+    await openApp(page, "/admin/reading");
+    const list = page.getByRole("list", { name: "Kata bersama tersimpan" });
+    const row = list.locator("li", { hasText: "hoist" });
+    await expect(row).toContainText("hoist → hoisted → hoisted");
+    await expect(row).toContainText("Bacaan: Flag day");
+    await row.getByRole("button", { name: "Ubah" }).click();
+    await row.getByLabel("Arti").fill("menaikkan dengan tali");
+    await row.getByRole("button", { name: "Simpan" }).click();
+    await expect
+      .poll(
+        () =>
+          api.reading.find((c) => c.call === "PATCH /admin/shared-words/s1")
+            ?.body,
+      )
+      .toMatchObject({ meaningId: "menaikkan dengan tali", v2: "hoisted" });
+    await expect(row).toContainText("= menaikkan dengan tali");
+
+    await row.getByRole("button", { name: "Hapus" }).click();
+    await acceptConfirm(page, "Hapus");
+    await expect
+      .poll(() => api.reading.map((c) => c.call))
+      .toContain("DELETE /admin/shared-words/s1");
+    await expect(
+      page.getByText(/Belum ada kata bersama di level ini/),
     ).toBeVisible();
   });
 });

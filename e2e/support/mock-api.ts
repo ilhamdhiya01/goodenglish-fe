@@ -309,6 +309,8 @@ export interface MockOptions {
   listeningItems?: unknown[];
   /** Published Bacaan texts the learner gets (default: today's and yesterday's). */
   readingTexts?: unknown[];
+  /** "Dari bacaan": words admins added for a level (GET /vocab/shared-words). */
+  sharedWords?: { level: string; [k: string]: unknown }[];
   /**
    * Behave like the real progress API: documents have versions, saves
    * update them (a reload sees them) and a save from an outdated version
@@ -823,6 +825,49 @@ export const installMockApi = async (
         v3: w === "jump" ? "jumped" : "",
         cached: false,
       });
+    }
+    // Admin, from Bacaan: "Tambahkan untuk semua pelajar" (in memory).
+    if (path === "/admin/shared-words" && method === "POST") {
+      const body = req.postDataJSON() as { level: string };
+      api.reading.push({ call: `${method} ${path}`, body });
+      const w = { id: `s${Date.now()}`, note: null, ...body };
+      (opts.sharedWords ??= []).push(w);
+      return json(route, w);
+    }
+    if (path.startsWith("/admin/shared-words")) {
+      const body = req.postData() ? req.postDataJSON() : null;
+      api.reading.push({ call: `${method} ${path}`, body });
+      const list = (opts.sharedWords ??= []);
+      const id = path.split("/")[3];
+      if (!id && method === "GET") {
+        const level = new URL(req.url()).searchParams.get("level");
+        return json(
+          route,
+          list.filter((w) => !level || w.level === level),
+        );
+      }
+      const w = list.find((x) => x.id === id);
+      if (!w)
+        return json(
+          route,
+          { errors: [{ message: "shared_word_not_found" }] },
+          404,
+        );
+      if (method === "PATCH") {
+        Object.assign(w, body);
+        return json(route, w);
+      }
+      if (method === "DELETE") {
+        list.splice(list.indexOf(w), 1);
+        return json(route, null);
+      }
+    }
+    if (path === "/vocab/shared-words") {
+      const level = new URL(req.url()).searchParams.get("level");
+      return json(
+        route,
+        (opts.sharedWords ?? []).filter((w) => w.level === level),
+      );
     }
     if (path === "/reading/word-note") {
       const body = req.postDataJSON() as { lemma: string };

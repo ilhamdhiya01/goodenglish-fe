@@ -17,7 +17,7 @@ bacaan, dan arti kata yang dikelola admin.
 - `e2e/reading.spec.ts`
 
 Bersama: admin `ReadingManager`, `WordMeaningManager`, `WordNoteManager`,
-`app/admin/reading/`
+`SharedWordManager`, `app/admin/reading/`
 ([admin](admin.md)); konten harian `src/common/daily-content.ts`
 ([menyimak](menyimak.md)).
 

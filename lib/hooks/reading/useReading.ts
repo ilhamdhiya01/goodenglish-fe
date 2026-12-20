@@ -6,7 +6,7 @@ import { toast } from "@/lib/toast";
 import type { ErrorResponse } from "@/lib/types/api.types";
 import type { UpdateReadingBody, WordMeaning } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
-import type { WordNote } from "@/lib/types/vocab.types";
+import type { SharedWord, WordNote } from "@/lib/types/vocab.types";
 import {
   deleteReading,
   deleteWordMeaning,
@@ -21,6 +21,11 @@ import {
   updateWordMeaning,
   updateWordNote,
 } from "@/services/reading.service";
+import {
+  deleteSharedWord,
+  getAdminSharedWords,
+  updateSharedWord,
+} from "@/services/shared-words.service";
 import { useTujuan } from "@/stores/usePlanStore";
 import { sentenceHash, useReadingStore } from "@/stores/useReadingStore";
 
@@ -234,6 +239,50 @@ export const useAdminWordNotes = (level: LevelId, q: string) => {
   });
   return {
     notes: list.data,
+    isLoading: list.isLoading,
+    isError: list.isError,
+    update: update.mutateAsync,
+    isSaving: update.isPending,
+    remove: remove.mutateAsync,
+  };
+};
+
+/** Admin › Bacaan › Kata bersama ("Dari bacaan"). */
+export const useAdminSharedWords = (level: LevelId) => {
+  const qc = useQueryClient();
+  const list = useQuery({
+    queryKey: [...readingKeys.all, "shared", level] as const,
+    queryFn: () => getAdminSharedWords(level),
+    select: (r) => r.data ?? [],
+  });
+  const refresh = () =>
+    void qc.invalidateQueries({ queryKey: [...readingKeys.all, "shared"] });
+  const onError = (e: AxiosError<ErrorResponse>) =>
+    toast.error(accessErrorText(e.message));
+  const update = useMutation({
+    mutationFn: ({
+      id,
+      body,
+    }: {
+      id: string;
+      body: Partial<Pick<SharedWord, "meaningId" | "pron" | "v2" | "v3">>;
+    }) => updateSharedWord(id, body),
+    onSuccess: () => {
+      refresh();
+      toast.success("Kata bersama disimpan");
+    },
+    onError,
+  });
+  const remove = useMutation({
+    mutationFn: (id: string) => deleteSharedWord(id),
+    onSuccess: () => {
+      refresh();
+      toast.success("Kata bersama dihapus");
+    },
+    onError,
+  });
+  return {
+    words: list.data,
     isLoading: list.isLoading,
     isError: list.isError,
     update: update.mutateAsync,

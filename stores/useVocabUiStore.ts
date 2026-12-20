@@ -41,6 +41,8 @@ interface VocabUiState {
 export const MINE_TYPE = "mine";
 /** Filter "<tujuan>": this week's cards from the learner's goal pack. */
 export const GOAL_TYPE = "goal";
+/** Filter "Dari bacaan": words admins added from Bacaan for this level. */
+export const SHARED_TYPE = "shared";
 
 let focusTimer: ReturnType<typeof setTimeout> | undefined;
 

@@ -53,6 +53,7 @@ import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useExamStore } from "@/stores/useExamStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { usePlanStore } from "@/stores/usePlanStore";
+import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 import { useShellStore } from "@/stores/useShellStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
@@ -185,6 +186,12 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     if (!session || !progress || ready || legacy) return;
     start(progress);
   }, [session, progress, ready, legacy, start]);
+
+  // Words admins added from Bacaan, for every level this token may open.
+  useEffect(() => {
+    if (!ready || !session) return;
+    void useSharedWordsStore.getState().refresh(session.levels);
+  }, [ready, session]);
 
   useEffect(() => {
     if (!ready) return;

@@ -8,6 +8,7 @@ import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import { LEVELS } from "@/const/levels.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
+import { guessType } from "@/lib/helpers/level-data.helper";
 import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import {
   findGlossary,
@@ -23,8 +24,11 @@ import { useWordLookup } from "@/lib/hooks/reading/useReading";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { ReadingText } from "@/lib/types/reading.types";
 import type { Item } from "@/lib/types/vocab.types";
+import { addSharedWord } from "@/services/shared-words.service";
+import { useAccessStore } from "@/stores/useAccessStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { lookupKey, useReadingStore } from "@/stores/useReadingStore";
+import { useSharedWordsStore } from "@/stores/useSharedWordsStore";
 
 export interface TappedWord {
   /** As written in the text ("went", "woke up"). */
@@ -104,6 +108,37 @@ const WordSheet = ({
         : "";
 
   const knownBefore = useProgressStore((s) => !!(v && s.known[v.key]));
+  // Admins can add a word that is in no Kosakata card for every learner of
+  // the level ("Dari bacaan"), once.
+  const isAdmin = useAccessStore((s) => s.session?.role === "admin");
+  const sharedAlready = useSharedWordsStore((s) =>
+    (s.byLevel[text.level] ?? []).some(
+      (w) => w.en === headword.toLowerCase() && w.meaningId === meaning,
+    ),
+  );
+  const [sharing, setSharing] = useState<"idle" | "busy" | "done" | "error">(
+    "idle",
+  );
+  const share = async () => {
+    setSharing("busy");
+    try {
+      await addSharedWord({
+        level: text.level,
+        type: guessType(headword),
+        en: headword.toLowerCase(),
+        pron,
+        meaningId: meaning,
+        example: tap.sentence,
+        v2: forms?.[1] ?? "",
+        v3: forms?.[2] ?? "",
+        source: `Bacaan: ${text.title}`,
+      });
+      await useSharedWordsStore.getState().refresh([text.level]);
+      setSharing("done");
+    } catch {
+      setSharing("error");
+    }
+  };
   const [saved, setSaved] = useState<SaveWordResult | null>(null);
   const phone = useMediaQuery("(width < 43.75rem)");
 
@@ -242,6 +277,37 @@ const WordSheet = ({
           >
             Simpan ke Ulang
           </Button>
+        )}
+        {isAdmin && !v && !!meaning && (
+          <div className="flex flex-col items-start gap-1">
+            {sharing === "done" || sharedAlready ? (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ok"
+              >
+                <LuCircleCheck aria-hidden size={16} />
+                {sharing === "done"
+                  ? "Ditambahkan untuk semua pelajar level ini."
+                  : "Sudah ada di Dari bacaan untuk semua pelajar."}
+              </span>
+            ) : (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={sharing === "busy"}
+                onClick={() => void share()}
+              >
+                {sharing === "busy"
+                  ? "Menambahkan…"
+                  : "Tambahkan untuk semua pelajar"}
+              </Button>
+            )}
+            {sharing === "error" && (
+              <span role="alert" className="text-[13px] font-semibold text-bad">
+                Gagal menambahkan. Coba lagi.
+              </span>
+            )}
+          </div>
         )}
       </div>
     </Sheet>

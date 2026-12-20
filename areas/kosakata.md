@@ -16,6 +16,7 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `components/shared/patterns/word-tile/`
 - `components/shared/patterns/target-mark/`
 - `lib/content/index.ts`
+- `stores/useSharedWordsStore.ts`
 - `lib/content/raw/`
 - `lib/content/meaning-context.ts`
 - `lib/content/alternatives.ts`
@@ -89,6 +90,14 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   [bacaan](bacaan.md)).
 
 ## Aturan dan keputusan
+
+- "Dari bacaan": kata yang admin tambahkan dari Bacaan untuk semua pelajar
+  satu level (BE `shared_words`, `GET /vocab/shared-words`). Disimpan di
+  perangkat (`useSharedWordsStore`) dan didaftarkan lewat `setSharedWords`,
+  **di luar LevelData**, jadi tidak masuk total kartu, persentase, ujian, tes
+  penempatan, atau latihan. Kuncinya minggu 0 (`<level>|0:<jenis>:<kata>`);
+  Ulang menemukannya lewat `resolveItemKey`, yang hilang dilewati. Kode yang
+  membaca minggu sebuah kunci harus siap minggu 0 tidak ada di `V`.
 
 - Penjelasan kata ada di 7 file (`NOTE_FILES` di `lib/content/index.ts`). AppShell memuat
   file level aktif + `extra` di latar; `useNote(kata)` memuat sisanya bila penjelasan
