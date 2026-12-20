@@ -38,7 +38,7 @@ const NO =
 
 // Phones (mock HP): rows that fold open one at a time, the first open; wider
 // screens show every step as a card.
-const Steps = ({
+export const Steps = ({
   steps,
   from = 0,
   extra,
