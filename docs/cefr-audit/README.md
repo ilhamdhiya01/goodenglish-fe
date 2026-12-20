@@ -298,6 +298,7 @@ Hitungan: 7 tercakup di C1, 3 hanya di level lebih rendah, 1 hanya di panduan, 3
   - without, had it not been for, were … to, if only (`cond6`);
   - will have been, modal + have been, having been, to have been, there is said to be (`pasif5–6`);
   - was being + V3, had been + V3, would sebagai masa depan dari masa lampau, was about to (`tense7`). Panduan tense belum punya satu pun bentuk ini.
+  - **Sudah dibereskan (2026-12-20):** langkah lanjutan untuk bentuk-bentuk di atas sudah ditambahkan ke panduan emphasis, modals, conditionals, dan passive. Panduan tense sekarang punya bagian Lanjutan tentang pasif dalam narasi, masa depan dilihat dari masa lalu, would vs used to, dan future continuous/perfect/perfect continuous. Yang masih belum diajarkan hanya "has been being built" (`pasif5`), yang memang jarang dipakai.
 - **Soal yang levelnya di bawah C1.** Sekitar 14 dari 180 soal menguji bentuk B1–B2:
   - didn't need to (`modal7`), wajar sebagai pembanding needn't have;
   - would dalam kalimat laporan (`tense7`);

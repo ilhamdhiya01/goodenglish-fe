@@ -210,6 +210,53 @@ export const COND_DETAIL: Detail = {
           ],
         ],
       },
+      {
+        t: "Without / Had it not been for / Were it not for → kalau bukan karena",
+        b: "Without + kata benda bisa menggantikan bagian if, untuk akibat sekarang (would + V1) maupun dulu (would have + V3). Had it not been for = if it hadn't been for, tentang masa lalu. Were it not for = if it weren't for, tentang sekarang.",
+        ex: [
+          [
+            "Without your recommendation, I would not have gotten the job.",
+            "Tanpa rekomendasimu, aku tidak akan mendapat pekerjaan itu.",
+          ],
+          [
+            "Had it not been for the volunteers, the festival would have been a disaster.",
+            "Kalau bukan karena para relawan, festival itu pasti kacau.",
+          ],
+          [
+            "Were it not for her experience, the board would not approve this plan.",
+            "Kalau bukan karena pengalamannya, direksi tidak akan menyetujui rencana ini.",
+          ],
+        ],
+      },
+      {
+        t: "Were … to + V1 / If … were to → seandainya (kecil kemungkinannya)",
+        b: "Untuk kemungkinan nanti yang kecil atau sekadar dibayangkan, terutama dalam bahasa formal. Polanya were + subjek + to + V1, atau if + subjek + were to + V1. Bagian akibatnya memakai would + V1.",
+        ex: [
+          [
+            "Were the government to raise fuel prices, fares would rise sharply.",
+            "Seandainya pemerintah menaikkan harga BBM, tarif angkutan akan naik tajam.",
+          ],
+          [
+            "If the company were to close, hundreds of people would lose their jobs.",
+            "Seandainya perusahaan itu tutup, ratusan orang akan kehilangan pekerjaan.",
+          ],
+        ],
+      },
+      {
+        t: "If only → andai saja",
+        b: "Lebih kuat daripada wish, dan polanya sama. Tentang sekarang: if only + V2 / were. Penyesalan tentang masa lalu: if only + had + V3. Kesal dan ingin sesuatu berubah: if only + would.",
+        ex: [
+          [
+            "If only I had more time.",
+            "Andai saja aku punya lebih banyak waktu.",
+          ],
+          [
+            "If only we had invested in security before the data breach.",
+            "Andai saja dulu kami berinvestasi di keamanan sebelum datanya bocor.",
+          ],
+          ["If only it would stop raining.", "Andai saja hujannya berhenti."],
+        ],
+      },
     ],
     traps: [
       [
@@ -224,6 +271,16 @@ export const COND_DETAIL: Detail = {
       ],
       ["I wish I can go.", "I wish I could go.", "wish → mundur: could"],
       ["I wish I have a car.", "I wish I had a car.", "wish → mundur: had"],
+      [
+        "Were the government raise prices, fares would rise.",
+        "Were the government to raise prices, fares would rise.",
+        "were + subjek + to + V1",
+      ],
+      [
+        "Had it not for the volunteers, it would have failed.",
+        "Had it not been for the volunteers, it would have failed.",
+        "had it not been for",
+      ],
     ],
   },
 };

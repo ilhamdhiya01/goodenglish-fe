@@ -177,6 +177,56 @@ export const MODAL_DETAIL: Detail = {
           ],
         ],
       },
+      {
+        t: "May / might as well have + V3 → lebih baik tadi … saja",
+        b: "Untuk mengomentari sesuatu yang ternyata sia-sia: pilihan lain tadi sama saja, atau lebih baik. Bentuk negatifnya may as well not have + V3.",
+        ex: [
+          [
+            "The meeting achieved nothing. We may as well have stayed at our desks.",
+            "Rapatnya tidak menghasilkan apa-apa. Lebih baik tadi kami tetap di meja saja.",
+          ],
+          [
+            "The train was so late that we might as well have driven.",
+            "Keretanya telat sekali, lebih baik tadi kami menyetir saja.",
+          ],
+          [
+            "Nobody read the report, so I may as well not have written it.",
+            "Tidak ada yang membaca laporannya, jadi lebih baik tadi aku tidak usah menulisnya.",
+          ],
+        ],
+      },
+      {
+        t: "Could hardly have + V3 → hampir tidak mungkin (sudah) …",
+        b: "Untuk mengatakan sesuatu di masa lalu hampir mustahil terjadi atau dilakukan. Sering dipakai dengan been better / been worse untuk berarti sangat baik atau sangat buruk.",
+        ex: [
+          [
+            "The auditors could hardly have ignored such an obvious gap.",
+            "Para auditor hampir tidak mungkin mengabaikan celah sejelas itu.",
+          ],
+          [
+            "The timing could hardly have been worse.",
+            "Waktunya tidak mungkin lebih buruk lagi.",
+          ],
+        ],
+      },
+      {
+        t: "Should have been + -ing / was to have + V3 → seharusnya sedang … / sudah dijadwalkan (tapi batal)",
+        b: "Should have been + -ing berarti seharusnya sedang melakukan sesuatu saat itu, tapi tidak; negatifnya shouldn't have been + -ing, dan ought to have been + -ing artinya sama. Was / were to have + V3 berarti sudah direncanakan atau dijadwalkan, tapi akhirnya tidak terjadi.",
+        ex: [
+          [
+            "Rizal was scrolling through his phone when he should have been listening.",
+            "Rizal sedang main HP padahal seharusnya dia mendengarkan.",
+          ],
+          [
+            "You shouldn't have been driving so fast.",
+            "Seharusnya kamu tidak ngebut seperti itu.",
+          ],
+          [
+            "Bu Wulan was to have chaired the summit, but she fell ill.",
+            "Bu Wulan dijadwalkan memimpin pertemuan itu, tapi dia jatuh sakit.",
+          ],
+        ],
+      },
     ],
     traps: [
       [
@@ -193,6 +243,16 @@ export const MODAL_DETAIL: Detail = {
         "You should of told me.",
         "You should have told me.",
         "ditulis have, bukan of",
+      ],
+      [
+        "We may as well stayed at our desks.",
+        "We may as well have stayed at our desks.",
+        "lampau → may as well have + V3",
+      ],
+      [
+        "He should have been listen.",
+        "He should have been listening.",
+        "setelah have been → -ing",
       ],
     ],
   },
