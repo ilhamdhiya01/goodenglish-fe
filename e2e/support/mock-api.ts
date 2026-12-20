@@ -826,6 +826,14 @@ export const installMockApi = async (
         cached: false,
       });
     }
+    // Admin, from Bacaan: "Tambahkan untuk semua pelajar" (in memory).
+    if (path === "/admin/shared-words" && method === "POST") {
+      const body = req.postDataJSON() as { level: string };
+      api.reading.push({ call: `${method} ${path}`, body });
+      const w = { id: `s${Date.now()}`, note: null, ...body };
+      (opts.sharedWords ??= []).push(w);
+      return json(route, w);
+    }
     if (path === "/vocab/shared-words") {
       const level = new URL(req.url()).searchParams.get("level");
       return json(

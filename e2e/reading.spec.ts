@@ -86,6 +86,10 @@ test.describe("pelajar", () => {
     await expect(sheet.getByText("Arti dari AI")).toBeVisible();
     // A noun: no verb forms.
     await expect(sheet.getByText(/^Bentuk:/)).toHaveCount(0);
+    // Only admins can add a word for every learner.
+    await expect(
+      sheet.getByRole("button", { name: "Tambahkan untuk semua pelajar" }),
+    ).toHaveCount(0);
     await sheet.getByRole("button", { name: "Simpan ke Ulang" }).click();
     await expect(
       sheet.getByText(/Disimpan sebagai kartu pribadi/),
@@ -495,5 +499,41 @@ test.describe("admin: penjelasan kata", () => {
     await expect(
       page.getByText("Belum ada penjelasan kata di level ini."),
     ).toBeVisible();
+  });
+});
+
+test.describe("admin: kata untuk semua pelajar", () => {
+  // An admin reading as a learner does (admins get every menu).
+  test.use({
+    mock: {
+      session: { ...readingSession, role: "admin" },
+      progress: { level: "pre" },
+    },
+  });
+
+  test("kata dari bacaan ditambahkan untuk semua pelajar level itu", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/reading/rt1");
+    await page.getByRole("button", { name: "jump", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: 'Arti kata "jump"' });
+    await sheet
+      .getByRole("button", { name: "Tambahkan untuk semua pelajar" })
+      .click();
+    await expect(
+      sheet.getByText("Ditambahkan untuk semua pelajar level ini."),
+    ).toBeVisible();
+    expect(
+      api.reading.find((c) => c.call === "POST /admin/shared-words")?.body,
+    ).toMatchObject({
+      level: "pre",
+      en: "jump",
+      meaningId: "arti-jump",
+      v2: "jumped",
+      v3: "jumped",
+      example: expect.stringContaining("jump") as unknown,
+      source: "Bacaan: A rainy morning",
+    });
   });
 });
