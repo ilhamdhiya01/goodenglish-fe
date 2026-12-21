@@ -131,14 +131,17 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
 
   if (testing)
     return (
-      <PlacementFlow
-        onClose={() => setTesting(false)}
-        onDone={() => {
-          setTesting(false);
-          setMode(null);
-          setStep(3);
-        }}
-      />
+      // Same frame as the test from the account menu (TestHost).
+      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-5 pt-[18px] pb-[calc(32px+env(safe-area-inset-bottom))] max-md:min-h-full max-md:gap-4 md:px-8 md:pt-12">
+        <PlacementFlow
+          onClose={() => setTesting(false)}
+          onDone={() => {
+            setTesting(false);
+            setMode(null);
+            setStep(3);
+          }}
+        />
+      </div>
     );
 
   const lanjut =
