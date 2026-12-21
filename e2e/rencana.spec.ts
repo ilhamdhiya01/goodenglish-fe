@@ -423,3 +423,99 @@ test.describe("checkpoint", () => {
     });
   });
 });
+
+// Gegi menyapa: Gegi's word above the orbit, from the plan's days alone.
+test.describe("Gegi menyapa", () => {
+  const WED = dayOf(WEDNESDAY);
+  const full = { b1: true, b2: true, b3: true };
+  const core = (page: Page) => page.locator("img[data-gegi]");
+  const daysOf = (...ago: number[]) =>
+    Object.fromEntries(ago.map((a) => [WED - a, full]));
+
+  test.describe("balik setelah lama", () => {
+    test.use({
+      mock: {
+        session: semua,
+        progress: {
+          level: "pre",
+          weeks: { pre: "1" },
+          plan: { days: daysOf(10) },
+        },
+      },
+    });
+
+    test("lembar ke Ulang, sekali sehari", async ({ page }) => {
+      await at(page, WEDNESDAY);
+      const sheet = page.getByRole("dialog", { name: "Lama nggak ketemu!" });
+      await expect(
+        sheet.getByText(/Sudah 10 hari kamu nggak mampir/),
+      ).toBeVisible();
+      await expect(sheet.locator('img[data-gegi="sedih"]')).toBeVisible();
+      await sheet.getByRole("button", { name: "Mulai Ulang" }).click();
+      await expect(page).toHaveURL(/\/review$/);
+      await page.goto("/plan");
+      await expect(orbit(page)).toBeVisible();
+      await expect(
+        page.getByRole("dialog", { name: "Lama nggak ketemu!" }),
+      ).toHaveCount(0);
+    });
+  });
+
+  test.describe("streak putus", () => {
+    test.use({
+      mock: {
+        session: semua,
+        progress: {
+          level: "pre",
+          weeks: { pre: "1" },
+          plan: { days: daysOf(3, 4, 5) },
+        },
+      },
+    });
+
+    test("sedih sekali, lalu ajakan kecil", async ({ page }) => {
+      await at(page, WEDNESDAY);
+      await expect(
+        page.getByRole("status").filter({ hasText: "streak 3 hari putus" }),
+      ).toBeVisible();
+      await expect(core(page)).toHaveAttribute("data-gegi", "sedih");
+    });
+  });
+
+  test.describe("sore belum belajar", () => {
+    test.use({
+      mock: {
+        session: semua,
+        progress: {
+          level: "pre",
+          weeks: { pre: "1" },
+          plan: { days: daysOf(1, 2) },
+        },
+      },
+    });
+
+    test("jam 18: ajakan; × menutup sampai besok", async ({ page }) => {
+      await at(page, "2026-11-18T18:00:00");
+      const bubble = page
+        .getByRole("status")
+        .filter({ hasText: "Hari ini belum ada langkah" });
+      await expect(bubble).toContainText("jaga streak 2 hari");
+      await expect(core(page)).toHaveAttribute("data-gegi", "bicara");
+      await bubble.getByRole("button", { name: "Tutup sampai besok" }).click();
+      await expect(bubble).toHaveCount(0);
+      await expect(core(page)).toHaveAttribute("data-gegi", "biasa");
+      await page.reload();
+      await expect(orbit(page)).toBeVisible();
+      await expect(page.getByText("Hari ini belum ada langkah")).toHaveCount(0);
+    });
+
+    test("pagi hari biasa: Gegi diam", async ({ page }) => {
+      await at(page, WEDNESDAY);
+      await expect(orbit(page)).toBeVisible();
+      await expect(core(page)).toHaveAttribute("data-gegi", "biasa");
+      await expect(
+        page.getByRole("button", { name: "Tutup sampai besok" }),
+      ).toHaveCount(0);
+    });
+  });
+});

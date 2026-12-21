@@ -29,6 +29,7 @@ const PakaiKalimat = ({
   sudah,
   T,
   inline,
+  onBusy,
 }: {
   /** Under the orbit's Pakai step (≥700px): no box or heading of its own
    * (the step names it), one-line fields that grow with the sentence. */
@@ -38,6 +39,8 @@ const PakaiKalimat = ({
   sudah: number;
   /** Today (study day). */
   T: number;
+  /** While the AI checks (Rencana turns its Gegi to "berpikir"). */
+  onBusy?: (busy: boolean) => void;
 }) => {
   const n = RENCANA.kalimatHarian;
   const [teks, setTeks] = useState<string[]>(() => Array(n).fill(""));
@@ -57,6 +60,7 @@ const PakaiKalimat = ({
 
   const cek = async () => {
     setBusy(true);
+    onBusy?.(true);
     setError("");
     try {
       const r = await checkSentences({ sentences: isi, level });
@@ -80,6 +84,7 @@ const PakaiKalimat = ({
       setError(accessErrorText((e as Error).message));
     } finally {
       setBusy(false);
+      onBusy?.(false);
     }
   };
 

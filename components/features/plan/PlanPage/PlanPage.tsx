@@ -28,6 +28,7 @@ import { usePlanStore } from "@/stores/usePlanStore";
 import InstallNudge from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanOrbit from "../PlanOrbit";
+import Sapaan, { useSapaan } from "../Sapaan";
 import SkyIcon, { type DayPart } from "../SkyIcon";
 
 /** pagi … malam for the hour of the day. */
@@ -63,9 +64,17 @@ const goTo = (l: StatusLangkah, push: (href: string) => void) => {
 const PlanPage = React.memo(() => {
   const router = useRouter();
   const { data, level } = useShellData();
-  const { hari, streak, durasi, minggu, kunci, T } = useRencana();
+  const { hari, streak, durasi, minggu, kunci, T, dimuat } = useRencana();
   const setDurasi = usePlanStore((s) => s.setDurasi);
   const setMinggu = usePlanStore((s) => s.setMinggu);
+  // The AI is checking today's sentences: the orbit's Gegi thinks.
+  const [pikir, setPikir] = useState(false);
+  const { sapa, close: tutupSapa } = useSapaan({
+    T,
+    dimuat,
+    selesai: hari.selesai,
+    jumlah: hari.jumlah,
+  });
   const plan = data.plan;
   const row = plan[minggu.minggu - 1];
   const next = hari.berikutnya;
@@ -299,10 +308,13 @@ const PlanPage = React.memo(() => {
             </Card>
           )}
 
+          {sapa && <Sapaan s={sapa} onClose={tutupSapa} />}
+
           <PlanOrbit
             hari={hari}
             current={stepId}
             onPick={setStepId}
+            mood={pikir ? "berpikir" : (sapa?.mood ?? "biasa")}
             pakai={
               pakai && (
                 <PakaiKalimat
@@ -310,6 +322,7 @@ const PlanPage = React.memo(() => {
                   level={level as LevelId}
                   sudah={pakaiSudah}
                   T={T}
+                  onBusy={setPikir}
                 />
               )
             }
