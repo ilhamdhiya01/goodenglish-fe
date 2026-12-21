@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LuArrowLeft, LuLanguages, LuPause, LuPlay } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -218,6 +218,7 @@ const Result = ({
           role="status"
           className="order-first flex flex-col items-center gap-0.5 py-3 text-center"
         >
+          <Gegi mood={passed ? "senang" : "biasa"} size={96} />
           <span className="text-[44px] leading-[52px] font-extrabold text-ink tabular-nums">
             Skor {result.score} / {result.total}
           </span>
@@ -261,7 +262,7 @@ const Result = ({
       className="flex-row items-start gap-4"
       role="status"
     >
-      <Jalak mood={passed ? "senang" : "biasa"} className="shrink-0" />
+      <Gegi mood={passed ? "senang" : "biasa"} className="shrink-0" />
       <div className="flex min-w-0 flex-col gap-1.5">
         <SectionLabel tone={passed ? "ok" : "muted"}>
           {passed ? "Bacaan selesai" : "Belum selesai"}
@@ -587,7 +588,8 @@ const ReadingView = ({ id }: { id: string }) => {
 
   if (isLoading) {
     return (
-      <Card tone="dashed" className="py-8 text-center">
+      <Card tone="dashed" className="items-center py-8 text-center">
+        <Gegi mood="belajar" size={96} />
         <span className="text-[15px] font-semibold text-ink-2">
           Memuat bacaan…
         </span>
@@ -597,6 +599,7 @@ const ReadingView = ({ id }: { id: string }) => {
   if (isError) {
     return (
       <Card tone="redBg" className="items-start">
+        <Gegi mood="sedih" />
         <span className="text-[15px] font-semibold text-ink">
           Bacaan belum bisa dimuat. Periksa koneksi internetmu.
         </span>
@@ -609,7 +612,7 @@ const ReadingView = ({ id }: { id: string }) => {
   if (!text) {
     return (
       <Card tone="dashed" className="items-center py-8 text-center">
-        <Jalak mood="berpikir" />
+        <Gegi mood="berpikir" />
         <span className="text-[15px] font-semibold text-ink-2">
           Bacaan ini tidak ada di level aktif. Mungkin sudah ditarik admin atau
           kamu baru ganti level.

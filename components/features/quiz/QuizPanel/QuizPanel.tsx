@@ -4,7 +4,7 @@ import classNames from "classnames";
 import React from "react";
 import { LuX } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import Correction from "@/components/shared/patterns/correction";
 import MenuRow from "@/components/shared/patterns/menu-row";
@@ -168,6 +168,10 @@ const QuizPanel = React.memo(() => {
         {qz.done && (
           <>
             <div className="flex flex-col items-center gap-0.5 py-3 text-center">
+              <Gegi
+                mood={passed ? (up ? "berhasil" : "senang") : "biasa"}
+                size={96}
+              />
               <span className="text-[44px] leading-[52px] font-extrabold text-ink">
                 {qz.score} / {qz.qs.length}
               </span>
@@ -258,7 +262,10 @@ const QuizPanel = React.memo(() => {
 
         {qz.done && (
           <div className="flex flex-col items-center gap-4 text-center">
-            <Jalak mood={passed ? "senang" : "biasa"} size={96} />
+            <Gegi
+              mood={passed ? (up ? "berhasil" : "senang") : "biasa"}
+              size={96}
+            />
             <span className="text-[44px] leading-12 font-bold tracking-[-0.02em] text-ink">
               {qz.score} / {qz.qs.length}
             </span>

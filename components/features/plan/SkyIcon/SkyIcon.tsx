@@ -2,7 +2,7 @@ import React, { useId } from "react";
 
 export type DayPart = "pagi" | "siang" | "sore" | "malam";
 
-// The sky beside "Selamat …" on Rencana (desktop), drawn like Jalak3D: a lit
+// The sky beside "Selamat …" on Rencana (desktop), drawn in the 3D app style: a lit
 // gradient ball, a shaded rim, a blurred white gloss, a soft drop shadow.
 // One entrance when it mounts, then a slow idle; the global reduced-motion
 // rule stops both. Ids are unique per copy.

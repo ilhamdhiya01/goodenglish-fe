@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import { useListeningItems } from "@/lib/hooks/listening/useListening";
@@ -24,6 +24,7 @@ const AudioPage = ({ id }: { id: string }) => {
   if (isLoading) {
     return (
       <Card tone="dashed" className="items-center gap-3 py-8 text-center">
+        <Gegi mood="menyimak" size={96} />
         <span
           aria-hidden
           className="size-9 animate-spin rounded-full border-[3px] border-track border-t-accent"
@@ -37,6 +38,7 @@ const AudioPage = ({ id }: { id: string }) => {
   if (isError) {
     return (
       <Card tone="redBg" className="items-start">
+        <Gegi mood="sedih" />
         <span className="text-[15px] font-semibold text-ink">
           Audio belum bisa dimuat. Periksa koneksi internetmu.
         </span>
@@ -49,7 +51,7 @@ const AudioPage = ({ id }: { id: string }) => {
   if (!item) {
     return (
       <Card tone="dashed" className="items-center py-8 text-center">
-        <Jalak mood="berpikir" />
+        <Gegi mood="berpikir" />
         <span className="text-[15px] font-semibold text-ink-2">
           Audio ini tidak ada di level aktif. Mungkin sudah lewat 7 hari,
           ditarik admin, atau kamu baru ganti level.

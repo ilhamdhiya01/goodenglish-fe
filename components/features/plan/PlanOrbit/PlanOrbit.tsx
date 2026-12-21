@@ -16,7 +16,7 @@ import {
   LuRotateCcw,
 } from "react-icons/lu";
 
-import Jalak3D from "@/components/brand/Jalak3D";
+import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import OrbitArrow from "@/components/ui/orbit/OrbitArrow";
 import OrbitRing from "@/components/ui/orbit/OrbitRing";
@@ -48,11 +48,13 @@ interface PlanOrbitProps {
   /** The sentence form, shown in place of "Buka" while the Pakai
    * (sentences) step is in front. */
   pakai?: React.ReactNode;
+  /** Gegi's face in the core. */
+  mood?: GegiMood;
   onOpen: (l: StatusLangkah) => void;
   onSkip: (l: StatusLangkah) => void;
 }
 
-// Rencana ≥700px: today's steps ride an oval around Jalak; the chosen one
+// Rencana ≥700px: today's steps ride an oval around Gegi; the chosen one
 // is in front (at first, the next step to do), with its text, its
 // alternative and "Buka" under the oval (for the sentence step: the form
 // itself). Done steps are green with a ✓.
@@ -61,6 +63,7 @@ const PlanOrbit = ({
   current,
   onPick,
   pakai,
+  mood = "biasa",
   onOpen,
   onSkip,
 }: PlanOrbitProps) => {
@@ -69,7 +72,7 @@ const PlanOrbit = ({
   const at = steps.findIndex((x) => x.id === current);
   const cur = at >= 0 ? at : nextAt;
   const setCur = (i: number) => onPick(steps[i].id);
-  // Jalak pulses once when the steps change.
+  // Gegi pulses once when the steps change.
   const ids = steps.map((x) => x.id).join();
   const n = steps.length;
   const l = steps[Math.min(cur, n - 1)];
@@ -84,16 +87,15 @@ const PlanOrbit = ({
         current={Math.min(cur, n - 1)}
         onPick={setCur}
         core={
-          // Remounted when the steps change, so Jalak pulses once as balls
+          // Remounted when the steps change, so Gegi pulses once as balls
           // go in and out.
           <span
             key={ids}
             className="relative block animate-[logo-burp_.5s_cubic-bezier(.3,1.6,.5,1)]"
           >
-            <Jalak3D
-              size={78}
-              className="block animate-[logo-float_3.4s_ease-in-out_infinite]"
-            />
+            <span className="block animate-[logo-float_3.4s_ease-in-out_infinite]">
+              <Gegi mood={mood} size={78} />
+            </span>
             <span
               aria-hidden
               className="absolute top-[calc(100%-2px)] right-[26%] left-[26%] h-2 animate-[logo-shadow_3.4s_ease-in-out_infinite] rounded-[50%] bg-[radial-gradient(closest-side,rgb(20_30_50/.26),transparent)]"

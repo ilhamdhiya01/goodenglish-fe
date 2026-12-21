@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { LuChevronDown, LuChevronRight, LuEllipsis } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
 import { TodayChecks } from "@/components/shared/layout/right-panel/TodayPane";
 import Button from "@/components/ui/button";
@@ -294,7 +293,6 @@ const PlanPage = React.memo(() => {
 
           {!next && (
             <Card tone="greenBg" className="flex-row items-center gap-4">
-              <Jalak mood="bangga" />
               <span className="text-[15px] leading-[22px] font-semibold text-ink">
                 Selesai untuk hari ini. Sampai besok.
               </span>

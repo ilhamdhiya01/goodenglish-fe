@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import type { HasilCheckpoint } from "@/lib/rencana/evaluasi";
 
@@ -21,7 +21,7 @@ export const CheckpointTail = ({
     <>
       {cp.lulus && (
         <div className="flex flex-wrap items-center gap-3 border-t-2 border-line pt-3">
-          <Jalak mood="bangga" size={48} />
+          <Gegi mood="bangga" size={64} />
           <span className="text-[15px] font-semibold text-ink">
             Lulus. Kamu siap ke minggu berikutnya.
           </span>

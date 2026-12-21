@@ -3,24 +3,27 @@
 // (/api/v1, including Tanya AI's streamed answers) and the session cookie
 // always go to the network, so a learner never sees stale progress or a
 // stale login. No offline mode; the only other cached files are the logo
-// and Jalak in /brand, so the offline message on /access has its picture.
+// and Gegi in /brand, so the offline message on /access has its picture.
 
-// v2: drops the old /icons files from v1.
-const CACHE = "ge-static-v3"; // v3: Jalak and the logo in 3D
+// v2: drops the old /icons files from v1. v3: Jalak and the logo in 3D.
+const CACHE = "ge-static-v4"; // v4: Gegi replaces Jalak
 // Each deploy brings new hashed chunks; keep the cache from growing forever.
 const MAX_ENTRIES = 300;
 
-// Fetched up front: Jalak "sedih" is only shown offline, when it can no
+// Fetched up front: Gegi "sedih" is only shown offline, when it can no
 // longer be downloaded.
 const BRAND = [
-  "logo-mark",
-  "jalak-biasa",
-  "jalak-senang",
-  "jalak-bangga",
-  "jalak-sedih",
-  "jalak-berpikir",
-  "jalak-bicara",
-].map((f) => `/brand/${f}.svg`);
+  "kepala",
+  "biasa",
+  "senang",
+  "bangga",
+  "sedih",
+  "berpikir",
+  "bicara",
+  "menyimak",
+  "belajar",
+  "berhasil",
+].map((f) => `/brand/gegi-${f}.webp`);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -49,7 +52,7 @@ const isImmutable = (url) =>
   url.origin === self.location.origin &&
   url.pathname.startsWith("/_next/static/");
 
-// The logo and Jalak (/brand): from cache at once, so they show offline too,
+// The logo and Gegi (/brand): from cache at once, so they show offline too,
 // and refreshed in the background so a new design still arrives.
 const isBrand = (url) =>
   url.origin === self.location.origin && url.pathname.startsWith("/brand/");

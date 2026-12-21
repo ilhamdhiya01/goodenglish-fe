@@ -10,7 +10,7 @@ import {
   LuTrash2,
 } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import RuleSheet, {
   sectionOfMistake,
 } from "@/components/features/review/RuleSheet";
@@ -260,7 +260,8 @@ const MyMistakes = () => {
       ))}
     </ul>
   ) : (
-    <Card tone="dashed" className="py-6 text-center">
+    <Card tone="dashed" className="items-center py-6 text-center">
+      <Gegi mood="berpikir" />
       <span className="text-sm font-semibold text-ink-2">
         Tidak ada kesalahan di filter ini.
       </span>
@@ -273,7 +274,7 @@ const MyMistakes = () => {
         tone="dashed"
         className="max-w-[760px] items-center py-8 text-center"
       >
-        <Jalak mood="senang" />
+        <Gegi mood="senang" />
         <span className="text-[15px] font-semibold text-ink">
           Buku kesalahanmu masih kosong.
         </span>

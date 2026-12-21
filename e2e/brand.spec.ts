@@ -23,7 +23,7 @@ import {
   today,
 } from "./support/mock-api";
 
-// The logo in its five places and Jalak in each state of the mascot table:
+// The logo in its places and Gegi in each state of the mascot table:
 // the right mood shows, and nowhere else. BRAND_SCREENS=1 also saves a
 // screenshot of each to docs/brand/screens/<project>/.
 
@@ -35,13 +35,13 @@ const shot = async (target: Page | Locator, info: TestInfo, name: string) => {
   });
 };
 
-const jalak = (scope: Page | Locator) => scope.locator("img[data-jalak]");
+const gegi = (scope: Page | Locator) => scope.locator("img[data-gegi]");
 
 const expectMood = async (scope: Page | Locator, mood: string) => {
-  await expect(jalak(scope)).toHaveCount(1);
-  await expect(jalak(scope)).toHaveAttribute("data-jalak", mood);
-  await expect(jalak(scope)).toHaveAttribute("alt", "");
-  await expect(jalak(scope)).toHaveAttribute("aria-hidden", "true");
+  await expect(gegi(scope)).toHaveCount(1);
+  await expect(gegi(scope)).toHaveAttribute("data-gegi", mood);
+  await expect(gegi(scope)).toHaveAttribute("alt", "");
+  await expect(gegi(scope)).toHaveAttribute("aria-hidden", "true");
 };
 
 const isPhone = (page: Page) => page.viewportSize()!.width < 700;
@@ -85,18 +85,19 @@ test.describe("logo", () => {
 
   test.describe("tanpa sesi", () => {
     // The service worker (blocked elsewhere so API mocks always apply) is
-    // what keeps Jalak available offline.
+    // what keeps Gegi available offline.
     test.use({ mock: { session: null }, serviceWorkers: "allow" });
 
-    test("/access: logo bertumpuk; offline: Jalak sedih yang tetap tampil", async ({
+    test("/access: Gegi menyapa di atas tulisan logo; offline: Gegi sedih yang tetap tampil", async ({
       page,
       context,
     }, info) => {
       await page.goto("/access");
       await expect(
-        page.getByText("GoodEnglish", { exact: true }),
+        page.getByRole("img", { name: "GoodEnglish" }),
       ).toBeVisible();
-      await expect(jalak(page)).toHaveCount(0);
+      await expectMood(page, "bicara");
+      await expect(gegi(page)).toHaveAttribute("width", "150");
       await shot(page, info, "access");
 
       // Once the service worker has cached /brand, the sad face still loads
@@ -106,7 +107,7 @@ test.describe("logo", () => {
       await expectMood(page, "sedih");
       await expect
         .poll(() =>
-          jalak(page).evaluate((img: HTMLImageElement) => img.naturalWidth),
+          gegi(page).evaluate((img: HTMLImageElement) => img.naturalWidth),
         )
         .toBeGreaterThan(0);
       await shot(page, info, "access-offline");
@@ -127,7 +128,7 @@ test.describe("logo", () => {
       });
       await page.goto("/access");
       await expect(
-        page.getByText("GoodEnglish", { exact: true }),
+        page.getByRole("img", { name: "GoodEnglish" }),
       ).toBeVisible();
 
       const links = await page
@@ -139,19 +140,13 @@ test.describe("logo", () => {
             type: l.getAttribute("type"),
           })),
         );
-      // SVG first, then the 32 and 16 px PNGs, and the 180 px iOS icon.
-      expect(links.map((l) => l.type ?? l.sizes)).toEqual([
-        "image/svg+xml",
+      // The 32 and 16 px PNGs, then the 180 px iOS icon (no SVG: Gegi is art).
+      expect(links.map((l) => l.type)).toEqual([
         "image/png",
         "image/png",
         "image/png",
       ]);
-      expect(links.map((l) => l.sizes)).toEqual([
-        "any",
-        "32x32",
-        "16x16",
-        "180x180",
-      ]);
+      expect(links.map((l) => l.sizes)).toEqual(["32x32", "16x16", "180x180"]);
       expect(
         await page.locator('meta[name="theme-color"]').getAttribute("content"),
       ).toBe("#f3f1ea");
@@ -185,10 +180,10 @@ test.describe("logo", () => {
       // One brand header per layout (menu card ≥700px, top row below).
       const header = page.locator("header:visible").first();
       await expect(
-        header.getByText("GoodEnglish", { exact: true }),
+        header.getByRole("img", { name: "GoodEnglish" }),
       ).toBeVisible();
       await expect(header.getByText("· Admin")).toBeVisible();
-      await expect(jalak(page)).toHaveCount(0);
+      await expect(gegi(page)).toHaveCount(0);
       await shot(header, info, "logo-admin");
     });
   });
@@ -226,21 +221,24 @@ test.describe("rencana", () => {
       .getByText("Lulus. Kamu siap ke minggu berikutnya.")
       .locator("..");
     await expectMood(passed, "bangga");
-    // The day's end: Jalak proud too (every screen width).
     const done = page
       .getByText("Selesai untuk hari ini. Sampai besok.")
       .locator("..");
-    await expectMood(done, "bangga");
-    await expect(jalak(page)).toHaveCount(2);
+    // The day's end: the card is text only; Gegi is in the orbit's core.
+    await expect(gegi(done)).toHaveCount(0);
+    await expect(gegi(page)).toHaveCount(2);
     await shot(page, info, "rencana-selesai");
   });
 });
 
-test("rencana belum selesai: tanpa Jalak", async ({ page }) => {
+test("rencana belum selesai: hanya Gegi biasa di inti orbit", async ({
+  page,
+}) => {
   await page.clock.install({ time: new Date(WEDNESDAY) });
   await openApp(page, "/plan");
   await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
-  await expect(jalak(page)).toHaveCount(0);
+  await expectMood(page, "biasa");
+  await expect(gegi(page)).toHaveAttribute("width", "78");
 });
 
 // An empty card list: Jenis › Kataku (pribadi), with no personal cards yet.
@@ -250,18 +248,18 @@ test.describe("kosakata", () => {
   test("daftar kosong: berpikir", async ({ page }, info) => {
     await openApp(page, "/vocab");
     await expect(page.locator("article").first()).toBeVisible();
-    await expect(jalak(page)).toHaveCount(0);
+    await expect(gegi(page)).toHaveCount(0);
     await emptyVocab(page);
     await expect(page.getByText(/Belum ada kartu pribadi/)).toBeVisible();
     await expectMood(page.locator("main"), "berpikir");
     await shot(page, info, "kosakata-kosong");
   });
 
-  test("prefers-reduced-motion: Jalak tidak bergerak", async ({ page }) => {
+  test("prefers-reduced-motion: Gegi tidak bergerak", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openApp(page, "/vocab");
     await emptyVocab(page);
-    const duration = await jalak(page).evaluate(
+    const duration = await gegi(page).evaluate(
       (img) => getComputedStyle(img).animationDuration,
     );
     expect(parseFloat(duration)).toBeLessThan(0.001);
@@ -273,7 +271,7 @@ test.describe("kosakata", () => {
     await emptyVocab(page);
     await expect(page.getByText(/Belum ada kartu pribadi/)).toBeVisible();
     // A broken image with alt="" draws no icon or alt text in its place.
-    await expect(jalak(page)).toHaveAttribute("alt", "");
+    await expect(gegi(page)).toHaveAttribute("alt", "");
   });
 
   test("semua yang tampil sudah hafal: senang", async ({ page }, info) => {
@@ -300,10 +298,10 @@ test.describe("kosakata", () => {
     await startQuickTest(page);
     const dialog = page.getByRole("dialog", { name: "Tes cepat" });
     for (let i = 0; i < 20; i++) {
-      // Per-question feedback never shows Jalak.
-      await expect(jalak(dialog)).toHaveCount(0);
+      // Per-question feedback never shows Gegi.
+      await expect(gegi(dialog)).toHaveCount(0);
       await dialog.getByTestId("quiz-option").last().click();
-      await expect(jalak(dialog)).toHaveCount(0);
+      await expect(gegi(dialog)).toHaveCount(0);
       await dialog
         .getByRole("button", { name: /Soal berikutnya|Lihat hasil/ })
         .click();
@@ -311,13 +309,9 @@ test.describe("kosakata", () => {
     const score = Number(
       (await dialog.getByText(/^\d+ \/ 20$/).textContent())!.split(" ")[0],
     );
-    // Phone (mock HP): the result has no Jalak.
-    if (isPhone(page)) {
-      await expect(jalak(dialog)).toHaveCount(0);
-      return;
-    }
+    // Every screen width: the same Gegi on the result.
     await expectMood(dialog, score >= 16 ? "senang" : "biasa");
-    await expect(jalak(dialog)).toHaveAttribute("width", "96");
+    await expect(gegi(dialog)).toHaveAttribute("width", "96");
     await shot(dialog, info, "tes-cepat-hasil");
   });
 });
@@ -331,7 +325,7 @@ test("latihan 3 tahap: layar selesai sesuai akurasi", async ({
   for (let i = 0; i < 20; i++) {
     await expect(page.getByText(`Soal ${i + 1} / 20`)).toBeVisible();
     await page.getByTestId("practice-option").first().click();
-    await expect(jalak(page)).toHaveCount(0);
+    await expect(gegi(page)).toHaveCount(0);
     await page
       .getByRole("button", { name: /Soal berikutnya|Lihat hasil/ })
       .click();
@@ -352,7 +346,7 @@ test.describe("ulang", () => {
     test("sesi selesai: bangga", async ({ page }, info) => {
       await openApp(page, "/review");
       for (let i = 0; i < DUE_KEYS.length; i++) {
-        await expect(jalak(page)).toHaveCount(0);
+        await expect(gegi(page)).toHaveCount(0);
         await page.getByRole("button", { name: "Buka jawaban" }).click();
         await page.getByRole("button", { name: /Ingat/ }).click();
       }
@@ -391,9 +385,9 @@ test.describe("tanya AI", () => {
   test("kosong: bicara; menunggu jawaban: berpikir", async ({ page }, info) => {
     await openApp(page, "/plan");
     const panel = await openAiPanel(page);
-    // The empty chat: Jalak talking, drawn with depth (Jalak3D).
-    await expect(panel.locator('svg[data-jalak-3d="bicara"]')).toHaveCount(1);
-    await expect(jalak(panel)).toHaveCount(0);
+    // The empty chat: Gegi talking.
+    await expectMood(panel, "bicara");
+    await expect(gegi(panel)).toHaveAttribute("width", "72");
     await shot(panel, info, "ai-kosong");
 
     let release = () => {};
@@ -405,11 +399,11 @@ test.describe("tanya AI", () => {
     await panel.getByRole("textbox", { name: "Pertanyaan" }).fill("halo");
     await panel.getByRole("button", { name: "Kirim" }).click();
     await expectMood(panel, "berpikir");
-    await expect(jalak(panel)).toHaveAttribute("width", "48");
+    await expect(gegi(panel)).toHaveAttribute("width", "64");
     await shot(panel, info, "ai-berpikir");
     release();
     await expect(panel.getByText("Run out of dipakai")).toBeVisible();
-    await expect(jalak(panel)).toHaveCount(0);
+    await expect(gegi(panel)).toHaveCount(0);
   });
 
   test("jawaban gagal: sedih", async ({ page }, info) => {
@@ -428,8 +422,7 @@ test.describe("tanya AI", () => {
     test.use({ mock: { aiUsage: { used: 20, limit: 20 } } });
 
     test("sedih di kartu kuota", async ({ page }, info) => {
-      // Phone (mock HP): a plain note without Jalak, checked in flows.spec.
-      test.skip(isPhone(page), "desktop only");
+      // Phone: the note in the chat; wider: the red card. Both with Gegi.
       await openApp(page, "/plan");
       const panel = await openAiPanel(page);
       const card = panel.getByText("Kuota hari ini habis").locator("../..");

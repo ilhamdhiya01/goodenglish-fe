@@ -5,6 +5,7 @@ import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
+import Gegi from "@/components/brand/Gegi";
 import Correction from "@/components/shared/patterns/correction";
 import ListItem from "@/components/shared/patterns/list-item";
 import MenuRow from "@/components/shared/patterns/menu-row";
@@ -485,10 +486,13 @@ const CheatsheetPage = React.memo(() => {
               {hits.length} hasil untuk “{query.trim()}”
             </h2>
             {hits.length === 0 && (
-              <p className="m-0 text-sm text-ink-2">
-                Tidak ada yang cocok. Coba kata lain, misalnya “yet” atau
-                “look”.
-              </p>
+              <div className="flex items-center gap-3 text-sm text-ink-2">
+                <Gegi mood="berpikir" />
+                <p className="m-0">
+                  Tidak ada yang cocok. Coba kata lain, misalnya “yet” atau
+                  “look”.
+                </p>
+              </div>
             )}
             {hits.map(({ section: s, b }) => (
               <Card

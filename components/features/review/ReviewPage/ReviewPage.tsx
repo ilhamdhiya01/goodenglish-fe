@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { LuEllipsis, LuSparkles } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import SwitchRow from "@/components/shared/patterns/switch-row";
 import TargetMark from "@/components/shared/patterns/target-mark";
 import ActionBar from "@/components/ui/action-bar";
@@ -647,10 +647,14 @@ const ReviewPage = React.memo(() => {
           tone="dashed"
           className="items-center gap-3 px-6 py-9 text-center"
         >
-          {/* Nothing due: proud after a session today, happy otherwise. */}
-          {(scheduled > 0 || doneToday > 0) && (
-            <Jalak mood={doneToday > 0 ? "bangga" : "senang"} size={96} />
-          )}
+          {/* Nothing due: proud after a session today, happy otherwise;
+              nothing scheduled yet: learning first. */}
+          <Gegi
+            mood={
+              doneToday > 0 ? "bangga" : scheduled > 0 ? "senang" : "belajar"
+            }
+            size={96}
+          />
           {doneToday > 0 ? (
             <>
               <span className="text-xl font-bold text-ink flat:font-extrabold">

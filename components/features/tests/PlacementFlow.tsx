@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
@@ -124,6 +124,7 @@ const PlacementFlow = ({
   if (error) {
     return (
       <Card tone="redBg" className="items-start">
+        <Gegi mood="sedih" />
         <span className="text-[15px] font-semibold text-ink">
           Soal tes belum bisa dimuat. Periksa koneksi, lalu coba lagi.
         </span>
@@ -187,6 +188,7 @@ const PlacementFlow = ({
         <>
           <FocusHeader title="Tes penempatan" />
           <div role="status" className="flex flex-col gap-4">
+            <Gegi mood="senang" size={96} className="self-center" />
             <h1 className={PAGE_TITLE}>
               Hasil: {levelName(result.level)} · minggu {result.week}
             </h1>
@@ -267,7 +269,7 @@ const PlacementFlow = ({
           className="flex-row items-start gap-4"
           role="status"
         >
-          <Jalak mood="senang" className="shrink-0" />
+          <Gegi mood="senang" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-1.5">
             <SectionLabel tone="ok">Hasil tes penempatan</SectionLabel>
             <span className="text-2xl font-bold text-ink">
@@ -352,6 +354,7 @@ const PlacementFlow = ({
             role="status"
             className="flex flex-col items-center gap-0.5 py-3 text-center"
           >
+            <Gegi mood="senang" size={96} />
             <span className="text-[28px] leading-9 font-extrabold text-ink">
               Level {levelName(level)} lolos
             </span>
@@ -388,7 +391,7 @@ const PlacementFlow = ({
           className="flex-row items-start gap-4"
           role="status"
         >
-          <Jalak mood="senang" className="shrink-0" />
+          <Gegi mood="senang" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-1.5">
             <SectionLabel tone="ok">
               Level {levelName(level)} lolos
@@ -415,7 +418,11 @@ const PlacementFlow = ({
   const qs = batch?.step === step ? batch.qs : null;
   if (!gens || !qs || !level) {
     return (
-      <span role="status" className="text-[15px] font-semibold text-ink-2">
+      <span
+        role="status"
+        className="flex flex-col items-center gap-3 py-8 text-[15px] font-semibold text-ink-2"
+      >
+        <Gegi mood="belajar" size={96} />
         Menyiapkan soal…
       </span>
     );

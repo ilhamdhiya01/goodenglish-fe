@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -123,7 +123,7 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
       <section className="flex flex-col gap-4">
         <BackLink />
         <Card tone="dashed" className="flex-row items-center gap-3">
-          <Jalak mood="sedih" />
+          <Gegi mood="sedih" />
           <span className="text-sm leading-5 font-semibold text-ink-2">
             Token ini belum bisa memakai Main peran. Hubungi admin untuk
             membukanya.

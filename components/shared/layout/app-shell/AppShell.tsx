@@ -4,6 +4,7 @@ import classNames from "classnames";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
+import Gegi from "@/components/brand/Gegi";
 import AiChat from "@/components/features/ai/AiChat";
 import { Tests } from "@/components/features/tests";
 import ActivityTracker from "@/components/providers/ActivityTracker";
@@ -350,7 +351,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
 
   if (!ready || !packs || !menuAllowed) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-[13px] font-semibold text-ink-2">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 text-[13px] font-semibold text-ink-2">
+        <Gegi mood="belajar" size={96} />
         Memuat…
       </div>
     );

@@ -12,7 +12,7 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 
-import Jalak, { type JalakMood } from "@/components/brand/Jalak";
+import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -45,9 +45,9 @@ const TITLE = "Masukkan token akses";
 const HINT =
   "Token diberikan oleh admin. Progres belajarmu tersimpan di token ini, jadi bisa dilanjutkan dari perangkat lain";
 
-type Refusal = { mood: JalakMood; title: string; text: string; ok: string };
+type Refusal = { mood: GegiMood; title: string; text: string; ok: string };
 
-// A refused token: a pop-up with Jalak's face for the case (mock "pop-up
+// A refused token: a pop-up with Gegi's face for the case (mock "pop-up
 // token"). Codes not listed (and a dead server) get the generic one.
 const REFUSALS: Record<string, Refusal> = {
   invalid_token: {
@@ -119,7 +119,7 @@ const RefusalBox = ({ r, onClose }: { r: Refusal; onClose: () => void }) => {
         tabIndex={-1}
         className="flex w-full max-w-[392px] flex-col items-center gap-5 rounded-xl border-2 border-line bg-surface px-5 pt-7 pb-5 text-center shadow-overlay outline-none"
       >
-        <Jalak mood={r.mood} size={96} />
+        <Gegi mood={r.mood} size={96} />
         <div className="flex flex-col gap-2">
           <h2
             id="refusal-title"
@@ -243,13 +243,11 @@ const AccessForm = React.memo(() => {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[392px] flex-col justify-center gap-6 px-4 py-12 max-md:gap-7 max-md:px-6 max-md:pt-0 max-md:pb-10">
-      {/* Phones: the face above the name, and one line about the app. */}
-      <div className="flex flex-col gap-1.5">
-        <Logo
-          variant="stacked"
-          size="lg"
-          className="self-center max-md:items-start max-md:self-start max-md:[--logo-scale:0.872]"
-        />
+      {/* Gegi greets above the name (sad while offline: the card below says
+          why); phones add one line about the app. */}
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Gegi mood={online ? "bicara" : "sedih"} size={150} />
+        <Logo variant="word" size="lg" />
         <span className="text-[15px] font-semibold text-ink-2 md:hidden">
           Belajar bahasa Inggris sedikit setiap hari.
         </span>
@@ -261,7 +259,6 @@ const AccessForm = React.memo(() => {
       </div>
       {!online && (
         <Card tone="dashed" pad="sm" className="flex-row items-center gap-3">
-          <Jalak mood="sedih" />
           <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
             {OFFLINE}
           </span>

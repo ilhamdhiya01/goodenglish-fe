@@ -4,6 +4,7 @@ import classNames from "classnames";
 import Link from "next/link";
 import React, { useSyncExternalStore } from "react";
 
+import Gegi from "@/components/brand/Gegi";
 import PageHead from "@/components/ui/page-head";
 import { PulseOrb } from "@/components/ui/play-pulse/PlayPulse";
 import { levelName } from "@/const/levels.constant";
@@ -401,6 +402,8 @@ const ListeningHome = () => {
     <section className="flex flex-col gap-[22px]">
       <PageHead
         title="Menyimak"
+        // The page's one Gegi: listening, or sad when today's audio failed.
+        actions={<Gegi mood={isError ? "sedih" : "menyimak"} size={96} />}
         lead={
           <span className="max-md:hidden">
             Satu percakapan dan satu pesan suara baru setiap hari.{" "}

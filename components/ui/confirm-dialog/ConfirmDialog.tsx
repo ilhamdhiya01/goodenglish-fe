@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import { useDialog } from "@/components/ui/modal/useDialog";
 import { useConfirmStore } from "@/stores/useConfirmStore";
@@ -40,7 +40,7 @@ const Box = ({ req }: { req: Request }) => {
         className="flex w-full max-w-[420px] flex-col gap-4 rounded-xl border-2 border-line bg-surface px-6 pt-5 pb-5 shadow-overlay outline-none max-md:px-[18px]"
       >
         <div className="flex items-start gap-3.5">
-          <Jalak mood={danger ? "sedih" : "berpikir"} size={48} />
+          <Gegi mood={danger ? "sedih" : "berpikir"} size={64} />
           <div className="flex min-w-0 flex-col gap-1.5 pt-1">
             <h2
               id="confirm-title"

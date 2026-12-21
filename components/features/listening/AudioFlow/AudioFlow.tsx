@@ -11,6 +11,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 
+import Gegi from "@/components/brand/Gegi";
 import ActionBar from "@/components/ui/action-bar";
 import {
   DIKTE_PASS,
@@ -567,19 +568,7 @@ const AudioFlow = ({ item }: { item: ListeningItem }) => {
               : "bg-warn-bg text-warn",
         )}
       >
-        {lulus && s.first && (
-          <svg aria-hidden width="20" height="20" viewBox="0 0 20 20">
-            <circle cx="10" cy="10" r="10" className="fill-ok" />
-            <path
-              d="M5.5 10.5l3 3 6-6.5"
-              fill="none"
-              className="stroke-ok-bg"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
+        {lulus && s.first && <Gegi mood="bangga" />}
         <div className="flex flex-col gap-px">
           <span className="text-[15px] font-bold">
             {!s.first
