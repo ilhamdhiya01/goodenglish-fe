@@ -18,7 +18,7 @@ import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
-// "Lihat panduan" gives up after this long if the page has nothing to show.
+// The Panduan (?) button gives up after this long if the page has nothing to show.
 const REPLAY_WAIT_MS = 3000;
 // Least gap between the popover and the screen edge.
 const EDGE = 12;

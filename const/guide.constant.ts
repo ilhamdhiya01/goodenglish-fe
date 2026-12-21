@@ -55,9 +55,7 @@ export const GUIDE_TOURS: GuideTour[] = [
       {
         gegi: true,
         title: "Selamat datang di GoodEnglish",
-        text: "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi dari menu akun › <b>Lihat panduan</b>.",
-        phoneText:
-          "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi dari <b>Pengaturan</b>.",
+        text: "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi lewat tombol <b>?</b> di bar atas.",
       },
       {
         el: "langkah-hari-ini",
@@ -86,10 +84,10 @@ export const GUIDE_TOURS: GuideTour[] = [
       {
         el: "menu-akun",
         title: "Menu akun",
-        text: "Ganti tema, pilih suara, dan <b>Ekspor progres</b> untuk cadangan. Panduan ini juga bisa dibuka lagi dari sini.",
+        text: "Ganti tema, pilih suara, dan <b>Ekspor progres</b> untuk cadangan.",
         phoneTitle: "Pengaturan",
         phoneText:
-          "Di <b>Pengaturan</b> kamu bisa ganti tema, pilih suara, dan mengekspor progres untuk cadangan. Panduan ini juga bisa dibuka lagi dari sana.",
+          "Di <b>Pengaturan</b> kamu bisa ganti tema, pilih suara, dan mengekspor progres untuk cadangan.",
         install: true,
       },
       {

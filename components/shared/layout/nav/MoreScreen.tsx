@@ -29,7 +29,6 @@ const SETTINGS = [
       "install",
       "export",
       "import",
-      "guide",
       "admin",
     ],
   },
