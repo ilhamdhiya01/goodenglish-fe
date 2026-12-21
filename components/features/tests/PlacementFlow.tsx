@@ -11,7 +11,7 @@ import FocusHeader from "@/components/ui/focus-header";
 import { PAGE_TITLE } from "@/components/ui/page-heading/PageHeading";
 import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import { levelName, LEVELS } from "@/const/levels.constant";
+import { levelName, LEVELS, levelShort } from "@/const/levels.constant";
 import { unlockedLevels } from "@/lib/helpers/exam.helper";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { stopSpeaking } from "@/lib/helpers/speech.helper";
@@ -369,7 +369,7 @@ const PlacementFlow = ({
           <ActionBar>
             <div className="flex gap-2">
               <Button size="lg" className="flex-1" onClick={showResult}>
-                Lihat hasil sekarang
+                Lihat hasil
               </Button>
               <Button
                 variant="green"
@@ -377,7 +377,7 @@ const PlacementFlow = ({
                 className="flex-1"
                 onClick={goOn}
               >
-                Lanjut ke {levelName(next)}
+                Coba soal {levelShort(next)}
               </Button>
             </div>
           </ActionBar>
@@ -407,9 +407,9 @@ const PlacementFlow = ({
         </Card>
         <div className="flex flex-wrap gap-3">
           <Button variant="green" onClick={goOn}>
-            Lanjut ke {levelName(next)}
+            Coba soal {levelShort(next)}
           </Button>
-          <Button onClick={showResult}>Lihat hasil sekarang</Button>
+          <Button onClick={showResult}>Lihat hasil</Button>
         </div>
       </div>
     );

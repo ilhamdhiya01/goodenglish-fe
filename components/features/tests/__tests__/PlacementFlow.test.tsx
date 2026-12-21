@@ -68,9 +68,7 @@ describe("PlacementFlow", () => {
     expect(screen.getByText("Level A1 · Beginner lolos")).toBeInTheDocument();
     expect(screen.getByText("9/10 benar (90%)")).toBeInTheDocument();
     await act(async () =>
-      fireEvent.click(
-        screen.getByRole("button", { name: "Lanjut ke A2 · Pre-intermediate" }),
-      ),
+      fireEvent.click(screen.getByRole("button", { name: "Coba soal A2" })),
     );
     expect(
       await screen.findByText("Tes penempatan A2 · Pre-intermediate"),
@@ -87,12 +85,10 @@ describe("PlacementFlow", () => {
     ).toBeInTheDocument();
   });
 
-  it('"Lihat hasil sekarang" ends the test at the level just passed', async () => {
+  it('"Lihat hasil" ends the test at the level just passed', async () => {
     render(<PlacementFlow onClose={() => {}} />);
     await finishLevel(8);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Lihat hasil sekarang" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Lihat hasil" }));
     expect(screen.getByText("Hasil tes penempatan")).toBeInTheDocument();
     expect(
       screen.getByText("A1 · Beginner: 8/10 benar (80%)"),

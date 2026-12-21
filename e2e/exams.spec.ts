@@ -110,7 +110,7 @@ test.describe("pelajar baru", () => {
     for (let i = 0; i < 45; i++) {
       if (await placementResult(page).isVisible()) break;
       // A level passed: its score, then on to the next level.
-      const onward = page.getByRole("button", { name: /^Lanjut ke / });
+      const onward = page.getByRole("button", { name: /^Coba soal / });
       if (await onward.isVisible()) {
         await onward.click();
         continue;
