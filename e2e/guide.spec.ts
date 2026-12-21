@@ -29,8 +29,11 @@ test.describe("pelajar yang sudah mulai", () => {
       tour(page).getByText("Selamat datang di GoodEnglish"),
     ).toBeVisible();
     await expect(tour(page)).toHaveAttribute("role", "dialog");
+    // The welcome card only: Gegi beside the title.
+    await expect(tour(page).locator('img[data-gegi="bicara"]')).toBeVisible();
     await tour(page).getByRole("button", { name: "Lanjut" }).click();
     await expect(tour(page).getByText("Langkah hari ini")).toBeVisible();
+    await expect(tour(page).locator("img[data-gegi]")).toHaveCount(0);
     // After the fade-in, or axe measures half-transparent colours.
     await page.waitForTimeout(600);
 

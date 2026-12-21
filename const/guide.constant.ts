@@ -34,6 +34,8 @@ export interface GuideStep {
   /** The tour's last button ("Mulai") presses the element: the tour ends
    * and the learner lands where it leads, whose own tour then shows. */
   go?: true;
+  /** Gegi greets beside the title (the welcome card). */
+  gegi?: true;
 }
 
 export interface GuideTour {
@@ -51,6 +53,7 @@ export const GUIDE_TOURS: GuideTour[] = [
     version: 1,
     steps: [
       {
+        gegi: true,
         title: "Selamat datang di GoodEnglish",
         text: "Panduan singkat ini menunjukkan tempat-tempat penting. Bisa dilewati kapan saja, dan bisa dibuka lagi dari menu akun › <b>Lihat panduan</b>.",
         phoneText:

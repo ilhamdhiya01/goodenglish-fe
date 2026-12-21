@@ -163,13 +163,26 @@ test.describe("alur pembuka sampai selesai", () => {
     await openApp(page, "/plan");
     const hello = page.getByRole("dialog", { name: "Selamat datang" });
     await expect(hello.getByText("1 / 3 · Tujuan")).toBeVisible();
+    // Gegi greets, then reacts to each pick (one Gegi per step).
+    const gegi = hello.locator("img[data-gegi]");
+    await expect(hello.getByText("Hai, aku Gegi!")).toBeVisible();
+    await expect(gegi).toHaveAttribute("data-gegi", "bicara");
     await hello.getByRole("button", { name: /Untuk kerja/ }).click();
+    await expect(
+      hello.getByText(
+        "Siap! Materinya kubuat seputar meeting, email, dan presentasi.",
+      ),
+    ).toBeVisible();
+    await expect(gegi).toHaveAttribute("data-gegi", "senang");
     await hello.getByRole("button", { name: "Lanjut" }).click();
     await hello.getByRole("button", { name: /Aku sudah tahu levelku/ }).click();
+    await expect(hello.getByText("Sip, pilih levelmu di bawah.")).toBeVisible();
     await hello.getByRole("button", { name: /^B1 · Intermediate/ }).click();
     await axe(page, "level");
     await hello.getByRole("button", { name: "Lanjut" }).click();
     await hello.getByRole("button", { name: /40 menit/ }).click();
+    await expect(hello.getByText("40 menit pas buat mulai.")).toBeVisible();
+    await expect(gegi).toHaveAttribute("data-gegi", "bangga");
     await hello.getByRole("button", { name: "Mulai belajar" }).click();
     await expect(hello).toHaveCount(0);
     await expect

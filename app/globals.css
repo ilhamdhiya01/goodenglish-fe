@@ -800,6 +800,15 @@ input::placeholder {
   font-size: 15px;
   line-height: 22px;
 }
+/* The welcome card: Gegi beside the title. */
+.ge-guide .ge-guide-gegi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ge-guide .ge-guide-gegi img {
+  flex: none;
+}
 .ge-guide .driver-popover-arrow {
   display: none;
 }

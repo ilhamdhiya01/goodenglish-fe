@@ -189,6 +189,16 @@ const GuideHost = () => {
             dots.append(dot);
           });
           popover.wrapper.append(dots);
+          if (steps[state.activeIndex ?? -1]?.step.gegi) {
+            const gegi = document.createElement("img");
+            gegi.src = "/brand/gegi-bicara.webp";
+            gegi.alt = "";
+            gegi.width = gegi.height = 80;
+            gegi.setAttribute("aria-hidden", "true");
+            gegi.dataset.gegi = "bicara";
+            popover.title.classList.add("ge-guide-gegi");
+            popover.title.prepend(gegi);
+          }
           const { way, offer } = installRef.current;
           if (way && steps[state.activeIndex ?? -1]?.step.install)
             popover.description.append(
