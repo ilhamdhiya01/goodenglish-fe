@@ -7,7 +7,7 @@ import {
   NAV_GROUP_LABEL,
   type NavGroup,
 } from "@/const/nav.constant";
-import { useShellData } from "@/lib/hooks/useShellData";
+import { useDueMistakeCount, useShellData } from "@/lib/hooks/useShellData";
 import { useAccessStore } from "@/stores/useAccessStore";
 
 // The menus this token may open, which one is active, and the "Ulang" badge
@@ -16,8 +16,9 @@ import { useAccessStore } from "@/stores/useAccessStore";
 export const useNavItems = () => {
   const pathname = usePathname();
   const menus = useAccessStore((s) => s.session?.menus);
-  const { dueKeys, dueMistakes } = useShellData();
-  const due = dueKeys.length + dueMistakes.length;
+  const { dueKeys } = useShellData();
+  const dueMistakeCount = useDueMistakeCount();
+  const due = dueKeys.length + dueMistakeCount;
 
   const items = NAV.filter((n) => menus?.includes(n.id)).map((n) => ({
     ...n,

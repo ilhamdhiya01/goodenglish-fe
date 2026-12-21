@@ -46,23 +46,6 @@ export const useShellData = () => {
     () => dueKeysOf(srs, known, allLevels, T),
     [srs, known, allLevels, T],
   );
-  // "Buku kesalahanku" cards due in Ulang (none when switched off there).
-  const mistakeItems = useMistakeStore((s) => s.items);
-  const mistakeReviewOn = useMistakeStore((s) => s.reviewOn);
-  const mistakeIntro = useMistakeStore((s) => s.intro);
-  const dueMistakes = useMemo(
-    () =>
-      dueMistakesOf(
-        {
-          v: 2,
-          items: mistakeItems,
-          reviewOn: mistakeReviewOn,
-          intro: mistakeIntro,
-        },
-        T,
-      ),
-    [mistakeItems, mistakeReviewOn, mistakeIntro, T],
-  );
   const scheduled = useMemo(
     () => Object.keys(srs).filter((k) => known[k]).length,
     [srs, known],
@@ -98,11 +81,30 @@ export const useShellData = () => {
     own,
     doneToday,
     dueKeys,
-    dueMistakes,
     scheduled,
     keyOf,
     LV,
     knownCount,
     examWords,
   };
+};
+
+// "Buku kesalahanku" cards due in Ulang (none when switched off there).
+// Separate from useShellData so switching them on/off only re-renders the
+// components that show them.
+export const useDueMistakes = () => {
+  const items = useMistakeStore((s) => s.items);
+  const reviewOn = useMistakeStore((s) => s.reviewOn);
+  const intro = useMistakeStore((s) => s.intro);
+  const T = useToday();
+  return useMemo(
+    () => dueMistakesOf({ v: 2, items, reviewOn, intro }, T),
+    [items, reviewOn, intro, T],
+  );
+};
+
+/** Only how many: re-renders when the number changes (the Ulang badge). */
+export const useDueMistakeCount = () => {
+  const T = useToday();
+  return useMistakeStore((s) => dueMistakesOf(s, T).length);
 };

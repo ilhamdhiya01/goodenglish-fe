@@ -10,7 +10,6 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/lib/hooks/useShellData", () => ({
   useShellData: () => ({
     dueKeys: [KEY],
-    dueMistakes: [],
     scheduled: 1,
     doneToday: 0,
     allLevels: { pre: { V: {} } },
@@ -18,6 +17,7 @@ vi.mock("@/lib/hooks/useShellData", () => ({
     own: {},
     known: { [KEY]: 1 },
   }),
+  useDueMistakes: () => [],
 }));
 vi.mock("@/lib/helpers/derived.helper", async (importOriginal) => ({
   ...(await importOriginal<object>()),

@@ -42,7 +42,7 @@ import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
 import { useNote } from "@/lib/hooks/useNote";
-import { useShellData } from "@/lib/hooks/useShellData";
+import { useDueMistakes, useShellData } from "@/lib/hooks/useShellData";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
@@ -79,16 +79,9 @@ const ignoreKey = (e: KeyboardEvent) => {
 // arah Indo → Inggris kata Inggrisnya diketik dan dinilai otomatis.
 const ReviewPage = React.memo(() => {
   useExId();
-  const {
-    dueKeys,
-    dueMistakes,
-    scheduled,
-    doneToday,
-    allLevels,
-    srs,
-    own,
-    known,
-  } = useShellData();
+  const { dueKeys, scheduled, doneToday, allLevels, srs, own, known } =
+    useShellData();
+  const dueMistakes = useDueMistakes();
   const bumpSrs = useProgressStore((s) => s.bumpSrs);
   const gradeMistake = useMistakeStore((s) => s.grade);
   const reviewOn = useMistakeStore((s) => s.reviewOn);
@@ -410,6 +403,8 @@ const ReviewPage = React.memo(() => {
           className={classNames(
             "gap-5 max-md:gap-3",
             !revealed && "max-md:border-transparent max-md:bg-sunken",
+            // Opening the answer turns the card over once (CSS only).
+            revealed && "animate-[card-flip_400ms_var(--ease-lompat)]",
           )}
         >
           <span className="text-[13px] font-medium text-ink-3 max-md:text-ink-2">
@@ -515,16 +510,34 @@ const ReviewPage = React.memo(() => {
                   Yang benar: <b className="text-ink">{trap[1]}</b>
                 </p>
               )}
-              {note && (
+              {(note || hasAi) && (
                 <div className="flex flex-col gap-2">
-                  <TextButton
-                    aria-expanded={noteOpen}
-                    onClick={() => setNoteOpen(!noteOpen)}
-                    className="self-start"
-                  >
-                    {noteOpen ? "Tutup penjelasan" : "Penjelasan lengkap"}
-                  </TextButton>
-                  {noteOpen && (
+                  {/* Penjelasan and Tanya AI share one row. */}
+                  <div className="flex items-center gap-4">
+                    {note && (
+                      <TextButton
+                        aria-expanded={noteOpen}
+                        onClick={() => setNoteOpen(!noteOpen)}
+                      >
+                        {noteOpen ? "Tutup penjelasan" : "Penjelasan lengkap"}
+                      </TextButton>
+                    )}
+                    {hasAi && (
+                      <TextButton
+                        title="Tanya AI soal kata ini"
+                        aria-label="Tanya AI soal kata ini"
+                        onClick={() =>
+                          useAiChatStore
+                            .getState()
+                            .openWith(aiWordOf(item.it), {})
+                        }
+                        className="inline-flex items-center"
+                      >
+                        <LuSparkles aria-hidden size={18} />
+                      </TextButton>
+                    )}
+                  </div>
+                  {note && noteOpen && (
                     <>
                       <p className="m-0 text-sm leading-6 text-ink-2">
                         {note.core}
@@ -546,18 +559,6 @@ const ReviewPage = React.memo(() => {
                     </>
                   )}
                 </div>
-              )}
-              {hasAi && (
-                <TextButton
-                  title="Tanya AI soal kata ini"
-                  aria-label="Tanya AI soal kata ini"
-                  onClick={() =>
-                    useAiChatStore.getState().openWith(aiWordOf(item.it), {})
-                  }
-                  className="inline-flex items-center self-start"
-                >
-                  <LuSparkles aria-hidden size={18} />
-                </TextButton>
               )}
               {typing ? continueButton : answerButtons}
             </>
