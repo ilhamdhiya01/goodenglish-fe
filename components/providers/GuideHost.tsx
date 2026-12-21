@@ -213,11 +213,21 @@ const GuideHost = () => {
           if (phone) {
             // The sheet moves to the top when the element starts where the
             // sheet sits (the bottom nav).
-            const r = state.activeElement?.getBoundingClientRect();
-            box.classList.toggle(
-              "ge-guide-top",
-              !!r && r.top > window.innerHeight - box.offsetHeight,
-            );
+            const el = state.activeElement as HTMLElement | undefined;
+            const r = el?.getBoundingClientRect();
+            const free = window.innerHeight - box.offsetHeight;
+            const top = !!r && r.top > free;
+            box.classList.toggle("ge-guide-top", top);
+            // driver.js only scrolls elements off screen; one on screen but
+            // under the sheet is scrolled up to just above it.
+            if (el && r && !top && r.bottom > free) {
+              el.style.scrollMarginBottom = `${box.offsetHeight + 12}px`;
+              el.scrollIntoView({
+                block: "nearest",
+                behavior: still ? "smooth" : "auto",
+              });
+              el.style.scrollMarginBottom = "";
+            }
             return;
           }
           // driver.js lets the popover touch the screen edge: keep a gap.
