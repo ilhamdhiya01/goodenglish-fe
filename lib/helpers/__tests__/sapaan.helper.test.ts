@@ -33,7 +33,7 @@ describe("sapaan", () => {
     const s = at(run(T - 6, T - 2));
     expect(s?.jenis).toBe("putus");
     expect(s?.mood).toBe("sedih");
-    expect(s && "teks" in s && s.teks).toMatch(/streak 5 hari putus/);
+    expect(s && "judul" in s && s.judul).toBe("Yah, streak 5 hari putus.");
   });
 
   it("a broken streak of 1 is not worth a word", () => {
@@ -51,9 +51,10 @@ describe("sapaan", () => {
   it("today done: proud, with the steps and streak", () => {
     const s = at(run(T - 2, T));
     expect(s).toMatchObject({ jenis: "selesai", mood: "bangga" });
-    expect(s && "teks" in s && s.teks).toBe(
-      "5 dari 5 beres! Streak 3 hari. Sampai besok ya.",
-    );
+    expect(s).toMatchObject({
+      judul: "5 dari 5 beres!",
+      teks: "Streak 3 hari. Sampai besok ya.",
+    });
   });
 
   it("evening with nothing done keeps the streak in mind; not before 17", () => {

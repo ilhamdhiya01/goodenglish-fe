@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "classnames";
 import React, { useEffect, useState } from "react";
 import { LuMonitorDown, LuSmartphone } from "react-icons/lu";
 
@@ -15,15 +14,17 @@ import {
   writeNudge,
 } from "@/lib/install/install";
 
-// Rencana's "Pasang GoodEnglish" card: from the second day this device opens
-// Rencana, while it can still be installed; "Nanti saja" puts it off a week.
-const InstallNudge = ({ className }: { className?: string }) => {
+import { Balon } from "../Sapaan";
+
+/** Rencana's "Pasang GoodEnglish" offer: from the second day this device
+ * opens Rencana, while it can still be installed; "Nanti saja" puts it off a
+ * week. Null when it isn't due. */
+export const useInstallNudge = () => {
   const { way, offer } = useInstallOffer();
-  const phone = useMediaQuery("(width < 43.75rem)");
   const [state, setState] = useState<NudgeState>(readNudge);
   const day = today();
 
-  // The first day is remembered, not shown: the card waits a day.
+  // The first day is remembered, not shown: the offer waits a day.
   useEffect(() => {
     if (state.first === undefined) writeNudge({ ...state, first: day });
   }, [state, day]);
@@ -34,14 +35,21 @@ const InstallNudge = ({ className }: { className?: string }) => {
     writeNudge(s);
     setState(s);
   };
+  return { way, offer, later };
+};
+
+// The offer as Gegi's bubble above the orbit (the orbit's Gegi talks).
+const InstallNudge = ({
+  nudge: { way, offer, later },
+}: {
+  nudge: NonNullable<ReturnType<typeof useInstallNudge>>;
+}) => {
+  const phone = useMediaQuery("(width < 43.75rem)");
   return (
-    <div
+    <Balon
       role="region"
       aria-label="Pasang GoodEnglish"
-      className={classNames(
-        "flex flex-col gap-3 rounded-[16px] border-2 border-line bg-surface p-3.5 flat:border",
-        className,
-      )}
+      className="flex-col gap-3 pr-4"
     >
       <div className="flex items-start gap-3">
         <span
@@ -75,7 +83,7 @@ const InstallNudge = ({ className }: { className?: string }) => {
           {way === "ios" ? "Cara memasang" : "Pasang"}
         </button>
       </div>
-    </div>
+    </Balon>
   );
 };
 

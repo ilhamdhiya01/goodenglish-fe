@@ -221,12 +221,13 @@ test.describe("rencana", () => {
       .getByText("Lulus. Kamu siap ke minggu berikutnya.")
       .locator("..");
     await expectMood(passed, "bangga");
-    const done = page
-      .getByText("Selesai untuk hari ini. Sampai besok.")
-      .locator("..");
-    // The day's end: the card is text only; Gegi is in the orbit's core.
-    await expect(gegi(done)).toHaveCount(0);
-    await expect(gegi(page)).toHaveCount(2);
+    // The day's end: Gegi's bubble only, no green card beside it.
+    await expect(
+      page.getByRole("status").filter({ hasText: /beres! Streak/ }),
+    ).toBeVisible();
+    await expect(page.getByText("Selesai untuk hari ini")).toHaveCount(0);
+    // Two Gegi, both proud: the checkpoint card and the orbit.
+    await expect(page.locator('img[data-gegi="bangga"]')).toHaveCount(2);
     await shot(page, info, "rencana-selesai");
   });
 });

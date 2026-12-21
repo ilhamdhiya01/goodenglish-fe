@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { LuX } from "react-icons/lu";
@@ -58,8 +59,39 @@ export const useSapaan = ({
     }
     setTutup(T);
   };
-  return { sapa: s, close };
+  /** Closed today: nothing else speaks in its place. */
+  return { sapa: s, close, ditutup: tutup === T };
 };
+
+/** A speech bubble above the orbit, its tail pointing down at the orbit's
+ * Gegi. Rencana shows at most one (Sapaan, else the install nudge). */
+export const Balon = ({
+  className,
+  children,
+  ...rest
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    {...rest}
+    className={classNames(
+      "relative mx-auto flex max-w-[460px] animate-[gegi-in_200ms_var(--ease-lompat)] rounded-[14px] border-2 border-line bg-surface py-3 pl-4 text-[15px] leading-[22px] text-ink shadow-raised flat:border",
+      className,
+    )}
+  >
+    {children}
+    <span
+      aria-hidden
+      className="absolute -bottom-[8px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-line bg-surface flat:-bottom-[7px] flat:border-r flat:border-b"
+    />
+  </div>
+);
+
+/** A bubble's words: a bold line, then a smaller one. */
+export const Isi = ({ judul, teks }: { judul: string; teks: string }) => (
+  <p className="m-0 flex min-w-0 flex-1 flex-col gap-0.5">
+    <span className="font-extrabold text-ink">{judul}</span>{" "}
+    <span className="text-[13px] leading-[18px] text-ink-2">{teks}</span>
+  </p>
+);
 
 // Gegi's word above the orbit (the orbit's Gegi wears its mood), or, back
 // after a long time, a sheet that points to Ulang. × closes it until
@@ -95,11 +127,8 @@ const Sapaan = ({ s, onClose }: { s: SapaanData; onClose: () => void }) => {
       </Sheet>
     );
   return (
-    <div
-      role="status"
-      className="relative mx-auto flex max-w-[460px] animate-[gegi-in_200ms_var(--ease-lompat)] items-start gap-2 rounded-[14px] border border-line bg-surface py-3 pr-2 pl-4 text-[15px] leading-[22px] text-ink"
-    >
-      <p className="m-0 flex-1">{s.teks}</p>
+    <Balon role="status" className="items-start gap-2 pr-2">
+      <Isi judul={s.judul} teks={s.teks} />
       <button
         type="button"
         aria-label="Tutup sampai besok"
@@ -109,12 +138,7 @@ const Sapaan = ({ s, onClose }: { s: SapaanData; onClose: () => void }) => {
       >
         <LuX aria-hidden size={16} />
       </button>
-      {/* The tail points down at the orbit's Gegi. */}
-      <span
-        aria-hidden
-        className="absolute -bottom-[7px] left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-line bg-surface"
-      />
-    </div>
+    </Balon>
   );
 };
 

@@ -21,6 +21,8 @@ export type Sapaan =
   | {
       jenis: "putus" | "tonggak" | "selesai" | "sore";
       mood: GegiMood;
+      /** The bubble's bold first line, then the rest. */
+      judul: string;
       teks: string;
     };
 
@@ -56,12 +58,14 @@ export const sapaan = ({
       return {
         jenis: "tonggak",
         mood: "berhasil",
-        teks: `${streak} hari beruntun! ${TONGGAK[streak]} Gegi bangga sama kamu.`,
+        judul: `${streak} hari beruntun!`,
+        teks: `${TONGGAK[streak]} Gegi bangga sama kamu.`,
       };
     return {
       jenis: "selesai",
       mood: "bangga",
-      teks: `${selesai} dari ${jumlah} beres! Streak ${streak} hari. Sampai besok ya.`,
+      judul: `${selesai} dari ${jumlah} beres!`,
+      teks: `Streak ${streak} hari. Sampai besok ya.`,
     };
   }
 
@@ -73,7 +77,8 @@ export const sapaan = ({
       return {
         jenis: "putus",
         mood: "sedih",
-        teks: `Yah, streak ${putus} hari putus. Nggak apa-apa, kosakatamu masih nempel kok. Satu langkah hari ini, kita mulai lagi.`,
+        judul: `Yah, streak ${putus} hari putus.`,
+        teks: "Nggak apa-apa, kosakatamu masih nempel kok. Satu langkah hari ini, kita mulai lagi.",
       };
   }
 
@@ -81,7 +86,8 @@ export const sapaan = ({
     return {
       jenis: "sore",
       mood: "bicara",
-      teks: `Hari ini belum ada langkah. Satu langkah (±5 menit) cukup buat jaga streak ${streak} hari.`,
+      judul: "Hari ini belum ada langkah.",
+      teks: `Satu langkah (±5 menit) cukup buat jaga streak ${streak} hari.`,
     };
   return null;
 };

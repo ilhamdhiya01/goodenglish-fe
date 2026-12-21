@@ -56,6 +56,36 @@ test.describe("iPhone", () => {
     expect(await nudge(page)).toEqual({ first: today() - 1, later: today() });
   });
 
+  test.describe("hari kedua, Gegi juga menyapa", () => {
+    const full = { b1: true, b2: true, b3: true };
+    test.use({
+      mock: {
+        progress: {
+          level: "pre",
+          plan: { days: { [today() - 3]: full, [today() - 4]: full } },
+        },
+      },
+    });
+
+    test("satu balon: sapaan dulu, ajakan pasang setelah ditutup", async ({
+      page,
+    }) => {
+      await firstDay(page, 1);
+      await openApp(page, "/plan");
+      const putus = page
+        .getByRole("status")
+        .filter({ hasText: "streak 2 hari putus" });
+      await expect(putus).toBeVisible();
+      await expect(card(page)).toHaveCount(0);
+      await putus.getByRole("button", { name: "Tutup sampai besok" }).click();
+      await expect(card(page)).toContainText("Pasang GoodEnglish di HP-mu");
+      await expect(page.locator("img[data-gegi]")).toHaveAttribute(
+        "data-gegi",
+        "bicara",
+      );
+    });
+  });
+
   test("Pengaturan › Pasang aplikasi membuka langkahnya", async ({ page }) => {
     await openApp(page, "/plan");
     const settings = await openSettings(page);

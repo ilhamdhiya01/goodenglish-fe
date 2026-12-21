@@ -8,7 +8,6 @@ import { LuChevronDown, LuChevronRight, LuEllipsis } from "react-icons/lu";
 import WeekSidebar from "@/components/features/vocab/WeekSidebar/WeekSidebar";
 import { TodayChecks } from "@/components/shared/layout/right-panel/TodayPane";
 import Button from "@/components/ui/button";
-import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
 import LineTabs from "@/components/ui/line-tabs";
 import Menu from "@/components/ui/menu";
@@ -25,10 +24,10 @@ import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
-import InstallNudge from "../InstallNudge";
+import InstallNudge, { useInstallNudge } from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
 import PlanOrbit from "../PlanOrbit";
-import Sapaan, { useSapaan } from "../Sapaan";
+import Sapaan, { Balon, Isi, useSapaan } from "../Sapaan";
 import SkyIcon, { type DayPart } from "../SkyIcon";
 
 /** pagi … malam for the hour of the day. */
@@ -69,15 +68,24 @@ const PlanPage = React.memo(() => {
   const setMinggu = usePlanStore((s) => s.setMinggu);
   // The AI is checking today's sentences: the orbit's Gegi thinks.
   const [pikir, setPikir] = useState(false);
-  const { sapa, close: tutupSapa } = useSapaan({
+  const {
+    sapa,
+    close: tutupSapa,
+    ditutup,
+  } = useSapaan({
     T,
     dimuat,
     selesai: hari.selesai,
     jumlah: hari.jumlah,
   });
+  // One bubble above the orbit: Gegi's greeting wins over the install offer.
+  const nudge = useInstallNudge();
   const plan = data.plan;
   const row = plan[minggu.minggu - 1];
   const next = hari.berikutnya;
+  // Day done with no greeting (none today, or not closed): a quiet bubble.
+  const beres = !next && !sapa && !ditutup;
+  const pasang = !sapa && !beres && nudge;
   const pakai = hari.langkah.find((l) => l.aksi === "pakai_kalimat");
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
@@ -298,23 +306,24 @@ const PlanPage = React.memo(() => {
             </div>
           )}
 
-          <InstallNudge className="max-w-[560px]" />
-
-          {!next && (
-            <Card tone="greenBg" className="flex-row items-center gap-4">
-              <span className="text-[15px] leading-[22px] font-semibold text-ink">
-                Selesai untuk hari ini. Sampai besok.
-              </span>
-            </Card>
-          )}
-
           {sapa && <Sapaan s={sapa} onClose={tutupSapa} />}
+          {beres && (
+            <Balon role="status" className="pr-4">
+              <Isi judul="Selesai untuk hari ini." teks="Sampai besok." />
+            </Balon>
+          )}
+          {pasang && <InstallNudge nudge={pasang} />}
 
           <PlanOrbit
             hari={hari}
             current={stepId}
             onPick={setStepId}
-            mood={pikir ? "berpikir" : (sapa?.mood ?? "biasa")}
+            mood={
+              pikir
+                ? "berpikir"
+                : (sapa?.mood ??
+                  (beres ? "bangga" : pasang ? "bicara" : "biasa"))
+            }
             pakai={
               pakai && (
                 <PakaiKalimat
