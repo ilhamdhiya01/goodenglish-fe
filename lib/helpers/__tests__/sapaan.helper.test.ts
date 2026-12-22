@@ -57,6 +57,15 @@ describe("sapaan", () => {
     });
   });
 
+  // The streak counts from the required steps alone (4 of the 6 in 25
+  // minutes): the rest is still open, so no "sampai besok" yet.
+  it("streak safe but steps left: nothing, a milestone still counts", () => {
+    const at4of6 = (days: PlanDays) =>
+      sapaan({ days, today: T, jam: 20, selesai: 4, jumlah: 6 });
+    expect(at4of6(run(T - 2, T))).toBeNull();
+    expect(at4of6(run(T - 6, T))?.jenis).toBe("tonggak");
+  });
+
   it("evening with nothing done keeps the streak in mind; not before 17", () => {
     const days = run(T - 3, T - 1);
     expect(at(days, 16)).toBeNull();

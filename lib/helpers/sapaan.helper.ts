@@ -61,6 +61,8 @@ export const sapaan = ({
         judul: `${streak} hari beruntun!`,
         teks: `${TONGGAK[streak]} Gegi bangga sama kamu.`,
       };
+    // The streak is safe before every step is done: no "sampai besok" yet.
+    if (selesai < jumlah) return null;
     return {
       jenis: "selesai",
       mood: "bangga",
