@@ -94,7 +94,7 @@ const PlanOrbit = ({
             className="relative block animate-[logo-burp_.5s_cubic-bezier(.3,1.6,.5,1)]"
           >
             <span className="block animate-[logo-float_3.4s_ease-in-out_infinite]">
-              <Gegi mood={mood} size={78} />
+              <Gegi mood={mood} size={100} />
             </span>
             <span
               aria-hidden

@@ -239,7 +239,7 @@ test("rencana belum selesai: hanya Gegi biasa di inti orbit", async ({
   await openApp(page, "/plan");
   await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
   await expectMood(page, "biasa");
-  await expect(gegi(page)).toHaveAttribute("width", "78");
+  await expect(gegi(page)).toHaveAttribute("width", "100");
 });
 
 // An empty card list: Jenis › Kataku (pribadi), with no personal cards yet.

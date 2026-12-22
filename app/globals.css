@@ -1202,6 +1202,17 @@ input::placeholder {
   }
 }
 
+/* Gegi ganti ekspresi: wajah langsung berganti, badan memantul dari
+   ukuran normal (gepeng, memanjang, kembali), jadi tidak ada lompatan. */
+@keyframes gegi-swap {
+  30% {
+    transform: scale(1.06, 0.94);
+  }
+  65% {
+    transform: scale(0.97, 1.04);
+  }
+}
+
 /* Langit di samping sapaan Rencana (SkyIcon): sekali masuk, lalu gerak
    pelan yang terus berjalan. */
 @keyframes sky-rise {
