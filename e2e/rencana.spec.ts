@@ -495,7 +495,8 @@ test.describe("Gegi menyapa", () => {
     });
 
     test("jam 18: ajakan; × menutup sampai besok", async ({ page }) => {
-      await at(page, "2026-11-18T18:00:00");
+      // The app reads the hour in the token's zone (WIB); CI runs in UTC.
+      await at(page, "2026-11-18T18:00:00+07:00");
       const bubble = page
         .getByRole("status")
         .filter({ hasText: "Hari ini belum ada langkah" });
