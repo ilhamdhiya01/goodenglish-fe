@@ -89,7 +89,11 @@ const Logo = ({
   return (
     <span className={classNames("inline-flex items-center", s.gap, className)}>
       {mark}
-      <Name height={Math.round(s.mark * 0.64)} onDark={onDark} />
+      {/* The swoosh hangs below the letters: moved down so the letters, not
+          the whole drawing, sit in the middle. */}
+      <span className="translate-y-[14%]">
+        <Name height={Math.round(s.mark * 0.64)} onDark={onDark} />
+      </span>
     </span>
   );
 };
