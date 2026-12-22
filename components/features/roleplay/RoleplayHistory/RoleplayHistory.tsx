@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
 import Lead from "@/components/ui/lead";
@@ -120,7 +120,7 @@ const RoleplayHistory = () => {
 
       {history.length === 0 ? (
         <Card tone="dashed" className="flex-row items-center gap-3">
-          <Jalak mood="biasa" />
+          <Gegi mood="biasa" />
           <span className="text-sm leading-5 font-semibold text-ink-2">
             Belum ada sesi. Buka Skenario, pilih satu situasi, lalu tekan
             &quot;Main peran&quot;.

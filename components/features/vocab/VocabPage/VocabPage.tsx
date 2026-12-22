@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import TenseIntro from "@/components/features/vocab/TenseIntro/TenseIntro";
 import VocabFilterSheet from "@/components/features/vocab/VocabFilterSheet";
 import VocabToolbar from "@/components/features/vocab/VocabToolbar/VocabToolbar";
@@ -196,7 +196,7 @@ const VocabPage = React.memo(() => {
                 compare.length === 0 &&
                 (hideKnown ? (
                   <Card tone="greenBg" className="flex-row items-center gap-4">
-                    <Jalak mood="senang" />
+                    <Gegi mood="senang" />
                     <span className="text-[15px] font-semibold text-ink">
                       Semua item di filter ini sudah hafal. Lanjut ke minggu
                       berikutnya.
@@ -205,7 +205,7 @@ const VocabPage = React.memo(() => {
                 ) : (
                   <Card tone="dashed" className="items-center py-8 text-center">
                     {/* A type filter came up empty. */}
-                    {type !== "all" && <Jalak mood="berpikir" />}
+                    {type !== "all" && <Gegi mood="berpikir" />}
                     <span className="text-[15px] font-semibold text-ink-2">
                       {type === MINE_TYPE
                         ? "Belum ada kartu pribadi. Simpan kata dari Bacaan dengan “Simpan ke Ulang”."

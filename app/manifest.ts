@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 // Makes GoodEnglish installable (PWA): its own icon and window, opening on the
 // daily plan. Served by Next at /manifest.webmanifest and linked in <head>.
 // The title bar is Terang's frame cream (--color-chrome), the splash screen
-// its paper (--color-paper). Icons are Jalak on blue from public/brand: one file for
-// "any" and a separate maskable one whose face sits inside the safe zone.
+// its paper (--color-paper). Icons are Gegi on blue from public/brand: one file for
+// "any" and a separate maskable one whose body sits inside the safe zone.
 const manifest = (): MetadataRoute.Manifest => ({
   name: "GoodEnglish",
   short_name: "GoodEnglish",

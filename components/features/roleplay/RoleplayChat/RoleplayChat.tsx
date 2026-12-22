@@ -11,7 +11,7 @@ import {
   LuSquare,
 } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import SwitchRow from "@/components/shared/patterns/switch-row";
 import WordTile from "@/components/shared/patterns/word-tile";
 import ActionBar from "@/components/ui/action-bar";
@@ -339,6 +339,7 @@ const RoleplayChat = ({
           className="flex items-center gap-2 text-[13px] font-semibold text-ink-2"
           role="status"
         >
+          <Gegi mood="menyimak" />
           <span
             aria-hidden
             className="h-2 w-2 animate-pulse rounded-full bg-bad"
@@ -351,7 +352,11 @@ const RoleplayChat = ({
         </span>
       )}
       {transcribing && (
-        <span className="text-[13px] font-semibold text-ink-2" role="status">
+        <span
+          className="flex items-center gap-2 text-[13px] font-semibold text-ink-2"
+          role="status"
+        >
+          <Gegi mood="menyimak" />
           Menuliskan ucapanmu…
         </span>
       )}
@@ -434,7 +439,7 @@ const RoleplayChat = ({
           })}
           {s.pending === "turn" && (
             <li className="flex items-center gap-2 text-sm font-semibold text-ink-2 max-md:text-[13px]">
-              <Jalak mood="berpikir" size={48} />
+              <Gegi mood="berpikir" size={64} />
               AI sedang menjawab…
             </li>
           )}
@@ -443,7 +448,7 @@ const RoleplayChat = ({
         {s.error && (
           <Card tone="redBg" pad="sm" className="gap-2" role="alert">
             <div className="flex items-center gap-3">
-              <Jalak mood="sedih" size={48} className="shrink-0" />
+              <Gegi mood="sedih" size={64} className="shrink-0" />
               <span className="text-sm leading-5 font-semibold text-ink">
                 {s.error.message}
               </span>

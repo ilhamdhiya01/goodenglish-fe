@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import ErrorScreen from "../ErrorScreen";
 
 describe("ErrorScreen", () => {
-  it("says what happened in text, with Jalak as decoration, and retries", () => {
+  it("says what happened in text, with Gegi as decoration, and retries", () => {
     const reset = vi.fn();
     vi.spyOn(console, "error").mockImplementation(() => {});
     const { container } = render(
@@ -13,7 +13,7 @@ describe("ErrorScreen", () => {
     expect(screen.getByText("Halaman ini gagal dimuat")).toBeTruthy();
 
     const img = container.querySelector("img")!;
-    expect(img.getAttribute("src")).toBe("/brand/jalak-sedih.svg");
+    expect(img.getAttribute("src")).toBe("/brand/gegi-sedih.webp");
     expect(img.getAttribute("alt")).toBe("");
     expect(img.getAttribute("aria-hidden")).toBe("true");
 

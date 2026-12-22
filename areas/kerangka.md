@@ -108,6 +108,13 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 
 ## Aturan dan keputusan
 
+- Maskot = Gegi (`components/brand/Gegi.tsx`, `public/brand/gegi-*.webp`, 9 mood).
+  Satu Gegi per layar; dialog/lembar dihitung lapisan sendiri. Minimum 64px.
+  Hiasan saja (`alt=""`), teksnya harus lengkap tanpa gambar. Tidak dipakai di
+  toast, status kecil di baris, umpan balik per soal, dan admin. Logo: kepala
+  Gegi + tulisan SVG hasil trace (warna dari token tema); `variant="word"` di
+  bawah Gegi berbadan (layar token).
+
 - Kecepatan halaman dari browser pelajar (`components/providers/WebVitals.tsx`) dikirim
   sekali per muat halaman saat halaman disembunyikan, ke `POST /vitals` (tabel BE
   `web_vitals`, disimpan 30 hari). Hanya path dan kelas perangkat, tanpa identitas pelajar.

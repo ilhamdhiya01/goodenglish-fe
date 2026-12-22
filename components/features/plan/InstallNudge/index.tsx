@@ -1,1 +1,1 @@
-export { default } from "./InstallNudge";
+export { default, useInstallNudge } from "./InstallNudge";

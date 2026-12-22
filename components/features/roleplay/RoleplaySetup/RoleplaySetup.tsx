@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import ChoiceButton from "@/components/shared/patterns/choice-button";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import SwitchRow from "@/components/shared/patterns/switch-row";
@@ -89,9 +89,11 @@ const RoleplaySetup = ({
       atau Safari versi terbaru.
     </span>
   );
+  // Gegi invites you to talk; offline, the offline card's sad Gegi instead.
+  const gegi = online && <Gegi mood="bicara" className="-my-2" />;
   const offline = !online && (
     <Card tone="dashed" pad="sm" className="flex-row items-center gap-3">
-      <Jalak mood="sedih" />
+      <Gegi mood="sedih" />
       <span className="text-[14px] leading-[19px] font-semibold text-ink-2">
         Kamu sedang offline. Main peran butuh internet untuk bicara dengan AI.
       </span>
@@ -104,7 +106,12 @@ const RoleplaySetup = ({
     return (
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-2 rounded-[18px] bg-accent-tint p-4">
-          <span className="text-[13px] font-extrabold text-ink-2">Misimu</span>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[13px] font-extrabold text-ink-2">
+              Misimu
+            </span>
+            {gegi}
+          </div>
           <p className="m-0 text-lg leading-6 font-extrabold text-ink">
             {rp.missionId}
           </p>
@@ -222,7 +229,10 @@ const RoleplaySetup = ({
   return (
     <div className="flex flex-col gap-4">
       <Card tone="ink" pad="lg" className="gap-3">
-        <SectionLabel tone="green">Misimu</SectionLabel>
+        <div className="flex items-center justify-between gap-3">
+          <SectionLabel tone="green">Misimu</SectionLabel>
+          {gegi}
+        </div>
         <p className="m-0 text-lg leading-6 font-bold text-ink">
           {rp.missionId}
         </p>

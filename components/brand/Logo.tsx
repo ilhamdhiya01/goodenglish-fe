@@ -2,26 +2,61 @@ import classNames from "classnames";
 import React from "react";
 
 type LogoProps = {
-  variant?: "horizontal" | "stacked" | "mark";
-  /** Height of the mark: 28 / 38 / 58 px. */
+  /** horizontal: Gegi's head + the name; word: the name alone (under a
+   * full-body Gegi, so there aren't two); mark: the head alone. */
+  variant?: "horizontal" | "word" | "mark";
+  /** Height of the head: 28 / 38 / 58 px. */
   size?: "sm" | "md" | "lg";
   /** On a dark or blue background. */
   onDark?: boolean;
   className?: string;
 };
 
-// The mark is 1:1 (public/brand/logo-mark*.svg); the name is 0.68× its
-// height and sits 0.26× its height away.
 const SIZES = {
-  sm: { mark: 28, text: 19, gap: "gap-[7px]" },
-  md: { mark: 38, text: 26, gap: "gap-[10px]" },
-  lg: { mark: 58, text: 39, gap: "gap-[15px]" },
+  sm: { mark: 28, gap: "gap-[7px]" },
+  md: { mark: 38, gap: "gap-[10px]" },
+  lg: { mark: 58, gap: "gap-[15px]" },
 } as const;
 
+// The name as drawn in the new logo (traced from it), one path per colour so
+// each theme can paint it: "Good" in ink, "English" in the brand colour, the
+// yellow swoosh as is.
+const VIEW = "0 0 1427 305";
+const GOOD =
+  "M 577 10.5 C 572.5 12.5, 567.5 17.5, 566 22 C 565 25, 559 71, 559 75 C 559 75.5, 557 74.5, 554.5 72.5 C 535 56.5, 503 61.5, 482.5 83 C 452.5 115, 453.5 178.5, 484.5 196.5 C 505 208.5, 529 205, 544.5 188 L 548 184 548.5 188 C 550 199.5, 565.5 206.5, 576.5 201 C 586 196.5, 585 202, 602.5 72 C 609 24.5, 609 23.5, 605.5 17.5 C 601 10, 586 6, 577 10.5 M 103 19 C 32.5 27, -14.5 93.5, 6 157 C 25.5 218.5, 111.5 237, 156 189 C 178.5 165.5, 189 112, 173 103 C 168 100, 110.5 99.5, 104.5 102.5 C 96 107, 92.5 113.5, 93 123 C 94 136.5, 99 139.5, 118 139 L 131 139 131 142 C 131 169, 87 180, 64 158.5 C 34 130.5, 52.5 75.5, 94.5 64.5 C 108.5 61, 126.5 63, 136 70 C 144.5 76, 147 77, 154 77 C 174.5 77, 189 53, 177 39 C 166 25.5, 130.5 16, 103 19 M 247.5 64.5 C 205 72.5, 178 117, 188.5 160.5 C 203 220, 286.5 218, 312 157 C 334.5 103, 300.5 54, 247.5 64.5 M 384.5 64.5 C 348 71.5, 324 102.5, 323.5 142 C 323.5 214, 415.5 228, 447.5 161 C 473.5 106.5, 439 54, 384.5 64.5 M 527 103 C 504.5 107.5, 493.5 143, 510.5 158 C 522.5 168.5, 542 161, 549 142 C 557.5 119.5, 546 99, 527 103 M 251.5 104 C 230 109.5, 220.5 143.5, 236.5 157.5 C 253.5 172.5, 278.5 152.5, 277 125.5 C 276 110, 265 100.5, 251.5 104 M 388.5 104 C 365.5 109.5, 357 148, 375.5 159.5 C 392 169.5, 412 154.5, 413.5 130.5 C 415 112.5, 403.5 100, 388.5 104";
+const ENGLISH =
+  "M 1073.5 9 C 1066 10.5, 1061 14, 1058 19.5 C 1057.5 21, 1053 48, 1048.5 80 C 1044 112.5, 1038.5 149, 1036.5 162 C 1031 196.5, 1035 204, 1056 203 C 1073.5 202, 1075 199.5, 1082.5 149 C 1084 140, 1086 128, 1086.5 123 C 1087.5 118, 1089.5 103, 1091.5 90 C 1093.5 77, 1096.5 57.5, 1098 46 C 1101.5 23.5, 1101.5 21, 1096.5 15 C 1092 10, 1082 7.5, 1073.5 9 M 1138.5 9 C 1118.5 12.5, 1109 38, 1123 50.5 C 1139.5 65, 1166 54.5, 1168 32 C 1169 17, 1155 6, 1138.5 9 M 1321.5 9 C 1308.5 11, 1306 16, 1302 44.5 C 1297.5 78, 1294.5 99, 1290 126.5 C 1281 186, 1280.5 189.5, 1285 195.5 C 1292 205.5, 1311 205.5, 1319.5 195.5 C 1324 191, 1324.5 189.5, 1329.5 155.5 C 1336 112, 1340.5 104, 1357.5 104 C 1374.5 103.5, 1376 110, 1369 153.5 C 1362 196, 1365 204, 1387 203 C 1403.5 202, 1406.5 197.5, 1412 161.5 C 1419.5 114.5, 1420 110.5, 1420 104.5 C 1420 70.5, 1376 52, 1347 73.5 C 1339.5 79, 1340 81, 1344.5 52 C 1346.5 40, 1348 28, 1348 25.5 C 1348 13.5, 1337 6.5, 1321.5 9 M 645.5 19 C 638.5 20.5, 633 25.5, 629.5 32 C 628.5 34, 626 48, 623 70.5 C 620.5 89.5, 615.5 123, 612.5 145 L 607 184 608.5 189 C 610.5 194.5, 615.5 199, 620.5 201 C 627 202.5, 714 202.5, 720.5 200.5 C 733.5 196.5, 741.5 177, 734.5 167 C 729.5 160.5, 727.5 160, 689.5 160 C 661.5 160, 655 159.5, 655 158.5 C 655 158, 655.5 152.5, 656.5 147 C 657.5 141, 658 134.5, 658.5 132.5 L 659 128 687.5 128 C 728 128, 736 124, 736 104.5 C 736 90.5, 732 89, 695 89 C 666 89, 665 89, 665 87 C 665 85, 667.5 65, 668.5 61.5 L 669 59 704.5 59 C 744.5 59, 745.5 59, 752 52 C 762.5 41.5, 762 26.5, 750.5 20.5 C 746.5 18.5, 653.5 17, 645.5 19 M 827.5 65.5 C 819.5 67, 812 71, 806.5 76 C 803 79.5, 802 80, 802 78.5 C 802 66.5, 778 61.5, 767.5 71 C 763.5 74.5, 762 80, 758.5 104.5 C 756.5 117.5, 754 136, 752.5 145.5 C 746.5 185, 746.5 185.5, 748 190 C 753 208, 782 207.5, 788.5 189.5 C 789.5 187.5, 792 171, 795 153.5 C 800 119, 801 116, 807 110 C 816.5 101, 831.5 101.5, 836 111.5 C 838.5 117, 838.5 119.5, 833.5 154.5 C 831 172, 829 187, 829.5 188.5 C 833 206, 861.5 208.5, 869.5 192 C 876.5 178.5, 885 104, 881 91 C 875.5 72, 850.5 60, 827.5 65.5 M 941 65.5 C 880.5 82, 868.5 178.5, 925 194 C 941 198.5, 961 195, 970 186.5 C 974 183, 974 183.5, 972.5 191.5 C 966.5 220, 937.5 231.5, 916 213.5 C 905 204, 894 204.5, 884.5 215.5 C 855 250, 936.5 278.5, 981 249 C 1003 234.5, 1010.5 218.5, 1018 171.5 C 1032.5 76, 1032 81, 1029 75 C 1023 63, 998.5 62, 992 73.5 C 991.5 75, 990.5 76.5, 990.5 77 C 990 77, 988.5 76, 987 74 C 978 65.5, 956.5 61.5, 941 65.5 M 1212 65.5 C 1185 71, 1167.5 90, 1169 112 C 1170.5 130, 1181 139.5, 1210.5 148.5 C 1226.5 153.5, 1230 155.5, 1230 159.5 C 1230 172, 1206.5 172.5, 1192 160.5 C 1182 152.5, 1177 152, 1168.5 157 C 1151.5 166.5, 1154 185, 1174 195 C 1220.5 218.5, 1277 195, 1274 153 C 1272.5 136, 1263 127.5, 1234 118.5 C 1212.5 111.5, 1209 108.5, 1213.5 102 C 1217 97.5, 1226.5 95.5, 1235 98 C 1238 99, 1240.5 100, 1251 107 C 1261 114, 1279 102.5, 1279 89 C 1279 72.5, 1242 59.5, 1212 65.5 M 1123.5 68 C 1113 72.5, 1112.5 74.5, 1106 118 C 1103.5 136.5, 1100 159, 1098.5 168 C 1094 195, 1098.5 203, 1117.5 203 C 1135.5 203, 1137.5 200, 1144.5 155.5 C 1157 76.5, 1157 79.5, 1152.5 73 C 1147.5 66.5, 1132.5 63.5, 1123.5 68 M 951.5 103.5 C 935 109.5, 926 134.5, 935.5 149 C 945.5 164, 969 160, 978 141 C 989.5 117.5, 974 95, 951.5 103.5 M 1241.5 217.5 C 1247 218, 1257 218, 1263 217.5 C 1268.5 217.5, 1264 217.5, 1252 217.5 C 1240 217.5, 1235.5 217.5, 1241.5 217.5 M 1245.5 256.5 C 1251.5 257, 1262.5 257, 1269 256.5 C 1275 256.5, 1270 256.5, 1257 256.5 C 1244 256.5, 1239 256.5, 1245.5 256.5";
+const SWOOSH =
+  "M 1210 218.5 C 1137 223, 1057.5 240.5, 1003 264.5 C 986 272, 980.5 281, 987.5 291 C 993.5 300, 997.5 300, 1025 290.5 C 1115 261, 1230.5 249.5, 1339.5 260 C 1357 261.5, 1367 255, 1367 242 C 1367 228, 1359 224.5, 1312 220 C 1301 219, 1223.5 218, 1210 218.5";
+
+const Name = ({ height, onDark }: { height: number; onDark: boolean }) => (
+  <svg
+    role="img"
+    aria-label="GoodEnglish"
+    viewBox={VIEW}
+    height={height}
+    width={Math.round((height * 1427) / 305)}
+    className="block shrink-0"
+  >
+    <path
+      fillRule="evenodd"
+      d={GOOD}
+      className={onDark ? "fill-on-accent" : "fill-ink"}
+    />
+    <path
+      fillRule="evenodd"
+      d={ENGLISH}
+      className={onDark ? "fill-accent-on-dark" : "fill-brand"}
+    />
+    <path fillRule="evenodd" d={SWOOSH} fill="#fcc419" />
+  </svg>
+);
+
 /**
- * GoodEnglish logo: Jalak's face and the name as real text, so it stays sharp
- * and screen readers say "GoodEnglish" once. The face is decoration next to
- * the name; on its own (`mark`) it carries the name itself.
+ * GoodEnglish logo: Gegi's head and the name. The name is an inline SVG (so
+ * it follows the theme's colours) and is what screen readers say, once; the
+ * head is a static file and decoration next to it. On its own (`mark`) the
+ * head carries the name itself.
  */
 const Logo = ({
   variant = "horizontal",
@@ -30,54 +65,31 @@ const Logo = ({
   className,
 }: LogoProps) => {
   const s = SIZES[size];
-  const img = (src: string, className: string) => (
-    // A static file, not inline SVG: nothing added to the JS bundle.
+  if (variant === "word")
+    return (
+      <span className={classNames("inline-flex", className)}>
+        <Name height={Math.round(s.mark * 0.8)} onDark={onDark} />
+      </span>
+    );
+  const mark = (
+    // A static file, not inline: nothing added to the JS bundle.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/brand/${src}.svg`}
+      src="/brand/gegi-kepala.webp"
       width={s.mark}
       height={s.mark}
       alt={variant === "mark" ? "GoodEnglish" : ""}
       aria-hidden={variant === "mark" ? undefined : true}
-      className={classNames("shrink-0", className)}
+      className="block shrink-0 object-contain"
     />
-  );
-  // The light mark's grey outline vanishes on the Gelap theme's dark paper;
-  // Retro draws it in its brown ink.
-  const mark = onDark ? (
-    img("logo-mark-on-dark", "block")
-  ) : (
-    <>
-      {img("logo-mark", "block gelap:hidden retro:hidden")}
-      {img("logo-mark-on-dark", "hidden gelap:block")}
-      {img("logo-mark-retro", "hidden retro:block")}
-    </>
   );
   if (variant === "mark")
     return <span className={classNames("inline-flex", className)}>{mark}</span>;
 
   return (
-    <span
-      className={classNames(
-        "inline-flex items-center",
-        variant === "stacked" && "flex-col",
-        s.gap,
-        className,
-      )}
-    >
+    <span className={classNames("inline-flex items-center", s.gap, className)}>
       {mark}
-      <span
-        className={classNames(
-          "font-display leading-none [font-weight:var(--display-weight)] tracking-[-0.02em] whitespace-nowrap flat:font-extrabold",
-          onDark ? "text-on-accent" : "text-ink",
-        )}
-        style={{ fontSize: `calc(${s.text}px * var(--logo-scale, 1))` }}
-      >
-        Good
-        <span className={onDark ? "text-accent-on-dark" : "text-brand"}>
-          English
-        </span>
-      </span>
+      <Name height={Math.round(s.mark * 0.64)} onDark={onDark} />
     </span>
   );
 };

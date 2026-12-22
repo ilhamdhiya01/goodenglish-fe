@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { LuEllipsis, LuSearch } from "react-icons/lu";
+import { LuCircleHelp, LuEllipsis, LuSearch } from "react-icons/lu";
 
 import IconButton from "@/components/ui/icon-button";
+import { useGuideStore } from "@/stores/useGuideStore";
 
 import SettingsScreen from "../account/SettingsScreen";
 import type { AccountAction } from "../account/useAccountActions";
@@ -20,7 +21,7 @@ interface TopBarProps {
 
 // The phone's row above the page content (≥700px the frame's bar is
 // DesktopBar): a 56px bar that stays on top — level, the "Hari ini" chip,
-// magnifier, "Tanya AI", and the ⋯ menu when every menu already fits in the
+// magnifier, Panduan (?), "Tanya AI", and the ⋯ menu when every menu already fits in the
 // bottom nav (it opens Pengaturan).
 const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
   const { fitsBottom } = useNavItems();
@@ -38,6 +39,12 @@ const TopBar = React.memo(({ actions, hasAi }: TopBarProps) => {
           <TodayChip />
           <IconButton aria-label="Cari kata" onClick={() => setSearch(true)}>
             <LuSearch aria-hidden size={22} />
+          </IconButton>
+          <IconButton
+            aria-label="Panduan"
+            onClick={() => useGuideStore.getState().setReplay(true)}
+          >
+            <LuCircleHelp aria-hidden size={22} />
           </IconButton>
           {hasAi && <AskAiButton />}
           {fitsBottom && (

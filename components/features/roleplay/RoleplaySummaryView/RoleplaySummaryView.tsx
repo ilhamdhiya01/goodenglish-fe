@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import React from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Correction from "@/components/shared/patterns/correction";
 import WordTile from "@/components/shared/patterns/word-tile";
 import Card from "@/components/ui/card";
@@ -79,6 +79,11 @@ const PhoneSummary = ({
   className,
 }: RoleplaySummaryViewProps) => (
   <div className={classNames("flex flex-col gap-3", className)}>
+    <Gegi
+      mood={summary.missionComplete ? "bangga" : "senang"}
+      size={96}
+      className="self-center"
+    />
     <div
       className={classNames(
         "flex flex-col gap-0.5 rounded-lg px-3.5 py-3",
@@ -195,7 +200,7 @@ const WideSummary = ({
       pad="lg"
       className="flex-row items-start gap-4"
     >
-      <Jalak
+      <Gegi
         mood={summary.missionComplete ? "bangga" : "senang"}
         className="shrink-0"
       />

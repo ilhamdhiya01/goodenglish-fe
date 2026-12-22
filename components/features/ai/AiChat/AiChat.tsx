@@ -15,8 +15,7 @@ import {
   LuX,
 } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
-import Jalak3D from "@/components/brand/Jalak3D";
+import Gegi from "@/components/brand/Gegi";
 import AiText from "@/components/features/ai/AiText";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -88,7 +87,7 @@ const Bubble = React.memo(
       >
         {m.error ? (
           <div className="flex items-center gap-3">
-            <Jalak mood="sedih" size={48} />
+            <Gegi mood="sedih" size={64} />
             <div className="flex flex-col items-start gap-1.5">
               <AiText text={m.text} question={question} />
               {onRetry && (
@@ -110,7 +109,7 @@ const Bubble = React.memo(
           </>
         ) : (
           <span className="flex items-center gap-3 text-[13px] font-semibold text-ink-2">
-            {live && <Jalak mood="berpikir" size={48} />}
+            {live && <Gegi mood="berpikir" size={64} />}
             {busy ? "Sedang berpikir…" : "—"}
           </span>
         )}
@@ -551,7 +550,7 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
         {view === "chat" && messages.length === 0 && (
           <div className="flex flex-col gap-3">
             {/* With the quota gone, the sad face on the quota card is enough. */}
-            {!quotaOut && <Jalak3D mood="bicara" size={72} />}
+            {!quotaOut && <Gegi mood="bicara" size={72} />}
             <p className="m-0 text-[15px] leading-[22px] text-ink-2 max-md:text-sm max-md:leading-5 md:text-[12.5px] md:leading-normal">
               Tanya apa saja soal bahasa Inggris dan materi GoodEnglish, atau
               tulis kalimat bahasa Inggrismu untuk dicek apakah sudah benar.
@@ -634,14 +633,17 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
             </div>
           )}
           {quotaOut && phone && (
-            <div className="rounded-lg bg-sunken px-3.5 py-3 text-sm leading-5 text-ink">
-              <b className="font-extrabold">Kuota hari ini habis.</b>{" "}
-              {accessErrorText("ai_quota_exceeded")}
+            <div className="flex items-center gap-3 rounded-lg bg-sunken px-3.5 py-3 text-sm leading-5 text-ink">
+              <Gegi mood="sedih" size={64} />
+              <span>
+                <b className="font-extrabold">Kuota hari ini habis.</b>{" "}
+                {accessErrorText("ai_quota_exceeded")}
+              </span>
             </div>
           )}
           {quotaOut && !phone && (
             <Card tone="redBg" pad="sm" className="flex-row items-center gap-3">
-              <Jalak mood="sedih" size={48} />
+              <Gegi mood="sedih" size={64} />
               <span className="flex flex-col gap-1">
                 <SectionLabel tone="red">Kuota hari ini habis</SectionLabel>
                 <span className="text-[14px] leading-[19px] text-ink">

@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import React from "react";
 
+import Gegi from "@/components/brand/Gegi";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import { PASS_RATE } from "@/lib/helpers/listening.helper";
@@ -35,6 +36,7 @@ const SetResult = ({
     rate >= PASS_RATE
       ? "Bagus, telingamu sudah menangkap sebagian besar."
       : "Belum 80%. Ulangi satu set lagi; soalnya akan berbeda.";
+  const gegi = <Gegi mood={rate >= PASS_RATE ? "bangga" : "biasa"} size={96} />;
 
   if (phone)
     return (
@@ -44,6 +46,7 @@ const SetResult = ({
           role="status"
           className="flex flex-col items-center gap-0.5 py-3 text-center"
         >
+          {gegi}
           <span className="text-[28px] leading-9 font-extrabold text-ink tabular-nums">
             Akurasi {pct}%
           </span>
@@ -70,6 +73,7 @@ const SetResult = ({
           role="status"
           className="flex flex-col items-center gap-2 text-center"
         >
+          {gegi}
           <span className="flex flex-col items-center">
             <span className="text-[13px] font-bold text-ink-2">Akurasi </span>
             <span

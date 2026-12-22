@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   title: "GoodEnglish",
   other: { google: "notranslate" },
   // iPhone "Add to Home Screen" (Safari ignores most of the web manifest);
-  // the icon is app/apple-icon.png. The tab icons are app/icon.svg, with
-  // app/icon1.png (32px) and app/icon2.png (16px) for browsers without SVG.
+  // the icon is app/apple-icon.png. The tab icons are app/icon1.png (32px)
+  // and app/icon2.png (16px).
   appleWebApp: {
     capable: true,
     title: "GoodEnglish",

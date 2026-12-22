@@ -800,6 +800,15 @@ input::placeholder {
   font-size: 15px;
   line-height: 22px;
 }
+/* The welcome card: Gegi beside the title. */
+.ge-guide .ge-guide-gegi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ge-guide .ge-guide-gegi img {
+  flex: none;
+}
 .ge-guide .driver-popover-arrow {
   display: none;
 }
@@ -1185,11 +1194,22 @@ input::placeholder {
   }
 }
 
-/* Jalak muncul: naik 6px sambil memudar masuk, sekali. */
-@keyframes jalak-in {
+/* Gegi muncul: naik 6px sambil memudar masuk, sekali. */
+@keyframes gegi-in {
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+/* Gegi ganti ekspresi: wajah langsung berganti, badan memantul dari
+   ukuran normal (gepeng, memanjang, kembali), jadi tidak ada lompatan. */
+@keyframes gegi-swap {
+  30% {
+    transform: scale(1.06, 0.94);
+  }
+  65% {
+    transform: scale(0.97, 1.04);
   }
 }
 
@@ -1265,7 +1285,7 @@ input::placeholder {
     inset 0 2px 3px rgb(255 255 255 / 0.5) !important;
 }
 
-/* Jalak di tengah orbit Rencana melayang pelan, bayangannya ikut mengecil.
+/* Gegi di tengah orbit Rencana melayang pelan, bayangannya ikut mengecil.
    Aturan prefers-reduced-motion global menghentikannya. */
 @keyframes logo-float {
   0%,
@@ -1288,7 +1308,7 @@ input::placeholder {
   }
 }
 
-/* Orbit Rencana saat durasi diganti: Jalak berdenyut sekali (gerak bolanya
+/* Orbit Rencana saat durasi diganti: Gegi berdenyut sekali (gerak bolanya
    dihitung OrbitRing). */
 @keyframes logo-burp {
   35% {

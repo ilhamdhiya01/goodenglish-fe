@@ -4,7 +4,7 @@ import classNames from "classnames";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import { markWrong } from "@/components/features/review/MistakeReviewCard/MistakeReviewCard";
 import AnswerOption, {
   type AnswerState,
@@ -716,7 +716,7 @@ const AskPractice = React.memo(
             plain={!!bar}
             className="items-center gap-3 text-center"
           >
-            <Jalak
+            <Gegi
               mood={P.score / P.qs.length >= 0.8 ? "senang" : "biasa"}
               size={96}
             />

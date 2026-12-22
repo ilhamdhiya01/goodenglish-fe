@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, { useMemo } from "react";
 import { LuCircleCheck, LuNewspaper } from "react-icons/lu";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import PageHead from "@/components/ui/page-head";
@@ -154,13 +154,21 @@ const ReadingList = () => {
     </Card>
   ) : !daily.length ? (
     <Card tone="dashed" className="items-center py-8 text-center">
-      <Jalak mood="berpikir" />
       <span className="text-[15px] font-semibold text-ink-2">
         Belum ada bacaan untuk level ini. Bacaan baru muncul setiap hari; coba
         lagi nanti, ya.
       </span>
     </Card>
   ) : null;
+  // The page's one Gegi, beside the title: reading, or why the list is empty.
+  const gegi = (
+    <Gegi
+      mood={
+        isError ? "sedih" : !isLoading && !daily.length ? "berpikir" : "belajar"
+      }
+      size={96}
+    />
+  );
 
   if (phone) {
     const today =
@@ -168,11 +176,14 @@ const ReadingList = () => {
     const earlier = today ? daily.slice(1) : daily;
     return (
       <section className="flex flex-col gap-3.5">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-            {String(levelName)}
-          </span>
-          <PageHeading>Bacaan</PageHeading>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
+              {String(levelName)}
+            </span>
+            <PageHeading>Bacaan</PageHeading>
+          </div>
+          {gegi}
         </div>
         {status ?? (
           <>
@@ -205,6 +216,7 @@ const ReadingList = () => {
     <section className="flex flex-col gap-6">
       <PageHead
         title="Bacaan"
+        actions={gegi}
         lead={`${String(levelName)} · Satu bacaan baru setiap hari. Ketuk kata untuk melihat arti dan mendengarnya, simpan kata baru ke Ulang, lalu jawab 5 soal pemahaman.`}
       />
 

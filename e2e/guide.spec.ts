@@ -5,7 +5,7 @@ import type { Page } from "@playwright/test";
 // so the other specs never see one.
 import { GUIDE_TOURS } from "@/const/guide.constant";
 
-import { clickAccountAction, openApp } from "./support/app";
+import { openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { progressWithDue } from "./support/mock-api";
 
@@ -29,8 +29,11 @@ test.describe("pelajar yang sudah mulai", () => {
       tour(page).getByText("Selamat datang di GoodEnglish"),
     ).toBeVisible();
     await expect(tour(page)).toHaveAttribute("role", "dialog");
+    // The welcome card only: Gegi beside the title.
+    await expect(tour(page).locator('img[data-gegi="bicara"]')).toBeVisible();
     await tour(page).getByRole("button", { name: "Lanjut" }).click();
     await expect(tour(page).getByText("Langkah hari ini")).toBeVisible();
+    await expect(tour(page).locator("img[data-gegi]")).toHaveCount(0);
     // After the fade-in, or axe measures half-transparent colours.
     await page.waitForTimeout(600);
 
@@ -69,13 +72,18 @@ test.describe("tur awal sudah dilihat", () => {
 test.describe("semua tur sudah dilihat", () => {
   test.use({ mock: { progress: { level: "pre", guide: ALL_SEEN } } });
 
-  test("tidak muncul lagi, tapi bisa diputar dari Lihat panduan", async ({
+  test("tidak muncul lagi, tapi bisa diputar dari tombol Panduan", async ({
     page,
   }) => {
     await openApp(page, "/vocab");
     await page.waitForTimeout(1500);
     await expect(tour(page)).toHaveCount(0);
-    await clickAccountAction(page, "Lihat panduan");
+    // The bar's ? on every screen width; no longer in the account menu.
+    await page
+      .locator("header")
+      .getByRole("button", { name: "Panduan" })
+      .filter({ visible: true })
+      .click();
     await expect(tour(page).getByText("Tandai hafal")).toBeVisible();
   });
 });
@@ -93,23 +101,6 @@ test.describe("pelajar baru", () => {
     await expect(
       tour(page).getByText("Selamat datang di GoodEnglish"),
     ).toBeVisible();
-  });
-});
-
-// Phone: Pengaturan opens from Lainnya; "Lihat panduan" there goes back to the
-// page itself, Lainnya closed too, so the tour isn't hidden behind it.
-test.describe("HP: Lihat panduan dari Pengaturan", () => {
-  test.use({ mock: { progress: { level: "pre", guide: ALL_SEEN } } });
-
-  test("Lainnya ikut tertutup, turnya di atas halaman", async ({ page }) => {
-    test.skip(page.viewportSize()!.width >= 700, "phone only");
-    await openApp(page, "/plan");
-    await clickAccountAction(page, "Lihat panduan");
-    await expect(tour(page)).toBeVisible();
-    await expect(page.getByRole("region", { name: "Lainnya" })).toHaveCount(0);
-    await expect(page.getByRole("dialog", { name: "Pengaturan" })).toHaveCount(
-      0,
-    );
   });
 });
 

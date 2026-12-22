@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import Lead from "@/components/ui/lead";
 import PageHeading from "@/components/ui/page-heading";
@@ -23,7 +23,7 @@ const ErrorScreen = ({ error, reset }: ErrorScreenProps) => {
 
   return (
     <section className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-4 px-4 py-12 text-center">
-      <Jalak mood="sedih" size={96} />
+      <Gegi mood="sedih" size={96} />
       <PageHeading>Halaman ini gagal dimuat</PageHeading>
       <Lead>
         Ada yang tidak beres saat menampilkan halaman ini. Coba lagi; kalau

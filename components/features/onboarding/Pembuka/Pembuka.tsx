@@ -4,6 +4,7 @@ import classNames from "classnames";
 import React, { useState } from "react";
 import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
+import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
 import PlacementFlow from "@/components/features/tests/PlacementFlow";
 import Button from "@/components/ui/button";
@@ -69,6 +70,30 @@ const Judul = ({
   </div>
 );
 
+// Gegi above each step, reacting to the pick (mock "Gegi · pembuka").
+const TOPIK: Record<Tujuan, string> = {
+  harian: "ngobrol, jalan-jalan, dan belanja",
+  kerja: "meeting, email, dan presentasi",
+  "luar-negeri": "kantor, tempat tinggal, dan urusan harian",
+};
+const Sapa = ({
+  mood,
+  children,
+}: {
+  mood: GegiMood;
+  children: React.ReactNode;
+}) => (
+  <div className="flex items-end gap-2.5">
+    <Gegi mood={mood} size={96} className="md:size-[116px]" />
+    <p
+      aria-live="polite"
+      className="m-0 mb-4 max-w-[460px] rounded-[14px_14px_14px_4px] border border-line bg-surface px-4 py-3 text-[15px] leading-[22px] text-ink"
+    >
+      {children}
+    </p>
+  </div>
+);
+
 // Header, body and footer share the mock's 720px column; the header and
 // footer lines run the full width.
 const KOLOM = "mx-auto w-full max-w-[784px] px-5 md:px-8";
@@ -106,14 +131,17 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
 
   if (testing)
     return (
-      <PlacementFlow
-        onClose={() => setTesting(false)}
-        onDone={() => {
-          setTesting(false);
-          setMode(null);
-          setStep(3);
-        }}
-      />
+      // Same frame as the test from the account menu (TestHost).
+      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-5 pt-[18px] pb-[calc(32px+env(safe-area-inset-bottom))] max-md:min-h-full max-md:gap-4 md:px-8 md:pt-12">
+        <PlacementFlow
+          onClose={() => setTesting(false)}
+          onDone={() => {
+            setTesting(false);
+            setMode(null);
+            setStep(3);
+          }}
+        />
+      </div>
     );
 
   const lanjut =
@@ -166,6 +194,16 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
       >
         {step === 1 && (
           <>
+            {tujuan ? (
+              <Sapa mood="senang">
+                Siap! Materinya kubuat seputar <b>{TOPIK[tujuan]}</b>.
+              </Sapa>
+            ) : (
+              <Sapa mood="bicara">
+                Hai, aku <b>Gegi</b>! Aku yang nemenin kamu belajar. Kenalan
+                dulu, ya.
+              </Sapa>
+            )}
             <Judul
               h="Bahasa Inggris ini mau kamu pakai untuk apa?"
               sub="Pilih satu tujuan utama. Materi tiap minggu akan mengikuti pilihanmu."
@@ -181,6 +219,20 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
 
         {step === 2 && (
           <>
+            {mode === "baru" ? (
+              <Sapa mood="senang">
+                Oke, kita mulai dari dasar. Pelan-pelan, pasti bisa.
+              </Sapa>
+            ) : mode === "tahu" ? (
+              <Sapa mood="senang">Sip, pilih levelmu di bawah.</Sapa>
+            ) : mode === "tes" ? (
+              <Sapa mood="belajar">
+                Nggak apa-apa! Tes singkat <b>±3 menit per level</b>, nanti aku
+                yang carikan level yang pas.
+              </Sapa>
+            ) : (
+              <Sapa mood="bicara">Sekarang, kamu mulai dari level mana?</Sapa>
+            )}
             <Judul
               h="Mulai dari level mana?"
               sub="Supaya kamu mulai di level dan minggu yang pas."
@@ -269,6 +321,10 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
 
         {step === 3 && (
           <>
+            <Sapa mood={durasi === 15 ? "senang" : "bangga"}>
+              <b>{durasi} menit</b> pas buat mulai. Nanti bisa kamu ubah di
+              Rencana.
+            </Sapa>
             <Judul
               h="Berapa lama mau belajar tiap hari?"
               sub="Rencana harian menyusun langkah sesuai waktumu."

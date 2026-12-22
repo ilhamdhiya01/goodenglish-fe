@@ -18,7 +18,7 @@ import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
-// "Lihat panduan" gives up after this long if the page has nothing to show.
+// The Panduan (?) button gives up after this long if the page has nothing to show.
 const REPLAY_WAIT_MS = 3000;
 // Least gap between the popover and the screen edge.
 const EDGE = 12;
@@ -189,6 +189,16 @@ const GuideHost = () => {
             dots.append(dot);
           });
           popover.wrapper.append(dots);
+          if (steps[state.activeIndex ?? -1]?.step.gegi) {
+            const gegi = document.createElement("img");
+            gegi.src = "/brand/gegi-bicara.webp";
+            gegi.alt = "";
+            gegi.width = gegi.height = 80;
+            gegi.setAttribute("aria-hidden", "true");
+            gegi.dataset.gegi = "bicara";
+            popover.title.classList.add("ge-guide-gegi");
+            popover.title.prepend(gegi);
+          }
           const { way, offer } = installRef.current;
           if (way && steps[state.activeIndex ?? -1]?.step.install)
             popover.description.append(
@@ -203,11 +213,21 @@ const GuideHost = () => {
           if (phone) {
             // The sheet moves to the top when the element starts where the
             // sheet sits (the bottom nav).
-            const r = state.activeElement?.getBoundingClientRect();
-            box.classList.toggle(
-              "ge-guide-top",
-              !!r && r.top > window.innerHeight - box.offsetHeight,
-            );
+            const el = state.activeElement as HTMLElement | undefined;
+            const r = el?.getBoundingClientRect();
+            const free = window.innerHeight - box.offsetHeight;
+            const top = !!r && r.top > free;
+            box.classList.toggle("ge-guide-top", top);
+            // driver.js only scrolls elements off screen; one on screen but
+            // under the sheet is scrolled up to just above it.
+            if (el && r && !top && r.bottom > free) {
+              el.style.scrollMarginBottom = `${box.offsetHeight + 12}px`;
+              el.scrollIntoView({
+                block: "nearest",
+                behavior: still ? "smooth" : "auto",
+              });
+              el.style.scrollMarginBottom = "";
+            }
             return;
           }
           // driver.js lets the popover touch the screen edge: keep a gap.

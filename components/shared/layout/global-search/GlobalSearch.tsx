@@ -4,6 +4,7 @@ import classNames from "classnames";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LuChevronRight, LuSearch } from "react-icons/lu";
 
+import Gegi from "@/components/brand/Gegi";
 import TargetMark from "@/components/shared/patterns/target-mark";
 import Pill from "@/components/ui/pill";
 import TypeBadge from "@/components/ui/type-badge";
@@ -163,8 +164,9 @@ const GlobalSearch = React.memo(
           </span>
         </div>
         {ql && results.length === 0 && (
-          <div className="px-4 pt-1 pb-4 text-sm text-ink-2">
-            Tidak ada kata yang cocok dengan &quot;{q}&quot;.
+          <div className="flex items-center gap-3 px-4 pt-1 pb-4 text-sm text-ink-2">
+            <Gegi mood="berpikir" />
+            <span>Tidak ada kata yang cocok dengan &quot;{q}&quot;.</span>
           </div>
         )}
         <div

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
-import Jalak from "@/components/brand/Jalak";
+import Gegi from "@/components/brand/Gegi";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
@@ -162,6 +162,7 @@ const ExamFlow = ({
   if (error) {
     return (
       <Card tone="redBg" className="items-start">
+        <Gegi mood="sedih" />
         <span className="text-[15px] font-semibold text-ink">
           Soal ujian belum bisa dimuat. Periksa koneksi, lalu coba lagi.
         </span>
@@ -198,6 +199,7 @@ const ExamFlow = ({
             role="status"
             className="flex flex-col items-center gap-0.5 py-3 text-center"
           >
+            <Gegi mood={attempt.passed ? "berhasil" : "biasa"} size={96} />
             <span className="text-[28px] leading-9 font-extrabold text-ink">
               {verdict}
             </span>
@@ -285,8 +287,8 @@ const ExamFlow = ({
           className="flex-row items-start gap-4"
           role="status"
         >
-          <Jalak
-            mood={attempt.passed ? "bangga" : "biasa"}
+          <Gegi
+            mood={attempt.passed ? "berhasil" : "biasa"}
             className="shrink-0"
           />
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -363,7 +365,11 @@ const ExamFlow = ({
 
   if (!gens || !qs) {
     return (
-      <span role="status" className="text-[15px] font-semibold text-ink-2">
+      <span
+        role="status"
+        className="flex flex-col items-center gap-3 py-8 text-[15px] font-semibold text-ink-2"
+      >
+        <Gegi mood="belajar" size={96} />
         Menyiapkan soal ujian…
       </span>
     );

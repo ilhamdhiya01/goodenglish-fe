@@ -25,7 +25,7 @@ const GROUPS = [
   { label: "Belajar", ids: ["tujuan", "placement"] },
   { label: "Tampilan & suara", ids: ["theme", "voice"] },
   { label: "Aplikasi & data", ids: ["install", "export", "import"] },
-  { label: "Bantuan & akun", ids: ["guide", "google", "admin", "logout"] },
+  { label: "Bantuan & akun", ids: ["google", "admin", "logout"] },
 ];
 const TITLE: Record<string, string> = {
   voice: "Kecepatan suara",
@@ -138,7 +138,7 @@ const SettingsScreen = ({
   withPlacement: boolean;
   /** Back (‹): to where it was opened from. */
   onClose: () => void;
-  /** An action was picked (Lihat panduan, Pasang aplikasi, …): back to the
+  /** An action was picked (Pasang aplikasi, Ekspor progres, …): back to the
    * page itself, so what it starts isn't hidden. */
   onDone?: () => void;
 }) => {

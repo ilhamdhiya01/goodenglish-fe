@@ -14,6 +14,7 @@ penilaiannya.
 - `const/rencana.config.ts`
 - `const/plan.constant.ts`
 - `lib/helpers/streak.helper.ts`
+- `lib/helpers/sapaan.helper.ts`
 - `lib/helpers/activity.helper.ts`
 - `lib/helpers/active-time.helper.ts`
 - `lib/hooks/useToday.ts`
@@ -53,6 +54,12 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
   (`/review?kuis=1`) kuis tampil duluan dan kartu jatuh tempo menyusul;
   kalau masih ada kartu, laporannya `pengganti: false` dan hanya mencentang
   Kata. Laporan lama tanpa tanda dihitung pengganti.
+- Gegi menyapa (`sapaan.helper.ts`, `Sapaan`): dihitung hanya dari
+  `plan.days`, setelah laporan dimuat. Prioritas: balik (≥7 hari tanpa
+  langkah, lembar ke Ulang biasa) > streak ≥2 putus dalam 7 hari > tonggak
+  7/30/100 > hari selesai > sore ≥17.00 (zona token) tanpa langkah. Paling
+  banyak satu per hari; × menutup sampai besok (localStorage, per perangkat).
+  Gegi di inti orbit memakai mood sapaan; saat Pakai kalimat dicek: berpikir.
 
 ## Tes
 
