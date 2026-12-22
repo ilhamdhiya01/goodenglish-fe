@@ -86,6 +86,15 @@ describe("judgeTyped: the same answer spelled or worded otherwise", () => {
     ).toBe("bad");
   });
 
+  it("accepts a synonym, unless the card asks for one kind", () => {
+    expect(judgeTyped("turn on", "switch on", "menyalakan (lampu/alat)")).toBe(
+      "ok",
+    );
+    expect(judgeTyped("apartment", "flat", "apartemen")).toBe("ok");
+    expect(judgeTyped("holiday", "vacation", "liburan (British)")).toBe("bad");
+    expect(judgeTyped("purchase", "buy", "membeli (formal)")).toBe("bad");
+  });
+
   it("keeps the wording a labelled card asks for", () => {
     expect(judgeTyped("thank you", "thanks", "terima kasih (sopan)")).toBe(
       "bad",
