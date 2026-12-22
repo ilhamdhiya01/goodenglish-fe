@@ -1107,7 +1107,8 @@ export const spyOnSpeech = (page: Page) =>
   });
 
 /** A browser voice that takes 1 s per line, so "Putar semua" can be
- * stopped midway (the real one is off in tests). Returns what it started. */
+ * stopped midway (the real one is off in tests). The third line plays until
+ * it is stopped, so a slow machine can't miss it. Returns what it started. */
 export const slowVoice = async (page: Page) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "webdriver", { get: () => false });
@@ -1129,6 +1130,7 @@ export const slowVoice = async (page: Page) => {
           cur = u;
           w.__said.push(u.text);
           setTimeout(() => u.onstart?.({} as SpeechSynthesisEvent), 10);
+          if (w.__said.length === 3) return;
           timer = setTimeout(() => {
             cur = null;
             u.onend?.({} as SpeechSynthesisEvent);
