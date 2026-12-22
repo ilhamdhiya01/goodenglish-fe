@@ -86,6 +86,20 @@ describe("judgeTyped: the same answer spelled or worded otherwise", () => {
     ).toBe("bad");
   });
 
+  it("accepts the words the other way round only where English does", () => {
+    const card = "Do you have any brothers or sisters?";
+    expect(
+      judgeTyped(
+        card,
+        "do you have any sisters or brothers ?",
+        "Punya saudara?",
+      ),
+    ).toBe("ok");
+    expect(judgeTyped("pros and cons", "cons and pros", "plus-minus")).toBe(
+      "bad",
+    );
+  });
+
   it("accepts a synonym, unless the card asks for one kind", () => {
     expect(judgeTyped("turn on", "switch on", "menyalakan (lampu/alat)")).toBe(
       "ok",
