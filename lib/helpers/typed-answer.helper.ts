@@ -170,6 +170,54 @@ export type TypedResult = "ok" | "near" | "bad";
 // "cafe" for café, "fiance" for fiancé: phone keyboards rarely have accents.
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "");
 
+// British and American spelling of the same word, both read as American.
+// Listed by stem: a general rule would also turn "four" into "for".
+const SPELLINGS: [RegExp, string][] = [
+  [/\b(cand|col|endeav|fav|flav|harb|hum|lab|neighb|rum)our/g, "$1or"],
+  [
+    /\b(apolog|author|character|civil|emphas|general|maxim|mobil|organ|priorit|real|recogn|summar|util)is(?=e|ing|ation)/g,
+    "$1iz",
+  ],
+  [/\b(cent|fib|kilomet|theat)re/g, "$1er"],
+  [/\b(snorkel|travel)l(?=ed|er|ing)/g, "$1"],
+  [/\bcancelled\b/g, "canceled"],
+  [/\boffence/g, "offense"],
+  [/\bpractis/g, "practic"],
+  [/\bprogramme/g, "program"],
+  [/\bmanoeuv(?:re|er)/g, "maneuver"],
+  [/\bsceptic/g, "skeptic"],
+  [/\bjudgement/g, "judgment"],
+  [/\bgrey/g, "gray"],
+  [/\bcosy\b/g, "cozy"],
+  [/\bmum\b/g, "mom"],
+  [/\bmaths\b/g, "math"],
+  [/\bmould/g, "mold"],
+  [/\btyre/g, "tire"],
+  [/\bpyjamas\b/g, "pajamas"],
+  [/\bmoustache/g, "mustache"],
+  [/\baluminium\b/g, "aluminum"],
+  [/\bokay\b/g, "ok"],
+];
+const oneSpelling = (s: string) =>
+  SPELLINGS.reduce((t, [re, to]) => t.replace(re, to), s.toLowerCase());
+
+// The meaning asks for one register ("membeli (formal)"): only that wording.
+const ONE_REGISTER = /formal|sopan|santai|lisan|singkatan/;
+
+/** The same request or thanks, worded as politely: "Could you help me?" for
+ * "Can you help me?" (not "can you hear me", an ability), "Thank you for …"
+ * for "Thanks for …". */
+const oneWording = (s: string) =>
+  oneSpelling(s)
+    .replace(
+      /^((?:excuse me|sorry|next time)[\s,]+|if [^,]*, )?could (?=(?:i|we|you(?! hear| see))\b)/,
+      "$1can ",
+    )
+    .replace(/\b((?:with|to) )?thank you\b/g, (m, before) =>
+      before ? m : "thanks",
+    )
+    .replace(/\bgonna\b/g, "going to");
+
 const judgeOne = (enRaw: string, typedRaw: string): TypedResult => {
   let en = plain(enRaw);
   const typed = plain(typedRaw);
@@ -198,7 +246,9 @@ const judgeOne = (enRaw: string, typedRaw: string): TypedResult => {
  * another word (SPACING_MATTERS: bad). near: a slip, one letter per 12
  * ("leson"), none under 5 letters. bad: anything else. Any form from
  * answerForms counts, and so does an answer in ALTERNATIVES ("mad" for
- * angry); the best result wins. A formal / casual pair ("commence /
+ * angry); the best result wins. British or American spelling is ok; so is
+ * can / could or thanks / thank you when the card's meaning is given and asks
+ * for no register (a mistake card has none: there, could may be the point). A formal / casual pair ("commence /
  * start", meaning "memulai (formal / santai)") is taught for its formal word:
  * the casual one alone is only near.
  */
@@ -208,11 +258,19 @@ export const judgeTyped = (
   meaning = "",
 ): TypedResult => {
   const typed = withoutPlease(en, typedRaw);
+  const reword =
+    meaning && !ONE_REGISTER.test(meaning) ? oneWording : oneSpelling;
+  const best = (forms: string[]) => {
+    const r = bestOf(forms, typed);
+    return r !== "ok" && bestOf(forms.map(reword), reword(typed)) === "ok"
+      ? "ok"
+      : r;
+  };
   const formal = formalWord(en, meaning);
-  if (!formal) return bestOf(anyForm(en, meaning), typed);
-  const r = bestOf([en, ...answerForms(formal)], typed);
+  if (!formal) return best(anyForm(en, meaning));
+  const r = best([en, ...answerForms(formal)]);
   if (r !== "bad") return r;
-  return bestOf(anyForm(en, meaning), typed) === "ok" ? "near" : "bad";
+  return best(anyForm(en, meaning)) === "ok" ? "near" : "bad";
 };
 
 // A polite "please" before or after a request changes nothing ("Could you
@@ -238,10 +296,10 @@ const anyForm = (en: string, meaning: string) => [
   ...alternativesOf(en, meaning).flatMap(answerForms),
 ];
 
-/** Right only through ALTERNATIVES: worth showing the card's own word. */
+/** Right, but not in the card's own words or spelling: worth showing them. */
 export const viaAlternative = (en: string, typed: string, meaning: string) =>
-  bestOf(answerForms(en), typed) !== "ok" &&
-  bestOf(alternativesOf(en, meaning).flatMap(answerForms), typed) === "ok";
+  bestOf(answerForms(en), withoutPlease(en, typed)) !== "ok" &&
+  judgeTyped(en, typed, meaning) === "ok";
 
 /** The formal word of a formal / casual pair ("commence" of "commence /
  * start", meaning "memulai (formal / santai)"), else null. */
