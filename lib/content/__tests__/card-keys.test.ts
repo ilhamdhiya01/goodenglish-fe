@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { TUJUAN } from "@/const/tujuan.constant";
+import { loadGoalPacks } from "@/lib/content";
 import { ALTERNATIVES } from "@/lib/content/alternatives";
 import { flatten, levelData } from "@/lib/helpers/level-data.helper";
 import { itemKey } from "@/lib/helpers/storage.helper";
@@ -21,9 +23,13 @@ describe("card keys", () => {
     },
   );
 
-  it("every answer alternative belongs to a card", () => {
+  it("every answer alternative belongs to a card", async () => {
+    const goals = TUJUAN.map((t) => t.id);
+    await Promise.all(goals.map(loadGoalPacks));
     const cards = ["beginner", "pre", "inter", "upper", "adv"].flatMap((lv) =>
-      flatten(levelData(lv, []).V).map((x) => x.it),
+      goals.flatMap((goal) =>
+        flatten(levelData(lv, [], goal).V).map((x) => x.it),
+      ),
     );
     const lost = Object.keys(ALTERNATIVES).filter((k) => {
       const [en, meaning = ""] = k.split("|");
