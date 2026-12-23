@@ -69,7 +69,15 @@ export interface Bacaan {
 
 export interface SetItp {
   id: string;
+  /** Detik per bagian, hanya untuk set contoh. Set rilis memakai waktu asli. */
+  waktu?: Record<BagianItp, number>;
   listening: Rekaman[];
   structure: (SoalRumpang | SoalSalah)[];
   reading: Bacaan[];
 }
+
+/**
+ * Nama file audio → lamanya dalam detik. Terpisah dari isi soal karena baru
+ * diketahui setelah audionya dibuat.
+ */
+export type LamaAudio = Record<string, number>;

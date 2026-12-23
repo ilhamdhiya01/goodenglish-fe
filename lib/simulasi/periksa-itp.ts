@@ -37,6 +37,8 @@ export const periksaSetItp = (set: SetItp): string[] => {
     if (!benar) masalah.push(pesan);
   };
 
+  cek(!set.waktu, "Waktu: set rilis harus memakai waktu asli");
+
   // Listening: 30 + 2 + 3 rekaman, 50 soal
   const bentuk = set.listening.map((r) => `${r.part}${r.soal.length}`);
   const harus = REKAMAN.map(([part, n]) => `${part}${n}`);
