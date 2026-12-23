@@ -1,4 +1,4 @@
-"""Membuat audio Listening satu set TOEFL ITP dari naskahnya.
+"""Membuat audio Listening satu set TOEFL ITP atau TOEIC dari naskahnya.
 
     python3 docs/simulasi-tes/buat-audio.py itp-1            buat yang berubah
     python3 docs/simulasi-tes/buat-audio.py itp-1 --cek      transkrip ulang dan bandingkan
@@ -23,10 +23,18 @@ from pathlib import Path
 
 TTS, STT = "http://127.0.0.1:8200/speak", "http://127.0.0.1:8100/api/transcribe"
 WADAH = "goodenglish-be-tts-1"
-# Semua Amerika, seperti tes aslinya. Suaranya bergantian antar rekaman; yang
+# ITP semua Amerika, seperti tes aslinya. Suaranya bergantian antar rekaman; yang
 # membacakan pertanyaan selalu suara yang tidak pernah jadi pembicara.
 SUARA = {"Man": ["am_michael", "am_fenrir"], "Woman": ["af_heart", "af_bella"]}
 NARATOR = "am_puck"
+# TOEIC memakai aksen Amerika dan Inggris. Tiap rekaman memakai satu baris:
+# (pria, wanita, pria kedua, wanita kedua).
+SUARA_TOEIC = [
+    ("am_michael", "bf_emma", "bm_george", "af_bella"),
+    ("bm_george", "af_heart", "am_fenrir", "bf_emma"),
+    ("am_fenrir", "af_bella", "bm_george", "af_heart"),
+    ("bm_george", "bf_emma", "am_michael", "af_heart"),
+]
 # Bawaannya 185-235 kata per menit, terlalu cepat untuk tes ini; sasarannya
 # 150-165. Tiap suara: (laju di TTS, atempo di ffmpeg). TTS paling lambat 0.8.
 LAJU = {
@@ -35,11 +43,17 @@ LAJU = {
     "af_heart": (0.8, 0.95),
     "af_bella": (0.8, 0.97),
     "am_puck": (0.8, 0.9),
+    "bf_emma": (0.8, 0.95),
+    "bm_george": (0.8, 1.0),
 }
 JEDA_GILIR, JEDA_KALIMAT = 0.45, 0.3
+JEDA_PILIHAN = 0.9  # sebelum tiap pilihan yang dibacakan (TOEIC Part 1-2)
 VOLUME = -20.0  # dB rata-rata
 
 nama = sys.argv[1]
+if nama.startswith("toeic"):
+    # Dengan laju ITP, Listening-nya melewati 47 menit.
+    LAJU = {k: (tts, round(tempo * 1.06, 3)) for k, (tts, tempo) in LAJU.items()}
 AKAR = Path.cwd()
 KELUAR = AKAR / "public/simulasi" / nama
 SIMPAN = AKAR / "docs/simulasi-tes/cek/suara"
@@ -50,8 +64,7 @@ def jalan(*arg, **kw):
     return subprocess.run(arg, check=True, capture_output=True, text=True, **kw)
 
 
-def naskah():
-    """Nama file -> [(suara, teks)]."""
+def naskah_itp():
     kode = f"""
       const L = Object.values(await import("{AKAR}/lib/simulasi/set/{nama}/listening.ts"))[0];
       const {{ readFileSync }} = await import("node:fs");
@@ -72,6 +85,48 @@ def naskah():
         for q in r["soal"]:
             hasil[q["audio"]] = [(NARATOR, q["tanya"])]
     return hasil
+
+
+def naskah_toeic():
+    kode = f"""
+      const L = {{}};
+      for (const p of [1, 2, 3, 4]) L[p] = (await import("{AKAR}/lib/simulasi/set/{nama}/part" + p + ".ts"))["PART" + p];
+      const {{ readFileSync }} = await import("node:fs");
+      const isi = readFileSync("{AKAR}/lib/simulasi/tampilan-toeic.ts", "utf8");
+      const petunjuk = Object.fromEntries([...isi.matchAll(/^  ([1-4]): "(Part .+)",$/gm)].map((m) => [m[1], m[2]]));
+      console.log(JSON.stringify({{ L, petunjuk }}));"""
+    d = json.loads(
+        jalan("node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", kode).stdout
+    )
+    assert sorted(d["petunjuk"]) == ["1", "2", "3", "4"], "teks petunjuk tidak terbaca"
+    hasil = {f"petunjuk-{p}.mp3": [(NARATOR, t)] for p, t in d["petunjuk"].items()}
+
+    def pilihan(suara, q):
+        return [(suara, f"{h}. {t}", JEDA_PILIHAN) for h, t in zip("ABCD", q["pilihan"])]
+
+    for i, q in enumerate(d["L"]["1"]):
+        suara = SUARA_TOEIC[i // 2 % 4][i % 2]
+        hasil[q["audio"]] = [(NARATOR, f"Number {q['no']}. Look at the photo."), *pilihan(suara, q)]
+    for i, q in enumerate(d["L"]["2"]):
+        # Yang bertanya dan yang menjawab selalu beda suara.
+        dua = SUARA_TOEIC[i // 2 % 4][:2]
+        tanya, jawab = dua if i % 2 else dua[::-1]
+        hasil[q["audio"]] = [(NARATOR, f"Number {q['no']}."), (tanya, q["tanya"]), *pilihan(jawab, q)]
+    for i, r in enumerate(d["L"]["3"] + d["L"]["4"]):
+        siapa = dict(zip(("Man", "Woman", "Man 2", "Woman 2"), SUARA_TOEIC[i % 4]))
+        no = [q["no"] for q in r["soal"]]
+        hasil[r["audio"]] = [
+            (NARATOR, f"Questions {no[0]} through {no[-1]} refer to the following {r['rujukan']}."),
+            *((siapa[b["oleh"]], b["teks"]) for b in r["naskah"]),
+        ]
+        for q in r["soal"]:
+            hasil[q["audio"]] = [(NARATOR, f"Number {q['no']}. {q['tanya']}")]
+    return hasil
+
+
+def naskah():
+    """Nama file -> [(suara, teks, jeda sebelumnya kalau bukan JEDA_GILIR)]."""
+    return naskah_toeic() if nama.startswith("toeic") else naskah_itp()
 
 
 def potong(teks, batas=450):
@@ -100,7 +155,11 @@ def ucap(suara, teks):
 
 def rakit(berkas, baris):
     """Memangkas hening di ujung, menyamakan volume, lalu menyambung."""
-    klip = [(ucap(s, p), j == 0, LAJU[s][1]) for s, t in baris for j, p in enumerate(potong(t))]
+    klip = [
+        (ucap(s, p), (jeda[0] if jeda else True) if j == 0 else False, LAJU[s][1])
+        for s, t, *jeda in baris
+        for j, p in enumerate(potong(t))
+    ]
     tanda = hashlib.sha1(
         json.dumps([[k.name, *sisa] for k, *sisa in klip] + [JEDA_GILIR, JEDA_KALIMAT, VOLUME]).encode()
     ).hexdigest()
@@ -117,7 +176,7 @@ def rakit(berkas, baris):
             "-af", f"{pangkas},volumedetect", "-f", "null", "-",
         ).stderr
         naik = VOLUME - float(re.search(r"mean_volume: (-?[\d.]+)", ukur)[1])
-        jeda = 0 if i == 0 else JEDA_GILIR if gilir else JEDA_KALIMAT
+        jeda = 0 if i == 0 else {True: JEDA_GILIR, False: JEDA_KALIMAT}.get(gilir, gilir)
         masuk += ["-i", f"{KERJA}/{k.name}"]
         saring.append(
             f"[{i}]{pangkas},atempo={tempo},volume={naik:.1f}dB,alimiter=limit=0.89:level=false,adelay={int(jeda * 1000)}[s{i}]"
@@ -163,10 +222,15 @@ def kata(teks):
 
 def cek(berkas, baris):
     # STT menerima paling lama 60 detik; rekaman panjang dicek per potongan.
-    panjang = sum(len(t) for _, t in baris) > 500
-    jalur = [ucap(s, p) for s, t in baris for p in potong(t)] if panjang else [KELUAR / berkas]
-    a, b = kata(" ".join(t for _, t in baris)), kata(" ".join(map(transkrip, jalur)))
+    panjang = sum(len(b[1]) for b in baris) > 500
+    jalur = [ucap(b[0], p) for b in baris for p in potong(b[1])] if panjang else [KELUAR / berkas]
+    a = kata(" ".join(b[1] for b in baris))
+    b = kata(" ".join(map(transkrip, jalur)))
     m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    if m.ratio() < 0.9 and not panjang:
+        # STT kadang berhenti di jeda; ulangi per potongan.
+        b = kata(" ".join(transkrip(ucap(x[0], p)) for x in baris for p in potong(x[1])))
+        m = difflib.SequenceMatcher(None, a, b, autojunk=False)
     beda = [f"{' '.join(a[i:j])!r} -> {' '.join(b[k:l])!r}" for o, i, j, k, l in m.get_opcodes() if o != "equal"]
     return m.ratio(), beda
 
@@ -199,7 +263,7 @@ def main():
     )
     besar = sum((KELUAR / f).stat().st_size for f in semua) / 1e6
     total = sum(detik.values())
-    print(f"{len(semua)} file, {baru} dibuat, {total:.0f} detik, {besar:.1f} MB, jeda {(2100 - total) / 50:.1f} detik")
+    print(f"{len(semua)} file, {baru} dibuat, {total:.0f} detik, {besar:.1f} MB")
 
 
 main()
