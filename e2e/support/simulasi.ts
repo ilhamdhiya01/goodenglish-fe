@@ -36,7 +36,7 @@ export const sisa = async (page: Page) => {
 };
 
 /** Tidak ada yang bisa (atau terpotong karena) digeser menyamping. Daftar
- * nomor di desktop memang digulir, jadi dikecualikan. */
+ * nomor di desktop dan kotak tabel memang digulir, jadi dikecualikan. */
 export const tanpaGeser = async (page: Page, layar: string) => {
   const lebar = await page.evaluate(() => {
     const salah: string[] = [];
@@ -44,7 +44,11 @@ export const tanpaGeser = async (page: Page, layar: string) => {
     if (d.scrollWidth > window.innerWidth)
       salah.push(`halaman ${d.scrollWidth} > ${window.innerWidth}`);
     for (const el of document.querySelectorAll<HTMLElement>("body *")) {
-      if (el.clientWidth <= 1 || el.getAttribute("role") === "toolbar")
+      if (
+        el.clientWidth <= 1 ||
+        el.getAttribute("role") === "toolbar" ||
+        el.querySelector(":scope > table")
+      )
         continue;
       const s = getComputedStyle(el);
       if (s.overflowX === "visible" || s.textOverflow === "ellipsis") continue;

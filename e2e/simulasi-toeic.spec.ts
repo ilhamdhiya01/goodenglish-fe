@@ -627,18 +627,95 @@ test("per bagian Reading: pembahasan Part 5–7 dengan teksnya", async ({
   ]);
 });
 
-test("aplikasi asli: TOEIC tidak tampil selama SET_TOEIC kosong", async ({
-  page,
-}) => {
-  for (const alamat of ["/simulasi", "/simulasi?tes=toeic"]) {
-    await openApp(page, alamat);
-    // Di aplikasi asli ada juga <h1> tersembunyi dengan nama yang sama.
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Simulasi tes" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("group", { name: "TOEFL ITP", exact: true }),
-    ).toBeVisible();
-    await expect(page.getByText(/TOEIC/)).toHaveCount(0);
-  }
-});
+// Set rilis, di menu Simulasi yang asli.
+
+const bukaAsli = async (page: Page, no: number, bagian: string) => {
+  await openApp(page, "/simulasi");
+  await expect(tombol(page, /^TOEFL ITP/)).toBeVisible();
+  await tombol(page, /^TOEIC/).click();
+  await tombol(page, /^Latihan saja/).click();
+  await tombol(page, /^Pakai tujuan ini/).click();
+  await mulaiPerBagian(page, no, bagian);
+};
+
+for (const [no, muat] of [
+  [1, () => import("../lib/simulasi/set/toeic-1")],
+  [2, () => import("../lib/simulasi/set/toeic-2")],
+  [3, () => import("../lib/simulasi/set/toeic-3")],
+] as const) {
+  test(`Set ${no}: semua soal Reading, dan Part 5 yang salah masuk buku sekali`, async ({
+    page,
+    api,
+  }) => {
+    test.setTimeout(240_000);
+    const { set } = await muat();
+    await bukaAsli(page, no, "Reading");
+    const soal = set.part5[0];
+    const salah = soal.pilihan[(soal.kunci + 1) % 4];
+    await pilih(page, 101, salah).click();
+    for (let n = 102; n <= 200; n++) {
+      await next(page);
+      await expect(
+        page
+          .getByText(`Question ${n} of 200`)
+          .or(page.getByText(`${n}`, { exact: true }))
+          .filter({ visible: true })
+          .first(),
+      ).toBeVisible();
+      await tanpaGeser(page, `soal ${n}`);
+    }
+    await next(page);
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Selesaikan" })
+      .click();
+    await expect(judul(page, "5–60")).toBeVisible();
+    // Di aplikasi asli buku ini tersimpan di server.
+    const buku = () =>
+      (
+        (api.lastPut("mistakes") as { items?: Record<string, unknown>[] })
+          ?.items ?? []
+      ).map((m) => [m.refId, m.count, m.source]);
+    const sekali = [[`${set.id}:part5:101`, 1, "Simulasi"]];
+    await expect.poll(buku).toEqual(sekali);
+    await page.reload();
+    await expect(tombol(page, /^TOEIC/)).toBeVisible();
+    expect(buku()).toEqual(sekali);
+  });
+
+  test(`Set ${no}: foto, naskah, dan grafik Listening di pembahasan`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    await rekamAudio(page);
+    await bukaAsli(page, no, "Listening");
+    await mulaiListening(page);
+    const kunci = await page.evaluate(() =>
+      Object.keys(localStorage).find((k) =>
+        k.startsWith("ge-simulasi-ujian-v1:"),
+      )!,
+    );
+    await audioBerjalan(page);
+    await mundurkan(page, 48 * 60_000, kunci);
+    await page.goto("/simulasi");
+    await expect(judul(page, "5–60")).toBeVisible();
+    await tombol(page, "Lihat pembahasan").click();
+    await tombol(page, "Semua, 100").click();
+    for (let n = 1; n <= 100; n++) {
+      await expect(
+        page.getByRole("status").filter({ hasText: `Soal ${n}` }),
+      ).toBeVisible();
+      await tanpaGeser(page, `pembahasan soal ${n}`);
+      if (n <= 6)
+        await expect
+          .poll(() =>
+            page
+              .locator(`img[src*="foto-${n}"]`)
+              .evaluate((i: HTMLImageElement) => i.naturalWidth),
+          )
+          .toBeGreaterThan(0);
+      if (n < 100) await tombol(page, "Berikutnya").click();
+    }
+    await bisaDiputar(page);
+  });
+}
