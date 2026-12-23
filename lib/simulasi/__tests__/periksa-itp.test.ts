@@ -74,6 +74,16 @@ describe("periksaSetItp", () => {
       "Structure 4: jenis/pembahasan kosong",
     ],
     [
+      "a distractor without a reason",
+      (s) => (s.listening[0].soal[0].kenapaSalah[2] = ""),
+      "Listening 1: alasan salah",
+    ],
+    [
+      "a key that has a reason to be wrong",
+      (s) => (s.reading[0].soal[0].kenapaSalah[0] = "Bukan itu."),
+      "Reading 1: alasan salah",
+    ],
+    [
       "a repeated question in one passage",
       (s) => (s.reading[2].soal[1].tanya = "Question 0"),
       "Reading bacaan 3: pertanyaan kembar",

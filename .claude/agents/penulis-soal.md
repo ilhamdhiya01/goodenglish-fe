@@ -30,7 +30,7 @@ Kamu pengajar bahasa Inggris dan penyusun soal tes yang berpengalaman dengan TOE
 - Soal Reading dan Listening tidak boleh bisa dijawab dari pengetahuan umum atau dari bentuk pilihannya.
 - Sebar kunci secara merata dan jangan berpola.
 - Tingkat kesulitan ketiga set setara: Set 1 bukan yang mudah, Set 3 bukan yang sulit.
-- Pembahasan berbahasa Indonesia yang sederhana: kenapa kuncinya benar, dan kenapa pengecoh yang paling menarik salah.
+- Pembahasan berbahasa Indonesia yang sederhana: `bahas` = kenapa kuncinya benar. `kenapaSalah` = satu kalimat pendek untuk tiap pengecoh, urut A–D, dan "" untuk kuncinya. Written Expression tidak memakai `kenapaSalah`.
 
 Saat menulis ulang, perbaiki sesuai alasan editor-soal. Setelah 3 putaran gagal, ganti dengan soal baru bertopik lain.
 

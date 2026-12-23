@@ -5,6 +5,14 @@ import { ID_CONTOH } from "@/lib/simulasi/ujian";
 // asal jadi, dan sengaja tidak lulus periksaSetItp. Soal rilis ada di
 // lib/simulasi/set/.
 
+const alasan = (kunci: number) =>
+  [0, 1, 2, 3].map((k) => (k === kunci ? "" : "Contoh alasan salah.")) as [
+    string,
+    string,
+    string,
+    string,
+  ];
+
 export const SET_CONTOH: SetItp = {
   id: ID_CONTOH,
   waktu: { listening: 65, structure: 30, reading: 45 },
@@ -30,6 +38,7 @@ export const SET_CONTOH: SetItp = {
             "It is ten.",
             "He is late.",
           ],
+          kenapaSalah: alasan(1),
         },
       ],
     },
@@ -54,6 +63,7 @@ export const SET_CONTOH: SetItp = {
             "Buying an umbrella",
             "Waiting outside",
           ],
+          kenapaSalah: alasan(0),
         },
       ],
     },
@@ -73,6 +83,7 @@ export const SET_CONTOH: SetItp = {
           tanya: "What are they talking about?",
           audio: "q3.mp3",
           pilihan: ["A lunch menu", "A class", "The library", "A map"],
+          kenapaSalah: alasan(2),
         },
         {
           no: 4,
@@ -82,6 +93,7 @@ export const SET_CONTOH: SetItp = {
           tanya: "When will the man go?",
           audio: "q4.mp3",
           pilihan: ["Tonight", "Tomorrow", "Before class", "After lunch"],
+          kenapaSalah: alasan(3),
         },
       ],
     },
@@ -103,6 +115,7 @@ export const SET_CONTOH: SetItp = {
           tanya: "What is the talk about?",
           audio: "q5.mp3",
           pilihan: ["Sea ice", "Fishing", "Ships", "Rivers"],
+          kenapaSalah: alasan(0),
         },
         {
           no: 6,
@@ -117,6 +130,7 @@ export const SET_CONTOH: SetItp = {
             "It makes waves",
             "It feeds fish",
           ],
+          kenapaSalah: alasan(1),
         },
       ],
     },
@@ -130,6 +144,7 @@ export const SET_CONTOH: SetItp = {
       bahas: "Contoh pembahasan.",
       kalimat: "The bell ___ every hour.",
       pilihan: ["rings", "ring", "ringing", "to ring"],
+      kenapaSalah: alasan(0),
     },
     {
       no: 2,
@@ -139,6 +154,7 @@ export const SET_CONTOH: SetItp = {
       bahas: "Contoh pembahasan.",
       kalimat: "The road closed ___ the bridge was wet.",
       pilihan: ["despite", "during", "because", "of"],
+      kenapaSalah: alasan(2),
     },
     {
       no: 3,
@@ -173,6 +189,7 @@ export const SET_CONTOH: SetItp = {
           bahas: "Contoh pembahasan.",
           tanya: "What is the passage about?",
           pilihan: ["Wood", "Rocks", "Oil", "Lighthouses"],
+          kenapaSalah: alasan(3),
         },
         {
           no: 2,
@@ -182,6 +199,7 @@ export const SET_CONTOH: SetItp = {
           tanya: 'The word "shore" in line 2 is closest in meaning to',
           tanyaHp: 'The word "shore" in paragraph 1 is closest in meaning to',
           pilihan: ["ship", "coast", "lamp", "rock"],
+          kenapaSalah: alasan(1),
         },
         {
           no: 3,
@@ -190,6 +208,7 @@ export const SET_CONTOH: SetItp = {
           bahas: "Contoh pembahasan.",
           tanya: "What did early lighthouses burn?",
           pilihan: ["Wood", "Oil", "Coal", "Gas"],
+          kenapaSalah: alasan(0),
         },
       ],
     },

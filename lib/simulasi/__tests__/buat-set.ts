@@ -14,6 +14,13 @@ export const buatSet = (id = "x"): SetItp => {
     "three",
     "four",
   ];
+  const kenapaSalah = (n: number) =>
+    [0, 1, 2, 3].map((k) => (k === (n - 1) % 4 ? "" : "Bukan itu.")) as [
+      string,
+      string,
+      string,
+      string,
+    ];
   let no = 0;
   const rekaman = (part: "A" | "B" | "C", jumlah: number) => ({
     part,
@@ -24,6 +31,7 @@ export const buatSet = (id = "x"): SetItp => {
       tanya: "What does the man mean?",
       audio: `soal-${no}.mp3`,
       pilihan: pilihan(),
+      kenapaSalah: kenapaSalah(no),
     })),
   });
   const listening = [
@@ -45,6 +53,7 @@ export const buatSet = (id = "x"): SetItp => {
             tipe: "rumpang" as const,
             kalimat: `Sentence ${id} ${i} ___ here.`,
             pilihan: pilihan(),
+            kenapaSalah: kenapaSalah(i + 1),
           }
         : {
             ...dasar(i + 1),
@@ -61,6 +70,7 @@ export const buatSet = (id = "x"): SetItp => {
         ...dasar(++baca),
         tanya: `Question ${s}?`,
         pilihan: pilihan(),
+        kenapaSalah: kenapaSalah(baca),
       })),
     })),
   };

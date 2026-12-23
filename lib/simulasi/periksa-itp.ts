@@ -146,6 +146,11 @@ export const periksaSetItp = (set: SetItp): string[] => {
           p.length === 4 && p.every(Boolean) && !kembar(p).length,
           `${nama} ${s.no}: harus empat pilihan yang berbeda`,
         );
+        cek(
+          s.kenapaSalah.length === 4 &&
+            s.kenapaSalah.every((x, k) => (k === s.kunci) === !x.trim()),
+          `${nama} ${s.no}: alasan salah harus ada di tiap pengecoh, kosong di kunci`,
+        );
       }
     });
     "ABCD".split("").forEach((huruf, k) => {

@@ -17,17 +17,23 @@ interface Soal {
 
 type EmpatPilihan = [string, string, string, string];
 
+interface Berpilihan extends Soal {
+  pilihan: EmpatPilihan;
+  /** Kenapa tiap pilihan salah, urut A–D; "" untuk kuncinya. Tampil di
+   * pembahasan, di bawah pilihan salah yang dipilih pelajar. */
+  kenapaSalah: EmpatPilihan;
+}
+
 export interface BarisNaskah {
   oleh: string;
   teks: string;
 }
 
 /** Pertanyaannya hanya terdengar saat ujian; teksnya tampil di pembahasan. */
-export interface SoalDengar extends Soal {
+export interface SoalDengar extends Berpilihan {
   tanya: string;
   /** File audio pertanyaannya. */
   audio: string;
-  pilihan: EmpatPilihan;
 }
 
 /** Satu percakapan atau kuliah beserta soalnya. */
@@ -39,10 +45,9 @@ export interface Rekaman {
 }
 
 /** Kalimat rumpang, tempat kosongnya ditulis "___". */
-export interface SoalRumpang extends Soal {
+export interface SoalRumpang extends Berpilihan {
   tipe: "rumpang";
   kalimat: string;
-  pilihan: EmpatPilihan;
 }
 
 /** Empat bagian bergaris bawah ditulis dalam [kurung siku], urut A–D. */
@@ -53,12 +58,11 @@ export interface SoalSalah extends Soal {
   betul: string;
 }
 
-export interface SoalBaca extends Soal {
+export interface SoalBaca extends Berpilihan {
   /** Versi desktop, boleh menyebut nomor baris ("line 10"). */
   tanya: string;
   /** Versi HP kalau `tanya` menyebut baris: di HP barisnya berubah. */
   tanyaHp?: string;
-  pilihan: EmpatPilihan;
 }
 
 export interface Bacaan {
