@@ -33,7 +33,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 - **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
-- **Uji di HP Android dan iPhone asli:** belum dilakukan.
+- **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup.
 - **Dokumen resmi angka LPDP dan KAI,** kalau pemilik punya. Angka yang gagal dicek diganti "isi sendiri".
 
 ## Masalah dan hambatan

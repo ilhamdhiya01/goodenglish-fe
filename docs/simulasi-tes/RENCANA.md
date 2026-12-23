@@ -310,6 +310,7 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 
 **Rincian pelaksanaan**
 
+- Izin push dari pemilik (2026-12-23): setelah BE dan FE selesai semua dan tinggal diuji pemilik, push `feat/simulasi-tes` di kedua repo ke GitHub. Jangan merge ke `main`, dan jangan membuat PR kecuali diminta. Sebelum itu belum boleh push.
 - Buka sesi dari `goodenglish-fe` dengan `goodenglish-be` sebagai folder tambahan (`--add-dir ../goodenglish-be`), karena agent hanya dibaca dari folder tempat sesi dibuka.
 - Batas tiap agent dijaga `.claude/hooks/jaga.mjs`. Penjaga ini mencegah kekeliruan, bukan pengaman mutlak: koordinator tetap memeriksa `git log` dan `git status` di kedua repo setelah tiap agent. Keenam penjaga sudah dicoba sungguhan 2026-12-23 dan bekerja. Kalau sesi terbuka di folder lain, agent bisa dipanggil dari folder FE dengan `claude -p --agent <nama> --add-dir ../goodenglish-be`.
 - Koordinator menjalankan cek struktur, membuat file tanpa kunci, menyimpan laporan agent, dan membuat audio dengan sidecar `tts/`. File kerjanya di `docs/simulasi-tes/cek/` (tidak masuk Git).
