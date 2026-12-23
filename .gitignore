@@ -20,6 +20,7 @@
 /.next/
 /.next-e2e/
 /e2e/__visual__/
+/docs/simulasi-tes/mock/shots/
 /out/
 
 # production
@@ -54,3 +55,4 @@ next-env.d.ts
 !CLAUDE.md
 !CHANGELOG.md
 !STATUS.md
+!docs/simulasi-tes/RENCANA.md

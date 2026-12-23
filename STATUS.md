@@ -20,6 +20,11 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
+- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 134 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Kurang: persetujuan pemilik; **belum ada kode, dan jangan mulai sebelum mock disetujui**. Setelah disetujui, mulai Tahap 1a di branch baru: bentuk data soal dan hitungan skor ITP dengan unit test. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock). Menunggu jawaban pemilik:
+  1. Mock sudah oke atau masih ada yang diubah?
+  2. Sudut kecil (6 px, kartu 10 px) di HP untuk seluruh aplikasi atau hanya Simulasi? Saran: seluruh aplikasi, sebagai tugas terpisah (`app/globals.css` dan sekitar 44 `max-md:rounded-*`).
+  3. Tujuan "visa Australia" dihapus dari TOEFL iBT? Saran: ya. Di mock masih ada.
+  4. Kontak admin untuk meminta set baru. Saran: tombol WhatsApp.
 
 ## Berikutnya
 
