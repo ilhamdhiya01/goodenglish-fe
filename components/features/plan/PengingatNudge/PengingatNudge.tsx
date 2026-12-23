@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { LuBell } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
 import { usePengingat } from "@/lib/hooks/usePengingat";
@@ -8,10 +9,10 @@ import { JAM_BAWAAN, jamLabel, tawarDue } from "@/lib/pengingat/pengingat";
 import { toast } from "@/lib/toast";
 import { usePengingatStore } from "@/stores/usePengingatStore";
 
-import { Balon, Isi } from "../Sapaan";
+import { Balon, Ikon, Isi } from "../Sapaan";
 
-/** Rencana's "Pengingat belajar" offer, for a finished day: while it can be
- * turned on here and isn't. "Nanti saja" puts it off a week. */
+/** Rencana's "Pengingat belajar" offer, from the first visit: while it can
+ * be turned on here and isn't. "Nanti saja" puts it off a week. */
 export const usePengingatNudge = (T: number) => {
   const { status, jam, busy, pilih } = usePengingat();
   const saved = usePengingatStore((s) => s.saved);
@@ -27,8 +28,10 @@ export const usePengingatNudge = (T: number) => {
   return { busy, nanti, ya };
 };
 
-// The offer as Gegi's bubble, in place of the plain "day done" one: the same
-// first line, then the question.
+// The offer as Gegi's bubble, in place of today's greeting: the same first
+// line, then the question. The browser asks for its permission only after
+// "Ingatkan aku": Safari and Firefox ignore a request without a tap, and a
+// refusal there can't be asked again.
 const PengingatNudge = ({
   judul,
   nudge: { busy, nanti, ya },
@@ -41,10 +44,15 @@ const PengingatNudge = ({
     aria-label="Nyalakan pengingat"
     className="flex-col gap-3 pr-4"
   >
-    <Isi
-      judul={judul}
-      teks={`Mau Gegi ingatkan jam ${jamLabel(JAM_BAWAAN)} kalau besok-besok belum sempat belajar?`}
-    />
+    <div className="flex items-start gap-3">
+      <Ikon>
+        <LuBell size={20} />
+      </Ikon>
+      <Isi
+        judul={judul}
+        teks={`Mau Gegi ingatkan jam ${jamLabel(JAM_BAWAAN)} kalau hari itu kamu belum sempat belajar?`}
+      />
+    </div>
     <div className="flex gap-2">
       <Button className="min-h-11 flex-1" disabled={busy} onClick={nanti}>
         Nanti saja

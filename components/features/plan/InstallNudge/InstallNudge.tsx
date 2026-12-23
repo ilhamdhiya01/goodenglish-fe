@@ -14,7 +14,7 @@ import {
   writeNudge,
 } from "@/lib/install/install";
 
-import { Balon } from "../Sapaan";
+import { Balon, Ikon } from "../Sapaan";
 
 /** Rencana's "Pasang GoodEnglish" offer: from the second day this device
  * opens Rencana, while it can still be installed; "Nanti saja" puts it off a
@@ -52,12 +52,9 @@ const InstallNudge = ({
       className="flex-col gap-3 pr-4"
     >
       <div className="flex items-start gap-3">
-        <span
-          aria-hidden
-          className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-accent-tint text-accent-edge"
-        >
+        <Ikon>
           {phone ? <LuSmartphone size={20} /> : <LuMonitorDown size={20} />}
-        </span>
+        </Ikon>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="font-extrabold text-ink">
             {phone

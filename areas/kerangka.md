@@ -175,7 +175,7 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   disimpan di perangkat (`usePengingatStore`) dan dikirim ulang tiap aplikasi dibuka,
   karena sesi login hanya 30 hari. Logout / reset perangkat menghentikannya; sesi yang
   hanya kedaluwarsa tidak. Izin diminta dari ketukan pelajar saja (Pengaturan, atau
-  balon Gegi di Rencana setelah hari selesai). iPhone: hanya setelah dipasang.
+  balon Gegi di Rencana sejak kunjungan pertama). iPhone: hanya setelah dipasang.
 - Tujuan belajar disimpan di `plan.tujuan` (dokumen plan, tanpa migrasi);
   daftar id di `const/tujuan.constant.ts` dan BE `src/common/tujuan.ts`
   harus sama. Diganti lewat Pengaturan › Tujuan belajar dan langsung berlaku.

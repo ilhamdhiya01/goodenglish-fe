@@ -4,8 +4,8 @@ import { clickAccountAction, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { fullSession, lapor } from "./support/mock-api";
 
-// "Pengingat belajar": the choice in Pengaturan, Rencana's offer on a
-// finished day, and the service worker's notification. Headless Chromium has
+// "Pengingat belajar": the choice in Pengaturan, Rencana's offer from
+// the first visit, and the service worker's notification. Headless Chromium has
 // no push service, so a fake subscription stands in for it.
 
 const ENDPOINT = "https://fcm.googleapis.com/fcm/send/e2e";
@@ -121,6 +121,40 @@ test.describe("iPhone, belum dipasang", () => {
     await expect(
       page.getByRole("dialog", { name: "Pasang di iPhone" }),
     ).toBeVisible();
+  });
+});
+
+test.describe("pertama kali masuk", () => {
+  test.use({ mock: { session, progress: {} } });
+
+  test("setelah alur pembuka Gegi langsung menawarkan; satu ketukan menyala", async ({
+    page,
+    api,
+  }) => {
+    await fakePush(page);
+    await openApp(page, "/plan");
+    await page.getByRole("button", { name: "Lewati sisanya" }).click();
+    const offer = page.getByRole("region", { name: "Nyalakan pengingat" });
+    await expect(offer).toContainText("jam 19.00");
+    // Nothing is asked or saved before the tap.
+    expect(await page.evaluate(() => Notification.permission)).toBe("default");
+    expect(api.pengingat).toEqual([]);
+    await offer.getByRole("button", { name: "Ingatkan aku" }).click();
+    await expect(offer).toHaveCount(0);
+    expect(api.pengingat).toEqual([body(19)]);
+  });
+
+  test("izin browser ditolak: tawaran hilang, tidak ada yang disimpan", async ({
+    page,
+    api,
+  }) => {
+    await fakePush(page, "denied");
+    await openApp(page, "/plan");
+    await page.getByRole("button", { name: "Lewati sisanya" }).click();
+    const offer = page.getByRole("region", { name: "Nyalakan pengingat" });
+    await offer.getByRole("button", { name: "Ingatkan aku" }).click();
+    await expect(offer).toHaveCount(0);
+    expect(api.pengingat).toEqual([]);
   });
 });
 
