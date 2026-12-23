@@ -11,6 +11,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 ### Ditambahkan
 
 - Menu **Simulasi tes** dengan TOEFL ITP: soal, urutan, dan waktu seperti tes asli, bisa penuh (115 menit) atau per bagian. Ada perkiraan skor, target menurut tujuan, dan pembahasan tiap soal. Jawaban Structure yang salah masuk Buku kesalahanku. Hasilnya ikut tersinkron dan ikut diekspor (format v10). `[butuh BE]`
+- TOEIC di menu **Simulasi tes**: 3 set berisi 200 soal, 120 menit, dengan foto, grafik, tanda soal, dan halaman Review. Jawaban Part 5 yang salah masuk Buku kesalahanku.
 - Dokumentasi `CHANGELOG.md` dan `STATUS.md`, beserta aturan pembaruannya di `CLAUDE.md`. Keduanya dikecualikan dari aturan `*.md` di `.gitignore`.
 
 ### Diubah

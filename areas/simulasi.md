@@ -1,8 +1,7 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP. Semua layar TOEIC sudah jadi, tetapi belum tampil
-karena soalnya belum didaftarkan di `SET_TOEIC`.
+Yang sudah tampil: TOEFL ITP dan TOEIC.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 

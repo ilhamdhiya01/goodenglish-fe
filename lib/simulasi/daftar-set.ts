@@ -27,8 +27,11 @@ export const SET_ITP: SetTerdaftar[] = [
   { id: "itp-3", muat: () => import("@/lib/simulasi/set/itp-3") },
 ];
 
-/** Selama kosong, TOEIC tidak tampil di aplikasi. Diisi di Tahap 2b. */
-export const SET_TOEIC: SetTerdaftar<SetToeic>[] = [];
+export const SET_TOEIC: SetTerdaftar<SetToeic>[] = [
+  { id: "toeic-1", muat: () => import("@/lib/simulasi/set/toeic-1") },
+  { id: "toeic-2", muat: () => import("@/lib/simulasi/set/toeic-2") },
+  { id: "toeic-3", muat: () => import("@/lib/simulasi/set/toeic-3") },
+];
 
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
 export const SIMULASI_TAMPIL = SET_ITP.length + SET_TOEIC.length > 0;
