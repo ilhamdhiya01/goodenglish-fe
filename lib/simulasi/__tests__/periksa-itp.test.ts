@@ -39,6 +39,11 @@ describe("periksaSetItp", () => {
       "Reading bacaan 1: 2 kata",
     ],
     [
+      "a passage line too long for the desktop column",
+      (s) => (s.reading[1].paragraf[0][1] = "x".repeat(61)),
+      "Reading bacaan 2: baris 2 61 karakter",
+    ],
+    [
       "two equal options",
       (s) => (s.listening[0].soal[0].pilihan[1] = "One "),
       "Listening 1: harus empat pilihan",

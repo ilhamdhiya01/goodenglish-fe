@@ -18,6 +18,8 @@ const JUMLAH_STRUCTURE = 40;
 const JUMLAH_READING = 50;
 /** Tes resmi sekitar 320–390 kata per bacaan. */
 const KATA_BACAAN = [300, 400] as const;
+/** Lebih panjang dari ini barisnya harus digulir di desktop. */
+const KARAKTER_BARIS = 60;
 
 const polos = (s: string) =>
   s
@@ -94,6 +96,14 @@ export const periksaSetItp = (set: SetItp): string[] => {
     kembar(b.soal.map((s) => polos(s.tanya))).forEach((t) =>
       masalah.push(`${nama}: pertanyaan kembar "${t}"`),
     );
+    b.paragraf
+      .flat()
+      .forEach((baris, n) =>
+        cek(
+          baris.length <= KARAKTER_BARIS,
+          `${nama}: baris ${n + 1} ${baris.length} karakter, paling banyak ${KARAKTER_BARIS}`,
+        ),
+      );
     const jumlahBaris = b.paragraf.flat().length;
     b.soal.forEach((s) => {
       cek(!!s.tanya, `Reading ${s.no}: pertanyaan kosong`);
