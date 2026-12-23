@@ -1,7 +1,7 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP dan TOEIC. IELTS Listening dan Reading punya layar
+Yang sudah tampil: TOEFL ITP dan TOEIC. Keempat bagian IELTS punya layar
 saat ujian, tetapi halaman depan, tujuan, hasil, dan pembahasannya belum ada.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
@@ -12,6 +12,8 @@ Rencana dan keputusan lengkapnya di
 - `stores/useSimulasiStore.ts`: ujian yang sedang berjalan
 - `stores/useHasilSimulasiStore.ts`: hasil dan tujuan (progress key `simulasi`);
   bentuk dan penggabungannya di `lib/simulasi/data.ts`
+- `stores/usePenilaianStore.ts` dan `services/simulasi.service.ts`: penilaian
+  AI IELTS Writing dan Speaking
 - `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
@@ -21,7 +23,8 @@ Rencana dan keputusan lengkapnya di
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
   hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
   TOEIC di samping ITP, dari halaman depan sampai pembahasan. `?tes=ielts`
-  (`&versi=umum` untuk General Training) hanya layar ujian IELTS
+  (`&versi=umum` untuk General Training) hanya layar ujian IELTS,
+  penilaian dengan endpoint tiruan, dan contoh tiap jenis grafik
   (`UjianIeltsContoh.tsx`)
 - `public/simulasi/<id set>/`: audio
 
@@ -117,12 +120,40 @@ Rencana dan keputusan lengkapnya di
 - Denah ditulis sebagai data (`Denah`) dengan tiga bentuk: kotak, bulat, dan
   jalan. Digambar `DenahIelts.tsx`.
 - Band dari patokan resmi (`skor-ielts.ts`). Di luar patokan memakai garis lurus
-  ke 1 dan 9, pilihan sendiri. Skor total null sampai Tahap 3b.
-- Tahap 3b: tambahkan `writing` dan `speaking` di `URUTAN` (`ujian.ts`), dan
-  `writing` di `PER_VERSI`.
+  ke 1 dan 9, pilihan sendiri. Skor total null
+  selama band Writing atau Speaking belum ada.
 - Set contoh: `contoh-ielts` (kecil, semua bentuk soal di kedua versi) dan
   `contoh-ielts-2` (40 soal, waktu asli). Audionya tautan ke `contoh-itp`, jadi
   tidak sama dengan naskahnya.
+
+### IELTS Writing dan Speaking
+
+- Tugasnya di set: `writingAcademic`, `writingUmum`, `speaking`
+  (`ielts.types.ts`). Kalimat tetap ("Write at least 150 words.", "You should
+  say:") ada di `soal-writing.ts` dan layarnya, jangan ditulis di set.
+- Grafik Task 1 ditulis sebagai data dan digambar `GrafikIelts.tsx`: garis,
+  batang, lingkaran, tabel. `teksGrafik` mengubahnya jadi teks untuk penilai.
+  Batas jumlah seri dan kategori ada di `MUAT` (`periksa-ielts.ts`).
+- Jawaban Writing: nomor tugas → tulisan. Jawaban Speaking: nomor pertanyaan
+  (1–15) → lama rekaman dalam detik; ada isinya = pertanyaan itu sudah selesai.
+- Speaking tidak punya waktu keseluruhan (`TANPA_BATAS`). Setelah reload mulai
+  lagi dari pertanyaan pertama tanpa jawaban, selalu lewat `CekMikrofon`, karena
+  suara butuh satu ketukan.
+- Rekaman hanya di IndexedDB perangkat (`rekaman.ts`), per token dan id hasil,
+  disimpan sebelum jawabannya dicatat, dan dihapus setelah dinilai. Kalau
+  IndexedDB ditolak, rekaman ada di memori dan layarnya memperingatkan.
+- Durasi rekaman dari jam, bukan dari berkasnya: metadata mp4 Safari tidak bisa
+  diandalkan.
+- Penilaian: `usePenilaian` di layar hasil mengirim tugas yang belum dinilai,
+  satu jatah AI per tugas. Tugas yang berjalan atau sudah dinilai tidak dikirim
+  lagi. Speaking tanpa jawaban atau tanpa rekaman di perangkat ini tidak
+  dikirim.
+- Nilainya di `nilaiAi` (dokumen `simulasi`), per id hasil dan per tugas,
+  terpisah dari `hasil`. Kalau dua perangkat sama-sama menilai, yang lebih dulu
+  dipakai.
+- `BAND_AI_TERUJI` (`skor-ielts.ts`) false: angka band Writing, Speaking, dan
+  total tidak tampil, hanya komentarnya. Layar harus mengambil band lewat
+  `bandAi`, `nilaiJawabanIelts`, atau `skorPenuh`, jangan dari `nilaiAi.band`.
 
 ### Layar ujian IELTS
 
@@ -144,7 +175,12 @@ Rencana dan keputusan lengkapnya di
   `teksPolos`), dan `rentangTeks.ts` mengubah pilihan browser ke rentang itu.
   Tulisan di dalamnya tidak boleh ditambah atau diubah. Di layar sentuh menunya
   di tepi panel, supaya tidak menutupi menu bawaan HP.
+- `BagianWriting`: kedua kotak jawaban selalu ada dan satu disembunyikan, supaya
+  kursor dan urungkan (undo) tidak hilang. Navigasi bawahnya tetap ada saat papan
+  ketik terbuka, sesuai mock.
+- `BagianSpeaking` mengatur alurnya, `LayarSpeaking.tsx` isinya.
 - Warna denah: token `--color-denah-*` di `globals.css`, Gelap punya sendiri.
+  Warna seri grafik: `--color-grafik-*`.
 
 ### Layar ujian TOEIC
 
@@ -220,4 +256,4 @@ Rencana dan keputusan lengkapnya di
 
 ## Tes
 
-- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useSimulasiStoreIelts.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useSimulasiStoreIelts.test.ts stores/__tests__/useHasilSimulasiStore.test.ts stores/__tests__/usePenilaianStore.test.ts lib/hooks/__tests__/useVoiceRecorder.test.ts`

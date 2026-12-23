@@ -1,6 +1,11 @@
 import type { Jadwal, LangkahDengar } from "@/lib/simulasi/jadwal";
 import { type Langkah, WAKTU_ITP } from "@/lib/simulasi/jadwal-itp";
-import type { Bacaan, BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type {
+  Bacaan,
+  BagianItp,
+  BagianTes,
+  SetItp,
+} from "@/lib/simulasi/simulasi.types";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
 import type { Jawaban } from "@/lib/simulasi/ujian";
 
@@ -9,9 +14,10 @@ import type { Jawaban } from "@/lib/simulasi/ujian";
 
 export const HURUF = ["A", "B", "C", "D"] as const;
 
-/** Nama bagian di layar, urut seperti tesnya. */
+/** Nama bagian di layar, urut seperti tesnya. `seksi` kosong di bagian yang
+ * hanya ada di IELTS: tes itu tidak memakai "Section". */
 export const NAMA_BAGIAN: Record<
-  BagianItp,
+  BagianTes,
   { seksi: string; pendek: string; panjang: string }
 > = {
   listening: {
@@ -25,13 +31,19 @@ export const NAMA_BAGIAN: Record<
     panjang: "Structure & Written Expression",
   },
   reading: { seksi: "Section 3", pendek: "Reading", panjang: "Reading" },
+  writing: { seksi: "", pendek: "Writing", panjang: "Writing" },
+  speaking: { seksi: "", pendek: "Speaking", panjang: "Speaking" },
 };
 
 export interface IsiBagian {
   nama: string;
   isi: string;
   soal: number;
+  /** Sebutan `soal` kalau bukan "soal": "tugas" di Writing. */
+  satuan?: string;
   menit: number;
+  /** Kalau lamanya tidak pasti: "11–14 menit". */
+  lama?: string;
 }
 
 /** Isi satu set di halaman depan dan halaman set. Sama di semua set rilis

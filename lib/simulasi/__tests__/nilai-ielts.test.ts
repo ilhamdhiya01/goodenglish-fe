@@ -12,7 +12,12 @@ import {
 } from "../contoh/set-contoh-ielts";
 import { SET_PENUH_IELTS } from "../contoh/set-penuh-ielts";
 import { SET_IELTS } from "../daftar-set";
-import { bacaData, type HasilSimulasi, type Versi } from "../data";
+import {
+  bacaData,
+  type HasilSimulasi,
+  type NilaiAi,
+  type Versi,
+} from "../data";
 import {
   hasilDari,
   hasilTerakhir,
@@ -21,8 +26,14 @@ import {
   ulangan,
 } from "../hasil";
 import type { BagianIelts, KelompokIelts, SetIelts } from "../ielts.types";
-import { nilaiBagianIelts, nilaiJawabanIelts } from "../nilai-ielts";
+import {
+  bandAi,
+  type NilaiAiUjian,
+  nilaiBagianIelts,
+  nilaiJawabanIelts,
+} from "../nilai-ielts";
 import { banyakSalah, barisNilai } from "../saran-itp";
+import { BAND_AI_TERUJI } from "../skor-ielts";
 import {
   daftarPilihan,
   ketukDua,
@@ -206,6 +217,100 @@ describe("nilaiJawabanIelts", () => {
   });
 });
 
+describe("Writing and Speaking bands", () => {
+  const nilai = (band: number): NilaiAi => ({
+    band,
+    kriteria: [{ id: "grammar", band, catatan: "x" }],
+    contoh: null,
+    dinilai: 1,
+  });
+  const lengkap = {
+    "writing-1": nilai(5),
+    "writing-2": nilai(6.5),
+    speaking: nilai(6.25),
+  };
+  const penuh = (ai: NilaiAiUjian, teruji?: boolean) =>
+    nilaiJawabanIelts(
+      SET_PENUH_IELTS,
+      "academic",
+      "penuh",
+      {
+        listening: semua(
+          SET_PENUH_IELTS,
+          "academic",
+          "listening",
+          (n) => n > 29,
+        ),
+        reading: semua(SET_PENUH_IELTS, "academic", "reading", (n) => n > 26),
+      },
+      { target: 6.5, tiapBagian: true },
+      ai,
+      teruji,
+    );
+
+  it("stay hidden until the scorer has passed its test, comments aside", () => {
+    expect(BAND_AI_TERUJI).toBe(false);
+    const n = penuh(lengkap);
+    expect(n.skor).toBeNull();
+    expect(n.ai).toEqual([
+      { bagian: "writing", skor: null, letak: null },
+      { bagian: "speaking", skor: null, letak: null },
+    ]);
+    expect(n.bagian.map((b) => b.skor)).toEqual([
+      [6.5, 7],
+      [6, 6.5],
+    ]);
+  });
+  it("then count Task 2 twice, and join the total", () => {
+    const n = penuh(lengkap, true);
+    // (5 + 2 × 6,5) / 3 = 6 → 5,5–6; 6,25 → 6–6,5
+    expect(n.ai.map((b) => [b.skor, b.letak])).toEqual([
+      [[5.5, 6], "atas"],
+      [[6, 6.5], "dalam"],
+    ]);
+    // 24 / 4 = 6; 26 / 4 = 6,5
+    expect(n.skor).toEqual([6, 6.5]);
+  });
+  it("wait for both tasks, and for every section", () => {
+    const { speaking, ...tulis } = lengkap;
+    expect(bandAi("writing", { "writing-1": nilai(5) }, true)).toBeNull();
+    expect(penuh(tulis, true).skor).toBeNull();
+    expect(penuh({ speaking }, true).skor).toBeNull();
+    expect(bandAi("speaking", { speaking: nilai(0) }, true)).toEqual([0, 0]);
+  });
+  it("are the score of a single-section test", () => {
+    const n = (teruji: boolean) =>
+      nilaiJawabanIelts(
+        SET_PENUH_IELTS,
+        "umum",
+        "speaking",
+        {},
+        { target: 6 },
+        lengkap,
+        teruji,
+      );
+    expect(n(true)).toMatchObject({ bagian: [], skor: [6, 6.5] });
+    expect(n(true).ai[0].letak).toBe("bawah");
+    expect(n(false).skor).toBeNull();
+  });
+  it("give a saved result the same total", () => {
+    const h: HasilSimulasi = {
+      id: "a",
+      tes: "ielts",
+      set: "a",
+      mode: "penuh",
+      versi: "academic",
+      mulai: 1,
+      selesai: 2,
+      jawaban: {},
+      benar: { listening: 29, reading: 26 },
+    };
+    expect(skorPenuh(h, lengkap)).toBeNull();
+    expect(skorPenuh(h, lengkap, true)).toEqual([6, 6.5]);
+    expect(skorPenuh(h, {}, true)).toBeNull();
+  });
+});
+
 describe("results", () => {
   const catatan = (mulai: number, jawaban: Jawaban): CatatanBagian => ({
     mulai,
@@ -220,6 +325,8 @@ describe("results", () => {
     bagian: {
       listening: catatan(T, { 1: "garden", 6: 0 }),
       reading: catatan(T + 5000, { 1: 1, 5: "ticket" }),
+      writing: catatan(T + 7000, { 1: "Dear Sam," }),
+      speaking: { ...catatan(T + 9000, { 1: 12, 2: 30 }), coretan: "old" },
     },
   };
   it("keep the version and both kinds of answers, not the highlights", () => {
@@ -231,10 +338,12 @@ describe("results", () => {
       mode: "penuh",
       versi: "umum",
       mulai: T,
-      selesai: T + 5900,
+      selesai: T + 9900,
       jawaban: {
         listening: { 1: "garden", 6: 0 },
         reading: { 1: 1, 5: "ticket" },
+        writing: { 1: "Dear Sam," },
+        speaking: { 1: 12, 2: 30 },
       },
       benar: { listening: 2, reading: 2 },
     });
@@ -318,5 +427,7 @@ it("isn't in the app while it has no released set", () => {
   expect(INFO_TES.ielts.bagian.map((b) => [b.id, b.soal, b.menit])).toEqual([
     ["listening", 40, 32],
     ["reading", 40, 60],
+    ["writing", 2, 60],
+    ["speaking", 3, 14],
   ]);
 });

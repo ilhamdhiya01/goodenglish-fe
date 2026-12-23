@@ -5,7 +5,7 @@ import {
   type TujuanSimulasi,
 } from "@/const/simulasi-tujuan.constant";
 import type { Tes } from "@/lib/simulasi/data";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import { SKOR_IELTS } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, SKOR_ITP } from "@/lib/simulasi/skor-itp";
 import { SKOR_TOEIC } from "@/lib/simulasi/skor-toeic";
@@ -21,14 +21,14 @@ interface InfoTes {
   nama: string;
   untuk: string;
   /** Urut seperti tesnya. */
-  bagian: (IsiBagian & { id: BagianItp })[];
+  bagian: (IsiBagian & { id: BagianTes })[];
   /** Di halaman set. */
   aturan: string[];
   tujuan: TujuanSimulasi[];
   skor: Record<"total" | "bagian", Rentang>;
 }
 
-const susun = (tes: Tes, isi: Partial<Record<BagianItp, IsiBagian>>) =>
+const susun = (tes: Tes, isi: Partial<Record<BagianTes, IsiBagian>>) =>
   bagianUjian("penuh", tes).map((id) => ({ id, ...isi[id]! }));
 
 export const INFO_TES: Record<Tes, InfoTes> = {
@@ -73,5 +73,5 @@ export const INFO_TES: Record<Tes, InfoTes> = {
 /** Urutan tes di halaman depan. */
 export const SEMUA_TES: Tes[] = ["itp", "toeic", "ielts"];
 
-export const isiBagian = (tes: Tes, bagian: BagianItp): IsiBagian =>
+export const isiBagian = (tes: Tes, bagian: BagianTes): IsiBagian =>
   INFO_TES[tes].bagian.find((b) => b.id === bagian)!;

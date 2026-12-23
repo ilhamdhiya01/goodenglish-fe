@@ -65,7 +65,7 @@ export const nilaiJawaban = (
   jawaban: Partial<Record<BagianItp, Jawaban>>,
   target: number | null,
 ): NilaiItp => {
-  const bagian = bagianUjian(mode, "itp").map((b) =>
+  const bagian = (bagianUjian(mode, "itp") as BagianItp[]).map((b) =>
     nilaiBagian(set, b, jawaban[b] ?? {}),
   );
   const penuh = mode === "penuh";

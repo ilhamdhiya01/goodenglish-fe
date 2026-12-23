@@ -1,4 +1,5 @@
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import { MIN_KATA } from "@/lib/simulasi/soal-writing";
 import { lamaKasar, lamaTepat, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { confirmDialog, type ConfirmOptions } from "@/stores/useConfirmStore";
 
@@ -17,7 +18,7 @@ export const tanya = (opsi: ConfirmOptions) =>
 /** Menutup bagian sebelum waktunya habis. `cta`: warna tombolnya di desktop,
  * terakota di mock ITP dan hitam di mock TOEIC. */
 export const tanyaSelesai = (
-  bagian: BagianItp,
+  bagian: BagianTes,
   kosong: number,
   sisa: number,
   cta = true,
@@ -30,11 +31,34 @@ export const tanyaSelesai = (
     cancelLabel: "Periksa lagi",
   });
 
-/** Keluar saat waktunya berjalan. */
-export const tanyaKeluar = (k: { bagian: BagianItp; sisa: number }) =>
+/** Menutup Writing. `kata` = jumlah kata Part 1 dan Part 2. */
+export const tanyaSelesaiWriting = (kata: number[], sisa: number) =>
+  tanya({
+    cta: false,
+    title: "Selesaikan Writing?",
+    message: `Part 1: ${kata[0]} dari minimal ${MIN_KATA[1]} kata. Part 2: ${kata[1]} dari minimal ${MIN_KATA[2]} kata. Waktumu masih ${lamaKasar(sisa)}. Setelah selesai, bagian ini tidak bisa dibuka lagi.`,
+    confirmLabel: "Selesaikan",
+    cancelLabel: "Periksa lagi",
+  });
+
+/** Menutup Speaking tanpa menjawab sisanya, karena mikrofonnya bermasalah. */
+export const tanyaLewatiSpeaking = (sudah: number) =>
+  tanya({
+    title: "Lewati Speaking?",
+    message: `${sudah ? `Hanya ${sudah} jawaban yang sudah direkam yang dinilai.` : "Speaking tidak akan dinilai."} Bagian ini tidak bisa dibuka lagi.`,
+    confirmLabel: "Lewati Speaking",
+    cancelLabel: "Batal",
+    tone: "danger",
+  });
+
+/** Keluar saat waktunya berjalan. Speaking tidak punya waktu keseluruhan. */
+export const tanyaKeluar = (k: { bagian: BagianTes; sisa: number }) =>
   tanya({
     title: "Keluar dari simulasi?",
-    message: `Waktu tetap berjalan seperti di tes asli. Jawabanmu tersimpan. ${NAMA_BAGIAN[k.bagian].pendek} masih bisa dilanjutkan dalam ${lamaTepat(k.sisa)}.`,
+    message:
+      k.bagian === "speaking"
+        ? "Jawaban yang sudah direkam tersimpan. Pertanyaan yang sedang dikerjakan diulang saat Speaking dilanjutkan."
+        : `Waktu tetap berjalan seperti di tes asli. Jawabanmu tersimpan. ${NAMA_BAGIAN[k.bagian].pendek} masih bisa dilanjutkan dalam ${lamaTepat(k.sisa)}.`,
     confirmLabel: "Keluar",
     cancelLabel: "Lanjut mengerjakan",
     tone: "danger",

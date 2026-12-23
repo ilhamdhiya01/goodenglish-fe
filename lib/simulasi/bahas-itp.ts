@@ -61,7 +61,7 @@ const semuaSoal = (set: SetItp, bagian: BagianItp): SoalBahas[] => {
 
 /** Semua soal satu hasil beserta jawabannya, urut seperti saat ujian. */
 export const soalBahas = (set: SetItp, hasil: HasilSimulasi): SoalBahas[] =>
-  bagianUjian(hasil.mode, "itp").flatMap((b) =>
+  (bagianUjian(hasil.mode, "itp") as BagianItp[]).flatMap((b) =>
     semuaSoal(set, b).map((s) => ({
       ...s,
       jawab: hasil.jawaban[b]?.[s.soal.no] as Pilihan | undefined,

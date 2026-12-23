@@ -9,6 +9,7 @@ import { buatJadwalToeic, periksaAudioToeic } from "../jadwal-toeic";
 import { periksaSetIelts, soalKembarIelts } from "../periksa-ielts";
 import { periksaSetItp, soalKembarItp } from "../periksa-itp";
 import { periksaSetToeic, soalKembarToeic } from "../periksa-toeic";
+import { soalSpeaking } from "../soal-speaking";
 import { alamatAudio } from "../unduh-audio";
 
 // Set yang tampil di aplikasi (RENCANA.md bagian 6 nomor 1).
@@ -53,9 +54,10 @@ describe.each(SET_IELTS.map((s) => [s.id, s] as const))("%s", (id, s) => {
     expect(set.id).toBe(id);
     expect(periksaSetIelts(set)).toEqual([]);
     expect(periksaAudioIelts(set, lama)).toEqual([]);
-    const audio = buatJadwalIelts(set, lama).langkah.flatMap(
-      (l) => l.audio ?? [],
-    );
+    const audio = [
+      ...buatJadwalIelts(set, lama).langkah.flatMap((l) => l.audio ?? []),
+      ...soalSpeaking(set).map((s) => s.audio),
+    ];
     expect(Object.keys(lama).sort()).toEqual([...audio].sort());
     expect(readdirSync(`public/simulasi/${id}`).sort()).toEqual(
       [...audio].sort(),

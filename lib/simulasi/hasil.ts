@@ -8,14 +8,20 @@ import type {
   TujuanTersimpan,
   Versi,
 } from "@/lib/simulasi/data";
-import { nilaiIelts } from "@/lib/simulasi/nilai-ielts";
+import {
+  bandAi,
+  type NilaiAiUjian,
+  nilaiIelts,
+} from "@/lib/simulasi/nilai-ielts";
 import { nilaiItp } from "@/lib/simulasi/nilai-itp";
 import { nilaiToeic } from "@/lib/simulasi/nilai-toeic";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import { bandBagian, skorTotalIelts } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, skorTotalItp } from "@/lib/simulasi/skor-itp";
 import { skorTotalToeic } from "@/lib/simulasi/skor-toeic";
 import {
   bagianUjian,
+  idHasil,
   jawabanUjian,
   type Mode,
   type Ujian,
@@ -42,7 +48,7 @@ export const hasilDari = (
   const urutan = bagianUjian(ujian.mode, tes);
   const { mulai } = ujian.bagian[urutan[0]]!;
   return {
-    id: `${ujian.set}:${ujian.mode}:${mulai}`,
+    id: idHasil(ujian)!,
     tes,
     set: ujian.set,
     mode: ujian.mode,
@@ -71,7 +77,7 @@ export const hasilTerakhir = (
     .at(-1);
 
 /** Bagian IELTS yang soalnya berbeda di tiap versi. */
-const PER_VERSI: BagianItp[] = ["reading"];
+const PER_VERSI: BagianTes[] = ["reading", "writing"];
 
 /** Sebagian soalnya sudah pernah dikerjakan sebelum ujian ini. */
 export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
@@ -87,10 +93,25 @@ export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
       ),
   );
 
-/** Perkiraan skor total sebuah ujian penuh; null di IELTS sampai Writing dan
- * Speaking ada (Tahap 3b). */
-export const skorPenuh = (h: HasilSimulasi): Rentang | null => {
-  if (h.tes === "ielts") return null;
+/** Perkiraan skor total sebuah ujian penuh; null di IELTS selama band Writing
+ * atau Speaking belum ada (bandAi). `nilaiAi` = nilai AI hasil ini. */
+export const skorPenuh = (
+  h: HasilSimulasi,
+  nilaiAi: NilaiAiUjian = {},
+  teruji?: boolean,
+): Rentang | null => {
+  if (h.tes === "ielts") {
+    const writing = bandAi("writing", nilaiAi, teruji);
+    const speaking = bandAi("speaking", nilaiAi, teruji);
+    return writing && speaking
+      ? skorTotalIelts([
+          bandBagian("listening", h.versi!, h.benar.listening ?? 0),
+          bandBagian("reading", h.versi!, h.benar.reading ?? 0),
+          writing,
+          speaking,
+        ])
+      : null;
+  }
   return h.tes === "toeic"
     ? skorTotalToeic({ listening: 0, reading: 0, ...h.benar })
     : skorTotalItp({ listening: 0, structure: 0, reading: 0, ...h.benar });

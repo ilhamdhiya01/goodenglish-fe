@@ -72,6 +72,16 @@ export const ACCESS_ERRORS: Record<string, string> = {
   lookup_bad_word: "Kata ini tidak bisa dicari.",
   level_not_allowed: "Level ini tidak dibuka untuk token ini.",
   review_not_allowed: "Token ini belum bisa membuka Ulang. Hubungi admin.",
+  simulasi_not_allowed:
+    "Token ini belum bisa membuka Simulasi tes. Hubungi admin.",
+  simulasi_length_required: "Rekamannya gagal terkirim. Coba lagi.",
+  simulasi_audio_too_large: "Rekamannya terlalu besar untuk dinilai.",
+  simulasi_audio_too_long: "Ada rekaman yang melewati batas waktunya.",
+  simulasi_bad_audio: "Ada rekaman yang tidak bisa dibaca.",
+  simulasi_audio_unknown_question:
+    "Rekamannya tidak cocok dengan pertanyaannya.",
+  simulasi_too_many_questions:
+    "Jumlah pertanyaannya tidak cocok dengan server.",
   stt_no_speech: "Suaramu tidak terdengar, coba lagi ya.",
   stt_not_english:
     "Kedengarannya bukan bahasa Inggris. Ucapkan ungkapannya dalam bahasa Inggris, ya.",

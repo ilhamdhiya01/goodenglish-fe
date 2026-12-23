@@ -106,6 +106,8 @@ export const buatPemutar = (
       muat(alamat(berkas), null);
       putar();
     },
+    /** Lanjut setelah dihentikan sistem, misalnya karena telepon masuk. */
+    lanjut: putar,
     tutup: () => {
       el.pause();
       audio = null;

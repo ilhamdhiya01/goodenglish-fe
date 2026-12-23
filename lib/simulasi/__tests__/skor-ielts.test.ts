@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import type { Versi } from "../data";
 import type { BagianIelts } from "../ielts.types";
-import { bandBagian } from "../skor-ielts";
+import {
+  bandBagian,
+  bandWriting,
+  rentangBand,
+  skorTotalIelts,
+} from "../skor-ielts";
 import { teksBand } from "../tampilan-ielts";
 
 describe("bandBagian", () => {
@@ -50,5 +55,42 @@ describe("bandBagian", () => {
       bandBagian("listening", "academic", 26),
     );
     expect(bandBagian("reading", "umum", 26)).toEqual([5, 5.5]);
+  });
+});
+
+describe("AI bands", () => {
+  it.each<[number, [number, number]]>([
+    [0, [0, 0]],
+    [0.4, [1, 1]],
+    [6, [5.5, 6]],
+    [6.01, [6, 6.5]],
+    [6.25, [6, 6.5]],
+    [6.5, [6, 6.5]],
+    [9, [8.5, 9]],
+  ])("show %f as the half band that holds it", (band, rentang) => {
+    expect(rentangBand(band)).toEqual(rentang);
+  });
+  it("weigh Task 2 twice", () => {
+    expect(bandWriting(6, 7.5)).toBe(7);
+  });
+  it("round .25 and .75 up, each end on its own", () => {
+    // 6,25 → 6,5 dan 6,75 → 7
+    expect(
+      skorTotalIelts([
+        [6, 6.5],
+        [6, 6.5],
+        [6, 7],
+        [7, 7],
+      ]),
+    ).toEqual([6.5, 7]);
+    // 6,125 → 6 dan 6,375 → 6,5
+    expect(
+      skorTotalIelts([
+        [6, 6],
+        [6, 6.5],
+        [6, 6.5],
+        [6.5, 6.5],
+      ]),
+    ).toEqual([6, 6.5]);
   });
 });

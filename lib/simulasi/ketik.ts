@@ -1,7 +1,7 @@
 import type { BatasKata, SoalKetik } from "@/lib/simulasi/ielts.types";
 
 // Jawaban ketik IELTS: apa yang boleh disimpan, menghitung kata, dan
-// menilainya. Kalau ragu, jawabannya salah: yang diterima hanya daftar di
+// menilainya (selain Writing, yang dinilai AI). Kalau ragu, jawabannya salah: yang diterima hanya daftar di
 // soalnya, setelah huruf besar, spasi, tanda baca di ujung, dan koma ribuan
 // disamakan.
 
@@ -20,6 +20,23 @@ export const bersihkanKetikan = (teks: string): string => {
     .replace(/\p{C}/gu, "");
   return s.trim() ? s : "";
 };
+
+/** Batas satu jawaban Writing di server, sekitar 1.700 kata. */
+export const PANJANG_TULISAN = 10_000;
+
+/** Yang sama untuk Writing: barisnya dipertahankan. */
+export const bersihkanTulisan = (teks: string): string => {
+  const s = teks
+    .replace(/\r\n?/g, "\n")
+    .slice(0, PANJANG_TULISAN)
+    .replace(/(?!\n)\p{C}/gu, (c) => (c === "\t" ? " " : ""));
+  return s.trim() ? s : "";
+};
+
+/** Jumlah kata seperti dihitung server: potongan antar spasi yang berisi huruf
+ * atau angka. */
+export const hitungKata = (teks: string): number =>
+  teks.split(/\s+/).filter((k) => /[\p{L}\d]/u.test(k)).length;
 
 /** Bentuk yang dibandingkan. */
 const samakan = (teks: string): string =>

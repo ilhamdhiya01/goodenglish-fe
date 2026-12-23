@@ -1,12 +1,22 @@
-import type { Versi } from "@/lib/simulasi/data";
-import type { BagianIelts, SetIelts } from "@/lib/simulasi/ielts.types";
+import type { NilaiAi, TugasAi, Versi } from "@/lib/simulasi/data";
+import type {
+  BagianAi,
+  BagianIelts,
+  SetIelts,
+} from "@/lib/simulasi/ielts.types";
 import {
   type Hitungan,
   hitungBenar,
   type Letak,
   letakPatokan,
 } from "@/lib/simulasi/nilai";
-import { bandBagian } from "@/lib/simulasi/skor-ielts";
+import {
+  BAND_AI_TERUJI,
+  bandBagian,
+  bandWriting,
+  rentangBand,
+  skorTotalIelts,
+} from "@/lib/simulasi/skor-ielts";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
 import { soalDinilai } from "@/lib/simulasi/soal-ielts";
 import {
@@ -26,12 +36,39 @@ export interface NilaiBagianIelts extends Hitungan {
   letak: Letak | null;
 }
 
+/** Nilai AI satu ujian; tugas yang belum dinilai tidak ada. */
+export type NilaiAiUjian = Partial<Record<TugasAi, NilaiAi>>;
+
+export interface NilaiBagianAi {
+  bagian: BagianAi;
+  /** Null selama belum dinilai lengkap, atau penilainya belum teruji. */
+  skor: Rentang | null;
+  letak: Letak | null;
+}
+
 export interface NilaiIelts {
+  /** Listening dan Reading. */
   bagian: NilaiBagianIelts[];
-  /** Mode per bagian: band bagian itu. Ujian penuh: null sampai Writing dan
-   * Speaking ada (Tahap 3b). */
+  /** Writing dan Speaking. */
+  ai: NilaiBagianAi[];
+  /** Mode per bagian: band bagian itu. Ujian penuh: rata-rata keempatnya, null
+   * selama band Writing atau Speaking belum ada. */
   skor: Rentang | null;
 }
+
+/** Rentang band Writing atau Speaking dari penilai AI. Hanya di sini angkanya
+ * dikeluarkan, supaya BAND_AI_TERUJI berlaku di semua layar. */
+export const bandAi = (
+  bagian: BagianAi,
+  nilai: NilaiAiUjian,
+  teruji = BAND_AI_TERUJI,
+): Rentang | null => {
+  if (!teruji) return null;
+  if (bagian === "speaking")
+    return nilai.speaking ? rentangBand(nilai.speaking.band) : null;
+  const [satu, dua] = [nilai["writing-1"], nilai["writing-2"]];
+  return satu && dua ? rentangBand(bandWriting(satu.band, dua.band)) : null;
+};
 
 export const nilaiBagianIelts = (
   set: SetIelts,
@@ -63,14 +100,40 @@ export const nilaiJawabanIelts = (
   mode: Mode,
   jawaban: Partial<Record<BagianIelts, Jawaban>>,
   tujuan: { target: number | null; tiapBagian?: boolean },
+  nilaiAi: NilaiAiUjian = {},
+  teruji = BAND_AI_TERUJI,
 ): NilaiIelts => {
   const penuh = mode === "penuh";
   // Di mode per bagian patokannya target itu sendiri (RENCANA bagian 4).
   const target = !penuh || tujuan.tiapBagian ? tujuan.target : null;
-  const bagian = (bagianUjian(mode, "ielts") as BagianIelts[]).map((b) =>
-    nilaiBagianIelts(set, versi, b, jawaban[b] ?? {}, target),
+  const urutan = bagianUjian(mode, "ielts") as (BagianIelts | BagianAi)[];
+  const bagian = urutan.flatMap((b) =>
+    b === "writing" || b === "speaking"
+      ? []
+      : [nilaiBagianIelts(set, versi, b, jawaban[b] ?? {}, target)],
   );
-  return { bagian, skor: penuh ? null : bagian[0].skor };
+  const ai = urutan.flatMap((b): NilaiBagianAi[] => {
+    if (b !== "writing" && b !== "speaking") return [];
+    const skor = bandAi(b, nilaiAi, teruji);
+    return [
+      {
+        bagian: b,
+        skor,
+        letak: target === null || !skor ? null : letakPatokan(target, skor),
+      },
+    ];
+  });
+  const skor = [...bagian, ...ai].flatMap((n) => (n.skor ? [n.skor] : []));
+  return {
+    bagian,
+    ai,
+    skor:
+      skor.length < urutan.length
+        ? null
+        : penuh
+          ? skorTotalIelts(skor)
+          : skor[0],
+  };
 };
 
 /** Nilai ujian yang semua bagiannya sudah ditutup; selain itu null. */

@@ -1,7 +1,7 @@
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import type { Jawaban, Mode } from "@/lib/simulasi/ujian";
 
-// Bentuk dokumen progres `simulasi` (hasil dan tujuan), cara membacanya, dan
+// Bentuk dokumen progres `simulasi` (hasil, nilai AI, dan tujuan), cara membacanya, dan
 // cara menggabungkannya dari dua perangkat. Dimuat di semua halaman lewat
 // sinkron progres, jadi jangan mengimpor tabel skor atau soal di sini.
 
@@ -24,11 +24,56 @@ export interface HasilSimulasi {
   /** Kapan bagian pertama dimulai dan bagian terakhir ditutup (milidetik). */
   mulai: number;
   selesai: number;
-  /** Per bagian yang dikerjakan, untuk membuka pembahasannya lagi. */
-  jawaban: Partial<Record<BagianItp, Jawaban>>;
+  /** Per bagian yang dikerjakan, untuk membuka pembahasannya lagi. Writing:
+   * nomor tugas → tulisannya. Speaking: nomor pertanyaan → lama jawabannya
+   * dalam detik; rekamannya tidak pernah ada di sini. */
+  jawaban: Partial<Record<BagianTes, Jawaban>>;
   /** Jumlah benar, supaya skornya bisa tampil tanpa memuat soalnya. */
-  benar: Partial<Record<BagianItp, number>>;
+  benar: Partial<Record<BagianTes, number>>;
 }
+
+/** Satu panggilan ke penilai AI. */
+export type TugasAi = "writing-1" | "writing-2" | "speaking";
+export const SEMUA_TUGAS_AI: TugasAi[] = ["writing-1", "writing-2", "speaking"];
+
+export interface NilaiKriteria {
+  /** "task-achievement", "task-response", "coherence", "lexical", "grammar",
+   * "fluency", atau "pronunciation". */
+  id: string;
+  band: number;
+  catatan: string;
+}
+
+/** Jawaban endpoint penilaian. */
+export interface HasilPenilai {
+  /** Rata-rata kriterianya, tidak dibulatkan. */
+  band: number;
+  kriteria: NilaiKriteria[];
+  contoh: {
+    kutipan: string;
+    perbaikan: string;
+    potongan: { teks: string; berubah: boolean }[];
+    /** Speaking: nomor pertanyaannya. */
+    nomor?: number;
+  } | null;
+  /** Hanya Writing. */
+  jumlahKata?: number;
+}
+
+export interface NilaiAi extends HasilPenilai {
+  dinilai: number;
+  /** Speaking: pertanyaan yang dijawab tetapi rekamannya sudah tidak ada saat
+   * dinilai, jadi dinilai seperti tidak dijawab. */
+  hilang?: number[];
+}
+
+/**
+ * Id hasil → tugas → nilainya. Terpisah dari `hasil`, karena datang belakangan
+ * sedangkan isi hasil tidak boleh berubah.
+ */
+export type SemuaNilaiAi = Partial<
+  Record<string, Partial<Record<TugasAi, NilaiAi>>>
+>;
 
 export interface TujuanTersimpan {
   /** Id di daftar tujuan tesnya (simulasi-tujuan.constant.ts). */
@@ -43,6 +88,7 @@ export interface TujuanTersimpan {
 export interface DataSimulasi {
   hasil: HasilSimulasi[];
   tujuan: Partial<Record<Tes, TujuanTersimpan>>;
+  nilaiAi: SemuaNilaiAi;
 }
 
 type Objek = Record<string, unknown>;
@@ -51,6 +97,8 @@ type Objek = Record<string, unknown>;
 export type DokumenSimulasi = Objek & {
   hasil: (Objek & { id: string })[];
   tujuan: Objek;
+  /** Belum ada di dokumen lama. */
+  nilaiAi?: Record<string, Objek>;
 };
 
 const objek = (x: unknown): x is Objek =>
@@ -73,6 +121,32 @@ const tujuanUtuh = (x: unknown): x is TujuanTersimpan =>
   (x.isi === null || angka(x.isi)) &&
   angka(x.diubah);
 
+const kriteriaUtuh = (x: unknown): x is NilaiKriteria =>
+  objek(x) &&
+  typeof x.id === "string" &&
+  angka(x.band) &&
+  typeof x.catatan === "string";
+
+const contohUtuh = (x: unknown): boolean =>
+  x === null ||
+  (objek(x) &&
+    typeof x.kutipan === "string" &&
+    typeof x.perbaikan === "string" &&
+    Array.isArray(x.potongan) &&
+    x.potongan.every((p) => objek(p) && typeof p.teks === "string"));
+
+/** Bentuk jawaban penilai yang bisa dipakai. */
+export const penilaiUtuh = (x: unknown): x is HasilPenilai =>
+  objek(x) &&
+  angka(x.band) &&
+  Array.isArray(x.kriteria) &&
+  x.kriteria.length > 0 &&
+  x.kriteria.every(kriteriaUtuh) &&
+  contohUtuh(x.contoh);
+
+const nilaiUtuh = (x: unknown): x is NilaiAi =>
+  penilaiUtuh(x) && angka((x as unknown as Objek).dinilai);
+
 /** Yang bisa ditampilkan versi ini. Hanya untuk dibaca: yang disimpan lagi
  * harus dokumennya (bacaDokumen), supaya isi yang tidak dikenal tetap ada. */
 export const bacaData = (x: unknown): DataSimulasi => {
@@ -82,13 +156,26 @@ export const bacaData = (x: unknown): DataSimulasi => {
     tujuan: Object.fromEntries(
       Object.entries(d.tujuan).filter(([, t]) => tujuanUtuh(t)),
     ),
+    nilaiAi: Object.fromEntries(
+      Object.entries(d.nilaiAi ?? {}).map(([id, x]) => [
+        id,
+        Object.fromEntries(Object.entries(x).filter(([, n]) => nilaiUtuh(n))),
+      ]),
+    ),
   };
 };
 
 export const bacaDokumen = (x: unknown): DokumenSimulasi => {
-  const d = objek(x) ? x : {};
+  const { nilaiAi, ...d } = objek(x) ? x : {};
   return {
     ...d,
+    ...(objek(nilaiAi) && {
+      nilaiAi: Object.fromEntries(
+        Object.entries(nilaiAi).filter((e): e is [string, Objek] =>
+          objek(e[1]),
+        ),
+      ),
+    }),
     hasil: Array.isArray(d.hasil)
       ? d.hasil.filter((h) => objek(h) && typeof h.id === "string")
       : [],
@@ -98,11 +185,31 @@ export const bacaDokumen = (x: unknown): DokumenSimulasi => {
 
 const diubah = (t: unknown) => (objek(t) && angka(t.diubah) ? t.diubah : 0);
 
+const dinilai = (n: unknown) =>
+  objek(n) && angka(n.dinilai) ? n.dinilai : Infinity;
+
+/** Per hasil dan per tugas. Kalau dua perangkat sama-sama menilai, yang lebih
+ * dulu dipakai, jadi hasilnya sama dari arah mana pun digabung. */
+const gabungNilai = (
+  sini: Record<string, Objek>,
+  server: Record<string, Objek>,
+): Record<string, Objek> => {
+  const semua = { ...sini, ...server };
+  for (const [id, m] of Object.entries(sini)) {
+    const t = server[id];
+    if (!t) continue;
+    semua[id] = { ...m, ...t };
+    for (const [tugas, n] of Object.entries(m))
+      if (dinilai(n) < dinilai(t[tugas])) semua[id][tugas] = n;
+  }
+  return semua;
+};
+
 /**
  * Gabungan dua perangkat: semua hasil dari kedua sisi menurut id (isinya tidak
- * pernah berubah), dan per tes tujuan yang terakhir diubah. Isi lain yang
- * tidak dikenal versi ini diambil dari server: perangkat ini tidak mungkin
- * mengubahnya.
+ * pernah berubah), nilai AI per hasil dan per tugas, dan per tes tujuan yang
+ * terakhir diubah. Isi lain yang tidak dikenal versi ini diambil dari server:
+ * perangkat ini tidak mungkin mengubahnya.
  */
 export const gabungSimulasi = (
   sini: unknown,
@@ -114,10 +221,12 @@ export const gabungSimulasi = (
   const tujuan = { ...m.tujuan, ...t.tujuan };
   for (const [tes, x] of Object.entries(m.tujuan))
     if (diubah(x) > diubah(t.tujuan[tes])) tujuan[tes] = x;
+  const adaNilai = m.nilaiAi || t.nilaiAi;
   return {
     ...m,
     ...t,
     hasil: [...t.hasil, ...m.hasil.filter((h) => !ada.has(h.id))],
     tujuan,
+    ...(adaNilai && { nilaiAi: gabungNilai(m.nilaiAi ?? {}, t.nilaiAi ?? {}) }),
   };
 };

@@ -1,12 +1,12 @@
 import { type SemuaSet, tesSet } from "@/lib/simulasi/daftar-set";
 import { adalahVersi, type Tes, type Versi } from "@/lib/simulasi/data";
-import type { BagianIelts } from "@/lib/simulasi/ielts.types";
+import type { BagianAi, BagianIelts } from "@/lib/simulasi/ielts.types";
 import { bolehJawab, type Jadwal } from "@/lib/simulasi/jadwal";
 import { waktuBagianIelts } from "@/lib/simulasi/jadwal-ielts";
 import { waktuBagian } from "@/lib/simulasi/jadwal-itp";
 import { waktuBagianToeic } from "@/lib/simulasi/jadwal-toeic";
-import { bersihkanKetikan } from "@/lib/simulasi/ketik";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import { bersihkanKetikan, bersihkanTulisan } from "@/lib/simulasi/ketik";
+import type { BagianItp, BagianTes } from "@/lib/simulasi/simulasi.types";
 import {
   bacaSorotan,
   type KunciTeks,
@@ -21,10 +21,11 @@ import type { BagianToeic } from "@/lib/simulasi/toeic.types";
 /** Set contoh pertama untuk tes, bukan soal rilis. */
 export const ID_CONTOH = "contoh-itp";
 
-/** Nama bagian TOEIC dan IELTS sudah termasuk di nama bagian ITP. */
-export type Mode = "penuh" | BagianItp;
+export type Mode = "penuh" | BagianTes;
 export type Pilihan = 0 | 1 | 2 | 3;
-/** IELTS: indeks pilihan di daftar yang bisa lebih dari empat, atau ketikan. */
+/** IELTS: indeks pilihan di daftar yang bisa lebih dari empat, atau ketikan.
+ * Writing: nomor tugas → tulisannya. Speaking: nomor pertanyaan yang sudah
+ * selesai → lama rekamannya dalam detik. */
 export type IsiJawaban = number | string;
 export type Jawaban = Partial<Record<number, IsiJawaban>>;
 /** Jawaban ITP dan TOEIC. */
@@ -32,7 +33,7 @@ export type JawabanPilihan = Partial<Record<number, Pilihan>>;
 
 export interface CatatanBagian {
   mulai: number;
-  /** Waktu habisnya, bukan sisa detik. */
+  /** Waktu habisnya, bukan sisa detik. TANPA_BATAS di Speaking. */
   selesai: number;
   /** Kapan ditutup; sama dengan `selesai` kalau waktunya habis. */
   ditutup: number | null;
@@ -44,30 +45,35 @@ export interface CatatanBagian {
   ditandai?: number[];
   /** Sorotan dan catatan per teks (IELTS Reading). Tidak ikut ke hasil. */
   sorotan?: Partial<Record<KunciTeks, Sorotan[]>>;
+  /** Catatan persiapan Speaking Part 2. Tidak ikut ke hasil. */
+  coretan?: string;
 }
+
+/** Speaking tidak punya waktu keseluruhan: waktunya per pertanyaan. Angka,
+ * bukan Infinity, supaya bisa disimpan. */
+export const TANPA_BATAS = 8.64e15;
 
 export interface Ujian {
   set: string;
   mode: Mode;
   /** Selalu ada di IELTS. */
   versi?: Versi;
-  bagian: Partial<Record<BagianItp, CatatanBagian>>;
+  bagian: Partial<Record<BagianTes, CatatanBagian>>;
 }
 
 export type Keadaan =
   /** Belum mulai atau sedang istirahat; `bagian` = yang berikutnya. */
-  | { status: "siap"; bagian: BagianItp }
-  | { status: "berjalan"; bagian: BagianItp; sisa: number }
+  | { status: "siap"; bagian: BagianTes }
+  | { status: "berjalan"; bagian: BagianTes; sisa: number }
   | { status: "selesai" };
 
-const URUTAN: Record<Tes, BagianItp[]> = {
+const URUTAN: Record<Tes, BagianTes[]> = {
   itp: ["listening", "structure", "reading"],
   toeic: ["listening", "reading"],
-  // Writing dan Speaking menyusul di Tahap 3b.
-  ielts: ["listening", "reading"],
+  ielts: ["listening", "reading", "writing", "speaking"],
 };
 
-export const bagianUjian = (mode: Mode, tes: Tes): BagianItp[] =>
+export const bagianUjian = (mode: Mode, tes: Tes): BagianTes[] =>
   mode === "penuh" ? URUTAN[tes] : [mode];
 
 // Set yang tidak terdaftar sudah dibuang bacaUjian.
@@ -89,17 +95,24 @@ export const sudahSelesai = (ujian: Ujian): boolean =>
 export const sudahDimulai = (ujian: Ujian): boolean =>
   Object.keys(ujian.bagian).length > 0;
 
+/** Id hasilnya, dari set, mode, dan waktu mulai bagian pertama; null kalau
+ * belum mulai. */
+export const idHasil = (ujian: Ujian): string | null => {
+  const mulai = ujian.bagian[urutan(ujian)[0]]?.mulai;
+  return mulai === undefined ? null : `${ujian.set}:${ujian.mode}:${mulai}`;
+};
+
 /** Jawaban tiap bagian yang sudah dimulai. */
 export const jawabanUjian = (
   ujian: Ujian,
-): Partial<Record<BagianItp, Jawaban>> =>
+): Partial<Record<BagianTes, Jawaban>> =>
   Object.fromEntries(
     Object.entries(ujian.bagian).map(([b, c]) => [b, c.jawaban]),
   );
 
 const ubahBagian = (
   ujian: Ujian,
-  bagian: BagianItp,
+  bagian: BagianTes,
   ubah: Partial<CatatanBagian>,
 ): Ujian => ({
   ...ujian,
@@ -150,26 +163,37 @@ export const mulaiBagian = (
   if (k.status !== "siap" || set.id !== u.set) return u;
   const waktu =
     "structure" in set
-      ? waktuBagian(set, k.bagian)
+      ? waktuBagian(set, k.bagian as BagianItp)
       : "part1" in set
         ? waktuBagianToeic(set, k.bagian as BagianToeic, jadwal)
-        : waktuBagianIelts(set, k.bagian as BagianIelts, jadwal);
+        : waktuBagianIelts(set, k.bagian as BagianIelts | BagianAi, jadwal);
   if (waktu === null) return u;
   return ubahBagian(u, k.bagian, {
     mulai: now,
-    selesai: now + waktu,
+    selesai: Math.min(now + waktu, TANPA_BATAS),
     ditutup: null,
     terlihat: now,
     jawaban: {},
   });
 };
 
+/** Rekaman paling lama 2 menit, dengan sedikit kelonggaran. */
+const DETIK_MAKS = 130;
+
 /**
  * Yang boleh disimpan dari satu jawaban; undefined kalau rusak atau kosong.
  * ITP dan TOEIC hanya 0–3. Indeks di luar daftar soalnya tidak diperiksa di
  * sini, dan nanti dinilai salah.
  */
-const bacaJawaban = (x: unknown, tes: Tes): IsiJawaban | undefined => {
+const bacaJawaban = (
+  x: unknown,
+  tes: Tes,
+  bagian: BagianTes,
+): IsiJawaban | undefined => {
+  if (bagian === "writing")
+    return typeof x === "string" ? bersihkanTulisan(x) || undefined : undefined;
+  if (bagian === "speaking")
+    return angka(x) && x >= 0 && x <= DETIK_MAKS ? x : undefined;
   if (typeof x === "string")
     return tes === "ielts" ? bersihkanKetikan(x) || undefined : undefined;
   const maks = tes === "ielts" ? 25 : 3;
@@ -184,7 +208,7 @@ const bacaJawaban = (x: unknown, tes: Tes): IsiJawaban | undefined => {
  */
 export const jawab = (
   ujian: Ujian,
-  bagian: BagianItp,
+  bagian: BagianTes,
   no: number,
   isi: IsiJawaban | null,
   now: number,
@@ -199,7 +223,7 @@ export const jawab = (
   )
     return u;
   const jawaban = { ...c.jawaban };
-  const baru = bacaJawaban(isi, tesSet(u.set)!);
+  const baru = bacaJawaban(isi, tesSet(u.set)!, bagian);
   if (baru === undefined) delete jawaban[no];
   else jawaban[no] = baru;
   return ubahBagian(u, bagian, { jawaban });
@@ -209,7 +233,7 @@ export const jawab = (
  * punya, karena soal yang lewat tidak bisa dibuka lagi. */
 export const tandai = (
   ujian: Ujian,
-  bagian: BagianItp,
+  bagian: BagianTes,
   no: number,
   ya: boolean,
   now: number,
@@ -235,6 +259,12 @@ export const ubahSorotan = (
   });
 };
 
+/** Mengubah catatan persiapan Speaking Part 2. */
+export const ubahCoretan = (ujian: Ujian, isi: string): Ujian =>
+  terbuka(ujian) === "speaking"
+    ? ubahBagian(ujian, "speaking", { coretan: bersihkanTulisan(isi) })
+    : ujian;
+
 /**
  * Menutup bagian sebelum waktunya habis. Listening ITP dan TOEIC tidak bisa,
  * karena soalnya berganti sendiri sampai akhir; Listening IELTS baru bisa
@@ -242,7 +272,7 @@ export const ubahSorotan = (
  */
 export const selesaikanBagian = (
   ujian: Ujian,
-  bagian: BagianItp,
+  bagian: BagianTes,
   now: number,
   jadwal: Jadwal | null = null,
 ): Ujian => {
@@ -267,7 +297,11 @@ const angka = (x: unknown): x is number =>
 const objek = (x: unknown): x is Record<string, unknown> =>
   !!x && typeof x === "object" && !Array.isArray(x);
 
-const bacaCatatan = (x: unknown, tes: Tes): CatatanBagian | null => {
+const bacaCatatan = (
+  x: unknown,
+  tes: Tes,
+  bagian: BagianTes,
+): CatatanBagian | null => {
   if (!objek(x) || !objek(x.jawaban)) return null;
   const { mulai, selesai, ditutup, terlihat } = x;
   if (!angka(mulai) || !angka(selesai) || !angka(terlihat)) return null;
@@ -275,7 +309,9 @@ const bacaCatatan = (x: unknown, tes: Tes): CatatanBagian | null => {
   // Satu jawaban yang rusak tidak membuang jawaban lainnya.
   const jawaban = Object.fromEntries(
     Object.entries(x.jawaban).flatMap(([no, isi]) => {
-      const j = /^[1-9]\d*$/.test(no) ? bacaJawaban(isi, tes) : undefined;
+      const j = /^[1-9]\d*$/.test(no)
+        ? bacaJawaban(isi, tes, bagian)
+        : undefined;
       return j === undefined ? [] : [[no, j]];
     }),
   ) as Jawaban;
@@ -290,6 +326,9 @@ const bacaCatatan = (x: unknown, tes: Tes): CatatanBagian | null => {
     jawaban,
     ...(ditandai && { ditandai }),
     ...(objek(x.sorotan) && { sorotan: bacaSorotan(x.sorotan) }),
+    ...(typeof x.coretan === "string" && {
+      coretan: bersihkanTulisan(x.coretan),
+    }),
   };
 };
 
@@ -309,7 +348,7 @@ export const bacaUjian = (x: unknown): Ujian | null => {
       boleh = false;
       continue;
     }
-    const c = bacaCatatan(x.bagian[b], tes);
+    const c = bacaCatatan(x.bagian[b], tes, b);
     // Bagian hanya boleh dimulai setelah semua yang sebelumnya ditutup.
     if (!c || !boleh) return null;
     ujian.bagian[b] = c;

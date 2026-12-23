@@ -82,7 +82,8 @@ describe("periksaAudioIelts", () => {
     expect(dengan(800)[0]).toContain("harus 28–34");
   });
   it("names the files without a length, and no schedule is made", () => {
-    expect(periksaAudioIelts(set, {})).toHaveLength(14);
+    // 14 di Listening dan 15 pertanyaan Speaking.
+    expect(periksaAudioIelts(set, {})).toHaveLength(29);
     expect(() => buatJadwalIelts(set, {})).toThrow("Set x");
   });
 });

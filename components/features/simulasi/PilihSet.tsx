@@ -7,6 +7,8 @@ import {
   LuCheck,
   LuHeadphones,
   LuMessageCircle,
+  LuMic,
+  LuPenLine,
 } from "react-icons/lu";
 
 import ActionBar from "@/components/ui/action-bar";
@@ -21,7 +23,7 @@ import {
   type TujuanAktif,
   ulangan,
 } from "@/lib/simulasi/hasil";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import {
   type IsiBagian,
   NAMA_BAGIAN,
@@ -43,10 +45,12 @@ import { WARNA_BAGIAN } from "./BilahWaktu";
 import KartuSet from "./KartuSet";
 import { TOMBOL } from "./LayarUjian";
 
-const IKON: Record<BagianItp, IconType> = {
+const IKON: Record<BagianTes, IconType> = {
   listening: LuHeadphones,
   structure: LuAlignLeft,
   reading: LuBookOpen,
+  writing: LuPenLine,
+  speaking: LuMic,
 };
 
 const BarisBagian = ({ nama, isi, soal, menit }: IsiBagian) => (
@@ -129,7 +133,7 @@ const PilihSet = ({
     () => awal?.set ?? set.find((id) => !terakhir(id, "penuh")) ?? set[0],
   );
   const [penuh, setPenuh] = useState(!awal || awal.mode === "penuh");
-  const [bagian, setBagian] = useState<BagianItp>(() => {
+  const [bagian, setBagian] = useState<BagianTes>(() => {
     if (awal && awal.mode !== "penuh") return awal.mode;
     return semua.find((b) => !terakhir(dipilih, b.id))?.id ?? "listening";
   });

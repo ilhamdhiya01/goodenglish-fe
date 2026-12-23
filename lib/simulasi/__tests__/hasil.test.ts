@@ -102,7 +102,7 @@ it("a set is only done by its full exam, and the latest counts", () => {
 
 describe("bacaData", () => {
   it.each([null, "x", [], { hasil: 3, tujuan: [] }])("survives %j", (x) => {
-    expect(bacaData(x)).toEqual({ hasil: [], tujuan: {} });
+    expect(bacaData(x)).toEqual({ hasil: [], tujuan: {}, nilaiAi: {} });
   });
   it("drops only what is broken, and keeps other tests", () => {
     const toeic = { ...h("penuh", 1), tes: "toeic" };

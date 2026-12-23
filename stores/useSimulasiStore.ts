@@ -4,7 +4,7 @@ import { load, remove, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
 import type { SemuaSet } from "@/lib/simulasi/daftar-set";
 import type { Versi } from "@/lib/simulasi/data";
 import type { Jadwal } from "@/lib/simulasi/jadwal";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import type { KunciTeks, Sorotan } from "@/lib/simulasi/sorotan";
 import {
   bacaUjian,
@@ -17,6 +17,7 @@ import {
   selesaikanBagian,
   tandai,
   tutupYangHabis,
+  ubahCoretan,
   ubahSorotan,
   type Ujian,
 } from "@/lib/simulasi/ujian";
@@ -36,16 +37,18 @@ interface SimulasiState {
   mulai: (set: SemuaSet, jadwal?: Jadwal) => void;
   /** `isi` null menghapus jawabannya. */
   jawab: (
-    bagian: BagianItp,
+    bagian: BagianTes,
     no: number,
     isi: IsiJawaban | null,
     jadwal?: Jadwal,
   ) => void;
-  tandai: (bagian: BagianItp, no: number, ya: boolean) => void;
+  tandai: (bagian: BagianTes, no: number, ya: boolean) => void;
   /** IELTS Reading: sorotan di satu teks (lib/simulasi/sorotan.ts). */
   sorot: (teks: KunciTeks, ubah: (daftar: Sorotan[]) => Sorotan[]) => void;
+  /** IELTS Speaking: catatan persiapan Part 2. */
+  coret: (isi: string) => void;
   /** `jadwal` wajib di Listening IELTS. */
-  selesaikan: (bagian: BagianItp, jadwal?: Jadwal) => void;
+  selesaikan: (bagian: BagianTes, jadwal?: Jadwal) => void;
   detak: () => void;
   hapus: () => void;
 }
@@ -81,6 +84,7 @@ export const useSimulasiStore = create<SimulasiState>((set, get) => {
     tandai: (bagian, no, ya) =>
       ubah((u, now) => tandai(u, bagian, no, ya, now)),
     sorot: (teks, f) => ubah((u, now) => ubahSorotan(u, teks, f, now)),
+    coret: (isi) => ubah((u) => ubahCoretan(u, isi)),
     selesaikan: (bagian, jadwal) =>
       ubah((u, now) => selesaikanBagian(u, bagian, now, jadwal)),
     detak: () => ubah(detak),

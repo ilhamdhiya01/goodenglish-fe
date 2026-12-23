@@ -112,7 +112,8 @@ describe("counts and numbers", () => {
     [
       "contoh times",
       "Waktu",
-      (s) => (s.waktu = { reading: 1, baca: 1, periksa: 1, akhir: 1 }),
+      (s) =>
+        (s.waktu = { reading: 1, writing: 1, baca: 1, periksa: 1, akhir: 1 }),
     ],
     [
       "question types",
@@ -301,4 +302,111 @@ it("finds repeats inside a set and between sets", () => {
   b.readingUmum[2].teks = a.readingUmum[2].teks;
   b.listening[0].rekaman[0].naskah = a.listening[0].rekaman[0].naskah;
   expect(soalKembarIelts([a, b])).toHaveLength(2);
+});
+
+describe("Writing", () => {
+  const grafik = (s: SetIelts) => s.writingAcademic.task1.grafik;
+  it.each<[string, string, (s: SetIelts) => void]>([
+    [
+      "a missing number",
+      "Train punya 2 angka, harus 3",
+      (s) => grafik(s).seri[0].nilai.pop(),
+    ],
+    [
+      "a number that isn't one",
+      "bukan bilangan positif",
+      (s) => (grafik(s).seri[1].nilai[0] = NaN),
+    ],
+    ["over 100%", "melewati 100%", (s) => (grafik(s).seri[1].nilai[0] = 101)],
+    [
+      "a pie that isn't 100%",
+      "berjumlah 95, harus 100",
+      (s) => (grafik(s).jenis = "lingkaran"),
+    ],
+    [
+      "one name twice",
+      "nama kembar di grafiknya",
+      (s) => (grafik(s).seri[1].nama = "Train"),
+    ],
+    ["no unit", "satuan grafik kosong", (s) => (grafik(s).satuan = "")],
+    [
+      "too many lines",
+      "6 seri, harus 1–4",
+      (s) =>
+        grafik(s).seri.push(
+          ...structuredClone(
+            [1, 2, 3, 4].map((n) => ({ nama: `N${n}`, nilai: [1, 2, 3] })),
+          ),
+        ),
+    ],
+    [
+      "a long name",
+      "paling panjang 30 huruf",
+      (s) => (grafik(s).kategori[0] = "x".repeat(31)),
+    ],
+    [
+      "a task longer than the server takes",
+      "Academic Writing Task 2: soalnya lebih dari 3000 huruf",
+      (s) => (s.writingAcademic.task2.pernyataan = "x".repeat(3000)),
+    ],
+    [
+      "two bullet points",
+      "GT Writing Task 1: 2 poin, harus 3",
+      (s) => s.writingUmum.task1.poin.pop(),
+    ],
+    [
+      "a letter without an opening",
+      "sapaan harus",
+      (s) => (s.writingUmum.task1.sapaan = "Hello"),
+    ],
+  ])("%s", (_, pesan, ubah) => {
+    expect(rusak(ubah)).toContain(pesan);
+  });
+});
+
+describe("Speaking", () => {
+  it.each<[string, string, (s: SetIelts) => void]>([
+    ["two topics", "harus 3 topik", (s) => s.speaking.part1.pop()],
+    [
+      "two questions in a topic",
+      "harus 3 topik",
+      (s) => s.speaking.part1[1].soal.pop(),
+    ],
+    [
+      "two points on the card",
+      "Speaking Part 2: 2 poin, harus 3–4",
+      (s) => s.speaking.part2.kartu.poin.pop(),
+    ],
+    [
+      "a card without its last line",
+      "kartu belum lengkap",
+      (s) => (s.speaking.part2.kartu.akhir = "Explain why."),
+    ],
+    [
+      "three questions in Part 3",
+      "Speaking Part 3: 3 pertanyaan, harus 4–5",
+      (s) => s.speaking.part3.splice(3),
+    ],
+    [
+      "a question without audio",
+      "tanpa teks atau audio",
+      (s) => (s.speaking.part3[0].audio = ""),
+    ],
+    [
+      "one recording for two questions",
+      "s1-1.mp3: dipakai lebih dari sekali",
+      (s) => (s.speaking.part3[0].audio = "s1-1.mp3"),
+    ],
+  ])("%s", (_, pesan, ubah) => {
+    expect(rusak(ubah)).toContain(pesan);
+  });
+});
+
+it("finds the same essay, letter, card or examiner question in two sets", () => {
+  const [a, b] = [buatSetIelts("a"), buatSetIelts("b")];
+  b.writingUmum.task2 = a.writingAcademic.task2;
+  b.writingUmum.task1 = a.writingUmum.task1;
+  b.speaking.part2 = a.speaking.part2;
+  b.speaking.part3[0] = a.speaking.part3[4];
+  expect(soalKembarIelts([a, b])).toHaveLength(4);
 });

@@ -1,0 +1,162 @@
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { usePenilaian } from "@/components/features/simulasi/usePenilaian";
+import { ACCESS_ERRORS } from "@/const/access.constant";
+import { setProgressSnapshot } from "@/lib/helpers/storage.helper";
+import { SET_KECIL_IELTS } from "@/lib/simulasi/contoh/set-contoh-ielts";
+import type { HasilPenilai, HasilSimulasi } from "@/lib/simulasi/data";
+
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
+}));
+const rekaman = vi.hoisted(() => ({
+  bacaRekaman: vi.fn(),
+  hapusRekaman: vi.fn(),
+}));
+vi.mock("@/lib/simulasi/rekaman", () => rekaman);
+
+import { useHasilSimulasiStore } from "../useHasilSimulasiStore";
+import { usePenilaianStore } from "../usePenilaianStore";
+
+const nilai: HasilPenilai = {
+  band: 6,
+  kriteria: [{ id: "grammar", band: 6, catatan: "x" }],
+  contoh: null,
+};
+const penilai = { writing: vi.fn(), speaking: vi.fn() };
+const galat = (status: number, message?: string) => ({
+  response: { status, data: message ? { errors: [{ message }] } : "" },
+});
+const h: HasilSimulasi = {
+  id: "contoh-ielts:penuh:1",
+  tes: "ielts",
+  set: SET_KECIL_IELTS.id,
+  mode: "penuh",
+  versi: "academic",
+  mulai: 1,
+  selesai: 2,
+  jawaban: { writing: { 1: "One." }, speaking: { 1: 9, 2: 5 } },
+  benar: {},
+};
+const S = () => useHasilSimulasiStore.getState();
+const tunggu = () => act(() => new Promise((ok) => setTimeout(ok, 0)));
+const buka = async (x = h) => {
+  const r = renderHook(() => usePenilaian("ani", SET_KECIL_IELTS, x, penilai));
+  await tunggu();
+  return r.result;
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  setProgressSnapshot({});
+  S().hydrate();
+  S().catat(h);
+  usePenilaianStore.setState({ status: {} });
+  penilai.writing.mockReset().mockResolvedValue({ data: nilai });
+  penilai.speaking.mockReset().mockResolvedValue({ data: nilai });
+  rekaman.bacaRekaman.mockReset().mockResolvedValue(
+    new Map([
+      [1, new Blob(["a"])],
+      [2, new Blob(["b"])],
+    ]),
+  );
+  rekaman.hapusRekaman.mockReset();
+});
+afterEach(cleanup);
+
+it("scores the three tasks by itself, once, and leaves the result alone", async () => {
+  const r = await buka();
+  expect(r.current.map((t) => [t.tugas, t.nilai?.band, t.status])).toEqual([
+    ["writing-1", 6, undefined],
+    ["writing-2", 6, undefined],
+    ["speaking", 6, undefined],
+  ]);
+  expect(rekaman.hapusRekaman).toHaveBeenCalledWith("ani", h.id);
+  expect(S().hasil).toEqual([h]);
+  // Dibuka lagi, juga setelah halaman dimuat ulang.
+  cleanup();
+  usePenilaianStore.setState({ status: {} });
+  S().hydrate();
+  const lagi = await buka();
+  await act(async () => lagi.current.forEach((t) => t.cobaLagi()));
+  expect(penilai.writing).toHaveBeenCalledTimes(2);
+  expect(penilai.speaking).toHaveBeenCalledTimes(1);
+});
+
+it("never sends a task twice at the same time", async () => {
+  let selesai: (x: unknown) => void = () => {};
+  penilai.speaking.mockReturnValue(new Promise((ok) => (selesai = ok)));
+  const r = await buka({ ...h, mode: "speaking" });
+  expect(r.current[0].status).toEqual({ jenis: "jalan" });
+  await act(async () => r.current[0].cobaLagi());
+  // Pindah halaman dan kembali
+  cleanup();
+  const lagi = await buka({ ...h, mode: "speaking" });
+  selesai({ data: nilai });
+  await tunggu();
+  expect(penilai.speaking).toHaveBeenCalledTimes(1);
+  expect(lagi.current[0].nilai?.band).toBe(6);
+});
+
+it("retries one failed task, without the others", async () => {
+  penilai.writing.mockImplementation(async ({ tugas }) => {
+    if (tugas === "task2") throw galat(429, "ai_quota_exceeded");
+    return { data: nilai };
+  });
+  const r = await buka();
+  expect(r.current[0].nilai).toBeTruthy();
+  expect(r.current[1].status).toEqual({
+    jenis: "gagal",
+    kode: "ai_quota_exceeded",
+  });
+  penilai.writing.mockResolvedValue({ data: nilai });
+  await act(async () => r.current[1].cobaLagi());
+  await tunggu();
+  expect(r.current[1]).toMatchObject({ nilai: { band: 6 }, status: undefined });
+  expect(penilai.writing).toHaveBeenCalledTimes(3);
+  expect(penilai.speaking).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  [galat(413), "simulasi_audio_too_large"],
+  [galat(422, "simulasi_bad_audio"), "simulasi_bad_audio"],
+  [galat(401), "session_invalid"],
+])("keeps the recordings when Speaking fails: %j", async (e, kode) => {
+  penilai.speaking.mockRejectedValue(e);
+  const r = await buka({ ...h, mode: "speaking" });
+  expect(r.current[0].status).toEqual({ jenis: "gagal", kode });
+  expect(ACCESS_ERRORS[kode]).toBeTruthy();
+  expect(rekaman.hapusRekaman).not.toHaveBeenCalled();
+});
+
+it("fails on an answer it can't show", async () => {
+  penilai.speaking.mockResolvedValue({ data: { band: 6 } });
+  const r = await buka({ ...h, mode: "speaking" });
+  expect(r.current[0].status).toEqual({ jenis: "gagal", kode: "ai_failed" });
+  expect(S().nilaiAi[h.id]).toBeUndefined();
+});
+
+it("doesn't spend quota on a Speaking test without answers or recordings", async () => {
+  const kosong = await buka({ ...h, mode: "speaking", jawaban: {} });
+  expect(kosong.current[0].status).toEqual({ jenis: "kosong" });
+  usePenilaianStore.setState({ status: {} });
+  rekaman.bacaRekaman.mockResolvedValue(new Map());
+  const lain = await buka({ ...h, mode: "speaking" });
+  expect(lain.current[0].status).toEqual({ jenis: "tanpa-rekaman" });
+  expect(penilai.speaking).not.toHaveBeenCalled();
+});
+
+it("scores what is left, and says which recordings were lost", async () => {
+  rekaman.bacaRekaman.mockResolvedValue(new Map([[1, new Blob(["a"])]]));
+  const r = await buka({ ...h, mode: "speaking" });
+  expect(r.current[0].nilai?.hilang).toEqual([2]);
+});
+
+it("never replaces a score that came from another device", () => {
+  const n = { ...nilai, dinilai: 1 };
+  S().catatNilai(h.id, "speaking", n);
+  S().catatNilai(h.id, "speaking", { ...n, band: 9 });
+  expect(S().nilaiAi[h.id]!.speaking!.band).toBe(6);
+  expect(S().hasil).toEqual([h]);
+});

@@ -17,6 +17,7 @@ import {
   SET_KECIL_IELTS,
   TANYA_BUS,
   TANYA_PENGUMUMAN,
+  TULIS_BICARA,
 } from "@/lib/simulasi/contoh/set-contoh-ielts";
 import type {
   KelompokBenar,
@@ -87,7 +88,14 @@ const dengar = (
 
 export const SET_PENUH_IELTS: SetIelts = {
   id: "contoh-ielts-2",
-  waktu: { reading: 60 * 60, baca: 30, periksa: 30, akhir: 120 },
+  waktu: {
+    reading: 60 * 60,
+    writing: 60 * 60,
+    baca: 30,
+    periksa: 30,
+    akhir: 120,
+  },
+  ...TULIS_BICARA,
   // Isian 22, pilihan ganda 10, mencocokkan 8.
   listening: [
     dengar(0, 5, [FORMULIR, FORMULIR]),

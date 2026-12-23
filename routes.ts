@@ -97,6 +97,9 @@ export const API_ADMIN_READING_PUBLISH = (id: string) =>
   `${API_ADMIN_READING_TEXT(id)}/publish`;
 export const API_ADMIN_READING_UNPUBLISH = (id: string) =>
   `${API_ADMIN_READING_TEXT(id)}/unpublish`;
+// Simulasi IELTS: penilaian Writing dan Speaking
+export const API_SIMULASI_WRITING = `${API_BASE_URL}/simulasi/ielts/writing`;
+export const API_SIMULASI_SPEAKING = `${API_BASE_URL}/simulasi/ielts/speaking`;
 export const API_ADMIN_WORD_MEANINGS = `${API_BASE_URL}/admin/word-meanings`;
 export const API_ADMIN_WORD_MEANING = (id: string) =>
   `${API_ADMIN_WORD_MEANINGS}/${id}`;

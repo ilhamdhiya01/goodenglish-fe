@@ -8,6 +8,7 @@ import type {
   TeksBaca,
 } from "../ielts.types";
 import type { EmpatPilihan, LamaAudio } from "../simulasi.types";
+import { soalSpeaking } from "../soal-speaking";
 import type { TigaPilihan } from "../toeic.types";
 
 const deret = <T>(n: number, f: (i: number) => T): T[] =>
@@ -292,17 +293,70 @@ export const buatSetIelts = (id = "x"): SetIelts => {
         b.isian(3, "Kalimat"),
       ]),
     ],
+    writingAcademic: {
+      task1: {
+        soal: `The chart shows trips in town ${id}.`,
+        grafik: {
+          jenis: "garis",
+          satuan: "%",
+          namaKategori: "Year",
+          kategori: ["2000", "2010", "2020"],
+          seri: [
+            { nama: "Train", nilai: [20, 30, 45] },
+            { nama: "Bus", nilai: [50, 40, 35] },
+          ],
+        },
+      },
+      task2: {
+        pernyataan: `Some people think a${id} is best.`,
+        tanya: "Do you agree or disagree?",
+      },
+    },
+    writingUmum: {
+      task1: {
+        situasi: `You left something in hotel ${id}.`,
+        perintah: "Write a letter to the owner. In your letter:",
+        poin: ["describe it", "say where it is", "ask for it"],
+        sapaan: "Dear Sir or Madam,",
+      },
+      task2: {
+        pernyataan: `Some people think u${id} is best.`,
+        tanya: "Do you agree or disagree?",
+      },
+    },
+    speaking: {
+      part1: deret(3, (t) => ({
+        topik: `Topic ${t + 1}`,
+        soal: deret(3, (i) => ({
+          teks: `Question ${id} 1.${t * 3 + i + 1}?`,
+          audio: `s1-${t * 3 + i + 1}.mp3`,
+        })),
+      })),
+      part2: {
+        pengantar: { teks: "Now you have one minute.", audio: "s2.mp3" },
+        kartu: {
+          judul: `Describe place ${id}.`,
+          poin: ["where it is", "who goes there", "what you do there"],
+          akhir: "and explain why you like it.",
+        },
+      },
+      part3: deret(5, (i) => ({
+        teks: `Question ${id} 3.${i + 1}?`,
+        audio: `s3-${i + 1}.mp3`,
+      })),
+    },
   };
 };
 
 /** Lama audio untuk set di atas: Listening sekitar 31 menit sebelum
  * pemeriksaan akhir. */
 export const lamaIelts = (set: SetIelts): LamaAudio =>
-  Object.fromEntries(
-    set.listening.flatMap((p, i) =>
+  Object.fromEntries([
+    ...set.listening.flatMap((p, i) =>
       p.rekaman.flatMap((r) => [
         [r.pengantar.audio, 20.123],
         [r.audio, i === 3 ? 400.5 : 170.017],
       ]),
     ),
-  );
+    ...soalSpeaking(set).map((s) => [s.audio, 5]),
+  ]);

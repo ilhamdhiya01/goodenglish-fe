@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { mergeProgressDoc } from "@/lib/helpers/progress-merge.helper";
 
+import { bacaData } from "../data";
+
 const h = (id: string, x: object = {}) => ({ id, tes: "itp", ...x });
 const t = (id: string, diubah: number) => ({ id, isi: null, diubah });
 const gabung = (sini: unknown, server: unknown, dasar?: unknown) =>
@@ -49,5 +51,46 @@ describe("two devices", () => {
     expect(gabung(null, ada)).toEqual(ada);
     expect(gabung(ada, null)).toEqual(ada);
     expect(gabung({ hasil: "x", tujuan: [] }, ada)).toEqual(ada);
+  });
+});
+
+describe("AI scores on two devices", () => {
+  const n = (dinilai: number, band = 6) => ({
+    band,
+    kriteria: [{ id: "grammar", band, catatan: "x" }],
+    contoh: null,
+    dinilai,
+  });
+  const dok = (nilaiAi?: object) => ({
+    hasil: [h("a")],
+    tujuan: {},
+    ...(nilaiAi && { nilaiAi }),
+  });
+
+  it("join per result and per task; the first score of a task stays", () => {
+    const sini = dok({ a: { "writing-1": n(5), speaking: n(9, 7) } });
+    const server = dok({
+      a: { "writing-2": n(6), speaking: n(3, 5) },
+      b: { speaking: n(1) },
+    });
+    const hasil = {
+      a: { "writing-1": n(5), "writing-2": n(6), speaking: n(3, 5) },
+      b: { speaking: n(1) },
+    };
+    expect(gabung(sini, server)).toEqual({ ...dok(), nilaiAi: hasil });
+    expect(gabung(server, sini)).toEqual({ ...dok(), nilaiAi: hasil });
+  });
+  it("survive a device that has none, and never touch the result", () => {
+    const ada = dok({ a: { speaking: n(1) } });
+    expect(gabung(dok(), ada)).toEqual(ada);
+    expect(gabung(ada, dok())).toEqual(ada);
+    expect(gabung(dok(), dok())).toEqual(dok());
+  });
+  it("lose to nothing when broken", () => {
+    const rusak = dok({ a: { speaking: "x" }, b: 3 });
+    const ada = dok({ a: { speaking: n(1) } });
+    expect(gabung(rusak, ada)).toEqual(ada);
+    expect(gabung(ada, rusak)).toEqual(ada);
+    expect(bacaData(rusak).nilaiAi).toEqual({ a: {} });
   });
 });

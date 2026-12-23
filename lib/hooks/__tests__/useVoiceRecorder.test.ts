@@ -19,7 +19,9 @@ class FakeRecorder {
   onstop: (() => void) | null = null;
   onerror: ((e: unknown) => void) | null = null;
   payload = new Blob(["abc"], { type: "audio/webm" });
-  constructor(_s: unknown, opts?: { mimeType?: string }) {
+  opts?: { mimeType?: string; audioBitsPerSecond?: number };
+  constructor(_s: unknown, opts?: FakeRecorder["opts"]) {
+    this.opts = opts;
     this.mimeType = opts?.mimeType ?? "";
     FakeRecorder.last = this;
   }
@@ -108,6 +110,41 @@ describe("useVoiceRecorder", () => {
       await result.current.start();
     });
     expect(FakeRecorder.last!.mimeType).toBe("audio/mp4");
+  });
+
+  it("takes its own time limit and bitrate; others keep the browser's", async () => {
+    const onRecorded = vi.fn();
+    const rekam = async (opsi: object) => {
+      const { result } = renderHook(() =>
+        useVoiceRecorder({ onRecorded, ...opsi }),
+      );
+      await act(() => result.current.start());
+      return FakeRecorder.last!;
+    };
+    expect((await rekam({})).opts).toEqual({
+      mimeType: "audio/webm;codecs=opus",
+    });
+    const r = await rekam({ maxSec: 120, audioBitsPerSecond: 32_000 });
+    expect(r.opts).toMatchObject({ audioBitsPerSecond: 32_000 });
+    act(() => vi.advanceTimersByTime(119_500));
+    expect(r.stop).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(800));
+    expect(r.stop).toHaveBeenCalled();
+  });
+
+  it("frees the microphone when the page is left while it opens", async () => {
+    let izinkan: (x: unknown) => void = () => {};
+    getUserMedia.mockReturnValue(new Promise((ok) => (izinkan = ok)));
+    FakeRecorder.last = null;
+    const { result, unmount } = renderHook(() =>
+      useVoiceRecorder({ onRecorded: vi.fn() }),
+    );
+    const mulai = result.current.start();
+    unmount();
+    izinkan(stream);
+    await mulai;
+    expect(stopTrack).toHaveBeenCalled();
+    expect(FakeRecorder.last).toBeNull();
   });
 
   it(`stops by itself after ${MAX_RECORD_SEC} seconds`, async () => {

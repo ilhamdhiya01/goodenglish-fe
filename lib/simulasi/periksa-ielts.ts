@@ -2,6 +2,7 @@ import type { Versi } from "@/lib/simulasi/data";
 import type {
   BagianIelts,
   Denah,
+  Grafik,
   KelompokIelts,
   KelompokIsian,
   PartBaca,
@@ -9,7 +10,7 @@ import type {
   SetIelts,
   TeksBaca,
 } from "@/lib/simulasi/ielts.types";
-import { dalamBatas, PANJANG_KETIKAN } from "@/lib/simulasi/ketik";
+import { dalamBatas, hitungKata, PANJANG_KETIKAN } from "@/lib/simulasi/ketik";
 import { kembar, periksaSoal, polos } from "@/lib/simulasi/periksa";
 import {
   daftarPilihan,
@@ -20,7 +21,9 @@ import {
   potonganTeks,
   tandaPilihan,
 } from "@/lib/simulasi/soal-ielts";
+import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
 import { isiBlok } from "@/lib/simulasi/soal-toeic";
+import { teksGrafik, teksTugas } from "@/lib/simulasi/soal-writing";
 import { SISI_HURUF } from "@/lib/simulasi/tampilan-ielts";
 import type { Blok } from "@/lib/simulasi/toeic.types";
 
@@ -56,11 +59,7 @@ const SEMUA_VERSI: Versi[] = ["academic", "umum"];
 
 /** Kata di badan teksnya; judulnya tidak dihitung. */
 const jumlahKata = (teks: TeksBaca) =>
-  potonganTeks(teks)
-    .slice(1)
-    .join(" ")
-    .split(/\s+/)
-    .filter((k) => /[\p{L}\d]/u.test(k)).length;
+  hitungKata(potonganTeks(teks).slice(1).join(" "));
 
 const bentukSoal = (k: KelompokIelts) =>
   "jenis" in k ? `${k.bentuk} ${k.jenis}` : k.bentuk;
@@ -327,6 +326,141 @@ const cekKelompok = (
   return [];
 };
 
+/** Batas di server (goodenglish-be, modul simulasi). */
+const PANJANG_SOAL = 3000;
+const PANJANG_DATA = 6000;
+const PANJANG_PERTANYAAN = 1000;
+/** Paling banyak seri dan kategori yang masih terbaca di 390 px. */
+const MUAT: Record<Grafik["jenis"], [seri: number, kategori: number]> = {
+  garis: [4, 8],
+  batang: [4, 6],
+  lingkaran: [3, 6],
+  tabel: [5, 8],
+};
+
+const cekGrafik = (cek: Cek, nama: string, g: Grafik) => {
+  const label = [...g.kategori, ...g.seri.map((s) => s.nama)];
+  cek(
+    label.every((x) => x.trim()) && !!g.namaKategori.trim(),
+    `${nama}: ada nama kosong di grafiknya`,
+  );
+  cek(
+    !kembar(g.kategori.map(polos)).length &&
+      !kembar(g.seri.map((s) => polos(s.nama))).length,
+    `${nama}: ada nama kembar di grafiknya`,
+  );
+  cek(
+    label.every((x) => x.length <= 30 && !x.includes("|")),
+    `${nama}: nama di grafik paling panjang 30 huruf, tanpa "|"`,
+  );
+  cek(
+    g.jenis === "tabel" || !!g.satuan.trim(),
+    `${nama}: satuan grafik kosong`,
+  );
+  const [seri, kategori] = MUAT[g.jenis];
+  cek(
+    g.seri.length >= 1 && g.seri.length <= seri,
+    `${nama}: ${g.seri.length} seri, harus 1–${seri}`,
+  );
+  cek(
+    g.kategori.length >= 2 && g.kategori.length <= kategori,
+    `${nama}: ${g.kategori.length} kategori, harus 2–${kategori}`,
+  );
+  g.seri.forEach((s) => {
+    cek(
+      s.nilai.length === g.kategori.length,
+      `${nama}: ${s.nama} punya ${s.nilai.length} angka, harus ${g.kategori.length}`,
+    );
+    cek(
+      s.nilai.every((n) => Number.isFinite(n) && n >= 0),
+      `${nama}: ${s.nama} punya angka yang bukan bilangan positif`,
+    );
+    cek(
+      g.satuan !== "%" || s.nilai.every((n) => n <= 100),
+      `${nama}: ${s.nama} melewati 100%`,
+    );
+    const jumlah = s.nilai.reduce((a, b) => a + b, 0);
+    cek(
+      g.jenis !== "lingkaran" ||
+        (g.satuan === "%" ? Math.abs(jumlah - 100) < 0.05 : jumlah > 0),
+      `${nama}: ${s.nama} berjumlah ${jumlah}, harus 100`,
+    );
+  });
+  cek(
+    teksGrafik(g).length <= PANJANG_DATA,
+    `${nama}: teks datanya lebih dari ${PANJANG_DATA} huruf`,
+  );
+};
+
+const cekWriting = (cek: Cek, set: SetIelts) => {
+  const { writingAcademic: a, writingUmum: u } = set;
+  cek(!!a.task1.soal.trim(), "Academic Writing Task 1: soal kosong");
+  cekGrafik(cek, "Academic Writing Task 1", a.task1.grafik);
+  const surat = u.task1;
+  cek(
+    [surat.situasi, surat.perintah, ...surat.poin].every((x) => x.trim()),
+    "GT Writing Task 1: situasi, perintah, atau poin kosong",
+  );
+  cek(
+    surat.poin.length === 3,
+    `GT Writing Task 1: ${surat.poin.length} poin, harus 3`,
+  );
+  cek(
+    /^Dear .+,$/.test(surat.sapaan),
+    'GT Writing Task 1: sapaan harus berbentuk "Dear …,"',
+  );
+  for (const [nama, w] of [
+    ["Academic Writing", a],
+    ["GT Writing", u],
+  ] as const) {
+    cek(
+      !!w.task2.pernyataan.trim() && !!w.task2.tanya.trim(),
+      `${nama} Task 2: pernyataan atau pertanyaan kosong`,
+    );
+    for (const no of [1, 2] as const)
+      cek(
+        teksTugas(no === 1 ? w.task1 : w.task2, no).length <= PANJANG_SOAL,
+        `${nama} Task ${no}: soalnya lebih dari ${PANJANG_SOAL} huruf`,
+      );
+  }
+};
+
+const cekSpeaking = (cek: Cek, set: SetIelts) => {
+  const { part1, part2, part3 } = set.speaking;
+  cek(
+    part1.length === 3 && part1.every((t) => t.soal.length === 3),
+    "Speaking Part 1: harus 3 topik, masing-masing 3 pertanyaan",
+  );
+  cek(
+    part1.every((t) => t.topik.trim()),
+    "Speaking Part 1: ada topik tanpa nama",
+  );
+  const { judul, poin, akhir } = part2.kartu;
+  cek(
+    poin.length === 3 || poin.length === 4,
+    `Speaking Part 2: ${poin.length} poin, harus 3–4`,
+  );
+  cek(
+    [judul, ...poin].every((x) => x.trim()) && akhir.startsWith("and "),
+    'Speaking Part 2: kartu belum lengkap, atau penutupnya tidak diawali "and"',
+  );
+  cek(
+    part3.length === 4 || part3.length === 5,
+    `Speaking Part 3: ${part3.length} pertanyaan, harus 4–5`,
+  );
+  const ucapan = [...part1.flatMap((t) => t.soal), part2.pengantar, ...part3];
+  cek(
+    ucapan.every((x) => x.teks.trim() && x.audio),
+    "Speaking: ada ucapan penguji tanpa teks atau audio",
+  );
+  soalSpeaking(set).forEach((s) =>
+    cek(
+      s.pertanyaan.length <= PANJANG_PERTANYAAN,
+      `Speaking no. ${s.no}: lebih dari ${PANJANG_PERTANYAAN} huruf`,
+    ),
+  );
+};
+
 export const periksaSetIelts = (set: SetIelts): string[] => {
   const masalah: string[] = [];
   const cek: Cek = (benar, pesan) => {
@@ -421,11 +555,12 @@ export const periksaSetIelts = (set: SetIelts): string[] => {
       `${nama}: ${suara} pembicara, harus ${i % 2 ? "satu" : "dua atau lebih"}`,
     );
   });
-  kembar(
-    set.listening.flatMap((p) =>
+  kembar([
+    ...set.listening.flatMap((p) =>
       p.rekaman.flatMap((r) => [r.audio, r.pengantar.audio]),
     ),
-  ).forEach((a) => masalah.push(`Audio ${a}: dipakai lebih dari sekali`));
+    ...soalSpeaking(set).map((s) => s.audio),
+  ]).forEach((a) => masalah.push(`Audio ${a}: dipakai lebih dari sekali`));
 
   // Reading
   SEMUA_VERSI.forEach((versi) => {
@@ -467,10 +602,13 @@ export const periksaSetIelts = (set: SetIelts): string[] => {
     );
   });
 
+  cekWriting(cek, set);
+  cekSpeaking(cek, set);
+
   return [...masalah, ...soalKembarIelts([set])];
 };
 
-/** Rekaman, teks, pertanyaan, atau isian yang muncul lebih dari sekali di dalam
+/** Rekaman, teks, pertanyaan, isian, atau tugas yang muncul lebih dari sekali di dalam
  * dan antar set. Nama tempat di denah dan soal mencocokkan tidak dihitung,
  * karena memang bisa sama. */
 export const soalKembarIelts = (sets: SetIelts[]): string[] =>
@@ -493,6 +631,13 @@ export const soalKembarIelts = (sets: SetIelts[]): string[] =>
             if (k.bentuk === "benar") return k.soal.map((x) => x.tanya);
             return "isi" in k && k.isi ? [isiBlok(k.isi).join(" ")] : [];
           }),
+        s.writingAcademic.task1.soal,
+        s.writingUmum.task1.situasi,
+        s.writingAcademic.task2.pernyataan,
+        s.writingUmum.task2.pernyataan,
+        ...s.speaking.part1.flatMap((t) => t.soal.map((x) => x.teks)),
+        s.speaking.part2.kartu.judul,
+        ...s.speaking.part3.map((x) => x.teks),
       ].map(polos);
     }),
   ).map((t) => `Kembar: "${t.slice(0, 60)}"`);

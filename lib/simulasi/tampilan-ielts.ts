@@ -1,5 +1,6 @@
 import type { Versi } from "@/lib/simulasi/data";
 import type {
+  BagianAi,
   BagianIelts,
   KelompokIelts,
   PartBaca,
@@ -31,10 +32,23 @@ const LISTENING: IsiBagian = {
   menit: 32,
 };
 
+const SPEAKING: IsiBagian = {
+  nama: "Speaking",
+  isi: "Wawancara, bicara 2 menit, diskusi",
+  soal: 3,
+  satuan: "bagian",
+  menit: 14,
+  lama: "11–14 menit",
+};
+const TULIS = { soal: 2, satuan: "tugas", menit: 60 };
+
 /** Isi satu set di halaman depan dan halaman set, sama di semua set rilis
  * (dijaga periksaSetIelts). Lama Listening sebenarnya mengikuti audionya,
  * 30–36 menit. */
-export const ISI_BAGIAN_IELTS: Record<Versi, Record<BagianIelts, IsiBagian>> = {
+export const ISI_BAGIAN_IELTS: Record<
+  Versi,
+  Record<BagianIelts | BagianAi, IsiBagian>
+> = {
   academic: {
     listening: LISTENING,
     reading: {
@@ -43,6 +57,12 @@ export const ISI_BAGIAN_IELTS: Record<Versi, Record<BagianIelts, IsiBagian>> = {
       soal: 40,
       menit: 60,
     },
+    writing: {
+      ...TULIS,
+      nama: "Academic Writing",
+      isi: "Jelaskan grafik, lalu tulis esai",
+    },
+    speaking: SPEAKING,
   },
   umum: {
     listening: LISTENING,
@@ -52,6 +72,12 @@ export const ISI_BAGIAN_IELTS: Record<Versi, Record<BagianIelts, IsiBagian>> = {
       soal: 40,
       menit: 60,
     },
+    writing: {
+      ...TULIS,
+      nama: "General Training Writing",
+      isi: "Tulis surat, lalu tulis esai",
+    },
+    speaking: SPEAKING,
   },
 };
 

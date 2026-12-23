@@ -1,4 +1,5 @@
 import type {
+  BagianAi,
   BagianIelts,
   PartDengar,
   SetIelts,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/simulasi/jadwal";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import { nomorPart } from "@/lib/simulasi/soal-ielts";
+import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
 import type { Jawaban } from "@/lib/simulasi/ujian";
 
 // Jadwal Listening IELTS: tiap potong = pengantar → waktu membaca soal →
@@ -29,8 +31,8 @@ const AKHIR = 2 * 60;
 
 /** Lama Listening set rilis sebelum pemeriksaan akhir, dalam menit. */
 const MENIT_LISTENING = [28, 34] as const;
-/** Waktu asli Reading, dalam detik. */
-const WAKTU_READING = 60 * 60;
+/** Waktu asli Reading dan Writing, dalam detik. */
+const WAKTU = 60 * 60;
 
 type Urutan = Omit<LangkahIelts, "mulai" | "selesai"> & { lama: number };
 
@@ -77,6 +79,12 @@ export const periksaAudioIelts = (set: SetIelts, lama: LamaAudio): string[] => {
     urutan.flatMap((l) => l.audio ?? []),
     lama,
   );
+  masalah.push(
+    ...periksaLama(
+      soalSpeaking(set).map((s) => s.audio),
+      lama,
+    ),
+  );
   if (masalah.length || set.waktu) return masalah;
   const menit = urutan.slice(0, -1).reduce((n, l) => n + l.lama, 0) / 60_000;
   const [min, maks] = MENIT_LISTENING;
@@ -112,15 +120,17 @@ export const buatJadwalIelts = (
 };
 
 /** Lama satu bagian dalam milidetik. Listening mengikuti jadwalnya; null kalau
- * jadwalnya tidak diberikan. */
+ * jadwalnya tidak diberikan. Speaking tidak punya batas. */
 export const waktuBagianIelts = (
   set: SetIelts,
-  bagian: BagianIelts,
+  bagian: BagianIelts | BagianAi,
   jadwal: Jadwal | null,
-): number | null =>
-  bagian === "reading"
-    ? (set.waktu?.reading ?? WAKTU_READING) * 1000
-    : (jadwal?.langkah.at(-1)?.selesai ?? null);
+): number | null => {
+  if (bagian === "speaking") return Infinity;
+  return bagian === "listening"
+    ? (jadwal?.langkah.at(-1)?.selesai ?? null)
+    : (set.waktu?.[bagian] ?? WAKTU) * 1000;
+};
 
 /** Yang sedang terjadi di Listening. `nomor` = soal pertama dan terakhir yang
  * bersangkutan; `sisa` dalam milidetik. */

@@ -18,9 +18,10 @@ import { teksUnduh } from "@/lib/simulasi/unduh-audio";
 import type { Unduhan } from "./hooks";
 import LayarUjian, { IsiTengah, JUDUL_LISTENING, TOMBOL } from "./LayarUjian";
 
-const KECIL = "px-3.5! max-md:min-h-11 max-md:font-extrabold";
+export const KECIL = "px-3.5! max-md:min-h-11 max-md:font-extrabold";
 
-const Baris = ({
+/** Satu baris pemeriksaan sebelum mulai. */
+export const Baris = ({
   ikon,
   bahaya,
   judul,

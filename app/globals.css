@@ -118,6 +118,17 @@
   --color-on-structure: #5e4300;
   --color-reading: #e6deee;
   --color-on-reading: #46345a;
+  --color-writing: #f5dccf;
+  --color-on-writing: #7c341b;
+  --color-speaking: #d9e5e1;
+  --color-on-speaking: #28483f;
+  /* Simulasi: seri di grafik IELTS Writing (GrafikIelts). */
+  --color-grafik-1: var(--color-accent);
+  --color-grafik-2: var(--color-wave-b);
+  --color-grafik-3: #a06e00;
+  --color-grafik-4: #7d5ba6;
+  --color-grafik-5: #b84a7a;
+  --color-grafik-6: #6e6c65;
   /* Simulasi: denah IELTS Listening (DenahIelts). */
   --color-denah-taman: #edf1e6;
   --color-denah-gedung: #f0eee6;
@@ -330,6 +341,14 @@
   --color-on-structure: #f3dfae;
   --color-reading: #3a2f49;
   --color-on-reading: #e2d6ef;
+  --color-writing: #4a2c20;
+  --color-on-writing: #f5d5c5;
+  --color-speaking: #1f3a32;
+  --color-on-speaking: #cfe5dd;
+  --color-grafik-3: #f0b45a;
+  --color-grafik-4: #d2a8f0;
+  --color-grafik-5: #ff9ab8;
+  --color-grafik-6: #a9b2bf;
   --color-denah-taman: #1d2a22;
   --color-denah-gedung: #262c35;
   --color-denah-jalan: #5b5340;
@@ -1197,6 +1216,12 @@ input::placeholder {
   }
   50% {
     transform: scaleY(1);
+  }
+}
+/* Simulasi Speaking: sedang merekam. */
+@keyframes rec-pulse {
+  50% {
+    opacity: 0.5;
   }
 }
 /* Garis gelombang pesan suara Menyimak yang sedang diputar. */

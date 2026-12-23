@@ -1,16 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 import type { BagianIelts, SetIelts } from "@/lib/simulasi/ielts.types";
 import { waktuBagianIelts } from "@/lib/simulasi/jadwal-ielts";
-import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes, LamaAudio } from "@/lib/simulasi/simulasi.types";
 import { nomorPart, partIelts } from "@/lib/simulasi/soal-ielts";
+import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
+import { TUGAS } from "@/lib/simulasi/soal-writing";
+import { ISI_BAGIAN_IELTS } from "@/lib/simulasi/tampilan-ielts";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import AntarBagian from "./AntarBagian";
 import BagianListening from "./BagianListening";
 import BagianReadingIelts from "./BagianReadingIelts";
+import BagianSpeaking from "./BagianSpeaking";
+import BagianWriting from "./BagianWriting";
 import { useUjian } from "./useUjian";
 
 interface UjianIeltsProps {
@@ -22,14 +27,17 @@ interface UjianIeltsProps {
   onKeluar: () => void;
 }
 
-// Layar saat ujian IELTS Listening dan Reading. Versinya (Academic atau General
-// Training) dibaca dari ujiannya.
+// Layar saat ujian IELTS. Versinya (Academic atau General Training) dibaca dari
+// ujiannya.
 const UjianIelts = ({ set, lama, onSelesai, onKeluar }: UjianIeltsProps) => {
   const u = useUjian("ielts", set, onSelesai, onKeluar);
+  /** Jeda sebelum Speaking sudah ditutup, jadi cek mikrofonnya tampil. */
+  const [cekMikrofon, setCekMikrofon] = useState(false);
   if (!u) return null;
   const { ujian, k, now, tadi, keluar } = u;
-  const { listening, reading } = ujian.bagian;
+  const { listening, reading, writing, speaking } = ujian.bagian;
   const versi = ujian.versi!;
+  const penuh = ujian.mode === "penuh";
 
   if (k.bagian === "listening")
     return (
@@ -42,31 +50,61 @@ const UjianIelts = ({ set, lama, onSelesai, onKeluar }: UjianIeltsProps) => {
         onKeluar={keluar}
       />
     );
-  if (k.status === "siap")
+  if (
+    k.bagian === "speaking" &&
+    (k.status === "berjalan" || !penuh || cekMikrofon)
+  )
+    return (
+      <BagianSpeaking
+        set={set}
+        lama={lama}
+        catatan={speaking}
+        penuh={penuh}
+        onKeluar={keluar}
+        onTutup={onKeluar}
+      />
+    );
+  if (k.status === "siap") {
+    const isi = ISI_BAGIAN_IELTS[versi];
+    const nomor = (b: BagianTes) =>
+      b === "writing"
+        ? TUGAS
+        : b === "speaking"
+          ? soalSpeaking(set).map((s) => s.no)
+          : partIelts(set, versi, b as BagianIelts).flatMap(nomorPart);
+    const waktu = (b: BagianTes) => {
+      // Lama Listening mengikuti audionya; di sini sudah selesai.
+      if (b === "listening" && listening)
+        return listening.selesai - listening.mulai;
+      // Speaking tidak punya batas, jadi dipakai perkiraannya.
+      return b === "speaking"
+        ? isi.speaking.menit * 60_000
+        : waktuBagianIelts(set, b === "writing" ? b : "reading", null)!;
+    };
     return (
       <AntarBagian
         tes="ielts"
-        nomor={(b) =>
-          partIelts(set, versi, b as BagianIelts).flatMap(nomorPart)
-        }
-        // Lama Listening mengikuti audionya; di sini sudah selesai.
-        waktu={(b) =>
-          b === "listening" && listening
-            ? listening.selesai - listening.mulai
-            : waktuBagianIelts(set, "reading", null)!
-        }
+        nomor={nomor}
+        waktu={waktu}
+        ket={isi}
         ujian={ujian}
         tadi={tadi}
         berikut={k.bagian}
-        onMulai={() => useSimulasiStore.getState().mulai(set)}
+        onMulai={() =>
+          k.bagian === "speaking"
+            ? setCekMikrofon(true)
+            : useSimulasiStore.getState().mulai(set)
+        }
         onKeluar={keluar}
       />
     );
+  }
+  const Isi = k.bagian === "writing" ? BagianWriting : BagianReadingIelts;
   return (
-    <BagianReadingIelts
+    <Isi
       set={set}
       versi={versi}
-      catatan={reading!}
+      catatan={(writing ?? reading)!}
       sisa={k.sisa}
       onKeluar={keluar}
     />

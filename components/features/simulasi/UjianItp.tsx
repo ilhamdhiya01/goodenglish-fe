@@ -3,7 +3,11 @@
 import React from "react";
 
 import { waktuBagian } from "@/lib/simulasi/jadwal-itp";
-import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
+import type {
+  BagianItp,
+  LamaAudio,
+  SetItp,
+} from "@/lib/simulasi/simulasi.types";
 import { nomorBagian } from "@/lib/simulasi/tampilan-itp";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
@@ -42,8 +46,8 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
     return (
       <AntarBagian
         tes="itp"
-        nomor={(b) => nomorBagian(set, b)}
-        waktu={(b) => waktuBagian(set, b)}
+        nomor={(b) => nomorBagian(set, b as BagianItp)}
+        waktu={(b) => waktuBagian(set, b as BagianItp)}
         ujian={ujian}
         tadi={tadi}
         berikut={k.bagian}
@@ -55,7 +59,7 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
     <BagianSoal
       key={k.bagian}
       set={set}
-      bagian={k.bagian}
+      bagian={k.bagian as "structure" | "reading"}
       catatan={ujian.bagian[k.bagian]!}
       sisa={k.sisa}
       onKeluar={keluar}

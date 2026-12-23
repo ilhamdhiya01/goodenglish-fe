@@ -8,7 +8,9 @@ import {
   type DokumenSimulasi,
   gabungSimulasi,
   type HasilSimulasi,
+  type NilaiAi,
   type Tes,
+  type TugasAi,
   type Versi,
 } from "@/lib/simulasi/data";
 
@@ -22,6 +24,8 @@ interface HasilSimulasiState extends DataSimulasi {
   /** Menambah hasil. Id yang sudah ada diabaikan, jadi satu ujian hanya
    * tercatat sekali. */
   catat: (hasil: HasilSimulasi) => void;
+  /** Nilai AI satu tugas. Yang sudah ada tidak pernah ditimpa. */
+  catatNilai: (id: string, tugas: TugasAi, nilai: NilaiAi) => void;
   /** `isi` = target yang diisi sendiri. `versi` hanya di IELTS. */
   pilihTujuan: (
     tes: Tes,
@@ -49,6 +53,7 @@ export const useHasilSimulasiStore = create<HasilSimulasiState>((set, get) => {
     kunci: "",
     hasil: [],
     tujuan: {},
+    nilaiAi: {},
     hydrate: (kunci = STORAGE_KEYS.simulasi) => {
       set({ kunci });
       set(bacaData(baca()));
@@ -58,6 +63,18 @@ export const useHasilSimulasiStore = create<HasilSimulasiState>((set, get) => {
         d.hasil.some((h) => h.id === hasil.id)
           ? d
           : { ...d, hasil: [...d.hasil, { ...hasil }] },
+      ),
+    catatNilai: (id, tugas, nilai) =>
+      ubah((d) =>
+        d.nilaiAi?.[id]?.[tugas]
+          ? d
+          : {
+              ...d,
+              nilaiAi: {
+                ...d.nilaiAi,
+                [id]: { ...d.nilaiAi?.[id], [tugas]: nilai },
+              },
+            },
       ),
     pilihTujuan: (tes, id, isi, versi) =>
       ubah((d) => ({

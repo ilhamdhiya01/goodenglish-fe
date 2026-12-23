@@ -1,11 +1,14 @@
 import type { EmpatPilihan } from "@/lib/simulasi/simulasi.types";
 import type { BarisToeic, Blok, TigaPilihan } from "@/lib/simulasi/toeic.types";
 
-// Isi satu set IELTS. Listening dipakai kedua versi tes, Reading dibuat dua.
-// Nomor soalnya 1–40 di tiap bagian. Susunannya part → kelompok soal → soal.
+// Isi satu set IELTS. Listening dan Speaking dipakai kedua versi tes, Reading
+// dan Writing dibuat dua. Soal Listening dan Reading bernomor 1–40. Susunannya part → kelompok soal → soal.
 // Harus lulus periksaSetIelts() sebelum rilis.
 
+/** Bagian yang soalnya bernomor dan berkunci. */
 export type BagianIelts = "listening" | "reading";
+/** Bagian yang dinilai AI. */
+export type BagianAi = "writing" | "speaking";
 
 // ── Soal ─────────────────────────────────────────────────────────────────────
 
@@ -248,16 +251,115 @@ export interface PartBaca {
   kelompok: KelompokIelts[];
 }
 
+// ── Writing ──────────────────────────────────────────────────────────────────
+
+/**
+ * Grafik Academic Task 1 sebagai data, digambar GrafikIelts. Semua jenis
+ * memakai bentuk yang sama:
+ * - "garis": satu garis per seri, kategori di sumbu datar;
+ * - "batang": satu batang per seri di tiap kategori;
+ * - "lingkaran": satu lingkaran per seri, satu potong per kategori;
+ * - "tabel": satu kolom per seri, satu baris per kategori.
+ */
+export interface Grafik {
+  jenis: "garis" | "batang" | "lingkaran" | "tabel";
+  /** "%" menempel di angkanya; yang lain ditulis utuh di atas grafik ("litres
+   * per person per week"). "" hanya di tabel yang satuannya beda tiap kolom. */
+  satuan: string;
+  /** Kategorinya itu apa: "Year", "Country". */
+  namaKategori: string;
+  kategori: string[];
+  /** `nilai` urut seperti `kategori`. */
+  seri: { nama: string; nilai: number[] }[];
+}
+
+/** Academic Task 1. Kalimat tugasnya ("Summarise the information …") dan batas
+ * katanya ditambahkan aplikasi. */
+export interface TugasGrafik {
+  /** "The chart shows the share of commuters …" */
+  soal: string;
+  grafik: Grafik;
+}
+
+/** General Training Task 1. Kalimat tentang alamat dan batas kata ditambahkan
+ * aplikasi. */
+export interface TugasSurat {
+  /** "You recently stayed at a guest house and left something in your room." */
+  situasi: string;
+  /** "Write a letter to the owner. In your letter:" */
+  perintah: string;
+  /** "describe the item" */
+  poin: [string, string, string];
+  /** "Dear Mr. Hollis," */
+  sapaan: string;
+}
+
+/** Task 2. Kalimat "Give reasons for your answer …" ditambahkan aplikasi. */
+export interface TugasEsai {
+  /** Pernyataan atau keadaannya. */
+  pernyataan: string;
+  /** "To what extent do you agree or disagree?" */
+  tanya: string;
+}
+
+export interface WritingAcademic {
+  task1: TugasGrafik;
+  task2: TugasEsai;
+}
+export interface WritingUmum {
+  task1: TugasSurat;
+  task2: TugasEsai;
+}
+
+// ── Speaking ─────────────────────────────────────────────────────────────────
+
+/** Satu ucapan penguji. Pertanyaannya hanya terdengar saat ujian. */
+export interface UcapanPenguji {
+  /** Persis seperti yang dibacakan, termasuk pengantar topiknya. */
+  teks: string;
+  audio: string;
+}
+
+export interface Speaking {
+  /** Tiga topik, masing-masing tiga pertanyaan. */
+  part1: { topik: string; soal: UcapanPenguji[] }[];
+  part2: {
+    /** Penguji menjelaskan Part 2. Tidak membacakan isi kartunya. */
+    pengantar: UcapanPenguji;
+    kartu: {
+      /** "Describe a place in your town that you would show to a visitor." */
+      judul: string;
+      /** Di bawah "You should say:", 3–4 poin: "where it is". */
+      poin: string[];
+      /** "and explain why you would choose this place." */
+      akhir: string;
+    };
+  };
+  /** 4–5 pertanyaan yang topiknya melanjutkan Part 2. */
+  part3: UcapanPenguji[];
+}
+
 // ── Set ──────────────────────────────────────────────────────────────────────
 
 export interface SetIelts {
   id: string;
   /** Hanya untuk set contoh, dalam detik. `baca`, `periksa`, dan `akhir`
-   * menggantikan jeda Listening. */
-  waktu?: { reading: number; baca: number; periksa: number; akhir: number };
+   * menggantikan jeda Listening. `bicara` = persiapan Part 2 dan jawaban
+   * terpanjang di semua part; kosong = waktu asli. */
+  waktu?: {
+    reading: number;
+    writing: number;
+    baca: number;
+    periksa: number;
+    akhir: number;
+    bicara?: { siap: number; jawab: number };
+  };
   /** Part 1–4. */
   listening: PartDengar[];
   /** Part 1–3. */
   readingAcademic: PartBaca[];
   readingUmum: PartBaca[];
+  writingAcademic: WritingAcademic;
+  writingUmum: WritingUmum;
+  speaking: Speaking;
 }

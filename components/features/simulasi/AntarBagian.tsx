@@ -5,8 +5,9 @@ import { LuCheck } from "react-icons/lu";
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import type { Tes } from "@/lib/simulasi/data";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import {
+  type IsiBagian,
   jumlahTerjawab,
   menit,
   NAMA_BAGIAN,
@@ -19,13 +20,15 @@ import LayarUjian, { BarisRincian, IsiTengah, TOMBOL } from "./LayarUjian";
 interface AntarBagianProps {
   tes: Tes;
   /** Nomor soal satu bagian. */
-  nomor: (b: BagianItp) => number[];
+  nomor: (b: BagianTes) => number[];
   /** Lama satu bagian, milidetik. */
-  waktu: (b: BagianItp) => number;
+  waktu: (b: BagianTes) => number;
+  /** IELTS: jumlah dan lama bagian yang tidak dihitung per soal. */
+  ket?: Partial<Record<BagianTes, IsiBagian>>;
   ujian: Ujian;
   /** Bagian yang baru ditutup. */
-  tadi: BagianItp;
-  berikut: BagianItp;
+  tadi: BagianTes;
+  berikut: BagianTes;
   onMulai: () => void;
   onKeluar: () => void;
 }
@@ -37,6 +40,7 @@ const AntarBagian = ({
   tes,
   nomor,
   waktu,
+  ket,
   ujian,
   tadi,
   berikut,
@@ -44,12 +48,15 @@ const AntarBagian = ({
   onKeluar,
 }: AntarBagianProps) => {
   const urutan = bagianUjian(ujian.mode, tes);
-  const isi = (b: BagianItp) => {
+  const isi = (b: BagianTes) => {
     const nos = nomor(b);
+    const { satuan, soal, lama } = ket?.[b] ?? {};
+    const terjawab = jumlahTerjawab(nos, ujian.bagian[b]?.jawaban ?? {});
     return {
-      jumlah: nos.length,
-      terjawab: jumlahTerjawab(nos, ujian.bagian[b]?.jawaban ?? {}),
-      menit: menit(waktu(b)),
+      jumlah: satuan ? `${soal} ${satuan}` : `${nos.length} soal`,
+      /** Bagian bersatuan sendiri menyebut satuannya. */
+      terjawab: `${terjawab} dari ${satuan ? `${nos.length} ${satuan}` : nos.length}`,
+      lama: lama ?? `${menit(waktu(b))} menit`,
     };
   };
   const { pendek } = NAMA_BAGIAN[tadi];
@@ -72,7 +79,7 @@ const AntarBagian = ({
   );
 
   if (habis) {
-    const seksi = `${NAMA_BAGIAN[tadi].seksi} · ${pendek}`;
+    const seksi = [NAMA_BAGIAN[tadi].seksi, pendek].filter(Boolean).join(" · ");
     const [a, b] = [isi(tadi), isi(berikut)];
     return (
       <LayarUjian
@@ -96,11 +103,9 @@ const AntarBagian = ({
             </p>
           </div>
           <dl className="m-0 w-full">
-            <BarisRincian label="Terjawab">
-              {a.terjawab} dari {a.jumlah}
-            </BarisRincian>
+            <BarisRincian label="Terjawab">{a.terjawab}</BarisRincian>
             <BarisRincian label="Berikutnya">
-              {nanti}, {b.jumlah} soal, {b.menit} menit
+              {nanti}, {b.jumlah}, {b.lama}
             </BarisRincian>
           </dl>
         </IsiTengah>
@@ -137,7 +142,7 @@ const AntarBagian = ({
         />
         <ol className="m-0 list-none p-0">
           {urutan.map((b) => {
-            const { jumlah, terjawab, menit: lama } = isi(b);
+            const { jumlah, terjawab, lama } = isi(b);
             const sudah = !!ujian.bagian[b]?.ditutup;
             return (
               <li
@@ -163,12 +168,12 @@ const AntarBagian = ({
                   </span>
                   <span className="text-[13.5px] leading-[19px] text-ink-2">
                     {sudah
-                      ? `${terjawab} dari ${jumlah} terjawab`
-                      : `${jumlah} soal${b === berikut ? ", berikutnya" : ""}`}
+                      ? `${terjawab} terjawab`
+                      : `${jumlah}${b === berikut ? ", berikutnya" : ""}`}
                   </span>
                 </span>
                 <span className="text-sm leading-5 font-semibold text-ink-2">
-                  {lama} menit
+                  {lama}
                 </span>
               </li>
             );

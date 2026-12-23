@@ -1,6 +1,7 @@
 import type {
   BatasKata,
   Denah,
+  Grafik,
   KelompokBenar,
   KelompokCocok,
   KelompokDenah,
@@ -11,6 +12,8 @@ import type {
   PotonganDengar,
   SetIelts,
   TeksBaca,
+  TugasEsai,
+  TugasGrafik,
 } from "@/lib/simulasi/ielts.types";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import type { BarisToeic, Blok } from "@/lib/simulasi/toeic.types";
@@ -676,9 +679,181 @@ export const TANYA_BUS: KelompokIsian = {
 
 const BOLA: KelompokIelts[] = [JUDUL, BENAR, INFORMASI, KALIMAT, RINGKASAN];
 
+// ── Writing dan Speaking ─────────────────────────────────────────────────────
+
+const ESAI: TugasEsai = {
+  pernyataan:
+    "Some people believe that public libraries are no longer needed because information is available online.",
+  tanya: "To what extent do you agree or disagree?",
+};
+
+/** Grafik di mock. */
+const GARIS: TugasGrafik = {
+  soal: "The chart shows the share of commuters in one city who travelled by train and by bus between 1995 and 2025.",
+  grafik: {
+    jenis: "garis",
+    satuan: "%",
+    namaKategori: "Year",
+    kategori: ["1995", "2005", "2015", "2025"],
+    seri: [
+      { nama: "Train", nilai: [22, 31, 46, 64] },
+      { nama: "Bus", nilai: [58, 51, 40, 33] },
+    ],
+  },
+};
+
+/** Jenis grafik lain, untuk melihat gambarnya di /dev/simulasi?tes=ielts. */
+export const GRAFIK_CONTOH = {
+  garis: {
+    soal: "The chart shows the average amount of water used per person in four towns between 1990 and 2020.",
+    grafik: {
+      jenis: "garis",
+      satuan: "litres per person per day",
+      namaKategori: "Year",
+      kategori: ["1990", "2000", "2010", "2020"],
+      seri: [
+        { nama: "Ashford", nilai: [180, 172, 150, 131] },
+        { nama: "Brinley", nilai: [120, 135, 148, 160] },
+        { nama: "Colby", nilai: [95, 92, 97, 90] },
+        { nama: "Dunmore", nilai: [60, 74, 110, 125] },
+      ],
+    },
+  },
+  batang: {
+    soal: "The chart shows the number of visitors to three museums in 2005, 2015 and 2025.",
+    grafik: {
+      jenis: "batang",
+      satuan: "thousand visitors",
+      namaKategori: "Museum",
+      kategori: ["Science Museum", "Art Gallery", "Maritime Museum"],
+      seri: [
+        { nama: "2005", nilai: [410, 365, 120] },
+        { nama: "2015", nilai: [520, 340, 185] },
+        { nama: "2025", nilai: [655, 390, 178] },
+      ],
+    },
+  },
+  lingkaran: {
+    soal: "The charts show how households in one region spent their income in 1990 and 2020.",
+    grafik: {
+      jenis: "lingkaran",
+      satuan: "%",
+      namaKategori: "Spending",
+      kategori: ["Housing", "Food", "Transport", "Leisure", "Clothes", "Other"],
+      seri: [
+        { nama: "1990", nilai: [24, 31, 14, 9, 12, 10] },
+        { nama: "2020", nilai: [36, 19, 17, 14, 5, 9] },
+      ],
+    },
+  },
+  tabel: {
+    soal: "The table gives information about four railway lines.",
+    grafik: {
+      jenis: "tabel",
+      satuan: "",
+      namaKategori: "Line",
+      kategori: ["Northern", "Coastal", "Central", "Airport"],
+      seri: [
+        { nama: "Opened", nilai: [1904, 1932, 1968, 2009] },
+        { nama: "Length (km)", nilai: [42, 118, 27, 15.5] },
+        { nama: "Passengers per year (million)", nilai: [21, 8.4, 64, 12] },
+      ],
+    },
+  },
+} satisfies Record<Grafik["jenis"], TugasGrafik>;
+
+const ucapan = (audio: string, teks: string) => ({ audio, teks });
+
+export const TULIS_BICARA: Pick<
+  SetIelts,
+  "writingAcademic" | "writingUmum" | "speaking"
+> = {
+  writingAcademic: { task1: GARIS, task2: ESAI },
+  writingUmum: {
+    task1: {
+      situasi:
+        "You recently stayed at a guest house and left something in your room.",
+      perintah: "Write a letter to the owner. In your letter:",
+      poin: [
+        "describe the item",
+        "explain where you think you left it",
+        "say how you would like to get it back",
+      ],
+      sapaan: "Dear Mr. Hollis,",
+    },
+    task2: ESAI,
+  },
+  speaking: {
+    part1: [
+      {
+        topik: "Your town",
+        soal: [
+          ucapan(
+            "s1-1.mp3",
+            "Let's talk about your town. Where do you live now?",
+          ),
+          ucapan("s1-2.mp3", "What do you like about living there?"),
+          ucapan("s1-3.mp3", "Has your town changed much in recent years?"),
+        ],
+      },
+      {
+        topik: "Music",
+        soal: [
+          ucapan(
+            "s1-4.mp3",
+            "Let's move on to music. What kind of music do you enjoy?",
+          ),
+          ucapan("s1-5.mp3", "Did you learn to play an instrument at school?"),
+          ucapan("s1-6.mp3", "Do you prefer live or recorded music? Why?"),
+        ],
+      },
+      {
+        topik: "Mornings",
+        soal: [
+          ucapan(
+            "s1-7.mp3",
+            "Now let's talk about mornings. What do you usually do in the morning?",
+          ),
+          ucapan("s1-8.mp3", "Do you like getting up early?"),
+          ucapan("s1-9.mp3", "Is your weekend morning different? How?"),
+        ],
+      },
+    ],
+    part2: {
+      pengantar: ucapan(
+        "s2.mp3",
+        "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you have one minute to think about what you're going to say. You can make some notes if you wish.",
+      ),
+      kartu: {
+        judul:
+          "Describe a place in your town that you would show to a visitor.",
+        poin: ["where it is", "what people do there", "how often you go"],
+        akhir: "and explain why you would choose this place.",
+      },
+    },
+    part3: [
+      ucapan(
+        "s3-1.mp3",
+        "We've been talking about a place in your town, and I'd like to ask you some more general questions. Why do some towns attract more visitors than others?",
+      ),
+      ucapan("s3-2.mp3", "How can tourism change the life of local people?"),
+      ucapan("s3-3.mp3", "Should governments pay to protect old buildings?"),
+      ucapan("s3-4.mp3", "How might people travel differently in the future?"),
+    ],
+  },
+};
+
 export const SET_KECIL_IELTS: SetIelts = {
   id: "contoh-ielts",
-  waktu: { reading: 180, baca: 5, periksa: 5, akhir: 20 },
+  waktu: {
+    reading: 180,
+    writing: 180,
+    baca: 5,
+    periksa: 5,
+    akhir: 20,
+    bicara: { siap: 10, jawab: 10 },
+  },
+  ...TULIS_BICARA,
   listening: [
     {
       rekaman: [
@@ -807,4 +982,11 @@ export const LAMA_CONTOH_IELTS: LamaAudio = {
   "p3-1.mp3": 5,
   "p3-2.mp3": 3,
   "p4-1.mp3": 6,
+  ...Object.fromEntries(
+    [
+      ...Array.from({ length: 9 }, (_, i) => `s1-${i + 1}`),
+      "s2",
+      ...Array.from({ length: 4 }, (_, i) => `s3-${i + 1}`),
+    ].map((n) => [`${n}.mp3`, 2]),
+  ),
 };

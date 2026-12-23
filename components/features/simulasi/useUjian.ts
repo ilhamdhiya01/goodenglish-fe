@@ -42,10 +42,13 @@ export const useUjian = (
     if (habis) useSimulasiStore.getState().detak();
   }, [habis]);
 
-  // Selain Listening, mode per bagian langsung dimulai: tombol mulainya ada di
-  // halaman set.
+  // Mode per bagian langsung dimulai: tombol mulainya ada di halaman set.
+  // Listening dan Speaking tidak: suara dan mikrofonnya dicek dulu.
   const langsung =
-    status === "siap" && bagian !== "listening" && ujian?.mode !== "penuh";
+    status === "siap" &&
+    bagian !== "listening" &&
+    bagian !== "speaking" &&
+    ujian?.mode !== "penuh";
   useEffect(() => {
     if (langsung) useSimulasiStore.getState().mulai(set);
   }, [langsung, set]);

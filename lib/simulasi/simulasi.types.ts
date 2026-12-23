@@ -4,6 +4,9 @@
 
 export type BagianItp = "listening" | "structure" | "reading";
 
+/** Bagian dari tes mana pun. TOEIC: listening dan reading. */
+export type BagianTes = BagianItp | "writing" | "speaking";
+
 interface Soal {
   /** Nomor di dalam bagiannya, mulai 1. */
   no: number;

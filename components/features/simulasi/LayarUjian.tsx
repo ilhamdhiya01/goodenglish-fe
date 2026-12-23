@@ -30,6 +30,8 @@ interface LayarUjianProps {
   sub: string;
   /** Desktop, di samping timer: "Question 12 of 50". */
   posisi?: string;
+  /** Speaking: part ke berapa dari tiga. */
+  tahap?: number;
   /** Sisa waktu; kosong kalau waktunya tidak berjalan. */
   sisa?: number;
   /** TOEIC Reading: waktunya bisa disembunyikan. */
@@ -53,6 +55,7 @@ const LayarUjian = ({
   subHp,
   sub,
   posisi,
+  tahap,
   sisa,
   onWaktu,
   waktuTersembunyi,
@@ -109,6 +112,19 @@ const LayarUjian = ({
         {posisi && (
           <span className="shrink-0 pr-3.5 text-sm leading-5 font-semibold text-ink-2 max-md:hidden">
             {posisi}
+          </span>
+        )}
+        {tahap && (
+          <span aria-hidden className="flex shrink-0 gap-[5px] pr-1.5">
+            {[1, 2, 3].map((n) => (
+              <span
+                key={n}
+                className={classNames(
+                  "h-1.5 w-3.5 rounded-[3px] md:w-[26px]",
+                  n <= tahap ? "bg-accent" : "bg-sunken flat:bg-line",
+                )}
+              />
+            ))}
           </span>
         )}
         {onWaktu && (
