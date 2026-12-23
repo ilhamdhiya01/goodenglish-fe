@@ -1,0 +1,289 @@
+# Changelog
+
+Perubahan frontend GoodEnglish (`goodenglish-fe`) yang terasa oleh pengguna atau developer.
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Repo ini belum punya tag versi, jadi perubahan dikelompokkan per tanggal commit. Push ke `main` menjalankan deploy otomatis ke VPS.
+
+Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `goodenglish-be`.
+
+## [Unreleased]
+
+### Ditambahkan
+
+- Dokumentasi `CHANGELOG.md` dan `STATUS.md`, beserta aturan pembaruannya di `CLAUDE.md`. Keduanya dikecualikan dari aturan `*.md` di `.gitignore`.
+
+### Diubah
+
+- `docs/CONTEXT-CLAUDE.md` hanya berisi kebiasaan kerja, keputusan desain, dan jebakan teknis; progres pindah ke `STATUS.md`.
+
+### Dihapus
+
+- Langkah sementara "Debug SSH secrets" di workflow deploy, yang menulis kunci SSH ke file sementara di runner.
+
+## 2026-12-23
+
+### Ditambahkan
+
+- Pengingat belajar di Pengaturan: pelajar memilih jam dan menerima notifikasi di perangkat itu. Gegi menawarkannya di Rencana sejak kunjungan pertama. Di iPhone hanya bisa setelah aplikasi dipasang. `[butuh BE]`
+- Orbit langkah bisa digeser dengan jari atau mouse.
+
+### Diperbaiki
+
+- Teks di Rencana tidak lagi menyebut satu langkah cukup untuk menjaga streak.
+
+## 2026-12-22
+
+### Diubah
+
+- Wajah Gegi muncul lebih halus setelah gambarnya termuat, dan Gegi di orbit lebih besar.
+
+### Diperbaiki
+
+- Lebih banyak jawaban ketik yang benar diterima: ejaan UK/US, can/could, thanks/thank you, sinonim umum, kata lain dengan arti yang sama, dan susunan kalimat lain yang setara.
+
+## 2026-12-21
+
+### Ditambahkan
+
+- Gegi menyapa di Rencana sesuai kondisi streak, dan menemani alur pembuka serta tur panduan.
+- Kartu Ulang bisa dibalik dengan animasi.
+
+### Diubah
+
+- Maskot Jalak diganti Gegi, dengan logo dan ikon aplikasi baru.
+- Di HP, tur panduan dibuka dari tombol "?".
+
+## 2026-12-20
+
+### Ditambahkan
+
+- Kata yang dibagikan admin dari Bacaan tampil di Kosakata sebagai "Dari bacaan", bisa dicari, dan bisa masuk Ulang tanpa mengubah total kartu level. Admin mengelolanya di dashboard. `[butuh BE]`
+- Kata yang disimpan dari Bacaan membawa bentuk kata kerja dan penjelasan AI. Admin bisa mengoreksi keduanya. `[butuh BE]`
+- Tanya AI menerima contoh kalimat dan jenis kata dari kartu yang sedang dibuka. `[butuh BE]`
+- Panduan grammar kini mengajarkan semua bentuk C1 yang diuji di latihan.
+
+### Diperbaiki
+
+- Beberapa kunci jawaban latihan C1 yang salah.
+- Tampilan halaman Bertanya di HP.
+
+## 2026-12-19
+
+### Ditambahkan
+
+- Level Advanced (C1): 713 kartu inti dengan penjelasan, rencana 8 minggu, 7 skenario, dan 6 set latihan grammar. Hanya tampil jika token memuat level `adv`. `[butuh BE]`
+- Panduan dan 270 soal untuk kalimat tidak langsung, klausa relatif, penekanan, dan question tag.
+- 275 kartu kata dasar A1/A2 yang sebelumnya belum ada.
+- Label CEFR di setiap level dan set latihan, serta foto profil Google.
+
+### Diubah
+
+- Set latihan grammar dipindah ke level CEFR yang sesuai.
+- Pemula mulai dengan suara pelan sampai memilih kecepatan sendiri.
+
+### Dihapus
+
+- 169 kata yang terlalu jarang atau khusus dari kosakata Pemula.
+
+## 2026-12-18
+
+### Ditambahkan
+
+- Masuk dengan Google, serta menautkan dan melepas akun dari menu akun. `[butuh BE]`
+- Blok profil dengan nama dan streak di sidebar dan layar Lainnya.
+
+### Diperbaiki
+
+- Kartu mingguan Menyimak menghitung hari yang sudah punya satu audio selesai, bukan semua audio.
+
+## 2026-12-17
+
+### Diubah
+
+- Suara diambil dari server lebih dulu, lalu memakai model di perangkat jika server gagal. `[butuh BE]`
+- Suara dibatasi menjadi satu wanita dan satu pria, dengan kecepatan Normal atau Pelan. Pilihan lama dipetakan otomatis.
+
+### Dihapus
+
+- Pemilih suara.
+
+## 2026-12-16
+
+### Ditambahkan
+
+- Pengiriman data kecepatan halaman tanpa identitas pelajar. `[butuh BE]`
+
+### Diubah
+
+- Bacaan dan Menyimak hanya menampilkan materi harian minggu berjalan. Beranda Menyimak dirancang ulang.
+- Muatan awal lebih ringan: penjelasan kata dan terjemahan contoh dimuat terpisah. HP lemah tidak mengunduh model suara otomatis.
+
+### Dihapus
+
+- Tombol admin untuk membuat materi Bacaan dan Menyimak, mengikuti endpoint BE yang dihapus.
+
+## 2026-12-15
+
+### Ditambahkan
+
+- Tab tujuan belajar di Kosakata; kartu tujuan tampil paling atas.
+
+### Diubah
+
+- Menyimak menjadi satu audio dengan lima langkah: isi, detail, tangkap kata, dikte, hasil. Ini menggantikan tiga tab lama. `[butuh BE]`
+
+## 2026-12-14
+
+### Ditambahkan
+
+- Tujuan belajar: Sehari-hari, Untuk kerja, atau Kerja di luar negeri. Kosakata, skenario, Bacaan, dan Menyimak mengikutinya. `[butuh BE]`
+- Paket kata per tujuan untuk Pemula, Pre-intermediate, Intermediate, dan Upper-intermediate, serta 12 skenario baru.
+
+## 2026-12-09
+
+### Ditambahkan
+
+- Kartu kesalahan di Ulang mengulang soal dalam bentuk aslinya (pilihan ganda, susun kata, atau isian).
+- Peta file per bagian aplikasi di `areas/`, dengan skrip pemeriksa `areas/belum-terpeta.sh`.
+
+## 2026-12-08
+
+### Ditambahkan
+
+- Latihan grammar harian di Rencana, sama untuk semua pelajar di satu level.
+
+### Diperbaiki
+
+- Memulihkan percakapan Tanya AI tidak lagi menghapus konteks kata yang baru dipilih.
+
+## 2026-12-06
+
+### Ditambahkan
+
+- Layout desktop tiga kolom: sidebar yang bisa diciutkan, tab riwayat halaman, dan panel kanan "Hari ini / Tanya AI".
+- Rencana dengan sapaan, orbit langkah, dan tab Hari ini / Minggu ini / Progres.
+
+### Diubah
+
+- Tema Terang menjadi krem hangat dengan aksen terakota.
+
+## 2026-12-03 sampai 2026-12-05
+
+### Ditambahkan
+
+- Ajakan memasang aplikasi, termasuk petunjuk untuk iPhone dan iPad.
+
+### Diubah
+
+- Tampilan HP dirancang ulang untuk semua menu, ujian, dan Tanya AI. Di layar sentuh, Enter membuat baris baru.
+- Tombol putar suara menunjukkan status putar dan jeda.
+
+## 2026-12-01 sampai 2026-12-02
+
+### Ditambahkan
+
+- 504 keterangan arti, supaya soal Ulang menunjuk ke satu kata saja.
+- Topik grammar baru: kata ganti, artikel, modal, perbandingan, pasif, dan pengandaian.
+
+### Diubah
+
+- 11 kartu memakai ejaan Amerika. Progres lama dipindah otomatis.
+
+### Dihapus
+
+- Pengelolaan kata bersama versi lama, mengikuti endpoint BE yang dihapus.
+
+## 2026-11-29 sampai 2026-11-30
+
+### Ditambahkan
+
+- Pilihan tema: Terang, Gelap, Retro, Buku tulis, atau ikut sistem.
+- Tur panduan untuk pelajar baru. `[butuh BE]`
+
+### Diubah
+
+- Menu dikelompokkan ulang. Percakapan Tanya AI dibuka dari 50 pesan terakhir, dan pesan lama dimuat saat diminta. `[butuh BE]`
+- Kartu fokus tense ditulis ulang untuk semua minggu dan level.
+
+## 2026-11-20 sampai 2026-11-27
+
+### Ditambahkan
+
+- Bacaan harian. `[butuh BE]`
+- Tanda "Hampir" di Ulang untuk jawaban yang nyaris benar, dengan huruf yang salah ditandai.
+- Kartu kesalahan menunjuk aturan Cheat sheet yang dilanggar, dan bisa dihapus dari Buku kesalahanku.
+- Kata ditandai hafal lewat pembuktian ucapan atau ketikan.
+
+### Diperbaiki
+
+- Laporan aktivitas tidak dikirim berulang saat sesi habis; laporan disimpan sampai pelajar masuk lagi.
+
+### Keamanan
+
+- Setelah memasukkan token, pelajar hanya bisa diarahkan ke halaman aplikasi ini, bukan ke situs lain.
+
+## 2026-11-19
+
+### Ditambahkan
+
+- Rencana baru untuk semua level: langkah harian, checkpoint mingguan, dan streak dihitung dari laporan aktivitas. Admin mengatur peta minggu. `[butuh BE]`
+- Main peran versi pendek (6 giliran). `[butuh BE]`
+
+### Diperbaiki
+
+- Progres dari dua perangkat digabung, tidak lagi saling menimpa. `[butuh BE]`
+
+## 2026-11-18
+
+### Ditambahkan
+
+- Tes penempatan dan ujian akhir level. `[butuh BE]`
+- Buku kesalahanku, dengan kartu kesalahan di Ulang. `[butuh BE]`
+- Halaman Progres dan ringkasan pelajar untuk admin. `[butuh BE]`
+
+## 2026-11-17
+
+### Ditambahkan
+
+- Menu Bacaan dan Menyimak, serta Main peran dengan suara di Skenario. `[butuh BE]`
+- Pasangan bunyi mirip di Pelafalan.
+- Dev server bisa meneruskan `/api/v1` ke backend dan dibuka dari HP. Env: `DEV_API_PROXY`, `DEV_ALLOWED_ORIGINS`.
+
+## 2026-11-15 sampai 2026-11-16
+
+### Ditambahkan
+
+- Maskot Jalak, logo, dan ikon aplikasi (diganti Gegi pada 2026-12-21).
+- Pilihan kecepatan suara, dan dialog konfirmasi sebelum tindakan menghapus.
+- Tes E2E Playwright dan pemeriksaan aksesibilitas (axe) di CI.
+
+### Diubah
+
+- Desain ulang seluruh aplikasi, termasuk navigasi, layar token, dan dashboard admin.
+
+### Diperbaiki
+
+- Lompat dari pencarian kini berhenti tepat di kata yang dipilih.
+
+## 2026-11-11 sampai 2026-11-14
+
+### Ditambahkan
+
+- Tanya AI dengan riwayat percakapan. `[butuh BE]`
+- Aplikasi bisa dipasang di perangkat (PWA).
+
+## 2026-11-05
+
+### Ditambahkan
+
+- Menu Cheat sheet. `[butuh BE]`
+
+## 2026-10-25 sampai 2026-10-26
+
+### Ditambahkan
+
+- Masuk dengan token, progres tersimpan di server, impor progres lama, dan dashboard admin. `[butuh BE]`
+
+### Diubah
+
+- Aplikasi dipindah dari Vite + React ke Next.js 16. Alamat halaman memakai path biasa, dan link lama dengan `#` tetap dialihkan.

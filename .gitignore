@@ -52,3 +52,5 @@ next-env.d.ts
 !areas/*.md
 !docs/CONTEXT-CLAUDE.md
 !CLAUDE.md
+!CHANGELOG.md
+!STATUS.md
