@@ -14,18 +14,8 @@ import {
 } from "@/lib/simulasi/tampilan-itp";
 import { bagianUjian, type Ujian } from "@/lib/simulasi/ujian";
 
+import BilahWaktu from "./BilahWaktu";
 import LayarUjian, { BarisRincian, IsiTengah, TOMBOL } from "./LayarUjian";
-
-const WARNA: Record<BagianItp, string> = {
-  listening: "bg-listening text-on-listening",
-  structure: "bg-structure text-on-structure",
-  reading: "bg-reading text-on-reading",
-};
-const TEPI: Record<BagianItp, string> = {
-  listening: "border-2 border-on-listening",
-  structure: "border-2 border-on-structure",
-  reading: "border-2 border-on-reading",
-};
 
 interface AntarBagianProps {
   set: SetItp;
@@ -134,24 +124,10 @@ const AntarBagian = ({
           </p>
         </div>
         {/* Isinya sama dengan daftar di bawah. */}
-        <div aria-hidden className="flex gap-[3px]">
-          {urutan.map((b) => (
-            <span
-              key={b}
-              style={{ flexGrow: waktuBagian(set, b) }}
-              className={classNames(
-                "flex h-[34px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] px-2 text-[13px] font-bold whitespace-nowrap md:justify-start md:text-xs",
-                WARNA[b],
-                b === berikut && TEPI[b],
-              )}
-            >
-              <span className="max-md:hidden">
-                {NAMA_BAGIAN[b].pendek}&nbsp;
-              </span>
-              {isi(b).menit}
-            </span>
-          ))}
-        </div>
+        <BilahWaktu
+          bagian={urutan.map((b) => ({ bagian: b, ms: waktuBagian(set, b) }))}
+          berikut={berikut}
+        />
         <ol className="m-0 list-none p-0">
           {urutan.map((b) => {
             const { jumlah, terjawab, menit: lama } = isi(b);

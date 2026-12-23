@@ -70,6 +70,24 @@ const BarisTetap = ({
   });
 };
 
+/** Paragraf yang mengikuti lebar layar, tanpa nomor baris. */
+export const ParagrafAlir = ({
+  paragraf,
+  sorot,
+}: {
+  paragraf: string[][];
+  sorot: Sorot | null;
+}) =>
+  paragraf.map((baris, p) => (
+    <p key={p} className="m-0 mb-3.5">
+      <Teks
+        teks={baris.join(" ")}
+        mulai={sorot?.paragraf === p ? sorot.mulai : 0}
+        akhir={sorot?.paragraf === p ? sorot.akhir : 0}
+      />
+    </p>
+  ));
+
 interface BacaanSoalProps {
   bacaan: Bacaan;
   soal: SoalBaca;
@@ -114,15 +132,7 @@ const BacaanSoal = ({ bacaan, soal, nilai, onJawab }: BacaanSoalProps) => {
         {bernomor ? (
           <BarisTetap paragraf={bacaan.paragraf} sorot={sorot} />
         ) : (
-          bacaan.paragraf.map((baris, p) => (
-            <p key={p} className="m-0 mb-3.5">
-              <Teks
-                teks={baris.join(" ")}
-                mulai={sorot?.paragraf === p ? sorot.mulai : 0}
-                akhir={sorot?.paragraf === p ? sorot.akhir : 0}
-              />
-            </p>
-          ))
+          <ParagrafAlir paragraf={bacaan.paragraf} sorot={sorot} />
         )}
       </article>
       <section

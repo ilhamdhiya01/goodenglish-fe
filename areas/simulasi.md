@@ -8,8 +8,11 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 
 - `lib/simulasi/`
 - `stores/useSimulasiStore.ts`: ujian yang sedang berjalan
-- `const/simulasi-tujuan.constant.ts`
-- `components/features/simulasi/`: layar saat ujian, akarnya `UjianItp.tsx`
+- `stores/useHasilSimulasiStore.ts`: hasil dan tujuan
+- `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
+  WhatsApp admin; selama kosong tombolnya tidak tampil)
+- `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
+  tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: pintu masuk
   sementara, hanya di development
 - `public/simulasi/<id set>/`: audio
@@ -31,9 +34,11 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
   disinkronkan. Yang disimpan waktu selesainya, bukan sisa detik.
 - Lama audio ada di peta terpisah (`LamaAudio`), bukan di file soal. Tiap set
   harus lulus `periksaAudioItp` setelah audionya dibuat.
-- Id set baru didaftarkan di `SET_ITP` (`ujian.ts`); ujian dari set yang tidak
+- Set baru didaftarkan di `SET_ITP` (`daftar-set.ts`); ujian dari set yang tidak
   terdaftar dibuang.
-- `contoh/set-contoh.ts` hanya untuk tes, bukan soal rilis.
+- `contoh/` hanya untuk tes, bukan soal rilis: dua set kecil berwaktu pendek dan
+  satu berukuran asli. Audionya sama (`public/simulasi/contoh-itp-2` dan `-3`
+  adalah symlink).
 
 ### Layar ujian
 
@@ -50,6 +55,25 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 - Sudut kecil HP datang dari `:root:has([data-simulasi])` di `globals.css`,
   supaya layar lain tidak ikut berubah.
 
+### Hasil, tujuan, dan layar di luar ujian
+
+- Isi soal hanya dimuat saat ujian, hasil, atau pembahasan dibuka. Halaman
+  depan dan halaman set memakai `ISI_BAGIAN` (`tampilan-itp.ts`), jadi angkanya
+  untuk set berukuran asli, juga saat memakai set contoh kecil.
+- Hasil (`hasil.ts`) tidak pernah diubah. Id-nya dari set, mode, dan waktu
+  mulai, jadi satu ujian hanya tercatat sekali. Menggabungkan dua perangkat:
+  hasil menurut id, tujuan menurut `diubah` terbaru.
+- "Ulangan" dihitung dari semua hasil (`ulangan`), bukan disimpan, supaya tetap
+  benar setelah data digabung.
+- Jumlah benar di hasil dihitung saat ujian selesai, sedangkan halaman hasil
+  menghitung ulang dari isi soal. Kalau kunci soal rilis dikoreksi, angka di
+  kartu dan di halaman hasil bisa berbeda untuk hasil lama.
+- Saran "Paling cepat naik" dan "Target … kira-kira sama dengan …" dihitung
+  dari tabel skor di `saran-itp.ts`; caranya ditulis di sana.
+- Skor yang tampil harus berlabel "Perkiraan".
+- Hasil dan tujuan sementara disimpan di perangkat per token. Tahap 1c
+  memindahkannya ke progress key `simulasi`.
+
 ## Tes
 
-- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`

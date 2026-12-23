@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 
+import type { IsiSet, SetTerdaftar } from "@/lib/simulasi/daftar-set";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import {
   alamatAudio,
@@ -131,5 +132,31 @@ export const useUnduhAudio = (
         : "unduh",
     cobaLagi: () => setCoba((n) => n + 1),
     alamat,
+  };
+};
+
+/** Isi satu set, dimuat saat `s` diisi. */
+export const useIsiSet = (s: SetTerdaftar | undefined) => {
+  const [hasil, setHasil] = useState<{ id: string; isi: IsiSet | null }>();
+  const [coba, setCoba] = useState(0);
+  useEffect(() => {
+    if (!s) return;
+    let batal = false;
+    const terima = (isi: IsiSet | null) => {
+      if (!batal) setHasil({ id: s.id, isi });
+    };
+    s.muat().then(terima, () => terima(null));
+    return () => {
+      batal = true;
+    };
+  }, [s, coba]);
+  const ini = s && hasil?.id === s.id ? hasil : null;
+  return {
+    isi: ini?.isi ?? null,
+    gagal: !!ini && !ini.isi,
+    cobaLagi: () => {
+      setHasil(undefined);
+      setCoba((n) => n + 1);
+    },
   };
 };

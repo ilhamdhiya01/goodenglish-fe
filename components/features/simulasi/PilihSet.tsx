@@ -1,0 +1,368 @@
+import classNames from "classnames";
+import React, { useState } from "react";
+import type { IconType } from "react-icons";
+import {
+  LuAlignLeft,
+  LuBookOpen,
+  LuCheck,
+  LuHeadphones,
+  LuMessageCircle,
+} from "react-icons/lu";
+
+import ActionBar from "@/components/ui/action-bar";
+import Button from "@/components/ui/button";
+import TextButton from "@/components/ui/text-button";
+import { WA_ADMIN } from "@/const/kontak.constant";
+import {
+  type HasilSimulasi,
+  hasilTerakhir,
+  skorPenuh,
+  type TujuanAktif,
+  ulangan,
+} from "@/lib/simulasi/hasil";
+import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import {
+  ISI_BAGIAN,
+  NAMA_BAGIAN,
+  teksRentang,
+} from "@/lib/simulasi/tampilan-itp";
+import { bagianUjian, type Mode } from "@/lib/simulasi/ujian";
+
+import {
+  BARIS_AKSI,
+  Bulatan,
+  JudulLayar,
+  Kotak,
+  Layar,
+  TEBAL,
+  tepiPilih,
+} from "./Bagian";
+import { WARNA_BAGIAN } from "./BilahWaktu";
+import KartuSet from "./KartuSet";
+import { TOMBOL } from "./LayarUjian";
+
+const BAGIAN = bagianUjian("penuh");
+const MENIT_PENUH = BAGIAN.reduce((n, b) => n + ISI_BAGIAN[b].menit, 0);
+
+const IKON: Record<BagianItp, IconType> = {
+  listening: LuHeadphones,
+  structure: LuAlignLeft,
+  reading: LuBookOpen,
+};
+
+const ATURAN = [
+  "Audio diputar satu kali. Pertanyaannya hanya terdengar.",
+  "Bagian yang sudah lewat tidak bisa dibuka lagi.",
+  "Jawaban salah tidak mengurangi nilai.",
+];
+
+const IsiBagian = ({ bagian }: { bagian: BagianItp }) => {
+  const { nama, isi, soal, menit } = ISI_BAGIAN[bagian];
+  return (
+    <>
+      <span className="flex min-w-0 flex-1 flex-col gap-px">
+        <span className={classNames("leading-[21px] md:text-[15.5px]", TEBAL)}>
+          {nama}
+        </span>
+        <span className="text-[13.5px] leading-[19px] text-ink-2">{isi}</span>
+      </span>
+      <span className="flex shrink-0 flex-col items-end gap-px text-right">
+        <span className="text-sm leading-[21px] font-bold md:text-[15px]">
+          {menit} menit
+        </span>
+        <span className="text-[13.5px] leading-[19px] text-ink-2">
+          {soal} soal
+        </span>
+      </span>
+    </>
+  );
+};
+
+const PilihMode = ({
+  on,
+  judul,
+  teks,
+  onPilih,
+}: {
+  on: boolean;
+  judul: string;
+  teks: string;
+  onPilih: () => void;
+}) => (
+  <button
+    type="button"
+    aria-pressed={on}
+    onClick={onPilih}
+    className={classNames(
+      tepiPilih(on),
+      "flex min-h-[60px] flex-1 cursor-pointer flex-col px-3.5 py-[9px] focus-ring",
+    )}
+  >
+    <span
+      className={classNames("leading-[21px]", TEBAL, on && "text-accent-edge")}
+    >
+      {judul}
+    </span>
+    <span className="text-[13px] leading-[18px] text-ink-2">{teks}</span>
+  </button>
+);
+
+interface PilihSetProps {
+  /** Id set, urut Set 1, 2, 3. */
+  set: string[];
+  hasil: HasilSimulasi[];
+  tujuan: TujuanAktif;
+  /** Set dan mode yang terpilih saat layar dibuka. */
+  awal?: { set: string; mode: Mode };
+  onKembali: () => void;
+  onGanti: () => void;
+  onMulai: (set: string, mode: Mode) => void;
+  onHasil: (id: string) => void;
+}
+
+// Halaman set: pilih setnya, ujian penuh atau satu bagian, lalu mulai.
+const PilihSet = ({
+  set,
+  hasil,
+  tujuan,
+  awal,
+  onKembali,
+  onGanti,
+  onMulai,
+  onHasil,
+}: PilihSetProps) => {
+  const terakhir = (id: string, mode: Mode) => hasilTerakhir(hasil, id, mode);
+  const [dipilih, setDipilih] = useState(
+    () => awal?.set ?? set.find((id) => !terakhir(id, "penuh")) ?? set[0],
+  );
+  const [penuh, setPenuh] = useState(!awal || awal.mode === "penuh");
+  const [bagian, setBagian] = useState<BagianItp>(() => {
+    if (awal && awal.mode !== "penuh") return awal.mode;
+    return BAGIAN.find((b) => !terakhir(dipilih, b)) ?? "listening";
+  });
+
+  const mode: Mode = penuh ? "penuh" : bagian;
+  const no = set.indexOf(dipilih) + 1;
+  const sudah = terakhir(dipilih, mode);
+  const habis = set.every((id) => terakhir(id, "penuh"));
+  const yang = penuh ? `Set ${no}` : NAMA_BAGIAN[bagian].pendek;
+
+  return (
+    <Layar
+      judul="TOEFL ITP"
+      ke="Simulasi tes"
+      onKembali={onKembali}
+      className="max-w-[960px] gap-3.5 md:gap-6"
+    >
+      <div className="flex flex-col gap-1">
+        <JudulLayar>Pilih set</JudulLayar>
+        <div className="flex items-center gap-2">
+          <p className="m-0 text-ink-2">
+            {tujuan.target === null
+              ? "Tanpa target"
+              : `Target ${tujuan.target}`}{" "}
+            · {tujuan.label}
+          </p>
+          <TextButton
+            onClick={onGanti}
+            className="-my-3 inline-flex min-h-11 min-w-11 items-center text-sm! font-semibold!"
+          >
+            Ganti<span className="sr-only"> tujuan</span>
+          </TextButton>
+        </div>
+      </div>
+      <div className="grid gap-3.5 @min-[50rem]:grid-cols-[minmax(0,1fr)_300px] @min-[50rem]:items-start @min-[50rem]:gap-12">
+        <div className="flex min-w-0 flex-col gap-3.5 md:gap-4">
+          <div
+            role="group"
+            aria-label="Pilih set"
+            className="grid grid-cols-3 gap-2 md:gap-3"
+          >
+            {set.map((id, i) => {
+              const h = terakhir(id, "penuh");
+              return (
+                <KartuSet
+                  key={id}
+                  no={i + 1}
+                  on={id === dipilih}
+                  skor={h ? teksRentang(skorPenuh(h)) : null}
+                  ulangan={!!h && ulangan(hasil, h)}
+                  onPilih={() => setDipilih(id)}
+                />
+              );
+            })}
+          </div>
+          {penuh ? (
+            <>
+              <ul className="m-0 list-none p-0 max-md:order-1">
+                {BAGIAN.map((b) => {
+                  const Ikon = IKON[b];
+                  return (
+                    <li
+                      key={b}
+                      className="flex gap-3.5 border-t border-line py-[11px] md:py-[13px]"
+                    >
+                      <span
+                        aria-hidden
+                        className={classNames(
+                          "flex size-10 shrink-0 items-center justify-center rounded-md md:size-[42px]",
+                          WARNA_BAGIAN[b],
+                        )}
+                      >
+                        <Ikon size={20} />
+                      </span>
+                      <IsiBagian bagian={b} />
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="m-0 text-xs leading-[17px] text-ink-3 max-md:hidden">
+                Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ETS.
+              </p>
+            </>
+          ) : (
+            <div
+              role="group"
+              aria-label="Bagian yang dikerjakan"
+              className="flex flex-col gap-2 max-md:order-1"
+            >
+              <span aria-hidden className="leading-[21px] font-bold">
+                Bagian yang dikerjakan
+              </span>
+              {BAGIAN.map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  aria-pressed={b === bagian}
+                  onClick={() => setBagian(b)}
+                  className={classNames(
+                    tepiPilih(b === bagian),
+                    "flex cursor-pointer items-center gap-3.5 px-[15px] py-3 focus-ring",
+                  )}
+                >
+                  <Bulatan on={b === bagian} />
+                  <IsiBagian bagian={b} />
+                </button>
+              ))}
+            </div>
+          )}
+          {habis && (
+            <div className="@min-[50rem]:hidden">
+              <SetHabis />
+            </div>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-3.5 md:gap-[18px]">
+          {habis && (
+            <div className="hidden @min-[50rem]:block">
+              <SetHabis />
+            </div>
+          )}
+          <ActionBar className={BARIS_AKSI}>
+            <div
+              role="group"
+              aria-label="Cara mengerjakan"
+              className="flex gap-2 @min-[50rem]:flex-col"
+            >
+              <PilihMode
+                on={penuh}
+                judul="Ujian penuh"
+                teks={`${MENIT_PENUH} menit`}
+                onPilih={() => setPenuh(true)}
+              />
+              <PilihMode
+                on={!penuh}
+                judul="Per bagian"
+                teks={
+                  penuh
+                    ? "Pilih satu bagian"
+                    : `${ISI_BAGIAN[bagian].menit} menit`
+                }
+                onPilih={() => setPenuh(false)}
+              />
+            </div>
+            <div className="flex flex-row-reverse gap-2.5 @min-[50rem]:flex-col">
+              <Button
+                variant="cta"
+                className={classNames(
+                  TOMBOL,
+                  "flex-1 @min-[50rem]:flex-none",
+                  sudah && "max-md:px-3!",
+                )}
+                onClick={() => onMulai(dipilih, mode)}
+              >
+                {sudah ? "Ulangi" : "Mulai"} {yang}
+              </Button>
+              {sudah && (
+                <Button
+                  className={classNames(
+                    TOMBOL,
+                    "flex-1 max-md:px-3! @min-[50rem]:flex-none",
+                  )}
+                  onClick={() => onHasil(sudah.id)}
+                >
+                  <span>
+                    Lihat hasil
+                    <span className="max-md:hidden"> {yang}</span>
+                  </span>
+                </Button>
+              )}
+            </div>
+          </ActionBar>
+          {!penuh && (
+            <p className="m-0 text-sm leading-[21px] text-ink-2">
+              Waktunya sama dengan ujian penuh. Hasilnya hanya skor bagian ini,
+              bukan skor total.
+            </p>
+          )}
+          {penuh && !habis && (
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm leading-5 text-ink-2">
+              {ATURAN.map((a) => (
+                <li key={a} className="flex gap-2.5">
+                  <LuCheck
+                    aria-hidden
+                    size={16}
+                    strokeWidth={2.5}
+                    className="mt-0.5 shrink-0 text-ink"
+                  />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          )}
+          {penuh && (
+            <p className="m-0 text-xs leading-[17px] text-ink-3 md:hidden">
+              Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ETS.
+            </p>
+          )}
+        </div>
+      </div>
+    </Layar>
+  );
+};
+
+/** Semua set sudah selesai: set baru diminta lewat admin. */
+const SetHabis = () => (
+  <Kotak>
+    <h3 className={classNames("m-0 text-[15px] leading-[21px]", TEBAL)}>
+      Ketiga set sudah selesai
+    </h3>
+    <p className="m-0 mt-1 text-sm leading-[21px] text-ink-2">
+      Mau set baru? Hubungi admin. Set lama boleh diulang, dan skornya ditandai
+      “ulangan” karena soalnya sudah pernah kamu lihat.
+    </p>
+    {WA_ADMIN && (
+      <a
+        href={`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent("Halo admin, saya mau set baru untuk simulasi TOEFL ITP.")}`}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[15px] font-semibold text-ink no-underline focus-ring hover:bg-paper"
+      >
+        <LuMessageCircle aria-hidden size={18} />
+        Hubungi admin
+      </a>
+    )}
+  </Kotak>
+);
+
+export default PilihSet;
