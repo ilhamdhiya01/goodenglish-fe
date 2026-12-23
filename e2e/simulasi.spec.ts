@@ -1,7 +1,21 @@
-import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import { expect, test } from "./support/fixtures";
+import {
+  audioBerjalan,
+  banner,
+  judul,
+  mulaiPerBagian,
+  mundurkan,
+  next,
+  pilih,
+  rekamAudio,
+  simpanan,
+  sisa,
+  tanpaGeser,
+  tanpaPelanggaran,
+  tombol,
+} from "./support/simulasi";
 
 // Simulasi TOEFL ITP (docs/simulasi-tes/RENCANA.md, Tahap 1b) lewat
 // /dev/simulasi dengan set contoh. Set 1 dan 2 berwaktu pendek (Listening 65,
@@ -12,82 +26,6 @@ const HALAMAN = "/dev/simulasi";
 const HASIL = "ge-simulasi-v1:dev";
 const UJIAN = "ge-simulasi-ujian-v1:dev";
 
-const simpanan = (page: Page, kunci: string) =>
-  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), kunci);
-
-const tombol = (page: Page, name: string | RegExp) =>
-  page.getByRole("button", { name, exact: true });
-
-const judul = (page: Page, name: string | RegExp) =>
-  page.getByRole("heading", { name, exact: true });
-
-const banner = (page: Page) =>
-  page.getByRole("region", { name: "Ujian yang belum selesai" });
-
-const pilih = (page: Page, no: number, teks: string) =>
-  page
-    .getByRole("group", { name: `Question ${no}`, exact: true })
-    .getByRole("button", { name: teks, exact: true });
-
-const next = (page: Page) => tombol(page, "Next").click();
-
-/** Sisa waktu di layar ujian, dalam detik. */
-const sisa = async (page: Page) => {
-  const [m, s] = (
-    await page.getByRole("timer", { name: "Time left" }).innerText()
-  )
-    .trim()
-    .split(":")
-    .map(Number);
-  return m * 60 + s;
-};
-
-/** Tidak ada yang bisa (atau terpotong karena) digeser menyamping. Daftar
- * nomor di desktop memang digulir, jadi dikecualikan. */
-const tanpaGeser = async (page: Page, layar: string) => {
-  const lebar = await page.evaluate(() => {
-    const salah: string[] = [];
-    const d = document.documentElement;
-    if (d.scrollWidth > window.innerWidth)
-      salah.push(`halaman ${d.scrollWidth} > ${window.innerWidth}`);
-    for (const el of document.querySelectorAll<HTMLElement>("body *")) {
-      if (el.clientWidth <= 1 || el.getAttribute("role") === "toolbar")
-        continue;
-      const s = getComputedStyle(el);
-      if (s.overflowX === "visible" || s.textOverflow === "ellipsis") continue;
-      if (el.scrollWidth > el.clientWidth + 1)
-        salah.push(
-          `${el.tagName}.${el.className} ${el.scrollWidth} > ${el.clientWidth}`,
-        );
-    }
-    return salah;
-  });
-  expect(lebar, `geser menyamping di ${layar}`).toEqual([]);
-};
-
-const tanpaPelanggaran = async (page: Page, layar: string) => {
-  await page.evaluate(() => document.fonts.ready);
-  // Animasi masuk (dialog, lembar) membuat kontras terbaca salah.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
-        .map((a) => a.finished.catch(() => null)),
-    ),
-  );
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect
-    .soft(
-      violations.map(
-        (v) =>
-          `${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(" ")).join("\n  ")}`,
-      ),
-      `axe di ${layar}`,
-    )
-    .toEqual([]);
-};
-
 /** Dari halaman depan sampai halaman set. */
 const pilihTujuan = async (page: Page) => {
   await page.goto(HALAMAN);
@@ -96,17 +34,6 @@ const pilihTujuan = async (page: Page) => {
   await tombol(page, /^Beasiswa S2 dalam negeri/).click();
   await tombol(page, "Pakai tujuan ini").click();
   await expect(judul(page, "Pilih set")).toBeVisible();
-};
-
-const mulaiPerBagian = async (page: Page, set: number, bagian: string) => {
-  await tombol(page, new RegExp(`^Set ${set}`)).click();
-  await tombol(page, /^Per bagian/).click();
-  await page
-    .getByRole("group", { name: "Bagian yang dikerjakan" })
-    .getByRole("button", { name: new RegExp(`^${bagian}`) })
-    .click();
-  const nama = bagian.split(" ")[0];
-  await tombol(page, new RegExp(`^(Mulai|Ulangi) ${nama}$`)).click();
 };
 
 /** Structure set 1: soal 1 dan 3 benar, soal 2 dan 4 salah. */
@@ -126,48 +53,6 @@ const selesaikan = async (page: Page) => {
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Selesaikan" }).click();
 };
-
-/** Ubah penyimpanan dari halaman lain di asal yang sama, saat menu Simulasi
- * tidak berjalan: ujian dimundurkan `ms`, seperti selama itu ditinggal. */
-const mundurkan = async (page: Page, ms: number) => {
-  await page.goto("/dev/ui");
-  await page.evaluate(
-    ([k, n]) => {
-      const u = JSON.parse(localStorage.getItem(k as string)!);
-      for (const c of Object.values<Record<string, number | null>>(u.bagian))
-        if (c.ditutup === null)
-          for (const f of ["mulai", "selesai", "terlihat"])
-            c[f] = c[f]! - (n as number);
-      localStorage.setItem(k as string, JSON.stringify(u));
-    },
-    [UJIAN, ms],
-  );
-};
-
-const rekamAudio = (page: Page) =>
-  page.addInitScript(() => {
-    const w = window as unknown as { __audio: HTMLMediaElement[] };
-    w.__audio = [];
-    const asli = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () {
-      if (!w.__audio.includes(this)) w.__audio.push(this);
-      return asli.call(this);
-    };
-  });
-
-/** Ada audio yang benar-benar berjalan (posisinya maju). */
-const audioBerjalan = (page: Page) =>
-  expect
-    .poll(
-      () =>
-        page.evaluate(() =>
-          (window as unknown as { __audio: HTMLMediaElement[] }).__audio.some(
-            (a) => !a.paused && a.currentTime > 0.2,
-          ),
-        ),
-      { timeout: 10_000 },
-    )
-    .toBe(true);
 
 const mulaiListening = async (page: Page) => {
   await expect(judul(page, "Cek suara dulu")).toBeVisible();
@@ -486,7 +371,11 @@ test("Listening setelah reload: audio terus berjalan, lanjut ke soal yang tepat"
   // Sekitar detik ke-29: soal 3 baru ditanyakan (boleh dijawab sampai 36).
   // Soal 2 sudah lewat tanpa dijawab.
   const u = await simpanan(page, UJIAN);
-  await mundurkan(page, 29_000 - (Date.now() - u.bagian.listening.mulai));
+  await mundurkan(
+    page,
+    29_000 - (Date.now() - u.bagian.listening.mulai),
+    UJIAN,
+  );
   await page.goto(HALAMAN);
   await tombol(page, "Lanjutkan").click();
   await expect(judul(page, "Audio terus berjalan")).toBeVisible();
@@ -509,9 +398,9 @@ test("Listening setelah reload: audio terus berjalan, lanjut ke soal yang tepat"
   });
 
   // Waktu Listening habis selama aplikasi ditutup.
-  await mundurkan(page, 60_000);
+  await mundurkan(page, 60_000, UJIAN);
   await page.goto(HALAMAN);
-  await expect(judul(page, "Structure belum dimulai")).toBeVisible();
+  await expect(judul(page, "TOEFL ITP Set 1, lanjut Structure")).toBeVisible();
   await tombol(page, "Lanjutkan").click();
   await expect(judul(page, "Listening selesai")).toBeVisible();
   await expect(page.getByText("2 dari 6 terjawab")).toBeVisible();
@@ -524,13 +413,13 @@ test("ujian penuh: waktu Structure habis saat ditinggal, bagiannya terkunci", as
   await tombol(page, "Mulai Set 1").click();
   await mulaiListening(page);
   await expect(judul(page, "Part A directions")).toBeVisible();
-  await mundurkan(page, 70_000);
+  await mundurkan(page, 70_000, UJIAN);
   await page.goto(HALAMAN);
   await tombol(page, "Lanjutkan").click();
   await tombol(page, "Mulai Structure").click();
   await pilih(page, 1, "rings").click();
 
-  await mundurkan(page, 40_000);
+  await mundurkan(page, 40_000, UJIAN);
   await page.goto(HALAMAN);
   await expect(judul(page, /Set 1, tinggal Reading$/)).toBeVisible();
   await tombol(page, "Lanjutkan").click();
