@@ -26,6 +26,7 @@ import { usePlanStore } from "@/stores/usePlanStore";
 
 import InstallNudge, { useInstallNudge } from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
+import PengingatNudge, { usePengingatNudge } from "../PengingatNudge";
 import PlanOrbit from "../PlanOrbit";
 import Sapaan, { Balon, Isi, useSapaan } from "../Sapaan";
 import SkyIcon, { type DayPart } from "../SkyIcon";
@@ -87,6 +88,15 @@ const PlanPage = React.memo(() => {
   // Day done with no greeting (none today, or not closed): a quiet bubble.
   const beres = !next && !sapa && !ditutup;
   const pasang = !sapa && !beres && nudge;
+  // A finished day is when the reminder is offered, in the same bubble.
+  const pengingat = usePengingatNudge(T);
+  const selesai =
+    sapa?.jenis === "selesai"
+      ? sapa.judul
+      : beres
+        ? "Selesai untuk hari ini."
+        : null;
+  const tawar = selesai !== null && pengingat;
   const pakai = hari.langkah.find((l) => l.aksi === "pakai_kalimat");
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
@@ -307,8 +317,9 @@ const PlanPage = React.memo(() => {
             </div>
           )}
 
-          {sapa && <Sapaan s={sapa} onClose={tutupSapa} />}
-          {beres && (
+          {tawar && <PengingatNudge judul={selesai} nudge={tawar} />}
+          {sapa && !tawar && <Sapaan s={sapa} onClose={tutupSapa} />}
+          {beres && !tawar && (
             <Balon role="status" className="pr-4">
               <Isi judul="Selesai untuk hari ini." teks="Sampai besok." />
             </Balon>
