@@ -190,7 +190,7 @@ Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **targ
 | IELTS | S2 luar negeri (LPDP) → Academic                      | 6,5                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
 | IELTS | S3 luar negeri (LPDP) → Academic                      | 7,0                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
 | IELTS | Visa kerja Australia ("Competent") → Academic atau GT | 6 di **tiap** bagian          | Halaman resmi terbaca                                                    |
-| IELTS | Pindah ke Kanada (Express Entry, CLB 7) → GT          | 6,0 di **tiap** bagian        | Halaman resmi belum terbaca                                              |
+| IELTS | Pindah ke Kanada (Express Entry, CLB 7) → GT          | 6,0 di **tiap** bagian        | Halaman resmi terbaca (2026-12-24)                                       |
 | iBT   | S2 dalam negeri (61) · S3 dalam negeri (70)           | 4                             | Skor lama dari buku panduan resmi LPDP; skala baru belum disebut di sana |
 | iBT   | S2 luar negeri (80)                                   | 4,5                           | sama                                                                     |
 | iBT   | S3 luar negeri (94)                                   | 5                             | Sumber berbeda-beda                                                      |
@@ -334,9 +334,9 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 
 ### Tahap 2: TOEIC L&R
 
-- [ ] **2a.** Foto, grafik (HTML/SVG, bukan gambar), tandai soal, layar tinjau. → Unit test dan e2e.
-- [ ] **2b.** TOEIC Set 1, 2, 3: 3 × 200 = 600 soal, 18 foto, audio dengan jeda 5/8/12 detik. → Pemeriksaan bagian 6; Listening tiap set selesai dalam 43–47 menit.
-- [ ] **2c.** Siap rilis seperti 1e.
+- [x] **2a.** Foto, grafik (HTML/SVG, bukan gambar), tandai soal, layar tinjau. → Unit test dan e2e.
+- [x] **2b.** TOEIC Set 1, 2, 3: 3 × 200 = 600 soal, 18 foto, audio dengan jeda 5/8/12 detik. → Pemeriksaan bagian 6; Listening tiap set selesai dalam 43–47 menit.
+- [x] **2c.** Siap rilis seperti 1e.
 
 ### Tahap 3: IELTS
 
@@ -362,9 +362,9 @@ Tidak dikerjakan: PTE, Duolingo, Cambridge, versi TOEIC adaptif, pengawasan anti
 - **Skor bisa meleset.** Hanya ITP yang punya tabel resmi. TOEIC dan iBT memakai rentang buatan sendiri yang belum divalidasi.
 - **Penilaian AI untuk esai** di penelitian hanya cocok sedang dengan penilai manusia, jadi selalu berlabel perkiraan.
 - **Aksen** Australia, Kanada, dan Selandia Baru tidak tersedia.
-- **Merek:** ETS melarang logo dan soal aslinya, dan meminta catatan "This product is not endorsed or approved by ETS." Aturan merek IELTS **belum dicek**; wajib sebelum Tahap 3.
+- **Merek:** ETS melarang logo dan soal aslinya, dan meminta catatan "This product is not endorsed or approved by ETS." IELTS (dicek 2026-12-24): [pernyataan resminya](https://ielts.org/legal/ielts-copyright-and-trade-mark-statement) melarang memakai merek dan logo IELTS tanpa izin serta menyalin materinya, dan tidak membahas tes latihan pihak ketiga. Halaman hukum Cambridge dan IDP tidak bisa dibaca. Jadi: tanpa logo, tanpa soal resmi, nama "IELTS" hanya untuk menyebut tes yang dilatih, dan ada catatan bahwa simulasi ini tidak dibuat atau disetujui pemilik IELTS. Risikonya tidak hilang; keputusan merilis ada di pemilik.
 - **Visa Australia di iBT: dihapus (keputusan pemilik).** Visa memakai tes terpisah, "TOEFL iBT Australia" (sekitar 2 jam), bukan iBT biasa. Sejak 21 Januari 2026 pesertanya harus memilih "Taking TOEFL for Australia" saat mendaftar. Penggantinya satu kalimat di layar tujuan: "Untuk visa Australia, tesnya TOEFL iBT Australia, bukan yang ini. Kamu bisa berlatih lewat IELTS." Yang belum terbaca di sumber resmi: apakah skala baru 1–6 benar-benar ditolak. Padanan skor per bagian ternyata ada di [ETS](https://www.ets.org/toefl/institutions/ibt/compare-scores.html), jadi bisa dipakai untuk tujuan lain.
-- **Belum terverifikasi:** dokumen resmi KAI, halaman resmi Kanada, syarat IELTS untuk visa Inggris, jeda resmi Listening ITP dan IELTS, cara instansi Indonesia membaca skala baru iBT.
+- **Belum terverifikasi:** dokumen resmi KAI, syarat IELTS untuk visa Inggris, jeda resmi Listening ITP dan IELTS, cara instansi Indonesia membaca skala baru iBT.
 
 ## 9. Keputusan UI/UX
 
