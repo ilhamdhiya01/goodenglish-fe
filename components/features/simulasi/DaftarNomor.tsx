@@ -13,7 +13,8 @@ interface NomorProps {
   onPilih: (indeks: number) => void;
 }
 
-const gaya = (kini: boolean, terjawab: boolean) =>
+/** Warna satu kotak nomor. */
+export const gayaNomor = (kini: boolean, terjawab: boolean) =>
   classNames(
     "flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-[13px] font-bold tabular-nums focus-ring",
     kini
@@ -23,7 +24,7 @@ const gaya = (kini: boolean, terjawab: boolean) =>
         : "border border-line bg-surface text-ink hover:bg-sunken",
   );
 
-const nama = (no: number, terjawab: boolean) =>
+export const namaNomor = (no: number, terjawab: boolean) =>
   `Question ${no}${terjawab ? ", answered" : ""}`;
 
 /** Desktop: satu baris nomor. Satu perhentian Tab, berpindah dengan panah;
@@ -64,9 +65,9 @@ export const BarisNomor = ({ nomor, kini, jawaban, onPilih }: NomorProps) => {
             type="button"
             tabIndex={k === i ? 0 : -1}
             aria-current={k === i || undefined}
-            aria-label={nama(no, terjawab)}
+            aria-label={namaNomor(no, terjawab)}
             onClick={() => onPilih(k)}
-            className={classNames("size-[30px]", gaya(k === i, terjawab))}
+            className={classNames("size-[30px]", gayaNomor(k === i, terjawab))}
           >
             {no}
           </button>
@@ -116,12 +117,12 @@ export const LembarNomor = ({
                 key={no}
                 type="button"
                 aria-current={no === kini || undefined}
-                aria-label={nama(no, ada)}
+                aria-label={namaNomor(no, ada)}
                 onClick={() => {
                   onPilih(k);
                   onTutup();
                 }}
-                className={classNames("h-11", gaya(no === kini, ada))}
+                className={classNames("h-11", gayaNomor(no === kini, ada))}
               >
                 {no}
               </button>

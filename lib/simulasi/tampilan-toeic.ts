@@ -1,0 +1,69 @@
+import type { JadwalToeic, PartListening } from "@/lib/simulasi/jadwal-toeic";
+import type { Blok, SetToeic } from "@/lib/simulasi/toeic.types";
+
+// Hitungan dan teks untuk layar ujian TOEIC. Semuanya fungsi murni.
+
+/** Petunjuk tiap part. Suaranya (petunjuk-1 sampai 4.mp3) membacakan persis
+ * teks ini. */
+export const TEKS_PETUNJUK_TOEIC: Record<PartListening, string> = {
+  1: "Part 1. For each question, you will see a photo and hear four statements about it. The statements are played once and are not written on the screen. Choose the statement that best describes the photo, A, B, C, or D.",
+  2: "Part 2. You will hear a question or a statement, followed by three responses. They are played once and are not written on the screen. Choose the best response, A, B, or C.",
+  3: "Part 3. You will hear conversations between two or more people. For each conversation, answer three questions. The conversations are played once. Some of them come with a graphic, such as a price list or a schedule.",
+  4: "Part 4. You will hear short talks given by one speaker. For each talk, answer three questions. The talks are played once. Some of them come with a graphic, such as a map key or a schedule.",
+};
+
+/** Audio dan foto yang masih dibutuhkan `lewat` milidetik setelah Listening
+ * dimulai, urut waktunya. */
+export const berkasListening = (
+  set: SetToeic,
+  jadwal: JadwalToeic,
+  lewat: number,
+): string[] => [
+  ...new Set(
+    jadwal.langkah
+      .filter((l) => l.selesai > lewat)
+      .flatMap((l) => [
+        ...(l.audio ? [l.audio] : []),
+        ...(l.part === 1 && l.rekaman !== null
+          ? [set.part1[l.rekaman].foto.berkas]
+          : []),
+      ]),
+  ),
+];
+
+/** Nama grafiknya saja: "conversation and price list" → "price list". */
+export const namaGrafik = (rujukan: string): string =>
+  rujukan.replace(/^.*? and /, "");
+
+/**
+ * Mengganti tiap "___" di teks Part 6 dengan "___131___", urut nomor soalnya,
+ * supaya tiap rumpang bisa digambar tanpa menghitung lagi.
+ */
+export const nomoriRumpang = (teks: Blok[], nomor: number[]): Blok[] => {
+  let i = 0;
+  const isi = (s: string) => s.replace(/___/g, () => `___${nomor[i++]}___`);
+  return teks.map((b): Blok => {
+    if (b.tipe === "isian")
+      return {
+        ...b,
+        isi: b.isi.map(([l, n]): [string, string] => [isi(l), isi(n)]),
+      };
+    if (b.tipe === "daftar") return { ...b, isi: b.isi.map(isi) };
+    if (b.tipe === "tabel")
+      return {
+        ...b,
+        kolom: b.kolom.map(isi),
+        baris: b.baris.map((r) => r.map(isi)),
+      };
+    return { ...b, teks: isi(b.teks) };
+  });
+};
+
+/** Teks dari nomoriRumpang, dipotong; `no` = nomor soal di rumpangnya. */
+export const pecahRumpang = (
+  teks: string,
+): { teks: string; no: number | null }[] =>
+  teks
+    .split(/___(\d+)___/)
+    .map((t, i) => ({ teks: t, no: i % 2 ? Number(t) : null }))
+    .filter((p) => p.teks);

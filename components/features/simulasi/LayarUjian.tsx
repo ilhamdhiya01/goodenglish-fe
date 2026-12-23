@@ -1,11 +1,21 @@
 import classNames from "classnames";
 import React, { useEffect, useRef } from "react";
-import { LuTimer, LuX } from "react-icons/lu";
+import { LuEye, LuTimer, LuX } from "react-icons/lu";
 
 import IconButton from "@/components/ui/icon-button";
+import type { Tes } from "@/lib/simulasi/data";
 import { jam, kabarSisa } from "@/lib/simulasi/tampilan-itp";
 
+const NAMA_TES: Record<Tes, string> = { itp: "TOEFL ITP", toeic: "TOEIC" };
+
+/** Kepala layar Listening di luar soal. */
+export const JUDUL_LISTENING: Record<Tes, string> = {
+  itp: "Section 1 · Listening",
+  toeic: "Listening",
+};
+
 interface LayarUjianProps {
+  tes?: Tes;
   /** Kepala layar di HP: dua baris. */
   judulHp: string;
   subHp?: string;
@@ -15,6 +25,9 @@ interface LayarUjianProps {
   posisi?: string;
   /** Sisa waktu; kosong kalau waktunya tidak berjalan. */
   sisa?: number;
+  /** TOEIC Reading: waktunya bisa disembunyikan. */
+  onWaktu?: () => void;
+  waktuTersembunyi?: boolean;
   /** Layar soal berbahasa Inggris, selain itu Indonesia. */
   inggris?: boolean;
   onKeluar: () => void;
@@ -24,11 +37,14 @@ interface LayarUjianProps {
 // Kerangka semua layar ujian: kepala dengan timer dan ✕, lalu isinya. Menutupi
 // seluruh layar. data-simulasi memperkecil sudut kotak di HP (globals.css).
 const LayarUjian = ({
+  tes = "itp",
   judulHp,
   subHp,
   sub,
   posisi,
   sisa,
+  onWaktu,
+  waktuTersembunyi,
   inggris,
   onKeluar,
   children,
@@ -58,7 +74,7 @@ const LayarUjian = ({
           )}
         </div>
         <div className="flex min-w-0 flex-1 items-baseline gap-3 max-md:hidden">
-          <span className="shrink-0 font-bold">TOEFL ITP</span>
+          <span className="shrink-0 font-bold">{NAMA_TES[tes]}</span>
           <span className="truncate text-sm font-semibold text-ink-2">
             {sub}
           </span>
@@ -68,17 +84,38 @@ const LayarUjian = ({
             {posisi}
           </span>
         )}
-        {sisa !== undefined && (
-          <>
-            <span
-              role="timer"
-              aria-label="Time left"
-              lang="en"
-              className="inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums"
-            >
-              <LuTimer aria-hidden size={16} />
-              {jam(sisa)}
+        {onWaktu && (
+          <button
+            type="button"
+            lang="en"
+            onClick={onWaktu}
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums focus-ring"
+          >
+            {!waktuTersembunyi && (
+              <>
+                <LuTimer aria-hidden size={16} />
+                {jam(sisa ?? 0)}
+              </>
+            )}
+            <LuEye aria-hidden size={17} className="text-ink-2" />
+            <span className={waktuTersembunyi ? undefined : "sr-only"}>
+              {waktuTersembunyi ? "Show time" : "Hide time"}
             </span>
+          </button>
+        )}
+        {sisa !== undefined && !waktuTersembunyi && (
+          <>
+            {!onWaktu && (
+              <span
+                role="timer"
+                aria-label="Time left"
+                lang="en"
+                className="inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums"
+              >
+                <LuTimer aria-hidden size={16} />
+                {jam(sisa)}
+              </span>
+            )}
             <span role="status" lang="en" className="sr-only">
               {kabarSisa(sisa)}
             </span>

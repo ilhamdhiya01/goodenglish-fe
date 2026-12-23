@@ -4,13 +4,12 @@ import { LuCheck } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
-import { waktuBagian } from "@/lib/simulasi/jadwal-itp";
-import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { Tes } from "@/lib/simulasi/data";
+import type { BagianItp } from "@/lib/simulasi/simulasi.types";
 import {
   jumlahTerjawab,
   menit,
   NAMA_BAGIAN,
-  nomorBagian,
 } from "@/lib/simulasi/tampilan-itp";
 import { bagianUjian, type Ujian } from "@/lib/simulasi/ujian";
 
@@ -18,7 +17,11 @@ import BilahWaktu from "./BilahWaktu";
 import LayarUjian, { BarisRincian, IsiTengah, TOMBOL } from "./LayarUjian";
 
 interface AntarBagianProps {
-  set: SetItp;
+  tes: Tes;
+  /** Nomor soal satu bagian. */
+  nomor: (b: BagianItp) => number[];
+  /** Lama satu bagian, milidetik. */
+  waktu: (b: BagianItp) => number;
   ujian: Ujian;
   /** Bagian yang baru ditutup. */
   tadi: BagianItp;
@@ -31,20 +34,22 @@ interface AntarBagianProps {
 // ditutup karena waktunya habis memakai layar yang mengatakannya; Listening
 // tidak, karena memang selalu berjalan sampai waktunya habis.
 const AntarBagian = ({
-  set,
+  tes,
+  nomor,
+  waktu,
   ujian,
   tadi,
   berikut,
   onMulai,
   onKeluar,
 }: AntarBagianProps) => {
-  const urutan = bagianUjian(ujian.mode, "itp");
+  const urutan = bagianUjian(ujian.mode, tes);
   const isi = (b: BagianItp) => {
-    const nomor = nomorBagian(set, b);
+    const nos = nomor(b);
     return {
-      jumlah: nomor.length,
-      terjawab: jumlahTerjawab(nomor, ujian.bagian[b]?.jawaban ?? {}),
-      menit: menit(waktuBagian(set, b)),
+      jumlah: nos.length,
+      terjawab: jumlahTerjawab(nos, ujian.bagian[b]?.jawaban ?? {}),
+      menit: menit(waktu(b)),
     };
   };
   const { pendek } = NAMA_BAGIAN[tadi];
@@ -71,6 +76,7 @@ const AntarBagian = ({
     const [a, b] = [isi(tadi), isi(berikut)];
     return (
       <LayarUjian
+        tes={tes}
         judulHp={seksi}
         subHp="Selesai"
         sub={seksi}
@@ -105,6 +111,7 @@ const AntarBagian = ({
   const selesai = urutan.filter((b) => ujian.bagian[b]?.ditutup).length;
   return (
     <LayarUjian
+      tes={tes}
       judulHp="Antar bagian"
       subHp={`${selesai} dari ${urutan.length} bagian selesai`}
       sub="Antar bagian"
@@ -125,7 +132,7 @@ const AntarBagian = ({
         </div>
         {/* Isinya sama dengan daftar di bawah. */}
         <BilahWaktu
-          bagian={urutan.map((b) => ({ bagian: b, ms: waktuBagian(set, b) }))}
+          bagian={urutan.map((b) => ({ bagian: b, ms: waktu(b) }))}
           berikut={berikut}
         />
         <ol className="m-0 list-none p-0">

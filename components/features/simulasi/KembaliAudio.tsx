@@ -3,13 +3,20 @@ import React from "react";
 
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
+import type { Tes } from "@/lib/simulasi/data";
 import { lamaKasar, rentangNomor } from "@/lib/simulasi/tampilan-itp";
 
 import { BarisUnduh } from "./CekSuara";
 import type { Unduhan } from "./hooks";
-import LayarUjian, { BarisRincian, IsiTengah, TOMBOL } from "./LayarUjian";
+import LayarUjian, {
+  BarisRincian,
+  IsiTengah,
+  JUDUL_LISTENING,
+  TOMBOL,
+} from "./LayarUjian";
 
 interface KembaliAudioProps {
+  tes: Tes;
   sisa: number;
   /** Lama aplikasi tertutup, milidetik. */
   keluar: number;
@@ -24,6 +31,7 @@ interface KembaliAudioProps {
 // Listening masih berjalan tetapi pemutarnya belum terbuka: setelah reload,
 // atau saat browser menolak bersuara. Satu ketukan menyalakannya lagi.
 const KembaliAudio = ({
+  tes,
   sisa,
   keluar,
   soal,
@@ -33,9 +41,10 @@ const KembaliAudio = ({
   onKeluar,
 }: KembaliAudioProps) => (
   <LayarUjian
-    judulHp="Section 1 · Listening"
+    tes={tes}
+    judulHp={JUDUL_LISTENING[tes]}
     subHp={`Sisa ${lamaKasar(sisa)}`}
-    sub="Section 1 · Listening"
+    sub={JUDUL_LISTENING[tes]}
     onKeluar={onKeluar}
   >
     <IsiTengah

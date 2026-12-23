@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import type { IsiSet, SetTerdaftar } from "@/lib/simulasi/daftar-set";
-import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
+import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
 import {
   alamatAudio,
   kemajuanUnduh,
@@ -142,13 +142,13 @@ export const useUnduhAudio = (
 };
 
 /** Isi satu set, dimuat saat `s` diisi. */
-export const useIsiSet = (s: SetTerdaftar | undefined) => {
-  const [hasil, setHasil] = useState<{ id: string; isi: IsiSet | null }>();
+export const useIsiSet = <S = SetItp>(s: SetTerdaftar<S> | undefined) => {
+  const [hasil, setHasil] = useState<{ id: string; isi: IsiSet<S> | null }>();
   const [coba, setCoba] = useState(0);
   useEffect(() => {
     if (!s) return;
     let batal = false;
-    const terima = (isi: IsiSet | null) => {
+    const terima = (isi: IsiSet<S> | null) => {
       if (!batal) setHasil({ id: s.id, isi });
     };
     s.muat().then(terima, () => terima(null));

@@ -1,35 +1,73 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
-  buatJadwal,
-  type JadwalListening,
-  PETUNJUK_ITP,
+  type Jadwal,
   posisiListening,
   soalTerlewat,
+} from "@/lib/simulasi/jadwal";
+import {
+  buatJadwal,
+  PETUNJUK_ITP,
   waktuBagian,
 } from "@/lib/simulasi/jadwal-itp";
+import {
+  buatJadwalToeic,
+  PETUNJUK_TOEIC,
+  waktuBagianToeic,
+} from "@/lib/simulasi/jadwal-toeic";
 import {
   buatPemutar,
   type Pemutar,
   type Seharusnya,
 } from "@/lib/simulasi/pemutar-listening";
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
+import { soalBagianToeic } from "@/lib/simulasi/soal-toeic";
 import { menit, soalBerikut } from "@/lib/simulasi/tampilan-itp";
-import type { CatatanBagian } from "@/lib/simulasi/ujian";
+import { berkasListening } from "@/lib/simulasi/tampilan-toeic";
+import type { SetToeic } from "@/lib/simulasi/toeic.types";
+import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import CekSuara from "./CekSuara";
 import { useDetak, useUnduhAudio } from "./hooks";
 import KembaliAudio from "./KembaliAudio";
 import LayarListening from "./LayarListening";
+import LayarListeningToeic from "./LayarListeningToeic";
 
-const seharusnya = (jadwal: JadwalListening, mulai: number): Seharusnya => {
+const seharusnya = (jadwal: Jadwal, mulai: number): Seharusnya => {
   const p = posisiListening(jadwal, Date.now() - mulai);
   return { audio: p?.langkah.audio ?? null, detik: p?.detik ?? 0 };
 };
 
+/** Yang berbeda di tiap tes. */
+const isiTes = (set: SetItp | SetToeic, lama: LamaAudio) => {
+  if ("structure" in set) {
+    const jadwal = buatJadwal(set, lama);
+    return {
+      tes: "itp" as const,
+      set,
+      jadwal,
+      contoh: PETUNJUK_ITP.A,
+      ringkas: `${set.listening.reduce((n, r) => n + r.soal.length, 0)} soal, ${menit(waktuBagian(set, "listening"))} menit`,
+      berkas: (lewat: number) =>
+        jadwal.langkah.flatMap((l) =>
+          l.audio && l.selesai > lewat ? [l.audio] : [],
+        ),
+    };
+  }
+  const jadwal = buatJadwalToeic(set, lama);
+  return {
+    tes: "toeic" as const,
+    set,
+    jadwal,
+    contoh: PETUNJUK_TOEIC[1],
+    ringkas: `${soalBagianToeic(set, "listening").length} soal, sekitar ${menit(waktuBagianToeic(set, "listening", jadwal)!)} menit`,
+    berkas: (lewat: number) => berkasListening(set, jadwal, lewat),
+  };
+};
+
 interface BagianListeningProps {
-  set: SetItp;
+  set: SetItp | SetToeic;
   lama: LamaAudio;
   /** Kosong selama bagian ini belum dimulai. */
   catatan?: CatatanBagian;
@@ -48,15 +86,14 @@ const BagianListening = ({
   sisa,
   onKeluar,
 }: BagianListeningProps) => {
-  const jadwal = useMemo(() => buatJadwal(set, lama), [set, lama]);
+  const isi = useMemo(() => isiTes(set, lama), [set, lama]);
+  const { tes, jadwal } = isi;
   const mulai = catatan?.mulai;
   const lewat = mulai === undefined ? 0 : Math.max(0, now - mulai);
   // Setelah reload hanya yang belum lewat yang diunduh, mulai dari yang
   // sedang diputar.
   const [{ berkas, lanjutan }] = useState(() => ({
-    berkas: jadwal.langkah.flatMap((l) =>
-      l.audio && l.selesai > lewat ? [l.audio] : [],
-    ),
+    berkas: isi.berkas(lewat),
     lanjutan: !!catatan,
   }));
   const unduhan = useUnduhAudio(set.id, berkas, lama, lanjutan);
@@ -103,30 +140,30 @@ const BagianListening = ({
     setTerbuka(true);
   };
 
-  if (!catatan) {
-    const jumlah = set.listening.reduce((n, r) => n + r.soal.length, 0);
+  if (!catatan)
     return (
       <CekSuara
-        ringkas={`${jumlah} soal, ${menit(waktuBagian(set, "listening"))} menit`}
+        tes={tes}
+        ringkas={isi.ringkas}
         unduhan={unduhan}
         contohJalan={contohJalan}
         onContoh={() => {
           if (contohJalan) return pemutar.current?.tutup();
-          ambilPemutar().contoh(PETUNJUK_ITP.A);
+          ambilPemutar().contoh(isi.contoh);
           setContohJalan(true);
         }}
         onMulai={() => {
-          useSimulasiStore.getState().mulai(set);
+          useSimulasiStore.getState().mulai(set, jadwal);
           const c = useSimulasiStore.getState().ujian?.bagian.listening;
           if (c) buka(c.mulai);
         }}
         onKeluar={onKeluar}
       />
     );
-  }
   if (!terbuka)
     return (
       <KembaliAudio
+        tes={tes}
         sisa={sisa}
         keluar={now - catatan.terlihat}
         soal={soalBerikut(jadwal, lewat)}
@@ -141,17 +178,22 @@ const BagianListening = ({
         onKeluar={onKeluar}
       />
     );
-  return (
-    <LayarListening
-      set={set}
-      jadwal={jadwal}
-      lewat={lewat}
-      sisa={sisa}
-      jawaban={catatan.jawaban}
-      onJawab={(no, p) =>
-        useSimulasiStore.getState().jawab("listening", no, p, jadwal)
-      }
-      onKeluar={onKeluar}
+  const layar = {
+    lewat,
+    sisa,
+    jawaban: catatan.jawaban,
+    onJawab: (no: number, p: Pilihan) =>
+      useSimulasiStore.getState().jawab("listening", no, p, jadwal),
+    onKeluar,
+  };
+  return isi.tes === "itp" ? (
+    <LayarListening set={isi.set} jadwal={isi.jadwal} {...layar} />
+  ) : (
+    <LayarListeningToeic
+      set={isi.set}
+      jadwal={isi.jadwal}
+      alamat={unduhan.alamat}
+      {...layar}
     />
   );
 };

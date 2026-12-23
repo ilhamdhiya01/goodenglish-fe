@@ -1,7 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP. TOEIC baru logikanya, belum ada layar dan soal.
+Yang sudah tampil: TOEFL ITP. TOEIC baru logika dan layar saat ujiannya; halaman
+depan, tujuan, set, hasil, pembahasan, dan soalnya belum.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -14,10 +15,12 @@ Rencana dan keputusan lengkapnya di
 - `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
-  tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`
+  tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx` dan
+  `UjianToeic.tsx`, keadaannya di `useUjian.ts`
 - `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
-  hanya di development; hasilnya hanya di perangkat
+  hanya di development; hasilnya hanya di perangkat. `?tes=toeic` membuka
+  ujian TOEIC contoh (`ToeicContoh.tsx`)
 - `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
@@ -68,6 +71,24 @@ Rencana dan keputusan lengkapnya di
 - Jawaban Part 5 yang salah masuk Buku kesalahanku (`salah-toeic.ts`).
 - Set contoh memakai `waktu`, jadi lama Listening-nya tidak diperiksa. Audionya
   meminjam milik `contoh-itp` lewat symlink; hanya `foto-1.png` yang baru.
+
+### Layar ujian TOEIC
+
+- Dipakai bersama ITP: `BagianListening` (unduh, pemutar, lanjut setelah
+  reload), `AntarBagian`, `CekSuara`, `KembaliAudio`, `LayarUjian`, dan
+  `BelahSoal` (teks dan soal, panel bawah di HP). Isi yang khusus TOEIC:
+  `LayarListeningToeic`, `BagianReadingToeic`, `TinjauToeic`, `TeksToeic`.
+- Foto Part 1 diunduh bersama audionya, jadi waktu belum berjalan sebelum
+  fotonya ada.
+- Audio petunjuk harus membacakan persis `TEKS_PETUNJUK_TOEIC`
+  (`tampilan-toeic.ts`).
+- Part 3–4 di HP memakai tab. Pilihan pelajar berlaku sampai pertanyaan
+  berikutnya dibacakan, lalu tabnya pindah sendiri.
+- Kalimat di atas grafik memakai kata setelah "and" pertama di `rujukan`
+  ("conversation and price list" → "price list").
+- `<mark>` di dalam `BelahSoal` digeser ke tengah kalau belum terlihat: kata yang
+  ditanyakan di ITP, rumpang aktif di Part 6.
+- Next di soal terakhir membuka Review beserta konfirmasinya.
 
 ### Layar ujian
 

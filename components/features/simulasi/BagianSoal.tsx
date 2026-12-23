@@ -7,7 +7,6 @@ import type { SetItp } from "@/lib/simulasi/simulasi.types";
 import {
   jumlahTerjawab,
   kosongPertama,
-  lamaKasar,
   NAMA_BAGIAN,
   nomorBagian,
 } from "@/lib/simulasi/tampilan-itp";
@@ -19,7 +18,7 @@ import { BarisNomor, LembarNomor } from "./DaftarNomor";
 import { useDetak } from "./hooks";
 import KalimatSoal from "./KalimatSoal";
 import LayarUjian, { TOMBOL } from "./LayarUjian";
-import { tanya } from "./tanya";
+import { tanyaSelesai } from "./tanya";
 
 interface BagianSoalProps {
   set: SetItp;
@@ -51,13 +50,8 @@ const BagianSoal = ({
 
   const selesaikan = async () => {
     const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
-    const ya = await tanya({
-      title: `Selesaikan ${nama.pendek}?`,
-      message: `${kosong ? `${kosong} soal belum dijawab` : "Semua soal sudah dijawab"} dan waktumu masih ${lamaKasar(sisa)}. Setelah selesai, bagian ini tidak bisa dibuka lagi.`,
-      confirmLabel: "Selesaikan",
-      cancelLabel: "Periksa lagi",
-    });
-    if (ya) useSimulasiStore.getState().selesaikan(bagian);
+    if (await tanyaSelesai(bagian, kosong, sisa))
+      useSimulasiStore.getState().selesaikan(bagian);
   };
 
   const ke = set.reading.findIndex((b) => b.soal.some((s) => s.no === no));

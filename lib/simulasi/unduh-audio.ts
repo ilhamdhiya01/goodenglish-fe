@@ -46,6 +46,9 @@ export const unduhAudio = async (
 };
 
 const MB = 1024 * 1024;
+/** Foto (TOEIC Part 1) tidak punya lama; besarnya kira-kira seperti suara
+ * sepanjang ini. */
+const DETIK_FOTO = 20;
 
 /**
  * Yang sudah masuk dan perkiraan totalnya dalam MB. Ukuran berkas baru
@@ -59,7 +62,8 @@ export const kemajuanUnduh = (
 ): { masuk: number; total: number | null; pct: number } => {
   const semua = [...new Set(berkas)];
   const ada = semua.filter((b) => simpanan.has(b));
-  const detik = (xs: string[]) => xs.reduce((n, b) => n + lama[b], 0);
+  const detik = (xs: string[]) =>
+    xs.reduce((n, b) => n + (lama[b] ?? DETIK_FOTO), 0);
   const masuk = ada.reduce((n, b) => n + simpanan.get(b)!.size, 0) / MB;
   const bagian = semua.length ? detik(ada) / detik(semua) : 1;
   return {

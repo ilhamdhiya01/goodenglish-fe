@@ -9,6 +9,24 @@ import Opsi from "./Opsi";
 
 const PERINTAH = "m-0 font-semibold text-ink-2";
 
+/** Kalimat dengan satu tempat kosong ("___"). */
+export const KalimatRumpang = ({ kalimat }: { kalimat: string }) => {
+  const [awal, akhir] = kalimat.split("___");
+  return (
+    <p className="m-0 text-xl leading-[1.6] font-semibold md:text-[23px]">
+      {awal}
+      <span
+        role="img"
+        aria-label="blank"
+        className="inline-block w-[84px] border-b-2 border-ink md:w-[110px]"
+      >
+        &nbsp;
+      </span>
+      {akhir}
+    </p>
+  );
+};
+
 const Rumpang = ({
   soal,
   nilai,
@@ -17,34 +35,21 @@ const Rumpang = ({
   soal: SoalRumpang;
   nilai?: Pilihan;
   onJawab: (p: Pilihan) => void;
-}) => {
-  const [awal, akhir] = soal.kalimat.split("___");
-  return (
-    <div className="flex w-full flex-col gap-[22px] md:m-auto md:w-[min(760px,100%-48px)] md:gap-[26px] md:py-6">
-      <p className={PERINTAH}>
-        Choose the word or phrase that best completes the sentence.
-      </p>
-      <p className="m-0 text-xl leading-[1.6] font-semibold md:text-[23px]">
-        {awal}
-        <span
-          role="img"
-          aria-label="blank"
-          className="inline-block w-[84px] border-b-2 border-ink md:w-[110px]"
-        >
-          &nbsp;
-        </span>
-        {akhir}
-      </p>
-      <div
-        role="group"
-        aria-label={`Question ${soal.no}`}
-        className="flex flex-col gap-2 md:gap-2.5"
-      >
-        <Opsi pilihan={soal.pilihan} nilai={nilai} onPilih={onJawab} />
-      </div>
+}) => (
+  <div className="flex w-full flex-col gap-[22px] md:m-auto md:w-[min(760px,100%-48px)] md:gap-[26px] md:py-6">
+    <p className={PERINTAH}>
+      Choose the word or phrase that best completes the sentence.
+    </p>
+    <KalimatRumpang kalimat={soal.kalimat} />
+    <div
+      role="group"
+      aria-label={`Question ${soal.no}`}
+      className="flex flex-col gap-2 md:gap-2.5"
+    >
+      <Opsi pilihan={soal.pilihan} nilai={nilai} onPilih={onJawab} />
     </div>
-  );
-};
+  </div>
+);
 
 const Salah = ({
   soal,

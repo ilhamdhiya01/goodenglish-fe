@@ -1,13 +1,11 @@
-import {
-  type JadwalListening,
-  type Langkah,
-  WAKTU_ITP,
-} from "@/lib/simulasi/jadwal-itp";
+import type { Jadwal, LangkahDengar } from "@/lib/simulasi/jadwal";
+import { type Langkah, WAKTU_ITP } from "@/lib/simulasi/jadwal-itp";
 import type { Bacaan, BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
 import type { Jawaban } from "@/lib/simulasi/ujian";
 
-// Hitungan dan teks untuk layar ujian ITP. Semuanya fungsi murni.
+// Hitungan dan teks untuk layar ujian ITP; sebagian juga dipakai TOEIC.
+// Semuanya fungsi murni.
 
 export const HURUF = ["A", "B", "C", "D"] as const;
 
@@ -125,19 +123,17 @@ export const rentangNomor = (nomor: number[]): string => {
 };
 
 /** Soal yang sedang atau berikutnya ditanyakan; null kalau sudah tidak ada. */
-export const soalBerikut = (
-  jadwal: JadwalListening,
-  lewat: number,
-): number | null =>
+export const soalBerikut = (jadwal: Jadwal, lewat: number): number | null =>
   jadwal.langkah.find((l) => l.selesai > lewat && l.no !== null)?.no ?? null;
 
 /** Yang datang setelah satu jeda, untuk "Next … in 7 seconds". */
-export const sesudahJeda = (jadwal: JadwalListening, jeda: Langkah): string => {
+export const sesudahJeda = (jadwal: Jadwal, jeda: LangkahDengar): string => {
   const l = jadwal.langkah.find((x) => x.mulai >= jeda.selesai);
   if (!l) return "Section ends";
   if (l.jenis === "petunjuk") return "Next part";
   if (l.no !== null) return "Next question";
-  return l.part === "B" ? "Next conversation" : "Next talk";
+  // Percakapan ada di ITP Part B dan TOEIC Part 3.
+  return l.part === "B" || l.part === 3 ? "Next conversation" : "Next talk";
 };
 
 /** Potongan kalimat Written Expression; `pilihan` = 0–3 untuk yang bergaris. */

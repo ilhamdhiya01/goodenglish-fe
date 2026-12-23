@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 
+import { waktuBagian } from "@/lib/simulasi/jadwal-itp";
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
-import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
-import { useConfirmStore } from "@/stores/useConfirmStore";
+import { nomorBagian } from "@/lib/simulasi/tampilan-itp";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import AntarBagian from "./AntarBagian";
 import BagianListening from "./BagianListening";
 import BagianSoal from "./BagianSoal";
-import { useLayarMenyala, useSekarang } from "./hooks";
-import { tanyaKeluar } from "./tanya";
+import { useUjian } from "./useUjian";
 
 interface UjianItpProps {
   set: SetItp;
@@ -22,56 +21,11 @@ interface UjianItpProps {
   onKeluar: () => void;
 }
 
-// Layar saat ujian TOEFL ITP. Menampilkan ujian di useSimulasiStore, yang
-// sudah dibuat (buat) atau dibaca (hydrate) oleh halaman pemanggilnya.
+// Layar saat ujian TOEFL ITP.
 const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
-  const tersimpan = useSimulasiStore((s) =>
-    s.ujian?.set === set.id ? s.ujian : null,
-  );
-  const now = useSekarang();
-  // Bagian yang waktunya habis langsung dianggap tertutup, juga sebelum
-  // penutupannya tersimpan.
-  const ujian = tersimpan && tutupYangHabis(tersimpan, now);
-  const k = ujian && keadaan(ujian, now);
-  const status = k?.status;
-  const bagian = k && k.status !== "selesai" ? k.bagian : null;
-  const selesaiSebelum = ujian
-    ? bagianUjian(ujian.mode, "itp").filter((b) => ujian.bagian[b]?.ditutup)
-    : [];
-  const tadi = selesaiSebelum.at(-1);
-
-  useLayarMenyala(status === "berjalan");
-
-  // Penutupannya disimpan, juga selama pemutar belum dibuka.
-  const habis = ujian !== tersimpan;
-  useEffect(() => {
-    if (habis) useSimulasiStore.getState().detak();
-  }, [habis]);
-
-  // Structure dan Reading di mode per bagian langsung dimulai: tombol
-  // mulainya ada di halaman set.
-  const langsung =
-    status === "siap" && bagian !== "listening" && ujian?.mode !== "penuh";
-  useEffect(() => {
-    if (langsung) useSimulasiStore.getState().mulai(set);
-  }, [langsung, set]);
-
-  const selesai = status === "selesai" && !habis;
-  useEffect(() => {
-    if (selesai) onSelesai();
-  }, [selesai, onSelesai]);
-
-  // Dialog yang masih terbuka tidak berlaku lagi setelah layarnya berganti.
-  useEffect(
-    () => () => useConfirmStore.getState().settle(false),
-    [status, bagian],
-  );
-
-  if (!ujian || !k || k.status === "selesai" || langsung) return null;
-
-  const keluar = async () => {
-    if (k.status !== "berjalan" || (await tanyaKeluar(k))) onKeluar();
-  };
+  const u = useUjian("itp", set, onSelesai, onKeluar);
+  if (!u) return null;
+  const { ujian, k, now, tadi, keluar } = u;
 
   if (k.bagian === "listening")
     return (
@@ -81,18 +35,20 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
         catatan={ujian.bagian.listening}
         now={now}
         sisa={k.status === "berjalan" ? k.sisa : 0}
-        onKeluar={() => void keluar()}
+        onKeluar={keluar}
       />
     );
   if (k.status === "siap")
     return (
       <AntarBagian
-        set={set}
+        tes="itp"
+        nomor={(b) => nomorBagian(set, b)}
+        waktu={(b) => waktuBagian(set, b)}
         ujian={ujian}
-        tadi={tadi ?? "listening"}
+        tadi={tadi}
         berikut={k.bagian}
         onMulai={() => useSimulasiStore.getState().mulai(set)}
-        onKeluar={() => void keluar()}
+        onKeluar={keluar}
       />
     );
   return (
@@ -102,7 +58,7 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
       bagian={k.bagian}
       catatan={ujian.bagian[k.bagian]!}
       sisa={k.sisa}
-      onKeluar={() => void keluar()}
+      onKeluar={keluar}
     />
   );
 };

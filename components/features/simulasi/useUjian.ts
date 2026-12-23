@@ -1,0 +1,78 @@
+import { useEffect } from "react";
+
+import type { Tes } from "@/lib/simulasi/data";
+import type { SetItp } from "@/lib/simulasi/simulasi.types";
+import type { SetToeic } from "@/lib/simulasi/toeic.types";
+import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
+import { useConfirmStore } from "@/stores/useConfirmStore";
+import { useSimulasiStore } from "@/stores/useSimulasiStore";
+
+import { useLayarMenyala, useSekarang } from "./hooks";
+import { tanyaKeluar } from "./tanya";
+
+/**
+ * Ujian yang sedang berjalan di useSimulasiStore, untuk layar ujian semua tes.
+ * Ujiannya sudah dibuat (buat) atau dibaca (hydrate) oleh halaman pemanggilnya.
+ * Null kalau tidak ada yang perlu ditampilkan.
+ */
+export const useUjian = (
+  tes: Tes,
+  set: SetItp | SetToeic,
+  onSelesai: () => void,
+  onKeluar: () => void,
+) => {
+  const tersimpan = useSimulasiStore((s) =>
+    s.ujian?.set === set.id ? s.ujian : null,
+  );
+  const now = useSekarang();
+  // Bagian yang waktunya habis langsung dianggap tertutup, juga sebelum
+  // penutupannya tersimpan.
+  const ujian = tersimpan && tutupYangHabis(tersimpan, now);
+  const k = ujian && keadaan(ujian, now);
+  const status = k?.status;
+  const bagian = k && k.status !== "selesai" ? k.bagian : null;
+  const selesaiSebelum = ujian
+    ? bagianUjian(ujian.mode, tes).filter((b) => ujian.bagian[b]?.ditutup)
+    : [];
+
+  useLayarMenyala(status === "berjalan");
+
+  // Penutupannya disimpan, juga selama pemutar belum dibuka.
+  const habis = ujian !== tersimpan;
+  useEffect(() => {
+    if (habis) useSimulasiStore.getState().detak();
+  }, [habis]);
+
+  // Selain Listening, mode per bagian langsung dimulai: tombol mulainya ada di
+  // halaman set.
+  const langsung =
+    status === "siap" && bagian !== "listening" && ujian?.mode !== "penuh";
+  useEffect(() => {
+    if (langsung) useSimulasiStore.getState().mulai(set);
+  }, [langsung, set]);
+
+  const selesai = status === "selesai" && !habis;
+  useEffect(() => {
+    if (selesai) onSelesai();
+  }, [selesai, onSelesai]);
+
+  // Dialog yang masih terbuka tidak berlaku lagi setelah layarnya berganti.
+  useEffect(
+    () => () => useConfirmStore.getState().settle(false),
+    [status, bagian],
+  );
+
+  if (!ujian || !k || k.status === "selesai" || langsung) return null;
+
+  const keluar = async () => {
+    if (k.status !== "berjalan" || (await tanyaKeluar(k))) onKeluar();
+  };
+  return {
+    ujian,
+    k,
+    now,
+    /** Bagian yang terakhir ditutup. */
+    tadi: selesaiSebelum.at(-1) ?? ("listening" as const),
+    keluar: () => void keluar(),
+  };
+};

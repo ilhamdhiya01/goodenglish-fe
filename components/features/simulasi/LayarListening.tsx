@@ -14,12 +14,12 @@ import type { Jawaban, Pilihan } from "@/lib/simulasi/ujian";
 import LayarUjian from "./LayarUjian";
 import Opsi from "./Opsi";
 
-const ANGKA = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"];
+export const ANGKA = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"];
 const SEKALI = "Plays once. The question is spoken, not written.";
 const TEBAL = "font-bold max-md:font-extrabold";
 
 /** Bilah dan hitungan mundur jeda. `sisa` dan `lama` dalam milidetik. */
-const HitungMundur = ({
+export const HitungMundur = ({
   sisa,
   lama,
   berikut,
@@ -51,6 +51,31 @@ const HitungMundur = ({
     </>
   );
 };
+
+/** Layar petunjuk satu part, selama dibacakan. */
+export const IsiPetunjuk = ({
+  part,
+  teks,
+}: {
+  part: string | number;
+  teks: string;
+}) => (
+  <div className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:px-6 max-md:pt-[72px] max-md:pb-6">
+    <div className="flex w-full flex-col items-center gap-[26px] text-center md:m-auto md:w-[520px] md:py-6">
+      <PulseOrb size={96} playing />
+      <div className="flex flex-col gap-2">
+        <h1 className={classNames("m-0 text-[22px] leading-7", TEBAL)}>
+          Part {part} directions
+        </h1>
+        <p className="m-0 text-base leading-[25px]">{teks}</p>
+        <p className="m-0 text-[14.5px] leading-[21px] text-ink-2">
+          You do not lose points for wrong answers. Part {part} starts when the
+          directions end.
+        </p>
+      </div>
+    </div>
+  </div>
+);
 
 interface LayarListeningProps {
   set: SetItp;
@@ -115,23 +140,7 @@ const LayarListening = ({
     return layar(
       `Part ${part} directions`,
       undefined,
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:px-6 max-md:pt-[72px] max-md:pb-6">
-        <div className="flex w-full flex-col items-center gap-[26px] text-center md:m-auto md:w-[520px] md:py-6">
-          <PulseOrb size={96} playing />
-          <div className="flex flex-col gap-2">
-            <h1 className={classNames("m-0 text-[22px] leading-7", TEBAL)}>
-              Part {part} directions
-            </h1>
-            <p className="m-0 text-base leading-[25px]">
-              {TEKS_PETUNJUK[part]}
-            </p>
-            <p className="m-0 text-[14.5px] leading-[21px] text-ink-2">
-              You do not lose points for wrong answers. Part {part} starts when
-              the directions end.
-            </p>
-          </div>
-        </div>
-      </div>,
+      <IsiPetunjuk part={part} teks={TEKS_PETUNJUK[part]} />,
     );
 
   const { soal } = set.listening[rekaman];

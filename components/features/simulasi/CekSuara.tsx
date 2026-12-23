@@ -12,10 +12,11 @@ import {
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import ProgressBar from "@/components/ui/progress-bar";
+import type { Tes } from "@/lib/simulasi/data";
 import { teksUnduh } from "@/lib/simulasi/unduh-audio";
 
 import type { Unduhan } from "./hooks";
-import LayarUjian, { IsiTengah, TOMBOL } from "./LayarUjian";
+import LayarUjian, { IsiTengah, JUDUL_LISTENING, TOMBOL } from "./LayarUjian";
 
 const KECIL = "px-3.5! max-md:min-h-11 max-md:font-extrabold";
 
@@ -85,6 +86,7 @@ export const BarisUnduh = ({ unduhan }: { unduhan: Unduhan }) => {
 };
 
 interface CekSuaraProps {
+  tes: Tes;
   /** "50 soal, 35 menit" */
   ringkas: string;
   unduhan: Unduhan;
@@ -97,6 +99,7 @@ interface CekSuaraProps {
 // Sebelum Listening: coba suaranya sambil audionya diunduh. Waktu ujian baru
 // berjalan setelah "Mulai Listening".
 const CekSuara = ({
+  tes,
   ringkas,
   unduhan,
   contohJalan,
@@ -105,9 +108,10 @@ const CekSuara = ({
   onKeluar,
 }: CekSuaraProps) => (
   <LayarUjian
-    judulHp="Section 1 · Listening"
+    tes={tes}
+    judulHp={JUDUL_LISTENING[tes]}
     subHp={ringkas}
-    sub="Section 1 · Listening"
+    sub={JUDUL_LISTENING[tes]}
     onKeluar={onKeluar}
   >
     <IsiTengah
