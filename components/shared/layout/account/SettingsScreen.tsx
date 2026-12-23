@@ -7,6 +7,8 @@ import MenuRow from "@/components/shared/patterns/menu-row";
 import PhoneScreen from "@/components/ui/phone-screen";
 import SectionLabel from "@/components/ui/section-label";
 import { tujuanLabel } from "@/const/tujuan.constant";
+import { usePengingat } from "@/lib/hooks/usePengingat";
+import { jamLabel } from "@/lib/pengingat/pengingat";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
 import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -14,15 +16,16 @@ import { useTujuan } from "@/stores/usePlanStore";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useTtsStore } from "@/stores/useTtsStore";
 
+import { PengingatFields } from "./PengingatFields";
 import { ThemeFields, ThemePreview } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 import type { AccountAction } from "./useAccountActions";
 
 // Pengaturan on a phone when there is no "Lainnya" (four menus or fewer):
-// the account actions as rows, in groups. Tujuan belajar, Tema and Suara
+// the account actions as rows, in groups. Tujuan, Pengingat, Tema and Suara
 // open as their own screen in its place (one dialog, not two stacked).
 const GROUPS = [
-  { label: "Belajar", ids: ["tujuan", "placement"] },
+  { label: "Belajar", ids: ["tujuan", "pengingat", "placement"] },
   { label: "Tampilan & suara", ids: ["theme", "voice"] },
   { label: "Aplikasi & data", ids: ["install", "export", "import"] },
   { label: "Bantuan & akun", ids: ["google", "admin", "logout"] },
@@ -43,11 +46,11 @@ const useVoiceSummary = () => {
   return KOKORO_SPEEDS.find(([v]) => v === speed)?.[1] ?? "";
 };
 
-type SubView = "tujuan" | "theme" | "voice";
+type SubView = "tujuan" | "pengingat" | "theme" | "voice";
 const isSub = (id: string): id is SubView =>
-  id === "tujuan" || id === "theme" || id === "voice";
+  id === "tujuan" || id === "pengingat" || id === "theme" || id === "voice";
 
-/** Tujuan belajar, Tema and Suara as their own screen (one at a time). */
+/** Tujuan, Pengingat, Tema and Suara as their own screen (one at a time). */
 export const useSettingsSub = () => {
   const [view, setView] = useState<SubView | null>(null);
   const back = () => setView(null);
@@ -55,6 +58,10 @@ export const useSettingsSub = () => {
     view === "tujuan" ? (
       <PhoneScreen title="Tujuan belajar" onBack={back}>
         <TujuanFields onDone={back} />
+      </PhoneScreen>
+    ) : view === "pengingat" ? (
+      <PhoneScreen title="Pengingat belajar" onBack={back}>
+        <PengingatFields />
       </PhoneScreen>
     ) : view === "theme" ? (
       <PhoneScreen title="Tema" onBack={back}>
@@ -87,10 +94,19 @@ export const SettingsGroups = ({
   const pref = useThemeStore((s) => s.pref);
   const tujuan = useTujuan();
   const voice = useVoiceSummary();
+  const { status, jam } = usePengingat();
   const googleEmail = useAccessStore((s) => s.session?.googleEmail);
   const sub: Record<string, string> = {
     ...SUB,
     tujuan: tujuanLabel(tujuan),
+    pengingat:
+      status === "install"
+        ? "Pasang aplikasinya dulu"
+        : status === "blocked"
+          ? "Diblokir di perangkat ini"
+          : jam === null
+            ? "Mati"
+            : `Setiap hari, ${jamLabel(jam)}`,
     theme: THEME_OPTIONS[pref].label,
     voice,
     google: googleEmail ?? "Belum tertaut",
