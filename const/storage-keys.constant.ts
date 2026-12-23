@@ -30,4 +30,6 @@ export const STORAGE_KEYS = {
   activity: "vocab-activity-v1",
   // Panduan (guide tours): { [tour id]: version seen }.
   guide: "ge-guide-v1",
+  // Simulasi: ujian yang sedang berjalan, satu per token. Hanya di perangkat.
+  simulasiUjian: (owner: string) => "ge-simulasi-ujian-v1:" + owner,
 } as const;

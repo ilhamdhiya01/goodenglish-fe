@@ -7,6 +7,7 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 ## Lingkup
 
 - `lib/simulasi/`
+- `stores/useSimulasiStore.ts`: ujian yang sedang berjalan
 - `const/simulasi-tujuan.constant.ts`
 
 ## Aturan dan keputusan
@@ -20,6 +21,16 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
   HP berubah.
 - Mesin `components/features/tests/` tidak dipakai di sini.
 
+- Mesin ujian (`ujian.ts`, `jadwal-itp.ts`, `nilai-itp.ts`) hanya fungsi murni;
+  waktu sekarang selalu diberikan sebagai argumen (milidetik).
+- Ujian yang berjalan disimpan di perangkat, satu per token, dan tidak
+  disinkronkan. Yang disimpan waktu selesainya, bukan sisa detik.
+- Lama audio ada di peta terpisah (`LamaAudio`), bukan di file soal. Tiap set
+  harus lulus `periksaAudioItp` setelah audionya dibuat.
+- Id set baru didaftarkan di `SET_ITP` (`ujian.ts`); ujian dari set yang tidak
+  terdaftar dibuang.
+- `contoh/set-contoh.ts` hanya untuk tes, bukan soal rilis.
+
 ## Tes
 
-- `npx vitest run lib/simulasi`
+- `npx vitest run lib/simulasi stores/__tests__/useSimulasiStore.test.ts`
