@@ -1,4 +1,9 @@
-import { type Hitungan, hitungBenar } from "@/lib/simulasi/nilai";
+import {
+  type Hitungan,
+  hitungBenar,
+  type Letak,
+  letakPatokan,
+} from "@/lib/simulasi/nilai";
 import { barisNilai } from "@/lib/simulasi/saran-itp";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
 import { skorBagianToeic, skorTotalToeic } from "@/lib/simulasi/skor-toeic";
@@ -25,11 +30,7 @@ export interface NilaiToeic {
   /** Target, atau setengahnya (dibulatkan ke kelipatan 5) di mode per
    * bagian. */
   patokan: number | null;
-  /**
-   * Letak patokan terhadap rentang skor. "bawah" = seluruh rentang sudah
-   * mencapainya, "dalam" = mungkin tercapai, "atas" = belum tercapai.
-   */
-  letak: "bawah" | "dalam" | "atas" | null;
+  letak: Letak | null;
   /** Kurangnya batas atas skor dari patokan; 0 kalau tidak di atas rentang. */
   jarak: number | null;
 }
@@ -69,13 +70,11 @@ export const nilaiJawabanToeic = (
   if (target === null)
     return { bagian, skor, patokan: null, letak: null, jarak: null };
   const patokan = penuh ? target : Math.round(target / 10) * 5;
-  const letak =
-    patokan <= skor[0] ? "bawah" : patokan <= skor[1] ? "dalam" : "atas";
   return {
     bagian,
     skor,
     patokan,
-    letak,
+    letak: letakPatokan(patokan, skor),
     jarak: Math.max(0, patokan - skor[1]),
   };
 };

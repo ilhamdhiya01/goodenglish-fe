@@ -9,7 +9,7 @@ import {
 } from "@/lib/simulasi/jadwal-itp";
 import type { SetItp } from "@/lib/simulasi/simulasi.types";
 import { sesudahJeda, TEKS_PETUNJUK } from "@/lib/simulasi/tampilan-itp";
-import type { Jawaban, Pilihan } from "@/lib/simulasi/ujian";
+import type { JawabanPilihan, Pilihan } from "@/lib/simulasi/ujian";
 
 import LayarUjian from "./LayarUjian";
 import Opsi from "./Opsi";
@@ -83,7 +83,7 @@ interface LayarListeningProps {
   /** Milidetik sejak bagian ini dimulai. */
   lewat: number;
   sisa: number;
-  jawaban: Jawaban;
+  jawaban: JawabanPilihan;
   onJawab: (no: number, p: Pilihan) => void;
   onKeluar: () => void;
 }

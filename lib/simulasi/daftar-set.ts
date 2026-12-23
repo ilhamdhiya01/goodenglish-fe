@@ -1,4 +1,5 @@
 import type { Tes } from "@/lib/simulasi/data";
+import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
 import type { SetToeic } from "@/lib/simulasi/toeic.types";
 
@@ -7,8 +8,11 @@ export interface IsiSet<S = SetItp> {
   lama: LamaAudio;
 }
 
-/** Set dari tes mana pun. */
+/** Set dari tes yang sudah punya layar. */
 export type SetTes = SetItp | SetToeic;
+/** Set dari tes mana pun. Layar IELTS menyusul; setelah ada, SetTes sama
+ * dengan ini. */
+export type SemuaSet = SetTes | SetIelts;
 
 /** Satu set yang bisa dikerjakan. Isinya baru dimuat saat dibuka. */
 export interface SetTerdaftar<S = SetItp> {
@@ -33,8 +37,12 @@ export const SET_TOEIC: SetTerdaftar<SetToeic>[] = [
   { id: "toeic-3", muat: () => import("@/lib/simulasi/set/toeic-3") },
 ];
 
+/** Kosong sampai setnya lulus, jadi IELTS belum tampil di aplikasi. */
+export const SET_IELTS: SetTerdaftar<SetIelts>[] = [];
+
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
-export const SIMULASI_TAMPIL = SET_ITP.length + SET_TOEIC.length > 0;
+export const SIMULASI_TAMPIL =
+  SET_ITP.length + SET_TOEIC.length + SET_IELTS.length > 0;
 
 /**
  * Set contoh untuk tes dan app/dev/simulasi, bukan soal rilis. Dua yang pertama
@@ -85,9 +93,33 @@ export const SET_CONTOH_TOEIC: SetTerdaftar<SetToeic>[] = [
   setKecilToeic("contoh-toeic-3"),
 ];
 
+/** Set contoh IELTS: yang pertama kecil dan berwaktu pendek, berisi semua
+ * bentuk soal di kedua versi; yang kedua berukuran asli, untuk Review dan
+ * hasil. */
+export const SET_CONTOH_IELTS: SetTerdaftar<SetIelts>[] = [
+  {
+    id: "contoh-ielts",
+    muat: async () => {
+      const m = await import("@/lib/simulasi/contoh/set-contoh-ielts");
+      return { set: m.SET_KECIL_IELTS, lama: m.LAMA_CONTOH_IELTS };
+    },
+  },
+  {
+    id: "contoh-ielts-2",
+    muat: async () => {
+      const [{ SET_PENUH_IELTS }, { LAMA_CONTOH_IELTS }] = await Promise.all([
+        import("@/lib/simulasi/contoh/set-penuh-ielts"),
+        import("@/lib/simulasi/contoh/set-contoh-ielts"),
+      ]);
+      return { set: SET_PENUH_IELTS, lama: LAMA_CONTOH_IELTS };
+    },
+  },
+];
+
 /** Tes sebuah set; null kalau setnya tidak terdaftar. */
 export const tesSet = (id: unknown): Tes | null => {
   const ada = (daftar: { id: string }[]) => daftar.some((s) => s.id === id);
   if (ada(SET_ITP) || ada(SET_CONTOH_ITP)) return "itp";
-  return ada(SET_TOEIC) || ada(SET_CONTOH_TOEIC) ? "toeic" : null;
+  if (ada(SET_TOEIC) || ada(SET_CONTOH_TOEIC)) return "toeic";
+  return ada(SET_IELTS) || ada(SET_CONTOH_IELTS) ? "ielts" : null;
 };

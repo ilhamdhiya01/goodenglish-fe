@@ -2,13 +2,18 @@ import {
   TUJUAN_ITP,
   type TujuanSimulasi,
 } from "@/const/simulasi-tujuan.constant";
-import type { HasilSimulasi, TujuanTersimpan } from "@/lib/simulasi/data";
+import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type {
+  HasilSimulasi,
+  TujuanTersimpan,
+  Versi,
+} from "@/lib/simulasi/data";
+import { nilaiIelts } from "@/lib/simulasi/nilai-ielts";
 import { nilaiItp } from "@/lib/simulasi/nilai-itp";
 import { nilaiToeic } from "@/lib/simulasi/nilai-toeic";
-import type { SetItp } from "@/lib/simulasi/simulasi.types";
+import type { BagianItp } from "@/lib/simulasi/simulasi.types";
 import { type Rentang, skorTotalItp } from "@/lib/simulasi/skor-itp";
 import { skorTotalToeic } from "@/lib/simulasi/skor-toeic";
-import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import {
   bagianUjian,
   jawabanUjian,
@@ -24,14 +29,15 @@ export type { HasilSimulasi, TujuanTersimpan };
 
 /** Hasil satu ujian; null kalau belum selesai atau bukan dari set ini. */
 export const hasilDari = (
-  set: SetItp | SetToeic,
+  set: SemuaSet,
   ujian: Ujian,
 ): HasilSimulasi | null => {
-  const tes = "structure" in set ? "itp" : "toeic";
-  const nilai =
+  const [tes, nilai] =
     "structure" in set
-      ? nilaiItp(set, ujian, null)
-      : nilaiToeic(set, ujian, null);
+      ? (["itp", nilaiItp(set, ujian, null)] as const)
+      : "part1" in set
+        ? (["toeic", nilaiToeic(set, ujian, null)] as const)
+        : (["ielts", nilaiIelts(set, ujian, { target: null })] as const);
   if (!nilai) return null;
   const urutan = bagianUjian(ujian.mode, tes);
   const { mulai } = ujian.bagian[urutan[0]]!;
@@ -40,6 +46,7 @@ export const hasilDari = (
     tes,
     set: ujian.set,
     mode: ujian.mode,
+    ...(ujian.versi && { versi: ujian.versi }),
     mulai,
     selesai: ujian.bagian[urutan.at(-1)!]!.ditutup!,
     jawaban: jawabanUjian(ujian),
@@ -50,16 +57,21 @@ export const hasilDari = (
 const lebihDulu = (a: HasilSimulasi, b: HasilSimulasi) =>
   a.mulai - b.mulai || (a.id < b.id ? -1 : 1);
 
-/** Hasil terakhir satu set di satu mode. */
+/** Hasil terakhir satu set di satu mode. Di IELTS `versi` wajib: tiap versi
+ * punya statusnya sendiri. */
 export const hasilTerakhir = (
   hasil: HasilSimulasi[],
   set: string,
   mode: Mode,
+  versi?: Versi,
 ): HasilSimulasi | undefined =>
   hasil
-    .filter((h) => h.set === set && h.mode === mode)
+    .filter((h) => h.set === set && h.mode === mode && h.versi === versi)
     .sort(lebihDulu)
     .at(-1);
+
+/** Bagian IELTS yang soalnya berbeda di tiap versi. */
+const PER_VERSI: BagianItp[] = ["reading"];
 
 /** Sebagian soalnya sudah pernah dikerjakan sebelum ujian ini. */
 export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
@@ -68,21 +80,30 @@ export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
       x.id !== h.id &&
       x.set === h.set &&
       lebihDulu(x, h) < 0 &&
-      bagianUjian(x.mode, h.tes).some((b) =>
-        bagianUjian(h.mode, h.tes).includes(b),
+      bagianUjian(x.mode, h.tes).some(
+        (b) =>
+          bagianUjian(h.mode, h.tes).includes(b) &&
+          (x.versi === h.versi || !PER_VERSI.includes(b)),
       ),
   );
 
-/** Perkiraan skor total sebuah ujian penuh. */
-export const skorPenuh = (h: HasilSimulasi): Rentang =>
-  h.tes === "toeic"
+/** Perkiraan skor total sebuah ujian penuh; null di IELTS sampai Writing dan
+ * Speaking ada (Tahap 3b). */
+export const skorPenuh = (h: HasilSimulasi): Rentang | null => {
+  if (h.tes === "ielts") return null;
+  return h.tes === "toeic"
     ? skorTotalToeic({ listening: 0, reading: 0, ...h.benar })
     : skorTotalItp({ listening: 0, structure: 0, reading: 0, ...h.benar });
+};
 
 export interface TujuanAktif {
   label: string;
   /** Null = tanpa target. */
   target: number | null;
+  /** Targetnya berlaku di tiap bagian, bukan untuk skor total. */
+  tiapBagian?: true;
+  /** Selalu ada di IELTS. */
+  versi?: Versi;
 }
 
 /** Tujuan yang dipilih; null kalau belum memilih atau tujuannya sudah dihapus
@@ -93,5 +114,11 @@ export const tujuanAktif = (
 ): TujuanAktif | null => {
   const x = daftar.find((y) => y.id === t?.id);
   if (!x) return null;
-  return { label: x.label, target: x.target === "isi" ? t!.isi : x.target };
+  const versi = x.versi?.find((v) => v === t!.versi) ?? x.versi?.[0];
+  return {
+    label: x.label,
+    target: x.target === "isi" ? t!.isi : x.target,
+    ...(x.tiapBagian && { tiapBagian: x.tiapBagian }),
+    ...(versi && { versi }),
+  };
 };

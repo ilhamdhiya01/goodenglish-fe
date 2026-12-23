@@ -1,5 +1,8 @@
+import type { Versi } from "@/lib/simulasi/data";
+
 // Tujuan per tes di menu Simulasi. Terpisah dari tujuan belajar
-// (tujuan.constant.ts): di sini tujuan hanya menentukan target skor.
+// (tujuan.constant.ts): di sini tujuan hanya menentukan target skor, dan di
+// IELTS juga versi tesnya.
 // Angkanya berubah tiap tahun: cek ke sumber resmi sebelum rilis
 // (docs/simulasi-tes/RENCANA.md bagian 3).
 
@@ -10,6 +13,10 @@ export interface TujuanSimulasi {
   target: number | "isi" | null;
   /** Asal angkanya, dengan tahun. */
   sumber: string;
+  /** Targetnya berlaku di tiap bagian, bukan untuk skor total. */
+  tiapBagian?: true;
+  /** IELTS: versi yang boleh dipilih; yang pertama terpilih lebih dulu. */
+  versi?: Versi[];
 }
 
 export const TUJUAN_ITP: TujuanSimulasi[] = [
@@ -55,4 +62,51 @@ export const TUJUAN_TOEIC: TujuanSimulasi[] = [
     sumber: "Tiap perusahaan berbeda",
   },
   { id: "latihan", label: "Latihan saja", target: null, sumber: "" },
+];
+
+export const TUJUAN_IELTS: TujuanSimulasi[] = [
+  {
+    id: "s2-luar-negeri",
+    label: "S2 luar negeri",
+    target: 6.5,
+    sumber: "LPDP 2026",
+    versi: ["academic"],
+  },
+  {
+    id: "s3-luar-negeri",
+    label: "S3 luar negeri",
+    target: 7,
+    sumber: "LPDP 2026",
+    versi: ["academic"],
+  },
+  {
+    id: "s2-dalam-negeri",
+    label: "S2 dalam negeri",
+    target: 6,
+    sumber: "LPDP 2026",
+    versi: ["academic"],
+  },
+  {
+    id: "visa-australia",
+    label: "Visa kerja Australia",
+    target: 6,
+    sumber: "Competent English",
+    tiapBagian: true,
+    versi: ["academic", "umum"],
+  },
+  {
+    id: "kanada",
+    label: "Pindah ke Kanada",
+    target: 6,
+    sumber: "Express Entry CLB 7",
+    tiapBagian: true,
+    versi: ["umum"],
+  },
+  {
+    id: "latihan",
+    label: "Latihan saja",
+    target: null,
+    sumber: "",
+    versi: ["academic", "umum"],
+  },
 ];

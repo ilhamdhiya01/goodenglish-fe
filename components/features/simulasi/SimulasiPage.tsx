@@ -7,7 +7,8 @@ import { useAccessStore } from "@/stores/useAccessStore";
 
 import Simulasi from "./Simulasi";
 
-const DAFTAR = { itp: SET_ITP, toeic: SET_TOEIC };
+// Layar IELTS belum ada, jadi setnya belum dipasang di sini.
+const DAFTAR = { itp: SET_ITP, toeic: SET_TOEIC, ielts: [] };
 
 const SimulasiPage = () => {
   const session = useAccessStore((s) => s.session);

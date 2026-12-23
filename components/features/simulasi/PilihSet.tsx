@@ -178,7 +178,7 @@ const PilihSet = ({
                   key={id}
                   no={i + 1}
                   on={id === dipilih}
-                  skor={h ? teksRentang(skorPenuh(h)) : null}
+                  skor={h ? teksRentang(skorPenuh(h)!) : null}
                   ulangan={!!h && ulangan(hasil, h)}
                   onPilih={() => setDipilih(id)}
                 />

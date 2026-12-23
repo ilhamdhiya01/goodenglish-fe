@@ -10,7 +10,11 @@ import {
   NAMA_BAGIAN,
   nomorBagian,
 } from "@/lib/simulasi/tampilan-itp";
-import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
+import type {
+  CatatanBagian,
+  JawabanPilihan,
+  Pilihan,
+} from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import BacaanSoal from "./BacaanSoal";
@@ -37,7 +41,7 @@ const BagianSoal = ({
   sisa,
   onKeluar,
 }: BagianSoalProps) => {
-  const { jawaban } = catatan;
+  const jawaban = catatan.jawaban as JawabanPilihan;
   const nomor = nomorBagian(set, bagian);
   const [i, setI] = useState(() => kosongPertama(nomor, jawaban));
   const [lembar, setLembar] = useState(false);

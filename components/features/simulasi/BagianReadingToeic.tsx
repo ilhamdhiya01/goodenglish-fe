@@ -96,7 +96,7 @@ const BagianReadingToeic = ({
   const h = halaman[i];
   const { no, pilihan } = h.soal;
   const akhir = nomor.at(-1);
-  const nilai = jawaban[no];
+  const nilai = jawaban[no] as Pilihan | undefined;
   const waktu = {
     sisa,
     waktuTersembunyi,

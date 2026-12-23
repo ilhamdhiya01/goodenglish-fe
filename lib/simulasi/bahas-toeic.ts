@@ -66,7 +66,7 @@ export const soalBahasToeic = (
       {
         ...b,
         letak: `${bagian === "listening" ? "Listening" : "Reading"}, Part ${b.part}`,
-        jawab: hasil.jawaban[bagian]?.[b.soal.no],
+        jawab: hasil.jawaban[bagian]?.[b.soal.no] as Pilihan | undefined,
         pilihan: b.soal.pilihan,
       },
     ];

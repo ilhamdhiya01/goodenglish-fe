@@ -2,21 +2,23 @@ import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import type { Jawaban } from "@/lib/simulasi/ujian";
 
 // Jadwal Listening yang sama di semua tes. Lama jedanya diatur tiap tes
-// (jadwal-itp.ts, jadwal-toeic.ts). Waktu di jadwal = milidetik sejak bagian
+// (jadwal-itp.ts, jadwal-toeic.ts, jadwal-ielts.ts). Waktu di jadwal = milidetik sejak bagian
 // dimulai.
 
 export interface LangkahDengar<P = unknown> {
-  jenis: "petunjuk" | "rekaman" | "tanya" | "jeda";
+  /** "baca" (waktu membaca soal) dan "periksa" hanya ada di IELTS. */
+  jenis: "petunjuk" | "rekaman" | "tanya" | "jeda" | "baca" | "periksa";
   part: P;
   /** Indeks rekamannya; null saat petunjuk. ITP: di `set.listening`. TOEIC: di
-   * partnya, misalnya `set.part3`. */
+   * partnya, misalnya `set.part3`. IELTS: potongan di partnya, juga saat
+   * pengantar dan waktu membacanya. */
   rekaman: number | null;
   /**
    * Soal yang sedang dijawab. Null saat petunjuk, dan saat rekaman yang
    * soalnya baru ditanyakan sesudahnya (ITP Part B–C, TOEIC Part 3–4).
    */
   no: number | null;
-  /** Null saat jeda. */
+  /** Null saat jeda, membaca, dan memeriksa. */
   audio: string | null;
   mulai: number;
   selesai: number;
@@ -26,6 +28,9 @@ export interface Jadwal<P = unknown> {
   langkah: LangkahDengar<P>[];
   /** Nomor soal → kapan jawabannya boleh diisi dan diubah. */
   jendela: Partial<Record<number, { mulai: number; selesai: number }>>;
+  /** Kapan bagian ini mulai boleh diselesaikan lebih cepat (IELTS, setelah
+   * audio terakhir). Kosong = tidak boleh. */
+  bolehSelesai?: number;
 }
 
 /** Audio yang lamanya belum tercatat. */

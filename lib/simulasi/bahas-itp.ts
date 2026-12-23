@@ -64,7 +64,7 @@ export const soalBahas = (set: SetItp, hasil: HasilSimulasi): SoalBahas[] =>
   bagianUjian(hasil.mode, "itp").flatMap((b) =>
     semuaSoal(set, b).map((s) => ({
       ...s,
-      jawab: hasil.jawaban[b]?.[s.soal.no],
+      jawab: hasil.jawaban[b]?.[s.soal.no] as Pilihan | undefined,
     })),
   );
 

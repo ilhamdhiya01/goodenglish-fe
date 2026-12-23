@@ -1,20 +1,23 @@
 import { create } from "zustand";
 
 import { load, remove, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
+import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type { Versi } from "@/lib/simulasi/data";
 import type { Jadwal } from "@/lib/simulasi/jadwal";
-import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
-import type { SetToeic } from "@/lib/simulasi/toeic.types";
+import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import type { KunciTeks, Sorotan } from "@/lib/simulasi/sorotan";
 import {
   bacaUjian,
   buatUjian,
   detak,
+  type IsiJawaban,
   jawab,
   type Mode,
   mulaiBagian,
-  type Pilihan,
   selesaikanBagian,
   tandai,
   tutupYangHabis,
+  ubahSorotan,
   type Ujian,
 } from "@/lib/simulasi/ujian";
 
@@ -26,18 +29,23 @@ interface SimulasiState {
   ujian: Ujian | null;
   /** Baca ujian milik token ini; bagian yang waktunya lewat langsung ditutup. */
   hydrate: (owner: string) => void;
-  /** Ujian baru, menggantikan yang lama. Waktunya belum berjalan. */
-  buat: (set: string, mode: Mode) => void;
-  /** `jadwal` wajib di Listening TOEIC. */
-  mulai: (set: SetItp | SetToeic, jadwal?: Jadwal) => void;
+  /** Ujian baru, menggantikan yang lama. Waktunya belum berjalan. `versi`
+   * wajib di IELTS. */
+  buat: (set: string, mode: Mode, versi?: Versi) => void;
+  /** `jadwal` wajib di Listening TOEIC dan IELTS. */
+  mulai: (set: SemuaSet, jadwal?: Jadwal) => void;
+  /** `isi` null menghapus jawabannya. */
   jawab: (
     bagian: BagianItp,
     no: number,
-    pilihan: Pilihan,
+    isi: IsiJawaban | null,
     jadwal?: Jadwal,
   ) => void;
   tandai: (bagian: BagianItp, no: number, ya: boolean) => void;
-  selesaikan: (bagian: BagianItp) => void;
+  /** IELTS Reading: sorotan di satu teks (lib/simulasi/sorotan.ts). */
+  sorot: (teks: KunciTeks, ubah: (daftar: Sorotan[]) => Sorotan[]) => void;
+  /** `jadwal` wajib di Listening IELTS. */
+  selesaikan: (bagian: BagianItp, jadwal?: Jadwal) => void;
   detak: () => void;
   hapus: () => void;
 }
@@ -62,17 +70,19 @@ export const useSimulasiStore = create<SimulasiState>((set, get) => {
       set({ owner, ujian: null });
       ubah(tutupYangHabis);
     },
-    buat: (id, mode) => {
-      const ujian = buatUjian(id, mode);
+    buat: (id, mode, versi) => {
+      const ujian = buatUjian(id, mode, versi);
       save(kunci(), ujian);
       set({ ujian });
     },
     mulai: (isi, jadwal) => ubah((u, now) => mulaiBagian(u, isi, now, jadwal)),
-    jawab: (bagian, no, pilihan, jadwal) =>
-      ubah((u, now) => jawab(u, bagian, no, pilihan, now, jadwal)),
+    jawab: (bagian, no, isi, jadwal) =>
+      ubah((u, now) => jawab(u, bagian, no, isi, now, jadwal)),
     tandai: (bagian, no, ya) =>
       ubah((u, now) => tandai(u, bagian, no, ya, now)),
-    selesaikan: (bagian) => ubah((u, now) => selesaikanBagian(u, bagian, now)),
+    sorot: (teks, f) => ubah((u, now) => ubahSorotan(u, teks, f, now)),
+    selesaikan: (bagian, jadwal) =>
+      ubah((u, now) => selesaikanBagian(u, bagian, now, jadwal)),
     detak: () => ubah(detak),
     hapus: () => {
       remove(kunci());

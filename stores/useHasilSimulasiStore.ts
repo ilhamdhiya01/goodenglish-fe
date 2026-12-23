@@ -9,6 +9,7 @@ import {
   gabungSimulasi,
   type HasilSimulasi,
   type Tes,
+  type Versi,
 } from "@/lib/simulasi/data";
 
 // Hasil dan tujuan simulasi (progress doc `simulasi`, ikut Ekspor/Impor).
@@ -21,8 +22,13 @@ interface HasilSimulasiState extends DataSimulasi {
   /** Menambah hasil. Id yang sudah ada diabaikan, jadi satu ujian hanya
    * tercatat sekali. */
   catat: (hasil: HasilSimulasi) => void;
-  /** `isi` = target yang diisi sendiri. */
-  pilihTujuan: (tes: Tes, id: string, isi: number | null) => void;
+  /** `isi` = target yang diisi sendiri. `versi` hanya di IELTS. */
+  pilihTujuan: (
+    tes: Tes,
+    id: string,
+    isi: number | null,
+    versi?: Versi,
+  ) => void;
   /** Isi file ekspor. */
   gabung: (lain: unknown) => void;
 }
@@ -53,10 +59,13 @@ export const useHasilSimulasiStore = create<HasilSimulasiState>((set, get) => {
           ? d
           : { ...d, hasil: [...d.hasil, { ...hasil }] },
       ),
-    pilihTujuan: (tes, id, isi) =>
+    pilihTujuan: (tes, id, isi, versi) =>
       ubah((d) => ({
         ...d,
-        tujuan: { ...d.tujuan, [tes]: { id, isi, diubah: Date.now() } },
+        tujuan: {
+          ...d.tujuan,
+          [tes]: { id, isi, ...(versi && { versi }), diubah: Date.now() },
+        },
       })),
     gabung: (lain) => ubah((d) => gabungSimulasi(lain, d)),
   };

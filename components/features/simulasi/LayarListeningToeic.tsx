@@ -10,7 +10,7 @@ import { soalBagianToeic } from "@/lib/simulasi/soal-toeic";
 import { HURUF, sesudahJeda } from "@/lib/simulasi/tampilan-itp";
 import { namaGrafik, TEKS_PETUNJUK_TOEIC } from "@/lib/simulasi/tampilan-toeic";
 import type { RekamanToeic, SetToeic } from "@/lib/simulasi/toeic.types";
-import type { Jawaban, Pilihan } from "@/lib/simulasi/ujian";
+import type { JawabanPilihan, Pilihan } from "@/lib/simulasi/ujian";
 
 import { TEBAL } from "./Bagian";
 import { ANGKA, HitungMundur, IsiPetunjuk } from "./LayarListening";
@@ -64,7 +64,7 @@ interface LayarListeningToeicProps {
   /** Milidetik sejak bagian ini dimulai. */
   lewat: number;
   sisa: number;
-  jawaban: Jawaban;
+  jawaban: JawabanPilihan;
   onJawab: (no: number, p: Pilihan) => void;
   onKeluar: () => void;
 }
@@ -239,7 +239,7 @@ interface SoalRekamanProps {
   jalan: boolean;
   /** Hitungan mundurnya, selama jeda. */
   mundur: React.ReactNode;
-  jawaban: Jawaban;
+  jawaban: JawabanPilihan;
   boleh: (no: number) => boolean;
   onJawab: (no: number, p: Pilihan) => void;
 }

@@ -32,7 +32,7 @@ export interface SoalFoto extends Soal4 {
   audio: string;
 }
 
-type TigaPilihan = [string, string, string];
+export type TigaPilihan = [string, string, string];
 
 /** Part 2. `tanya` dan `pilihan` (tiga respons) hanya terdengar saat ujian. */
 export interface SoalRespons extends Omit<

@@ -5,7 +5,13 @@ import type { Jawaban, Mode } from "@/lib/simulasi/ujian";
 // cara menggabungkannya dari dua perangkat. Dimuat di semua halaman lewat
 // sinkron progres, jadi jangan mengimpor tabel skor atau soal di sini.
 
-export type Tes = "itp" | "toeic";
+export type Tes = "itp" | "toeic" | "ielts";
+
+/** Versi IELTS: Academic atau General Training. Tes lain tidak punya versi. */
+export type Versi = "academic" | "umum";
+
+export const adalahVersi = (x: unknown): x is Versi =>
+  x === "academic" || x === "umum";
 
 export interface HasilSimulasi {
   /** Dari set, mode, dan waktu mulainya: ujian yang sama selalu ber-id sama. */
@@ -13,6 +19,8 @@ export interface HasilSimulasi {
   tes: Tes;
   set: string;
   mode: Mode;
+  /** Selalu ada di IELTS. */
+  versi?: Versi;
   /** Kapan bagian pertama dimulai dan bagian terakhir ditutup (milidetik). */
   mulai: number;
   selesai: number;
@@ -27,6 +35,8 @@ export interface TujuanTersimpan {
   id: string;
   /** Hanya untuk tujuan "isi sendiri"; angka lainnya dibaca dari daftarnya. */
   isi: number | null;
+  /** IELTS: versi yang dipilih, untuk tujuan yang membolehkan keduanya. */
+  versi?: Versi;
   diubah: number;
 }
 
@@ -54,7 +64,8 @@ const hasilUtuh = (x: unknown): x is HasilSimulasi =>
   angka(x.mulai) &&
   angka(x.selesai) &&
   objek(x.jawaban) &&
-  objek(x.benar);
+  objek(x.benar) &&
+  (x.tes !== "ielts" || adalahVersi(x.versi));
 
 const tujuanUtuh = (x: unknown): x is TujuanTersimpan =>
   objek(x) &&

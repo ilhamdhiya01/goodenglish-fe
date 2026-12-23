@@ -25,7 +25,11 @@ import { soalBagianToeic } from "@/lib/simulasi/soal-toeic";
 import { menit, soalBerikut } from "@/lib/simulasi/tampilan-itp";
 import { berkasListening } from "@/lib/simulasi/tampilan-toeic";
 import type { SetToeic } from "@/lib/simulasi/toeic.types";
-import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
+import type {
+  CatatanBagian,
+  JawabanPilihan,
+  Pilihan,
+} from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import CekSuara from "./CekSuara";
@@ -181,7 +185,7 @@ const BagianListening = ({
   const layar = {
     lewat,
     sisa,
-    jawaban: catatan.jawaban,
+    jawaban: catatan.jawaban as JawabanPilihan,
     onJawab: (no: number, p: Pilihan) =>
       useSimulasiStore.getState().jawab("listening", no, p, jadwal),
     onKeluar,

@@ -7,8 +7,8 @@ import JejakHalaman from "@/components/shared/layout/top-bar/JejakHalaman";
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { SET_CONTOH_ITP, SET_CONTOH_TOEIC } from "@/lib/simulasi/daftar-set";
 
-const ITP = { itp: SET_CONTOH_ITP, toeic: [] };
-const DENGAN_TOEIC = { itp: SET_CONTOH_ITP, toeic: SET_CONTOH_TOEIC };
+const ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [] };
+const DENGAN_TOEIC = { ...ITP, toeic: SET_CONTOH_TOEIC };
 
 // Pintu masuk sementara ke menu Simulasi dengan tiga set contoh per tes. Hanya untuk
 // pengembangan (app/dev/simulasi/page.tsx). <main> dan ruang menu sampingnya

@@ -6,12 +6,17 @@ import IconButton from "@/components/ui/icon-button";
 import type { Tes } from "@/lib/simulasi/data";
 import { jam, kabarSisa } from "@/lib/simulasi/tampilan-itp";
 
-const NAMA_TES: Record<Tes, string> = { itp: "TOEFL ITP", toeic: "TOEIC" };
+const NAMA_TES: Record<Tes, string> = {
+  itp: "TOEFL ITP",
+  toeic: "TOEIC",
+  ielts: "IELTS",
+};
 
 /** Kepala layar Listening di luar soal. */
 export const JUDUL_LISTENING: Record<Tes, string> = {
   itp: "Section 1 · Listening",
   toeic: "Listening",
+  ielts: "Listening",
 };
 
 interface LayarUjianProps {

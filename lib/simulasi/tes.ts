@@ -1,12 +1,15 @@
 import {
+  TUJUAN_IELTS,
   TUJUAN_ITP,
   TUJUAN_TOEIC,
   type TujuanSimulasi,
 } from "@/const/simulasi-tujuan.constant";
 import type { Tes } from "@/lib/simulasi/data";
 import type { BagianItp } from "@/lib/simulasi/simulasi.types";
+import { SKOR_IELTS } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, SKOR_ITP } from "@/lib/simulasi/skor-itp";
 import { SKOR_TOEIC } from "@/lib/simulasi/skor-toeic";
+import { ISI_BAGIAN_IELTS } from "@/lib/simulasi/tampilan-ielts";
 import { ISI_BAGIAN, type IsiBagian } from "@/lib/simulasi/tampilan-itp";
 import { ISI_BAGIAN_TOEIC } from "@/lib/simulasi/tampilan-toeic";
 import { bagianUjian } from "@/lib/simulasi/ujian";
@@ -53,10 +56,22 @@ export const INFO_TES: Record<Tes, InfoTes> = {
     tujuan: TUJUAN_TOEIC,
     skor: SKOR_TOEIC,
   },
+  ielts: {
+    nama: "IELTS",
+    untuk: "Kuliah, kerja, pindah negara",
+    // Isi General Training ada di ISI_BAGIAN_IELTS.
+    bagian: susun("ielts", ISI_BAGIAN_IELTS.academic),
+    aturan: [
+      "Audio diputar satu kali.",
+      "Salah eja dan kelebihan kata dihitung salah.",
+    ],
+    tujuan: TUJUAN_IELTS,
+    skor: SKOR_IELTS,
+  },
 };
 
 /** Urutan tes di halaman depan. */
-export const SEMUA_TES: Tes[] = ["itp", "toeic"];
+export const SEMUA_TES: Tes[] = ["itp", "toeic", "ielts"];
 
 export const isiBagian = (tes: Tes, bagian: BagianItp): IsiBagian =>
   INFO_TES[tes].bagian.find((b) => b.id === bagian)!;

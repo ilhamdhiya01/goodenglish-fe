@@ -1,7 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP dan TOEIC.
+Yang sudah tampil: TOEFL ITP dan TOEIC. IELTS Listening dan Reading baru
+logikanya; layarnya belum ada.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -34,8 +35,8 @@ Rencana dan keputusan lengkapnya di
 - Mesin `components/features/tests/` tidak dipakai di sini.
 
 - Dipakai semua tes: `ujian.ts`, `jadwal.ts`, `nilai.ts`, `periksa.ts`,
-  `salah.ts`, `data.ts`, dan `hasil.ts`. Yang khusus satu tes berakhiran `-itp`
-  atau `-toeic`.
+  `salah.ts`, `data.ts`, dan `hasil.ts`. Yang khusus satu tes berakhiran `-itp`,
+  `-toeic`, atau `-ielts`.
 - Mesin ujian (`ujian.ts`, `jadwal*.ts`, `nilai*.ts`) hanya fungsi murni;
   waktu sekarang selalu diberikan sebagai argumen (milidetik).
 - Ujian yang berjalan disimpan di perangkat, satu per token, dan tidak
@@ -83,6 +84,43 @@ Rencana dan keputusan lengkapnya di
   tampil, juga tanpa target, kecuali semua jawaban benar.
 - Bahan pembahasan: `soalBahasToeic` (`bahas-toeic.ts`) dan `BahanToeic.tsx`.
   Potongan yang juga dipakai ITP: `BahanBahas.tsx` dan `DengarkanLagi.tsx`.
+
+### IELTS (logika)
+
+- Bentuk setnya di `ielts.types.ts`: `listening` dipakai kedua versi,
+  `readingAcademic` dan `readingUmum` dibuat dua. Susunannya part → kelompok →
+  soal, nomor 1–40 di tiap bagian. Tiap set harus lulus `periksaSetIelts` dan
+  `periksaAudioIelts`, dan semua set sekaligus `soalKembarIelts`.
+- Didaftarkan di `SET_IELTS`, masih kosong. `SetTes` = set yang sudah punya
+  layar, `SemuaSet` = termasuk IELTS. Setelah layarnya jadi, `SetTes` diperluas
+  dan `SET_IELTS` dipasang di `SimulasiPage.tsx`.
+- Versi (`academic` atau `umum`) wajib di `buatUjian`, dan tersimpan di ujian,
+  hasil, dan tujuan. `hasilTerakhir` butuh versinya. `ulangan` menganggap
+  Listening sama di kedua versi (`PER_VERSI` di `hasil.ts`: bagian yang berbeda).
+- Jawaban IELTS berupa indeks pilihan atau ketikan (`IsiJawaban`); ITP dan TOEIC
+  tetap 0–3 (`JawabanPilihan`). Ketikan dibatasi 100 huruf dan dibersihkan saat
+  disimpan maupun dibaca. Mengosongkan jawaban menghapusnya.
+- Penilai ketik di `ketik.ts`. Kalau ragu, salah: yang diterima hanya daftar
+  `jawaban` soalnya. Perintah batas kata dibuat dari `batas`
+  (`perintahKelompok`), jangan ditulis di `perintah`.
+- Kunci isian = jawaban pertama; harus tertulis di sumbernya dan di `bukti`.
+- Jenis soal di hasil dibaca dari bentuknya (`soalDinilai`), tidak ditulis di
+  set.
+- Listening: semua soal terbuka selama bagian berjalan, jadi `jendela` di
+  jadwalnya selalu penuh. Selesai lebih cepat hanya setelah `bolehSelesai`
+  (audio terakhir). Layar memakai `tahapIelts`: memutar, membaca, atau memeriksa.
+- Sorotan (`sorotan.ts`) disimpan di `CatatanBagian.sorotan` per teks, sebagai
+  rentang di `teksPolos`; `letakPotongan` untuk menggambarnya. Tidak ikut ke
+  hasil.
+- Denah ditulis sebagai data (`Denah`) dengan tiga bentuk: kotak, bulat, dan
+  jalan. Komponen SVG-nya belum ada.
+- Band dari patokan resmi (`skor-ielts.ts`). Di luar patokan memakai garis lurus
+  ke 1 dan 9, pilihan sendiri. Skor total null sampai Tahap 3b.
+- Tahap 3b: tambahkan `writing` dan `speaking` di `URUTAN` (`ujian.ts`), dan
+  `writing` di `PER_VERSI`.
+- Set contoh: `contoh-ielts` (kecil, semua bentuk soal di kedua versi) dan
+  `contoh-ielts-2` (40 soal, waktu asli). Audionya tautan ke `contoh-itp`, jadi
+  tidak sama dengan naskahnya.
 
 ### Layar ujian TOEIC
 
@@ -144,7 +182,7 @@ Rencana dan keputusan lengkapnya di
 
 ### Menu dan perpindahan layar
 
-- Menu tampil hanya kalau `SET_ITP` atau `SET_TOEIC` berisi. Satu penjaga: `SIMULASI_TAMPIL`
+- Menu tampil hanya kalau `SET_ITP`, `SET_TOEIC`, atau `SET_IELTS` berisi. Satu penjaga: `SIMULASI_TAMPIL`
   (`daftar-set.ts`), dipakai `NAV`, `MENU_OPTIONS`, dan halamannya (404).
 - Tiap layar satu entri riwayat browser di `history.state`, alamatnya tetap
   `/simulasi` (`useLayar.ts`). Kembali dari menu lain membuka layar terakhir;
@@ -158,4 +196,4 @@ Rencana dan keputusan lengkapnya di
 
 ## Tes
 
-- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useSimulasiStoreIelts.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`

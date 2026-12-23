@@ -120,7 +120,7 @@ const SkorTes = ({ set, hasil }: Pick<TesProps, "set" | "hasil">) => {
     terakhir && (
       <span className="flex shrink-0 flex-col items-end text-right">
         <span className={classNames("leading-5", TEBAL)}>
-          Skor {teksRentang(skorPenuh(terakhir))}
+          Skor {teksRentang(skorPenuh(terakhir)!)}
         </span>
         <span className="text-[13px] leading-[18px] text-ink-2">
           {selesai} dari {set.length} set selesai
