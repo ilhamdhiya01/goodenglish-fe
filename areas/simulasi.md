@@ -1,7 +1,7 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
+Yang sudah tampil: TOEFL ITP. Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
 ## Lingkup

@@ -178,27 +178,28 @@ Padanan resmi band total ke skala lama 0–120: 6 = 114+, 5,5 = 107+, 5 = 95+, 4
 
 Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **target skor, versi tes (IELTS), dan isi halaman hasil** (jarak ke target, bagian yang paling perlu dinaikkan). Tujuan **tidak** mengubah soal, karena tes aslinya juga sama untuk semua peserta: semua tujuan memakai 3 set yang sama. Khusus IELTS, tiap versi punya 3 set; Listening dan Speaking-nya sama, yang berbeda Reading dan Writing Task 1. Terpisah dari tujuan belajar (`const/tujuan.constant.ts`).
 
-| Tes   | Tujuan                                                | Target                        | Keyakinan                                            |
-| ----- | ----------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| ITP   | Beasiswa S2 dalam negeri (LPDP 2026)                  | 500                           | Beberapa sumber sepakat; dokumen resmi belum terbaca |
-| ITP   | Beasiswa S3 dalam negeri (LPDP 2026)                  | 530                           | sama                                                 |
-| ITP   | Rekrutmen BUMN (KAI 2025, S1/D4)                      | 500                           | Berita, angka tahun lalu                             |
-| ITP   | Syarat kampus                                         | isi sendiri                   | Beda tiap kampus                                     |
-| TOEIC | Rekrutmen S1/D4 · D3 · SMA (KAI 2025)                 | 500 · 345 · 260               | Berita, angka tahun lalu                             |
-| TOEIC | Lamaran kerja atau kenaikan jabatan                   | isi sendiri                   | Beda tiap perusahaan                                 |
-| IELTS | S2 dalam negeri (LPDP) → Academic                     | 6,0                           | Beberapa sumber sepakat                              |
-| IELTS | S2 luar negeri (LPDP) → Academic                      | 6,5                           | Beberapa sumber sepakat                              |
-| IELTS | S3 luar negeri (LPDP) → Academic                      | 7,0                           | Sumber berbeda-beda                                  |
-| IELTS | Visa kerja Australia ("Competent") → Academic atau GT | 6 di **tiap** bagian          | Halaman resmi terbaca                                |
-| IELTS | Pindah ke Kanada (Express Entry, CLB 7) → GT          | 6,0 di **tiap** bagian        | Halaman resmi belum terbaca                          |
-| iBT   | S2 dalam negeri (61) · S3 dalam negeri (70)           | 4                             | Skor lama dari beberapa sumber                       |
-| iBT   | S2 luar negeri (80)                                   | 4,5                           | sama                                                 |
-| iBT   | S3 luar negeri (94)                                   | 5                             | Sumber berbeda-beda                                  |
-| Semua | Latihan saja / lainnya                                | tanpa target atau isi sendiri | –                                                    |
+| Tes   | Tujuan                                                | Target                        | Keyakinan                                                                |
+| ----- | ----------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------ |
+| ITP   | Beasiswa S2 dalam negeri (LPDP 2026)                  | 500                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
+| ITP   | Beasiswa S3 dalam negeri (LPDP 2026)                  | 530                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
+| ITP   | Rekrutmen BUMN (KAI 2025, S1/D4)                      | isi sendiri                   | Angka KAI 2025–2026 hanya ada di berita (500 untuk S1/D4)                |
+| ITP   | Syarat kampus                                         | isi sendiri                   | Beda tiap kampus                                                         |
+| TOEIC | Rekrutmen S1/D4 · D3 · SMA (KAI 2025)                 | 500 · 345 · 260               | Berita, angka tahun lalu                                                 |
+| TOEIC | Lamaran kerja atau kenaikan jabatan                   | isi sendiri                   | Beda tiap perusahaan                                                     |
+| IELTS | S2 dalam negeri (LPDP) → Academic                     | 6,0                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
+| IELTS | S2 luar negeri (LPDP) → Academic                      | 6,5                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
+| IELTS | S3 luar negeri (LPDP) → Academic                      | 7,0                           | Buku panduan resmi LPDP (28 Juli 2026), kriteria umum                    |
+| IELTS | Visa kerja Australia ("Competent") → Academic atau GT | 6 di **tiap** bagian          | Halaman resmi terbaca                                                    |
+| IELTS | Pindah ke Kanada (Express Entry, CLB 7) → GT          | 6,0 di **tiap** bagian        | Halaman resmi belum terbaca                                              |
+| iBT   | S2 dalam negeri (61) · S3 dalam negeri (70)           | 4                             | Skor lama dari buku panduan resmi LPDP; skala baru belum disebut di sana |
+| iBT   | S2 luar negeri (80)                                   | 4,5                           | sama                                                                     |
+| iBT   | S3 luar negeri (94)                                   | 5                             | Sumber berbeda-beda                                                      |
+| Semua | Latihan saja / lainnya                                | tanpa target atau isi sendiri | –                                                                        |
 
 - Band iBT dipilih satu tingkat aman di atas skor lama, karena satu band mencakup rentang lebar. Cara LPDP membaca skala baru belum ditemukan.
 - Setiap angka tampil dengan sumber dan tahunnya, plus kalimat "cek syarat terbaru di situs resminya".
 - Biaya: angka ini harus dicek ulang tiap tahun. Semuanya ada di satu file supaya mudah diganti.
+- **Hasil cek 2026-12-24:** angka LPDP dibaca langsung dari [buku panduan LPDP](https://lpdp-belakang.kemenkeu.go.id/storage/programs/files/ytmhHBysrFB3ZatIElBjrUH6UrY4H7611K9dJCvV.pdf) edisi revisi 28 Juli 2026. Kriteria lain (CPNS/PNS/TNI/POLRI, afirmasi) punya angka yang lebih rendah untuk sebagian program. Situs resmi KAI tidak bisa dibuka, jadi tujuan BUMN memakai "isi sendiri"; TOEIC KAI di Tahap 2 mengikuti aturan yang sama.
 - Semua angka LPDP dan KAI **wajib dicek ke dokumen resmi sebelum rilis**. Yang gagal dicek diganti "isi sendiri".
 
 Contoh yang berguna di halaman tujuan: target ITP 500 kira-kira 30 benar di Listening, 24 di Structure, 30 di Reading.
@@ -363,7 +364,7 @@ Tidak dikerjakan: PTE, Duolingo, Cambridge, versi TOEIC adaptif, pengawasan anti
 - **Aksen** Australia, Kanada, dan Selandia Baru tidak tersedia.
 - **Merek:** ETS melarang logo dan soal aslinya, dan meminta catatan "This product is not endorsed or approved by ETS." Aturan merek IELTS **belum dicek**; wajib sebelum Tahap 3.
 - **Visa Australia di iBT: dihapus (keputusan pemilik).** Visa memakai tes terpisah, "TOEFL iBT Australia" (sekitar 2 jam), bukan iBT biasa. Sejak 21 Januari 2026 pesertanya harus memilih "Taking TOEFL for Australia" saat mendaftar. Penggantinya satu kalimat di layar tujuan: "Untuk visa Australia, tesnya TOEFL iBT Australia, bukan yang ini. Kamu bisa berlatih lewat IELTS." Yang belum terbaca di sumber resmi: apakah skala baru 1–6 benar-benar ditolak. Padanan skor per bagian ternyata ada di [ETS](https://www.ets.org/toefl/institutions/ibt/compare-scores.html), jadi bisa dipakai untuk tujuan lain.
-- **Belum terverifikasi:** dokumen resmi LPDP dan KAI, halaman resmi Kanada, syarat IELTS untuk visa Inggris, jeda resmi Listening ITP dan IELTS, cara instansi Indonesia membaca skala baru iBT.
+- **Belum terverifikasi:** dokumen resmi KAI, halaman resmi Kanada, syarat IELTS untuk visa Inggris, jeda resmi Listening ITP dan IELTS, cara instansi Indonesia membaca skala baru iBT.
 
 ## 9. Keputusan UI/UX
 
