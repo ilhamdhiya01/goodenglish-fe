@@ -348,7 +348,7 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 
 - [ ] **4a.** Reading dan Listening dengan dua modul, 3 set. → Unit test pemilihan modul di 11 dan 12 benar.
 - [ ] **4b.** Writing dan Speaking 3 set dengan rubrik 0–5, memakai endpoint 3b. → Uji konsistensi yang sama.
-- [ ] Sebelum mulai, cek ulang format di situs ETS karena baru berubah tahun ini, termasuk letak Next dan timer yang tidak ada di dokumen resminya.
+- [x] Format dicek ulang di situs ETS (2026-12-24): jumlah soal (50/47/12/11), waktu (30/29/23/8 menit), dan skala skornya sama. Rincian per tugas dan modul tetap dari dokumen spesifikasi PDF, karena halaman webnya tidak memuatnya. Letak Next dan timer tetap tidak disebut.
 
 ### Setelah rilis: set baru atas permintaan
 
