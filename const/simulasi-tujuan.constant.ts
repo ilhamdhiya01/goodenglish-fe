@@ -28,8 +28,8 @@ export const TUJUAN_ITP: TujuanSimulasi[] = [
   {
     id: "bumn",
     label: "Rekrutmen BUMN",
-    target: 500,
-    sumber: "KAI 2025, S1/D4",
+    target: "isi",
+    sumber: "Tiap perusahaan berbeda",
   },
   {
     id: "kampus",
