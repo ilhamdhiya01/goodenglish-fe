@@ -91,6 +91,15 @@ const PAIRS: [string, string, number][] = [
   ["ink", "chrome", 4.5],
   ["ink-2", "chrome", 4.5],
   ["ink-3", "chrome", 4.5],
+  // Simulasi: kata yang disorot, bilah waktu, nomor soal yang terjawab.
+  ["ink", "sorot", 4.5],
+  ["on-listening", "listening", 4.5],
+  ["on-structure", "structure", 4.5],
+  ["on-reading", "reading", 4.5],
+  ["surface", "ink-2", 4.5],
+  ["ink", "accent-tint", 4.5],
+  ["ink-2", "accent-tint", 4.5],
+  ["ink-2", "paper", 4.5],
 ];
 
 describe("theme contrast", () => {

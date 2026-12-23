@@ -13,6 +13,8 @@ interface AnswerOptionProps extends Omit<
    * learner's wrong pick) or dimmed (the rest). */
   state?: AnswerState;
   children: React.ReactNode;
+  /** Restyles the letter's box (Simulasi). */
+  letterClassName?: string;
   /** Shown under the option once answered (why it's right / wrong). */
   note?: React.ReactNode;
 }
@@ -36,6 +38,7 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
       note,
       children,
       className,
+      letterClassName,
       type = "button",
       ...rest
     },
@@ -62,6 +65,7 @@ const AnswerOption = forwardRef<HTMLButtonElement, AnswerOptionProps>(
             state === "correct" && "flat:border-ok-line flat:text-ok",
             state === "wrong" && "flat:border-bad-line flat:text-bad",
             "flat:group-aria-pressed:border-accent-line flat:group-aria-pressed:text-accent-edge",
+            letterClassName,
           )}
         >
           {letter}

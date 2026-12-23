@@ -109,6 +109,15 @@
   --color-on-step: var(--color-on-accent);
   --color-on-bubble-me: var(--color-on-accent);
   --color-badge: var(--color-chip); /* chip jenis kata (TypeBadge) */
+  /* Simulasi: kata yang ditanyakan di bacaan, dan warna tiap bagian tes
+     (bilah waktu) dengan teks di atasnya. */
+  --color-sorot: #f6e6c0;
+  --color-listening: #dbe6f1;
+  --color-on-listening: #274058;
+  --color-structure: #f6e6c0;
+  --color-on-structure: #5e4300;
+  --color-reading: #e6deee;
+  --color-on-reading: #46345a;
 
   /* Bentuk */
   --radius-sm: 8px; /* chip, kotak contoh */
@@ -152,6 +161,7 @@
   --speak-border: 0px; /* garis tombol speaker */
   --progress-border: 0px; /* garis rel ProgressBar */
   --mark-height: 8px; /* garis bawah kata target */
+  --sheet-radius: 22px; /* sudut atas lembar bawah (Sheet) di HP */
   --hi-pad: 0px; /* jarak kiri-kanan stabilo arti kata */
   --rumus-border: 0px;
   --badge-border: 0px;
@@ -184,6 +194,19 @@
   :root:not([data-theme]) {
     --font-sans:
       var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    --radius-sm: 5px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 10px;
+  }
+}
+/* Simulasi di HP memakai sudut kecil yang sama dengan desktop (keputusan
+   pemilik), termasuk dialog dan lembarnya. Layar HP lain tetap. */
+@media (width < 43.75rem) {
+  :root:has([data-simulasi]) {
+    --sheet-radius: 10px;
+  }
+  :root:not([data-theme]):has([data-simulasi]) {
     --radius-sm: 5px;
     --radius-md: 6px;
     --radius-lg: 6px;
@@ -292,6 +315,13 @@
   --color-on-bubble-me: #0e1116;
   --color-brand: #2f6fed;
   --color-badge: transparent;
+  --color-sorot: #4a4320;
+  --color-listening: #22384d;
+  --color-on-listening: #cfe0f1;
+  --color-structure: #453a1c;
+  --color-on-structure: #f3dfae;
+  --color-reading: #3a2f49;
+  --color-on-reading: #e2d6ef;
   --radius-sm: 4px;
   --radius-md: 4px;
   --radius-lg: 6px;
@@ -384,6 +414,7 @@
   --color-progress: #2f4e9e;
   --color-brand: #2f6fed;
   --color-badge: transparent;
+  --color-sorot: #fff08a;
   --color-bubble-me: #2f4e9e;
   --color-field: #fffef8;
   --color-turn: #fffef8;
@@ -494,6 +525,7 @@
   --color-on-bubble-me: #ffffff;
   --color-brand: #2f6fed;
   --color-badge: transparent;
+  --color-sorot: #f2cf6b;
   --radius-sm: 4px;
   --radius-md: 4px;
   --radius-lg: 6px;
