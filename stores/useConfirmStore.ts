@@ -14,6 +14,11 @@ export interface ConfirmOptions {
   cancelLabel?: string;
   /** danger = aksi yang menghapus / tidak bisa dibatalkan (tombol merah). */
   tone?: "danger" | "primary";
+  /** Kelas tambahan untuk kotak dan kedua tombolnya (dipakai Simulasi). */
+  boxClassName?: string;
+  buttonClassName?: string;
+  /** Tombol konfirmasi tetap berwarna aksen di desktop, bukan hitam. */
+  cta?: boolean;
 }
 
 interface ConfirmState {

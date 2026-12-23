@@ -12,7 +12,6 @@ import {
   nomorBagian,
 } from "@/lib/simulasi/tampilan-itp";
 import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
-import { confirmDialog } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import BacaanSoal from "./BacaanSoal";
@@ -20,6 +19,7 @@ import { BarisNomor, LembarNomor } from "./DaftarNomor";
 import { useDetak } from "./hooks";
 import KalimatSoal from "./KalimatSoal";
 import LayarUjian, { TOMBOL } from "./LayarUjian";
+import { tanya } from "./tanya";
 
 interface BagianSoalProps {
   set: SetItp;
@@ -51,7 +51,7 @@ const BagianSoal = ({
 
   const selesaikan = async () => {
     const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
-    const ya = await confirmDialog({
+    const ya = await tanya({
       title: `Selesaikan ${nama.pendek}?`,
       message: `${kosong ? `${kosong} soal belum dijawab` : "Semua soal sudah dijawab"} dan waktumu masih ${lamaKasar(sisa)}. Setelah selesai, bagian ini tidak bisa dibuka lagi.`,
       confirmLabel: "Selesaikan",

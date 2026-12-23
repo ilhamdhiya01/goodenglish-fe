@@ -16,6 +16,8 @@ interface SheetProps {
   closeLabel?: string;
   /** Extra classes for the title. */
   titleClassName?: string;
+  /** Extra classes for the handle and title row. */
+  headClassName?: string;
   /** Phones: no title row (the content heads itself, as Arti kata's word
    * does); tap outside or Escape closes. */
   untitled?: boolean;
@@ -31,6 +33,7 @@ const Sheet = ({
   onClose,
   closeLabel = "Tutup",
   titleClassName,
+  headClassName,
   untitled,
   children,
 }: SheetProps) => {
@@ -56,6 +59,7 @@ const Sheet = ({
           className={classNames(
             "flex flex-col items-center gap-3 px-4 pt-2.5 pb-2 max-md:gap-[18px] max-md:px-5 max-md:pb-[18px]",
             untitled && "max-md:pb-2.5",
+            headClassName,
           )}
         >
           <span
