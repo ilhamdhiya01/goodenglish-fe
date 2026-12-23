@@ -1,6 +1,6 @@
 # Simulasi tes: TOEFL ITP, TOEIC, IELTS, TOEFL iBT
 
-Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Agent dan aturan kerja sudah siap (bagian 7). Tahap 1a mulai setelah pemilik memberi aba-aba, lalu lanjut otomatis sampai Tahap 4b.
+Status: riset final 2026-12-23. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Agent dan aturan kerja sudah siap (bagian 7). Pemilik memberi aba-aba mulai 2026-12-23; pengerjaan lanjut otomatis sampai Tahap 4b.
 
 ## 1. Ringkasan
 
@@ -311,7 +311,7 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 **Rincian pelaksanaan**
 
 - Buka sesi dari `goodenglish-fe` dengan `goodenglish-be` sebagai folder tambahan (`--add-dir ../goodenglish-be`), karena agent hanya dibaca dari folder tempat sesi dibuka.
-- Batas tiap agent dijaga `.claude/hooks/jaga.mjs`. Penjaga ini mencegah kekeliruan, bukan pengaman mutlak: koordinator tetap memeriksa `git log` dan `git status` di kedua repo setelah tiap agent. Di awal sesi pertama, coba tiap penjaga sekali.
+- Batas tiap agent dijaga `.claude/hooks/jaga.mjs`. Penjaga ini mencegah kekeliruan, bukan pengaman mutlak: koordinator tetap memeriksa `git log` dan `git status` di kedua repo setelah tiap agent. Keenam penjaga sudah dicoba sungguhan 2026-12-23 dan bekerja. Kalau sesi terbuka di folder lain, agent bisa dipanggil dari folder FE dengan `claude -p --agent <nama> --add-dir ../goodenglish-be`.
 - Koordinator menjalankan cek struktur, membuat file tanpa kunci, menyimpan laporan agent, dan membuat audio dengan sidecar `tts/`. File kerjanya di `docs/simulasi-tes/cek/` (tidak masuk Git).
 - penjawab-buta hanya bisa membaca `docs/simulasi-tes/cek/buta/`. Isi folder itu hanya file untuk putaran yang sedang berjalan, dan tiap putaran memakai panggilan agent baru, supaya putaran tanpa bacaan tidak melihat bacaannya.
 - Soal yang benar dijawab tanpa bacaan ditulis ulang hanya kalau alasannya memang bisa ditemukan tanpa bacaan. Tebakan acak saja sudah benar 25%.
@@ -323,7 +323,7 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 
 ### Tahap 1: TOEFL ITP
 
-- [ ] **1a. Bentuk data dan skor.** Tipe set, pemeriksa struktur, tabel skor, daftar tujuan. → Unit test: contoh resmi menghasilkan 537–550; set rusak ditolak.
+- [x] **1a. Bentuk data dan skor.** Tipe set, pemeriksa struktur, tabel skor, daftar tujuan. → Unit test: contoh resmi menghasilkan 537–550; set rusak ditolak.
 - [ ] **1b. Mesin ujian dengan set contoh kecil.** Timer, bagian satu arah, pemutar audio, lanjut setelah reload, hasil. → Unit test timer; e2e: mulai, reload, waktu habis, hasil.
 - [ ] **1c. Data dan akses.** BE: dua enum dan migrasi, termasuk membuka menu untuk token lama dalam migrasi terpisah. FE: key dan menu baru di semua daftar terkait, gabung data dua perangkat. → `pnpm test` di kedua repo; migrasi dicoba di database lokal dengan `prisma migrate deploy`.
 - [ ] **1d. ITP Set 1, 2, 3.** 3 × 140 = 420 soal, pembahasan, audio. Set 1 diselesaikan sampai lulus pemeriksaan dulu, baru Set 2 dan 3 ditulis, supaya kesalahan cara menulis tidak terulang tiga kali. → Semua pemeriksaan bagian 6 lulus di tiap set, dan tidak ada soal yang sama antar set.
