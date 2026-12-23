@@ -1,1 +1,1 @@
-export { Balon, default, Isi, useSapaan } from "./Sapaan";
+export { Balon, default, HariBeres, Ikon, Isi, useSapaan } from "./Sapaan";

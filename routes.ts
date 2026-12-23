@@ -45,6 +45,8 @@ export const API_AUTH_GOOGLE = `${API_AUTH}/google`;
 export const API_PROGRESS = `${API_BASE_URL}/me/progress`;
 export const API_PROGRESS_KEY = (key: string) => `${API_PROGRESS}/${key}`;
 export const API_LAPORAN = `${API_BASE_URL}/me/laporan`;
+// "Pengingat belajar" of this device (PUT, DELETE).
+export const API_PENGINGAT = `${API_BASE_URL}/me/pengingat`;
 export const API_RENCANA_MINGGU = `${API_BASE_URL}/rencana/minggu`;
 export const API_ADMIN_RENCANA_MINGGU = `${API_BASE_URL}/admin/rencana/minggu`;
 export const API_AI_CHECK_SENTENCES = `${API_BASE_URL}/ai/check-sentences`;

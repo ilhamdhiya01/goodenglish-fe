@@ -344,6 +344,8 @@ export interface MockApi {
   chats: unknown[];
   /** Google unlinks sent by the account menu. */
   google: string[];
+  /** "Pengingat belajar": each saved body, or "DELETE". */
+  pengingat: unknown[];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
   /** Every "Main peran" call, "METHOD /roleplay/…" with its body. */
@@ -397,6 +399,7 @@ export const installMockApi = async (
     chats: [],
     admin: [],
     google: [],
+    pengingat: [],
     roleplay: [],
     listening: [],
     reading: [],
@@ -484,6 +487,10 @@ export const installMockApi = async (
       return session
         ? json(route, session)
         : json(route, { errors: [{ message: "session_invalid" }] }, 401);
+    }
+    if (path === "/me/pengingat") {
+      api.pengingat.push(method === "PUT" ? req.postDataJSON() : method);
+      return json(route, null);
     }
     if (path === "/auth/providers")
       return json(route, { google: opts.google ?? false });

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { useId, useState } from "react";
 import type { IconType } from "react-icons";
 import {
+  LuBell,
   LuDownload,
   LuGraduationCap,
   LuKeyRound,
@@ -28,6 +29,7 @@ import {
 import { useLogout } from "@/lib/hooks/auth/useLogout";
 import { useProviders } from "@/lib/hooks/auth/useProviders";
 import { useInstallOffer } from "@/lib/hooks/useInstallOffer";
+import { usePengingat } from "@/lib/hooks/usePengingat";
 import { toast } from "@/lib/toast";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -35,6 +37,7 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 import { GoogleDialog } from "./GoogleFields";
+import { PengingatDialog } from "./PengingatFields";
 import { ThemeDialog } from "./ThemeFields";
 import { VoiceFields } from "./TtsFields";
 
@@ -48,9 +51,9 @@ export interface AccountAction {
 }
 
 // The device/account actions that used to be icons in the header: install,
-// export, import, learning goal, voice, theme, admin dashboard, sign out. Shown in the ⋯ menu on
+// export, import, learning goal, reminder, voice, theme, admin dashboard, sign out. Shown in the ⋯ menu on
 // a computer and in the "Lainnya" sheet on a phone. `extras` (the hidden
-// file input and the goal, voice and theme dialogs) must be rendered once by the caller.
+// file input and the goal, reminder, voice and theme dialogs) must be rendered once by the caller.
 export const useAccountActions = () => {
   const router = useRouter();
   const isAdmin = useAccessStore((s) => s.session?.role === "admin");
@@ -62,6 +65,8 @@ export const useAccountActions = () => {
   const [themeOpen, setThemeOpen] = useState(false);
   const [tujuanOpen, setTujuanOpen] = useState(false);
   const [googleOpen, setGoogleOpen] = useState(false);
+  const [pengingatOpen, setPengingatOpen] = useState(false);
+  const { status: pengingat } = usePengingat();
   const google = useProviders()?.google;
 
   const actions = (
@@ -89,6 +94,12 @@ export const useAccountActions = () => {
         label: "Tujuan belajar",
         icon: LuTarget,
         onSelect: () => setTujuanOpen(true),
+      },
+      pengingat !== "none" && {
+        id: "pengingat",
+        label: "Pengingat belajar",
+        icon: LuBell,
+        onSelect: () => setPengingatOpen(true),
       },
       {
         id: "placement",
@@ -180,6 +191,9 @@ export const useAccountActions = () => {
             <VoiceFields />
           </Card>
         </Modal>
+      )}
+      {pengingatOpen && (
+        <PengingatDialog onClose={() => setPengingatOpen(false)} />
       )}
       {themeOpen && <ThemeDialog onClose={() => setThemeOpen(false)} />}
       {googleOpen && <GoogleDialog onClose={() => setGoogleOpen(false)} />}

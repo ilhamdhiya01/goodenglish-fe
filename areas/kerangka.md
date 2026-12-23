@@ -36,6 +36,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/sound/`
 - `lib/guide/`
 - `lib/install/`
+- `lib/pengingat/`
 - `lib/toast/`
 - `lib/hooks/auth/`
 - `lib/hooks/progress/`
@@ -43,6 +44,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/hooks/useInstallPrompt.ts`
 - `lib/hooks/useMediaQuery.ts`
 - `lib/hooks/useOnline.ts`
+- `lib/hooks/usePengingat.ts`
 - `lib/hooks/useShellData.ts`
 - `lib/hooks/useSpeaking.ts`
 - `lib/hooks/useUnlockedLevels.ts`
@@ -62,6 +64,8 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `stores/useTtsStore.ts`
 - `stores/useGuideStore.ts`
 - `stores/useInstallStore.ts`
+- `stores/usePengingatStore.ts`
+- `services/pengingat.service.ts`
 - `stores/useConfirmStore.ts`
 - `stores/useLevelStore.ts`
 - `stores/useProgressStore.ts`
@@ -85,12 +89,14 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `../goodenglish-be/src/modules/progress/`
 - `../goodenglish-be/src/modules/health/`
 - `../goodenglish-be/src/modules/vitals/`
+- `../goodenglish-be/src/modules/pengingat/`
 - `e2e/shell.spec.ts`
 - `e2e/access.spec.ts`
 - `e2e/themes.spec.ts`
 - `e2e/brand.spec.ts`
 - `e2e/sync.spec.ts`
 - `e2e/install.spec.ts`
+- `e2e/pengingat.spec.ts`
 - `e2e/guide.spec.ts`
 - `e2e/tujuan.spec.ts`
 - `e2e/a11y.spec.ts`
@@ -162,6 +168,14 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   berwarna token; kuning = `--color-ilustrasi`). Tujuan baru = satu entri di
   peta `GAMBAR` `TujuanPilihan` + satu SVG. Dijaga `e2e:visual`
   `pembuka-tujuan` dan `pembuka-level`.
+- Pengingat belajar (push): BE modul `pengingat` mengirim paling banyak 1 per hari
+  per perangkat di jam pilihan (zona token), hanya bila hari itu belum dihitung
+  streak. Absen hari 1–3 dikirim, hari 7 pamit, lalu diam sampai ada langkah lagi.
+  Mati bila `VAPID_*` kosong (`session.pushKey` kosong, menunya hilang). Pilihan
+  disimpan di perangkat (`usePengingatStore`) dan dikirim ulang tiap aplikasi dibuka,
+  karena sesi login hanya 30 hari. Logout / reset perangkat menghentikannya; sesi yang
+  hanya kedaluwarsa tidak. Izin diminta dari ketukan pelajar saja (Pengaturan, atau
+  balon Gegi di Rencana sejak kunjungan pertama). iPhone: hanya setelah dipasang.
 - Tujuan belajar disimpan di `plan.tujuan` (dokumen plan, tanpa migrasi);
   daftar id di `const/tujuan.constant.ts` dan BE `src/common/tujuan.ts`
   harus sama. Diganti lewat Pengaturan › Tujuan belajar dan langsung berlaku.

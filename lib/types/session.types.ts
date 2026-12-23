@@ -41,6 +41,8 @@ export interface SessionData {
   googleEmail?: string | null;
   /** Its profile photo URL: the avatar; null/absent = the initial. */
   googlePicture?: string | null;
+  /** Key for "Pengingat belajar" push; ""/absent = the backend has it off. */
+  pushKey?: string;
 }
 
 export interface RedeemPayload {

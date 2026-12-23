@@ -3,7 +3,8 @@
 import classNames from "classnames";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-import { LuX } from "react-icons/lu";
+import type { IconType } from "react-icons";
+import { LuCheck, LuFlame, LuSprout, LuTrophy, LuX } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
@@ -39,17 +40,26 @@ export const useSapaan = ({
   dimuat,
   selesai,
   jumlah,
+  berikutnya,
 }: {
   T: number;
   dimuat: boolean;
   selesai: number;
   jumlah: number;
+  berikutnya: string | null;
 }) => {
   const days = usePlanStore((s) => s.plan.days);
   const [tutup, setTutup] = useState(closedOn);
   const s =
     dimuat && tutup !== T
-      ? sapaan({ days, today: T, jam: jamSekarang(), selesai, jumlah })
+      ? sapaan({
+          days,
+          today: T,
+          jam: jamSekarang(),
+          selesai,
+          jumlah,
+          berikutnya,
+        })
       : null;
   const close = () => {
     try {
@@ -85,12 +95,41 @@ export const Balon = ({
   </div>
 );
 
+/** The tinted square with a bubble's icon, before its words. */
+export const Ikon = ({ children }: { children: React.ReactNode }) => (
+  <span
+    aria-hidden
+    className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-accent-tint text-accent-edge"
+  >
+    {children}
+  </span>
+);
+
 /** A bubble's words: a bold line, then a smaller one. */
 export const Isi = ({ judul, teks }: { judul: string; teks: string }) => (
   <p className="m-0 flex min-w-0 flex-1 flex-col gap-0.5">
     <span className="font-extrabold text-ink">{judul}</span>{" "}
     <span className="text-[13px] leading-[18px] text-ink-2">{teks}</span>
   </p>
+);
+
+// One icon per greeting, all in the same tint. A broken streak gets a sprout
+// (start again), never a broken or empty sign.
+const IKON: Record<Exclude<SapaanData["jenis"], "balik">, IconType> = {
+  tonggak: LuTrophy,
+  selesai: LuCheck,
+  sore: LuFlame,
+  putus: LuSprout,
+};
+
+/** Day done and nothing special to say: the quiet bubble. */
+export const HariBeres = () => (
+  <Balon role="status" className="items-start gap-3 pr-4">
+    <Ikon>
+      <LuCheck size={20} />
+    </Ikon>
+    <Isi judul="Selesai untuk hari ini." teks="Sampai besok." />
+  </Balon>
 );
 
 // Gegi's word above the orbit (the orbit's Gegi wears its mood), or, back
@@ -126,8 +165,12 @@ const Sapaan = ({ s, onClose }: { s: SapaanData; onClose: () => void }) => {
         </div>
       </Sheet>
     );
+  const Gambar = IKON[s.jenis];
   return (
-    <Balon role="status" className="items-start gap-2 pr-2">
+    <Balon role="status" className="items-start gap-3 pr-2">
+      <Ikon>
+        <Gambar size={20} />
+      </Ikon>
       <Isi judul={s.judul} teks={s.teks} />
       <button
         type="button"

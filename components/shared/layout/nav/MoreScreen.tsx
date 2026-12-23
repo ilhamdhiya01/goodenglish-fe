@@ -25,6 +25,7 @@ const SETTINGS = [
       "tujuan",
       "theme",
       "voice",
+      "pengingat",
       "google",
       "install",
       "export",

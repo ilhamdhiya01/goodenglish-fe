@@ -26,8 +26,9 @@ import { usePlanStore } from "@/stores/usePlanStore";
 
 import InstallNudge, { useInstallNudge } from "../InstallNudge";
 import PakaiKalimat from "../PakaiKalimat";
+import PengingatNudge, { usePengingatNudge } from "../PengingatNudge";
 import PlanOrbit from "../PlanOrbit";
-import Sapaan, { Balon, Isi, useSapaan } from "../Sapaan";
+import Sapaan, { HariBeres, useSapaan } from "../Sapaan";
 import SkyIcon, { type DayPart } from "../SkyIcon";
 
 /** pagi … malam for the hour of the day. */
@@ -77,15 +78,27 @@ const PlanPage = React.memo(() => {
     dimuat,
     selesai: hari.selesai,
     jumlah: hari.jumlah,
+    berikutnya: hari.berikutnya?.judul ?? null,
   });
-  // One bubble above the orbit: Gegi's greeting wins over the install offer.
+  // One bubble above the orbit: Gegi's greeting wins over the install offer,
+  // and the reminder offer (which keeps the greeting's line) over both.
   const nudge = useInstallNudge();
   const plan = data.plan;
   const row = plan[minggu.minggu - 1];
   const next = hari.berikutnya;
   // Day done with no greeting (none today, or not closed): a quiet bubble.
   const beres = !next && !sapa && !ditutup;
-  const pasang = !sapa && !beres && nudge;
+  // The reminder is offered from the very first visit, in the same bubble as
+  // the greeting; only the sheet after a long time goes first.
+  const pengingat = usePengingatNudge(T);
+  const tawar = dimuat && sapa?.jenis !== "balik" && pengingat;
+  const judulTawar =
+    sapa && sapa.jenis !== "balik"
+      ? sapa.judul
+      : beres
+        ? "Selesai untuk hari ini."
+        : "Biar belajarnya nggak kelewat.";
+  const pasang = !sapa && !beres && !tawar && nudge;
   const pakai = hari.langkah.find((l) => l.aksi === "pakai_kalimat");
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
@@ -306,12 +319,9 @@ const PlanPage = React.memo(() => {
             </div>
           )}
 
-          {sapa && <Sapaan s={sapa} onClose={tutupSapa} />}
-          {beres && (
-            <Balon role="status" className="pr-4">
-              <Isi judul="Selesai untuk hari ini." teks="Sampai besok." />
-            </Balon>
-          )}
+          {tawar && <PengingatNudge judul={judulTawar} nudge={tawar} />}
+          {sapa && !tawar && <Sapaan s={sapa} onClose={tutupSapa} />}
+          {beres && !tawar && <HariBeres />}
           {pasang && <InstallNudge nudge={pasang} />}
 
           <PlanOrbit
@@ -322,7 +332,7 @@ const PlanPage = React.memo(() => {
               pikir
                 ? "berpikir"
                 : (sapa?.mood ??
-                  (beres ? "bangga" : pasang ? "bicara" : "biasa"))
+                  (beres ? "bangga" : pasang || tawar ? "bicara" : "biasa"))
             }
             pakai={
               pakai && (

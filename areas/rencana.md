@@ -59,6 +59,7 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
   langkah, lembar ke Ulang biasa) > streak ≥2 putus dalam 7 hari > tonggak
   7/30/100 > hari selesai > sore ≥17.00 (zona token) tanpa langkah. Paling
   banyak satu per hari; × menutup sampai besok (localStorage, per perangkat).
+  Tiap balon punya satu ikon sewarna (`Ikon`).
   Gegi di inti orbit memakai mood sapaan; saat Pakai kalimat dicek: berpikir.
 
 ## Tes
