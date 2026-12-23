@@ -72,6 +72,8 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
   kartu dan di halaman hasil bisa berbeda untuk hasil lama.
 - Saran "Paling cepat naik" dan "Target … kira-kira sama dengan …" dihitung
   dari tabel skor di `saran-itp.ts`; caranya ditulis di sana.
+- Jawaban Structure yang salah masuk Buku kesalahanku saat hasilnya dicatat
+  (`salah-itp.ts`), sekali per ujian. Set contoh tidak.
 - Skor yang tampil harus berlabel "Perkiraan".
 - Yang disimpan selalu dokumen utuhnya (`bacaDokumen`), bukan yang tampil
   (`bacaData`), supaya isi dari versi aplikasi yang lebih baru tidak hilang.

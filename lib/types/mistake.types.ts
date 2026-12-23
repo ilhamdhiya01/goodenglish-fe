@@ -9,7 +9,8 @@ export type MistakeSource =
   | "Tanya AI"
   | "Main peran"
   | "Dikte"
-  | "Ujian";
+  | "Ujian"
+  | "Simulasi";
 
 export const MISTAKE_SOURCES: MistakeSource[] = [
   "Grammar",
@@ -19,6 +20,7 @@ export const MISTAKE_SOURCES: MistakeSource[] = [
   "Main peran",
   "Dikte",
   "Ujian",
+  "Simulasi",
 ];
 
 export type MistakeStatus = "active" | "mastered" | "archived";

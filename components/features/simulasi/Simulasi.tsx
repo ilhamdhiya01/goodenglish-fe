@@ -12,6 +12,7 @@ import {
   tujuanAktif,
   ulangan,
 } from "@/lib/simulasi/hasil";
+import { kesalahanStructure } from "@/lib/simulasi/salah-itp";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import {
   keadaan,
@@ -20,8 +21,11 @@ import {
   sudahSelesai,
   type Ujian,
 } from "@/lib/simulasi/ujian";
+import type { LevelId } from "@/lib/types/session.types";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { type Jejak, useJejakStore } from "@/stores/useJejakStore";
+import { useLevelStore } from "@/stores/useLevelStore";
+import { useMistakeStore } from "@/stores/useMistakeStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { Layar, MuatSoal } from "./Bagian";
@@ -77,13 +81,25 @@ const Simulasi = ({
     if (!u || !s || !sudahSelesai(u)) return null;
     const { set: isiSet } = await s.muat();
     const h = hasilDari(isiSet, u)!;
-    useHasilSimulasiStore.getState().catat(h);
+    const { hasil, catat } = useHasilSimulasiStore.getState();
+    // Set contoh tidak ikut masuk ke Buku kesalahanku.
+    if (simpan === STORAGE_KEYS.simulasi && !hasil.some((x) => x.id === h.id))
+      useMistakeStore
+        .getState()
+        .addMany(
+          kesalahanStructure(
+            isiSet,
+            h,
+            useLevelStore.getState().level as LevelId,
+          ),
+        );
+    catat(h);
     // Dihapus hanya kalau belum diganti ujian lain.
     const kini = useSimulasiStore.getState().ujian;
     if (kini && hasilDari(isiSet, kini)?.id === h.id)
       useSimulasiStore.getState().hapus();
     return h.id;
-  }, [daftar]);
+  }, [daftar, simpan]);
 
   const onSelesai = useCallback(() => {
     simpanSelesai().then(

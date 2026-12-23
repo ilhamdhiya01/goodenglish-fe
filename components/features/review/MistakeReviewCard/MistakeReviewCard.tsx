@@ -285,7 +285,10 @@ const MistakeReviewCard = ({
       ? orderText(tiles, typed)
       : fill
         ? `${fill.pre}${typed.trim()}${fill.post}`.replace(/\s+/g, " ").trim()
-        : typed;
+        : // Simulasi: the choices fill the gap in the question.
+          m.source === "Simulasi" && form
+          ? form.prompt.replace("___", () => typed)
+          : typed;
   const keys = [
     answerOf(m),
     ...(form && form.kind !== "mc" ? (form.accept ?? []) : []),

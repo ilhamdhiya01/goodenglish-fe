@@ -372,3 +372,25 @@ describe("MistakeReviewCard › bentuk asli (form)", () => {
     expect(onGrade).toHaveBeenCalledWith("good", undefined);
   });
 });
+
+describe("MistakeReviewCard › Simulasi", () => {
+  const kartu = () =>
+    mistake({
+      source: "Simulasi",
+      wrong: "The river flow south.",
+      correct: "The river flows south.",
+      form: {
+        kind: "mc",
+        prompt: "The river ___ south.",
+        options: ["flow", "flows"],
+      },
+    });
+  it.each([
+    [/flows$/, "good"],
+    [/flow$/, "forgot"],
+  ])("judges the choice in its sentence: %s", (nama, how) => {
+    setup(kartu());
+    fireEvent.click(screen.getByRole("button", { name: nama }));
+    expect(screen.getByText(`kembali: ${how}`)).toBeTruthy();
+  });
+});

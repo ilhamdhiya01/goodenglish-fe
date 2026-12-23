@@ -14,6 +14,7 @@ import type { HasilSimulasi } from "@/lib/simulasi/hasil";
 import type { Mode } from "@/lib/simulasi/ujian";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useJejakStore } from "@/stores/useJejakStore";
+import { useMistakeStore } from "@/stores/useMistakeStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import Simulasi from "../Simulasi";
@@ -32,14 +33,10 @@ const klik = async (nama: string | RegExp) => {
   fireEvent.click(tombol(nama));
   await maju(0.1);
 };
-const buka = async () => {
+const buka = async (kunci: string = STORAGE_KEYS.simulasiContoh) => {
   render(
     <>
-      <Simulasi
-        daftar={SET_CONTOH_ITP}
-        owner="ani"
-        simpan={STORAGE_KEYS.simulasiContoh}
-      />
+      <Simulasi daftar={SET_CONTOH_ITP} owner="ani" simpan={kunci} />
       <ConfirmDialog />
     </>,
   );
@@ -149,6 +146,28 @@ describe("one exam", () => {
     expect(screen.getByText("Seharusnya:", { exact: false }).textContent).toBe(
       "Seharusnya: fly",
     );
+  });
+
+  it.each([
+    [STORAGE_KEYS.simulasi, ["Simulasi"]],
+    [STORAGE_KEYS.simulasiContoh, []],
+  ])("sends wrong Structure answers to the mistakes book: %s", async (k, x) => {
+    useMistakeStore.setState({ items: [] });
+    await buka(k);
+    // Tanpa tujuan: pilih dulu.
+    if (k === STORAGE_KEYS.simulasi)
+      act(() =>
+        useHasilSimulasiStore.getState().pilihTujuan("itp", "bumn", null),
+      );
+    else {
+      cleanup();
+      simpan();
+      await reload();
+    }
+    await mulaiStructure();
+    await klik(/^.?ringing$/);
+    await maju(31);
+    expect(useMistakeStore.getState().items.map((m) => m.source)).toEqual(x);
   });
 
   it("is recorded when its time ran out while the app was closed", async () => {
