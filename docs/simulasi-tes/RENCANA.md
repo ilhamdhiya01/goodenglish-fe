@@ -1,6 +1,6 @@
 # Simulasi tes: TOEFL ITP, TOEIC, IELTS, TOEFL iBT
 
-Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Berikutnya Tahap 1a.
+Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Rencana masih disusun; Tahap 1a mulai setelah pemilik memintanya.
 
 ## 1. Ringkasan
 
