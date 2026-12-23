@@ -18,6 +18,8 @@ export interface SetTerdaftar {
  */
 export const SET_ITP: SetTerdaftar[] = [
   { id: "itp-1", muat: () => import("@/lib/simulasi/set/itp-1") },
+  { id: "itp-2", muat: () => import("@/lib/simulasi/set/itp-2") },
+  { id: "itp-3", muat: () => import("@/lib/simulasi/set/itp-3") },
 ];
 
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
