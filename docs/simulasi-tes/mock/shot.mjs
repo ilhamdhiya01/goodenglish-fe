@@ -41,6 +41,16 @@ const run = async (list) => {
     await page.goto(`file://${process.cwd()}/project/${f}`, {
       waitUntil: "networkidle",
     });
+    // Di kanvas gambar Gegi memakai alamat unggahan; di sini diambil dari aplikasi.
+    await page.evaluate(
+      async (dir) => {
+        for (const img of document.querySelectorAll("img[data-gegi]")) {
+          img.src = `${dir}/gegi-${img.dataset.gegi}.webp`;
+          await img.decode();
+        }
+      },
+      new URL("../../../public/brand", import.meta.url).href,
+    );
     const clipped = await page.evaluate(findClipped);
     if (clipped.length) bad.push([f, ...clipped].join("\n   "));
     await page

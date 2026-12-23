@@ -1,6 +1,6 @@
 # Simulasi tes: TOEFL ITP, TOEIC, IELTS, TOEFL iBT
 
-Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes sudah lengkap dan menunggu persetujuan pemilik (bagian 9), lalu Tahap 1.
+Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Berikutnya Tahap 1a.
 
 ## 1. Ringkasan
 
@@ -77,7 +77,7 @@ Aturan yang ditiru:
 
 - Jeda resmi dari naskah contoh ETS: **5 detik** di Part 1–2, **8 detik** di Part 3–4, **12 detik** untuk soal bergrafik. Pertanyaan Part 3–4 tampil dan dibacakan.
 - Sebagian Part 3 memakai tiga pembicara, grafik, atau pertanyaan maksud ucapan ("Why does the woman say …").
-- Listening dijawab berurutan. Reading versi komputer: timer kanan atas yang bisa disembunyikan, "Mark for review", Back/Next, dan layar tinjau berisi terjawab/belum/ditandai.
+- Listening dijawab berurutan. Reading versi komputer (buku panduan 2026 hlm. 31–32): timer kanan atas yang bisa disembunyikan, "Mark item for review" di kiri bawah, Review/Back/Next di kanan bawah, dan layar tinjau berisi terjawab/belum/ditandai.
 - Aksen asli: Amerika, Inggris, Kanada, Australia. Suara kita hanya Amerika dan Inggris.
 
 Skor asli 5–495 per bagian, total 10–990. **ETS tidak menerbitkan tabel konversi.** Yang ditampilkan: jumlah benar, lalu rentang kasar buatan sendiri.
@@ -111,6 +111,11 @@ Aturan yang ditiru:
 - Jenis soal: pilihan ganda, mencocokkan, denah/diagram, melengkapi formulir/catatan/tabel/bagan/kalimat, True/False/Not Given, Yes/No/Not Given, mencocokkan judul, jawaban singkat.
 - Batas kata ("NO MORE THAN TWO WORDS AND/OR A NUMBER") dinilai. Salah eja berarti salah.
 - Reading: bebas pindah soal, sorot teks, catatan, timer di layar. Writing: penghitung kata, tugas boleh dikerjakan dalam urutan apa pun.
+- Layar desktop mengikuti tes latihan resmi IDP: kotak petunjuk per Part di atas, nomor soal per Part di bawah, panah sebelum/sesudah, dan halaman Review sebelum selesai (`IeltsTinjau`). Istilah di layar "Part", bukan "Passage", "Section", atau "Task".
+- Setelah audio terakhir, Listening membuka halaman yang sama selama 2 menit (`IeltsPeriksa`).
+- Timer di tengah atas menurut penjelasan IDP; tes latihannya tidak memakai waktu, jadi letaknya tidak bisa dilihat langsung. Timer berubah warna di 10 menit terakhir Reading dan Writing.
+- Sorot teks: pilih teks, lalu menu kecil "Highlight" dan "Add note".
+- Speaking Part 1 dan 3: rekaman mulai sendiri setelah pertanyaan. **[pilihan kita]** paling lama 30 detik di Part 1 dan 60 detik di Part 3, dan boleh lanjut lebih cepat.
 - Lama waktu membaca soal sebelum audio tidak ditemukan angka resminya. **[pilihan kita]** 30 detik, dan 45 detik di Part 4.
 
 Skor:
@@ -153,6 +158,8 @@ Aturan yang ditiru:
 
 - Complete the Words: paragraf 70–100 kata, kalimat pertama utuh, lalu paruh akhir setiap kata kedua dihapus, 10 kata per paragraf.
 - Audio sekali putar, catatan boleh. Tidak bisa kembali ke modul sebelumnya.
+- Reading: satu jam per modul, boleh Back di dalam modul. Listening: **jamnya per soal** dan tidak ada Back; jam baru berjalan setelah audio selesai. Lamanya tidak tertulis resmi. **[pilihan kita]** 20 detik, supaya modul 1 (32 soal dan audionya) selesai sekitar 18 menit.
+- Teks perintah mengikuti contoh resmi: "Choose the best response", "Make an appropriate sentence", daftar perintah di Email dan Academic Discussion.
 - Batas masuk modul sulit tidak dipublikasikan. **[pilihan kita]** minimal 12 dari 20 soal berskor benar.
 
 Skor asli: band 1–6 per bagian, kelipatan 0,5; total = rata-rata. Writing (email, diskusi) dan semua Speaking dinilai 0–5 dengan rubrik resmi. Tabel jumlah benar → band tidak dipublikasikan, jadi untuk Reading/Listening dipakai rentang kasar **[pilihan kita]**:
@@ -169,7 +176,7 @@ Padanan resmi band total ke skala lama 0–120: 6 = 114+, 5,5 = 107+, 5 = 95+, 4
 
 ## 3. Tujuan per tes
 
-Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **target skor, versi tes (IELTS), dan isi halaman hasil** (jarak ke target, bagian yang paling perlu dinaikkan). Tujuan **tidak** mengubah soal, karena tes aslinya juga sama untuk semua peserta. Terpisah dari tujuan belajar (`const/tujuan.constant.ts`).
+Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **target skor, versi tes (IELTS), dan isi halaman hasil** (jarak ke target, bagian yang paling perlu dinaikkan). Tujuan **tidak** mengubah soal, karena tes aslinya juga sama untuk semua peserta: semua tujuan memakai 3 set yang sama. Khusus IELTS, tiap versi punya 3 set; Listening dan Speaking-nya sama, yang berbeda Reading dan Writing Task 1. Terpisah dari tujuan belajar (`const/tujuan.constant.ts`).
 
 | Tes   | Tujuan                                                | Target                        | Keyakinan                                            |
 | ----- | ----------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
@@ -187,7 +194,6 @@ Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **targ
 | iBT   | S2 dalam negeri (61) · S3 dalam negeri (70)           | 4                             | Skor lama dari beberapa sumber                       |
 | iBT   | S2 luar negeri (80)                                   | 4,5                           | sama                                                 |
 | iBT   | S3 luar negeri (94)                                   | 5                             | Sumber berbeda-beda                                  |
-| iBT   | Visa kerja Australia                                  | L16 R16 W19 S19 (skala lama)  | **Usul dihapus**, lihat bagian 8                     |
 | Semua | Latihan saja / lainnya                                | tanpa target atau isi sendiri | –                                                    |
 
 - Band iBT dipilih satu tingkat aman di atas skor lama, karena satu band mencakup rentang lebar. Cara LPDP membaca skala baru belum ditemukan.
@@ -201,10 +207,10 @@ Contoh yang berguna di halaman tujuan: target ITP 500 kira-kira 30 benar di List
 
 1. Pilih tes → pilih tujuan (hanya pertama kali, sesudahnya lewat "Ganti") → halaman set: pilih Set 1, 2, atau 3, lalu lihat isi, durasi, dan aturannya. Set pertama yang belum dikerjakan sudah terpilih.
 2. Dua mode: **Ujian penuh** (semua bagian berurutan) dan **Per bagian** (satu bagian dengan waktu asli).
-3. Cek suara sebelum Listening, cek mikrofon sebelum Speaking.
+3. Cek suara sebelum Listening, cek mikrofon sebelum Speaking. Tiap part dibuka petunjuk singkat yang juga dibacakan di Listening (layar `Petunjuk`).
 4. Selama ujian tidak ada jawaban benar, terjemahan, pelan-pelan, atau putar ulang.
-5. Waktu habis → bagian ditutup dan jawaban terakhir disimpan.
-6. Hasil: perkiraan skor, jarak ke target, benar per jenis soal, lalu pembahasan bahasa Indonesia per soal dengan transkrip. Untuk target per bagian (visa Australia, Kanada), yang dibandingkan tiap bagian, bukan totalnya.
+5. Waktu habis → bagian ditutup dan jawaban terakhir disimpan. Selesai lebih cepat → Next di soal terakhir membuka konfirmasi berisi jumlah soal kosong dan sisa waktu (layar `SelesaiBagian`, `ToeicSelesai`, `IeltsSelesai`, `IbtSelesai`; di Writing berisi jumlah kata), karena bagian yang ditutup tidak bisa dibuka lagi. Listening ITP tidak memakainya, karena soalnya berganti sendiri.
+6. Hasil: perkiraan skor, jarak ke target, benar per jenis soal, lalu pembahasan bahasa Indonesia per soal dengan transkrip. Untuk target per bagian (visa Australia, Kanada), yang dibandingkan tiap bagian, bukan totalnya. Mode Per bagian hanya menampilkan skor bagian itu (layar `ItpHasilBagian`, `ToeicSatuBagian`, `IeltsSatuBagian`, `IbtSatuBagian`). Patokannya: ITP = target ÷ 10 (500 → 50), TOEIC = target ÷ 2 (500 → 250), IELTS dan iBT = target itu sendiri. Writing dan Speaking punya tautan "Lihat catatan AI": IELTS memberi band per kriteria, iBT satu nilai 0–5 per tugas seperti rubrik ETS. Status set tetap "Belum" sampai ujian penuhnya selesai.
 7. Set yang sudah selesai bisa dibuka lagi: pilih setnya, lalu "Lihat hasil" untuk hasil dan pembahasannya.
 
 Yang sengaja berbeda dari tes asli:
@@ -215,10 +221,10 @@ Yang sengaja berbeda dari tes asli:
 
 Jumlah set: **3 per tes sejak pertama rilis** (keputusan pemilik).
 
-- Set yang diulang diberi tanda "ulangan", karena skornya bisa naik hanya karena hafal.
+- Set yang diulang diberi tanda "ulangan", karena skornya bisa naik hanya karena hafal. Ini juga berlaku untuk ujian penuh yang salah satu bagiannya sudah pernah dikerjakan lewat mode Per bagian.
 - Setelah ketiga set selesai, muncul "Mau set baru? Hubungi admin."
 - Set baru tidak bisa dibuat langsung dari panel admin. Soalnya harus ditulis, lulus pemeriksaan bagian 6, dibuatkan audio, lalu dirilis bersama pembaruan aplikasi. Set itu lalu terbuka untuk semua pelajar, bukan hanya yang meminta.
-- Aplikasi belum punya tautan kontak admin; teks "Hubungi admin" yang sudah ada di layar lain juga hanya tulisan.
+- "Hubungi admin" di Simulasi berupa tombol WhatsApp (keputusan pemilik). Nomornya belum ada; ditanyakan saat Tahap 1b. Teks "Hubungi admin" di layar lain tetap tulisan.
 
 ## 5. Rancangan teknis
 
@@ -252,7 +258,7 @@ Berhenti di akhir setiap tahap untuk dicek dan di-commit pemilik. Branch FE dan 
 ### Tahap 0: UI/UX
 
 - [x] Mock layar HP dan desktop (bagian 9).
-- Selesai bila: mock disetujui.
+- Selesai: disetujui pemilik 2026-12-23.
 
 ### Tahap 1: TOEFL ITP
 
@@ -271,6 +277,7 @@ Berhenti di akhir setiap tahap untuk dicek dan di-commit pemilik. Branch FE dan 
 
 ### Tahap 3: IELTS
 
+- [x] Mock dicocokkan dengan tes latihan resmi IDP (2026-12-23).
 - [ ] **3a. Listening dan Reading** (Academic dan GT): jawaban ketik dengan batas kata, mencocokkan, denah SVG, sorot dan catatan. → Unit test penilai jawaban ketik; ketiga set lulus pemeriksaan.
 - [ ] **3b. Writing dan Speaking,** 3 set: endpoint penilaian, kuota, rekaman 2 menit (sekarang maksimal 60 detik). → Uji konsistensi: jawaban contoh yang sama dinilai 5 kali, selisih band paling banyak 0,5. Bila gagal, yang ditampilkan hanya komentar per kriteria tanpa angka.
 
@@ -278,7 +285,7 @@ Berhenti di akhir setiap tahap untuk dicek dan di-commit pemilik. Branch FE dan 
 
 - [ ] **4a.** Reading dan Listening dengan dua modul, 3 set. → Unit test pemilihan modul di 11 dan 12 benar.
 - [ ] **4b.** Writing dan Speaking 3 set dengan rubrik 0–5, memakai endpoint 3b. → Uji konsistensi yang sama.
-- [ ] Sebelum mulai, cek ulang format di situs ETS karena baru berubah tahun ini.
+- [ ] Sebelum mulai, cek ulang format di situs ETS karena baru berubah tahun ini, termasuk letak Next dan timer yang tidak ada di dokumen resminya.
 
 ### Setelah rilis: set baru atas permintaan
 
@@ -293,28 +300,30 @@ Tidak dikerjakan: PTE, Duolingo, Cambridge, versi TOEIC adaptif, pengawasan anti
 - **Penilaian AI untuk esai** di penelitian hanya cocok sedang dengan penilai manusia, jadi selalu berlabel perkiraan.
 - **Aksen** Australia, Kanada, dan Selandia Baru tidak tersedia.
 - **Merek:** ETS melarang logo dan soal aslinya, dan meminta catatan "This product is not endorsed or approved by ETS." Aturan merek IELTS **belum dicek**; wajib sebelum Tahap 3.
-- **Visa Australia di iBT: usul dihapus, menunggu jawaban pemilik.** Visa memakai tes terpisah, "TOEFL iBT Australia" (sekitar 2 jam), bukan iBT biasa. Sejak 21 Januari 2026 pesertanya harus memilih "Taking TOEFL for Australia" saat mendaftar. Penggantinya satu kalimat di layar tujuan: "Untuk visa Australia, tesnya TOEFL iBT Australia, bukan yang ini. Kamu bisa berlatih lewat IELTS." Yang belum terbaca di sumber resmi: apakah skala baru 1–6 benar-benar ditolak. Padanan skor per bagian ternyata ada di [ETS](https://www.ets.org/toefl/institutions/ibt/compare-scores.html), jadi bisa dipakai untuk tujuan lain.
+- **Visa Australia di iBT: dihapus (keputusan pemilik).** Visa memakai tes terpisah, "TOEFL iBT Australia" (sekitar 2 jam), bukan iBT biasa. Sejak 21 Januari 2026 pesertanya harus memilih "Taking TOEFL for Australia" saat mendaftar. Penggantinya satu kalimat di layar tujuan: "Untuk visa Australia, tesnya TOEFL iBT Australia, bukan yang ini. Kamu bisa berlatih lewat IELTS." Yang belum terbaca di sumber resmi: apakah skala baru 1–6 benar-benar ditolak. Padanan skor per bagian ternyata ada di [ETS](https://www.ets.org/toefl/institutions/ibt/compare-scores.html), jadi bisa dipakai untuk tujuan lain.
 - **Belum terverifikasi:** dokumen resmi LPDP dan KAI, halaman resmi Kanada, syarat IELTS untuk visa Inggris, jeda resmi Listening ITP dan IELTS, cara instansi Indonesia membaca skala baru iBT.
 
 ## 9. Keputusan UI/UX
 
-Mock: <https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ> (HP dan desktop, keempat tes). Salinan dan cara mengubahnya: [mock/README.md](mock/README.md). Menunggu persetujuan pemilik.
+Mock: <https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ> (HP dan desktop, keempat tes). Salinan dan cara mengubahnya: [mock/README.md](mock/README.md). Disetujui pemilik 2026-12-23.
 
 1. **Letak:** menu sendiri di grup Latihan; di HP lewat Lainnya.
-2. **Halaman depan:** empat tes sejajar. Saat rilis pertama hanya tes yang sudah jadi yang tampil.
-3. **Saat ujian:** warna dan komponen GoodEnglish, sedangkan letak timer, navigasi, dan urutan layar mengikuti tes asli. Semua teks di layar soal berbahasa Inggris; cek suara, jeda, dan hasil berbahasa Indonesia.
+2. **Halaman depan:** empat tes sejajar. Saat rilis pertama hanya tes yang sudah jadi yang tampil, tanpa daftar "segera hadir" (layar `BerandaItp`).
+3. **Saat ujian:** warna dan komponen GoodEnglish, sedangkan isi, aturan, dan urutan layar mengikuti tes asli. Desktop TOEIC dan IELTS dicocokkan dengan sumber resmi. iBT dicocokkan isi, perintah, dan susunan kiri-kanannya; letak persis Next dan timer tidak ada di dokumen ETS. ITP tes kertas, jadi susunannya sendiri. iBT memakai bola suara, bukan foto pembicara, gambar tempat, dan video pewawancara seperti aslinya: gambarnya tidak dibutuhkan untuk menjawab, dan membuatnya menambah puluhan foto dan video. Layar HP susunan sendiri. Ke pelajar cukup ditulis "jumlah soal, urutan, dan waktunya mengikuti tes asli", jangan bilang tampilannya sama. Semua teks di layar soal berbahasa Inggris; cek suara, jeda, dan hasil berbahasa Indonesia.
 4. **Bacaan di HP:** teks di atas, soal di panel bawah yang dibuka dan ditutup dengan satu tombol (tidak ditarik).
 5. **Menulis di HP:** tab Task dan Your answer, supaya kotak jawaban tetap terlihat saat keyboard terbuka.
-6. **TOEIC Part 3–4 di HP:** tiga soal memakai tab, dan bisa dibaca dulu selama audio berjalan.
-7. **Komponen yang dipakai ulang:** `PlayPulse`, `AnswerOption`, `WordTile`, `Tabs`, `Select`, `Sheet`, `ProgressBar`, `ConfirmDialog`, dan tombol rekam Main peran. Yang baru hanya timer, daftar nomor soal, dan panel soal di HP.
-8. **Sudut kotak dan tombol di HP sama dengan desktop** (6 px, kartu 10 px; keputusan pemilik). Layar HP lain di aplikasi masih memakai 14 px dan 18 px (`app/globals.css`), jadi perlu diputuskan apakah seluruh aplikasi ikut atau hanya simulasi.
-9. **Belum digambar:** tema Gelap, Retro, dan Buku tulis. Dicek saat Tahap 1b.
+6. **Listening di HP:** pilihan jawaban tepat di bawah audio di semua tes. TOEIC Part 3–4: tiga soal memakai tab, dan bisa dibaca dulu selama audio berjalan. ITP Part B dan C: semua soal ditumpuk; soal yang sedang ditanyakan diberi bingkai dan layar pindah sendiri ke sana (layar `ItpKuliahTanya`).
+7. **Kartu set** memakai gaya `Pilihan` (Ganti tujuan belajar): gambar di atas, judul, status, tanda pilih. Gambarnya menunjukkan keadaan set: lembar kosong dengan pensil kalau belum, lembar terisi dengan bintang kalau sudah selesai. Tiga kartu tetap sejajar di HP. Daftar bagian di bawahnya memakai ikon berwarna per keterampilan; bilah waktu hanya ada di halaman depan dan layar jeda.
+8. **Komponen yang dipakai ulang:** `Pilihan`, `PlayPulse`, `AnswerOption`, `WordTile`, `Tabs`, `Select`, `Sheet`, `ProgressBar`, `ConfirmDialog`, dan tombol rekam Main peran. Yang baru hanya timer, daftar nomor soal, dan panel soal di HP.
+9. **Sudut kotak dan tombol di HP sama dengan desktop** (6 px, kartu 10 px; keputusan pemilik). Layar HP lain di aplikasi masih memakai 14 px dan 18 px (`app/globals.css`), dan tetap begitu: sudut kecil hanya untuk Simulasi (keputusan pemilik).
+10. **Tombol bawah di HP sama di ITP, TOEIC, dan iBT:** daftar nomor atau Review di kiri kalau ada, lalu panah kembali dan Next di kanan. Panah kembali hanya muncul kalau tesnya membolehkan. IELTS berbeda karena pelajar perlu lompat antar bacaan.
+11. **Belum digambar:** tema Gelap, Retro, dan Buku tulis. Dicek saat Tahap 1b.
 
 ## 10. Sumber
 
 - TOEFL ITP: [handbook](https://www.br.ets.org/content/dam/ets-org/pdfs/toefl-itp-test-taker-handbook.pdf), [buku latihan resmi dengan dua tes dan tabel skor](https://www.ets.org/s/toefl-itp/l1v3_ebook/itp-practice-test-level-1-volume-3-ebook.pdf)
 - TOEIC: [format](https://www.iibc-global.org/english/toeic/test/lr/about/format.html), [handbook 2026](https://www.prf.jcu.cz/images/PRF/fakulta/katedry/ojz/public-test-centre/mezinarodni-zkousky/toeic/toeic-lr_examineehandbook_2026.pdf), [contoh tes ETS dengan naskah dan jeda](https://www.mx.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf)
-- IELTS: [format](https://ielts.org/take-a-test/test-types/), [cara skor](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), [perubahan ke komputer](https://ielts.org/news-and-insights/updates-to-ielts-test-delivery)
-- TOEFL iBT: [isi tes](https://www.ets.org/toefl/test-takers/ibt/about/content.html), [ikhtisar dan rubrik](https://www.eu.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf), [spesifikasi 2026](https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf), [manual teknis RR-25-12](https://rr.ets.org/index.php/etsrr/article/view/28)
+- IELTS: [format](https://ielts.org/take-a-test/test-types/), [cara skor](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), [perubahan ke komputer](https://ielts.org/news-and-insights/updates-to-ielts-test-delivery), [tes latihan komputer IDP](https://ielts.idp.com/mauritius/prepare/ielts-computer-based-practice-test), [cara kerja layar tes](https://ielts.idp.com/prepare/article-how-computer-delivered-ielts-works)
+- TOEFL iBT: [isi tes](https://www.ets.org/toefl/test-takers/ibt/about/content.html), [ikhtisar dan rubrik](https://www.eu.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf), [tes latihan 1](https://www.ets.org/content/dam/ets-india/pdfs/toefl/toefl-ibt-full-length-practice-test-1.pdf), [spesifikasi 2026](https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf), [manual teknis RR-25-12](https://rr.ets.org/index.php/etsrr/article/view/28)
 - Tujuan: [LPDP di IDP](https://www.idp.com/indonesia/blog/minimum-toefl-pte-ielts-requirement-lpdp-scholarship/?lang=en), [LPDP di Itera](https://blog.itera.ac.id/syarat-beasiswa-lpdp-2026-tahap-2-skor-toefl-format-esai-dan-tips-lolos-seleksi/), [KAI di Tirto](https://tirto.id/apakah-rekrutmen-kai-2025-boleh-pakai-toefl-preparation-hgJu), [Australia](https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/english-language/competent-english), [Kanada](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html)
 - Merek: [ETS](https://www.ets.org/legal/trademarks.html)

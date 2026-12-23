@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Listening, audio Conversation, Announcement, Talk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#9a4426}a:hover{color:#1f1e1d}
+button,input,textarea{font:inherit;color:inherit}
+@keyframes play-ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.4);opacity:0}}
+@keyframes play-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes rec-pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion: reduce){[data-anim]{animation:none !important}}
+</style>
+</helmet>
+<div style='width: 1280px; height: 800px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #fdfcf9; color: #1f1e1d; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 500'>
+<header style="height: 60px; flex: none; box-sizing: border-box; padding: 0 12px 0 24px; display: flex; align-items: center; gap: 8px; background: #f3f1ea"><div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 700">TOEFL iBT</span><span style="font-size: 14px; color: #5f5e58; font-weight: 600">Listening · Module 1</span></div><span style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #5f5e58; padding-right: 14px">13–14 of 32</span><a href="KeluarD.dc.html" aria-label="Keluar dari simulasi" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; color: #1f1e1d"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></header><div style="height: 1px; flex: none; background: #e6e3d8"></div><main style="flex: 1; min-height: 0; overflow: hidden; display: flex; "><div style="flex: 1; display: flex; align-items: center; justify-content: center"><div style="width: 460px"><div style="display: flex; flex-direction: column; gap: 26px; min-width: 0; align-items: center; text-align: center"><span aria-hidden="true" style="position: relative; display: flex; flex: none; width: 104px; height: 104px"><span data-anim style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgba(181,83,47,0.35); animation: play-ring 2.2s ease-out 0s infinite"></span><span data-anim style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgba(181,83,47,0.35); animation: play-ring 2.2s ease-out 1.1s infinite"></span><span style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fcf7f4 0, #f7e8e0 52%, #e6c1b2 100%); box-shadow: 0 0 16px 2px rgba(181,83,47,0.12), inset 0 -6px 12px rgba(181,83,47,0.14)"><span data-anim style="width: 8px; height: 48px; border-radius: 999px; background: #b5532f; animation: play-bar 0.9s ease-in-out 0.00s infinite"></span><span data-anim style="width: 8px; height: 31px; border-radius: 999px; background: #b5532f; animation: play-bar 0.9s ease-in-out 0.15s infinite"></span><span data-anim style="width: 8px; height: 40px; border-radius: 999px; background: #b5532f; animation: play-bar 0.9s ease-in-out 0.30s infinite"></span><span data-anim style="width: 8px; height: 23px; border-radius: 999px; background: #b5532f; animation: play-bar 0.9s ease-in-out 0.45s infinite"></span><span style="position: absolute; left: 24%; right: 24%; top: calc(100% + 2px); height: 5px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,30,50,0.18), transparent)"></span></span></span><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; "><span style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 700; color: #1f1e1d; ">Listen to a conversation</span><span style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: #5f5e58; ">It is played once. You may take notes on paper. Two questions follow.</span></div></div></div></div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
