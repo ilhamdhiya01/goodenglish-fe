@@ -19,7 +19,8 @@ interface BilahWaktuProps {
   bagian: { bagian: BagianItp; ms: number }[];
   /** Bagian berikutnya, diberi garis tepi. */
   berikut?: BagianItp;
-  /** Di daftar tes: lebih pendek, dan namanya hanya di potong yang cukup lebar. */
+  /** Di daftar tes (@container): lebih pendek, dan namanya hanya di potong
+   * yang cukup lebar. */
   baris?: boolean;
 }
 
@@ -39,7 +40,9 @@ const BilahWaktu = ({ bagian, berikut, baris }: BilahWaktuProps) => (
         )}
       >
         {!(baris && menit(ms) <= 30) && (
-          <span className="max-md:hidden">{NAMA_BAGIAN[b].pendek}&nbsp;</span>
+          <span className={baris ? "hidden @3xl:inline" : "max-md:hidden"}>
+            {NAMA_BAGIAN[b].pendek}&nbsp;
+          </span>
         )}
         {menit(ms)}
       </span>

@@ -191,7 +191,7 @@ const BarisTes = ({ tes, set, hasil, onBuka }: TesProps) => {
       <button
         type="button"
         onClick={onBuka}
-        className="flex w-full flex-wrap items-center gap-2.5 py-3.5 text-left md:grid md:grid-cols-[250px_minmax(0,1fr)_150px_20px] md:gap-7 md:py-[19px]"
+        className="flex w-full flex-wrap items-center gap-2.5 py-3.5 text-left md:grid md:grid-cols-[240px_minmax(0,1fr)_120px_20px] md:gap-4 md:py-[19px] @3xl:grid-cols-[250px_minmax(0,1fr)_150px_20px] @3xl:gap-7"
       >
         <span className="flex min-w-0 flex-1 flex-col">
           <span
@@ -300,7 +300,8 @@ const Beranda = ({
           onBuka={() => onBuka(daftar[0].tes)}
         />
       ) : (
-        <div>
+        // Panel kanan aplikasi bisa mempersempit kolom ini.
+        <div className="@container">
           <Keterangan tes={daftar.map((d) => d.tes)} />
           <ul className="m-0 list-none p-0">
             {daftar.map((d) => (
