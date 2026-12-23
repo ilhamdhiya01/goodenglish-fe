@@ -50,6 +50,72 @@ export const ubahCatatan = (
 ): Sorotan[] =>
   daftar.map((s) => (s.mulai === mulai ? rapikan({ ...s, catatan }) : s));
 
+/** Memotong satu tulisan di batas sorotannya. `mulai` = letaknya di teks
+ * polos. `ujung` = sorotannya berakhir di potongan ini. */
+export const pecahSorotan = (
+  teks: string,
+  mulai: number,
+  daftar: Sorotan[],
+): { teks: string; sorotan: Sorotan | null; ujung: boolean }[] => {
+  const hasil: ReturnType<typeof pecahSorotan> = [];
+  let i = 0;
+  const potong = (sampai: number, sorotan: Sorotan | null) => {
+    if (sampai <= i) return;
+    hasil.push({
+      teks: teks.slice(i, sampai),
+      sorotan,
+      ujung: !!sorotan && sorotan.akhir <= mulai + sampai,
+    });
+    i = sampai;
+  };
+  daftar.forEach((s) => {
+    potong(Math.min(s.mulai - mulai, teks.length), null);
+    potong(Math.min(s.akhir - mulai, teks.length), s);
+  });
+  potong(teks.length, null);
+  return hasil;
+};
+
+type Rentang = Pick<Sorotan, "mulai" | "akhir">;
+
+/** Membuang spasi di kedua ujung pilihan; null kalau tidak ada isinya. */
+export const rapikanRentang = (
+  polos: string,
+  { mulai, akhir }: Rentang,
+): Rentang | null => {
+  const isi = polos.slice(mulai, akhir);
+  if (!isi.trim()) return null;
+  return {
+    mulai: mulai + isi.length - isi.trimStart().length,
+    akhir: akhir - isi.length + isi.trimEnd().length,
+  };
+};
+
+/**
+ * Memilih teks dengan keyboard, kata demi kata: ke kata berikutnya atau
+ * sebelumnya, atau dengan `perluas` menambah dan mengurangi kata di ujungnya.
+ * Tanpa pilihan mulai dari `dari`. Null kalau katanya sudah habis.
+ */
+export const geserKata = (
+  polos: string,
+  kini: Rentang | null,
+  arah: 1 | -1,
+  perluas: boolean,
+  dari = 0,
+): Rentang | null => {
+  const kata = [
+    ...polos.matchAll(/[\p{L}\p{N}]+(?:[’'.,:-][\p{L}\p{N}]+)*/gu),
+  ].map((m) => ({ mulai: m.index, akhir: m.index + m[0].length }));
+  if (!kini) return kata.find((k) => k.mulai >= dari) ?? null;
+  if (arah === 1) {
+    const k = kata.find((x) => x.mulai >= kini.akhir);
+    return k ? { mulai: perluas ? kini.mulai : k.mulai, akhir: k.akhir } : null;
+  }
+  if (!perluas) return kata.findLast((x) => x.akhir <= kini.mulai) ?? null;
+  const k = kata.findLast((x) => x.akhir < kini.akhir && x.mulai >= kini.mulai);
+  return k ? { mulai: kini.mulai, akhir: k.akhir } : null;
+};
+
 const sorotanUtuh = (x: unknown): x is Sorotan => {
   if (!x || typeof x !== "object") return false;
   const { mulai, akhir, catatan } = x as Record<string, unknown>;

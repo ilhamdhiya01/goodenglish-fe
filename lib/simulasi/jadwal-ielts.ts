@@ -11,6 +11,7 @@ import {
 } from "@/lib/simulasi/jadwal";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import { nomorPart } from "@/lib/simulasi/soal-ielts";
+import type { Jawaban } from "@/lib/simulasi/ujian";
 
 // Jadwal Listening IELTS: tiap potong = pengantar → waktu membaca soal →
 // rekaman, lalu waktu memeriksa setelah part. Hanya audionya yang mengikuti
@@ -163,3 +164,34 @@ export const tahapIelts = (
     yang: l.jenis === "petunjuk" ? "pengantar" : "rekaman",
   };
 };
+
+/** Soal pertama dari potongan yang sedang atau berikutnya diputar; null setelah
+ * audio terakhir. */
+export const soalAudio = (
+  listening: PartDengar[],
+  jadwal: JadwalIelts,
+  lewat: number,
+): number | null => {
+  const l = jadwal.langkah.find((x) => x.selesai > lewat && x.rekaman !== null);
+  return l ? listening[l.part - 1].rekaman[l.rekaman!].nomor[0] : null;
+};
+
+/** Soal kosong yang rekamannya habis diputar di antara dua saat. Soalnya masih
+ * bisa dijawab, tetapi audionya tidak diulang. */
+export const audioTerlewat = (
+  listening: PartDengar[],
+  jadwal: JadwalIelts,
+  jawaban: Jawaban,
+  dari: number,
+  sampai: number,
+): number[] =>
+  jadwal.langkah
+    .filter(
+      (l) => l.jenis === "rekaman" && l.selesai > dari && l.selesai <= sampai,
+    )
+    .flatMap((l) => {
+      const part = listening[l.part - 1];
+      const [a, b] = part.rekaman[l.rekaman!].nomor;
+      return nomorPart(part).filter((no) => no >= a && no <= b);
+    })
+    .filter((no) => jawaban[no] === undefined);

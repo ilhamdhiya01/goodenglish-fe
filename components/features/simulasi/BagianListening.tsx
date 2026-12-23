@@ -1,10 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
+import type { SemuaSet } from "@/lib/simulasi/daftar-set";
 import {
   type Jadwal,
   posisiListening,
   soalTerlewat,
 } from "@/lib/simulasi/jadwal";
+import {
+  audioTerlewat,
+  buatJadwalIelts,
+  soalAudio,
+  waktuBagianIelts,
+} from "@/lib/simulasi/jadwal-ielts";
 import {
   buatJadwal,
   PETUNJUK_ITP,
@@ -20,11 +27,11 @@ import {
   type Pemutar,
   type Seharusnya,
 } from "@/lib/simulasi/pemutar-listening";
-import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
+import { nomorPart } from "@/lib/simulasi/soal-ielts";
 import { soalBagianToeic } from "@/lib/simulasi/soal-toeic";
 import { menit, soalBerikut } from "@/lib/simulasi/tampilan-itp";
 import { berkasListening } from "@/lib/simulasi/tampilan-toeic";
-import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import type {
   CatatanBagian,
   JawabanPilihan,
@@ -36,7 +43,14 @@ import CekSuara from "./CekSuara";
 import { useDetak, useUnduhAudio } from "./hooks";
 import KembaliAudio from "./KembaliAudio";
 import LayarListening from "./LayarListening";
+import LayarListeningIelts from "./LayarListeningIelts";
 import LayarListeningToeic from "./LayarListeningToeic";
+
+/** Audio yang belum lewat. */
+const berkasJadwal = (jadwal: Jadwal, lewat: number) =>
+  jadwal.langkah.flatMap((l) =>
+    l.audio && l.selesai > lewat ? [l.audio] : [],
+  );
 
 const seharusnya = (jadwal: Jadwal, mulai: number): Seharusnya => {
   const p = posisiListening(jadwal, Date.now() - mulai);
@@ -44,7 +58,7 @@ const seharusnya = (jadwal: Jadwal, mulai: number): Seharusnya => {
 };
 
 /** Yang berbeda di tiap tes. */
-const isiTes = (set: SetItp | SetToeic, lama: LamaAudio) => {
+const isiTes = (set: SemuaSet, lama: LamaAudio) => {
   if ("structure" in set) {
     const jadwal = buatJadwal(set, lama);
     return {
@@ -53,10 +67,18 @@ const isiTes = (set: SetItp | SetToeic, lama: LamaAudio) => {
       jadwal,
       contoh: PETUNJUK_ITP.A,
       ringkas: `${set.listening.reduce((n, r) => n + r.soal.length, 0)} soal, ${menit(waktuBagian(set, "listening"))} menit`,
-      berkas: (lewat: number) =>
-        jadwal.langkah.flatMap((l) =>
-          l.audio && l.selesai > lewat ? [l.audio] : [],
-        ),
+      berkas: (lewat: number) => berkasJadwal(jadwal, lewat),
+    };
+  }
+  if ("listening" in set) {
+    const jadwal = buatJadwalIelts(set, lama);
+    return {
+      tes: "ielts" as const,
+      set,
+      jadwal,
+      contoh: set.listening[0].rekaman[0].pengantar.audio,
+      ringkas: `${set.listening.flatMap(nomorPart).length} soal, sekitar ${menit(waktuBagianIelts(set, "listening", jadwal)!)} menit`,
+      berkas: (lewat: number) => berkasJadwal(jadwal, lewat),
     };
   }
   const jadwal = buatJadwalToeic(set, lama);
@@ -71,7 +93,7 @@ const isiTes = (set: SetItp | SetToeic, lama: LamaAudio) => {
 };
 
 interface BagianListeningProps {
-  set: SetItp | SetToeic;
+  set: SemuaSet;
   lama: LamaAudio;
   /** Kosong selama bagian ini belum dimulai. */
   catatan?: CatatanBagian;
@@ -170,15 +192,39 @@ const BagianListening = ({
         tes={tes}
         sisa={sisa}
         keluar={now - catatan.terlihat}
-        soal={soalBerikut(jadwal, lewat)}
-        terlewat={soalTerlewat(
-          jadwal,
-          catatan.jawaban,
-          catatan.terlihat - catatan.mulai,
-          lewat,
-        )}
+        {...(isi.tes === "ielts"
+          ? {
+              soal: soalAudio(isi.set.listening, isi.jadwal, lewat),
+              terlewat: audioTerlewat(
+                isi.set.listening,
+                isi.jadwal,
+                catatan.jawaban,
+                catatan.terlihat - catatan.mulai,
+                lewat,
+              ),
+            }
+          : {
+              soal: soalBerikut(jadwal, lewat),
+              terlewat: soalTerlewat(
+                jadwal,
+                catatan.jawaban,
+                catatan.terlihat - catatan.mulai,
+                lewat,
+              ),
+            })}
         unduhan={unduhan}
         onLanjut={() => buka(catatan.mulai)}
+        onKeluar={onKeluar}
+      />
+    );
+  if (isi.tes === "ielts")
+    return (
+      <LayarListeningIelts
+        set={isi.set}
+        jadwal={isi.jadwal}
+        lewat={lewat}
+        sisa={sisa}
+        jawaban={catatan.jawaban}
         onKeluar={onKeluar}
       />
     );

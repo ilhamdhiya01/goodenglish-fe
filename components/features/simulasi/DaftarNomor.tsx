@@ -10,7 +10,8 @@ interface NomorProps {
   /** Nomor soal yang sedang terbuka. */
   kini: number;
   jawaban: Jawaban;
-  onPilih: (indeks: number) => void;
+  /** `panah` = berpindah dengan tombol panah, jadi fokusnya tetap di sini. */
+  onPilih: (indeks: number, panah?: boolean) => void;
 }
 
 /** Warna satu kotak nomor. */
@@ -29,7 +30,17 @@ export const namaNomor = (no: number, terjawab: boolean) =>
 
 /** Desktop: satu baris nomor. Satu perhentian Tab, berpindah dengan panah;
  * nomor yang terbuka selalu digeser ke tengah. */
-export const BarisNomor = ({ nomor, kini, jawaban, onPilih }: NomorProps) => {
+export const BarisNomor = ({
+  nomor,
+  kini,
+  jawaban,
+  onPilih,
+  className = "-ml-1 flex-1 max-md:hidden",
+  ukuran = "size-[30px]",
+}: NomorProps & {
+  className?: string;
+  ukuran?: string;
+}) => {
   const kotak = useRef<HTMLDivElement>(null);
   const i = nomor.indexOf(kini);
 
@@ -45,7 +56,7 @@ export const BarisNomor = ({ nomor, kini, jawaban, onPilih }: NomorProps) => {
     const ke = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key];
     if (ke === undefined || !nomor[ke]) return;
     e.preventDefault();
-    onPilih(ke);
+    onPilih(ke, true);
     (kotak.current?.children[ke] as HTMLElement).focus();
   };
 
@@ -55,7 +66,10 @@ export const BarisNomor = ({ nomor, kini, jawaban, onPilih }: NomorProps) => {
       role="toolbar"
       aria-label="Question list"
       onKeyDown={geser}
-      className="relative -ml-1 flex min-w-0 flex-1 [scrollbar-width:none] gap-1.5 overflow-x-auto p-1 max-md:hidden [&::-webkit-scrollbar]:hidden"
+      className={classNames(
+        "relative flex min-w-0 [scrollbar-width:none] gap-1.5 overflow-x-auto p-1 [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
     >
       {nomor.map((no, k) => {
         const terjawab = jawaban[no] !== undefined;
@@ -67,7 +81,7 @@ export const BarisNomor = ({ nomor, kini, jawaban, onPilih }: NomorProps) => {
             aria-current={k === i || undefined}
             aria-label={namaNomor(no, terjawab)}
             onClick={() => onPilih(k)}
-            className={classNames("size-[30px]", gayaNomor(k === i, terjawab))}
+            className={classNames(ukuran, gayaNomor(k === i, terjawab))}
           >
             {no}
           </button>

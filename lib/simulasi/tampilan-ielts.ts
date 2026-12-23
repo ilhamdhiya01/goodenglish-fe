@@ -1,7 +1,21 @@
 import type { Versi } from "@/lib/simulasi/data";
-import type { BagianIelts } from "@/lib/simulasi/ielts.types";
+import type {
+  BagianIelts,
+  KelompokIelts,
+  PartBaca,
+  PartDengar,
+  TeksBaca,
+} from "@/lib/simulasi/ielts.types";
+import type { TahapIelts } from "@/lib/simulasi/jadwal-ielts";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
-import { type IsiBagian, teksRentang } from "@/lib/simulasi/tampilan-itp";
+import {
+  daftarPilihan,
+  LABEL_BENAR,
+  nomorPart,
+  tandaPilihan,
+} from "@/lib/simulasi/soal-ielts";
+import { type IsiBagian, jam, teksRentang } from "@/lib/simulasi/tampilan-itp";
+import type { IsiJawaban } from "@/lib/simulasi/ujian";
 
 // Teks untuk layar IELTS.
 
@@ -47,3 +61,98 @@ export const teksBand = (r: Rentang): string =>
 
 /** Sisi kotak huruf di denah, dalam satuan viewBox-nya. */
 export const SISI_HURUF = 34;
+
+// ── Layar ujian ──────────────────────────────────────────────────────────────
+
+/** "Questions 1–5", atau "Question 16" kalau hanya satu. */
+export const judulNomor = (nomor: number[]): string =>
+  nomor.length > 1
+    ? `Questions ${nomor[0]}–${nomor.at(-1)}`
+    : `Question ${nomor[0]}`;
+
+/** Baris di atas soal, hanya di desktop. Kumpulan pengumuman dihitung sebagai
+ * beberapa teks. */
+export const petunjukPart = (part: PartDengar | PartBaca): string => {
+  const nomor = nomorPart(part);
+  const soal = judulNomor(nomor).toLowerCase();
+  if (!("teks" in part)) return `Listen and answer ${soal}.`;
+  const banyak =
+    part.teks.length > 1 ||
+    (part.teks[0].isi.length > 1 &&
+      part.teks[0].isi.every((x) => typeof x !== "string"));
+  return `Read the ${banyak ? "texts" : "text"} and answer ${soal}.`;
+};
+
+const TEBAL_BATAS =
+  /(NO MORE THAN (?:ONE WORD|TWO WORDS|THREE WORDS)(?: AND\/OR A NUMBER)?|ONE WORD (?:ONLY|AND\/OR A NUMBER)|\bTWO\b)/;
+const TEBAL_BENAR = /\b(True|False|Not given|Yes|No)\b/;
+
+/** Perintah yang dipotong di batas kata dan nama pilihannya, yang ditulis
+ * tebal. */
+export const pecahPerintah = (
+  k: KelompokIelts,
+  perintah: string,
+): { teks: string; tebal: boolean }[] =>
+  perintah
+    .split(k.bentuk === "benar" ? TEBAL_BENAR : TEBAL_BATAS)
+    .map((teks, i) => ({ teks, tebal: i % 2 === 1 }))
+    .filter((p) => p.teks);
+
+/** Huruf paragraf yang sedikit memakai deretan tombol, bukan Select. */
+export const pakaiTombolHuruf = (k: KelompokIelts, teks?: TeksBaca): boolean =>
+  k.bentuk === "cocok" &&
+  k.pilihan === "paragraf" &&
+  daftarPilihan(k, teks).length <= 4;
+
+/** Reading di HP: panelnya hanya memuat soal yang terbuka, bukan satu
+ * kelompok. */
+export const satuPerSatu = (k: KelompokIelts, teks?: TeksBaca): boolean =>
+  k.bentuk === "pilihan" ||
+  k.bentuk === "dua" ||
+  k.bentuk === "benar" ||
+  pakaiTombolHuruf(k, teks);
+
+/** Lanjutan judul panel soal di HP: "True, False, Not given". Kosong kalau
+ * perintahnya tertulis utuh di dalam panel. */
+export const ringkasPerintah = (k: KelompokIelts, teks?: TeksBaca): string => {
+  if (k.bentuk === "benar") return LABEL_BENAR[k.jenis].join(", ");
+  return pakaiTombolHuruf(k, teks) && /^[^.?]*[.?]$/.test(k.perintah)
+    ? k.perintah.replace(/( the following)?[.?]$/, "")
+    : "";
+};
+
+/** Jawaban yang tertulis di panel yang ditutup. */
+export const teksJawaban = (
+  k: KelompokIelts,
+  isi: IsiJawaban | undefined,
+): string => {
+  if (isi === undefined || typeof isi === "string") return isi ?? "";
+  return k.bentuk === "benar"
+    ? LABEL_BENAR[k.jenis][isi]
+    : tandaPilihan(k, isi);
+};
+
+/** Tulisan di samping bola suara. `part` = part yang sedang terbuka: kalau
+ * audionya sedang di part lain, itu disebut. */
+export const kabarAudio = (
+  tahap: TahapIelts,
+  part: number,
+): { judul: string; ket?: string } => {
+  const lain = tahap.part !== part;
+  if (tahap.jenis === "putar")
+    return { judul: `Playing${lain ? ` Part ${tahap.part}` : ""}, once only` };
+  const [a, b] = tahap.nomor;
+  const soal = `questions ${a}–${b}`;
+  const sisa = jam(tahap.sisa);
+  if (tahap.jenis === "baca")
+    return {
+      judul: lain ? `Read ${soal}` : "Read the questions",
+      ket: `The recording starts in ${sisa}`,
+    };
+  return {
+    judul: lain && !tahap.akhir ? `Check ${soal}` : "Check your answers",
+    ket: tahap.akhir
+      ? `Listening ends in ${sisa}`
+      : `Part ${tahap.part + 1} starts in ${sisa}`,
+  };
+};

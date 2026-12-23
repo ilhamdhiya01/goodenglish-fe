@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 
+import type { SemuaSet } from "@/lib/simulasi/daftar-set";
 import type { Tes } from "@/lib/simulasi/data";
-import type { SetItp } from "@/lib/simulasi/simulasi.types";
-import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
@@ -17,7 +16,7 @@ import { tanyaKeluar } from "./tanya";
  */
 export const useUjian = (
   tes: Tes,
-  set: SetItp | SetToeic,
+  set: SemuaSet,
   onSelesai: () => void,
   onKeluar: () => void,
 ) => {

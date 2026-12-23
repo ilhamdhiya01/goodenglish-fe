@@ -1,8 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP dan TOEIC. IELTS Listening dan Reading baru
-logikanya; layarnya belum ada.
+Yang sudah tampil: TOEFL ITP dan TOEIC. IELTS Listening dan Reading punya layar
+saat ujian, tetapi halaman depan, tujuan, hasil, dan pembahasannya belum ada.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -15,12 +15,14 @@ Rencana dan keputusan lengkapnya di
 - `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
-  tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx` dan
-  `UjianToeic.tsx`, keadaannya di `useUjian.ts`
+  tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`,
+  `UjianToeic.tsx`, dan `UjianIelts.tsx`, keadaannya di `useUjian.ts`
 - `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
   hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
-  TOEIC di samping ITP, dari halaman depan sampai pembahasan
+  TOEIC di samping ITP, dari halaman depan sampai pembahasan. `?tes=ielts`
+  (`&versi=umum` untuk General Training) hanya layar ujian IELTS
+  (`UjianIeltsContoh.tsx`)
 - `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
@@ -113,7 +115,7 @@ Rencana dan keputusan lengkapnya di
   rentang di `teksPolos`; `letakPotongan` untuk menggambarnya. Tidak ikut ke
   hasil.
 - Denah ditulis sebagai data (`Denah`) dengan tiga bentuk: kotak, bulat, dan
-  jalan. Komponen SVG-nya belum ada.
+  jalan. Digambar `DenahIelts.tsx`.
 - Band dari patokan resmi (`skor-ielts.ts`). Di luar patokan memakai garis lurus
   ke 1 dan 9, pilihan sendiri. Skor total null sampai Tahap 3b.
 - Tahap 3b: tambahkan `writing` dan `speaking` di `URUTAN` (`ujian.ts`), dan
@@ -121,6 +123,28 @@ Rencana dan keputusan lengkapnya di
 - Set contoh: `contoh-ielts` (kecil, semua bentuk soal di kedua versi) dan
   `contoh-ielts-2` (40 soal, waktu asli). Audionya tautan ke `contoh-itp`, jadi
   tidak sama dengan naskahnya.
+
+### Layar ujian IELTS
+
+- Dipakai bersama tes lain: `BagianListening`, `AntarBagian`, `CekSuara`,
+  `KembaliAudio`, `LayarUjian`, `BelahSoal`, dan `BarisNomor`. Yang khusus:
+  `LayarListeningIelts`, `BagianReadingIelts`, `SoalIelts` (semua bentuk soal),
+  `IsianIelts`, `TeksIelts`, `NavIelts`, `TinjauIelts`.
+- Semua soal satu part ada di layar. Soal ditemukan lewat `data-soal` ("17 18"
+  untuk pilih dua) dan digeser oleh `gulir.ts`; jangan memakai `scrollIntoView`,
+  karena halaman di belakangnya ikut bergeser. Di Reading HP hanya kelompok atau
+  soal yang terbuka yang tampil (`satuPerSatu`).
+- Listening mengikuti jadwal: part baru membuka soal pertama potongannya,
+  potongan kedua hanya menggeser, dan hanya kalau part itu sedang terbuka.
+  Ditunda selama pelajar mengetik (3 detik tanpa ketikan).
+- Finish Listening hanya ada setelah audio terakhir.
+- Saat papan ketik HP terbuka, `usePapanKetik` mengecilkan layar ke bagian yang
+  terlihat dan navigasi bawahnya hilang.
+- Sorotan: tiap tulisan di teks bacaan dibungkus `data-mulai` (letaknya di
+  `teksPolos`), dan `rentangTeks.ts` mengubah pilihan browser ke rentang itu.
+  Tulisan di dalamnya tidak boleh ditambah atau diubah. Di layar sentuh menunya
+  di tepi panel, supaya tidak menutupi menu bawaan HP.
+- Warna denah: token `--color-denah-*` di `globals.css`, Gelap punya sendiri.
 
 ### Layar ujian TOEIC
 

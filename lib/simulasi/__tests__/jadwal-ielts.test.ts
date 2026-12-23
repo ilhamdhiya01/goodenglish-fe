@@ -6,8 +6,10 @@ import { LAMA_CONTOH_IELTS, SET_KECIL_IELTS } from "../contoh/set-contoh-ielts";
 import { SET_CONTOH_IELTS } from "../daftar-set";
 import { bolehJawab, posisiListening, soalTerlewat } from "../jadwal";
 import {
+  audioTerlewat,
   buatJadwalIelts,
   periksaAudioIelts,
+  soalAudio,
   tahapIelts,
   waktuBagianIelts,
 } from "../jadwal-ielts";
@@ -115,6 +117,25 @@ describe("tahapIelts", () => {
     });
     expect(di(mulai + 20)).toBeNull();
     expect(posisiListening(kecil, s(mulai + 20))).toBeNull();
+  });
+});
+
+describe("leaving while the audio plays", () => {
+  const { listening } = SET_KECIL_IELTS;
+  const kecil = buatJadwalIelts(SET_KECIL_IELTS, LAMA_CONTOH_IELTS);
+  it("names the first question of the piece that plays or comes next", () => {
+    expect(soalAudio(listening, kecil, s(8))).toBe(1);
+    expect(soalAudio(listening, kecil, s(14))).toBe(6);
+    expect(soalAudio(listening, kecil, s(25))).toBe(8);
+    expect(soalAudio(listening, kecil, kecil.bolehSelesai!)).toBeNull();
+  });
+  it("lists only empty questions whose recording ended meanwhile", () => {
+    const lewat = (dari: number, sampai: number) =>
+      audioTerlewat(listening, kecil, { 2: "14 June" }, s(dari), s(sampai));
+    expect(lewat(3, 12)).toEqual([]);
+    expect(lewat(3, 22)).toEqual([1, 3, 4, 5]);
+    expect(lewat(3, 25)).toEqual([1, 3, 4, 5, 6, 7]);
+    expect(lewat(14, 25)).toEqual([6, 7]);
   });
 });
 

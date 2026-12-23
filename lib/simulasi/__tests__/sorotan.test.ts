@@ -4,8 +4,11 @@ import { BOLA_WAKTU, PENGUMUMAN } from "../contoh/set-contoh-ielts";
 import { letakPotongan, teksPolos } from "../soal-ielts";
 import {
   bacaSorotan,
+  geserKata,
   hapusSorotan,
   PANJANG_CATATAN,
+  pecahSorotan,
+  rapikanRentang,
   type Sorotan,
   tambahSorotan,
   ubahCatatan,
@@ -67,4 +70,49 @@ it.each([BOLA_WAKTU, PENGUMUMAN])("locates each piece of $judul", (teks) => {
   potongan.forEach((p) =>
     expect(polos.slice(p.mulai, p.mulai + p.teks.length)).toBe(p.teks),
   );
+});
+
+it("cuts a piece of text at its highlights", () => {
+  const a = s(3, 6);
+  const b = s(8, 30, "x");
+  // "abcdefghij" ada di letak 2–12 teks polosnya.
+  expect(pecahSorotan("abcdefghij", 2, [a, b])).toEqual([
+    { teks: "a", sorotan: null, ujung: false },
+    { teks: "bcd", sorotan: a, ujung: true },
+    { teks: "ef", sorotan: null, ujung: false },
+    { teks: "ghij", sorotan: b, ujung: false },
+  ]);
+  expect(pecahSorotan("abc", 40, [a, b])).toEqual([
+    { teks: "abc", sorotan: null, ujung: false },
+  ]);
+});
+
+it("trims spaces off a selection", () => {
+  expect(rapikanRentang("a  bc  d", s(1, 7))).toEqual(s(3, 5));
+  expect(rapikanRentang("a  bc", s(1, 3))).toBeNull();
+});
+
+describe("geserKata", () => {
+  const teks = "At one o’clock, 1,200 left.";
+  const kata = (r: ReturnType<typeof geserKata>) =>
+    r && teks.slice(r.mulai, r.akhir);
+  const ke = (...a: [Parameters<typeof geserKata>[1], 1 | -1, boolean]) =>
+    geserKata(teks, ...a);
+  it("moves word by word and stops at the ends", () => {
+    const satu = ke(null, 1, false);
+    expect(kata(satu)).toBe("At");
+    expect(ke(satu, -1, false)).toBeNull();
+    const tiga = ke(ke(satu, 1, false), 1, false);
+    expect(kata(tiga)).toBe("o’clock");
+    expect(kata(ke(tiga, 1, false))).toBe("1,200");
+    expect(kata(ke(tiga, -1, false))).toBe("one");
+    expect(ke(s(teks.length - 5, teks.length - 1), 1, false)).toBeNull();
+  });
+  it("grows and shrinks a selection, down to one word", () => {
+    const dua = ke(ke(null, 1, false), 1, true);
+    expect(kata(dua)).toBe("At one");
+    const satu = ke(dua, -1, true);
+    expect(kata(satu)).toBe("At");
+    expect(ke(satu, -1, true)).toBeNull();
+  });
 });

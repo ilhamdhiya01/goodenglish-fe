@@ -6,6 +6,8 @@ import IconButton from "@/components/ui/icon-button";
 import type { Tes } from "@/lib/simulasi/data";
 import { jam, kabarSisa } from "@/lib/simulasi/tampilan-itp";
 
+import { usePapanKetik } from "./hooks";
+
 const NAMA_TES: Record<Tes, string> = {
   itp: "TOEFL ITP",
   toeic: "TOEIC",
@@ -33,6 +35,10 @@ interface LayarUjianProps {
   /** TOEIC Reading: waktunya bisa disembunyikan. */
   onWaktu?: () => void;
   waktuTersembunyi?: boolean;
+  /** Warna timer saat waktunya hampir habis (IELTS). */
+  hampirHabis?: boolean;
+  /** IELTS desktop: baris petunjuk part di bawah kepala layar. */
+  petunjuk?: { part: string; teks: string };
   /** Layar soal berbahasa Inggris, selain itu Indonesia. */
   inggris?: boolean;
   onKeluar: () => void;
@@ -50,6 +56,8 @@ const LayarUjian = ({
   sisa,
   onWaktu,
   waktuTersembunyi,
+  hampirHabis,
+  petunjuk,
   inggris,
   onKeluar,
   children,
@@ -61,13 +69,27 @@ const LayarUjian = ({
     if (document.activeElement?.matches("body, [data-simulasi]"))
       main.current?.focus({ preventScroll: true });
   }, []);
+  // Hanya IELTS yang punya kolom ketik.
+  const ielts = tes === "ielts";
+  const papan = usePapanKetik(ielts);
 
   return (
     <div
       data-simulasi
+      data-papan-ketik={papan ? "" : undefined}
+      style={
+        papan
+          ? { top: papan.atas, height: papan.tinggi, bottom: "auto" }
+          : undefined
+      }
       className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-paper text-[15px] leading-[22px] text-ink"
     >
-      <header className="flex shrink-0 items-center border-b border-line bg-surface pt-[env(safe-area-inset-top)] pr-1 pl-4 max-md:min-h-[59px] md:h-[61px] md:gap-2 md:bg-chrome md:pr-3 md:pl-6">
+      <header
+        className={classNames(
+          "flex shrink-0 items-center border-b border-line bg-surface pt-[env(safe-area-inset-top)] pr-1 pl-4 max-md:min-h-[59px] md:h-[61px] md:gap-2 md:bg-chrome md:pr-3 md:pl-6",
+          ielts && "md:relative",
+        )}
+      >
         <div className="flex min-w-0 flex-1 flex-col md:hidden">
           <span className="-my-1 truncate py-1 leading-[19px] font-extrabold">
             {judulHp}
@@ -115,7 +137,12 @@ const LayarUjian = ({
                 role="timer"
                 aria-label="Time left"
                 lang="en"
-                className="inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums"
+                className={classNames(
+                  "inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md px-3 font-bold whitespace-nowrap tabular-nums",
+                  hampirHabis ? "bg-warn-bg text-warn" : "bg-sunken",
+                  // Di tengah atas, seperti tes aslinya.
+                  ielts && "md:absolute md:left-1/2 md:-translate-x-1/2",
+                )}
               >
                 <LuTimer aria-hidden size={16} />
                 {jam(sisa)}
@@ -140,6 +167,12 @@ const LayarUjian = ({
         lang={inggris ? "en" : undefined}
         className="flex min-h-0 flex-1 flex-col outline-none"
       >
+        {petunjuk && (
+          <p className="m-0 flex shrink-0 items-baseline gap-3 border-b border-line bg-sunken px-6 py-[9px] leading-[21px] max-md:hidden">
+            <b className="font-bold">{petunjuk.part}</b>
+            <span>{petunjuk.teks}</span>
+          </p>
+        )}
         {children}
       </main>
     </div>

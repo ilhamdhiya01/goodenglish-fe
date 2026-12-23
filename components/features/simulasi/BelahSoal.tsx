@@ -9,10 +9,14 @@ interface BelahSoalProps {
   /** Nomor soal yang terbuka. */
   no: number;
   nilai?: Pilihan;
+  /** IELTS: nama panel soalnya di HP, saat terbuka dan saat ditutup. */
+  label?: { buka: string; tutup: string };
   /** Nomor soal pertama teks ini: teks baru mulai dari atas lagi. */
   awal: number;
   teks: React.ReactNode;
   kelasTeks: string;
+  /** Jarak antar bagian di panel soal. */
+  kelasSoal?: string;
   /** Berubah kalau susunan teksnya berubah, supaya sorotannya dicari lagi. */
   susunan?: unknown;
   /** Soal baru mulai dari atas lagi. */
@@ -28,9 +32,11 @@ interface BelahSoalProps {
 const BelahSoal = ({
   no,
   nilai,
+  label,
   awal,
   teks,
   kelasTeks,
+  kelasSoal = "gap-3 md:max-w-[640px]",
   susunan,
   soalBaru,
   aksi,
@@ -65,7 +71,7 @@ const BelahSoal = ({
       </article>
       <section
         key={soalBaru ? `soal-${no}` : undefined}
-        aria-label={`Question ${no}`}
+        aria-label={label ? "Questions" : `Question ${no}`}
         className={classNames(
           "flex flex-col max-md:max-h-[62%] max-md:shrink-0 max-md:border-t max-md:border-control max-md:bg-paper max-md:px-4 md:min-w-0 md:flex-1 md:overflow-y-auto md:px-8 md:py-[26px]",
           buka && "max-md:rounded-t-[10px]",
@@ -77,8 +83,13 @@ const BelahSoal = ({
             buka ? "min-h-12" : "min-h-14 pb-1",
           )}
         >
-          <span className="min-w-0 flex-1 text-sm leading-5 font-bold text-ink-2">
-            Question {no}
+          <span
+            className={classNames(
+              "min-w-0 flex-1 text-sm leading-5 font-bold text-ink-2",
+              label && "truncate",
+            )}
+          >
+            {label?.[buka ? "buka" : "tutup"] ?? `Question ${no}`}
             {!buka && nilai !== undefined && ` · your answer: ${HURUF[nilai]}`}
           </span>
           {aksi}
@@ -98,7 +109,8 @@ const BelahSoal = ({
         </div>
         <div
           className={classNames(
-            "flex min-h-0 flex-col gap-3 max-md:overflow-y-auto max-md:pb-3 md:max-w-[640px]",
+            "flex min-h-0 flex-col max-md:overflow-y-auto max-md:pb-3",
+            kelasSoal,
             !buka && "max-md:hidden",
           )}
         >

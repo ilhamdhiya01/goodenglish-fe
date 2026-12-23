@@ -15,6 +15,8 @@ import {
 } from "@/lib/simulasi/unduh-audio";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
+import { perlihatkan } from "./gulir";
+
 /** Waktu sekarang, cukup sering untuk hitungan detik di layar. */
 export const useSekarang = (): number => {
   const [now, setNow] = useState(() => Date.now());
@@ -65,6 +67,51 @@ export const useLayarMenyala = (aktif: boolean) => {
       void kunci?.release();
     };
   }, [aktif]);
+};
+
+/**
+ * Bagian layar yang masih terlihat di atas papan ketik HP; null kalau tidak
+ * terbuka. Browser HP tidak mengecilkan halaman saat papan ketik muncul, jadi
+ * layar ujian harus mengecil sendiri. Kolom yang aktif digeser supaya terlihat.
+ */
+export const usePapanKetik = (aktif: boolean) => {
+  const [papan, setPapan] = useState<{ atas: number; tinggi: number } | null>(
+    null,
+  );
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!aktif || !vv) return;
+    const baca = () => {
+      const terbuka =
+        !!document.activeElement?.matches("input, textarea") &&
+        // Layar yang diperbesar dengan jari juga mengecilkan bagian ini.
+        vv.scale <= 1.01 &&
+        window.innerHeight - vv.height > 120;
+      setPapan((lama) => {
+        if (!terbuka) return null;
+        const baru = { atas: vv.offsetTop, tinggi: vv.height };
+        return lama?.atas === baru.atas && lama.tinggi === baru.tinggi
+          ? lama
+          : baru;
+      });
+    };
+    vv.addEventListener("resize", baca);
+    vv.addEventListener("scroll", baca);
+    // Papan ketik yang sudah terbuka tidak selalu mengirim resize.
+    document.addEventListener("focusin", baca);
+    return () => {
+      vv.removeEventListener("resize", baca);
+      vv.removeEventListener("scroll", baca);
+      document.removeEventListener("focusin", baca);
+    };
+  }, [aktif]);
+
+  const tinggi = papan?.tinggi;
+  useEffect(() => {
+    const el = document.activeElement;
+    if (tinggi && el instanceof HTMLElement) perlihatkan(el);
+  }, [tinggi]);
+  return papan;
 };
 
 const buatSimpanan = () => {
