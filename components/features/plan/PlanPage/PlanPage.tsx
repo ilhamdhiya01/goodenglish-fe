@@ -77,6 +77,7 @@ const PlanPage = React.memo(() => {
     dimuat,
     selesai: hari.selesai,
     jumlah: hari.jumlah,
+    berikutnya: hari.berikutnya?.judul ?? null,
   });
   // One bubble above the orbit: Gegi's greeting wins over the install offer.
   const nudge = useInstallNudge();

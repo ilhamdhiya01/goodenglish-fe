@@ -12,7 +12,14 @@ const run = (from: number, to: number): PlanDays =>
     Array.from({ length: to - from + 1 }, (_, i) => [String(from + i), done]),
   );
 const at = (days: PlanDays, jam = 10) =>
-  sapaan({ days, today: T, jam, selesai: 5, jumlah: 5 });
+  sapaan({
+    days,
+    today: T,
+    jam,
+    selesai: 5,
+    jumlah: 5,
+    berikutnya: "Ulang",
+  });
 
 describe("sapaan", () => {
   it("new learner: nothing", () => {
@@ -61,7 +68,14 @@ describe("sapaan", () => {
   // minutes): the rest is still open, so no "sampai besok" yet.
   it("streak safe but steps left: nothing, a milestone still counts", () => {
     const at4of6 = (days: PlanDays) =>
-      sapaan({ days, today: T, jam: 20, selesai: 4, jumlah: 6 });
+      sapaan({
+        days,
+        today: T,
+        jam: 20,
+        selesai: 4,
+        jumlah: 6,
+        berikutnya: "Bentuk",
+      });
     expect(at4of6(run(T - 2, T))).toBeNull();
     expect(at4of6(run(T - 6, T))?.jenis).toBe("tonggak");
   });
@@ -69,7 +83,12 @@ describe("sapaan", () => {
   it("evening with nothing done keeps the streak in mind; not before 17", () => {
     const days = run(T - 3, T - 1);
     expect(at(days, 16)).toBeNull();
-    expect(at(days, 17)).toMatchObject({ jenis: "sore", mood: "bicara" });
+    expect(at(days, 17)).toEqual({
+      jenis: "sore",
+      mood: "bicara",
+      judul: "Streak 3 harimu belum aman hari ini.",
+      teks: "Mulai dari Ulang dulu, yuk.",
+    });
     // A step started today: no nudge.
     expect(at({ ...days, [T]: started }, 20)).toBeNull();
   });

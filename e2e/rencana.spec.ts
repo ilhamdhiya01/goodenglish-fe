@@ -499,15 +499,16 @@ test.describe("Gegi menyapa", () => {
       await at(page, "2026-11-18T18:00:00+07:00");
       const bubble = page
         .getByRole("status")
-        .filter({ hasText: "Hari ini belum ada langkah" });
-      await expect(bubble).toContainText("jaga streak 2 hari");
+        .filter({ hasText: "belum aman hari ini" });
+      await expect(bubble).toContainText("Streak 2 harimu belum aman");
+      await expect(bubble).toContainText("Mulai dari Ulang dulu");
       await expect(core(page)).toHaveAttribute("data-gegi", "bicara");
       await bubble.getByRole("button", { name: "Tutup sampai besok" }).click();
       await expect(bubble).toHaveCount(0);
       await expect(core(page)).toHaveAttribute("data-gegi", "biasa");
       await page.reload();
       await expect(orbit(page)).toBeVisible();
-      await expect(page.getByText("Hari ini belum ada langkah")).toHaveCount(0);
+      await expect(page.getByText("belum aman hari ini")).toHaveCount(0);
     });
 
     test("pagi hari biasa: Gegi diam", async ({ page }) => {

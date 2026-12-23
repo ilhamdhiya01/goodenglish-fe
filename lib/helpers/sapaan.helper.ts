@@ -37,6 +37,7 @@ export const sapaan = ({
   jam,
   selesai,
   jumlah,
+  berikutnya,
 }: {
   days: PlanDays | undefined;
   /** Day number (today()). */
@@ -46,6 +47,8 @@ export const sapaan = ({
   /** Today's steps done / in total. */
   selesai: number;
   jumlah: number;
+  /** Name of the next open step; null when none is left. */
+  berikutnya: string | null;
 }): Sapaan | null => {
   const aktif = lastBefore(today, (d) => blocksOn(days, d) > 0);
   if (aktif === null) return null;
@@ -84,12 +87,18 @@ export const sapaan = ({
       };
   }
 
-  if (jam >= SORE && blocksOn(days, today) === 0 && streak > 0)
+  // Never "one step is enough": weekdays need up to four for the streak.
+  if (
+    jam >= SORE &&
+    blocksOn(days, today) === 0 &&
+    streak > 0 &&
+    berikutnya !== null
+  )
     return {
       jenis: "sore",
       mood: "bicara",
-      judul: "Hari ini belum ada langkah.",
-      teks: `Satu langkah (±5 menit) cukup buat jaga streak ${streak} hari.`,
+      judul: `Streak ${streak} harimu belum aman hari ini.`,
+      teks: `Mulai dari ${berikutnya} dulu, yuk.`,
     };
   return null;
 };

@@ -39,17 +39,26 @@ export const useSapaan = ({
   dimuat,
   selesai,
   jumlah,
+  berikutnya,
 }: {
   T: number;
   dimuat: boolean;
   selesai: number;
   jumlah: number;
+  berikutnya: string | null;
 }) => {
   const days = usePlanStore((s) => s.plan.days);
   const [tutup, setTutup] = useState(closedOn);
   const s =
     dimuat && tutup !== T
-      ? sapaan({ days, today: T, jam: jamSekarang(), selesai, jumlah })
+      ? sapaan({
+          days,
+          today: T,
+          jam: jamSekarang(),
+          selesai,
+          jumlah,
+          berikutnya,
+        })
       : null;
   const close = () => {
     try {
