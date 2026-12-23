@@ -171,14 +171,6 @@ const Beranda = ({
           tiap set
         </span>
       </Card>
-      {/* Diminta aturan merek ETS: ets.org/legal/trademarks.html */}
-      <p
-        lang="en"
-        className="m-0 text-[13px] leading-[18px] text-ink-2 md:max-w-[720px]"
-      >
-        TOEFL ITP is a registered trademark of ETS. This product is not endorsed
-        or approved by ETS.
-      </p>
     </div>
   );
 };
