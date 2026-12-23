@@ -4,6 +4,7 @@
 // always go to the network, so a learner never sees stale progress or a
 // stale login. No offline mode; the only other cached files are the logo
 // and Gegi in /brand, so the offline message on /access has its picture.
+// It also shows "Pengingat belajar" (push), the app being closed then.
 
 // v2: drops the old /icons files from v1. v3: Jalak and the logo in 3D.
 const CACHE = "ge-static-v4"; // v4: Gegi replaces Jalak
@@ -103,5 +104,29 @@ self.addEventListener("fetch", (event) => {
       }
       return res;
     }),
+  );
+});
+
+// "Pengingat belajar": { title, body } from the backend (pengingat module).
+self.addEventListener("push", (event) => {
+  const { title, body } = event.data.json();
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: "/brand/icon-192.png",
+      lang: "id",
+      // One at a time: today's replaces yesterday's.
+      tag: "pengingat",
+    }),
+  );
+});
+
+// Back to the app where it was left, or open it on Rencana.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then(([open]) => (open ? open.focus() : self.clients.openWindow("/plan"))),
   );
 });

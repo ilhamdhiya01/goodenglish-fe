@@ -39,6 +39,7 @@ import {
 import { useSession } from "@/lib/hooks/auth/useSession";
 import { useProgress } from "@/lib/hooks/progress/useProgress";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { sinkronPengingat } from "@/lib/pengingat/pengingat";
 import {
   kirimLaporan,
   muatLaporan,
@@ -192,6 +193,12 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   useEffect(() => {
     if (!ready || !session) return;
     void useSharedWordsStore.getState().refresh(session.levels);
+  }, [ready, session]);
+
+  // "Pengingat belajar" on this device: the server learns of a new session
+  // (a sign-in lasts 30 days) or a changed subscription.
+  useEffect(() => {
+    if (ready && session) void sinkronPengingat(session);
   }, [ready, session]);
 
   useEffect(() => {
