@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -12,6 +13,7 @@ import { isActivePath, NAV } from "@/const/nav.constant";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
+import { useJejakStore } from "@/stores/useJejakStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useShellStore } from "@/stores/useShellStore";
 
@@ -19,6 +21,7 @@ import AccountMenu from "../account/AccountMenu";
 import type { AccountAction } from "../account/useAccountActions";
 import GlobalSearch from "../global-search";
 import LevelPicker from "../level-picker";
+import JejakHalaman from "./JejakHalaman";
 
 interface DesktopBarProps {
   actions: AccountAction[];
@@ -47,10 +50,20 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
     else useShellStore.getState().setOverlayOpen(!overlayOpen);
   };
   const level = useLevelStore((s) => s.level);
+  const panjang = useJejakStore((s) => s.jejak.length > 0);
   const page = NAV.find((n) => isActivePath(pathname, n.path))?.label;
 
   return (
-    <header className="sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid lg:grid-cols-[1fr_minmax(220px,min(560px,36vw))_1fr]">
+    <header
+      className={classNames(
+        "sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid",
+        // A longer trail (Simulasi tes / TOEFL ITP / Hasil) needs the room:
+        // 220px of search at 1100px, 300px from 1280px.
+        panjang
+          ? "lg:grid-cols-[minmax(0,1fr)_clamp(220px,44vw-264px,300px)_auto]"
+          : "lg:grid-cols-[1fr_minmax(220px,min(560px,36vw))_1fr]",
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2">
         <IconButton
           aria-label={
@@ -72,27 +85,22 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
         </Link>
         {/* Where you are: the level, then the page. The level gives way
             first when the bar is short. */}
-        <nav
-          aria-label="Jejak halaman"
-          className="flex min-w-0 items-center gap-2 text-[13px] font-semibold whitespace-nowrap max-lg:hidden"
-        >
-          <span aria-hidden className="text-ink-3">
-            /
+        <JejakHalaman halaman={page ?? null}>
+          {/* No room for the level beside a longer trail below 1280px. */}
+          <span
+            className={classNames(
+              "flex min-w-0 gap-2",
+              panjang && "max-[80rem]:hidden",
+            )}
+          >
+            <span aria-hidden className="text-ink-3">
+              /
+            </span>
+            <span className="min-w-0 truncate text-ink-2">
+              {levelName(level)}
+            </span>
           </span>
-          <span className="min-w-0 truncate text-ink-2">
-            {levelName(level)}
-          </span>
-          {page && (
-            <>
-              <span aria-hidden className="text-ink-3">
-                /
-              </span>
-              <span aria-current="page" className="shrink-0 text-ink">
-                {page}
-              </span>
-            </>
-          )}
-        </nav>
+        </JejakHalaman>
       </div>
       <GlobalSearch />
       <div className="flex min-w-0 items-center justify-end gap-2">

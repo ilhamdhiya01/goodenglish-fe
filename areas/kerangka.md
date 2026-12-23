@@ -60,6 +60,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `stores/useAccessStore.ts`
 - `stores/useShellStore.ts`
 - `stores/usePageTabsStore.ts`
+- `stores/useJejakStore.ts`
 - `stores/useThemeStore.ts`
 - `stores/useTtsStore.ts`
 - `stores/useGuideStore.ts`
@@ -155,6 +156,12 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
   melayang (<1100px) dan di ≥1440px, 340px di antaranya.
 - Kolom pencarian di bar atas `minmax(220px, min(560px, 36vw))`.
+- Jejak halaman di bar atas (`top-bar/JejakHalaman`): nama menunya, atau isi
+  `useJejakStore` untuk menu yang punya layar di dalamnya. Selama jejaknya
+  panjang, kolom pencarian menyempit (220–300px) dan nama level hilang di
+  bawah 1280px.
+- Menu yang belum boleh tampil disaring di `NAV` dan `MENU_OPTIONS`. Halaman
+  awal token hanya dipilih dari menu yang ada di `NAV`.
 - Tema: Terang (datar), Gelap, Retro, Buku tulis.
 - Progres disimpan di server (`ProgressDoc`) dengan versi; konflik
   digabung (`progress-merge`).
