@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-23 · branch `main` · commit `4c73b82`
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `80f901d`
 
 ## Ringkasan
 
@@ -20,7 +20,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
-- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Pemilik sudah memberi aba-aba: lanjut otomatis sampai Tahap 4b. Tahap 1a–1c selesai: mesin ujian, hasil dan pembahasan, menu, sinkron progres, dan sambungan ke Buku kesalahanku. Berikutnya 1d: soal dan audio TOEFL ITP Set 1, 2, 3.** Menunya baru tampil kalau `SET_ITP` di `lib/simulasi/daftar-set.ts` berisi; sebelum itu coba di `/dev/simulasi`. Branch `feat/simulasi-tes` di kedua repo. Buka sesi dari `goodenglish-fe` dengan `--add-dir ../goodenglish-be`. Penjaga keenam agent sudah dicoba dan bekerja. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
+- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Pemilik sudah memberi aba-aba: lanjut otomatis sampai Tahap 4b. TOEFL ITP (Tahap 1) selesai: 3 set, 420 soal, audio 18 MB. Titik siap merge: FE `80f901d`, BE `ab257e0` (BE dideploy lebih dulu).** Berikutnya Tahap 2a, TOEIC. Set didaftarkan di `lib/simulasi/daftar-set.ts`. Branch `feat/simulasi-tes` di kedua repo. Buka sesi dari `goodenglish-fe` dengan `--add-dir ../goodenglish-be`. Penjaga keenam agent sudah dicoba dan bekerja. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
 
 ## Berikutnya
 
@@ -34,11 +34,12 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 - **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
 - **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup.
-- **Dokumen resmi angka LPDP dan KAI,** kalau pemilik punya. Angka yang gagal dicek diganti "isi sendiri".
+- **Pengumuman resmi KAI** dengan syarat skor TOEFL ITP dan TOEIC, kalau pemilik punya. Angkanya hanya ada di berita, jadi target BUMN sekarang "isi sendiri". Angka LPDP sudah dicek ke buku panduan resminya.
 
 ## Masalah dan hambatan
 
 - **Ulang:** konteks kata sudah ada di `lib/content/meaning-context.ts` (termasuk kata benda/kerja/sifat) dan jawaban setara di `lib/content/alternatives.ts`. Keduanya disusun untuk kartu bawaan; kata dari admin dan kata pribadi belum punya konteks.
+- **Simulasi, Listening ITP Set 3:** model AI besar menebak 43/50 dari pilihannya saja (model kecil 18/50), sebagian karena tahu topiknya. Belum diuji ke pelajar sungguhan.
 - **Checkpoint Menyimak tipis:** hanya dari dikte satu kalimat (minimal 80%).
 - **Editor Menyimak admin** belum bisa mengubah nama dan gender pembicara.
 
