@@ -1,5 +1,10 @@
-import type { JadwalListening, Langkah } from "@/lib/simulasi/jadwal-itp";
+import {
+  type JadwalListening,
+  type Langkah,
+  WAKTU_ITP,
+} from "@/lib/simulasi/jadwal-itp";
 import type { Bacaan, BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { Rentang } from "@/lib/simulasi/skor-itp";
 import type { Jawaban } from "@/lib/simulasi/ujian";
 
 // Hitungan dan teks untuk layar ujian ITP. Semuanya fungsi murni.
@@ -23,6 +28,36 @@ export const NAMA_BAGIAN: Record<
   },
   reading: { seksi: "Section 3", pendek: "Reading", panjang: "Reading" },
 };
+
+/** Isi satu set di halaman depan dan halaman set. Sama di semua set rilis
+ * (dijaga periksaSetItp), jadi isi soalnya tidak perlu dimuat di sana. */
+export const ISI_BAGIAN: Record<
+  BagianItp,
+  { nama: string; isi: string; soal: number; menit: number }
+> = {
+  listening: {
+    nama: "Listening Comprehension",
+    isi: "30 percakapan pendek, 2 percakapan panjang, 3 kuliah",
+    soal: 50,
+    menit: WAKTU_ITP.listening / 60,
+  },
+  structure: {
+    nama: "Structure & Written Expression",
+    isi: "15 kalimat rumpang, 25 cari bagian yang salah",
+    soal: 40,
+    menit: WAKTU_ITP.structure / 60,
+  },
+  reading: {
+    nama: "Reading Comprehension",
+    isi: "5 bacaan akademik",
+    soal: 50,
+    menit: WAKTU_ITP.reading / 60,
+  },
+};
+
+/** "490–500"; satu angka saja kalau batasnya sama. */
+export const teksRentang = ([rendah, tinggi]: Rentang): string =>
+  rendah === tinggi ? `${rendah}` : `${rendah}–${tinggi}`;
 
 export const nomorBagian = (set: SetItp, bagian: BagianItp): number[] => {
   if (bagian === "structure") return set.structure.map((s) => s.no);

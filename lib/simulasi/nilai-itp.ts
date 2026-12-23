@@ -4,7 +4,14 @@ import {
   skorBagianItp,
   skorTotalItp,
 } from "@/lib/simulasi/skor-itp";
-import { bagianUjian, type Jawaban, type Ujian } from "@/lib/simulasi/ujian";
+import {
+  bagianUjian,
+  type Jawaban,
+  jawabanUjian,
+  type Mode,
+  sudahSelesai,
+  type Ujian,
+} from "@/lib/simulasi/ujian";
 
 interface BenarJenis {
   /** "Part A", "Written Expression", dan seterusnya. */
@@ -83,19 +90,17 @@ export const nilaiBagian = (
   };
 };
 
-/** Nilai ujian yang semua bagiannya sudah ditutup; selain itu null. */
-export const nilaiItp = (
+/** Nilai dari jawaban tiap bagian di satu mode. */
+export const nilaiJawaban = (
   set: SetItp,
-  ujian: Ujian,
+  mode: Mode,
+  jawaban: Partial<Record<BagianItp, Jawaban>>,
   target: number | null,
-): NilaiItp | null => {
-  const urutan = bagianUjian(ujian.mode);
-  if (set.id !== ujian.set || urutan.some((b) => !ujian.bagian[b]?.ditutup))
-    return null;
-  const bagian = urutan.map((b) =>
-    nilaiBagian(set, b, ujian.bagian[b]!.jawaban),
+): NilaiItp => {
+  const bagian = bagianUjian(mode).map((b) =>
+    nilaiBagian(set, b, jawaban[b] ?? {}),
   );
-  const penuh = ujian.mode === "penuh";
+  const penuh = mode === "penuh";
   const skor = penuh
     ? skorTotalItp(
         Object.fromEntries(bagian.map((n) => [n.bagian, n.benar])) as Record<
@@ -108,3 +113,13 @@ export const nilaiItp = (
   const jarak = patokan === null ? null : Math.max(0, patokan - skor[0]);
   return { bagian, skor, patokan, jarak };
 };
+
+/** Nilai ujian yang semua bagiannya sudah ditutup; selain itu null. */
+export const nilaiItp = (
+  set: SetItp,
+  ujian: Ujian,
+  target: number | null,
+): NilaiItp | null =>
+  set.id === ujian.set && sudahSelesai(ujian)
+    ? nilaiJawaban(set, ujian.mode, jawabanUjian(ujian), target)
+    : null;

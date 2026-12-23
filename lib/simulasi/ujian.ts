@@ -1,3 +1,4 @@
+import { SET_CONTOH_ITP, SET_ITP } from "@/lib/simulasi/daftar-set";
 import {
   bolehJawab,
   type JadwalListening,
@@ -8,9 +9,7 @@ import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
 // Mesin ujian: fungsi murni, waktu dalam milidetik dan "sekarang" selalu
 // diberikan. Fungsi yang ditolak mengembalikan ujian yang sama.
 
-/** Set yang boleh tampil di aplikasi. Diisi saat setnya lulus (Tahap 1d). */
-export const SET_ITP: string[] = [];
-/** Set contoh untuk tes, bukan soal rilis. */
+/** Set contoh pertama untuk tes, bukan soal rilis. */
 export const ID_CONTOH = "contoh-itp";
 
 export type Mode = "penuh" | BagianItp;
@@ -51,6 +50,22 @@ export const buatUjian = (set: string, mode: Mode): Ujian => ({
   mode,
   bagian: {},
 });
+
+/** Semua bagiannya sudah ditutup. */
+export const sudahSelesai = (ujian: Ujian): boolean =>
+  bagianUjian(ujian.mode).every((b) => !!ujian.bagian[b]?.ditutup);
+
+/** Sudah ada bagian yang dimulai, jadi membuangnya berarti kehilangan jawaban. */
+export const sudahDimulai = (ujian: Ujian): boolean =>
+  Object.keys(ujian.bagian).length > 0;
+
+/** Jawaban tiap bagian yang sudah dimulai. */
+export const jawabanUjian = (
+  ujian: Ujian,
+): Partial<Record<BagianItp, Jawaban>> =>
+  Object.fromEntries(
+    Object.entries(ujian.bagian).map(([b, c]) => [b, c.jawaban]),
+  );
 
 const ubahBagian = (
   ujian: Ujian,
@@ -171,7 +186,7 @@ const bacaCatatan = (x: unknown): CatatanBagian | null => {
 /** Ujian dari penyimpanan; null kalau rusak atau setnya tidak dikenal. */
 export const bacaUjian = (x: unknown): Ujian | null => {
   if (!objek(x) || !objek(x.bagian)) return null;
-  const set = [...SET_ITP, ID_CONTOH].find((id) => id === x.set);
+  const set = [...SET_ITP, ...SET_CONTOH_ITP].find((s) => s.id === x.set)?.id;
   const mode = (["penuh", ...URUTAN] as const).find((m) => m === x.mode);
   if (!set || !mode) return null;
   const ujian = buatUjian(set, mode);

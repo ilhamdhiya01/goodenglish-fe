@@ -5,6 +5,12 @@ import type { BagianItp } from "@/lib/simulasi/simulasi.types";
 
 export type Rentang = [rendah: number, tinggi: number];
 
+/** Skor terendah dan tertinggi. */
+export const SKOR_ITP: Record<"total" | "bagian", Rentang> = {
+  total: [310, 677],
+  bagian: [31, 68],
+};
+
 const TABEL: {
   min: number;
   listening: Rentang;

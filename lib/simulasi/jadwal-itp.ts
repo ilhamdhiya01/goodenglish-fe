@@ -11,7 +11,7 @@ import type { Jawaban } from "@/lib/simulasi/ujian";
 // pada waktunya. Waktu di jadwal = milidetik sejak bagian dimulai.
 
 /** Waktu asli tiap bagian, dalam detik. */
-const WAKTU_ITP: Record<BagianItp, number> = {
+export const WAKTU_ITP: Record<BagianItp, number> = {
   listening: 35 * 60,
   structure: 25 * 60,
   reading: 55 * 60,
