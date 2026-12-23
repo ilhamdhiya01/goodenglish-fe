@@ -16,7 +16,9 @@ export interface SetTerdaftar {
  * (Tahap 1d). Id yang sudah dirilis tidak boleh diganti: hasil dan ujian yang
  * tersimpan menunjuk ke id itu.
  */
-export const SET_ITP: SetTerdaftar[] = [];
+export const SET_ITP: SetTerdaftar[] = [
+  { id: "itp-1", muat: () => import("@/lib/simulasi/set/itp-1") },
+];
 
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
 export const SIMULASI_TAMPIL = SET_ITP.length > 0;

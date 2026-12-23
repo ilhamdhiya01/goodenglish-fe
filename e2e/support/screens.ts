@@ -159,6 +159,7 @@ export const SCREENS: Screen[] = [
       await hello.getByRole("button", { name: /Pre-intermediate/ }).click();
     },
   },
+  { name: "simulasi", path: "/simulasi" },
   {
     name: "admin-tokens",
     path: "/admin/tokens",

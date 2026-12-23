@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { salah, soalBahas } from "../bahas-itp";
 import { SET_CONTOH } from "../contoh/set-contoh";
-import { SET_CONTOH_ITP, SET_ITP } from "../daftar-set";
+import { SET_CONTOH_ITP } from "../daftar-set";
 import { bacaData } from "../data";
 import {
   hasilDari,
@@ -140,7 +140,6 @@ describe("soalBahas", () => {
 });
 
 describe("daftar set", () => {
-  it("has no release set yet", () => expect(SET_ITP).toEqual([]));
   it("loads the set with the registered id", async () => {
     for (const s of SET_CONTOH_ITP) expect((await s.muat()).set.id).toBe(s.id);
   });
