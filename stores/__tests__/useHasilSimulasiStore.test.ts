@@ -64,6 +64,31 @@ it("keeps the goal with the time it changed, without touching results", () => {
   expect(S().hasil).toHaveLength(1);
 });
 
+it("keeps the TOEIC goal and result beside the old TOEFL ITP ones", () => {
+  // Dokumen dari versi yang hanya mengenal ITP.
+  const lama = {
+    hasil: [h("x")],
+    tujuan: { itp: { id: "kampus", isi: 475, diubah: 5 } },
+  };
+  setProgressSnapshot({ simulasi: lama });
+  reload();
+  const toeic: HasilSimulasi = {
+    ...h("y"),
+    tes: "toeic",
+    mode: "reading",
+    jawaban: { reading: { 101: 0 } },
+    benar: { reading: 1 },
+  };
+  S().catat(toeic);
+  S().pilihTujuan("toeic", "bumn", 500);
+  reload();
+  expect(S().hasil).toEqual([h("x"), toeic]);
+  expect(S().tujuan).toMatchObject({
+    itp: lama.tujuan.itp,
+    toeic: { id: "bumn", isi: 500 },
+  });
+});
+
 it("goes to the server progress; the sample sets stay on this device", () => {
   S().catat(h("x"));
   expect(queueProgress).toHaveBeenCalledWith("simulasi", {

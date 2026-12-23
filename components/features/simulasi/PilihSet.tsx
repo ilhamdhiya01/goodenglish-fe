@@ -41,7 +41,7 @@ import { WARNA_BAGIAN } from "./BilahWaktu";
 import KartuSet from "./KartuSet";
 import { TOMBOL } from "./LayarUjian";
 
-const BAGIAN = bagianUjian("penuh");
+const BAGIAN = bagianUjian("penuh", "itp");
 const MENIT_PENUH = BAGIAN.reduce((n, b) => n + ISI_BAGIAN[b].menit, 0);
 
 const IKON: Record<BagianItp, IconType> = {

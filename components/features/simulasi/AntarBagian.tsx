@@ -38,7 +38,7 @@ const AntarBagian = ({
   onMulai,
   onKeluar,
 }: AntarBagianProps) => {
-  const urutan = bagianUjian(ujian.mode);
+  const urutan = bagianUjian(ujian.mode, "itp");
   const isi = (b: BagianItp) => {
     const nomor = nomorBagian(set, b);
     return {

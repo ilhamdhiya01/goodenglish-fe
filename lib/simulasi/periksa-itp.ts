@@ -1,3 +1,4 @@
+import { kembar, periksaSoal, polos } from "@/lib/simulasi/periksa";
 import type { SetItp } from "@/lib/simulasi/simulasi.types";
 
 // Pemeriksaan struktur satu set ITP (RENCANA.md bagian 6 nomor 1). Hasilnya
@@ -20,14 +21,6 @@ const JUMLAH_READING = 50;
 const KATA_BACAAN = [300, 400] as const;
 /** Lebih panjang dari ini barisnya harus digulir di desktop. */
 const KARAKTER_BARIS = 60;
-
-const polos = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9_]+/g, " ")
-    .trim();
-
-const kembar = (xs: string[]) => xs.filter((x, i) => xs.indexOf(x) !== i);
 
 const teksBacaan = (paragraf: string[][]) => paragraf.flat().join(" ");
 
@@ -132,35 +125,9 @@ export const periksaSetItp = (set: SetItp): string[] => {
     bagian.Reading.length === JUMLAH_READING,
     `Reading: ${bagian.Reading.length} soal, harus ${JUMLAH_READING}`,
   );
-  Object.entries(bagian).forEach(([nama, soal]) => {
-    cek(
-      soal.every((s, i) => s.no === i + 1),
-      `${nama}: nomor soal tidak urut`,
-    );
-    soal.forEach((s) => {
-      cek([0, 1, 2, 3].includes(s.kunci), `${nama} ${s.no}: kunci salah`);
-      cek(!!s.jenis && !!s.bahas, `${nama} ${s.no}: jenis/pembahasan kosong`);
-      if ("pilihan" in s) {
-        const p = s.pilihan.map((x) => x.trim().toLowerCase());
-        cek(
-          p.length === 4 && p.every(Boolean) && !kembar(p).length,
-          `${nama} ${s.no}: harus empat pilihan yang berbeda`,
-        );
-        cek(
-          s.kenapaSalah.length === 4 &&
-            s.kenapaSalah.every((x, k) => (k === s.kunci) === !x.trim()),
-          `${nama} ${s.no}: alasan salah harus ada di tiap pengecoh, kosong di kunci`,
-        );
-      }
-    });
-    "ABCD".split("").forEach((huruf, k) => {
-      const pct = soal.filter((s) => s.kunci === k).length / soal.length;
-      cek(
-        pct >= 0.15 && pct <= 0.35,
-        `${nama}: kunci ${huruf} ${Math.round(pct * 100)}%, harus 15–35%`,
-      );
-    });
-  });
+  Object.entries(bagian).forEach(([nama, soal]) =>
+    masalah.push(...periksaSoal(nama, soal)),
+  );
 
   return [...masalah, ...soalKembarItp([set])];
 };

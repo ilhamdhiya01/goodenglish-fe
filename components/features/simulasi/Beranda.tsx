@@ -29,7 +29,7 @@ import BilahWaktu from "./BilahWaktu";
 import { useSekarang } from "./hooks";
 import { TOMBOL } from "./LayarUjian";
 
-const BAGIAN = bagianUjian("penuh");
+const BAGIAN = bagianUjian("penuh", "itp");
 const jumlah = (x: "soal" | "menit", bagian: BagianItp[] = BAGIAN) =>
   bagian.reduce((n, b) => n + ISI_BAGIAN[b][x], 0);
 

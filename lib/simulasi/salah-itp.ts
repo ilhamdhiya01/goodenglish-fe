@@ -1,18 +1,10 @@
 import { type SoalBahas, soalBahas } from "@/lib/simulasi/bahas-itp";
 import type { HasilSimulasi } from "@/lib/simulasi/data";
+import { kesalahanRumpang } from "@/lib/simulasi/salah";
 import type { SetItp, SoalSalah } from "@/lib/simulasi/simulasi.types";
 import { pecahKalimat } from "@/lib/simulasi/tampilan-itp";
 import type { MistakeInput } from "@/lib/types/mistake.types";
 import type { LevelId } from "@/lib/types/session.types";
-
-/** Jenis soal → kategori Buku kesalahanku. Yang tidak ada di sini: "Lainnya". */
-const KATEGORI: Record<string, string> = {
-  Klausa: "aturan-dasar",
-  "Kata kerja": "aturan-dasar",
-  "Susunan kata": "urutan-kata",
-  "Kata benda": "jamak",
-  "Kata depan": "preposisi",
-};
 
 const rumpang = (soal: SoalSalah) =>
   pecahKalimat(soal.kalimat)
@@ -45,15 +37,14 @@ export const kesalahanStructure = (
             [pilihan[soal.kunci], soal.betul],
           ];
     return [
-      {
-        source: "Simulasi",
-        wrong: kalimat.replace("___", () => salah),
-        correct: kalimat.replace("___", () => betul),
-        explanation_id: soal.bahas,
-        category: KATEGORI[soal.jenis] ?? "kesalahan",
+      kesalahanRumpang({
+        kalimat,
+        salah,
+        betul,
+        options,
+        soal,
         level,
         refId: `${set.id}:structure:${soal.no}`,
-        form: { kind: "mc", prompt: kalimat, options },
-      },
+      }),
     ];
   });

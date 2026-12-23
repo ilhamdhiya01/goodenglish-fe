@@ -1,14 +1,25 @@
+import {
+  type Jadwal,
+  jendelaDari,
+  type LangkahDengar,
+  periksaLama,
+} from "@/lib/simulasi/jadwal";
 import type {
   BagianItp,
   LamaAudio,
   Rekaman,
   SetItp,
 } from "@/lib/simulasi/simulasi.types";
-import type { Jawaban } from "@/lib/simulasi/ujian";
+
+export {
+  bolehJawab,
+  posisiListening,
+  soalTerlewat,
+} from "@/lib/simulasi/jadwal";
 
 // Jadwal Listening ITP: petunjuk part → rekaman → (pertanyaan → jeda) tiap
 // soal. Semua jeda sama panjang dan dihitung supaya bagian ini selesai tepat
-// pada waktunya. Waktu di jadwal = milidetik sejak bagian dimulai.
+// pada waktunya.
 
 /** Waktu asli tiap bagian, dalam detik. */
 export const WAKTU_ITP: Record<BagianItp, number> = {
@@ -28,27 +39,8 @@ export const PETUNJUK_ITP: Record<Rekaman["part"], string> = {
   C: "petunjuk-c.mp3",
 };
 
-export interface Langkah {
-  jenis: "petunjuk" | "rekaman" | "tanya" | "jeda";
-  part: Rekaman["part"];
-  /** Indeks di `set.listening`; null saat petunjuk. */
-  rekaman: number | null;
-  /**
-   * Soal yang sedang dijawab. Null saat petunjuk, dan saat rekaman Part B
-   * dan C karena belum ada yang ditanyakan.
-   */
-  no: number | null;
-  /** Null saat jeda. */
-  audio: string | null;
-  mulai: number;
-  selesai: number;
-}
-
-export interface JadwalListening {
-  langkah: Langkah[];
-  /** Nomor soal → kapan jawabannya boleh diisi dan diubah. */
-  jendela: Partial<Record<number, { mulai: number; selesai: number }>>;
-}
+export type Langkah = LangkahDengar<Rekaman["part"]>;
+export type JadwalListening = Jadwal<Rekaman["part"]>;
 
 const susun = (set: SetItp) => {
   const hasil: Omit<Langkah, "mulai" | "selesai">[] = [];
@@ -76,9 +68,7 @@ const susun = (set: SetItp) => {
 /** Masalah pada lama audio satu set; kosong berarti jadwalnya bisa dibuat. */
 export const periksaAudioItp = (set: SetItp, lama: LamaAudio): string[] => {
   const audio = susun(set).flatMap((l) => l.audio ?? []);
-  const masalah = audio
-    .filter((a) => !(Number.isFinite(lama[a]) && lama[a] > 0))
-    .map((a) => `Audio ${a}: lamanya tidak ada`);
+  const masalah = periksaLama(audio, lama);
   if (masalah.length) return masalah;
   const total = audio.reduce((n, a) => n + lama[a], 0);
   const waktu = waktuBagian(set, "listening") / 1000;
@@ -114,51 +104,5 @@ export const buatJadwal = (set: SetItp, lama: LamaAudio): JadwalListening => {
     else jeda++;
     return { ...l, mulai, selesai: posisi() };
   });
-
-  // Terbuka sejak pilihannya tampil (awal rekaman) sampai jedanya habis.
-  const jendela: JadwalListening["jendela"] = {};
-  langkah.forEach((l) => {
-    if (l.jenis !== "jeda") return;
-    const { mulai } = langkah.find(
-      (r) => r.jenis === "rekaman" && r.rekaman === l.rekaman,
-    )!;
-    jendela[l.no!] = { mulai, selesai: l.selesai };
-  });
-  return { langkah, jendela };
+  return { langkah, jendela: jendelaDari(langkah) };
 };
-
-/**
- * Yang sedang berjalan `lewat` milidetik setelah bagian dimulai, dan sudah
- * berapa detik; null kalau jadwalnya sudah habis.
- */
-export const posisiListening = (
-  jadwal: JadwalListening,
-  lewat: number,
-): { langkah: Langkah; detik: number } | null => {
-  const t = Math.max(0, lewat);
-  const langkah = jadwal.langkah.find((l) => t < l.selesai);
-  return langkah ? { langkah, detik: (t - langkah.mulai) / 1000 } : null;
-};
-
-export const bolehJawab = (
-  jadwal: JadwalListening,
-  no: number,
-  lewat: number,
-): boolean => {
-  const j = jadwal.jendela[no];
-  return !!j && lewat >= j.mulai && lewat < j.selesai;
-};
-
-/** Soal yang habis waktunya di antara dua saat tanpa sempat dijawab. */
-export const soalTerlewat = (
-  jadwal: JadwalListening,
-  jawaban: Jawaban,
-  dari: number,
-  sampai: number,
-): number[] =>
-  Object.entries(jadwal.jendela)
-    .filter(([no, j]) => {
-      const { selesai } = j!;
-      return selesai > dari && selesai <= sampai && jawaban[+no] === undefined;
-    })
-    .map(([no]) => +no);

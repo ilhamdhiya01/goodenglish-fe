@@ -1,8 +1,9 @@
 import { create } from "zustand";
 
 import { load, remove, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
-import type { JadwalListening } from "@/lib/simulasi/jadwal-itp";
+import type { Jadwal } from "@/lib/simulasi/jadwal";
 import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import {
   bacaUjian,
   buatUjian,
@@ -12,6 +13,7 @@ import {
   mulaiBagian,
   type Pilihan,
   selesaikanBagian,
+  tandai,
   tutupYangHabis,
   type Ujian,
 } from "@/lib/simulasi/ujian";
@@ -26,13 +28,15 @@ interface SimulasiState {
   hydrate: (owner: string) => void;
   /** Ujian baru, menggantikan yang lama. Waktunya belum berjalan. */
   buat: (set: string, mode: Mode) => void;
-  mulai: (set: SetItp) => void;
+  /** `jadwal` wajib di Listening TOEIC. */
+  mulai: (set: SetItp | SetToeic, jadwal?: Jadwal) => void;
   jawab: (
     bagian: BagianItp,
     no: number,
     pilihan: Pilihan,
-    jadwal?: JadwalListening,
+    jadwal?: Jadwal,
   ) => void;
+  tandai: (bagian: BagianItp, no: number, ya: boolean) => void;
   selesaikan: (bagian: BagianItp) => void;
   detak: () => void;
   hapus: () => void;
@@ -63,9 +67,11 @@ export const useSimulasiStore = create<SimulasiState>((set, get) => {
       save(kunci(), ujian);
       set({ ujian });
     },
-    mulai: (isi) => ubah((u, now) => mulaiBagian(u, isi, now)),
+    mulai: (isi, jadwal) => ubah((u, now) => mulaiBagian(u, isi, now, jadwal)),
     jawab: (bagian, no, pilihan, jadwal) =>
       ubah((u, now) => jawab(u, bagian, no, pilihan, now, jadwal)),
+    tandai: (bagian, no, ya) =>
+      ubah((u, now) => tandai(u, bagian, no, ya, now)),
     selesaikan: (bagian) => ubah((u, now) => selesaikanBagian(u, bagian, now)),
     detak: () => ubah(detak),
     hapus: () => {

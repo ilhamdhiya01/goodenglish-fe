@@ -39,3 +39,20 @@ export const TUJUAN_ITP: TujuanSimulasi[] = [
   },
   { id: "latihan", label: "Latihan saja", target: null, sumber: "" },
 ];
+
+// Angka KAI hanya ada di berita, jadi BUMN memakai "isi sendiri".
+export const TUJUAN_TOEIC: TujuanSimulasi[] = [
+  {
+    id: "bumn",
+    label: "Rekrutmen BUMN",
+    target: "isi",
+    sumber: "Tiap perusahaan berbeda",
+  },
+  {
+    id: "kerja",
+    label: "Lamaran atau kenaikan jabatan",
+    target: "isi",
+    sumber: "Tiap perusahaan berbeda",
+  },
+  { id: "latihan", label: "Latihan saja", target: null, sumber: "" },
+];

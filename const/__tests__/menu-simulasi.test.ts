@@ -43,7 +43,7 @@ it("is everywhere with a set, after Skenario", async () => {
 });
 
 it("follows the list of sets", async () => {
-  const { SET_ITP, SIMULASI_TAMPIL } =
+  const { SET_ITP, SET_TOEIC, SIMULASI_TAMPIL } =
     await import("@/lib/simulasi/daftar-set");
-  expect(SIMULASI_TAMPIL).toBe(SET_ITP.length > 0);
+  expect(SIMULASI_TAMPIL).toBe(SET_ITP.length + SET_TOEIC.length > 0);
 });

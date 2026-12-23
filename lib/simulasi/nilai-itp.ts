@@ -1,3 +1,4 @@
+import { type Hitungan, hitungBenar } from "@/lib/simulasi/nilai";
 import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
 import {
   type Rentang,
@@ -13,22 +14,9 @@ import {
   type Ujian,
 } from "@/lib/simulasi/ujian";
 
-interface BenarJenis {
-  /** "Part A", "Written Expression", dan seterusnya. */
-  kelompok: string;
-  jenis: string;
-  benar: number;
-  jumlah: number;
-}
-
-export interface NilaiBagian {
+export interface NilaiBagian extends Hitungan {
   bagian: BagianItp;
-  benar: number;
-  kosong: number;
-  jumlah: number;
   skor: Rentang;
-  /** Urut seperti kemunculannya di soal. */
-  perJenis: BenarJenis[];
 }
 
 export interface NilaiItp {
@@ -44,15 +32,20 @@ export interface NilaiItp {
 const soalBagian = (set: SetItp, bagian: BagianItp) => {
   if (bagian === "listening")
     return set.listening.flatMap((r) =>
-      r.soal.map((soal) => ({ kelompok: `Part ${r.part}`, soal })),
+      r.soal.map((soal) => ({
+        kelompok: `Part ${r.part}`,
+        jenis: soal.jenis,
+        soal,
+      })),
     );
   if (bagian === "structure")
     return set.structure.map((soal) => ({
       kelompok: soal.tipe === "rumpang" ? "Structure" : "Written Expression",
+      jenis: soal.jenis,
       soal,
     }));
   return set.reading.flatMap((b) =>
-    b.soal.map((soal) => ({ kelompok: "Reading", soal })),
+    b.soal.map((soal) => ({ kelompok: "Reading", jenis: soal.jenis, soal })),
   );
 };
 
@@ -61,33 +54,8 @@ export const nilaiBagian = (
   bagian: BagianItp,
   jawaban: Jawaban,
 ): NilaiBagian => {
-  const semua = soalBagian(set, bagian);
-  const perJenis: BenarJenis[] = [];
-  let benar = 0;
-  let kosong = 0;
-  semua.forEach(({ kelompok, soal }) => {
-    let baris = perJenis.find(
-      (j) => j.kelompok === kelompok && j.jenis === soal.jenis,
-    );
-    if (!baris) {
-      baris = { kelompok, jenis: soal.jenis, benar: 0, jumlah: 0 };
-      perJenis.push(baris);
-    }
-    baris.jumlah++;
-    if (jawaban[soal.no] === undefined) kosong++;
-    if (jawaban[soal.no] === soal.kunci) {
-      benar++;
-      baris.benar++;
-    }
-  });
-  return {
-    bagian,
-    benar,
-    kosong,
-    jumlah: semua.length,
-    skor: skorBagianItp(bagian, benar),
-    perJenis,
-  };
+  const hitungan = hitungBenar(soalBagian(set, bagian), jawaban);
+  return { bagian, ...hitungan, skor: skorBagianItp(bagian, hitungan.benar) };
 };
 
 /** Nilai dari jawaban tiap bagian di satu mode. */
@@ -97,7 +65,7 @@ export const nilaiJawaban = (
   jawaban: Partial<Record<BagianItp, Jawaban>>,
   target: number | null,
 ): NilaiItp => {
-  const bagian = bagianUjian(mode).map((b) =>
+  const bagian = bagianUjian(mode, "itp").map((b) =>
     nilaiBagian(set, b, jawaban[b] ?? {}),
   );
   const penuh = mode === "penuh";

@@ -1,8 +1,14 @@
-import { TUJUAN_ITP } from "@/const/simulasi-tujuan.constant";
+import {
+  TUJUAN_ITP,
+  type TujuanSimulasi,
+} from "@/const/simulasi-tujuan.constant";
 import type { HasilSimulasi, TujuanTersimpan } from "@/lib/simulasi/data";
 import { nilaiItp } from "@/lib/simulasi/nilai-itp";
+import { nilaiToeic } from "@/lib/simulasi/nilai-toeic";
 import type { SetItp } from "@/lib/simulasi/simulasi.types";
 import { type Rentang, skorTotalItp } from "@/lib/simulasi/skor-itp";
+import { skorTotalToeic } from "@/lib/simulasi/skor-toeic";
+import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import {
   bagianUjian,
   jawabanUjian,
@@ -17,14 +23,21 @@ import {
 export type { HasilSimulasi, TujuanTersimpan };
 
 /** Hasil satu ujian; null kalau belum selesai atau bukan dari set ini. */
-export const hasilDari = (set: SetItp, ujian: Ujian): HasilSimulasi | null => {
-  const nilai = nilaiItp(set, ujian, null);
+export const hasilDari = (
+  set: SetItp | SetToeic,
+  ujian: Ujian,
+): HasilSimulasi | null => {
+  const tes = "structure" in set ? "itp" : "toeic";
+  const nilai =
+    "structure" in set
+      ? nilaiItp(set, ujian, null)
+      : nilaiToeic(set, ujian, null);
   if (!nilai) return null;
-  const urutan = bagianUjian(ujian.mode);
+  const urutan = bagianUjian(ujian.mode, tes);
   const { mulai } = ujian.bagian[urutan[0]]!;
   return {
     id: `${ujian.set}:${ujian.mode}:${mulai}`,
-    tes: "itp",
+    tes,
     set: ujian.set,
     mode: ujian.mode,
     mulai,
@@ -55,12 +68,16 @@ export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
       x.id !== h.id &&
       x.set === h.set &&
       lebihDulu(x, h) < 0 &&
-      bagianUjian(x.mode).some((b) => bagianUjian(h.mode).includes(b)),
+      bagianUjian(x.mode, h.tes).some((b) =>
+        bagianUjian(h.mode, h.tes).includes(b),
+      ),
   );
 
 /** Perkiraan skor total sebuah ujian penuh. */
 export const skorPenuh = (h: HasilSimulasi): Rentang =>
-  skorTotalItp({ listening: 0, structure: 0, reading: 0, ...h.benar });
+  h.tes === "toeic"
+    ? skorTotalToeic({ listening: 0, reading: 0, ...h.benar })
+    : skorTotalItp({ listening: 0, structure: 0, reading: 0, ...h.benar });
 
 export interface TujuanAktif {
   label: string;
@@ -72,8 +89,9 @@ export interface TujuanAktif {
  * dari daftar. */
 export const tujuanAktif = (
   t: TujuanTersimpan | undefined,
+  daftar: TujuanSimulasi[] = TUJUAN_ITP,
 ): TujuanAktif | null => {
-  const x = TUJUAN_ITP.find((y) => y.id === t?.id);
+  const x = daftar.find((y) => y.id === t?.id);
   if (!x) return null;
   return { label: x.label, target: x.target === "isi" ? t!.isi : x.target };
 };

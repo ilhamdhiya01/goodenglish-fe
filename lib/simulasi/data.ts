@@ -5,7 +5,7 @@ import type { Jawaban, Mode } from "@/lib/simulasi/ujian";
 // cara menggabungkannya dari dua perangkat. Dimuat di semua halaman lewat
 // sinkron progres, jadi jangan mengimpor tabel skor atau soal di sini.
 
-export type Tes = "itp";
+export type Tes = "itp" | "toeic";
 
 export interface HasilSimulasi {
   /** Dari set, mode, dan waktu mulainya: ujian yang sama selalu ber-id sama. */
@@ -23,7 +23,7 @@ export interface HasilSimulasi {
 }
 
 export interface TujuanTersimpan {
-  /** Id di TUJUAN_ITP. */
+  /** Id di daftar tujuan tesnya (simulasi-tujuan.constant.ts). */
   id: string;
   /** Hanya untuk tujuan "isi sendiri"; angka lainnya dibaca dari daftarnya. */
   isi: number | null;

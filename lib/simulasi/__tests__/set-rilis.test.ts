@@ -2,9 +2,11 @@ import { existsSync, readdirSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { type IsiSet, SET_ITP } from "../daftar-set";
+import { type IsiSet, SET_ITP, SET_TOEIC } from "../daftar-set";
 import { buatJadwal, periksaAudioItp } from "../jadwal-itp";
+import { buatJadwalToeic, periksaAudioToeic } from "../jadwal-toeic";
 import { periksaSetItp, soalKembarItp } from "../periksa-itp";
+import { periksaSetToeic, soalKembarToeic } from "../periksa-toeic";
 import { alamatAudio } from "../unduh-audio";
 
 // Set yang tampil di aplikasi (RENCANA.md bagian 6 nomor 1).
@@ -27,7 +29,25 @@ describe.each(SET_ITP.map((s) => [s.id, s] as const))("%s", (id, s) => {
   });
 });
 
+describe.each(SET_TOEIC.map((s) => [s.id, s] as const))("%s", (id, s) => {
+  it("has the shape of the real test, and all its audio and photos", async () => {
+    const { set, lama } = await s.muat();
+    expect(set.id).toBe(id);
+    expect(periksaSetToeic(set)).toEqual([]);
+    expect(periksaAudioToeic(set, lama)).toEqual([]);
+    const audio = buatJadwalToeic(set, lama).langkah.flatMap(
+      (l) => l.audio ?? [],
+    );
+    expect(Object.keys(lama).sort()).toEqual([...audio].sort());
+    expect(readdirSync(`public/simulasi/${id}`).sort()).toEqual(
+      [...audio, ...set.part1.map((q) => q.foto.berkas)].sort(),
+    );
+  });
+});
+
 it("has no question twice across the sets", async () => {
   const semua: IsiSet[] = await Promise.all(SET_ITP.map((s) => s.muat()));
   expect(soalKembarItp(semua.map((x) => x.set))).toEqual([]);
+  const toeic = await Promise.all(SET_TOEIC.map((s) => s.muat()));
+  expect(soalKembarToeic(toeic.map((x) => x.set))).toEqual([]);
 });

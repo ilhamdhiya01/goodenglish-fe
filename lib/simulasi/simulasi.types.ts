@@ -1,6 +1,6 @@
 // Isi satu set simulasi. Setiap set satu file di lib/simulasi/set/, ditulis
-// tangan dan harus lulus periksaSetItp() sebelum rilis. Tes lain ditambahkan
-// saat tahapnya dikerjakan (docs/simulasi-tes/RENCANA.md, bagian 7).
+// tangan dan harus lulus periksaSetItp() sebelum rilis. Bentuk set TOEIC ada di
+// toeic.types.ts.
 
 export type BagianItp = "listening" | "structure" | "reading";
 
@@ -15,9 +15,9 @@ interface Soal {
   bahas: string;
 }
 
-type EmpatPilihan = [string, string, string, string];
+export type EmpatPilihan = [string, string, string, string];
 
-interface Berpilihan extends Soal {
+export interface Berpilihan extends Soal {
   pilihan: EmpatPilihan;
   /** Kenapa tiap pilihan salah, urut A–D; "" untuk kuncinya. Tampil di
    * pembahasan, di bawah pilihan salah yang dipilih pelajar. */

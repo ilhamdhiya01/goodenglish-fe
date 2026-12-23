@@ -1,7 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP. Rencana dan keputusan lengkapnya di
+Yang sudah tampil: TOEFL ITP. TOEIC baru logikanya, belum ada layar dan soal.
+Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
 ## Lingkup
@@ -30,7 +31,10 @@ Yang sudah tampil: TOEFL ITP. Rencana dan keputusan lengkapnya di
   HP berubah.
 - Mesin `components/features/tests/` tidak dipakai di sini.
 
-- Mesin ujian (`ujian.ts`, `jadwal-itp.ts`, `nilai-itp.ts`) hanya fungsi murni;
+- Dipakai semua tes: `ujian.ts`, `jadwal.ts`, `nilai.ts`, `periksa.ts`,
+  `salah.ts`, `data.ts`, dan `hasil.ts`. Yang khusus satu tes berakhiran `-itp`
+  atau `-toeic`.
+- Mesin ujian (`ujian.ts`, `jadwal*.ts`, `nilai*.ts`) hanya fungsi murni;
   waktu sekarang selalu diberikan sebagai argumen (milidetik).
 - Ujian yang berjalan disimpan di perangkat, satu per token, dan tidak
   disinkronkan. Yang disimpan waktu selesainya, bukan sisa detik.
@@ -38,9 +42,32 @@ Yang sudah tampil: TOEFL ITP. Rencana dan keputusan lengkapnya di
   harus lulus `periksaAudioItp` setelah audionya dibuat.
 - Set baru didaftarkan di `SET_ITP` (`daftar-set.ts`); ujian dari set yang tidak
   terdaftar dibuang.
-- `contoh/` hanya untuk tes, bukan soal rilis: dua set kecil berwaktu pendek dan
+- `contoh/` hanya untuk tes, bukan soal rilis. ITP: dua set kecil berwaktu pendek dan
   satu berukuran asli. Audionya sama (`public/simulasi/contoh-itp-2` dan `-3`
   adalah symlink).
+
+### TOEIC
+
+- Bentuk setnya di `toeic.types.ts`, disusun per part (`part1` sampai `part7`)
+  dengan nomor soal 1–200. Tiap set harus lulus `periksaSetToeic` dan
+  `periksaAudioToeic`, dan semua set sekaligus `soalKembarToeic`.
+- Didaftarkan di `SET_TOEIC`. Selama kosong, TOEIC tidak tampil. Tes sebuah
+  ujian diketahui dari id setnya (`tesSet`), tidak disimpan.
+- Teks bacaan dan grafik ditulis sebagai `Blok[]` (judul, paragraf, isian,
+  daftar, tabel, pesan), bukan gambar.
+- Jeda Listening tetap: 5 detik di Part 1–2, 8 di Part 3–4, 12 setelah soal
+  berjenis "Grafik". Lama bagiannya mengikuti audio, jadi `mulaiBagian` butuh
+  jadwalnya. Set rilis harus 43–47 menit; di luar itu jadwalnya tidak dibuat.
+- Jenis soal di hasil: Part 1–5 dari `jenis`, Part 6–7 dari bentuk soalnya
+  (`soal-toeic.ts`).
+- Tabel skor buatan sendiri (`skor-toeic.ts`), sama untuk kedua bagian. Karena
+  itu "Paling cepat naik lewat" memakai salah terbanyak (`saranToeic`), bukan
+  tabel skor seperti di ITP.
+- Tanda "Mark for review" hanya ada selama ujian (`tandai`), tidak ikut
+  disimpan di hasil.
+- Jawaban Part 5 yang salah masuk Buku kesalahanku (`salah-toeic.ts`).
+- Set contoh memakai `waktu`, jadi lama Listening-nya tidak diperiksa. Audionya
+  meminjam milik `contoh-itp` lewat symlink; hanya `foto-1.png` yang baru.
 
 ### Layar ujian
 
@@ -96,4 +123,4 @@ Yang sudah tampil: TOEFL ITP. Rencana dan keputusan lengkapnya di
 
 ## Tes
 
-- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useHasilSimulasiStore.test.ts`

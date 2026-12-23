@@ -36,7 +36,7 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
   const status = k?.status;
   const bagian = k && k.status !== "selesai" ? k.bagian : null;
   const selesaiSebelum = ujian
-    ? bagianUjian(ujian.mode).filter((b) => ujian.bagian[b]?.ditutup)
+    ? bagianUjian(ujian.mode, "itp").filter((b) => ujian.bagian[b]?.ditutup)
     : [];
   const tadi = selesaiSebelum.at(-1);
 
