@@ -1,6 +1,6 @@
 # Simulasi tes: TOEFL ITP, TOEIC, IELTS, TOEFL iBT
 
-Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Rencana masih disusun; Tahap 1a mulai setelah pemilik memintanya.
+Status: riset final 2026-12-23. Belum ada kode. Mock HP dan desktop untuk keempat tes disetujui pemilik 2026-12-23 (bagian 9). Agent dan aturan kerja sudah siap (bagian 7). Tahap 1a mulai setelah pemilik memberi aba-aba, lalu lanjut otomatis sampai Tahap 4b.
 
 ## 1. Ringkasan
 
@@ -224,13 +224,13 @@ Jumlah set: **3 per tes sejak pertama rilis** (keputusan pemilik).
 - Set yang diulang diberi tanda "ulangan", karena skornya bisa naik hanya karena hafal. Ini juga berlaku untuk ujian penuh yang salah satu bagiannya sudah pernah dikerjakan lewat mode Per bagian.
 - Setelah ketiga set selesai, muncul "Mau set baru? Hubungi admin."
 - Set baru tidak bisa dibuat langsung dari panel admin. Soalnya harus ditulis, lulus pemeriksaan bagian 6, dibuatkan audio, lalu dirilis bersama pembaruan aplikasi. Set itu lalu terbuka untuk semua pelajar, bukan hanya yang meminta.
-- "Hubungi admin" di Simulasi berupa tombol WhatsApp (keputusan pemilik). Nomornya belum ada; ditanyakan saat Tahap 1b. Teks "Hubungi admin" di layar lain tetap tulisan.
+- "Hubungi admin" di Simulasi berupa tombol WhatsApp (keputusan pemilik). Selama nomornya belum ada, tombolnya disembunyikan. Teks "Hubungi admin" di layar lain tetap tulisan.
 
 ## 5. Rancangan teknis
 
 - **Soal:** satu file per set di `lib/simulasi/set/`, dimuat saat dibuka. Tidak lewat database, admin, atau pembuatan harian. Kunci jawaban bisa dilihat lewat alat pengembang browser; diterima karena ini latihan.
 - **Audio:** MP3 jadi di `public/simulasi/<set>/`, dibuat di komputer lokal dengan sidecar `tts/`. Produksi tidak terbebani dan ujian tidak gagal karena TTS. Jeda diatur pemutar, bukan di dalam file. Perkiraan 5–9 MB per set, jadi 12 set sekitar 60–110 MB. Diunduh penuh sebelum Listening dimulai.
-  - Batas: kalau total melewati ±100 MB, pindahkan dari repo ke volume VPS. Dengan 3 set per tes, batas ini kemungkinan tercapai di Tahap 4.
+  - Batas: kalau total melewati ±100 MB, catat ukurannya di `STATUS.md` dan jangan menyentuh VPS; pemindahannya diputuskan pemilik. Dengan 3 set per tes, batas ini kemungkinan tercapai di Tahap 4.
 - **Mesin baru di `components/features/simulasi/`.** Mesin `components/features/tests/` tidak dipakai ulang: tidak punya timer, bacaan, maupun lanjut setelah reload, dan mengubahnya berisiko merusak ujian level.
 - **Timer:** menyimpan waktu selesai, bukan sisa detik, jadi tetap benar setelah reload atau layar mati. Layar dijaga menyala dengan Wake Lock bila didukung.
 - **Ujian yang sedang berjalan** disimpan di perangkat saja. Yang disinkronkan hanya hasil. Biaya: tidak bisa pindah perangkat di tengah ujian.
@@ -253,7 +253,68 @@ Batasnya: ini menangkap kunci salah dan soal ambigu, tetapi **tidak menjamin tin
 
 ## 7. Rencana kerja
 
-Berhenti di akhir setiap tahap untuk dicek dan di-commit pemilik. Branch FE dan BE dibuat `--no-track`.
+### Aturan kerja
+
+Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada di `.claude/agents/`.
+
+**Alur soal**
+
+- penulis-soal → script cek struktur → penjawab-buta → editor-soal → audio.
+- Soal yang ditulis ulang wajib melewati semua cek lagi. Setelah 3 putaran
+  masih gagal, buang dan ganti dengan soal baru bertopik lain.
+- Selesaikan Set 1 sampai lulus sebelum menulis Set 2 dan 3.
+
+**Lanjut otomatis**
+
+- Kerjakan Tahap 1a sampai 4b berurutan. Setelah satu tahap selesai dan lulus
+  semua cek, langsung lanjut ke tahap berikutnya tanpa konfirmasi.
+- Tahap dianggap lulus hanya kalau test benar-benar dijalankan dan berhasil.
+  Jangan melonggarkan, melewati, atau menghapus test supaya lulus.
+- Mesin, alur soal, dan agent dari TOEFL ITP dipakai lagi untuk tes
+  berikutnya; tambahkan hanya bagian yang belum ada.
+- Tiap tahap selesai: centang di RENCANA.md dan perbarui STATUS.md, supaya
+  sesi baru bisa melanjutkan dari titik terakhir.
+- Kalau butuh sesuatu dari gw, catat di STATUS.md bagian "Perlu dari pemilik",
+  pakai pilihan aman di bawah, lalu lanjut:
+  - Nomor WhatsApp belum ada: sembunyikan tombolnya.
+  - Angka tujuan gagal dicek ke sumber resmi: ganti "isi sendiri".
+  - Uji di HP asli: catat sebagai belum dilakukan, jangan ditulis lulus.
+  - Foto TOEIC: pakai foto berlisensi bebas dan catat sumber serta
+    lisensinya. Jangan memakai layanan berbayar.
+  - Audio melewati 100 MB: catat ukurannya, jangan menyentuh VPS.
+- Berhenti hanya kalau sebuah masalah menghalangi tahap berikutnya dan tetap
+  gagal setelah 3 cara berbeda. Laporkan penyebab dan yang sudah dicoba.
+
+**Branch**
+
+- Satu branch per repo, namanya feat/simulasi-tes, dipakai sampai keempat tes
+  selesai. Jangan membuat branch baru per tahap atau per tes.
+- Jangan push, membuat PR, merge ke main, atau menyentuh produksi kecuali gw
+  minta. Migrasi hanya dijalankan di database lokal.
+- Setiap satu tes selesai, catat hash commit terakhirnya di STATUS.md sebagai
+  titik siap merge, lalu langsung lanjut. Tes yang belum selesai tidak boleh
+  tampil di aplikasi.
+- Sebelum mulai tes berikutnya, gabungkan main terbaru ke branch ini.
+
+**Commit**
+
+- Commit bertahap: satu commit untuk tiap bagian kecil yang selesai dan lulus
+  cek (typecheck, lint, dan test terkait).
+- Hanya koordinator yang commit, bukan subagent. Masukkan hanya file milik
+  tugas itu. Perubahan FE dan BE di-commit di repo masing-masing.
+- Commit atas nama gw memakai identitas git yang sudah ada; jangan mengubah
+  git config. Jangan menambahkan Co-Authored-By atau menyebut Claude/AI
+  sebagai pembuat di pesan commit maupun PR.
+- Format conventional commit dengan subjek huruf kecil. Jangan melewati hook
+  dengan --no-verify.
+
+**Rincian pelaksanaan**
+
+- Buka sesi dari `goodenglish-fe` dengan `goodenglish-be` sebagai folder tambahan (`--add-dir ../goodenglish-be`), karena agent hanya dibaca dari folder tempat sesi dibuka.
+- Batas tiap agent dijaga `.claude/hooks/jaga.mjs`. Penjaga ini mencegah kekeliruan, bukan pengaman mutlak: koordinator tetap memeriksa `git log` dan `git status` di kedua repo setelah tiap agent. Di awal sesi pertama, coba tiap penjaga sekali.
+- Koordinator menjalankan cek struktur, membuat file tanpa kunci, menyimpan laporan agent, dan membuat audio dengan sidecar `tts/`. File kerjanya di `docs/simulasi-tes/cek/` (tidak masuk Git).
+- penjawab-buta hanya bisa membaca `docs/simulasi-tes/cek/buta/`. Isi folder itu hanya file untuk putaran yang sedang berjalan, dan tiap putaran memakai panggilan agent baru, supaya putaran tanpa bacaan tidak melihat bacaannya.
+- Soal yang benar dijawab tanpa bacaan ditulis ulang hanya kalau alasannya memang bisa ditemukan tanpa bacaan. Tebakan acak saja sudah benar 25%.
 
 ### Tahap 0: UI/UX
 
@@ -266,14 +327,14 @@ Berhenti di akhir setiap tahap untuk dicek dan di-commit pemilik. Branch FE dan 
 - [ ] **1b. Mesin ujian dengan set contoh kecil.** Timer, bagian satu arah, pemutar audio, lanjut setelah reload, hasil. → Unit test timer; e2e: mulai, reload, waktu habis, hasil.
 - [ ] **1c. Data dan akses.** BE: dua enum dan migrasi, termasuk membuka menu untuk token lama dalam migrasi terpisah. FE: key dan menu baru di semua daftar terkait, gabung data dua perangkat. → `pnpm test` di kedua repo; migrasi dicoba di database lokal dengan `prisma migrate deploy`.
 - [ ] **1d. ITP Set 1, 2, 3.** 3 × 140 = 420 soal, pembahasan, audio. Set 1 diselesaikan sampai lulus pemeriksaan dulu, baru Set 2 dan 3 ditulis, supaya kesalahan cara menulis tidak terulang tiga kali. → Semua pemeriksaan bagian 6 lulus di tiap set, dan tidak ada soal yang sama antar set.
-- [ ] **1e. Rilis.** Cek ulang angka tujuan ke sumber resmi, catatan merek, peta `areas/simulasi.md`, STATUS dan CHANGELOG. → Satu set dikerjakan penuh di HP Android dan iPhone asli, 115 menit.
+- [ ] **1e. Siap rilis.** Cek ulang angka tujuan ke sumber resmi, catatan merek, peta `areas/simulasi.md`, STATUS dan CHANGELOG. → Uji satu set penuh (115 menit) di HP Android dan iPhone asli dicatat "belum dilakukan" di `STATUS.md` sampai pemilik mengerjakannya; tidak menahan tahap berikutnya.
 - BE dirilis lebih dulu daripada FE, karena FE baru mengirim key yang harus dikenal BE.
 
 ### Tahap 2: TOEIC L&R
 
 - [ ] **2a.** Foto, grafik (HTML/SVG, bukan gambar), tandai soal, layar tinjau. → Unit test dan e2e.
 - [ ] **2b.** TOEIC Set 1, 2, 3: 3 × 200 = 600 soal, 18 foto, audio dengan jeda 5/8/12 detik. → Pemeriksaan bagian 6; Listening tiap set selesai dalam 43–47 menit.
-- [ ] **2c.** Rilis seperti 1e.
+- [ ] **2c.** Siap rilis seperti 1e.
 
 ### Tahap 3: IELTS
 

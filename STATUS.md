@@ -20,13 +20,21 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
-- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). **Masih tahap menyusun rencana; jangan menulis kode sampai pemilik memintanya.** Percobaan Tahap 1a (bentuk data soal, pemeriksa set, skor ITP) disimpan di `git stash` lokal, belum dipakai. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
+- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Belum ada kode atau soal; Tahap 1a mulai setelah pemilik memberi aba-aba, lalu lanjut otomatis sampai Tahap 4b.** Branch `feat/simulasi-tes` di kedua repo. Buka sesi dari `goodenglish-fe` dengan `--add-dir ../goodenglish-be`, dan coba tiap penjaga agent sekali sebelum mulai. Percobaan Tahap 1a (bentuk data soal, pemeriksa set, skor ITP) ada di `git stash` lokal untuk dipakai saat itu. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
 
 ## Berikutnya
 
 1. Uji pengingat di HP Android dan iPhone asli.
 2. Overhaul Ulang, dimulai dari konteks arti untuk kata tambahan admin dan kata pribadi.
 3. Validasi sampel label CEFR sebelum memindahkan atau menghapus kartu.
+
+## Perlu dari pemilik
+
+Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
+
+- **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
+- **Uji di HP Android dan iPhone asli:** belum dilakukan.
+- **Dokumen resmi angka LPDP dan KAI,** kalau pemilik punya. Angka yang gagal dicek diganti "isi sendiri".
 
 ## Masalah dan hambatan
 
