@@ -1,0 +1,135 @@
+import { useCallback, useEffect, useReducer, useState } from "react";
+
+import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
+import {
+  alamatAudio,
+  kemajuanUnduh,
+  unduhAudio,
+} from "@/lib/simulasi/unduh-audio";
+import { useSimulasiStore } from "@/stores/useSimulasiStore";
+
+/** Waktu sekarang, cukup sering untuk hitungan detik di layar. */
+export const useSekarang = (): number => {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const baca = () => setNow(Date.now());
+    const id = setInterval(baca, 250);
+    document.addEventListener("visibilitychange", baca);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", baca);
+    };
+  }, []);
+  return now;
+};
+
+/** Mencatat bahwa layar ujian masih terbuka. */
+export const useDetak = (aktif: boolean) => {
+  const detak = useSimulasiStore((s) => s.detak);
+  useEffect(() => {
+    if (!aktif) return;
+    const id = setInterval(detak, 1000);
+    return () => clearInterval(id);
+  }, [aktif, detak]);
+};
+
+/** Layar tidak mati sendiri selama ujian, kalau browsernya mendukung. */
+export const useLayarMenyala = (aktif: boolean) => {
+  useEffect(() => {
+    if (!aktif || !("wakeLock" in navigator)) return;
+    let kunci: WakeLockSentinel | null = null;
+    let batal = false;
+    // Browser melepasnya saat tab disembunyikan, jadi diminta lagi saat kembali.
+    const minta = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const baru = await navigator.wakeLock.request("screen");
+        if (batal) void baru.release();
+        else kunci = baru;
+      } catch {
+        // Ditolak, misalnya mode hemat baterai: ujian tetap jalan.
+      }
+    };
+    void minta();
+    document.addEventListener("visibilitychange", minta);
+    return () => {
+      batal = true;
+      document.removeEventListener("visibilitychange", minta);
+      void kunci?.release();
+    };
+  }, [aktif]);
+};
+
+const buatSimpanan = () => {
+  const isi = new Map<string, Blob>();
+  const url = new Map<string, string>();
+  return {
+    isi,
+    alamat: (set: string, berkas: string) => {
+      const blob = isi.get(berkas);
+      if (!blob) return alamatAudio(set, berkas);
+      const ada = url.get(berkas) ?? URL.createObjectURL(blob);
+      url.set(berkas, ada);
+      return ada;
+    },
+    lepas: () => {
+      url.forEach((u) => URL.revokeObjectURL(u));
+      url.clear();
+    },
+  };
+};
+
+export interface Unduhan {
+  status: "unduh" | "gagal" | "siap";
+  masuk: number;
+  total: number | null;
+  pct: number;
+  cobaLagi: () => void;
+  /** Alamat untuk pemutar; dari server selama belum terunduh. */
+  alamat: (berkas: string) => string;
+}
+
+/**
+ * Mengunduh audio sampai lengkap. `lanjutan` = ujiannya sudah berjalan, jadi
+ * salinan di browser dipakai tanpa bertanya ke server supaya cepat.
+ */
+export const useUnduhAudio = (
+  set: string,
+  berkas: string[],
+  lama: LamaAudio,
+  lanjutan: boolean,
+): Unduhan => {
+  const [simpanan] = useState(buatSimpanan);
+  const [coba, setCoba] = useState(0);
+  const [gagal, setGagal] = useState(-1);
+  const [, maju] = useReducer((n: number) => n + 1, 0);
+
+  useEffect(() => {
+    const c = new AbortController();
+    unduhAudio(set, berkas, simpanan.isi, {
+      sinyal: c.signal,
+      cache: lanjutan ? "force-cache" : "default",
+      maju,
+    }).catch(() => {
+      if (!c.signal.aborted) setGagal(coba);
+    });
+    return () => c.abort();
+  }, [set, berkas, simpanan, lanjutan, coba]);
+  useEffect(() => () => simpanan.lepas(), [simpanan]);
+
+  const alamat = useCallback(
+    (b: string) => simpanan.alamat(set, b),
+    [simpanan, set],
+  );
+  const k = kemajuanUnduh(berkas, simpanan.isi, lama);
+  return {
+    ...k,
+    status: berkas.every((b) => simpanan.isi.has(b))
+      ? "siap"
+      : gagal === coba
+        ? "gagal"
+        : "unduh",
+    cobaLagi: () => setCoba((n) => n + 1),
+    alamat,
+  };
+};

@@ -9,6 +9,10 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 - `lib/simulasi/`
 - `stores/useSimulasiStore.ts`: ujian yang sedang berjalan
 - `const/simulasi-tujuan.constant.ts`
+- `components/features/simulasi/`: layar saat ujian, akarnya `UjianItp.tsx`
+- `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: pintu masuk
+  sementara, hanya di development
+- `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
 
@@ -31,6 +35,21 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
   terdaftar dibuang.
 - `contoh/set-contoh.ts` hanya untuk tes, bukan soal rilis.
 
+### Layar ujian
+
+- Audio Listening diunduh penuh sebelum waktu berjalan (`unduh-audio.ts`).
+- Satu elemen audio, dibuka di dalam ketukan, dipakai sampai Listening
+  selesai (`pemutar-listening.ts`). Posisinya selalu mengikuti jadwal, bukan
+  sebaliknya; beda sampai 1 detik dibiarkan. Setelah reload pengguna harus
+  mengetuk sekali lagi (`KembaliAudio`).
+- Audio petunjuk harus membacakan teks yang sama dengan `TEKS_PETUNJUK`
+  (`tampilan-itp.ts`).
+- Baris bacaan paling panjang 60 karakter, termasuk spasi. Mulai 1100 px baris
+  tidak dilipat, jadi yang lebih panjang harus digulir. Di bawah itu teks
+  mengalir tanpa nomor baris dan soal memakai `tanyaHp`.
+- Sudut kecil HP datang dari `:root:has([data-simulasi])` di `globals.css`,
+  supaya layar lain tidak ikut berubah.
+
 ## Tes
 
-- `npx vitest run lib/simulasi stores/__tests__/useSimulasiStore.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts`

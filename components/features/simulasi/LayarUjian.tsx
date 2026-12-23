@@ -1,0 +1,160 @@
+import classNames from "classnames";
+import React, { useEffect, useRef } from "react";
+import { LuTimer, LuX } from "react-icons/lu";
+
+import IconButton from "@/components/ui/icon-button";
+import { jam, kabarSisa } from "@/lib/simulasi/tampilan-itp";
+
+interface LayarUjianProps {
+  /** Kepala layar di HP: dua baris. */
+  judulHp: string;
+  subHp?: string;
+  /** Kepala layar desktop, setelah nama tesnya. */
+  sub: string;
+  /** Desktop, di samping timer: "Question 12 of 50". */
+  posisi?: string;
+  /** Sisa waktu; kosong kalau waktunya tidak berjalan. */
+  sisa?: number;
+  /** Layar soal berbahasa Inggris, selain itu Indonesia. */
+  inggris?: boolean;
+  onKeluar: () => void;
+  children: React.ReactNode;
+}
+
+// Kerangka semua layar ujian: kepala dengan timer dan ✕, lalu isinya. Menutupi
+// seluruh layar. data-simulasi memperkecil sudut kotak di HP (globals.css).
+const LayarUjian = ({
+  judulHp,
+  subHp,
+  sub,
+  posisi,
+  sisa,
+  inggris,
+  onKeluar,
+  children,
+}: LayarUjianProps) => {
+  const main = useRef<HTMLElement>(null);
+  // Layar berganti sendiri, jadi tombol yang tadi dipilih bisa sudah hilang.
+  useEffect(() => {
+    if (document.activeElement === document.body)
+      main.current?.focus({ preventScroll: true });
+  }, []);
+
+  return (
+    <div
+      data-simulasi
+      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-paper text-[15px] leading-[22px] text-ink"
+    >
+      <header className="flex shrink-0 items-center border-b border-line bg-surface pt-[env(safe-area-inset-top)] pr-1 pl-4 max-md:min-h-[59px] md:h-[61px] md:gap-2 md:bg-chrome md:pr-3 md:pl-6">
+        <div className="flex min-w-0 flex-1 flex-col md:hidden">
+          <span className="-my-1 truncate py-1 leading-[19px] font-extrabold">
+            {judulHp}
+          </span>
+          {subHp && (
+            <span className="-my-1 truncate py-1 text-xs leading-4 font-semibold text-ink-2">
+              {subHp}
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-1 items-baseline gap-3 max-md:hidden">
+          <span className="shrink-0 font-bold">TOEFL ITP</span>
+          <span className="truncate text-sm font-semibold text-ink-2">
+            {sub}
+          </span>
+        </div>
+        {posisi && (
+          <span className="shrink-0 pr-3.5 text-sm leading-5 font-semibold text-ink-2 max-md:hidden">
+            {posisi}
+          </span>
+        )}
+        {sisa !== undefined && (
+          <>
+            <span
+              role="timer"
+              aria-label="Time left"
+              lang="en"
+              className="inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums"
+            >
+              <LuTimer aria-hidden size={16} />
+              {jam(sisa)}
+            </span>
+            <span role="status" lang="en" className="sr-only">
+              {kabarSisa(sisa)}
+            </span>
+          </>
+        )}
+        <IconButton
+          aria-label="Keluar dari simulasi"
+          onClick={onKeluar}
+          className="text-ink! md:size-11"
+        >
+          <LuX aria-hidden size={20} />
+        </IconButton>
+      </header>
+      <main
+        ref={main}
+        tabIndex={-1}
+        lang={inggris ? "en" : undefined}
+        className="flex min-h-0 flex-1 flex-col outline-none"
+      >
+        {children}
+      </main>
+    </div>
+  );
+};
+
+/** Isi pendek dengan tombol: di HP tombolnya menempel di bawah layar, di
+ * desktop semuanya di tengah. */
+export const IsiTengah = ({
+  className,
+  lebar = "md:w-[480px]",
+  aksi,
+  children,
+}: {
+  /** Jarak atas isi di HP dan jarak ke tombol di desktop. */
+  className: string;
+  lebar?: string;
+  aksi: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <div className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
+    <div
+      className={classNames(
+        "max-md:contents md:m-auto md:flex md:flex-col md:py-6",
+        lebar,
+      )}
+    >
+      <div
+        className={classNames(
+          "max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:px-5 max-md:pb-5",
+          className,
+        )}
+      >
+        {children}
+      </div>
+      <div className="flex shrink-0 gap-2.5 max-md:border-t max-md:border-line max-md:bg-surface max-md:px-4 max-md:pt-3 max-md:pb-[max(20px,env(safe-area-inset-bottom))]">
+        {aksi}
+      </div>
+    </div>
+  </div>
+);
+
+/** Ukuran tombol di layar ujian: 52px di HP, 44px di desktop. */
+export const TOMBOL =
+  "whitespace-nowrap px-5! max-md:min-h-[52px] max-md:text-base max-md:font-extrabold";
+
+/** Baris "Lanjut dari … Soal 19". */
+export const BarisRincian = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <div className="flex justify-between gap-3.5 border-t border-line py-[13px] leading-[21px]">
+    <dt className="text-ink-2">{label}</dt>
+    <dd className="m-0 text-right font-bold">{children}</dd>
+  </div>
+);
+
+export default LayarUjian;
