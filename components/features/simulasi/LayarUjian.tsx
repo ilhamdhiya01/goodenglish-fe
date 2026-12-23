@@ -35,8 +35,9 @@ const LayarUjian = ({
 }: LayarUjianProps) => {
   const main = useRef<HTMLElement>(null);
   // Layar berganti sendiri, jadi tombol yang tadi dipilih bisa sudah hilang.
+  // Saat ujian baru dibuka, fokusnya masih di halaman Simulasi di belakang.
   useEffect(() => {
-    if (document.activeElement === document.body)
+    if (document.activeElement?.matches("body, [data-simulasi]"))
       main.current?.focus({ preventScroll: true });
   }, []);
 

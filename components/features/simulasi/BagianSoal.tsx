@@ -104,7 +104,7 @@ const BagianSoal = ({
       </span>
       <footer className="flex shrink-0 items-center gap-2.5 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:h-[72px] md:gap-3 md:px-6 md:py-0">
         <Button
-          aria-label={`Question list, ${no} of ${nomor.length}`}
+          aria-label={`Question list, ${no} / ${nomor.length}`}
           onClick={() => setLembar(true)}
           className={classNames(TOMBOL, "tabular-nums md:hidden")}
         >

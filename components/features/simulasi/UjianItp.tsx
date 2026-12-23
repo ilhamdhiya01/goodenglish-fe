@@ -3,7 +3,6 @@
 import React, { useEffect } from "react";
 
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
-import { lamaTepat, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
@@ -12,7 +11,7 @@ import AntarBagian from "./AntarBagian";
 import BagianListening from "./BagianListening";
 import BagianSoal from "./BagianSoal";
 import { useLayarMenyala, useSekarang } from "./hooks";
-import { tanya } from "./tanya";
+import { tanyaKeluar } from "./tanya";
 
 interface UjianItpProps {
   set: SetItp;
@@ -71,15 +70,7 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
   if (!ujian || !k || k.status === "selesai" || langsung) return null;
 
   const keluar = async () => {
-    if (k.status !== "berjalan") return onKeluar();
-    const ya = await tanya({
-      title: "Keluar dari simulasi?",
-      message: `Waktu tetap berjalan seperti di tes asli. Jawabanmu tersimpan. ${NAMA_BAGIAN[k.bagian].pendek} masih bisa dilanjutkan dalam ${lamaTepat(k.sisa)}.`,
-      confirmLabel: "Keluar",
-      cancelLabel: "Lanjut mengerjakan",
-      tone: "danger",
-    });
-    if (ya) onKeluar();
+    if (k.status !== "berjalan" || (await tanyaKeluar(k))) onKeluar();
   };
 
   if (k.bagian === "listening")

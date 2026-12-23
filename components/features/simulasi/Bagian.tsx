@@ -75,7 +75,7 @@ export const tepiPilih = (on: boolean) =>
 interface LayarProps {
   /** Kepala layar di HP. */
   judul: string;
-  /** Tempat tujuan tombol kembali di desktop: "Simulasi tes". */
+  /** Tujuan tombol kembali di tablet: "Simulasi tes". */
   ke: string;
   onKembali: () => void;
   className?: string;
@@ -83,7 +83,8 @@ interface LayarProps {
 }
 
 /** Layar di bawah halaman depan: di HP kepala dengan panah kembali (menu
- * bawah hilang), di desktop satu baris tautan. */
+ * bawah hilang), di tablet satu baris tautan. Mulai 1100px kembalinya lewat
+ * jejak halaman di bar atas. */
 export const Layar = ({
   judul,
   ke,
@@ -96,7 +97,7 @@ export const Layar = ({
     <button
       type="button"
       onClick={onKembali}
-      className="-mt-2 mb-1 inline-flex min-h-11 cursor-pointer items-center gap-1 self-start rounded-md text-sm font-semibold text-ink-2 focus-ring hover:text-ink max-md:hidden"
+      className="-mt-2 mb-1 inline-flex min-h-11 cursor-pointer items-center gap-1 self-start rounded-md text-sm font-semibold text-ink-2 focus-ring hover:text-ink max-md:hidden lg:hidden"
     >
       <LuChevronLeft aria-hidden size={16} />
       {ke}

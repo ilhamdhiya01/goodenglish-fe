@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
+import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { soalBahas } from "@/lib/simulasi/bahas-itp";
 import type { SetTerdaftar } from "@/lib/simulasi/daftar-set";
 import {
@@ -20,26 +21,19 @@ import {
   type Ujian,
 } from "@/lib/simulasi/ujian";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
+import { type Jejak, useJejakStore } from "@/stores/useJejakStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { Layar, MuatSoal } from "./Bagian";
 import Beranda from "./Beranda";
 import Hasil from "./Hasil";
-import { useIsiSet } from "./hooks";
+import { useIsiSet, useLatarMati } from "./hooks";
 import Pembahasan from "./Pembahasan";
 import PilihSet from "./PilihSet";
 import { tanya } from "./tanya";
 import Tujuan from "./Tujuan";
 import UjianItp from "./UjianItp";
-
-type LayarBuka =
-  | { nama: "beranda" }
-  | { nama: "tujuan"; dari: "beranda" | "set" }
-  | { nama: "set"; awal?: { set: string; mode: Mode } }
-  | { nama: "ujian" }
-  | { nama: "hasil" | "bahas"; id: string; dari: "beranda" | "set" };
-
-const BERANDA: LayarBuka = { nama: "beranda" };
+import { BERANDA, useLayar } from "./useLayar";
 
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
 const bolehGanti = (lama: Ujian, no: number): Promise<boolean> => {
@@ -60,15 +54,21 @@ const bolehGanti = (lama: Ujian, no: number): Promise<boolean> => {
 interface SimulasiProps {
   /** Set yang bisa dikerjakan, urut Set 1, 2, 3. */
   daftar: SetTerdaftar[];
-  /** Pemilik datanya di perangkat ini. */
+  /** Pemilik ujian yang berjalan di perangkat ini. */
   owner: string;
+  /** Tempat simpan hasil dan tujuan. */
+  simpan?: string;
 }
 
 // Menu Simulasi: halaman depan, tujuan, set, ujian, hasil, dan pembahasan.
-const Simulasi = ({ daftar, owner }: SimulasiProps) => {
+const Simulasi = ({
+  daftar,
+  owner,
+  simpan = STORAGE_KEYS.simulasi,
+}: SimulasiProps) => {
   const ujian = useSimulasiStore((s) => s.ujian);
-  const { hasil, tujuan, owner: siap } = useHasilSimulasiStore();
-  const [layar, setLayar] = useState<LayarBuka>(BERANDA);
+  const { hasil, tujuan, kunci } = useHasilSimulasiStore();
+  const { layar, buka, kembali, keluar, pulihkan } = useLayar();
 
   /** Mencatat ujian yang sudah selesai. Aman dipanggil berkali-kali. */
   const simpanSelesai = useCallback(async (): Promise<string | null> => {
@@ -88,13 +88,13 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
   const onSelesai = useCallback(() => {
     simpanSelesai().then(
       (id) => {
-        if (id) setLayar({ nama: "hasil", id, dari: "beranda" });
+        if (id) buka({ nama: "hasil", id, dari: "beranda" });
       },
       // Soalnya gagal dimuat: ujiannya tetap tersimpan dan dicatat saat menu
       // ini dibuka lagi.
-      () => setLayar(BERANDA),
+      () => kembali(BERANDA),
     );
-  }, [simpanSelesai]);
+  }, [simpanSelesai, buka, kembali]);
 
   /** Waktunya habis selama halaman depan terbuka: penutupannya disimpan. */
   const onHabis = useCallback(() => {
@@ -104,10 +104,11 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
 
   useEffect(() => {
     useSimulasiStore.getState().hydrate(owner);
-    useHasilSimulasiStore.getState().hydrate(owner);
+    useHasilSimulasiStore.getState().hydrate(simpan);
+    pulihkan();
     // Waktunya habis selama aplikasi ditutup.
     onSelesai();
-  }, [owner, onSelesai]);
+  }, [owner, simpan, pulihkan, onSelesai]);
 
   const kotak = useRef<HTMLDivElement>(null);
   const pertama = useRef(true);
@@ -117,20 +118,48 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
       return;
     }
     window.scrollTo(0, 0);
-    kotak.current?.focus({ preventScroll: true });
+    // Layar ujian mengurus fokusnya sendiri.
+    if (layar.nama !== "ujian") kotak.current?.focus({ preventScroll: true });
   }, [layar]);
 
-  const h =
-    layar.nama === "hasil" || layar.nama === "bahas"
-      ? hasil.find((x) => x.id === layar.id)
-      : undefined;
+  const idHasil =
+    layar.nama === "hasil" || layar.nama === "bahas" ? layar.id : null;
+  const h = hasil.find((x) => x.id === idHasil);
   const idSet = layar.nama === "ujian" ? ujian?.set : h?.set;
   const isi = useIsiSet(daftar.find((s) => s.id === idSet));
 
-  if (siap !== owner) return null;
+  useLatarMati(kotak, layar.nama === "ujian" && !!isi.isi);
+
+  const aktif = tujuanAktif(tujuan.itp);
+  const adaTujuan = !!aktif;
+  // Hasil atau tujuan yang dibuka bisa tidak ada lagi.
+  const nama =
+    (idHasil && !h) || (layar.nama === "set" && !aktif)
+      ? "beranda"
+      : layar.nama;
+  useEffect(() => {
+    const jejak: Jejak[] = [];
+    if (nama !== "beranda")
+      jejak.push({ label: "Simulasi tes", onClick: keluar });
+    if (nama === "hasil" || nama === "bahas")
+      jejak.push(
+        {
+          label: "TOEFL ITP",
+          onClick: () =>
+            kembali(
+              adaTujuan ? { nama: "set" } : { nama: "tujuan", dari: "beranda" },
+            ),
+        },
+        { label: nama === "hasil" ? "Hasil" : "Pembahasan" },
+      );
+    else if (nama !== "beranda") jejak.push({ label: "TOEFL ITP" });
+    useJejakStore.getState().setJejak(jejak);
+    return () => useJejakStore.getState().setJejak([]);
+  }, [nama, adaTujuan, keluar, kembali]);
+
+  if (kunci !== simpan) return null;
 
   const set = daftar.map((s) => s.id);
-  const aktif = tujuanAktif(tujuan.itp);
 
   const mulai = async (id: string, mode: Mode) => {
     // Ujian lama bisa sudah habis waktunya: hasilnya dicatat dulu.
@@ -144,18 +173,10 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
     )
       return;
     useSimulasiStore.getState().buat(id, mode);
-    setLayar({ nama: "ujian" });
+    buka({ nama: "ujian" });
   };
 
-  const keluar = () => {
-    const u = useSimulasiStore.getState().ujian;
-    // Belum ada bagian yang dimulai, jadi tidak ada yang perlu dilanjutkan.
-    if (u && !sudahDimulai(u)) useSimulasiStore.getState().hapus();
-    setLayar(BERANDA);
-  };
-
-  const kembali = (dari: "beranda" | "set") =>
-    setLayar(dari === "beranda" ? BERANDA : { nama: "set" });
+  const naik = (dari: "beranda" | "set") => kembali({ nama: dari });
 
   const isiLayar = () => {
     if (layar.nama === "tujuan")
@@ -163,10 +184,10 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
         <Tujuan
           awal={tujuan.itp}
           ke={layar.dari === "set" ? "Pilih set" : "Simulasi tes"}
-          onKembali={() => kembali(layar.dari)}
+          onKembali={() => naik(layar.dari)}
           onPakai={(id, angka) => {
             useHasilSimulasiStore.getState().pilihTujuan("itp", id, angka);
-            setLayar({ nama: "set" });
+            kembali({ nama: "set" });
           }}
         />
       );
@@ -177,10 +198,10 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
           hasil={hasil}
           tujuan={aktif}
           awal={layar.awal}
-          onKembali={() => setLayar(BERANDA)}
-          onGanti={() => setLayar({ nama: "tujuan", dari: "set" })}
+          onKembali={() => kembali(BERANDA)}
+          onGanti={() => buka({ nama: "tujuan", dari: "set" })}
           onMulai={(id, mode) => void mulai(id, mode)}
-          onHasil={(id) => setLayar({ nama: "hasil", id, dari: "set" })}
+          onHasil={(id) => buka({ nama: "hasil", id, dari: "set" })}
         />
       );
     if (layar.nama === "ujian")
@@ -206,7 +227,7 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
           <Layar
             judul="Hasil TOEFL ITP"
             ke="Simulasi tes"
-            onKembali={() => kembali(layar.dari)}
+            onKembali={() => naik(layar.dari)}
           >
             <MuatSoal gagal={isi.gagal} onCoba={isi.cobaLagi} />
           </Layar>
@@ -217,7 +238,7 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
             set={h.set}
             no={no}
             soal={soalBahas(isi.isi.set, h)}
-            onKembali={() => setLayar({ ...layar, nama: "hasil" })}
+            onKembali={() => kembali({ ...layar, nama: "hasil" })}
           />
         );
       const berikut = set.findIndex((id) => !hasilTerakhir(hasil, id, "penuh"));
@@ -234,24 +255,24 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
               ? {
                   label: "Bagian lain",
                   onClick: () =>
-                    setLayar({
+                    buka({
                       nama: "set",
                       awal: { set: h.set, mode: h.mode },
                     }),
                 }
               : berikut < 0
-                ? { label: "Pilih set", onClick: () => kembali("set") }
+                ? { label: "Pilih set", onClick: () => naik("set") }
                 : {
                     label: `Kerjakan Set ${berikut + 1}`,
                     onClick: () =>
-                      setLayar({
+                      buka({
                         nama: "set",
                         awal: { set: set[berikut], mode: "penuh" },
                       }),
                   }
           }
-          onBahas={() => setLayar({ ...layar, nama: "bahas" })}
-          onKembali={() => kembali(layar.dari)}
+          onBahas={() => buka({ ...layar, nama: "bahas" })}
+          onKembali={() => naik(layar.dari)}
         />
       );
     }
@@ -261,11 +282,9 @@ const Simulasi = ({ daftar, owner }: SimulasiProps) => {
         hasil={hasil}
         ujian={ujian}
         onBuka={() =>
-          setLayar(
-            aktif ? { nama: "set" } : { nama: "tujuan", dari: "beranda" },
-          )
+          buka(aktif ? { nama: "set" } : { nama: "tujuan", dari: "beranda" })
         }
-        onLanjut={() => setLayar({ nama: "ujian" })}
+        onLanjut={() => buka({ nama: "ujian" })}
         onHabis={onHabis}
       />
     );

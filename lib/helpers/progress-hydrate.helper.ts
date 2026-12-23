@@ -18,6 +18,7 @@ import type {
 import { useActivityStore } from "@/stores/useActivityStore";
 import { useAskPracticeStore } from "@/stores/useAskPracticeStore";
 import { useExamStore } from "@/stores/useExamStore";
+import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useListeningStore } from "@/stores/useListeningStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
@@ -51,6 +52,7 @@ const HYDRATE: Record<ProgressKey, (() => void) | null> = {
   exam: () => useExamStore.getState().hydrate(),
   activity: () => useActivityStore.getState().hydrate(),
   guide: null,
+  simulasi: () => useHasilSimulasiStore.getState().hydrate(),
 };
 
 configureProgressSync({
@@ -87,6 +89,7 @@ export const applyProgress = (map: ProgressMap) => {
   useListeningStore.getState().hydrate();
   useReadingStore.getState().hydrate();
   useExamStore.getState().hydrate();
+  useHasilSimulasiStore.getState().hydrate();
   // Last: its first fill reads the other docs.
   useActivityStore.getState().hydrate();
   return true;

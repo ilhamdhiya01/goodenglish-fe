@@ -13,6 +13,7 @@ import { SET_CONTOH_ITP } from "@/lib/simulasi/daftar-set";
 import type { HasilSimulasi } from "@/lib/simulasi/hasil";
 import type { Mode } from "@/lib/simulasi/ujian";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
+import { useJejakStore } from "@/stores/useJejakStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import Simulasi from "../Simulasi";
@@ -34,7 +35,11 @@ const klik = async (nama: string | RegExp) => {
 const buka = async () => {
   render(
     <>
-      <Simulasi daftar={SET_CONTOH_ITP} owner="ani" />
+      <Simulasi
+        daftar={SET_CONTOH_ITP}
+        owner="ani"
+        simpan={STORAGE_KEYS.simulasiContoh}
+      />
       <ConfirmDialog />
     </>,
   );
@@ -42,6 +47,8 @@ const buka = async () => {
 };
 const reload = async () => {
   cleanup();
+  // Reload sungguhan mengganti performance.timeOrigin.
+  window.history.replaceState(null, "");
   await buka();
 };
 const lama = (
@@ -60,7 +67,7 @@ const lama = (
 });
 const simpan = (...h: HasilSimulasi[]) =>
   localStorage.setItem(
-    STORAGE_KEYS.simulasiHasil("ani"),
+    STORAGE_KEYS.simulasiContoh,
     JSON.stringify({
       hasil: h,
       tujuan: { itp: { id: "s2-dalam-negeri", isi: null, diubah: 1 } },
@@ -79,6 +86,7 @@ beforeEach(async () => {
   vi.useFakeTimers();
   vi.setSystemTime(T);
   localStorage.clear();
+  window.history.replaceState(null, "");
   window.scrollTo = () => {};
   Element.prototype.scrollIntoView = () => {};
   kontak.WA_ADMIN = "";
@@ -148,9 +156,8 @@ describe("one exam", () => {
     await buka();
     await mulaiStructure();
     const berjalan = localStorage.getItem(STORAGE_KEYS.simulasiUjian("ani"))!;
-    cleanup();
     vi.setSystemTime(T + 500_000);
-    await buka();
+    await reload();
     expect(hasil()).toHaveLength(1);
     expect(screen.getByText(/Perkiraan skor Structure/)).toBeTruthy();
     // Aplikasi mati di antara mencatat dan menghapus ujiannya.
@@ -227,9 +234,8 @@ describe("sets", () => {
     ).toBeGreaterThan(0);
     expect(tombol("Ulangi Set 1")).toBeTruthy();
     expect(screen.queryByRole("link")).toBeNull();
-    cleanup();
     kontak.WA_ADMIN = "620000";
-    await buka();
+    await reload();
     await klik("Pilih set");
     expect(
       screen
@@ -237,4 +243,80 @@ describe("sets", () => {
         .getAttribute("href"),
     ).toContain("https://wa.me/620000?");
   });
+});
+
+describe("browser back", () => {
+  const mundur = async () => {
+    window.history.back();
+    await maju(0.1);
+  };
+  const jejak = () => useJejakStore.getState().jejak.map((j) => j.label);
+
+  it("walks through the screens, with the trail for the top bar", async () => {
+    simpan(lama("contoh-itp"));
+    await buka();
+    expect(jejak()).toEqual([]);
+    await klik("Pilih set");
+    expect(jejak()).toEqual(["Simulasi tes", "TOEFL ITP"]);
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    expect(jejak()).toEqual(["Simulasi tes", "TOEFL ITP", "Hasil"]);
+    await klik("Lihat pembahasan");
+    expect(jejak()).toEqual(["Simulasi tes", "TOEFL ITP", "Pembahasan"]);
+    await mundur();
+    expect(tombol("Lihat pembahasan")).toBeTruthy();
+    await mundur();
+    expect(screen.getByText("Pilih set")).toBeTruthy();
+    await mundur();
+    expect(screen.getByText("Skor 490–500")).toBeTruthy();
+    expect(jejak()).toEqual([]);
+    cleanup();
+  });
+
+  it("goes back from the trail, and reopens the screen after another menu", async () => {
+    simpan(lama("contoh-itp"));
+    await buka();
+    await klik("Pilih set");
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    cleanup();
+    expect(jejak()).toEqual([]);
+    await buka();
+    expect(tombol("Lihat pembahasan")).toBeTruthy();
+    await reload();
+    expect(screen.queryByText("Lihat pembahasan")).toBeNull();
+    await klik("Pilih set");
+    act(() => useJejakStore.getState().jejak[0].onClick!());
+    expect(screen.getByText("Skor 490–500")).toBeTruthy();
+  });
+
+  it("asks first during an exam and keeps the answers", async () => {
+    simpan();
+    await buka();
+    await mulaiStructure();
+    await klik(/rings/);
+    await mundur();
+    expect(screen.getByText("Keluar dari simulasi?")).toBeTruthy();
+    await klik("Lanjut mengerjakan");
+    expect(screen.getByRole("timer")).toBeTruthy();
+    await mundur();
+    await klik("Keluar");
+    expect(screen.getByText("Structure masih berjalan")).toBeTruthy();
+    expect(ujian()!.bagian.structure!.jawaban).toEqual({ 1: 0 });
+  });
+});
+
+it("makes the page behind an exam inert, but not the dialogs", async () => {
+  simpan();
+  await buka();
+  await mulaiStructure();
+  const mati = () => document.querySelectorAll("[inert]");
+  expect(mati()).toHaveLength(1);
+  expect(mati()[0].contains(screen.getByRole("timer"))).toBe(false);
+  expect(document.activeElement?.tagName).toBe("MAIN");
+  await klik("Keluar dari simulasi");
+  expect(mati()[0].contains(screen.getByRole("alertdialog"))).toBe(false);
+  await klik("Keluar");
+  expect(mati()).toHaveLength(0);
+  expect(document.activeElement?.hasAttribute("data-simulasi")).toBe(true);
 });

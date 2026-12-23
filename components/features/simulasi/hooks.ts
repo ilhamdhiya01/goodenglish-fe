@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useReducer, useState } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useReducer,
+  useState,
+} from "react";
 
 import type { IsiSet, SetTerdaftar } from "@/lib/simulasi/daftar-set";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
@@ -159,4 +165,19 @@ export const useIsiSet = (s: SetTerdaftar | undefined) => {
       setCoba((n) => n + 1);
     },
   };
+};
+
+/** Halaman di belakang layar ujian tidak bisa dicapai dengan Tab atau pembaca
+ * layar. Dialog, lembar, dan toast ada di luar halaman, jadi tetap bisa. */
+export const useLatarMati = (
+  halaman: RefObject<HTMLElement | null>,
+  aktif: boolean,
+) => {
+  useEffect(() => {
+    let el: HTMLElement | null = aktif ? halaman.current : null;
+    while (el?.parentElement && el.parentElement !== document.body)
+      el = el.parentElement;
+    el?.setAttribute("inert", "");
+    return () => el?.removeAttribute("inert");
+  }, [halaman, aktif]);
 };

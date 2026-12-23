@@ -15,6 +15,7 @@ export const ROUTES = {
   ADMIN_LISTENING: "/admin/listening",
   READING: "/reading",
   PROGRESS: "/progress",
+  SIMULASI: "/simulasi",
   ADMIN_LEARNERS: "/admin/learners",
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",

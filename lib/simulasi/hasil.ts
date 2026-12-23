@@ -1,84 +1,20 @@
 import { TUJUAN_ITP } from "@/const/simulasi-tujuan.constant";
+import type { HasilSimulasi, TujuanTersimpan } from "@/lib/simulasi/data";
 import { nilaiItp } from "@/lib/simulasi/nilai-itp";
-import type { BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { SetItp } from "@/lib/simulasi/simulasi.types";
 import { type Rentang, skorTotalItp } from "@/lib/simulasi/skor-itp";
 import {
   bagianUjian,
-  type Jawaban,
   jawabanUjian,
   type Mode,
   type Ujian,
 } from "@/lib/simulasi/ujian";
 
-// Hasil dan tujuan simulasi: bentuk yang disimpan, dan yang dihitung darinya.
-// Dirancang untuk digabung dari dua perangkat: hasil digabung menurut id
-// (isinya tidak pernah berubah), tujuan diambil yang `diubah`-nya terbaru.
-// Karena itu "ulangan" tidak disimpan, tetapi dihitung dari semua hasil.
+// Yang dihitung dari hasil dan tujuan simulasi. Bentuk yang disimpan dan
+// penggabungannya ada di data.ts. "Ulangan" tidak disimpan, tetapi dihitung
+// dari semua hasil, supaya tetap benar setelah digabung.
 
-export type Tes = "itp";
-
-export interface HasilSimulasi {
-  /** Dari set, mode, dan waktu mulainya: ujian yang sama selalu ber-id sama. */
-  id: string;
-  tes: Tes;
-  set: string;
-  mode: Mode;
-  /** Kapan bagian pertama dimulai dan bagian terakhir ditutup (milidetik). */
-  mulai: number;
-  selesai: number;
-  /** Per bagian yang dikerjakan, untuk membuka pembahasannya lagi. */
-  jawaban: Partial<Record<BagianItp, Jawaban>>;
-  /** Jumlah benar, supaya skornya bisa tampil tanpa memuat soalnya. */
-  benar: Partial<Record<BagianItp, number>>;
-}
-
-export interface TujuanTersimpan {
-  /** Id di TUJUAN_ITP. */
-  id: string;
-  /** Hanya untuk tujuan "isi sendiri"; angka lainnya dibaca dari daftarnya. */
-  isi: number | null;
-  diubah: number;
-}
-
-export interface DataSimulasi {
-  hasil: HasilSimulasi[];
-  tujuan: Partial<Record<Tes, TujuanTersimpan>>;
-}
-
-const objek = (x: unknown): x is Record<string, unknown> =>
-  !!x && typeof x === "object" && !Array.isArray(x);
-const angka = (x: unknown): x is number =>
-  typeof x === "number" && Number.isFinite(x);
-
-const hasilUtuh = (x: unknown): x is HasilSimulasi =>
-  objek(x) &&
-  [x.id, x.tes, x.set, x.mode].every((s) => typeof s === "string") &&
-  angka(x.mulai) &&
-  angka(x.selesai) &&
-  objek(x.jawaban) &&
-  objek(x.benar);
-
-const tujuanUtuh = (x: unknown): x is TujuanTersimpan =>
-  objek(x) &&
-  typeof x.id === "string" &&
-  (x.isi === null || angka(x.isi)) &&
-  angka(x.diubah);
-
-/**
- * Data dari penyimpanan. Yang rusak dibuang; hasil dari tes atau set yang
- * tidak dikenal versi ini tetap disimpan.
- */
-export const bacaData = (x: unknown): DataSimulasi => {
-  const d = objek(x) ? x : {};
-  return {
-    hasil: Array.isArray(d.hasil) ? d.hasil.filter(hasilUtuh) : [],
-    tujuan: objek(d.tujuan)
-      ? Object.fromEntries(
-          Object.entries(d.tujuan).filter(([, t]) => tujuanUtuh(t)),
-        )
-      : {},
-  };
-};
+export type { HasilSimulasi, TujuanTersimpan };
 
 /** Hasil satu ujian; null kalau belum selesai atau bukan dari set ini. */
 export const hasilDari = (set: SetItp, ujian: Ujian): HasilSimulasi | null => {

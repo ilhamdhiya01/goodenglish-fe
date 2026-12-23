@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { salah, soalBahas } from "../bahas-itp";
 import { SET_CONTOH } from "../contoh/set-contoh";
 import { SET_CONTOH_ITP, SET_ITP } from "../daftar-set";
+import { bacaData } from "../data";
 import {
-  bacaData,
   hasilDari,
   type HasilSimulasi,
   hasilTerakhir,

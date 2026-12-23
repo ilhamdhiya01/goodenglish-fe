@@ -17,7 +17,9 @@ export type MenuId =
   // "Bacaan": graded reading texts (a tab).
   | "reading"
   // "Progres": the learner's progress charts (a tab).
-  | "progress";
+  | "progress"
+  // "Simulasi tes": full practice exams (a tab).
+  | "simulasi";
 
 export type LevelId = "beginner" | "pre" | "inter" | "upper" | "adv";
 

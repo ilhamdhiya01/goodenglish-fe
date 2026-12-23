@@ -18,6 +18,7 @@ export const ALL_MENUS: MenuId[] = [
   "pronunciation",
   "cheatsheet",
   "ai",
+  "simulasi",
 ];
 
 export const fullSession: SessionData = {

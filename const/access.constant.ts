@@ -1,4 +1,5 @@
 import { LEVELS } from "@/const/levels.constant";
+import { SIMULASI_TAMPIL } from "@/lib/simulasi/daftar-set";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 
 // Backend error codes (errors[0].message) → what the learner reads.
@@ -102,7 +103,7 @@ export const AI_MODELS_WARNINGS: Record<string, string> = {
 export const accessErrorText = (code?: string) =>
   (code && ACCESS_ERRORS[code]) || "Terjadi kesalahan. Coba lagi.";
 
-export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
+const SEMUA_MENU: { id: MenuId; label: string }[] = [
   { id: "plan", label: "Rencana" },
   { id: "vocab", label: "Kosakata" },
   { id: "review", label: "Ulang hari ini" },
@@ -116,7 +117,12 @@ export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
   { id: "cheatsheet", label: "Cheat sheet" },
   { id: "ai", label: "Tanya AI" },
   { id: "roleplay", label: "Main peran" },
+  { id: "simulasi", label: "Simulasi tes" },
 ];
+
+export const MENU_OPTIONS = SEMUA_MENU.filter(
+  (m) => m.id !== "simulasi" || SIMULASI_TAMPIL,
+);
 
 // Menus that are not pages: a learner token needs at least one other one.
 export const NON_TAB_MENUS: MenuId[] = ["ai", "roleplay"];

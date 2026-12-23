@@ -1,7 +1,17 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
-import type { HasilSimulasi } from "@/lib/simulasi/hasil";
+import {
+  getProgressSnapshot,
+  setProgressSnapshot,
+} from "@/lib/helpers/storage.helper";
+import type { HasilSimulasi } from "@/lib/simulasi/data";
+
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
+}));
+
+import { queueProgress } from "@/lib/helpers/progress-sync.helper";
 
 import { useHasilSimulasiStore } from "../useHasilSimulasiStore";
 
@@ -16,13 +26,15 @@ const h = (id: string): HasilSimulasi => ({
   jawaban: { structure: { 1: 0 } },
   benar: { structure: 1 },
 });
-const reload = (owner = "ani") => {
-  useHasilSimulasiStore.setState({ owner: "", hasil: [], tujuan: {} });
-  S().hydrate(owner);
+const reload = (kunci?: string) => {
+  useHasilSimulasiStore.setState({ kunci: "", hasil: [], tujuan: {} });
+  S().hydrate(kunci);
 };
 
 beforeEach(() => {
   localStorage.clear();
+  setProgressSnapshot({});
+  vi.mocked(queueProgress).mockClear();
   reload();
 });
 afterEach(() => vi.useRealTimers());
@@ -52,11 +64,37 @@ it("keeps the goal with the time it changed, without touching results", () => {
   expect(S().hasil).toHaveLength(1);
 });
 
-it("is separate per token, on this device only", () => {
+it("goes to the server progress; the sample sets stay on this device", () => {
   S().catat(h("x"));
-  reload("budi");
+  expect(queueProgress).toHaveBeenCalledWith("simulasi", {
+    hasil: [h("x")],
+    tujuan: {},
+  });
+  reload(STORAGE_KEYS.simulasiContoh);
   expect(S().hasil).toEqual([]);
-  expect(localStorage.getItem(STORAGE_KEYS.simulasiHasil("ani"))).toContain(
-    '"x"',
-  );
+  S().catat(h("contoh"));
+  expect(queueProgress).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem(STORAGE_KEYS.simulasiContoh)).toContain("contoh");
+});
+
+it("saves back what a newer version wrote", () => {
+  const baru = { id: "z", tes: "ielts", band: 7 };
+  setProgressSnapshot({
+    simulasi: { v: 2, hasil: [baru], tujuan: { ielts: { target: 7 } } },
+  });
+  reload();
+  expect(S().hasil).toEqual([]);
+  S().catat(h("x"));
+  S().pilihTujuan("itp", "bumn", null);
+  expect(getProgressSnapshot().simulasi).toMatchObject({
+    v: 2,
+    hasil: [baru, h("x")],
+    tujuan: { ielts: { target: 7 }, itp: { id: "bumn" } },
+  });
+});
+
+it("adds an export file without removing anything", () => {
+  S().catat(h("x"));
+  S().gabung({ hasil: [h("x"), h("y")], tujuan: {} });
+  expect(S().hasil.map((r) => r.id)).toEqual(["x", "y"]);
 });

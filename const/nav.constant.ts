@@ -5,6 +5,7 @@ import {
   LuBookOpen,
   LuBookOpenText,
   LuChartLine,
+  LuClipboardCheck,
   LuClipboardList,
   LuFileText,
   LuHeadphones,
@@ -13,6 +14,7 @@ import {
   LuTriangleAlert,
 } from "react-icons/lu";
 
+import { SIMULASI_TAMPIL } from "@/lib/simulasi/daftar-set";
 import type { MenuId } from "@/lib/types/session.types";
 
 export type NavGroup = "harian" | "latihan" | "rujukan" | "laporan";
@@ -37,7 +39,7 @@ export const NAV_GROUP_LABEL: Record<NavGroup, string | null> = {
 // rail, the phone bottom nav and its "Lainnya" sheet. The path equals the
 // MenuId. Latihan follows a Rencana day (Kata → Masuk → Bentuk → Pakai); the
 // phone's bottom nav takes the first BOTTOM_NAV_SLOTS of them.
-export const NAV: NavItem[] = [
+const SEMUA: NavItem[] = [
   {
     id: "plan",
     path: "/plan",
@@ -88,6 +90,13 @@ export const NAV: NavItem[] = [
     group: "latihan",
   },
   {
+    id: "simulasi",
+    path: "/simulasi",
+    label: "Simulasi tes",
+    icon: LuClipboardCheck,
+    group: "latihan",
+  },
+  {
     id: "pronunciation",
     path: "/pronunciation",
     label: "Pelafalan",
@@ -116,6 +125,8 @@ export const NAV: NavItem[] = [
     group: "laporan",
   },
 ];
+
+export const NAV = SEMUA.filter((n) => n.id !== "simulasi" || SIMULASI_TAMPIL);
 
 /** Bottom-nav slots on a phone before the rest goes into "Lainnya". */
 export const BOTTOM_NAV_SLOTS = 4;

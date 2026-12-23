@@ -18,6 +18,9 @@ export interface SetTerdaftar {
  */
 export const SET_ITP: SetTerdaftar[] = [];
 
+/** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
+export const SIMULASI_TAMPIL = SET_ITP.length > 0;
+
 /**
  * Set contoh untuk tes dan app/dev/simulasi, bukan soal rilis. Dua yang pertama
  * kecil dan berwaktu pendek; yang ketiga berukuran asli.

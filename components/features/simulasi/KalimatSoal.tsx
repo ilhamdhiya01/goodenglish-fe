@@ -20,7 +20,7 @@ const Rumpang = ({
 }) => {
   const [awal, akhir] = soal.kalimat.split("___");
   return (
-    <div className="flex w-full flex-col gap-[22px] md:m-auto md:w-[760px] md:gap-[26px] md:py-6">
+    <div className="flex w-full flex-col gap-[22px] md:m-auto md:w-[min(760px,100%-48px)] md:gap-[26px] md:py-6">
       <p className={PERINTAH}>
         Choose the word or phrase that best completes the sentence.
       </p>
@@ -55,7 +55,7 @@ const Salah = ({
   nilai?: Pilihan;
   onJawab: (p: Pilihan) => void;
 }) => (
-  <div className="flex w-full flex-col gap-5 md:m-auto md:w-[800px] md:gap-[26px] md:py-6">
+  <div className="flex w-full flex-col gap-5 md:m-auto md:w-[min(800px,100%-48px)] md:gap-[26px] md:py-6">
     <p className={PERINTAH}>Choose the underlined part that is incorrect.</p>
     <p className="m-0 text-[21px] leading-[1.7] font-semibold md:text-[25px] md:leading-[1.75]">
       {pecahKalimat(soal.kalimat).map(({ teks, pilihan }, i) => {

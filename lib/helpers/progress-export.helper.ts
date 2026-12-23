@@ -2,13 +2,20 @@ import { mergeActivity } from "@/lib/helpers/activity.helper";
 import { allLevelData, migrateProgress } from "@/lib/helpers/derived.helper";
 import { mergeExam, normalizeExam } from "@/lib/helpers/exam.helper";
 import { mergeMistakeData } from "@/lib/helpers/mistakes.helper";
-import { load, save, STORAGE_KEYS, today } from "@/lib/helpers/storage.helper";
+import {
+  getProgressSnapshot,
+  load,
+  save,
+  STORAGE_KEYS,
+  today,
+} from "@/lib/helpers/storage.helper";
 import type { PlanData } from "@/lib/types/plan.types";
 import type { ProgressSnapshot } from "@/lib/types/progress.types";
 import type { CustomWord } from "@/lib/types/vocab.types";
 import { useActivityStore } from "@/stores/useActivityStore";
 import { useAskPracticeStore } from "@/stores/useAskPracticeStore";
 import { useExamStore } from "@/stores/useExamStore";
+import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { mergeListening, useListeningStore } from "@/stores/useListeningStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
@@ -21,15 +28,15 @@ import {
   validRecord,
 } from "@/stores/useRoleplayStore";
 
-// Ekspor/impor progres — format v9, kompatibel dengan file ekspor lama
-// (v1–v8). Kunci yang tidak ada di file lama diberi nilai default kosong.
+// Ekspor/impor progres — format v10, kompatibel dengan file ekspor lama
+// (v1–v9). Kunci yang tidak ada di file lama diberi nilai default kosong.
 
 export const exportProgress = () => {
   try {
     const P = useProgressStore.getState();
     const { level } = useLevelStore.getState();
     const d: ProgressSnapshot = {
-      v: 9,
+      v: 10,
       exportedAt: new Date().toISOString(),
       known: P.known,
       srs: P.srs,
@@ -62,6 +69,7 @@ export const exportProgress = () => {
       reading: (({ results, done, lookups }) => ({ results, done, lookups }))(
         useReadingStore.getState(),
       ),
+      simulasi: getProgressSnapshot().simulasi,
     };
     const blob = new Blob([JSON.stringify(d, null, 1)], {
       type: "application/json",
@@ -201,6 +209,11 @@ export const applyImport = (
     useActivityStore
       .getState()
       .setAll((cur) => mergeActivity(cur, d.activity, today()));
+  }
+
+  // v10: Simulasi tes (file lama: tidak ada, tidak diubah).
+  if (d.simulasi && typeof d.simulasi === "object") {
+    useHasilSimulasiStore.getState().gabung(d.simulasi);
   }
 
   return (

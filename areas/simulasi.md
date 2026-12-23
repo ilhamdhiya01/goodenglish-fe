@@ -8,13 +8,15 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 
 - `lib/simulasi/`
 - `stores/useSimulasiStore.ts`: ujian yang sedang berjalan
-- `stores/useHasilSimulasiStore.ts`: hasil dan tujuan
+- `stores/useHasilSimulasiStore.ts`: hasil dan tujuan (progress key `simulasi`);
+  bentuk dan penggabungannya di `lib/simulasi/data.ts`
 - `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
   tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`
-- `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: pintu masuk
-  sementara, hanya di development
+- `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
+- `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
+  hanya di development; hasilnya hanya di perangkat
 - `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
@@ -71,8 +73,24 @@ Belum tampil di aplikasi. Rencana dan keputusan lengkapnya di
 - Saran "Paling cepat naik" dan "Target … kira-kira sama dengan …" dihitung
   dari tabel skor di `saran-itp.ts`; caranya ditulis di sana.
 - Skor yang tampil harus berlabel "Perkiraan".
-- Hasil dan tujuan sementara disimpan di perangkat per token. Tahap 1c
-  memindahkannya ke progress key `simulasi`.
+- Yang disimpan selalu dokumen utuhnya (`bacaDokumen`), bukan yang tampil
+  (`bacaData`), supaya isi dari versi aplikasi yang lebih baru tidak hilang.
+- `data.ts` dimuat di semua halaman lewat sinkron progres: jangan mengimpor
+  tabel skor atau soal di sana.
+
+### Menu dan perpindahan layar
+
+- Menu tampil hanya kalau `SET_ITP` berisi. Satu penjaga: `SIMULASI_TAMPIL`
+  (`daftar-set.ts`), dipakai `NAV`, `MENU_OPTIONS`, dan halamannya (404).
+- Tiap layar satu entri riwayat browser di `history.state`, alamatnya tetap
+  `/simulasi` (`useLayar.ts`). Kembali dari menu lain membuka layar terakhir;
+  reload selalu mulai dari halaman depan.
+- Selama waktu ujian berjalan, tombol kembali browser menanyakan dulu, sama
+  seperti ✕.
+- Kembali di desktop lewat jejak halaman di bar atas (`useJejakStore`). Di
+  700–1099 px jejak tidak tampil, jadi `Layar` masih punya tautan kembali.
+- Selama ujian, halaman di belakangnya `inert` (`useLatarMati`). Dialog dan
+  lembar harus dipasang langsung di `<body>`.
 
 ## Tes
 

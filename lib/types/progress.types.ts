@@ -8,7 +8,7 @@ export interface SrsEntry {
   lapses?: number;
 }
 
-/** Bentuk file JSON ekspor/impor progres (format v9, kompatibel v1–v8). */
+/** Bentuk file JSON ekspor/impor progres (format v10, kompatibel v1–v9). */
 export interface ProgressSnapshot {
   v: number;
   exportedAt: string;
@@ -31,4 +31,6 @@ export interface ProgressSnapshot {
   exam?: unknown;
   /** v9: log aktivitas Progres (ActivityData). */
   activity?: unknown;
+  /** v10: hasil dan tujuan Simulasi tes (DokumenSimulasi). */
+  simulasi?: unknown;
 }
