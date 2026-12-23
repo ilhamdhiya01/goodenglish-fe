@@ -325,8 +325,8 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 ### Tahap 1: TOEFL ITP
 
 - [x] **1a. Bentuk data dan skor.** Tipe set, pemeriksa struktur, tabel skor, daftar tujuan. → Unit test: contoh resmi menghasilkan 537–550; set rusak ditolak.
-- [ ] **1b. Mesin ujian dengan set contoh kecil.** Timer, bagian satu arah, pemutar audio, lanjut setelah reload, hasil. → Unit test timer; e2e: mulai, reload, waktu habis, hasil.
-- [ ] **1c. Data dan akses.** BE: dua enum dan migrasi, termasuk membuka menu untuk token lama dalam migrasi terpisah. FE: key dan menu baru di semua daftar terkait, gabung data dua perangkat. → `pnpm test` di kedua repo; migrasi dicoba di database lokal dengan `prisma migrate deploy`.
+- [x] **1b. Mesin ujian dengan set contoh kecil.** Timer, bagian satu arah, pemutar audio, lanjut setelah reload, hasil. → Unit test timer; e2e: mulai, reload, waktu habis, hasil.
+- [x] **1c. Data dan akses.** BE: dua enum dan migrasi, termasuk membuka menu untuk token lama dalam migrasi terpisah. FE: key dan menu baru di semua daftar terkait, gabung data dua perangkat. → `pnpm test` di kedua repo; migrasi dicoba di database lokal dengan `prisma migrate deploy`.
 - [ ] **1d. ITP Set 1, 2, 3.** 3 × 140 = 420 soal, pembahasan, audio. Set 1 diselesaikan sampai lulus pemeriksaan dulu, baru Set 2 dan 3 ditulis, supaya kesalahan cara menulis tidak terulang tiga kali. → Semua pemeriksaan bagian 6 lulus di tiap set, dan tidak ada soal yang sama antar set.
 - [ ] **1e. Siap rilis.** Cek ulang angka tujuan ke sumber resmi, catatan merek, peta `areas/simulasi.md`, STATUS dan CHANGELOG. → Uji satu set penuh (115 menit) di HP Android dan iPhone asli dicatat "belum dilakukan" di `STATUS.md` sampai pemilik mengerjakannya; tidak menahan tahap berikutnya.
 - BE dirilis lebih dulu daripada FE, karena FE baru mengirim key yang harus dikenal BE.
