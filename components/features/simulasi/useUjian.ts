@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type { Tes } from "@/lib/simulasi/data";
 import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
@@ -16,7 +16,7 @@ import { tanyaKeluar } from "./tanya";
  */
 export const useUjian = (
   tes: Tes,
-  set: SemuaSet,
+  set: SetTes,
   onSelesai: () => void,
   onKeluar: () => void,
 ) => {

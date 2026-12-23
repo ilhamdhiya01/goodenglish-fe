@@ -1,8 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP dan TOEIC. Keempat bagian IELTS punya layar
-saat ujian, tetapi halaman depan, tujuan, hasil, dan pembahasannya belum ada.
+Yang sudah tampil: TOEFL ITP dan TOEIC. Semua layar IELTS sudah ada, tetapi
+belum tampil karena `SET_IELTS` masih kosong.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -22,10 +22,9 @@ Rencana dan keputusan lengkapnya di
 - `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
   hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
-  TOEIC di samping ITP, dari halaman depan sampai pembahasan. `?tes=ielts`
-  (`&versi=umum` untuk General Training) hanya layar ujian IELTS,
-  penilaian dengan endpoint tiruan, dan contoh tiap jenis grafik
-  (`UjianIeltsContoh.tsx`)
+  TOEIC di samping ITP, `?tes=ielts` ketiganya. Penilai AI-nya tiruan
+  (`penilai-tiruan.ts`): `&ai=habis`, `&ai=gagal`, atau `&ai=lama`. `&band=1`
+  menampilkan band Writing dan Speaking
 - `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
@@ -96,9 +95,8 @@ Rencana dan keputusan lengkapnya di
   `readingAcademic` dan `readingUmum` dibuat dua. Susunannya part → kelompok →
   soal, nomor 1–40 di tiap bagian. Tiap set harus lulus `periksaSetIelts` dan
   `periksaAudioIelts`, dan semua set sekaligus `soalKembarIelts`.
-- Didaftarkan di `SET_IELTS`, masih kosong. `SetTes` = set yang sudah punya
-  layar, `SemuaSet` = termasuk IELTS. Setelah layarnya jadi, `SetTes` diperluas
-  dan `SET_IELTS` dipasang di `SimulasiPage.tsx`.
+- Didaftarkan di `SET_IELTS`. Masih kosong, jadi IELTS tidak tampil; cukup
+  mengisi daftarnya.
 - Versi (`academic` atau `umum`) wajib di `buatUjian`, dan tersimpan di ujian,
   hasil, dan tujuan. `hasilTerakhir` butuh versinya. `ulangan` menganggap
   Listening sama di kedua versi (`PER_VERSI` di `hasil.ts`: bagian yang berbeda).
@@ -122,8 +120,8 @@ Rencana dan keputusan lengkapnya di
 - Band dari patokan resmi (`skor-ielts.ts`). Di luar patokan memakai garis lurus
   ke 1 dan 9, pilihan sendiri. Skor total null
   selama band Writing atau Speaking belum ada.
-- Set contoh: `contoh-ielts` (kecil, semua bentuk soal di kedua versi) dan
-  `contoh-ielts-2` (40 soal, waktu asli). Audionya tautan ke `contoh-itp`, jadi
+- Set contoh: `contoh-ielts` dan `contoh-ielts-3` (kecil, semua bentuk soal di
+  kedua versi) dan `contoh-ielts-2` (40 soal, waktu asli). Audionya tautan ke `contoh-itp`, jadi
   tidak sama dengan naskahnya.
 
 ### IELTS Writing dan Speaking
@@ -154,6 +152,27 @@ Rencana dan keputusan lengkapnya di
 - `BAND_AI_TERUJI` (`skor-ielts.ts`) false: angka band Writing, Speaking, dan
   total tidak tampil, hanya komentarnya. Layar harus mengambil band lewat
   `bandAi`, `nilaiJawabanIelts`, atau `skorPenuh`, jangan dari `nilaiAi.band`.
+
+### IELTS di luar ujian
+
+- Halaman depan, tujuan, set, dan pembahasan sama dengan tes lain. Isi bagian
+  mengikuti versinya (`bagianTes`). Memilih tujuan memilihkan versi pertamanya;
+  versi yang tidak diterima tujuan itu tidak bisa ditekan.
+- Riwayat di halaman depan dan halaman set hanya dari versi tujuan yang sedang
+  dipakai. Target di hasil juga hanya dipakai kalau versinya sama.
+- Hasil: `HasilIelts.tsx`, susunannya (`KerangkaHasil.tsx`) dipakai bersama
+  `Hasil.tsx` (ITP dan TOEIC). Kalimat target dan saran di `saran-ielts.ts`,
+  hanya dari band yang boleh tampil.
+- `teruji` di props = `BAND_AI_TERUJI`; hanya diganti di pintu coba dan test.
+  Setelah penilainya teruji cukup mengubah konstantanya.
+- Keadaan penilaian (dinilai, gagal, jatah habis, tidak dijawab, rekaman tidak
+  ada) hanya ditulis di `KabarNilai.tsx`, dipakai hasil dan `CatatanAi.tsx`.
+- Pembahasan: `soalBahasIelts` (`bahas-ielts.ts`), `BahanIelts.tsx` (naskah atau
+  teks dengan buktinya disorot), `JawabanIelts.tsx` (jawaban per bentuk soal).
+  "Pilih dua" satu halaman dengan dua nomor.
+- Pilihan yang menjadi jawaban soal lain tidak punya alasan salah di setnya;
+  yang tampil "Ini jawaban soal …" (`alasanPilihan`).
+- Jawaban IELTS yang salah tidak masuk Buku kesalahanku.
 
 ### Layar ujian IELTS
 

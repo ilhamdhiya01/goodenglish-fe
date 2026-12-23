@@ -1,10 +1,14 @@
 import classNames from "classnames";
 import React, { useState } from "react";
 
-import AnswerOption from "@/components/shared/patterns/answer-option";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
+import {
+  alasanBahas,
+  kunciBahas,
+  type SoalBahasIelts,
+} from "@/lib/simulasi/bahas-ielts";
 import { salah, type SoalBahas } from "@/lib/simulasi/bahas-itp";
 import type { SoalBahasToeic } from "@/lib/simulasi/bahas-toeic";
 import type { SoalSalah } from "@/lib/simulasi/simulasi.types";
@@ -13,9 +17,17 @@ import { alamatAudio } from "@/lib/simulasi/unduh-audio";
 
 import { ParagrafAlir } from "./BacaanSoal";
 import { BARIS_AKSI, JudulLayar, Layar, TEBAL } from "./Bagian";
-import { KALIMAT, KalimatKosong, KotakGulir, Naskah } from "./BahanBahas";
+import {
+  KALIMAT,
+  KalimatKosong,
+  KotakGulir,
+  Naskah,
+  OpsiBahas,
+} from "./BahanBahas";
+import BahanIelts from "./BahanIelts";
 import BahanToeic from "./BahanToeic";
 import DengarkanLagi from "./DengarkanLagi";
+import JawabanIelts, { BuktiIelts } from "./JawabanIelts";
 import { TOMBOL } from "./LayarUjian";
 
 /** Kalimat Written Expression dengan huruf di bawah tiap bagian bergaris. */
@@ -80,25 +92,64 @@ const Bahan = ({ set, s }: { set: string; s: SoalBahas }) => {
   return <KalimatKosong kalimat={s.soal.kalimat} />;
 };
 
+type Soal = SoalBahas | SoalBahasToeic | SoalBahasIelts;
+
+/** Nomornya; dua di "pilih dua" IELTS. */
+const nomor = (s: Soal): number[] => ("k" in s ? s.nomor : [s.soal.no]);
+const banyakSalah = (s: Soal): number =>
+  "k" in s ? s.salah : salah(s) ? 1 : 0;
+const kosong = (s: Soal): boolean =>
+  "k" in s ? s.jawab.every((j) => j === undefined) : s.jawab === undefined;
+
+/** Empat pilihan dengan kuncinya, di ITP dan TOEIC. */
+const JawabanPilihan = ({ s }: { s: SoalBahas | SoalBahasToeic }) => {
+  const { kunci } = s.soal;
+  const perbaikan = "betul" in s.soal ? s.soal.betul : null;
+  return (
+    <div className="flex flex-col gap-2">
+      {s.pilihan.map((teks, i) => (
+        <OpsiBahas
+          key={`${s.letak}-${s.soal.no}-${i}`}
+          huruf={HURUF[i]}
+          state={i === kunci ? "correct" : i === s.jawab ? "wrong" : "dimmed"}
+          note={
+            perbaikan !== null && i === kunci ? (
+              <>
+                Seharusnya: <b lang="en">{perbaikan}</b>
+              </>
+            ) : i === s.jawab && "kenapaSalah" in s.soal ? (
+              s.soal.kenapaSalah[i] || null
+            ) : null
+          }
+        >
+          {teks}
+        </OpsiBahas>
+      ))}
+    </div>
+  );
+};
+
 interface PembahasanProps {
   /** Kepala layar di HP. */
   judul: string;
   /** Id setnya, untuk alamat audio. */
   set: string;
   no: number;
-  soal: (SoalBahas | SoalBahasToeic)[];
+  soal: Soal[];
   onKembali: () => void;
 }
 
-// Pembahasan per soal: bahannya, empat pilihan dengan kuncinya, dan alasannya.
+// Pembahasan per soal: bahannya, jawabannya dengan kuncinya, dan alasannya.
 const Pembahasan = ({ judul, set, no, soal, onKembali }: PembahasanProps) => {
-  const yangSalah = soal.filter(salah);
+  const yangSalah = soal.filter(banyakSalah);
   const [hanyaSalah, setHanyaSalah] = useState(yangSalah.length > 0);
   const [ke, setKe] = useState(0);
   const daftar = hanyaSalah ? yangSalah : soal;
   const s = daftar[ke];
-  const { kunci, bahas } = s.soal;
-  const perbaikan = "betul" in s.soal ? s.soal.betul : null;
+  const [kunci, bahas] =
+    "k" in s
+      ? [kunciBahas(s), alasanBahas(s).bahas]
+      : [HURUF[s.soal.kunci], s.soal.bahas];
 
   const saring = (x: boolean) => {
     setHanyaSalah(x);
@@ -132,66 +183,42 @@ const Pembahasan = ({ judul, set, no, soal, onKembali }: PembahasanProps) => {
             className="min-h-11! px-3.5! font-bold!"
             onClick={() => saring(true)}
           >
-            Yang salah, {yangSalah.length}
+            Yang salah, {soal.reduce((n, x) => n + banyakSalah(x), 0)}
           </Pill>
           <Pill
             on={!hanyaSalah}
             className="min-h-11! px-3.5! font-bold!"
             onClick={() => saring(false)}
           >
-            Semua, {soal.length}
+            Semua, {soal.reduce((n, x) => n + nomor(x).length, 0)}
           </Pill>
         </div>
       </div>
       <div className="grid gap-4 @min-[50rem]:grid-cols-[400px_minmax(0,1fr)] @min-[50rem]:items-start @min-[50rem]:gap-12">
         <div className="flex min-w-0 flex-col gap-4">
           <span role="status" className="leading-[21px] font-bold text-ink-2">
-            {s.letak} · Soal {s.soal.no}
-            {s.jawab === undefined && " · Tidak dijawab"}
+            {s.letak} · Soal {nomor(s).join("–")}
+            {kosong(s) && " · Tidak dijawab"}
           </span>
           {/* Dipasang ulang tiap soal: audionya berhenti, bacaannya digulir
               lagi. */}
-          {"part" in s ? (
+          {"k" in s ? (
+            <BahanIelts key={`${s.bagian}-${s.nomor[0]}`} set={set} s={s} />
+          ) : "part" in s ? (
             <BahanToeic key={s.soal.no} set={set} s={s} />
           ) : (
             <Bahan key={`${s.bagian}-${s.soal.no}`} set={set} s={s} />
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            {s.pilihan.map((teks, i) => (
-              <AnswerOption
-                key={`${s.letak}-${s.soal.no}-${i}`}
-                letter={HURUF[i]}
-                disabled
-                state={
-                  i === kunci ? "correct" : i === s.jawab ? "wrong" : "dimmed"
-                }
-                note={
-                  perbaikan !== null && i === kunci ? (
-                    <>
-                      Seharusnya: <b lang="en">{perbaikan}</b>
-                    </>
-                  ) : i === s.jawab && "kenapaSalah" in s.soal ? (
-                    s.soal.kenapaSalah[i] || null
-                  ) : null
-                }
-                className="min-h-[50px] justify-center py-[10px]! leading-[21px]! max-md:min-h-[50px]!"
-                letterClassName={classNames(
-                  "size-7! rounded-[8px]! text-xs! font-bold!",
-                  i === s.jawab && i !== kunci && "text-bad!",
-                )}
-              >
-                <span lang="en">{teks}</span>
-              </AnswerOption>
-            ))}
-          </div>
+          {"k" in s ? <JawabanIelts s={s} /> : <JawabanPilihan s={s} />}
           <div className="flex flex-col gap-1">
             <h3 className="m-0 text-[15px] leading-[21px] font-bold">
-              Kenapa {HURUF[kunci]}
+              Kenapa {kunci}
             </h3>
             <p className="m-0 leading-[23px]">{bahas}</p>
           </div>
+          {"k" in s && <BuktiIelts s={s} />}
           <ActionBar className={BARIS_AKSI}>
             <div className="flex gap-2.5">
               <Button

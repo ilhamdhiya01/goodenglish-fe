@@ -38,6 +38,12 @@ export const tugasHasil = ({ tes, mode }: HasilSimulasi): TugasAi[] =>
             : [],
       );
 
+/** Tidak ada jawaban yang bisa dinilai. */
+export const tidakDijawab = (h: HasilSimulasi, tugas: TugasAi): boolean =>
+  tugas === "speaking"
+    ? !Object.values(h.jawaban.speaking ?? {}).some((d) => Number(d) > 0)
+    : !h.jawaban.writing?.[tugas === "writing-1" ? 1 : 2];
+
 export const mintaWriting = (
   set: SetIelts,
   h: HasilSimulasi,

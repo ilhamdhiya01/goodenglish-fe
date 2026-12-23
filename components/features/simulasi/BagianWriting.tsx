@@ -215,7 +215,11 @@ const BagianWriting = ({
               key={n}
               type="button"
               aria-current={n === no || undefined}
-              onClick={() => setNo(n)}
+              onClick={() => {
+                setNo(n);
+                // Belum ditulis: soalnya dibaca dulu.
+                if (n !== no && !tulisan(n)) setTab("soal");
+              }}
               className={classNames(
                 "h-[46px] cursor-pointer rounded-md border px-3.5 text-sm font-bold whitespace-nowrap focus-ring",
                 n === no

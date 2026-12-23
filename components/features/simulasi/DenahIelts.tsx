@@ -5,6 +5,7 @@ import { SISI_HURUF } from "@/lib/simulasi/tampilan-ielts";
 
 const PANAH = { atas: "↑", kanan: "→", bawah: "↓", kiri: "←" } as const;
 const LEBAR_LABEL = 0.58;
+const HURUF_DENAH = "ABCDEFGH";
 
 /** Label di tengah bentuknya. Di HP gambarnya mengecil, jadi hurufnya
  * dibesarkan selama masih muat di `lebar` dan `tinggi`. */
@@ -115,11 +116,37 @@ const Bentuk = ({ b }: { b: BentukDenah }) => {
   );
 };
 
+/** Warna kotak huruf di pembahasan. */
+const NADA = {
+  benar: {
+    kotak: "fill-ok-bg stroke-ok",
+    huruf: "fill-ok",
+  },
+  salah: {
+    kotak: "fill-bad-bg stroke-bad",
+    huruf: "fill-bad",
+  },
+  biasa: { kotak: "fill-surface stroke-ink", huruf: "fill-ink" },
+};
+
 /** Denah Listening Part 2, digambar dari datanya. */
-const DenahIelts = ({ denah }: { denah: Denah }) => (
+const DenahIelts = ({
+  denah,
+  kunci,
+  pilih,
+}: {
+  denah: Denah;
+  /** Pembahasan: huruf yang benar dan yang dipilih, ditandai di denahnya. */
+  kunci?: number;
+  pilih?: number;
+}) => (
   <svg
     role="img"
-    aria-label={denah.alt}
+    aria-label={
+      kunci === undefined
+        ? denah.alt
+        : `${denah.alt}. Correct answer: ${HURUF_DENAH[kunci]}`
+    }
     viewBox={`0 0 ${denah.lebar} ${denah.tinggi}`}
     className="block w-full rounded-[10px]"
   >
@@ -144,29 +171,33 @@ const DenahIelts = ({ denah }: { denah: Denah }) => (
         N {PANAH[denah.utara]}
       </text>
     )}
-    {denah.huruf.map(([x, y], i) => (
-      <g key={i}>
-        <rect
-          x={x - SISI_HURUF / 2}
-          y={y - SISI_HURUF / 2}
-          width={SISI_HURUF}
-          height={SISI_HURUF}
-          rx={6}
-          strokeWidth={2}
-          className="fill-surface stroke-ink"
-        />
-        <text
-          x={x}
-          y={y}
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontWeight={700}
-          className="fill-ink text-[19px] max-md:text-[21px]"
-        >
-          {"ABCDEFGH"[i]}
-        </text>
-      </g>
-    ))}
+    {denah.huruf.map(([x, y], i) => {
+      const nada =
+        NADA[i === kunci ? "benar" : i === pilih ? "salah" : "biasa"];
+      return (
+        <g key={i}>
+          <rect
+            x={x - SISI_HURUF / 2}
+            y={y - SISI_HURUF / 2}
+            width={SISI_HURUF}
+            height={SISI_HURUF}
+            rx={6}
+            strokeWidth={2}
+            className={nada.kotak}
+          />
+          <text
+            x={x}
+            y={y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontWeight={700}
+            className={`text-[19px] max-md:text-[21px] ${nada.huruf}`}
+          >
+            {HURUF_DENAH[i]}
+          </text>
+        </g>
+      );
+    })}
   </svg>
 );
 

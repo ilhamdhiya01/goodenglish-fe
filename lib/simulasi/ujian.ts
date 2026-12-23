@@ -1,4 +1,4 @@
-import { type SemuaSet, tesSet } from "@/lib/simulasi/daftar-set";
+import { type SetTes, tesSet } from "@/lib/simulasi/daftar-set";
 import { adalahVersi, type Tes, type Versi } from "@/lib/simulasi/data";
 import type { BagianAi, BagianIelts } from "@/lib/simulasi/ielts.types";
 import { bolehJawab, type Jadwal } from "@/lib/simulasi/jadwal";
@@ -154,7 +154,7 @@ export const keadaan = (ujian: Ujian, now: number): Keadaan => {
  */
 export const mulaiBagian = (
   ujian: Ujian,
-  set: SemuaSet,
+  set: SetTes,
   now: number,
   jadwal: Jadwal | null = null,
 ): Ujian => {

@@ -1,6 +1,10 @@
 import classNames from "classnames";
 import React, { useEffect, useRef } from "react";
 
+import AnswerOption, {
+  type AnswerState,
+} from "@/components/shared/patterns/answer-option/AnswerOption";
+
 import { Kotak } from "./Bagian";
 
 // Potongan bahan soal di pembahasan, dipakai ITP dan TOEIC.
@@ -25,6 +29,33 @@ export const KalimatKosong = ({ kalimat }: { kalimat: string }) => {
     </p>
   );
 };
+
+/** Satu pilihan yang sudah dijawab. */
+export const OpsiBahas = ({
+  huruf,
+  state,
+  note,
+  children,
+}: {
+  huruf: string;
+  state: AnswerState;
+  note?: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <AnswerOption
+    letter={huruf}
+    disabled
+    state={state}
+    note={note}
+    className="min-h-[50px] justify-center py-[10px]! leading-[21px]! max-md:min-h-[50px]!"
+    letterClassName={classNames(
+      "size-7! rounded-[8px]! text-xs! font-bold!",
+      state === "wrong" && "text-bad!",
+    )}
+  >
+    <span lang="en">{children}</span>
+  </AnswerOption>
+);
 
 /** Naskah audio, diakhiri pertanyaannya. */
 export const Naskah = ({
@@ -54,9 +85,11 @@ export const Naskah = ({
 /** Bacaan di dalam kotak yang bisa digulir. Kata yang ditanyakan (<mark>)
  * digeser ke tengahnya saat dibuka, jadi tiap soal harus memasangnya ulang. */
 export const KotakGulir = ({
+  label = "Bacaan",
   className,
   children,
 }: {
+  label?: string;
   className?: string;
   children: React.ReactNode;
 }) => {
@@ -77,7 +110,7 @@ export const KotakGulir = ({
       ref={kotak}
       tabIndex={0}
       lang="en"
-      aria-label="Bacaan"
+      aria-label={label}
       className={classNames(
         "max-h-[42dvh] overflow-y-auto rounded-md focus-ring md:max-h-[60dvh]",
         className,

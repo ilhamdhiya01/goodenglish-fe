@@ -31,7 +31,7 @@ import { bacaRentang, buatRentang, type Pilihan } from "./rentangTeks";
 
 /** Menggambar tulisan ke-`urut` di satu teks (urutannya sama dengan
  * potonganTeks). */
-type Tulis = (urut: number) => React.ReactNode;
+export type Tulis = (urut: number) => React.ReactNode;
 
 const JARAK_SEL = "px-3 py-[7px] align-top whitespace-pre-line";
 
@@ -172,7 +172,7 @@ const Pengumuman = ({
 };
 
 /** Satu teks dengan paragraf atau pengumumannya. */
-const IsiTeks = ({ teks, tulis }: { teks: TeksBaca; tulis: Tulis }) => {
+export const IsiTeks = ({ teks, tulis }: { teks: TeksBaca; tulis: Tulis }) => {
   // Tulisan pertama adalah judulnya.
   const mulai = urutan(
     teks.isi.map((x) => (typeof x === "string" ? 1 : isiBlok(x).length)),

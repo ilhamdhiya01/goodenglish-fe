@@ -15,7 +15,7 @@ import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import TextButton from "@/components/ui/text-button";
 import { WA_ADMIN } from "@/const/kontak.constant";
-import type { Tes } from "@/lib/simulasi/data";
+import type { SemuaNilaiAi, Tes } from "@/lib/simulasi/data";
 import {
   type HasilSimulasi,
   hasilTerakhir,
@@ -24,12 +24,19 @@ import {
   ulangan,
 } from "@/lib/simulasi/hasil";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import { aturanAi, teksBand } from "@/lib/simulasi/tampilan-ielts";
 import {
   type IsiBagian,
   NAMA_BAGIAN,
   teksRentang,
 } from "@/lib/simulasi/tampilan-itp";
-import { INFO_TES, isiBagian } from "@/lib/simulasi/tes";
+import {
+  bagianTes,
+  INFO_TES,
+  isiBagian,
+  jumlahMenit,
+  lamaBagian,
+} from "@/lib/simulasi/tes";
 import type { Mode } from "@/lib/simulasi/ujian";
 
 import {
@@ -43,6 +50,7 @@ import {
 } from "./Bagian";
 import { WARNA_BAGIAN } from "./BilahWaktu";
 import KartuSet from "./KartuSet";
+import { desimal } from "./KerangkaHasil";
 import { TOMBOL } from "./LayarUjian";
 
 const IKON: Record<BagianTes, IconType> = {
@@ -53,20 +61,20 @@ const IKON: Record<BagianTes, IconType> = {
   speaking: LuMic,
 };
 
-const BarisBagian = ({ nama, isi, soal, menit }: IsiBagian) => (
+const BarisBagian = (b: IsiBagian) => (
   <>
     <span className="flex min-w-0 flex-1 flex-col gap-px">
       <span className={classNames("leading-[21px] md:text-[15.5px]", TEBAL)}>
-        {nama}
+        {b.nama}
       </span>
-      <span className="text-[13.5px] leading-[19px] text-ink-2">{isi}</span>
+      <span className="text-[13.5px] leading-[19px] text-ink-2">{b.isi}</span>
     </span>
     <span className="flex shrink-0 flex-col items-end gap-px text-right">
       <span className="text-sm leading-[21px] font-bold md:text-[15px]">
-        {menit} menit
+        {lamaBagian(b)}
       </span>
       <span className="text-[13.5px] leading-[19px] text-ink-2">
-        {soal} soal
+        {b.soal} {b.satuan ?? "soal"}
       </span>
     </span>
   </>
@@ -106,6 +114,9 @@ interface PilihSetProps {
   /** Id set, urut Set 1, 2, 3. */
   set: string[];
   hasil: HasilSimulasi[];
+  nilaiAi: SemuaNilaiAi;
+  /** Lihat BAND_AI_TERUJI. */
+  teruji: boolean;
   tujuan: TujuanAktif;
   /** Set dan mode yang terpilih saat layar dibuka. */
   awal?: { set: string; mode: Mode };
@@ -120,6 +131,8 @@ const PilihSet = ({
   tes,
   set,
   hasil,
+  nilaiAi,
+  teruji,
   tujuan,
   awal,
   onKembali,
@@ -127,8 +140,19 @@ const PilihSet = ({
   onMulai,
   onHasil,
 }: PilihSetProps) => {
-  const { nama, bagian: semua, aturan } = INFO_TES[tes];
-  const terakhir = (id: string, mode: Mode) => hasilTerakhir(hasil, id, mode);
+  const { nama, pemilik, lama } = INFO_TES[tes];
+  const { versi } = tujuan;
+  const ielts = tes === "ielts";
+  const semua = bagianTes(tes, versi);
+  const aturan = ielts
+    ? [...INFO_TES[tes].aturan, aturanAi(teruji)]
+    : INFO_TES[tes].aturan;
+  const terakhir = (id: string, mode: Mode) =>
+    hasilTerakhir(hasil, id, mode, versi);
+  const teksSkor = (h: HasilSimulasi) => {
+    const skor = skorPenuh(h, nilaiAi[h.id], teruji);
+    return skor && (ielts ? teksBand(skor) : teksRentang(skor));
+  };
   const [dipilih, setDipilih] = useState(
     () => awal?.set ?? set.find((id) => !terakhir(id, "penuh")) ?? set[0],
   );
@@ -142,6 +166,8 @@ const PilihSet = ({
   const no = set.indexOf(dipilih) + 1;
   const sudah = terakhir(dipilih, mode);
   const habis = set.every((id) => terakhir(id, "penuh"));
+  const tanpaSkor = !teruji && (bagian === "writing" || bagian === "speaking");
+  const catatan = `Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ${pemilik}.`;
   const yang = penuh ? `Set ${no}` : NAMA_BAGIAN[bagian].pendek;
 
   return (
@@ -157,7 +183,7 @@ const PilihSet = ({
           <p className="m-0 text-ink-2">
             {tujuan.target === null
               ? "Tanpa target"
-              : `Target ${tujuan.target}`}{" "}
+              : `Target ${tujuan.tertulis ?? desimal(tujuan.target)}${tujuan.tiapBagian ? " di tiap bagian" : ""}`}{" "}
             · {tujuan.label}
           </p>
           <TextButton
@@ -182,7 +208,8 @@ const PilihSet = ({
                   key={id}
                   no={i + 1}
                   on={id === dipilih}
-                  skor={h ? teksRentang(skorPenuh(h)!) : null}
+                  selesai={!!h}
+                  skor={h ? teksSkor(h) : null}
                   ulangan={!!h && ulangan(hasil, h)}
                   onPilih={() => setDipilih(id)}
                 />
@@ -214,7 +241,7 @@ const PilihSet = ({
                 })}
               </ul>
               <p className="m-0 text-xs leading-[17px] text-ink-3 max-md:hidden">
-                Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ETS.
+                {catatan}
               </p>
             </>
           ) : (
@@ -264,7 +291,7 @@ const PilihSet = ({
               <PilihMode
                 on={penuh}
                 judul="Ujian penuh"
-                teks={`${semua.reduce((n, b) => n + b.menit, 0)} menit`}
+                teks={lama ?? `${jumlahMenit(semua)} menit`}
                 onPilih={() => setPenuh(true)}
               />
               <PilihMode
@@ -273,7 +300,7 @@ const PilihSet = ({
                 teks={
                   penuh
                     ? "Pilih satu bagian"
-                    : `${isiBagian(tes, bagian).menit} menit`
+                    : lamaBagian(isiBagian(tes, bagian, versi))
                 }
                 onPilih={() => setPenuh(false)}
               />
@@ -308,8 +335,10 @@ const PilihSet = ({
           </ActionBar>
           {!penuh && (
             <p className="m-0 text-sm leading-[21px] text-ink-2">
-              Waktunya sama dengan ujian penuh. Hasilnya hanya skor bagian ini,
-              bukan skor total.
+              Waktunya sama dengan ujian penuh.{" "}
+              {tanpaSkor
+                ? "Hasilnya catatan AI, belum ada skornya."
+                : "Hasilnya hanya skor bagian ini, bukan skor total."}
             </p>
           )}
           {penuh && !habis && (
@@ -329,7 +358,7 @@ const PilihSet = ({
           )}
           {penuh && (
             <p className="m-0 text-xs leading-[17px] text-ink-3 md:hidden">
-              Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ETS.
+              {catatan}
             </p>
           )}
         </div>

@@ -14,8 +14,7 @@ import type { Jawaban } from "@/lib/simulasi/ujian";
 
 export const HURUF = ["A", "B", "C", "D"] as const;
 
-/** Nama bagian di layar, urut seperti tesnya. `seksi` kosong di bagian yang
- * hanya ada di IELTS: tes itu tidak memakai "Section". */
+/** Nama bagian di layar, urut seperti tesnya. `seksi` hanya dipakai ITP. */
 export const NAMA_BAGIAN: Record<
   BagianTes,
   { seksi: string; pendek: string; panjang: string }
@@ -72,6 +71,9 @@ export const ISI_BAGIAN: Record<BagianItp, IsiBagian> = {
 /** "490–500"; satu angka saja kalau batasnya sama. */
 export const teksRentang = ([rendah, tinggi]: Rentang): string =>
   rendah === tinggi ? `${rendah}` : `${rendah}–${tinggi}`;
+
+/** Untuk kata di tengah kalimat. */
+export const awalKecil = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export const nomorBagian = (set: SetItp, bagian: BagianItp): number[] => {
   if (bagian === "structure") return set.structure.map((s) => s.no);

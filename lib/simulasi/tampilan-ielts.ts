@@ -1,4 +1,4 @@
-import type { Versi } from "@/lib/simulasi/data";
+import type { TugasAi, Versi } from "@/lib/simulasi/data";
 import type {
   BagianAi,
   BagianIelts,
@@ -81,12 +81,37 @@ export const ISI_BAGIAN_IELTS: Record<
   },
 };
 
+/** Kalimat ketiga di "aturan" halaman set. */
+export const aturanAi = (teruji: boolean) =>
+  teruji
+    ? "Writing dan Speaking dinilai AI, jadi hasilnya perkiraan."
+    : "Writing dan Speaking mendapat catatan AI, belum ada skornya.";
+
 /** "6,5–7" */
 export const teksBand = (r: Rentang): string =>
   teksRentang(r).replaceAll(".", ",");
 
 /** Sisi kotak huruf di denah, dalam satuan viewBox-nya. */
 export const SISI_HURUF = 34;
+
+/** Tab di halaman catatan AI. */
+export const NAMA_TUGAS: Record<TugasAi, string> = {
+  "writing-1": "Part 1",
+  "writing-2": "Part 2",
+  speaking: "Speaking",
+};
+
+/** Nama kriteria penilai: resminya, dan yang pendek untuk rincian hasil. */
+export const NAMA_KRITERIA: Record<string, { resmi: string; pendek: string }> =
+  {
+    "task-achievement": { resmi: "Task Achievement", pendek: "Isi" },
+    "task-response": { resmi: "Task Response", pendek: "Isi" },
+    coherence: { resmi: "Coherence and Cohesion", pendek: "Susunan" },
+    lexical: { resmi: "Lexical Resource", pendek: "Kosakata" },
+    grammar: { resmi: "Grammatical Range and Accuracy", pendek: "Grammar" },
+    fluency: { resmi: "Fluency and Coherence", pendek: "Kelancaran" },
+    pronunciation: { resmi: "Pronunciation", pendek: "Pelafalan" },
+  };
 
 // ── Layar ujian ──────────────────────────────────────────────────────────────
 

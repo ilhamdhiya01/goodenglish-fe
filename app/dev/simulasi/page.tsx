@@ -1,17 +1,17 @@
 import { notFound } from "next/navigation";
 
 import SimulasiContoh from "@/components/dev/SimulasiContoh";
-import UjianIeltsContoh from "@/components/dev/UjianIeltsContoh";
 
 // Menu Simulasi dengan set contoh, penjagaannya sama dengan
 // app/dev/ui/page.tsx: hanya di `next dev` atau build dengan
 // NEXT_PUBLIC_DEV_UI=1. Tidak ditautkan dari mana pun. ?tes=toeic
-// menampilkan TOEIC juga. ?tes=ielts membuka ujian IELTS saja, dengan
-// &versi=umum untuk General Training.
+// menampilkan TOEIC juga, ?tes=ielts ketiganya. Penilai AI-nya tiruan:
+// &ai=habis (jatah habis), &ai=gagal, atau &ai=lama (masih dinilai). &band=1
+// menampilkan band Writing dan Speaking.
 const DevSimulasiPage = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ tes?: string; versi?: string }>;
+  searchParams: Promise<{ tes?: string; ai?: string; band?: string }>;
 }) => {
   if (
     process.env.NODE_ENV !== "development" &&
@@ -19,10 +19,14 @@ const DevSimulasiPage = async ({
   ) {
     notFound();
   }
-  const { tes, versi } = await searchParams;
-  if (tes === "ielts")
-    return <UjianIeltsContoh versi={versi === "umum" ? "umum" : "academic"} />;
-  return <SimulasiContoh toeic={tes === "toeic"} />;
+  const { tes, ai, band } = await searchParams;
+  return (
+    <SimulasiContoh
+      tes={tes === "toeic" || tes === "ielts" ? tes : "itp"}
+      ai={ai}
+      teruji={band === "1" ? true : undefined}
+    />
+  );
 };
 
 export default DevSimulasiPage;

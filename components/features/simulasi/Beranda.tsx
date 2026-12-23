@@ -4,29 +4,33 @@ import { LuChevronRight } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import type { Tes } from "@/lib/simulasi/data";
+import type { SemuaNilaiAi, Tes, Versi } from "@/lib/simulasi/data";
 import {
   type HasilSimulasi,
   hasilTerakhir,
   skorPenuh,
   ulangan,
 } from "@/lib/simulasi/hasil";
+import { sebutkan } from "@/lib/simulasi/saran-ielts";
+import { teksBand } from "@/lib/simulasi/tampilan-ielts";
 import {
-  type IsiBagian,
   lamaTepat,
   NAMA_BAGIAN,
   teksRentang,
 } from "@/lib/simulasi/tampilan-itp";
-import { INFO_TES, isiBagian } from "@/lib/simulasi/tes";
+import {
+  INFO_TES,
+  isiBagian,
+  jumlahIsi,
+  jumlahMenit,
+  lamaBagian,
+} from "@/lib/simulasi/tes";
 import { keadaan, sudahDimulai, type Ujian } from "@/lib/simulasi/ujian";
 
 import { JudulLayar, TEBAL } from "./Bagian";
 import BilahWaktu, { WARNA_BAGIAN } from "./BilahWaktu";
 import { useSekarang } from "./hooks";
 import { TOMBOL } from "./LayarUjian";
-
-const jumlah = (bagian: IsiBagian[], x: "soal" | "menit") =>
-  bagian.reduce((n, b) => n + b[x], 0);
 
 /** Ujian yang belum selesai: waktunya berjalan, atau sedang di antara bagian. */
 const Berjalan = ({
@@ -58,6 +62,8 @@ const Berjalan = ({
   const lewat = bagian.slice(0, i).map((b) => NAMA_BAGIAN[b.id].pendek);
   const sisa = bagian.slice(i);
   const terjawab = Object.keys(ujian.bagian[k.bagian]?.jawaban ?? {}).length;
+  const { soal, satuan = "soal" } = isiBagian(tes, k.bagian);
+  const speaking = k.bagian === "speaking";
   return (
     <section
       aria-label="Ujian yang belum selesai"
@@ -75,20 +81,27 @@ const Berjalan = ({
             : `${nama} Set ${no}, ${sisa.length > 1 ? "lanjut" : "tinggal"} ${pendek}`}
         </h3>
         <p className="m-0 text-sm leading-5 text-ink-2 tabular-nums">
-          {berjalan ? (
+          {berjalan && speaking ? (
+            // Tidak ada sisa waktu: tiap pertanyaan punya waktunya sendiri.
+            `${nama} Set ${no}. ${terjawab} pertanyaan sudah dijawab.`
+          ) : berjalan ? (
             <>
               {`${nama} Set ${no}. Sisa ${lamaTepat(k.sisa)}`}
               <span className="max-md:hidden">
-                , {terjawab} dari {isiBagian(tes, k.bagian).soal} soal terjawab
+                , {terjawab} dari {soal} {satuan} terjawab
               </span>
               .
             </>
           ) : (
             <>
               <span className="max-md:hidden">
-                {lewat.join(" dan ")} sudah selesai.{" "}
+                {sebutkan(lewat)} sudah selesai.{" "}
               </span>
-              Sisa {jumlah(sisa, "soal")} soal, {jumlah(sisa, "menit")} menit.
+              Sisa{" "}
+              {sisa.length > 1 || !sisa[0].satuan
+                ? `${jumlahIsi(sisa)}, ${jumlahMenit(sisa)} menit`
+                : lamaBagian(sisa[0])}
+              .
             </>
           )}
         </p>
@@ -103,25 +116,46 @@ const Berjalan = ({
 interface TesProps {
   tes: Tes;
   set: string[];
+  /** Versi IELTS dari tujuannya: tiap versi punya riwayatnya sendiri. */
+  versi?: Versi;
   hasil: HasilSimulasi[];
+  nilaiAi: SemuaNilaiAi;
+  /** Lihat BAND_AI_TERUJI. */
+  teruji: boolean;
   onBuka: () => void;
 }
 
-const riwayat = ({ set, hasil }: Pick<TesProps, "set" | "hasil">) => {
-  const selesai = set.flatMap((id) => hasilTerakhir(hasil, id, "penuh") ?? []);
+const riwayat = ({
+  set,
+  versi,
+  hasil,
+}: Pick<TesProps, "set" | "versi" | "hasil">) => {
+  const selesai = set.flatMap(
+    (id) => hasilTerakhir(hasil, id, "penuh", versi) ?? [],
+  );
   const terakhir = selesai.sort((a, b) => a.mulai - b.mulai).at(-1);
   return { selesai: selesai.length, terakhir };
 };
 
 /** Skor terakhir dan jumlah set yang sudah selesai. */
-const SkorTes = ({ set, hasil }: Pick<TesProps, "set" | "hasil">) => {
-  const { selesai, terakhir } = riwayat({ set, hasil });
+const SkorTes = ({
+  tes,
+  set,
+  versi,
+  hasil,
+  nilaiAi,
+  teruji,
+}: Omit<TesProps, "onBuka">) => {
+  const { selesai, terakhir } = riwayat({ set, versi, hasil });
+  const skor = terakhir && skorPenuh(terakhir, nilaiAi[terakhir.id], teruji);
   return (
     terakhir && (
       <span className="flex shrink-0 flex-col items-end text-right">
-        <span className={classNames("leading-5", TEBAL)}>
-          Skor {teksRentang(skorPenuh(terakhir)!)}
-        </span>
+        {skor && (
+          <span className={classNames("leading-5", TEBAL)}>
+            Skor {tes === "ielts" ? teksBand(skor) : teksRentang(skor)}
+          </span>
+        )}
         <span className="text-[13px] leading-[18px] text-ink-2">
           {selesai} dari {set.length} set selesai
           {ulangan(hasil, terakhir) && ", ulangan"}
@@ -136,16 +170,14 @@ const bilah = (tes: Tes) =>
 
 /** Tampilan selama baru satu tes yang jadi. */
 const KartuTes = ({
-  tes,
-  set,
-  hasil,
   berjalan,
   onBuka,
+  ...t
 }: TesProps & {
   /** Ada ujian yang belum selesai, jadi ajakan utamanya "Lanjutkan". */
   berjalan: boolean;
 }) => {
-  const { nama, untuk, bagian } = INFO_TES[tes];
+  const { nama, untuk, bagian, lama } = INFO_TES[t.tes];
   return (
     <Card
       role="group"
@@ -159,21 +191,21 @@ const KartuTes = ({
           </h3>
           <span className="text-sm leading-5 text-ink-2">{untuk}</span>
         </div>
-        <SkorTes set={set} hasil={hasil} />
+        <SkorTes {...t} />
       </div>
       <Button
         variant={berjalan ? "outline" : "cta"}
         className={classNames(TOMBOL, "max-md:order-last md:self-center")}
         onClick={onBuka}
       >
-        {riwayat({ set, hasil }).terakhir ? "Pilih set" : "Mulai"}
+        {riwayat(t).terakhir ? "Pilih set" : "Mulai"}
       </Button>
       <div className="min-w-0 md:col-span-2">
-        <BilahWaktu bagian={bilah(tes)} />
+        <BilahWaktu bagian={bilah(t.tes)} />
       </div>
       <span className="text-sm leading-5 text-ink-2 md:col-span-2">
-        {set.length} set · {jumlah(bagian, "soal")} soal ·{" "}
-        {jumlah(bagian, "menit")} menit tiap set
+        {t.set.length} set · {jumlahIsi(bagian)} ·{" "}
+        {lama ?? `${jumlahMenit(bagian)} menit`} tiap set
       </span>
     </Card>
   );
@@ -183,9 +215,9 @@ const KartuTes = ({
 const MENIT_TERPANJANG = 166;
 
 /** Satu baris di daftar tes. */
-const BarisTes = ({ tes, set, hasil, onBuka }: TesProps) => {
-  const { nama, untuk, bagian } = INFO_TES[tes];
-  const menit = jumlah(bagian, "menit");
+const BarisTes = ({ onBuka, ...t }: TesProps) => {
+  const { nama, untuk, bagian, lama } = INFO_TES[t.tes];
+  const menit = jumlahMenit(bagian);
   return (
     <li className="border-b border-line">
       <button
@@ -203,18 +235,18 @@ const BarisTes = ({ tes, set, hasil, onBuka }: TesProps) => {
         </span>
         <span className="max-md:order-last max-md:w-full">
           <span className="sr-only">
-            {jumlah(bagian, "soal")} soal, {menit} menit.
+            {jumlahIsi(bagian)}, {lama ?? `${menit} menit`}.
           </span>
           <span
             className="block"
             style={{ width: `${(menit / MENIT_TERPANJANG) * 100}%` }}
           >
-            <BilahWaktu baris bagian={bilah(tes)} />
+            <BilahWaktu baris bagian={bilah(t.tes)} />
           </span>
         </span>
         <span className="md:justify-self-end">
-          {riwayat({ set, hasil }).terakhir ? (
-            <SkorTes set={set} hasil={hasil} />
+          {riwayat(t).terakhir ? (
+            <SkorTes {...t} />
           ) : (
             <span className="text-sm leading-5 text-ink-2">Belum dicoba</span>
           )}
@@ -255,8 +287,10 @@ const Keterangan = ({ tes }: { tes: Tes[] }) => (
 
 interface BerandaProps {
   /** Tes yang sudah jadi, dengan id setnya urut Set 1, 2, 3. */
-  daftar: { tes: Tes; set: string[] }[];
+  daftar: Pick<TesProps, "tes" | "set" | "versi">[];
   hasil: HasilSimulasi[];
+  nilaiAi: SemuaNilaiAi;
+  teruji: boolean;
   ujian: Ujian | null;
   onBuka: (tes: Tes) => void;
   onLanjut: () => void;
@@ -268,6 +302,8 @@ interface BerandaProps {
 const Beranda = ({
   daftar,
   hasil,
+  nilaiAi,
+  teruji,
   ujian,
   onBuka,
   onLanjut,
@@ -295,7 +331,7 @@ const Beranda = ({
       {daftar.length === 1 ? (
         <KartuTes
           {...daftar[0]}
-          hasil={hasil}
+          {...{ hasil, nilaiAi, teruji }}
           berjalan={!!berjalan}
           onBuka={() => onBuka(daftar[0].tes)}
         />
@@ -308,7 +344,7 @@ const Beranda = ({
               <BarisTes
                 key={d.tes}
                 {...d}
-                hasil={hasil}
+                {...{ hasil, nilaiAi, teruji }}
                 onBuka={() => onBuka(d.tes)}
               />
             ))}

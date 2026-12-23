@@ -8,11 +8,8 @@ export interface IsiSet<S = SetItp> {
   lama: LamaAudio;
 }
 
-/** Set dari tes yang sudah punya layar. */
-export type SetTes = SetItp | SetToeic;
-/** Set dari tes mana pun. Layar IELTS menyusul; setelah ada, SetTes sama
- * dengan ini. */
-export type SemuaSet = SetTes | SetIelts;
+/** Set dari tes mana pun. */
+export type SetTes = SetItp | SetToeic | SetIelts;
 
 /** Satu set yang bisa dikerjakan. Isinya baru dimuat saat dibuka. */
 export interface SetTerdaftar<S = SetItp> {
@@ -93,17 +90,19 @@ export const SET_CONTOH_TOEIC: SetTerdaftar<SetToeic>[] = [
   setKecilToeic("contoh-toeic-3"),
 ];
 
-/** Set contoh IELTS: yang pertama kecil dan berwaktu pendek, berisi semua
- * bentuk soal di kedua versi; yang kedua berukuran asli, untuk Review dan
+const setKecilIelts = (id: string): SetTerdaftar<SetIelts> => ({
+  id,
+  muat: async () => {
+    const m = await import("@/lib/simulasi/contoh/set-contoh-ielts");
+    return { set: { ...m.SET_KECIL_IELTS, id }, lama: m.LAMA_CONTOH_IELTS };
+  },
+});
+
+/** Set contoh IELTS: yang pertama dan ketiga kecil dan berwaktu pendek, berisi
+ * semua bentuk soal di kedua versi; yang kedua berukuran asli, untuk Review dan
  * hasil. */
 export const SET_CONTOH_IELTS: SetTerdaftar<SetIelts>[] = [
-  {
-    id: "contoh-ielts",
-    muat: async () => {
-      const m = await import("@/lib/simulasi/contoh/set-contoh-ielts");
-      return { set: m.SET_KECIL_IELTS, lama: m.LAMA_CONTOH_IELTS };
-    },
-  },
+  setKecilIelts("contoh-ielts"),
   {
     id: "contoh-ielts-2",
     muat: async () => {
@@ -114,6 +113,7 @@ export const SET_CONTOH_IELTS: SetTerdaftar<SetIelts>[] = [
       return { set: SET_PENUH_IELTS, lama: LAMA_CONTOH_IELTS };
     },
   },
+  setKecilIelts("contoh-ielts-3"),
 ];
 
 /** Tes sebuah set; null kalau setnya tidak terdaftar. */

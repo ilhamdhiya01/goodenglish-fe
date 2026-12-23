@@ -154,6 +154,20 @@ describe("Writing", () => {
     });
   });
 
+  it("opens the task first on a part that is still empty", async () => {
+    await mulai("writing");
+    const tab = (nama: string) => screen.getByRole("tab", { name: nama });
+    const terbuka = (nama: string) => tab(nama).getAttribute("aria-selected");
+    fireEvent.click(tab("Your answer"));
+    tulis(1, "One.");
+    await klik("Part 2");
+    expect(terbuka("Task")).toBe("true");
+    // Yang sudah ditulis tetap di jawabannya.
+    fireEvent.click(tab("Your answer"));
+    await klik("Part 1");
+    expect(terbuka("Your answer")).toBe("true");
+  });
+
   it("gives no spelling help, as in the real test", async () => {
     await mulai("writing");
     const k = screen.getByLabelText("Your answer, Part 1");
@@ -197,6 +211,8 @@ describe("Writing", () => {
     tulis(1, "Last words");
     await maju(180);
     expect(judul()).toBe("Waktu Writing habis");
+    // "Section" hanya istilah ITP.
+    expect(document.body.textContent).not.toContain("Section");
     expect(screen.getByText("1 dari 2 tugas")).toBeTruthy();
     expect(screen.getByText("Speaking, 3 bagian, 11–14 menit")).toBeTruthy();
     expect(S().ujian!.bagian.writing!.jawaban).toEqual({ 1: "Last words" });

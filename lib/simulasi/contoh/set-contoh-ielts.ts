@@ -702,7 +702,7 @@ const GARIS: TugasGrafik = {
   },
 };
 
-/** Jenis grafik lain, untuk melihat gambarnya di /dev/simulasi?tes=ielts. */
+/** Jenis grafik lain, untuk test. */
 export const GRAFIK_CONTOH = {
   garis: {
     soal: "The chart shows the average amount of water used per person in four towns between 1990 and 2020.",

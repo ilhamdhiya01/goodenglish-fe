@@ -4,7 +4,7 @@ import {
   TUJUAN_TOEIC,
   type TujuanSimulasi,
 } from "@/const/simulasi-tujuan.constant";
-import type { Tes } from "@/lib/simulasi/data";
+import type { Tes, Versi } from "@/lib/simulasi/data";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import { SKOR_IELTS } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, SKOR_ITP } from "@/lib/simulasi/skor-itp";
@@ -20,6 +20,10 @@ import { bagianUjian } from "@/lib/simulasi/ujian";
 interface InfoTes {
   nama: string;
   untuk: string;
+  /** Pemilik tesnya, untuk "Tidak dibuat atau disetujui oleh …". */
+  pemilik: string;
+  /** Lama satu set, kalau bukan jumlah menit bagiannya. */
+  lama?: string;
   /** Urut seperti tesnya. */
   bagian: (IsiBagian & { id: BagianTes })[];
   /** Di halaman set. */
@@ -35,6 +39,7 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   itp: {
     nama: "TOEFL ITP",
     untuk: "Kampus dan beasiswa dalam negeri",
+    pemilik: "ETS",
     bagian: susun("itp", ISI_BAGIAN),
     aturan: [
       "Audio diputar satu kali. Pertanyaannya hanya terdengar.",
@@ -47,6 +52,7 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   toeic: {
     nama: "TOEIC",
     untuk: "Lamaran kerja dan karier",
+    pemilik: "ETS",
     bagian: susun("toeic", ISI_BAGIAN_TOEIC),
     aturan: [
       "Audio diputar satu kali, soal berganti sendiri.",
@@ -59,7 +65,9 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   ielts: {
     nama: "IELTS",
     untuk: "Kuliah, kerja, pindah negara",
-    // Isi General Training ada di ISI_BAGIAN_IELTS.
+    pemilik: "British Council, IDP, atau Cambridge",
+    lama: "±2 jam 45 menit",
+    // Isi General Training: bagianTes.
     bagian: susun("ielts", ISI_BAGIAN_IELTS.academic),
     aturan: [
       "Audio diputar satu kali.",
@@ -73,5 +81,28 @@ export const INFO_TES: Record<Tes, InfoTes> = {
 /** Urutan tes di halaman depan. */
 export const SEMUA_TES: Tes[] = ["itp", "toeic", "ielts"];
 
-export const isiBagian = (tes: Tes, bagian: BagianTes): IsiBagian =>
-  INFO_TES[tes].bagian.find((b) => b.id === bagian)!;
+/** Bagian satu tes, urut. Di IELTS isinya mengikuti versinya. */
+export const bagianTes = (tes: Tes, versi?: Versi): InfoTes["bagian"] =>
+  tes === "ielts" && versi
+    ? susun(tes, ISI_BAGIAN_IELTS[versi])
+    : INFO_TES[tes].bagian;
+
+export const isiBagian = (
+  tes: Tes,
+  bagian: BagianTes,
+  versi?: Versi,
+): IsiBagian => bagianTes(tes, versi).find((b) => b.id === bagian)!;
+
+export const jumlahMenit = (bagian: IsiBagian[]) =>
+  bagian.reduce((n, b) => n + b.menit, 0);
+
+/** "140 soal"; di IELTS "4 bagian", karena Writing dan Speaking tidak dihitung
+ * per soal. */
+export const jumlahIsi = (bagian: IsiBagian[]): string =>
+  bagian.some((b) => b.satuan)
+    ? `${bagian.length} bagian`
+    : `${bagian.reduce((n, b) => n + b.soal, 0)} soal`;
+
+/** "60 menit", atau "11–14 menit" di Speaking. */
+export const lamaBagian = (b: IsiBagian): string =>
+  b.lama ?? `${b.menit} menit`;

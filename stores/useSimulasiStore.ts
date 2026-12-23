@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 import { load, remove, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
-import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type { Versi } from "@/lib/simulasi/data";
 import type { Jadwal } from "@/lib/simulasi/jadwal";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
@@ -34,7 +34,7 @@ interface SimulasiState {
    * wajib di IELTS. */
   buat: (set: string, mode: Mode, versi?: Versi) => void;
   /** `jadwal` wajib di Listening TOEIC dan IELTS. */
-  mulai: (set: SemuaSet, jadwal?: Jadwal) => void;
+  mulai: (set: SetTes, jadwal?: Jadwal) => void;
   /** `isi` null menghapus jawabannya. */
   jawab: (
     bagian: BagianTes,

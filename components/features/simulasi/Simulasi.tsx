@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { soalBahasIelts } from "@/lib/simulasi/bahas-ielts";
 import { soalBahas } from "@/lib/simulasi/bahas-itp";
 import { soalBahasToeic } from "@/lib/simulasi/bahas-toeic";
 import {
@@ -21,6 +22,7 @@ import {
 } from "@/lib/simulasi/hasil";
 import { kesalahanStructure } from "@/lib/simulasi/salah-itp";
 import { kesalahanPart5 } from "@/lib/simulasi/salah-toeic";
+import { BAND_AI_TERUJI } from "@/lib/simulasi/skor-ielts";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { INFO_TES, SEMUA_TES } from "@/lib/simulasi/tes";
 import {
@@ -35,19 +37,24 @@ import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { type Jejak, useJejakStore } from "@/stores/useJejakStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
+import type { Penilai } from "@/stores/usePenilaianStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { Layar, MuatSoal } from "./Bagian";
 import Beranda from "./Beranda";
+import CatatanAi from "./CatatanAi";
 import Hasil from "./Hasil";
+import HasilIelts from "./HasilIelts";
 import { useIsiSet, useLatarMati } from "./hooks";
 import Pembahasan from "./Pembahasan";
 import PilihSet from "./PilihSet";
 import { tanya } from "./tanya";
 import Tujuan from "./Tujuan";
+import UjianIelts from "./UjianIelts";
 import UjianItp from "./UjianItp";
 import UjianToeic from "./UjianToeic";
 import { BERANDA, useLayar } from "./useLayar";
+import { usePenilaian } from "./usePenilaian";
 
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
 const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
@@ -68,11 +75,20 @@ const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
 const cariSet = (daftar: SimulasiProps["daftar"], id: string | undefined) =>
   SEMUA_TES.flatMap((t) => daftar[t]).find((s) => s.id === id);
 
-/** Jawaban salah yang bisa diulang di Buku kesalahanku. */
+/** Jawaban salah yang bisa diulang di Buku kesalahanku; IELTS belum punya. */
 const kesalahanDari = (set: SetTes, h: HasilSimulasi, level: LevelId) =>
   "structure" in set
     ? kesalahanStructure(set, h, level)
-    : kesalahanPart5(set, h, level);
+    : "part1" in set
+      ? kesalahanPart5(set, h, level)
+      : [];
+
+const soalDibahas = (set: SetTes, h: HasilSimulasi) =>
+  "structure" in set
+    ? soalBahas(set, h)
+    : "part1" in set
+      ? soalBahasToeic(set, h)
+      : soalBahasIelts(set, h);
 
 interface SimulasiProps {
   /** Set yang bisa dikerjakan per tes, urut Set 1, 2, 3. Tes yang kosong tidak
@@ -82,6 +98,9 @@ interface SimulasiProps {
   owner: string;
   /** Tempat simpan hasil dan tujuan. */
   simpan?: string;
+  /** Hanya diganti di pintu coba dan test. */
+  penilai?: Penilai;
+  teruji?: boolean;
 }
 
 // Menu Simulasi: halaman depan, tujuan, set, ujian, hasil, dan pembahasan.
@@ -89,9 +108,11 @@ const Simulasi = ({
   daftar,
   owner,
   simpan = STORAGE_KEYS.simulasi,
+  penilai,
+  teruji = BAND_AI_TERUJI,
 }: SimulasiProps) => {
   const ujian = useSimulasiStore((s) => s.ujian);
-  const { hasil, tujuan, kunci } = useHasilSimulasiStore();
+  const { hasil, tujuan, nilaiAi, kunci } = useHasilSimulasiStore();
   const { layar, buka, kembali, keluar, pulihkan } = useLayar();
 
   /** Mencatat ujian yang sudah selesai. Aman dipanggil berkali-kali. */
@@ -155,10 +176,20 @@ const Simulasi = ({
   }, [layar]);
 
   const idHasil =
-    layar.nama === "hasil" || layar.nama === "bahas" ? layar.id : null;
+    layar.nama === "hasil" || layar.nama === "bahas" || layar.nama === "nilai"
+      ? layar.id
+      : null;
   const h = hasil.find((x) => x.id === idHasil);
   const idSet = layar.nama === "ujian" ? ujian?.set : h?.set;
   const isi = useIsiSet(cariSet(daftar, idSet));
+
+  const isiSet = isi.isi?.set;
+  const penilaian = usePenilaian(
+    owner,
+    isiSet && !("structure" in isiSet) && !("part1" in isiSet) ? isiSet : null,
+    h ?? null,
+    penilai,
+  );
 
   useLatarMati(kotak, layar.nama === "ujian" && !!isi.isi);
 
@@ -180,7 +211,7 @@ const Simulasi = ({
     const jejak: Jejak[] = [];
     if (nama !== "beranda")
       jejak.push({ label: "Simulasi tes", onClick: keluar });
-    if (nama === "hasil" || nama === "bahas")
+    if (nama === "hasil" || nama === "bahas" || nama === "nilai")
       jejak.push(
         {
           label: namaTes,
@@ -191,7 +222,11 @@ const Simulasi = ({
                 : { nama: "tujuan", tes, dari: "beranda" },
             ),
         },
-        { label: nama === "hasil" ? "Hasil" : "Pembahasan" },
+        {
+          label: { hasil: "Hasil", bahas: "Pembahasan", nilai: "Catatan AI" }[
+            nama
+          ],
+        },
       );
     else if (nama !== "beranda") jejak.push({ label: namaTes });
     useJejakStore.getState().setJejak(jejak);
@@ -214,7 +249,7 @@ const Simulasi = ({
       const yang = `${t === tes ? "" : `${INFO_TES[t].nama} `}Set ${no}`;
       if (!(await bolehGanti(lama, yang))) return;
     }
-    useSimulasiStore.getState().buat(id, mode);
+    useSimulasiStore.getState().buat(id, mode, aktif?.versi);
     buka({ nama: "ujian" });
   };
 
@@ -229,8 +264,8 @@ const Simulasi = ({
           awal={tujuan[tes]}
           ke={layar.dari === "set" ? "Pilih set" : "Simulasi tes"}
           onKembali={() => naik(layar.dari)}
-          onPakai={(id, angka) => {
-            useHasilSimulasiStore.getState().pilihTujuan(tes, id, angka);
+          onPakai={(id, angka, versi) => {
+            useHasilSimulasiStore.getState().pilihTujuan(tes, id, angka, versi);
             kembali({ nama: "set", tes });
           }}
         />
@@ -241,6 +276,8 @@ const Simulasi = ({
           tes={tes}
           set={set}
           hasil={hasil}
+          nilaiAi={nilaiAi}
+          teruji={teruji}
           tujuan={aktif}
           awal={layar.awal}
           onKembali={() => kembali(BERANDA)}
@@ -259,8 +296,15 @@ const Simulasi = ({
               onSelesai={onSelesai}
               onKeluar={keluar}
             />
-          ) : (
+          ) : "part1" in isi.isi.set ? (
             <UjianToeic
+              set={isi.isi.set}
+              lama={isi.isi.lama}
+              onSelesai={onSelesai}
+              onKeluar={keluar}
+            />
+          ) : (
+            <UjianIelts
               set={isi.isi.set}
               lama={isi.isi.lama}
               onSelesai={onSelesai}
@@ -274,7 +318,12 @@ const Simulasi = ({
           <MuatSoal gagal={isi.gagal} onCoba={isi.cobaLagi} />
         </Layar>
       );
-    if ((layar.nama === "hasil" || layar.nama === "bahas") && h) {
+    if (
+      (layar.nama === "hasil" ||
+        layar.nama === "bahas" ||
+        layar.nama === "nilai") &&
+      h
+    ) {
       const no = set.indexOf(h.set) + 1;
       if (!isi.isi)
         return (
@@ -292,48 +341,74 @@ const Simulasi = ({
             judul={`Hasil ${namaTes}`}
             set={h.set}
             no={no}
-            soal={
-              "structure" in isi.isi.set
-                ? soalBahas(isi.isi.set, h)
-                : soalBahasToeic(isi.isi.set, h)
-            }
+            soal={soalDibahas(isi.isi.set, h)}
             onKembali={() => kembali({ ...layar, nama: "hasil" })}
           />
         );
-      const berikut = set.findIndex((id) => !hasilTerakhir(hasil, id, "penuh"));
-      return (
-        <Hasil
-          set={isi.isi.set}
-          no={no}
-          hasil={h}
-          ulangan={ulangan(hasil, h)}
-          target={aktif?.target ?? null}
-          ke={layar.dari === "set" ? "Pilih set" : "Simulasi tes"}
-          lanjut={
-            h.mode !== "penuh"
-              ? {
-                  label: "Bagian lain",
+      // Versi yang sama dengan halaman set yang akan dibuka.
+      const versi = aktif?.versi ?? h.versi;
+      const berikut = set.findIndex(
+        (id) => !hasilTerakhir(hasil, id, "penuh", versi),
+      );
+      const umum = {
+        no,
+        hasil: h,
+        ulangan: ulangan(hasil, h),
+        ke: layar.dari === "set" ? "Pilih set" : "Simulasi tes",
+        lanjut:
+          h.mode !== "penuh"
+            ? {
+                label: "Bagian lain",
+                onClick: () =>
+                  buka({
+                    nama: "set",
+                    tes,
+                    awal: { set: h.set, mode: h.mode },
+                  }),
+              }
+            : berikut < 0
+              ? { label: "Pilih set", onClick: () => naik("set") }
+              : {
+                  label: `Kerjakan Set ${berikut + 1}`,
                   onClick: () =>
                     buka({
                       nama: "set",
                       tes,
-                      awal: { set: h.set, mode: h.mode },
+                      awal: { set: set[berikut], mode: "penuh" },
                     }),
-                }
-              : berikut < 0
-                ? { label: "Pilih set", onClick: () => naik("set") }
-                : {
-                    label: `Kerjakan Set ${berikut + 1}`,
-                    onClick: () =>
-                      buka({
-                        nama: "set",
-                        tes,
-                        awal: { set: set[berikut], mode: "penuh" },
-                      }),
-                  }
+                },
+        onBahas: () => buka({ nama: "bahas", id: h.id, dari: layar.dari }),
+        onKembali: () => naik(layar.dari),
+      };
+      const isiHasil = isi.isi.set;
+      if ("structure" in isiHasil || "part1" in isiHasil)
+        return (
+          <Hasil {...umum} set={isiHasil} target={aktif?.target ?? null} />
+        );
+      if (layar.nama === "nilai")
+        return (
+          <CatatanAi
+            set={isiHasil}
+            hasil={h}
+            penilaian={penilaian}
+            awal={layar.tugas}
+            teruji={teruji}
+            onKembali={() =>
+              kembali({ nama: "hasil", id: h.id, dari: layar.dari })
+            }
+          />
+        );
+      return (
+        <HasilIelts
+          {...umum}
+          set={isiHasil}
+          // Targetnya untuk versi tujuan yang sedang dipakai saja.
+          tujuan={aktif?.versi === h.versi ? aktif : null}
+          penilaian={penilaian}
+          teruji={teruji}
+          onNilai={(tugas) =>
+            buka({ nama: "nilai", id: h.id, dari: layar.dari, tugas })
           }
-          onBahas={() => buka({ ...layar, nama: "bahas" })}
-          onKembali={() => naik(layar.dari)}
         />
       );
     }
@@ -342,8 +417,11 @@ const Simulasi = ({
         daftar={SEMUA_TES.map((t) => ({
           tes: t,
           set: daftar[t].map((s) => s.id),
+          versi: tujuanTes(t)?.versi,
         })).filter((d) => d.set.length)}
         hasil={hasil}
+        nilaiAi={nilaiAi}
+        teruji={teruji}
         ujian={ujian}
         onBuka={(t) =>
           buka(

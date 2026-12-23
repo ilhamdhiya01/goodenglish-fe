@@ -2,7 +2,7 @@ import {
   TUJUAN_ITP,
   type TujuanSimulasi,
 } from "@/const/simulasi-tujuan.constant";
-import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type {
   HasilSimulasi,
   TujuanTersimpan,
@@ -34,10 +34,7 @@ import {
 export type { HasilSimulasi, TujuanTersimpan };
 
 /** Hasil satu ujian; null kalau belum selesai atau bukan dari set ini. */
-export const hasilDari = (
-  set: SemuaSet,
-  ujian: Ujian,
-): HasilSimulasi | null => {
+export const hasilDari = (set: SetTes, ujian: Ujian): HasilSimulasi | null => {
   const [tes, nilai] =
     "structure" in set
       ? (["itp", nilaiItp(set, ujian, null)] as const)
@@ -121,6 +118,8 @@ export interface TujuanAktif {
   label: string;
   /** Null = tanpa target. */
   target: number | null;
+  /** Lihat TujuanSimulasi. */
+  tertulis?: string;
   /** Targetnya berlaku di tiap bagian, bukan untuk skor total. */
   tiapBagian?: true;
   /** Selalu ada di IELTS. */
@@ -139,6 +138,7 @@ export const tujuanAktif = (
   return {
     label: x.label,
     target: x.target === "isi" ? t!.isi : x.target,
+    ...(x.tertulis && { tertulis: x.tertulis }),
     ...(x.tiapBagian && { tiapBagian: x.tiapBagian }),
     ...(versi && { versi }),
   };

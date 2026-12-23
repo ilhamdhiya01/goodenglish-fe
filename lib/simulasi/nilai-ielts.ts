@@ -70,6 +70,19 @@ export const bandAi = (
   return satu && dua ? rentangBand(bandWriting(satu.band, dua.band)) : null;
 };
 
+/** Kriteria satu tugas dengan band-nya, dan rata-ratanya dibulatkan ke
+ * setengah terdekat. Band null selama penilainya belum teruji. */
+export const bandTugas = (
+  { band, kriteria }: NilaiAi,
+  teruji = BAND_AI_TERUJI,
+): {
+  band: number | null;
+  kriteria: { id: string; band: number | null; catatan: string }[];
+} => ({
+  band: teruji ? Math.floor(band * 2 + 0.5) / 2 : null,
+  kriteria: kriteria.map((k) => ({ ...k, band: teruji ? k.band : null })),
+});
+
 export const nilaiBagianIelts = (
   set: SetIelts,
   versi: Versi,

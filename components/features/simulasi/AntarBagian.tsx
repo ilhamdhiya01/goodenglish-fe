@@ -79,7 +79,9 @@ const AntarBagian = ({
   );
 
   if (habis) {
-    const seksi = [NAMA_BAGIAN[tadi].seksi, pendek].filter(Boolean).join(" · ");
+    // "Section" hanya istilah ITP.
+    const seksi =
+      tes === "itp" ? `${NAMA_BAGIAN[tadi].seksi} · ${pendek}` : pendek;
     const [a, b] = [isi(tadi), isi(berikut)];
     return (
       <LayarUjian

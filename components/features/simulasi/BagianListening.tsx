@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-import type { SemuaSet } from "@/lib/simulasi/daftar-set";
+import type { SetTes } from "@/lib/simulasi/daftar-set";
 import {
   type Jadwal,
   posisiListening,
@@ -58,7 +58,7 @@ const seharusnya = (jadwal: Jadwal, mulai: number): Seharusnya => {
 };
 
 /** Yang berbeda di tiap tes. */
-const isiTes = (set: SemuaSet, lama: LamaAudio) => {
+const isiTes = (set: SetTes, lama: LamaAudio) => {
   if ("structure" in set) {
     const jadwal = buatJadwal(set, lama);
     return {
@@ -93,7 +93,7 @@ const isiTes = (set: SemuaSet, lama: LamaAudio) => {
 };
 
 interface BagianListeningProps {
-  set: SemuaSet;
+  set: SetTes;
   lama: LamaAudio;
   /** Kosong selama bagian ini belum dimulai. */
   catatan?: CatatanBagian;

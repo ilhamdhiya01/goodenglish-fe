@@ -6,25 +6,31 @@ import type { Blok } from "@/lib/simulasi/toeic.types";
 
 type Jenis<T extends Blok["tipe"]> = Extract<Blok, { tipe: T }>;
 
-/** Tulisan dengan rumpang bernomor; yang sedang dikerjakan disorot. */
+/** Rumpang bernomor; yang sedang dikerjakan disorot. */
+export const Rumpang = ({ no, kini }: { no: number; kini?: number }) => {
+  const Tag = no === kini ? "mark" : "span";
+  return (
+    <Tag
+      className={classNames(
+        "inline-block min-w-16 border-b-2 px-2 text-center leading-[22px] font-bold",
+        no === kini
+          ? "border-accent bg-accent-tint text-accent-edge"
+          : "border-ink-2 text-ink-2",
+      )}
+    >
+      {no}
+    </Tag>
+  );
+};
+
 const Tulisan = ({ teks, kini }: { teks: string; kini?: number }) =>
-  pecahRumpang(teks).map(({ teks: t, no }, i) => {
-    if (no === null) return <React.Fragment key={i}>{t}</React.Fragment>;
-    const Tag = no === kini ? "mark" : "span";
-    return (
-      <Tag
-        key={i}
-        className={classNames(
-          "inline-block min-w-16 border-b-2 px-2 text-center leading-[22px] font-bold",
-          no === kini
-            ? "border-accent bg-accent-tint text-accent-edge"
-            : "border-ink-2 text-ink-2",
-        )}
-      >
-        {no}
-      </Tag>
-    );
-  });
+  pecahRumpang(teks).map(({ teks: t, no }, i) =>
+    no === null ? (
+      <React.Fragment key={i}>{t}</React.Fragment>
+    ) : (
+      <Rumpang key={i} no={no} kini={kini} />
+    ),
+  );
 
 /** Label dan nilainya. */
 const Isian = ({ isi, kini }: { isi: [string, string][]; kini?: number }) => (

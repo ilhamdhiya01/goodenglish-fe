@@ -11,6 +11,8 @@ export interface TujuanSimulasi {
   label: string;
   /** Angka, "isi" = pelajar mengisi sendiri, null = tanpa target. */
   target: number | "isi" | null;
+  /** Angkanya seperti ditulis sumbernya, kalau bukan `target` apa adanya. */
+  tertulis?: string;
   /** Asal angkanya, dengan tahun. */
   sumber: string;
   /** Targetnya berlaku di tiap bagian, bukan untuk skor total. */
@@ -76,6 +78,7 @@ export const TUJUAN_IELTS: TujuanSimulasi[] = [
     id: "s3-luar-negeri",
     label: "S3 luar negeri",
     target: 7,
+    tertulis: "7,0",
     sumber: "LPDP 2026",
     versi: ["academic"],
   },
@@ -83,6 +86,7 @@ export const TUJUAN_IELTS: TujuanSimulasi[] = [
     id: "s2-dalam-negeri",
     label: "S2 dalam negeri",
     target: 6,
+    tertulis: "6,0",
     sumber: "LPDP 2026",
     versi: ["academic"],
   },
@@ -98,6 +102,7 @@ export const TUJUAN_IELTS: TujuanSimulasi[] = [
     id: "kanada",
     label: "Pindah ke Kanada",
     target: 6,
+    tertulis: "6,0",
     sumber: "Express Entry CLB 7",
     tiapBagian: true,
     versi: ["umum"],

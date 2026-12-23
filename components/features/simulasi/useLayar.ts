@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { Tes } from "@/lib/simulasi/data";
+import type { Tes, TugasAi } from "@/lib/simulasi/data";
 import { keadaan, type Mode, sudahDimulai } from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
@@ -12,7 +12,9 @@ export type LayarBuka =
   | { nama: "tujuan"; tes: Tes; dari: "beranda" | "set" }
   | { nama: "set"; tes: Tes; awal?: { set: string; mode: Mode } }
   | { nama: "ujian" }
-  | { nama: "hasil" | "bahas"; id: string; dari: "beranda" | "set" };
+  | { nama: "hasil" | "bahas"; id: string; dari: "beranda" | "set" }
+  /** Catatan AI (IELTS), terbuka di `tugas`. */
+  | { nama: "nilai"; id: string; dari: "beranda" | "set"; tugas: TugasAi };
 
 export const BERANDA: LayarBuka = { nama: "beranda" };
 

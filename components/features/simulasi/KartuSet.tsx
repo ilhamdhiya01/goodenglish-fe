@@ -96,7 +96,9 @@ const Lembar = ({ no, selesai }: { no: number; selesai: boolean }) => (
 interface KartuSetProps {
   no: number;
   on: boolean;
-  /** "490–500"; kosong selama ujian penuhnya belum selesai. */
+  /** Ujian penuhnya sudah selesai. */
+  selesai: boolean;
+  /** "490–500"; kosong kalau skornya belum ada. */
   skor: string | null;
   ulangan: boolean;
   onPilih: () => void;
@@ -104,7 +106,14 @@ interface KartuSetProps {
 
 // Kartu satu set, gaya Pilihan (Ganti tujuan belajar) dengan gambar di atas.
 // Tiga kartu tetap sejajar di HP.
-const KartuSet = ({ no, on, skor, ulangan, onPilih }: KartuSetProps) => (
+const KartuSet = ({
+  no,
+  on,
+  selesai,
+  skor,
+  ulangan,
+  onPilih,
+}: KartuSetProps) => (
   <button
     type="button"
     aria-pressed={on}
@@ -123,7 +132,7 @@ const KartuSet = ({ no, on, skor, ulangan, onPilih }: KartuSetProps) => (
         on ? "bg-accent-tint" : "bg-sunken",
       )}
     >
-      <Lembar no={no} selesai={!!skor} />
+      <Lembar no={no} selesai={selesai} />
     </span>
     <span className="flex flex-col gap-px px-[11px] pt-2 pb-2.5 md:px-4 md:pt-[11px] md:pb-[13px]">
       <span className={classNames("text-base leading-[21px]", TEBAL)}>
@@ -135,7 +144,9 @@ const KartuSet = ({ no, on, skor, ulangan, onPilih }: KartuSetProps) => (
           {skor}
         </span>
       ) : (
-        <span className="text-[13.5px] leading-[19px] text-ink-2">Belum</span>
+        <span className="text-[13.5px] leading-[19px] text-ink-2">
+          {selesai ? "Selesai" : "Belum"}
+        </span>
       )}
       {ulangan && (
         <span className="text-xs leading-[17px] text-ink-2">Ulangan</span>
