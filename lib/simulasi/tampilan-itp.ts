@@ -1,0 +1,162 @@
+import type { JadwalListening, Langkah } from "@/lib/simulasi/jadwal-itp";
+import type { Bacaan, BagianItp, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { Jawaban } from "@/lib/simulasi/ujian";
+
+// Hitungan dan teks untuk layar ujian ITP. Semuanya fungsi murni.
+
+export const HURUF = ["A", "B", "C", "D"] as const;
+
+/** Nama bagian di layar, urut seperti tesnya. */
+export const NAMA_BAGIAN: Record<
+  BagianItp,
+  { seksi: string; pendek: string; panjang: string }
+> = {
+  listening: {
+    seksi: "Section 1",
+    pendek: "Listening",
+    panjang: "Listening",
+  },
+  structure: {
+    seksi: "Section 2",
+    pendek: "Structure",
+    panjang: "Structure & Written Expression",
+  },
+  reading: { seksi: "Section 3", pendek: "Reading", panjang: "Reading" },
+};
+
+export const nomorBagian = (set: SetItp, bagian: BagianItp): number[] => {
+  if (bagian === "structure") return set.structure.map((s) => s.no);
+  return set[bagian].flatMap((x) => x.soal.map((s) => s.no));
+};
+
+export const jumlahTerjawab = (nomor: number[], jawaban: Jawaban) =>
+  nomor.filter((no) => jawaban[no] !== undefined).length;
+
+/** Indeks soal kosong pertama; soal terakhir kalau semuanya sudah terisi. */
+export const kosongPertama = (nomor: number[], jawaban: Jawaban): number => {
+  const i = nomor.findIndex((no) => jawaban[no] === undefined);
+  return i < 0 ? nomor.length - 1 : i;
+};
+
+const detikBulat = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
+
+/** "41:08" */
+export const jam = (ms: number): string => {
+  const d = detikBulat(ms);
+  return `${Math.floor(d / 60)}:${String(d % 60).padStart(2, "0")}`;
+};
+
+/** "14 menit 32 detik", untuk dialog keluar. */
+export const lamaTepat = (ms: number): string => {
+  const d = detikBulat(ms);
+  const [m, s] = [Math.floor(d / 60), d % 60];
+  return [m && `${m} menit`, (s || !m) && `${s} detik`]
+    .filter(Boolean)
+    .join(" ");
+};
+
+/** "6 menit"; di bawah satu menit "40 detik". */
+export const lamaKasar = (ms: number): string => {
+  const d = detikBulat(ms);
+  return d < 60 ? `${d} detik` : `${Math.floor(d / 60)} menit`;
+};
+
+/** Lama satu bagian dalam menit bulat; set contoh kurang dari semenit. */
+export const menit = (ms: number) => Math.max(1, Math.round(ms / 60_000));
+
+/**
+ * Sisa waktu untuk pembaca layar. Isinya hanya berubah di menit ke-10, 5, dan
+ * 1, jadi tidak dibacakan tiap detik.
+ */
+export const kabarSisa = (ms: number): string => {
+  const batas = [1, 5, 10].find((m) => ms <= m * 60_000);
+  if (!batas || ms <= 0) return "";
+  return batas === 1 ? "1 minute left" : `${batas} minutes left`;
+};
+
+/** [13, 14, 15, 18] → "13–15, 18" */
+export const rentangNomor = (nomor: number[]): string => {
+  const kelompok: number[][] = [];
+  [...nomor]
+    .sort((a, b) => a - b)
+    .forEach((no) => {
+      const akhir = kelompok.at(-1);
+      if (akhir?.at(-1) === no - 1) akhir.push(no);
+      else kelompok.push([no]);
+    });
+  return kelompok
+    .map((k) => (k.length > 1 ? `${k[0]}–${k.at(-1)}` : `${k[0]}`))
+    .join(", ");
+};
+
+/** Soal yang sedang atau berikutnya ditanyakan; null kalau sudah tidak ada. */
+export const soalBerikut = (
+  jadwal: JadwalListening,
+  lewat: number,
+): number | null =>
+  jadwal.langkah.find((l) => l.selesai > lewat && l.no !== null)?.no ?? null;
+
+/** Yang datang setelah satu jeda, untuk "Next … in 7 seconds". */
+export const sesudahJeda = (jadwal: JadwalListening, jeda: Langkah): string => {
+  const l = jadwal.langkah.find((x) => x.mulai >= jeda.selesai);
+  if (!l) return "Section ends";
+  if (l.jenis === "petunjuk") return "Next part";
+  if (l.no !== null) return "Next question";
+  return l.part === "B" ? "Next conversation" : "Next talk";
+};
+
+/** Potongan kalimat Written Expression; `pilihan` = 0–3 untuk yang bergaris. */
+export const pecahKalimat = (
+  kalimat: string,
+): { teks: string; pilihan: 0 | 1 | 2 | 3 | null }[] =>
+  kalimat
+    .split(/\[([^[\]]+)\]/)
+    .map((teks, i) => ({
+      teks,
+      pilihan: i % 2 ? (((i - 1) / 2) as 0 | 1 | 2 | 3) : null,
+    }))
+    .filter((p) => p.teks);
+
+/** Potongan teks yang disorot di satu paragraf (barisnya disambung spasi). */
+export interface Sorot {
+  paragraf: number;
+  mulai: number;
+  akhir: number;
+}
+
+/**
+ * Kata yang disebut soal ("The word "brace" in line 10 …"), dicari mulai dari
+ * barisnya. Null kalau soalnya tidak mengutip kata, atau katanya tidak ada di
+ * bacaan.
+ */
+export const sorotKata = (bacaan: Bacaan, tanya: string): Sorot | null => {
+  const kata = /\b(?:word|phrase|expression)s?\b[^"“]*["“]([^"”]+)["”]/i
+    .exec(tanya)?.[1]
+    .replace(/[.,;:!?]+$/, "");
+  if (!kata) return null;
+  const mulaiBaris = Number(/\blines?\s+(\d+)/i.exec(tanya)?.[1] ?? 1);
+  const pola = new RegExp(
+    `(?<![\\w-])${kata.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`,
+    "gi",
+  );
+  let nomor = 1;
+  for (const [paragraf, baris] of bacaan.paragraf.entries()) {
+    const lompat = Math.max(0, mulaiBaris - nomor);
+    nomor += baris.length;
+    if (lompat >= baris.length) continue;
+    // Panjang baris-baris sebelumnya, masing-masing dengan satu spasi.
+    pola.lastIndex = baris
+      .slice(0, lompat)
+      .reduce((n, b) => n + b.length + 1, 0);
+    const m = pola.exec(baris.join(" "));
+    if (m) return { paragraf, mulai: m.index, akhir: pola.lastIndex };
+  }
+  return null;
+};
+
+/** Petunjuk tiap part. Suaranya (petunjuk-a/b/c.mp3) membacakan teks ini. */
+export const TEKS_PETUNJUK: Record<Langkah["part"], string> = {
+  A: "You will hear short conversations between two people. After each conversation, you will hear a question about it. Each is played once, and the question is not written on the screen. Choose the best answer, A, B, C, or D.",
+  B: "You will hear longer conversations. After each conversation, you will hear several questions. Each is played once, and the questions are not written on the screen. Choose the best answer, A, B, C, or D.",
+  C: "You will hear several short talks. After each talk, you will hear some questions. Each is played once, and the questions are not written on the screen. Choose the best answer, A, B, C, or D.",
+};
