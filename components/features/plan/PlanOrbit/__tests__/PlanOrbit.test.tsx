@@ -1,4 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import React, { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -87,6 +93,104 @@ describe("PlanOrbit", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Ulang, selesai" }));
     expect(screen.getByText("Selesai")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Buka" })).toBeNull();
+  });
+
+  // Drags the ring by dx, dy px. 3 steps on a 300px oval: one step ≈ 314px.
+  const drag = (dx: number, dy = 0) => {
+    const ring = screen.getByRole("radiogroup");
+    ring.setPointerCapture = vi.fn();
+    Object.defineProperty(ring, "offsetWidth", {
+      value: 300,
+      configurable: true,
+    });
+    const at = (clientX: number, clientY: number) => ({
+      pointerId: 1,
+      isPrimary: true,
+      button: 0,
+      clientX,
+      clientY,
+    });
+    const x = 500 + Math.sign(dx) * 10;
+    fireEvent.pointerDown(ring, at(500, 100));
+    fireEvent.pointerMove(ring, at(x, 100 + dy));
+    fireEvent.pointerMove(ring, at(x + dx, 100 + dy));
+    fireEvent.pointerUp(ring, at(x + dx, 100 + dy));
+  };
+
+  it.each([
+    ["to the left: the next step", -200, 0, "Masuk"],
+    ["to the right: the one before", 200, 0, "Ulang, selesai"],
+    ["a short swipe is enough", -50, 0, "Masuk"],
+    ["a nudge falls back", -30, 0, "Kata · 2/6"],
+    ["two steps far", -600, 0, "Ulang, selesai"],
+    ["up or down is a page scroll", -20, 200, "Kata · 2/6"],
+  ])("dragging the ring %s", (_, dx, dy, front) => {
+    render(<Orbit />);
+    drag(dx, dy);
+    expect(screen.getByRole("radio", { name: front })).toBeChecked();
+  });
+
+  it("swipes in a row, before the turn ends, each go one further", () => {
+    render(<Orbit />);
+    drag(-50);
+    drag(-50);
+    expect(screen.getByRole("radio", { name: "Ulang, selesai" })).toBeChecked();
+    drag(50);
+    expect(screen.getByRole("radio", { name: "Masuk" })).toBeChecked();
+  });
+
+  it.each([
+    ["a moving finger: the ring goes on at its speed", 0, true],
+    ["a finger held still: it starts from rest", 200, false],
+  ])("on release, %s", (_, held, moves) => {
+    vi.useFakeTimers({
+      toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"],
+    });
+    try {
+      render(<Orbit />);
+      act(() => vi.advanceTimersByTime(2000));
+      const ring = screen.getByRole("radiogroup");
+      ring.setPointerCapture = vi.fn();
+      Object.defineProperty(ring, "offsetWidth", { value: 300 });
+      const send = (
+        type: "pointerDown" | "pointerMove" | "pointerUp",
+        clientX: number,
+        t: number,
+      ) => {
+        const e = createEvent[type](ring, {
+          pointerId: 1,
+          isPrimary: true,
+          button: 0,
+          clientX,
+          clientY: 100,
+        });
+        Object.defineProperty(e, "timeStamp", { value: t });
+        fireEvent(ring, e);
+      };
+      send("pointerDown", 500, 0);
+      for (let i = 1; i <= 6; i++) send("pointerMove", 500 - i * 15, i * 16);
+      send("pointerUp", 410, 6 * 16 + held);
+      const ball = screen.getByRole("radio", { name: "Masuk" });
+      const left = () => parseFloat(ball.style.left);
+      const was = left();
+      act(() => vi.advanceTimersByTime(64));
+      expect(Math.abs(left() - was) > 2).toBe(moves);
+      act(() => vi.advanceTimersByTime(1000));
+      expect(ball).toBeChecked();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("a press that leaves the ring doesn't turn it when the mouse is back", () => {
+    render(<Orbit />);
+    const ring = screen.getByRole("radiogroup");
+    ring.setPointerCapture = vi.fn();
+    const p = { pointerId: 1, isPrimary: true, button: 0, clientY: 100 };
+    fireEvent.pointerDown(ring, { ...p, clientX: 500 });
+    fireEvent.pointerLeave(ring, { ...p, clientX: 500 });
+    fireEvent.pointerMove(ring, { ...p, clientX: 300 });
+    expect(ring.setPointerCapture).not.toHaveBeenCalled();
   });
 
   it("the sentence step shows its form in place of Buka", () => {

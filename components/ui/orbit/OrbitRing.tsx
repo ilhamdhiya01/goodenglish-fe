@@ -57,11 +57,24 @@ interface OrbitRingProps {
 }
 
 const SPIN_MS = 700;
+/** The shortest a turn gets when it carries on from a fast swipe. */
+const SPIN_MIN_MS = 250;
+/** A finger still for this long lets go of a ring at rest. */
+const STILL_MS = 60;
 /** Gear teeth per item turned (one click each). */
 const TEETH = 9;
+/** Px a press moves sideways before it turns the ring (less = a tap). */
+const DRAG_PX = 6;
+/** Px of a short swipe that already goes on to the next item, however far
+ * apart the balls are. */
+const SWIPE_PX = 40;
 const ease = (k: number) =>
   k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const easeIn = (k: number) => k * k * k;
+/** Like `ease`, but starting at speed s (1 = steady, at most 3 = already at
+ * its fastest) instead of from rest. */
+const easeFrom = (s: number, k: number) =>
+  k * k * (3 - 2 * k) + s * k * (1 - k) * (1 - k);
 /** Past the end and back: the bounce of a ball reaching the oval. */
 const easeBack = (k: number) =>
   1 + 2.9 * Math.pow(k - 1, 3) + 1.9 * Math.pow(k - 1, 2);
@@ -69,6 +82,9 @@ const clamp = (k: number) => Math.max(0, Math.min(1, k));
 /** The short way round from one angle to another. */
 const near = (d: number) =>
   ((((d + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+/** Items to turn (the short way) from rotation `from` to item `to`. */
+const turnTo = (to: number, from: number, n: number) =>
+  ((((to - from) % n) + n * 1.5) % n) - n / 2;
 
 interface Move {
   /** New balls, in the order they come out. */
@@ -95,8 +111,10 @@ const setStyle = (node: HTMLElement, style: React.CSSProperties) =>
 
 // Balls riding an oval around a core; the chosen one is in front, large.
 // Picking another turns the ring the short way, with a gear sound (a click
-// per tooth, a clack when it stops; silent with reduced motion). A radio
-// group: ← → (and ↑ ↓) move the choice, focus follows it. Shared by
+// per tooth, a clack when it stops; silent with reduced motion). A finger or
+// the mouse can also drag the ring sideways: the balls follow, and the one
+// nearest the front is picked on release (up/down still scrolls the page). A
+// radio group: ← → (and ↑ ↓) move the choice, focus follows it. Shared by
 // Rencana's steps and Menyimak's stages.
 const OrbitRing = ({
   label,
@@ -115,6 +133,23 @@ const OrbitRing = ({
   const ballRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const nameRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const ghostRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const spinRef = useRef(0);
+  // How fast the ring turns now (items per ms), by a spin or a finger.
+  const speedRef = useRef(0);
+  // The press on the ring; `on` once it became a drag (kept after the
+  // release, so the click that follows doesn't pick a ball).
+  const dragRef = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    on: boolean;
+    from: number;
+    perPx: number;
+    /** Of the last move. */
+    t: number;
+  } | null>(null);
+  // Counts releases: the ring settles even on the ball it started from.
+  const [drops, setDrops] = useState(0);
 
   const coreTop = parseFloat(g.coreTop ?? "42%");
   const angleOf = (i: number, n: number, r: number) =>
@@ -261,19 +296,31 @@ const OrbitRing = ({
   useEffect(() => {
     const target = current;
     const from = rotRef.current;
-    const d = ((((target - from) % count) + count * 1.5) % count) - count / 2;
+    const d = turnTo(target, from, count);
     const still = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    // A ring already turning this way carries on at its speed: no stop
+    // between the finger (or the turn before) and this turn.
+    const speed = Math.max(0, d && speedRef.current / d);
+    const ms = speed
+      ? Math.min(SPIN_MS, Math.max(SPIN_MIN_MS, 3 / speed))
+      : SPIN_MS;
+    const start = Math.min(3, speed * ms);
     const t0 = performance.now();
+    let last = t0;
     const teethAll = Math.round(Math.abs(d) * TEETH);
     let teeth = 0;
-    let raf = 0;
     const step = (now: number) => {
-      const k = still ? 1 : Math.min(1, (now - t0) / SPIN_MS);
-      rotRef.current = k < 1 ? from + d * ease(k) : target;
-      if (k < 1) paintRef.current();
-      else setRot(target);
+      const k = still ? 1 : clamp((now - t0) / ms);
+      const was = rotRef.current;
+      rotRef.current =
+        k < 1 ? from + d * (start ? easeFrom(start, k) : ease(k)) : target;
+      speedRef.current =
+        k < 1 && now > last ? (rotRef.current - was) / (now - last) : 0;
+      last = now;
+      paintRef.current();
+      if (k === 1) setRot(target);
       if (d !== 0 && !still) {
         const passed = Math.floor(
           Math.abs(rotRef.current - from) * TEETH + 1e-6,
@@ -283,12 +330,12 @@ const OrbitRing = ({
           gearClick();
         }
       }
-      if (k < 1) raf = requestAnimationFrame(step);
+      if (k < 1) spinRef.current = requestAnimationFrame(step);
       else if (d !== 0 && !still) gearClick(true);
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [current, count]);
+    spinRef.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(spinRef.current);
+  }, [current, count, drops]);
 
   // Ready the gear sound in idle time, once the page has had a press or a
   // key (browsers only let audio start after one), so the first turn
@@ -329,6 +376,78 @@ const OrbitRing = ({
     onPick((current + step + count) % count);
   };
 
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (!e.isPrimary || e.button !== 0 || count < 2) return;
+    dragRef.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      on: false,
+      from: 0,
+      perPx: 0,
+      t: 0,
+    };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const p = dragRef.current;
+    if (p?.id !== e.pointerId) return;
+    if (!p.on) {
+      const dx = Math.abs(e.clientX - p.x);
+      if (dx < DRAG_PX || dx < Math.abs(e.clientY - p.y)) return;
+      // From here the pointer turns the ring, not the running spin.
+      cancelAnimationFrame(spinRef.current);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      p.on = true;
+      p.x = e.clientX;
+      p.from = rotRef.current;
+      // The balls in front move along with the pointer.
+      p.perPx = count / (Math.PI * e.currentTarget.offsetWidth);
+      p.t = e.timeStamp;
+      speedRef.current = 0;
+    }
+    const before = rotRef.current;
+    const was = Math.floor(before * TEETH);
+    rotRef.current = p.from - (e.clientX - p.x) * p.perPx;
+    const dt = e.timeStamp - p.t;
+    if (dt > 0) {
+      // Smoothed: single moves are uneven.
+      speedRef.current =
+        (speedRef.current + (rotRef.current - before) / dt) / 2;
+      p.t = e.timeStamp;
+    }
+    paintRef.current();
+    if (
+      Math.floor(rotRef.current * TEETH) !== was &&
+      // Before the first tap audio can't start: clicks would pile up.
+      navigator.userActivation?.hasBeenActive &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      gearClick();
+  };
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const p = dragRef.current;
+    if (p?.id !== e.pointerId) return;
+    p.id = -1;
+    if (!p.on) return;
+    if (e.timeStamp - p.t > STILL_MS) speedRef.current = 0;
+    setDrops((n) => n + 1);
+    // Cancelled = the browser took the gesture over (a page scroll).
+    if (e.type === "pointercancel") return;
+    const dx = e.clientX - p.x;
+    // Counted from the chosen ball, not from where a running spin was: quick
+    // swipes in a row each go one further.
+    const base = Math.round(p.from + turnTo(current, p.from, count));
+    const nearest = Math.round(rotRef.current);
+    const i =
+      Math.abs(dx) <= SWIPE_PX
+        ? base
+        : dx < 0
+          ? Math.max(nearest, base + 1)
+          : Math.min(nearest, base - 1);
+    const to = ((i % count) + count) % count;
+    if (to !== current) onPick(to);
+  };
+
   return (
     <div
       ref={groupRef}
@@ -336,7 +455,21 @@ const OrbitRing = ({
       aria-label={label}
       data-guide={rest["data-guide"]}
       onKeyDown={onKeyDown}
-      className="relative isolate mx-auto"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      // Left before it became a drag: the release won't be seen here.
+      onPointerLeave={() => {
+        if (!dragRef.current?.on) dragRef.current = null;
+      }}
+      // A keyboard click (detail 0) is never the end of a drag.
+      onClickCapture={(e) => {
+        if (dragRef.current?.on && e.detail > 0) e.stopPropagation();
+      }}
+      // The browser's own image drag (the core) would end ours.
+      onDragStart={(e) => e.preventDefault()}
+      className="relative isolate mx-auto cursor-grab touch-pan-y select-none active:cursor-grabbing"
       style={{
         width: g.width,
         height: g.height,

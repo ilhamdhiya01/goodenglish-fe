@@ -61,6 +61,9 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
   banyak satu per hari; × menutup sampai besok (localStorage, per perangkat).
   Tiap balon punya satu ikon sewarna (`Ikon`).
   Gegi di inti orbit memakai mood sapaan; saat Pakai kalimat dicek: berpikir.
+- Orbit (`OrbitRing`) bisa digeser ke samping dengan jari atau mouse: 40px
+  sudah pindah satu langkah, geser ke atas/bawah tetap menggulir halaman.
+  Scroll wheel sengaja tidak memutar orbit.
 
 ## Tes
 

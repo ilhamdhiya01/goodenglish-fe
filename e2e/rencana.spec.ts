@@ -210,6 +210,57 @@ test.describe("hari kerja", () => {
   });
 });
 
+test.describe("orbit digeser", () => {
+  test.use({
+    hasTouch: true,
+    mock: { session: semua, progress: { level: "pre", weeks: { pre: "1" } } },
+  });
+
+  test("mouse: tarik ke kiri = langkah berikutnya, lepas di atas bola tidak memilihnya", async ({
+    page,
+  }) => {
+    await at(page, MONDAY);
+    await expect(langkah(page).nth(0)).toBeChecked();
+    const b = (await langkah(page).nth(0).boundingBox())!;
+    const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    // The ball stays under the mouse, so the release lands on it.
+    await page.mouse.move(x - 60, y, { steps: 6 });
+    await page.mouse.up();
+    await expect(langkah(page).nth(1)).toBeChecked();
+    // A plain click still picks a ball.
+    await langkah(page).nth(0).click();
+    await expect(langkah(page).nth(0)).toBeChecked();
+  });
+
+  test("jari: ke samping memutar orbit, ke atas tidak", async ({ page }) => {
+    await at(page, MONDAY);
+    await expect(langkah(page).nth(0)).toBeChecked();
+    const cdp = await page.context().newCDPSession(page);
+    const swipe = async (dx: number, dy: number) => {
+      const b = (await orbit(page).boundingBox())!;
+      const [x, y] = [b.x + b.width / 2, b.y + b.height * 0.9];
+      const send = (type: "touchStart" | "touchMove" | "touchEnd", k = 0) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type,
+          touchPoints:
+            type === "touchEnd" ? [] : [{ x: x + dx * k, y: y + dy * k }],
+        });
+      await send("touchStart");
+      for (let i = 1; i <= 8; i++) await send("touchMove", i / 8);
+      await send("touchEnd");
+    };
+    await swipe(-90, 0);
+    await expect(langkah(page).nth(1)).toBeChecked();
+    await swipe(90, 0);
+    await expect(langkah(page).nth(0)).toBeChecked();
+    // Last: the page glides on after it, so the ring isn't where it was.
+    await swipe(0, -120);
+    await expect(langkah(page).nth(0)).toBeChecked();
+  });
+});
+
 test.describe("kepala", () => {
   test.use({
     mock: {
