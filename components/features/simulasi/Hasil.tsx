@@ -3,17 +3,23 @@ import React from "react";
 
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
+import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type { HasilSimulasi, TujuanAktif } from "@/lib/simulasi/hasil";
 import { type NilaiItp, nilaiJawaban } from "@/lib/simulasi/nilai-itp";
+import {
+  nilaiJawabanToeic,
+  type NilaiToeic,
+  saranToeic,
+} from "@/lib/simulasi/nilai-toeic";
 import {
   banyakSalah,
   type BarisNilai,
   barisNilai,
   saranNaik,
 } from "@/lib/simulasi/saran-itp";
-import type { SetItp } from "@/lib/simulasi/simulasi.types";
-import { SKOR_ITP } from "@/lib/simulasi/skor-itp";
+import type { Rentang } from "@/lib/simulasi/skor-itp";
 import { NAMA_BAGIAN, teksRentang } from "@/lib/simulasi/tampilan-itp";
+import { INFO_TES } from "@/lib/simulasi/tes";
 
 import { BARIS_AKSI, Kotak, Layar, TEBAL } from "./Bagian";
 import { TOMBOL } from "./LayarUjian";
@@ -23,11 +29,16 @@ const awalKecil = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** Satu kalimat di bawah skor; kosong kalau tanpa target. */
 const kalimatTarget = (
-  { skor, patokan, jarak }: NilaiItp,
+  nilai: NilaiItp | NilaiToeic,
   target: number | null,
   penuh: boolean,
 ): string | null => {
+  const { skor, patokan, jarak } = nilai;
   if (patokan === null || jarak === null) return null;
+  // Rentang TOEIC lebar, jadi target di dalamnya disebut apa adanya.
+  const letak = "letak" in nilai ? nilai.letak : null;
+  if (letak === "dalam")
+    return `${penuh ? "Target" : "Patokan"} ada di dalam rentang ini`;
   if (jarak === 0)
     return penuh
       ? `Target ${target} tercapai`
@@ -41,12 +52,14 @@ const kalimatTarget = (
 /** Letak skor di antara nilai terendah dan tertinggi, dengan garis target. */
 const BilahSkor = ({
   nilai: { skor, patokan },
+  batas: [min, maks],
   penuh,
 }: {
-  nilai: NilaiItp;
+  nilai: NilaiItp | NilaiToeic;
+  /** Skor terendah dan tertinggi. */
+  batas: Rentang;
   penuh: boolean;
 }) => {
-  const [min, maks] = SKOR_ITP[penuh ? "total" : "bagian"];
   const persen = (n: number) => ((n - min) / (maks - min)) * 100;
   const label =
     patokan === null
@@ -140,7 +153,7 @@ const Baris = ({
 );
 
 interface HasilProps {
-  set: SetItp;
+  set: SetTes;
   /** Nomor set, 1–3. */
   no: number;
   hasil: HasilSimulasi;
@@ -165,12 +178,22 @@ const Hasil = ({
   onBahas,
   onKembali,
 }: HasilProps) => {
-  const nilai = nilaiJawaban(set, hasil.mode, hasil.jawaban, target);
+  const toeic =
+    "structure" in set
+      ? null
+      : nilaiJawabanToeic(set, hasil.mode, hasil.jawaban, target);
+  const nilai =
+    "structure" in set
+      ? nilaiJawaban(set, hasil.mode, hasil.jawaban, target)
+      : toeic!;
+  const { nama, skor: batas } = INFO_TES[toeic ? "toeic" : "itp"];
   const penuh = hasil.mode === "penuh";
   const kalimat = kalimatTarget(nilai, target, penuh);
 
   const naik =
-    penuh && target !== null ? saranNaik(nilai.bagian, target) : null;
+    !toeic && penuh && target !== null ? saranNaik(nilai.bagian, target) : null;
+  const naikToeic = toeic && penuh ? saranToeic(toeic.bagian) : null;
+  const sorot = (naik ?? naikToeic)?.bagian;
   const kelompok = penuh ? [] : barisNilai(nilai.bagian[0]);
   const lemah = penuh ? null : banyakSalah(kelompok);
 
@@ -180,24 +203,46 @@ const Hasil = ({
       dari {naik.dari} jadi {naik.jadi} benar, perkiraannya jadi{" "}
       {teksRentang(naik.skor)}.
     </>
+  ) : naikToeic ? (
+    <>
+      Paling cepat naik lewat <b>{NAMA_BAGIAN[naikToeic.bagian].pendek}</b>,
+      terutama {naikToeic.part}: {naikToeic.benar} dari {naikToeic.jumlah}{" "}
+      benar.
+    </>
   ) : lemah ? (
     <>
       Paling banyak salah di <b>{lemah.nama}</b>
-      {lemah.jenis && `, terutama soal ${awalKecil(lemah.jenis)}`}.
+      {lemah.jenis &&
+        // "teks ganda dan tiga" (TOEIC Part 7) tanpa kata "soal".
+        `, terutama ${/^Teks /.test(lemah.jenis) ? "" : "soal "}${awalKecil(lemah.jenis)}`}
+      .
     </>
   ) : null;
 
+  const asal = toeic
+    ? {
+        penuh:
+          "ETS tidak menerbitkan tabel skor TOEIC, jadi rentangnya sengaja lebar. Pegang jumlah benarnya.",
+        bagian:
+          "ETS tidak menerbitkan tabel skor TOEIC, jadi pegang jumlah benarnya.",
+      }
+    : {
+        penuh:
+          "Dihitung dengan tabel resmi buku latihan ETS. Skor tes asli bisa lebih tinggi atau lebih rendah.",
+        bagian:
+          "Dihitung dengan tabel resmi buku latihan ETS; skor tes asli bisa berbeda.",
+      };
   const catatan = penuh
-    ? "Dihitung dengan tabel resmi buku latihan ETS. Skor tes asli bisa lebih tinggi atau lebih rendah."
+    ? asal.penuh
     : `${
-        target === null
+        nilai.patokan === null
           ? ""
-          : `Target ${target} berarti rata-rata ${desimal(target / 10)} di tiap bagian. `
-      }Skor total hanya keluar di ujian penuh. Dihitung dengan tabel resmi buku latihan ETS; skor tes asli bisa berbeda.`;
+          : `Target ${target} berarti rata-rata ${desimal(nilai.patokan)} di tiap bagian. `
+      }Skor total hanya keluar di ujian penuh. ${asal.bagian}`;
 
   return (
     <Layar
-      judul="Hasil TOEFL ITP"
+      judul={`Hasil ${nama}`}
       ke={ke}
       onKembali={onKembali}
       className="max-w-[960px]"
@@ -226,7 +271,11 @@ const Hasil = ({
               </span>
             )}
           </div>
-          <BilahSkor nilai={nilai} penuh={penuh} />
+          <BilahSkor
+            nilai={nilai}
+            batas={batas[penuh ? "total" : "bagian"]}
+            penuh={penuh}
+          />
           <ActionBar className={classNames(BARIS_AKSI, "max-md:flex-row!")}>
             <div className="flex w-full gap-2.5">
               <Button
@@ -250,7 +299,7 @@ const Hasil = ({
         </div>
         <section className="flex min-w-0 flex-col gap-[13px] md:gap-4">
           <h3 className="m-0 text-[17px] leading-[23px] font-bold max-md:sr-only">
-            {penuh ? "Per bagian" : "Per jenis soal"}
+            {penuh ? "Per bagian" : toeic ? "Per part" : "Per jenis soal"}
           </h3>
           <ul className="m-0 list-none p-0">
             {penuh
@@ -264,7 +313,7 @@ const Hasil = ({
                       jumlah={n.jumlah}
                       kanan={teksRentang(n.skor)}
                       rinci={baris}
-                      sorot={naik?.bagian === n.bagian}
+                      sorot={sorot === n.bagian}
                     />
                   );
                 })

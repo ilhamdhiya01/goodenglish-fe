@@ -7,6 +7,9 @@ export interface IsiSet<S = SetItp> {
   lama: LamaAudio;
 }
 
+/** Set dari tes mana pun. */
+export type SetTes = SetItp | SetToeic;
+
 /** Satu set yang bisa dikerjakan. Isinya baru dimuat saat dibuka. */
 export interface SetTerdaftar<S = SetItp> {
   id: string;
@@ -54,16 +57,18 @@ export const SET_CONTOH_ITP: SetTerdaftar[] = [
   },
 ];
 
-/** Set contoh TOEIC: satu kecil berwaktu pendek dengan semua jenis soal, dan
- * satu berukuran asli untuk layar Review dan hasil. */
-export const SET_CONTOH_TOEIC: SetTerdaftar<SetToeic>[] = [
-  {
-    id: "contoh-toeic",
-    muat: async () => {
-      const m = await import("@/lib/simulasi/contoh/set-contoh-toeic");
-      return { set: m.SET_KECIL_TOEIC, lama: m.LAMA_CONTOH_TOEIC };
-    },
+const setKecilToeic = (id: string): SetTerdaftar<SetToeic> => ({
+  id,
+  muat: async () => {
+    const m = await import("@/lib/simulasi/contoh/set-contoh-toeic");
+    return { set: { ...m.SET_KECIL_TOEIC, id }, lama: m.LAMA_CONTOH_TOEIC };
   },
+});
+
+/** Set contoh TOEIC: yang pertama dan ketiga kecil dan berwaktu pendek, berisi
+ * semua jenis soal; yang kedua berukuran asli, untuk Review dan hasil. */
+export const SET_CONTOH_TOEIC: SetTerdaftar<SetToeic>[] = [
+  setKecilToeic("contoh-toeic"),
   {
     id: "contoh-toeic-2",
     muat: async () => {
@@ -74,6 +79,7 @@ export const SET_CONTOH_TOEIC: SetTerdaftar<SetToeic>[] = [
       return { set: SET_PENUH_TOEIC, lama: LAMA_CONTOH_TOEIC };
     },
   },
+  setKecilToeic("contoh-toeic-3"),
 ];
 
 /** Tes sebuah set; null kalau setnya tidak terdaftar. */

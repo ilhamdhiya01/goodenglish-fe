@@ -1,0 +1,89 @@
+import classNames from "classnames";
+import React, { useEffect, useRef } from "react";
+
+import { Kotak } from "./Bagian";
+
+// Potongan bahan soal di pembahasan, dipakai ITP dan TOEIC.
+
+export const KALIMAT =
+  "m-0 text-lg leading-[1.6] font-semibold md:text-[19px] md:leading-[1.6]";
+
+/** Kalimat dengan satu tempat kosong ("___"). */
+export const KalimatKosong = ({ kalimat }: { kalimat: string }) => {
+  const [awal, akhir] = kalimat.split("___");
+  return (
+    <p lang="en" className={KALIMAT}>
+      {awal}
+      <span
+        role="img"
+        aria-label="blank"
+        className="inline-block w-[72px] border-b-2 border-ink"
+      >
+        &nbsp;
+      </span>
+      {akhir}
+    </p>
+  );
+};
+
+/** Naskah audio, diakhiri pertanyaannya. */
+export const Naskah = ({
+  naskah,
+  tanya,
+  label = "Question",
+}: {
+  naskah: { oleh: string; teks: string }[];
+  tanya: string;
+  label?: string;
+}) => (
+  <Kotak>
+    <div className="flex flex-col gap-1.5">
+      <h3 className="m-0 text-sm leading-5 font-bold text-ink-2">Naskah</h3>
+      {naskah.map((n, i) => (
+        <p key={i} lang="en" className="m-0">
+          <b>{n.oleh}:</b> {n.teks}
+        </p>
+      ))}
+      <p lang="en" className="m-0">
+        <b>{label}:</b> {tanya}
+      </p>
+    </div>
+  </Kotak>
+);
+
+/** Bacaan di dalam kotak yang bisa digulir. Kata yang ditanyakan (<mark>)
+ * digeser ke tengahnya saat dibuka, jadi tiap soal harus memasangnya ulang. */
+export const KotakGulir = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  const kotak = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = kotak.current;
+    const kata = el?.querySelector("mark");
+    if (!el) return;
+    el.scrollTop = kata
+      ? el.scrollTop +
+        kata.getBoundingClientRect().top -
+        el.getBoundingClientRect().top -
+        el.clientHeight / 2
+      : 0;
+  }, []);
+  return (
+    <article
+      ref={kotak}
+      tabIndex={0}
+      lang="en"
+      aria-label="Bacaan"
+      className={classNames(
+        "max-h-[42dvh] overflow-y-auto rounded-md focus-ring md:max-h-[60dvh]",
+        className,
+      )}
+    >
+      {children}
+    </article>
+  );
+};

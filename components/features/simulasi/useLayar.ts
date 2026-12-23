@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { Tes } from "@/lib/simulasi/data";
 import { keadaan, type Mode, sudahDimulai } from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
@@ -8,8 +9,8 @@ import { tanyaKeluar } from "./tanya";
 
 export type LayarBuka =
   | { nama: "beranda" }
-  | { nama: "tujuan"; dari: "beranda" | "set" }
-  | { nama: "set"; awal?: { set: string; mode: Mode } }
+  | { nama: "tujuan"; tes: Tes; dari: "beranda" | "set" }
+  | { nama: "set"; tes: Tes; awal?: { set: string; mode: Mode } }
   | { nama: "ujian" }
   | { nama: "hasil" | "bahas"; id: string; dari: "beranda" | "set" };
 

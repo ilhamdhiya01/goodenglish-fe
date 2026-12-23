@@ -36,7 +36,11 @@ const klik = async (nama: string | RegExp) => {
 const buka = async (kunci: string = STORAGE_KEYS.simulasiContoh) => {
   render(
     <>
-      <Simulasi daftar={SET_CONTOH_ITP} owner="ani" simpan={kunci} />
+      <Simulasi
+        daftar={{ itp: SET_CONTOH_ITP, toeic: [] }}
+        owner="ani"
+        simpan={kunci}
+      />
       <ConfirmDialog />
     </>,
   );

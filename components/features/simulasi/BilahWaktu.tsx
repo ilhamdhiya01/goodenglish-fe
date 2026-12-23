@@ -19,27 +19,32 @@ interface BilahWaktuProps {
   bagian: { bagian: BagianItp; ms: number }[];
   /** Bagian berikutnya, diberi garis tepi. */
   berikut?: BagianItp;
+  /** Di daftar tes: lebih pendek, dan namanya hanya di potong yang cukup lebar. */
+  baris?: boolean;
 }
 
 // Bilah waktu tes: lebar tiap potong sebanding dengan lamanya. Hiasan saja,
 // jadi angkanya harus tertulis juga di dekatnya.
-const BilahWaktu = ({ bagian, berikut }: BilahWaktuProps) => (
-  <div aria-hidden className="flex gap-[3px]">
+const BilahWaktu = ({ bagian, berikut, baris }: BilahWaktuProps) => (
+  <span aria-hidden className="flex gap-[3px]">
     {bagian.map(({ bagian: b, ms }) => (
       <span
         key={b}
         style={{ flexGrow: ms }}
         className={classNames(
-          "flex h-[34px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] px-2 text-[13px] font-bold whitespace-nowrap md:justify-start md:text-xs",
+          "flex min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] px-2 text-[13px] font-bold whitespace-nowrap md:justify-start md:text-xs",
+          baris ? "h-[26px] md:h-[30px]" : "h-[34px]",
           WARNA_BAGIAN[b],
           b === berikut && TEPI[b],
         )}
       >
-        <span className="max-md:hidden">{NAMA_BAGIAN[b].pendek}&nbsp;</span>
+        {!(baris && menit(ms) <= 30) && (
+          <span className="max-md:hidden">{NAMA_BAGIAN[b].pendek}&nbsp;</span>
+        )}
         {menit(ms)}
       </span>
     ))}
-  </div>
+  </span>
 );
 
 export default BilahWaktu;

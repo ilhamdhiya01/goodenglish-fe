@@ -1,8 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP. TOEIC baru logika dan layar saat ujiannya; halaman
-depan, tujuan, set, hasil, pembahasan, dan soalnya belum.
+Yang sudah tampil: TOEFL ITP. Semua layar TOEIC sudah jadi, tetapi belum tampil
+karena soalnya belum didaftarkan di `SET_TOEIC`.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -19,8 +19,8 @@ Rencana dan keputusan lengkapnya di
   `UjianToeic.tsx`, keadaannya di `useUjian.ts`
 - `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
-  hanya di development; hasilnya hanya di perangkat. `?tes=toeic` membuka
-  ujian TOEIC contoh (`ToeicContoh.tsx`)
+  hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
+  TOEIC di samping ITP, dari halaman depan sampai pembahasan
 - `public/simulasi/<id set>/`: audio
 
 ## Aturan dan keputusan
@@ -72,6 +72,19 @@ Rencana dan keputusan lengkapnya di
 - Set contoh memakai `waktu`, jadi lama Listening-nya tidak diperiksa. Audionya
   meminjam milik `contoh-itp` lewat symlink; hanya `foto-1.png` yang baru.
 
+### TOEIC di luar ujian
+
+- Halaman yang sama dengan ITP. Yang berbeda antar tes (nama, isi bagian, aturan,
+  daftar tujuan, batas skor) ada di `INFO_TES` (`tes.ts`); tes baru ditambahkan
+  di sana dan di `SEMUA_TES`. Tes tanpa set tidak punya kartu.
+- Target harus kelipatan 5. Di mode per bagian patokannya setengah target,
+  dibulatkan ke kelipatan 5 (605 → 305).
+- Hasil: target di dalam rentang disebut "ada di dalam rentang ini", bukan
+  "tinggal sedikit lagi" seperti ITP, karena rentangnya lebar. Saran selalu
+  tampil, juga tanpa target, kecuali semua jawaban benar.
+- Bahan pembahasan: `soalBahasToeic` (`bahas-toeic.ts`) dan `BahanToeic.tsx`.
+  Potongan yang juga dipakai ITP: `BahanBahas.tsx` dan `DengarkanLagi.tsx`.
+
 ### Layar ujian TOEIC
 
 - Dipakai bersama ITP: `BagianListening` (unduh, pemutar, lanjut setelah
@@ -107,8 +120,10 @@ Rencana dan keputusan lengkapnya di
 
 ### Hasil, tujuan, dan layar di luar ujian
 
+- Halaman depan berupa kartu kalau baru satu tes yang terdaftar (`BerandaItp`
+  di mock), dan daftar baris kalau lebih (`Main`).
 - Isi soal hanya dimuat saat ujian, hasil, atau pembahasan dibuka. Halaman
-  depan dan halaman set memakai `ISI_BAGIAN` (`tampilan-itp.ts`), jadi angkanya
+  depan dan halaman set memakai `INFO_TES` (`tes.ts`), jadi angkanya
   untuk set berukuran asli, juga saat memakai set contoh kecil.
 - Hasil (`hasil.ts`) tidak pernah diubah. Id-nya dari set, mode, dan waktu
   mulai, jadi satu ujian hanya tercatat sekali. Menggabungkan dua perangkat:
@@ -120,8 +135,8 @@ Rencana dan keputusan lengkapnya di
   kartu dan di halaman hasil bisa berbeda untuk hasil lama.
 - Saran "Paling cepat naik" dan "Target … kira-kira sama dengan …" dihitung
   dari tabel skor di `saran-itp.ts`; caranya ditulis di sana.
-- Jawaban Structure yang salah masuk Buku kesalahanku saat hasilnya dicatat
-  (`salah-itp.ts`), sekali per ujian. Set contoh tidak.
+- Jawaban Structure dan TOEIC Part 5 yang salah masuk Buku kesalahanku saat
+  hasilnya dicatat (`salah-itp.ts`, `salah-toeic.ts`), sekali per ujian. Set contoh tidak.
 - Skor yang tampil harus berlabel "Perkiraan".
 - Yang disimpan selalu dokumen utuhnya (`bacaDokumen`), bukan yang tampil
   (`bacaData`), supaya isi dari versi aplikasi yang lebih baru tidak hilang.
@@ -130,7 +145,7 @@ Rencana dan keputusan lengkapnya di
 
 ### Menu dan perpindahan layar
 
-- Menu tampil hanya kalau `SET_ITP` berisi. Satu penjaga: `SIMULASI_TAMPIL`
+- Menu tampil hanya kalau `SET_ITP` atau `SET_TOEIC` berisi. Satu penjaga: `SIMULASI_TAMPIL`
   (`daftar-set.ts`), dipakai `NAV`, `MENU_OPTIONS`, dan halamannya (404).
 - Tiap layar satu entri riwayat browser di `history.state`, alamatnya tetap
   `/simulasi` (`useLayar.ts`). Kembali dari menu lain membuka layar terakhir;

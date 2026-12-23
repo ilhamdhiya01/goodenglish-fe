@@ -1,78 +1,22 @@
 import classNames from "classnames";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 
 import AnswerOption from "@/components/shared/patterns/answer-option";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
-import PlayPulse from "@/components/ui/play-pulse";
 import { salah, type SoalBahas } from "@/lib/simulasi/bahas-itp";
-import type { Bacaan, SoalSalah } from "@/lib/simulasi/simulasi.types";
+import type { SoalBahasToeic } from "@/lib/simulasi/bahas-toeic";
+import type { SoalSalah } from "@/lib/simulasi/simulasi.types";
 import { HURUF, pecahKalimat, sorotKata } from "@/lib/simulasi/tampilan-itp";
 import { alamatAudio } from "@/lib/simulasi/unduh-audio";
 
 import { ParagrafAlir } from "./BacaanSoal";
-import { BARIS_AKSI, JudulLayar, Kotak, Layar, TEBAL } from "./Bagian";
+import { BARIS_AKSI, JudulLayar, Layar, TEBAL } from "./Bagian";
+import { KALIMAT, KalimatKosong, KotakGulir, Naskah } from "./BahanBahas";
+import BahanToeic from "./BahanToeic";
+import DengarkanLagi from "./DengarkanLagi";
 import { TOMBOL } from "./LayarUjian";
-
-/** Memutar beberapa berkas berurutan; ketukan berikutnya menghentikannya. */
-const DengarkanLagi = ({ alamat }: { alamat: string[] }) => {
-  const [status, setStatus] = useState<"diam" | "jalan" | "gagal">("diam");
-  const pemutar = useRef<HTMLAudioElement>(null);
-  useEffect(() => () => pemutar.current?.pause(), []);
-
-  const klik = () => {
-    if (status === "jalan") {
-      pemutar.current?.pause();
-      setStatus("diam");
-      return;
-    }
-    const el = new Audio();
-    pemutar.current = el;
-    let ke = 0;
-    const gagal = () => {
-      if (pemutar.current === el) setStatus("gagal");
-    };
-    const putar = () => {
-      el.src = alamat[ke];
-      // Dihentikan sebelum sempat bunyi bukan kegagalan.
-      el.play().catch((e: unknown) => {
-        if (!(e instanceof DOMException && e.name === "AbortError")) gagal();
-      });
-    };
-    el.onended = () => {
-      ke++;
-      if (ke < alamat.length) putar();
-      else setStatus("diam");
-    };
-    setStatus("jalan");
-    putar();
-  };
-
-  return (
-    <div className="flex items-center gap-3.5">
-      <PlayPulse
-        size={56}
-        playing={status === "jalan"}
-        label={status === "jalan" ? "Berhenti" : "Dengarkan lagi"}
-        onClick={klik}
-      />
-      <div className="flex min-w-0 flex-col gap-px">
-        <span className={classNames("text-[15.5px] leading-[22px]", TEBAL)}>
-          Dengarkan lagi
-        </span>
-        <span role="status" className="text-[13.5px] leading-[19px] text-ink-2">
-          {status === "gagal"
-            ? "Audionya gagal diputar. Cek koneksimu, lalu coba lagi."
-            : "Di pembahasan boleh diulang sesering apa pun."}
-        </span>
-      </div>
-    </div>
-  );
-};
-
-const KALIMAT =
-  "m-0 text-lg leading-[1.6] font-semibold md:text-[19px] md:leading-[1.6]";
 
 /** Kalimat Written Expression dengan huruf di bawah tiap bagian bergaris. */
 const KalimatSalah = ({ soal }: { soal: SoalSalah }) => (
@@ -105,36 +49,6 @@ const KalimatSalah = ({ soal }: { soal: SoalSalah }) => (
   </p>
 );
 
-const TeksBacaan = ({ bacaan, tanya }: { bacaan: Bacaan; tanya: string }) => {
-  const kotak = useRef<HTMLElement>(null);
-  // Kata yang ditanyakan digeser ke tengah kotaknya.
-  useEffect(() => {
-    const el = kotak.current;
-    const kata = el?.querySelector("mark");
-    if (!el) return;
-    el.scrollTop = kata
-      ? el.scrollTop +
-        kata.getBoundingClientRect().top -
-        el.getBoundingClientRect().top -
-        el.clientHeight / 2
-      : 0;
-  }, [bacaan, tanya]);
-  return (
-    <article
-      ref={kotak}
-      tabIndex={0}
-      lang="en"
-      aria-label="Bacaan"
-      className="max-h-[42dvh] overflow-y-auto rounded-md border border-line bg-surface px-4 pt-3.5 text-[15px] leading-6 focus-ring md:max-h-[60dvh]"
-    >
-      <ParagrafAlir
-        paragraf={bacaan.paragraf}
-        sorot={sorotKata(bacaan, tanya)}
-      />
-    </article>
-  );
-};
-
 /** Bahan soal: audio dan naskah, kalimat, atau bacaan dengan pertanyaannya. */
 const Bahan = ({ set, s }: { set: string; s: SoalBahas }) => {
   if (s.bagian === "listening")
@@ -145,67 +59,46 @@ const Bahan = ({ set, s }: { set: string; s: SoalBahas }) => {
             alamatAudio(set, a),
           )}
         />
-        <Kotak>
-          <div className="flex flex-col gap-1.5">
-            <h3 className="m-0 text-sm leading-5 font-bold text-ink-2">
-              Naskah
-            </h3>
-            {s.rekaman.naskah.map((n, i) => (
-              <p key={i} lang="en" className="m-0">
-                <b>{n.oleh}:</b> {n.teks}
-              </p>
-            ))}
-            <p lang="en" className="m-0">
-              <b>Question:</b> {s.soal.tanya}
-            </p>
-          </div>
-        </Kotak>
+        <Naskah naskah={s.rekaman.naskah} tanya={s.soal.tanya} />
       </>
     );
   if (s.bagian === "reading")
     return (
       <>
-        <TeksBacaan bacaan={s.bacaan} tanya={s.soal.tanya} />
+        <KotakGulir className="border border-line bg-surface px-4 pt-3.5 text-[15px] leading-6">
+          <ParagrafAlir
+            paragraf={s.bacaan.paragraf}
+            sorot={sorotKata(s.bacaan, s.soal.tanya)}
+          />
+        </KotakGulir>
         <p lang="en" className={classNames("m-0 text-base leading-6", TEBAL)}>
           {s.soal.tanyaHp ?? s.soal.tanya}
         </p>
       </>
     );
   if (s.soal.tipe === "salah") return <KalimatSalah soal={s.soal} />;
-  const [awal, akhir] = s.soal.kalimat.split("___");
-  return (
-    <p lang="en" className={KALIMAT}>
-      {awal}
-      <span
-        role="img"
-        aria-label="blank"
-        className="inline-block w-[72px] border-b-2 border-ink"
-      >
-        &nbsp;
-      </span>
-      {akhir}
-    </p>
-  );
+  return <KalimatKosong kalimat={s.soal.kalimat} />;
 };
 
 interface PembahasanProps {
+  /** Kepala layar di HP. */
+  judul: string;
   /** Id setnya, untuk alamat audio. */
   set: string;
   no: number;
-  soal: SoalBahas[];
+  soal: (SoalBahas | SoalBahasToeic)[];
   onKembali: () => void;
 }
 
 // Pembahasan per soal: bahannya, empat pilihan dengan kuncinya, dan alasannya.
-const Pembahasan = ({ set, no, soal, onKembali }: PembahasanProps) => {
+const Pembahasan = ({ judul, set, no, soal, onKembali }: PembahasanProps) => {
   const yangSalah = soal.filter(salah);
   const [hanyaSalah, setHanyaSalah] = useState(yangSalah.length > 0);
   const [ke, setKe] = useState(0);
   const daftar = hanyaSalah ? yangSalah : soal;
   const s = daftar[ke];
   const { kunci, bahas } = s.soal;
-  const perbaikan =
-    s.bagian === "structure" && s.soal.tipe === "salah" ? s.soal.betul : null;
+  const perbaikan = "betul" in s.soal ? s.soal.betul : null;
 
   const saring = (x: boolean) => {
     setHanyaSalah(x);
@@ -219,7 +112,7 @@ const Pembahasan = ({ set, no, soal, onKembali }: PembahasanProps) => {
 
   return (
     <Layar
-      judul="Hasil TOEFL ITP"
+      judul={judul}
       ke="Hasil"
       onKembali={onKembali}
       className="max-w-[960px] gap-4 md:gap-[22px]"
@@ -256,14 +149,19 @@ const Pembahasan = ({ set, no, soal, onKembali }: PembahasanProps) => {
             {s.letak} · Soal {s.soal.no}
             {s.jawab === undefined && " · Tidak dijawab"}
           </span>
-          {/* Audio soal sebelumnya berhenti saat pindah soal. */}
-          <Bahan key={`${s.bagian}-${s.soal.no}`} set={set} s={s} />
+          {/* Dipasang ulang tiap soal: audionya berhenti, bacaannya digulir
+              lagi. */}
+          {"part" in s ? (
+            <BahanToeic key={s.soal.no} set={set} s={s} />
+          ) : (
+            <Bahan key={`${s.bagian}-${s.soal.no}`} set={set} s={s} />
+          )}
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-2">
             {s.pilihan.map((teks, i) => (
               <AnswerOption
-                key={`${s.bagian}-${s.soal.no}-${i}`}
+                key={`${s.letak}-${s.soal.no}-${i}`}
                 letter={HURUF[i]}
                 disabled
                 state={

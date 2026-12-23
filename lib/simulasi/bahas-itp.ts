@@ -69,4 +69,5 @@ export const soalBahas = (set: SetItp, hasil: HasilSimulasi): SoalBahas[] =>
   );
 
 /** Salah atau tidak dijawab. */
-export const salah = (s: SoalBahas) => s.jawab !== s.soal.kunci;
+export const salah = (s: { jawab?: Pilihan; soal: { kunci: Pilihan } }) =>
+  s.jawab !== s.soal.kunci;

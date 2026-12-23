@@ -27,12 +27,16 @@ export const NAMA_BAGIAN: Record<
   reading: { seksi: "Section 3", pendek: "Reading", panjang: "Reading" },
 };
 
+export interface IsiBagian {
+  nama: string;
+  isi: string;
+  soal: number;
+  menit: number;
+}
+
 /** Isi satu set di halaman depan dan halaman set. Sama di semua set rilis
  * (dijaga periksaSetItp), jadi isi soalnya tidak perlu dimuat di sana. */
-export const ISI_BAGIAN: Record<
-  BagianItp,
-  { nama: string; isi: string; soal: number; menit: number }
-> = {
+export const ISI_BAGIAN: Record<BagianItp, IsiBagian> = {
   listening: {
     nama: "Listening Comprehension",
     isi: "30 percakapan pendek, 2 percakapan panjang, 3 kuliah",

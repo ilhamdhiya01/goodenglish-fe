@@ -13,6 +13,7 @@ import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import TextButton from "@/components/ui/text-button";
 import { WA_ADMIN } from "@/const/kontak.constant";
+import type { Tes } from "@/lib/simulasi/data";
 import {
   type HasilSimulasi,
   hasilTerakhir,
@@ -22,11 +23,12 @@ import {
 } from "@/lib/simulasi/hasil";
 import type { BagianItp } from "@/lib/simulasi/simulasi.types";
 import {
-  ISI_BAGIAN,
+  type IsiBagian,
   NAMA_BAGIAN,
   teksRentang,
 } from "@/lib/simulasi/tampilan-itp";
-import { bagianUjian, type Mode } from "@/lib/simulasi/ujian";
+import { INFO_TES, isiBagian } from "@/lib/simulasi/tes";
+import type { Mode } from "@/lib/simulasi/ujian";
 
 import {
   BARIS_AKSI,
@@ -41,42 +43,30 @@ import { WARNA_BAGIAN } from "./BilahWaktu";
 import KartuSet from "./KartuSet";
 import { TOMBOL } from "./LayarUjian";
 
-const BAGIAN = bagianUjian("penuh", "itp");
-const MENIT_PENUH = BAGIAN.reduce((n, b) => n + ISI_BAGIAN[b].menit, 0);
-
 const IKON: Record<BagianItp, IconType> = {
   listening: LuHeadphones,
   structure: LuAlignLeft,
   reading: LuBookOpen,
 };
 
-const ATURAN = [
-  "Audio diputar satu kali. Pertanyaannya hanya terdengar.",
-  "Bagian yang sudah lewat tidak bisa dibuka lagi.",
-  "Jawaban salah tidak mengurangi nilai.",
-];
-
-const IsiBagian = ({ bagian }: { bagian: BagianItp }) => {
-  const { nama, isi, soal, menit } = ISI_BAGIAN[bagian];
-  return (
-    <>
-      <span className="flex min-w-0 flex-1 flex-col gap-px">
-        <span className={classNames("leading-[21px] md:text-[15.5px]", TEBAL)}>
-          {nama}
-        </span>
-        <span className="text-[13.5px] leading-[19px] text-ink-2">{isi}</span>
+const BarisBagian = ({ nama, isi, soal, menit }: IsiBagian) => (
+  <>
+    <span className="flex min-w-0 flex-1 flex-col gap-px">
+      <span className={classNames("leading-[21px] md:text-[15.5px]", TEBAL)}>
+        {nama}
       </span>
-      <span className="flex shrink-0 flex-col items-end gap-px text-right">
-        <span className="text-sm leading-[21px] font-bold md:text-[15px]">
-          {menit} menit
-        </span>
-        <span className="text-[13.5px] leading-[19px] text-ink-2">
-          {soal} soal
-        </span>
+      <span className="text-[13.5px] leading-[19px] text-ink-2">{isi}</span>
+    </span>
+    <span className="flex shrink-0 flex-col items-end gap-px text-right">
+      <span className="text-sm leading-[21px] font-bold md:text-[15px]">
+        {menit} menit
       </span>
-    </>
-  );
-};
+      <span className="text-[13.5px] leading-[19px] text-ink-2">
+        {soal} soal
+      </span>
+    </span>
+  </>
+);
 
 const PilihMode = ({
   on,
@@ -108,6 +98,7 @@ const PilihMode = ({
 );
 
 interface PilihSetProps {
+  tes: Tes;
   /** Id set, urut Set 1, 2, 3. */
   set: string[];
   hasil: HasilSimulasi[];
@@ -122,6 +113,7 @@ interface PilihSetProps {
 
 // Halaman set: pilih setnya, ujian penuh atau satu bagian, lalu mulai.
 const PilihSet = ({
+  tes,
   set,
   hasil,
   tujuan,
@@ -131,6 +123,7 @@ const PilihSet = ({
   onMulai,
   onHasil,
 }: PilihSetProps) => {
+  const { nama, bagian: semua, aturan } = INFO_TES[tes];
   const terakhir = (id: string, mode: Mode) => hasilTerakhir(hasil, id, mode);
   const [dipilih, setDipilih] = useState(
     () => awal?.set ?? set.find((id) => !terakhir(id, "penuh")) ?? set[0],
@@ -138,7 +131,7 @@ const PilihSet = ({
   const [penuh, setPenuh] = useState(!awal || awal.mode === "penuh");
   const [bagian, setBagian] = useState<BagianItp>(() => {
     if (awal && awal.mode !== "penuh") return awal.mode;
-    return BAGIAN.find((b) => !terakhir(dipilih, b)) ?? "listening";
+    return semua.find((b) => !terakhir(dipilih, b.id))?.id ?? "listening";
   });
 
   const mode: Mode = penuh ? "penuh" : bagian;
@@ -149,7 +142,7 @@ const PilihSet = ({
 
   return (
     <Layar
-      judul="TOEFL ITP"
+      judul={nama}
       ke="Simulasi tes"
       onKembali={onKembali}
       className="max-w-[960px] gap-3.5 md:gap-6"
@@ -195,23 +188,23 @@ const PilihSet = ({
           {penuh ? (
             <>
               <ul className="m-0 list-none p-0 max-md:order-1">
-                {BAGIAN.map((b) => {
-                  const Ikon = IKON[b];
+                {semua.map((b) => {
+                  const Ikon = IKON[b.id];
                   return (
                     <li
-                      key={b}
+                      key={b.id}
                       className="flex gap-3.5 border-t border-line py-[11px] md:py-[13px]"
                     >
                       <span
                         aria-hidden
                         className={classNames(
                           "flex size-10 shrink-0 items-center justify-center rounded-md md:size-[42px]",
-                          WARNA_BAGIAN[b],
+                          WARNA_BAGIAN[b.id],
                         )}
                       >
                         <Ikon size={20} />
                       </span>
-                      <IsiBagian bagian={b} />
+                      <BarisBagian {...b} />
                     </li>
                   );
                 })}
@@ -229,33 +222,33 @@ const PilihSet = ({
               <span aria-hidden className="leading-[21px] font-bold">
                 Bagian yang dikerjakan
               </span>
-              {BAGIAN.map((b) => (
+              {semua.map((b) => (
                 <button
-                  key={b}
+                  key={b.id}
                   type="button"
-                  aria-pressed={b === bagian}
-                  onClick={() => setBagian(b)}
+                  aria-pressed={b.id === bagian}
+                  onClick={() => setBagian(b.id)}
                   className={classNames(
-                    tepiPilih(b === bagian),
+                    tepiPilih(b.id === bagian),
                     "flex cursor-pointer items-center gap-3.5 px-[15px] py-3 focus-ring",
                   )}
                 >
-                  <Bulatan on={b === bagian} />
-                  <IsiBagian bagian={b} />
+                  <Bulatan on={b.id === bagian} />
+                  <BarisBagian {...b} />
                 </button>
               ))}
             </div>
           )}
           {habis && (
             <div className="@min-[50rem]:hidden">
-              <SetHabis />
+              <SetHabis nama={nama} />
             </div>
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-3.5 md:gap-[18px]">
           {habis && (
             <div className="hidden @min-[50rem]:block">
-              <SetHabis />
+              <SetHabis nama={nama} />
             </div>
           )}
           <ActionBar className={BARIS_AKSI}>
@@ -267,7 +260,7 @@ const PilihSet = ({
               <PilihMode
                 on={penuh}
                 judul="Ujian penuh"
-                teks={`${MENIT_PENUH} menit`}
+                teks={`${semua.reduce((n, b) => n + b.menit, 0)} menit`}
                 onPilih={() => setPenuh(true)}
               />
               <PilihMode
@@ -276,7 +269,7 @@ const PilihSet = ({
                 teks={
                   penuh
                     ? "Pilih satu bagian"
-                    : `${ISI_BAGIAN[bagian].menit} menit`
+                    : `${isiBagian(tes, bagian).menit} menit`
                 }
                 onPilih={() => setPenuh(false)}
               />
@@ -317,7 +310,7 @@ const PilihSet = ({
           )}
           {penuh && !habis && (
             <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm leading-5 text-ink-2">
-              {ATURAN.map((a) => (
+              {aturan.map((a) => (
                 <li key={a} className="flex gap-2.5">
                   <LuCheck
                     aria-hidden
@@ -342,7 +335,7 @@ const PilihSet = ({
 };
 
 /** Semua set sudah selesai: set baru diminta lewat admin. */
-const SetHabis = () => (
+const SetHabis = ({ nama }: { nama: string }) => (
   <Kotak>
     <h3 className={classNames("m-0 text-[15px] leading-[21px]", TEBAL)}>
       Ketiga set sudah selesai
@@ -353,7 +346,7 @@ const SetHabis = () => (
     </p>
     {WA_ADMIN && (
       <a
-        href={`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent("Halo admin, saya mau set baru untuk simulasi TOEFL ITP.")}`}
+        href={`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(`Halo admin, saya mau set baru untuk simulasi ${nama}.`)}`}
         target="_blank"
         rel="noreferrer"
         className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[15px] font-semibold text-ink no-underline focus-ring hover:bg-paper"

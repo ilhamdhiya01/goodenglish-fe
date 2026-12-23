@@ -22,7 +22,8 @@ export interface NilaiToeic {
   bagian: NilaiBagianToeic[];
   /** Skor total di ujian penuh, skor bagian itu di mode per bagian. */
   skor: Rentang;
-  /** Target, atau target ÷ 2 di mode per bagian. */
+  /** Target, atau setengahnya (dibulatkan ke kelipatan 5) di mode per
+   * bagian. */
   patokan: number | null;
   /**
    * Letak patokan terhadap rentang skor. "bawah" = seluruh rentang sudah
@@ -67,7 +68,7 @@ export const nilaiJawabanToeic = (
     : bagian[0].skor;
   if (target === null)
     return { bagian, skor, patokan: null, letak: null, jarak: null };
-  const patokan = penuh ? target : target / 2;
+  const patokan = penuh ? target : Math.round(target / 10) * 5;
   const letak =
     patokan <= skor[0] ? "bawah" : patokan <= skor[1] ? "dalam" : "atas";
   return {

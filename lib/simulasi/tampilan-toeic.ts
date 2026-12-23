@@ -1,7 +1,26 @@
 import type { JadwalToeic, PartListening } from "@/lib/simulasi/jadwal-toeic";
-import type { Blok, SetToeic } from "@/lib/simulasi/toeic.types";
+import type { IsiBagian } from "@/lib/simulasi/tampilan-itp";
+import type { BagianToeic, Blok, SetToeic } from "@/lib/simulasi/toeic.types";
 
-// Hitungan dan teks untuk layar ujian TOEIC. Semuanya fungsi murni.
+// Hitungan dan teks untuk layar TOEIC. Semuanya fungsi murni.
+
+/** Isi satu set di halaman depan dan halaman set, sama di semua set rilis
+ * (dijaga periksaSetToeic). Lama Listening sebenarnya mengikuti audionya,
+ * 43–47 menit. */
+export const ISI_BAGIAN_TOEIC: Record<BagianToeic, IsiBagian> = {
+  listening: {
+    nama: "Listening",
+    isi: "Foto 6, tanya–respons 25, percakapan 39, pembicaraan 30",
+    soal: 100,
+    menit: 45,
+  },
+  reading: {
+    nama: "Reading",
+    isi: "Kalimat rumpang 30, teks rumpang 16, bacaan 54",
+    soal: 100,
+    menit: 75,
+  },
+};
 
 /** Petunjuk tiap part. Suaranya (petunjuk-1 sampai 4.mp3) membacakan persis
  * teks ini. */

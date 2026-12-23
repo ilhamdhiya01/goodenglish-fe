@@ -5,15 +5,24 @@ import { createPortal } from "react-dom";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { soalBahas } from "@/lib/simulasi/bahas-itp";
-import type { SetTerdaftar } from "@/lib/simulasi/daftar-set";
+import { soalBahasToeic } from "@/lib/simulasi/bahas-toeic";
+import {
+  type SetTerdaftar,
+  type SetTes,
+  tesSet,
+} from "@/lib/simulasi/daftar-set";
+import type { Tes } from "@/lib/simulasi/data";
 import {
   hasilDari,
+  type HasilSimulasi,
   hasilTerakhir,
   tujuanAktif,
   ulangan,
 } from "@/lib/simulasi/hasil";
 import { kesalahanStructure } from "@/lib/simulasi/salah-itp";
+import { kesalahanPart5 } from "@/lib/simulasi/salah-toeic";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
+import { INFO_TES, SEMUA_TES } from "@/lib/simulasi/tes";
 import {
   keadaan,
   type Mode,
@@ -37,15 +46,16 @@ import PilihSet from "./PilihSet";
 import { tanya } from "./tanya";
 import Tujuan from "./Tujuan";
 import UjianItp from "./UjianItp";
+import UjianToeic from "./UjianToeic";
 import { BERANDA, useLayar } from "./useLayar";
 
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
-const bolehGanti = (lama: Ujian, no: number): Promise<boolean> => {
+const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
   const k = keadaan(lama, Date.now());
   const yang =
     k.status === "berjalan"
-      ? `${NAMA_BAGIAN[k.bagian].pendek} di Set ${no} masih berjalan.`
-      : `Ujian Set ${no} belum selesai.`;
+      ? `${NAMA_BAGIAN[k.bagian].pendek} di ${set} masih berjalan.`
+      : `Ujian ${set} belum selesai.`;
   return tanya({
     title: "Mulai ujian baru?",
     message: `${yang} Kalau mulai yang baru, jawaban di ujian itu terhapus dan tidak dihitung.`,
@@ -55,9 +65,19 @@ const bolehGanti = (lama: Ujian, no: number): Promise<boolean> => {
   });
 };
 
+const cariSet = (daftar: SimulasiProps["daftar"], id: string | undefined) =>
+  SEMUA_TES.flatMap((t) => daftar[t]).find((s) => s.id === id);
+
+/** Jawaban salah yang bisa diulang di Buku kesalahanku. */
+const kesalahanDari = (set: SetTes, h: HasilSimulasi, level: LevelId) =>
+  "structure" in set
+    ? kesalahanStructure(set, h, level)
+    : kesalahanPart5(set, h, level);
+
 interface SimulasiProps {
-  /** Set yang bisa dikerjakan, urut Set 1, 2, 3. */
-  daftar: SetTerdaftar[];
+  /** Set yang bisa dikerjakan per tes, urut Set 1, 2, 3. Tes yang kosong tidak
+   * tampil. */
+  daftar: Record<Tes, SetTerdaftar<SetTes>[]>;
   /** Pemilik ujian yang berjalan di perangkat ini. */
   owner: string;
   /** Tempat simpan hasil dan tujuan. */
@@ -77,7 +97,7 @@ const Simulasi = ({
   /** Mencatat ujian yang sudah selesai. Aman dipanggil berkali-kali. */
   const simpanSelesai = useCallback(async (): Promise<string | null> => {
     const u = useSimulasiStore.getState().ujian;
-    const s = daftar.find((x) => x.id === u?.set);
+    const s = cariSet(daftar, u?.set);
     if (!u || !s || !sudahSelesai(u)) return null;
     const { set: isiSet } = await s.muat();
     const h = hasilDari(isiSet, u)!;
@@ -87,11 +107,7 @@ const Simulasi = ({
       useMistakeStore
         .getState()
         .addMany(
-          kesalahanStructure(
-            isiSet,
-            h,
-            useLevelStore.getState().level as LevelId,
-          ),
+          kesalahanDari(isiSet, h, useLevelStore.getState().level as LevelId),
         );
     catat(h);
     // Dihapus hanya kalau belum diganti ujian lain.
@@ -142,11 +158,18 @@ const Simulasi = ({
     layar.nama === "hasil" || layar.nama === "bahas" ? layar.id : null;
   const h = hasil.find((x) => x.id === idHasil);
   const idSet = layar.nama === "ujian" ? ujian?.set : h?.set;
-  const isi = useIsiSet(daftar.find((s) => s.id === idSet));
+  const isi = useIsiSet(cariSet(daftar, idSet));
 
   useLatarMati(kotak, layar.nama === "ujian" && !!isi.isi);
 
-  const aktif = tujuanAktif(tujuan.itp);
+  /** Tes dari layar yang terbuka; tidak dipakai di halaman depan. */
+  const tes: Tes =
+    layar.nama === "tujuan" || layar.nama === "set"
+      ? layar.tes
+      : (h?.tes ?? tesSet(idSet) ?? "itp");
+  const namaTes = INFO_TES[tes].nama;
+  const tujuanTes = (t: Tes) => tujuanAktif(tujuan[t], INFO_TES[t].tujuan);
+  const aktif = tujuanTes(tes);
   const adaTujuan = !!aktif;
   // Hasil atau tujuan yang dibuka bisa tidak ada lagi.
   const nama =
@@ -160,62 +183,68 @@ const Simulasi = ({
     if (nama === "hasil" || nama === "bahas")
       jejak.push(
         {
-          label: "TOEFL ITP",
+          label: namaTes,
           onClick: () =>
             kembali(
-              adaTujuan ? { nama: "set" } : { nama: "tujuan", dari: "beranda" },
+              adaTujuan
+                ? { nama: "set", tes }
+                : { nama: "tujuan", tes, dari: "beranda" },
             ),
         },
         { label: nama === "hasil" ? "Hasil" : "Pembahasan" },
       );
-    else if (nama !== "beranda") jejak.push({ label: "TOEFL ITP" });
+    else if (nama !== "beranda") jejak.push({ label: namaTes });
     useJejakStore.getState().setJejak(jejak);
     return () => useJejakStore.getState().setJejak([]);
-  }, [nama, adaTujuan, keluar, kembali]);
+  }, [nama, tes, namaTes, adaTujuan, keluar, kembali]);
 
   if (kunci !== simpan) return null;
 
-  const set = daftar.map((s) => s.id);
+  const set = daftar[tes].map((s) => s.id);
 
   const mulai = async (id: string, mode: Mode) => {
     // Ujian lama bisa sudah habis waktunya: hasilnya dicatat dulu.
     useSimulasiStore.getState().hydrate(owner);
     await simpanSelesai().catch(() => null);
     const lama = useSimulasiStore.getState().ujian;
-    if (
-      lama &&
-      sudahDimulai(lama) &&
-      !(await bolehGanti(lama, set.indexOf(lama.set) + 1))
-    )
-      return;
+    if (lama && sudahDimulai(lama)) {
+      const t = tesSet(lama.set)!;
+      const no = daftar[t].findIndex((s) => s.id === lama.set) + 1;
+      // Tesnya disebut hanya kalau berbeda dengan yang mau dimulai.
+      const yang = `${t === tes ? "" : `${INFO_TES[t].nama} `}Set ${no}`;
+      if (!(await bolehGanti(lama, yang))) return;
+    }
     useSimulasiStore.getState().buat(id, mode);
     buka({ nama: "ujian" });
   };
 
-  const naik = (dari: "beranda" | "set") => kembali({ nama: dari });
+  const naik = (dari: "beranda" | "set") =>
+    kembali(dari === "set" ? { nama: "set", tes } : BERANDA);
 
   const isiLayar = () => {
     if (layar.nama === "tujuan")
       return (
         <Tujuan
-          awal={tujuan.itp}
+          tes={tes}
+          awal={tujuan[tes]}
           ke={layar.dari === "set" ? "Pilih set" : "Simulasi tes"}
           onKembali={() => naik(layar.dari)}
           onPakai={(id, angka) => {
-            useHasilSimulasiStore.getState().pilihTujuan("itp", id, angka);
-            kembali({ nama: "set" });
+            useHasilSimulasiStore.getState().pilihTujuan(tes, id, angka);
+            kembali({ nama: "set", tes });
           }}
         />
       );
     if (layar.nama === "set" && aktif)
       return (
         <PilihSet
+          tes={tes}
           set={set}
           hasil={hasil}
           tujuan={aktif}
           awal={layar.awal}
           onKembali={() => kembali(BERANDA)}
-          onGanti={() => buka({ nama: "tujuan", dari: "set" })}
+          onGanti={() => buka({ nama: "tujuan", tes, dari: "set" })}
           onMulai={(id, mode) => void mulai(id, mode)}
           onHasil={(id) => buka({ nama: "hasil", id, dari: "set" })}
         />
@@ -223,16 +252,25 @@ const Simulasi = ({
     if (layar.nama === "ujian")
       return isi.isi ? (
         createPortal(
-          <UjianItp
-            set={isi.isi.set}
-            lama={isi.isi.lama}
-            onSelesai={onSelesai}
-            onKeluar={keluar}
-          />,
+          "structure" in isi.isi.set ? (
+            <UjianItp
+              set={isi.isi.set}
+              lama={isi.isi.lama}
+              onSelesai={onSelesai}
+              onKeluar={keluar}
+            />
+          ) : (
+            <UjianToeic
+              set={isi.isi.set}
+              lama={isi.isi.lama}
+              onSelesai={onSelesai}
+              onKeluar={keluar}
+            />
+          ),
           document.body,
         )
       ) : (
-        <Layar judul="TOEFL ITP" ke="Simulasi tes" onKembali={keluar}>
+        <Layar judul={namaTes} ke="Simulasi tes" onKembali={keluar}>
           <MuatSoal gagal={isi.gagal} onCoba={isi.cobaLagi} />
         </Layar>
       );
@@ -241,7 +279,7 @@ const Simulasi = ({
       if (!isi.isi)
         return (
           <Layar
-            judul="Hasil TOEFL ITP"
+            judul={`Hasil ${namaTes}`}
             ke="Simulasi tes"
             onKembali={() => naik(layar.dari)}
           >
@@ -251,9 +289,14 @@ const Simulasi = ({
       if (layar.nama === "bahas")
         return (
           <Pembahasan
+            judul={`Hasil ${namaTes}`}
             set={h.set}
             no={no}
-            soal={soalBahas(isi.isi.set, h)}
+            soal={
+              "structure" in isi.isi.set
+                ? soalBahas(isi.isi.set, h)
+                : soalBahasToeic(isi.isi.set, h)
+            }
             onKembali={() => kembali({ ...layar, nama: "hasil" })}
           />
         );
@@ -273,6 +316,7 @@ const Simulasi = ({
                   onClick: () =>
                     buka({
                       nama: "set",
+                      tes,
                       awal: { set: h.set, mode: h.mode },
                     }),
                 }
@@ -283,6 +327,7 @@ const Simulasi = ({
                     onClick: () =>
                       buka({
                         nama: "set",
+                        tes,
                         awal: { set: set[berikut], mode: "penuh" },
                       }),
                   }
@@ -294,11 +339,18 @@ const Simulasi = ({
     }
     return (
       <Beranda
-        set={set}
+        daftar={SEMUA_TES.map((t) => ({
+          tes: t,
+          set: daftar[t].map((s) => s.id),
+        })).filter((d) => d.set.length)}
         hasil={hasil}
         ujian={ujian}
-        onBuka={() =>
-          buka(aktif ? { nama: "set" } : { nama: "tujuan", dari: "beranda" })
+        onBuka={(t) =>
+          buka(
+            tujuanTes(t)
+              ? { nama: "set", tes: t }
+              : { nama: "tujuan", tes: t, dari: "beranda" },
+          )
         }
         onLanjut={() => buka({ nama: "ujian" })}
         onHabis={onHabis}

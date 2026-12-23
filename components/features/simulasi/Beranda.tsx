@@ -1,45 +1,42 @@
 import classNames from "classnames";
 import React, { useEffect } from "react";
+import { LuChevronRight } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import type { Tes } from "@/lib/simulasi/data";
 import {
   type HasilSimulasi,
   hasilTerakhir,
   skorPenuh,
   ulangan,
 } from "@/lib/simulasi/hasil";
-import type { BagianItp } from "@/lib/simulasi/simulasi.types";
 import {
-  ISI_BAGIAN,
-  jumlahTerjawab,
+  type IsiBagian,
   lamaTepat,
   NAMA_BAGIAN,
   teksRentang,
 } from "@/lib/simulasi/tampilan-itp";
-import {
-  bagianUjian,
-  keadaan,
-  sudahDimulai,
-  type Ujian,
-} from "@/lib/simulasi/ujian";
+import { INFO_TES, isiBagian } from "@/lib/simulasi/tes";
+import { keadaan, sudahDimulai, type Ujian } from "@/lib/simulasi/ujian";
 
 import { JudulLayar, TEBAL } from "./Bagian";
-import BilahWaktu from "./BilahWaktu";
+import BilahWaktu, { WARNA_BAGIAN } from "./BilahWaktu";
 import { useSekarang } from "./hooks";
 import { TOMBOL } from "./LayarUjian";
 
-const BAGIAN = bagianUjian("penuh", "itp");
-const jumlah = (x: "soal" | "menit", bagian: BagianItp[] = BAGIAN) =>
-  bagian.reduce((n, b) => n + ISI_BAGIAN[b][x], 0);
+const jumlah = (bagian: IsiBagian[], x: "soal" | "menit") =>
+  bagian.reduce((n, b) => n + b[x], 0);
 
 /** Ujian yang belum selesai: waktunya berjalan, atau sedang di antara bagian. */
 const Berjalan = ({
+  tes,
   ujian,
   no,
   onLanjut,
   onHabis,
 }: {
+  tes: Tes;
   ujian: Ujian;
   no: number;
   onLanjut: () => void;
@@ -54,33 +51,45 @@ const Berjalan = ({
   }, [selesai, onHabis]);
   if (k.status === "selesai") return null;
 
+  const { nama, bagian } = INFO_TES[tes];
   const { pendek } = NAMA_BAGIAN[k.bagian];
-  const { soal, menit } = ISI_BAGIAN[k.bagian];
-  const nomor = Array.from({ length: soal }, (_, i) => i + 1);
-  const terjawab = jumlahTerjawab(nomor, ujian.bagian[k.bagian]?.jawaban ?? {});
+  const berjalan = k.status === "berjalan";
+  const i = bagian.findIndex((b) => b.id === k.bagian);
+  const lewat = bagian.slice(0, i).map((b) => NAMA_BAGIAN[b.id].pendek);
+  const sisa = bagian.slice(i);
+  const terjawab = Object.keys(ujian.bagian[k.bagian]?.jawaban ?? {}).length;
   return (
     <section
       aria-label="Ujian yang belum selesai"
-      className="flex gap-3 rounded-xl border border-ilustrasi bg-warn-bg px-4 py-3.5 max-md:flex-col md:items-center md:gap-5 md:px-5 md:py-4"
+      className={classNames(
+        "flex gap-3 rounded-xl border px-4 py-3.5 max-md:flex-col md:items-center md:gap-5 md:px-5 md:py-4",
+        berjalan
+          ? "border-ilustrasi bg-warn-bg"
+          : "border-accent-line bg-accent-wash",
+      )}
     >
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <h3 className={classNames("m-0 text-[17px] leading-[23px]", TEBAL)}>
-          {k.status === "berjalan"
+          {berjalan
             ? `${pendek} masih berjalan`
-            : `${pendek} belum dimulai`}
+            : `${nama} Set ${no}, ${sisa.length > 1 ? "lanjut" : "tinggal"} ${pendek}`}
         </h3>
         <p className="m-0 text-sm leading-5 text-ink-2 tabular-nums">
-          TOEFL ITP Set {no}.{" "}
-          {k.status === "berjalan" ? (
+          {berjalan ? (
             <>
-              Sisa {lamaTepat(k.sisa)}
+              {`${nama} Set ${no}. Sisa ${lamaTepat(k.sisa)}`}
               <span className="max-md:hidden">
-                , {terjawab} dari {soal} soal terjawab
+                , {terjawab} dari {isiBagian(tes, k.bagian).soal} soal terjawab
               </span>
               .
             </>
           ) : (
-            `Waktunya belum berjalan: ${soal} soal, ${menit} menit.`
+            <>
+              <span className="max-md:hidden">
+                {lewat.join(" dan ")} sudah selesai.{" "}
+              </span>
+              Sisa {jumlah(sisa, "soal")} soal, {jumlah(sisa, "menit")} menit.
+            </>
           )}
         </p>
       </div>
@@ -91,28 +100,181 @@ const Berjalan = ({
   );
 };
 
-interface BerandaProps {
-  /** Id set, urut Set 1, 2, 3. */
+interface TesProps {
+  tes: Tes;
   set: string[];
   hasil: HasilSimulasi[];
-  ujian: Ujian | null;
   onBuka: () => void;
+}
+
+const riwayat = ({ set, hasil }: Pick<TesProps, "set" | "hasil">) => {
+  const selesai = set.flatMap((id) => hasilTerakhir(hasil, id, "penuh") ?? []);
+  const terakhir = selesai.sort((a, b) => a.mulai - b.mulai).at(-1);
+  return { selesai: selesai.length, terakhir };
+};
+
+/** Skor terakhir dan jumlah set yang sudah selesai. */
+const SkorTes = ({ set, hasil }: Pick<TesProps, "set" | "hasil">) => {
+  const { selesai, terakhir } = riwayat({ set, hasil });
+  return (
+    terakhir && (
+      <span className="flex shrink-0 flex-col items-end text-right">
+        <span className={classNames("leading-5", TEBAL)}>
+          Skor {teksRentang(skorPenuh(terakhir))}
+        </span>
+        <span className="text-[13px] leading-[18px] text-ink-2">
+          {selesai} dari {set.length} set selesai
+          {ulangan(hasil, terakhir) && ", ulangan"}
+        </span>
+      </span>
+    )
+  );
+};
+
+const bilah = (tes: Tes) =>
+  INFO_TES[tes].bagian.map((b) => ({ bagian: b.id, ms: b.menit * 60_000 }));
+
+/** Tampilan selama baru satu tes yang jadi. */
+const KartuTes = ({
+  tes,
+  set,
+  hasil,
+  berjalan,
+  onBuka,
+}: TesProps & {
+  /** Ada ujian yang belum selesai, jadi ajakan utamanya "Lanjutkan". */
+  berjalan: boolean;
+}) => {
+  const { nama, untuk, bagian } = INFO_TES[tes];
+  return (
+    <Card
+      role="group"
+      aria-label={nama}
+      className="grid! gap-3.5! p-4! md:max-w-[720px] md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-5! md:gap-y-[18px]! md:px-6! md:py-5!"
+    >
+      <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-px">
+          <h3 className={classNames("m-0 text-lg leading-[25px]", TEBAL)}>
+            {nama}
+          </h3>
+          <span className="text-sm leading-5 text-ink-2">{untuk}</span>
+        </div>
+        <SkorTes set={set} hasil={hasil} />
+      </div>
+      <Button
+        variant={berjalan ? "outline" : "cta"}
+        className={classNames(TOMBOL, "max-md:order-last md:self-center")}
+        onClick={onBuka}
+      >
+        {riwayat({ set, hasil }).terakhir ? "Pilih set" : "Mulai"}
+      </Button>
+      <div className="min-w-0 md:col-span-2">
+        <BilahWaktu bagian={bilah(tes)} />
+      </div>
+      <span className="text-sm leading-5 text-ink-2 md:col-span-2">
+        {set.length} set · {jumlah(bagian, "soal")} soal ·{" "}
+        {jumlah(bagian, "menit")} menit tiap set
+      </span>
+    </Card>
+  );
+};
+
+// Lama tes terpanjang (IELTS), supaya panjang bilah antar tes sebanding.
+const MENIT_TERPANJANG = 166;
+
+/** Satu baris di daftar tes. */
+const BarisTes = ({ tes, set, hasil, onBuka }: TesProps) => {
+  const { nama, untuk, bagian } = INFO_TES[tes];
+  const menit = jumlah(bagian, "menit");
+  return (
+    <li className="border-b border-line">
+      <button
+        type="button"
+        onClick={onBuka}
+        className="flex w-full flex-wrap items-center gap-2.5 py-3.5 text-left md:grid md:grid-cols-[250px_minmax(0,1fr)_150px_20px] md:gap-7 md:py-[19px]"
+      >
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span
+            className={classNames("text-[17px] leading-6 md:text-lg", TEBAL)}
+          >
+            {nama}
+          </span>
+          <span className="text-sm leading-[19px] text-ink-2">{untuk}</span>
+        </span>
+        <span className="max-md:order-last max-md:w-full">
+          <span className="sr-only">
+            {jumlah(bagian, "soal")} soal, {menit} menit.
+          </span>
+          <span
+            className="block"
+            style={{ width: `${(menit / MENIT_TERPANJANG) * 100}%` }}
+          >
+            <BilahWaktu baris bagian={bilah(tes)} />
+          </span>
+        </span>
+        <span className="md:justify-self-end">
+          {riwayat({ set, hasil }).terakhir ? (
+            <SkorTes set={set} hasil={hasil} />
+          ) : (
+            <span className="text-sm leading-5 text-ink-2">Belum dicoba</span>
+          )}
+        </span>
+        <LuChevronRight
+          aria-hidden
+          className="size-[18px] text-ink-2 max-md:hidden"
+        />
+      </button>
+    </li>
+  );
+};
+
+/** Arti warna bilah, hanya di desktop. */
+const Keterangan = ({ tes }: { tes: Tes[] }) => (
+  <div
+    aria-hidden
+    className="flex items-center justify-between gap-4 border-b border-line pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-2 max-md:hidden"
+  >
+    <span>Panjang bilah = lama tes, angkanya menit</span>
+    <span className="flex gap-3.5">
+      {[
+        ...new Set(tes.flatMap((t) => INFO_TES[t].bagian.map((b) => b.id))),
+      ].map((b) => (
+        <span key={b} className="flex items-center gap-1.5">
+          <span
+            className={classNames(
+              "size-3 rounded-[3px] border border-current/25",
+              WARNA_BAGIAN[b],
+            )}
+          />
+          {NAMA_BAGIAN[b].pendek}
+        </span>
+      ))}
+    </span>
+  </div>
+);
+
+interface BerandaProps {
+  /** Tes yang sudah jadi, dengan id setnya urut Set 1, 2, 3. */
+  daftar: { tes: Tes; set: string[] }[];
+  hasil: HasilSimulasi[];
+  ujian: Ujian | null;
+  onBuka: (tes: Tes) => void;
   onLanjut: () => void;
   onHabis: () => void;
 }
 
-// Halaman depan Simulasi: satu kartu per tes yang sudah jadi.
+// Halaman depan Simulasi. Satu tes tampil sebagai kartu, lebih dari satu sebagai
+// daftar.
 const Beranda = ({
-  set,
+  daftar,
   hasil,
   ujian,
   onBuka,
   onLanjut,
   onHabis,
 }: BerandaProps) => {
-  const selesai = set.flatMap((id) => hasilTerakhir(hasil, id, "penuh") ?? []);
-  const terakhir = selesai.sort((a, b) => a.mulai - b.mulai).at(-1);
   const berjalan = ujian && sudahDimulai(ujian) ? ujian : null;
+  const milik = daftar.find((d) => berjalan && d.set.includes(berjalan.set));
   return (
     <div className="flex flex-col gap-4 max-md:pt-0.5 md:gap-[22px]">
       <div className="flex flex-col gap-1">
@@ -121,56 +283,37 @@ const Beranda = ({
           Jumlah soal, urutan, dan waktunya mengikuti tes asli.
         </p>
       </div>
-      {berjalan && (
+      {berjalan && milik && (
         <Berjalan
+          tes={milik.tes}
           ujian={berjalan}
-          no={set.indexOf(berjalan.set) + 1}
+          no={milik.set.indexOf(berjalan.set) + 1}
           onLanjut={onLanjut}
           onHabis={onHabis}
         />
       )}
-      <Card className="grid! gap-3.5! p-4! md:max-w-[720px] md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-5! md:gap-y-[18px]! md:px-6! md:py-5!">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex min-w-0 flex-1 flex-col gap-px">
-            <h3 className={classNames("m-0 text-lg leading-[25px]", TEBAL)}>
-              TOEFL ITP
-            </h3>
-            <span className="text-sm leading-5 text-ink-2">
-              Kampus dan beasiswa dalam negeri
-            </span>
-          </div>
-          {terakhir && (
-            <div className="flex shrink-0 flex-col items-end text-right">
-              <span className={classNames("leading-5", TEBAL)}>
-                Skor {teksRentang(skorPenuh(terakhir))}
-              </span>
-              <span className="text-[13px] leading-[18px] text-ink-2">
-                {selesai.length} dari {set.length} set selesai
-                {ulangan(hasil, terakhir) && ", ulangan"}
-              </span>
-            </div>
-          )}
+      {daftar.length === 1 ? (
+        <KartuTes
+          {...daftar[0]}
+          hasil={hasil}
+          berjalan={!!berjalan}
+          onBuka={() => onBuka(daftar[0].tes)}
+        />
+      ) : (
+        <div>
+          <Keterangan tes={daftar.map((d) => d.tes)} />
+          <ul className="m-0 list-none p-0">
+            {daftar.map((d) => (
+              <BarisTes
+                key={d.tes}
+                {...d}
+                hasil={hasil}
+                onBuka={() => onBuka(d.tes)}
+              />
+            ))}
+          </ul>
         </div>
-        <Button
-          variant={berjalan ? "outline" : "cta"}
-          className={classNames(TOMBOL, "max-md:order-last md:self-center")}
-          onClick={onBuka}
-        >
-          {terakhir ? "Pilih set" : "Mulai"}
-        </Button>
-        <div className="min-w-0 md:col-span-2">
-          <BilahWaktu
-            bagian={BAGIAN.map((b) => ({
-              bagian: b,
-              ms: ISI_BAGIAN[b].menit * 60_000,
-            }))}
-          />
-        </div>
-        <span className="text-sm leading-5 text-ink-2 md:col-span-2">
-          {set.length} set · {jumlah("soal")} soal · {jumlah("menit")} menit
-          tiap set
-        </span>
-      </Card>
+      )}
     </div>
   );
 };

@@ -413,7 +413,7 @@ test("ujian penuh: Listening sampai hasil, satu arah", async ({ page }) => {
   await expect(judul(page, "Structure selesai")).toBeVisible();
   // Reload di jeda: bagian yang lewat tidak bisa dibuka lagi.
   await page.reload();
-  await expect(judul(page, "Reading belum dimulai")).toBeVisible();
+  await expect(judul(page, /Set 1, tinggal Reading$/)).toBeVisible();
   await tombol(page, "Lanjutkan").click();
   await expect(judul(page, "Structure selesai")).toBeVisible();
   await expect(tombol(page, "Back")).toHaveCount(0);
@@ -532,7 +532,7 @@ test("ujian penuh: waktu Structure habis saat ditinggal, bagiannya terkunci", as
 
   await mundurkan(page, 40_000);
   await page.goto(HALAMAN);
-  await expect(judul(page, "Reading belum dimulai")).toBeVisible();
+  await expect(judul(page, /Set 1, tinggal Reading$/)).toBeVisible();
   await tombol(page, "Lanjutkan").click();
   await expect(judul(page, "Waktu Structure habis")).toBeVisible();
   await expect(

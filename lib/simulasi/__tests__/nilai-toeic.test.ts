@@ -109,16 +109,16 @@ describe("nilaiJawabanToeic", () => {
   ])("places the target %i %s the range", (target, letak, jarak) => {
     expect(nilai(target)).toMatchObject({ patokan: target, letak, jarak });
   });
-  it("uses half the target in one section", () => {
+  it("uses half the target in one section, rounded to a multiple of 5", () => {
     expect(nilai(500, "reading")).toMatchObject({
       skor: [205, 275],
       patokan: 250,
       letak: "dalam",
     });
     expect(nilai(605, "reading")).toMatchObject({
-      patokan: 302.5,
+      patokan: 305,
       letak: "atas",
-      jarak: 27.5,
+      jarak: 30,
     });
   });
   it("has no distance without a target", () => {
