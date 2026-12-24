@@ -218,7 +218,7 @@ Contoh yang berguna di halaman tujuan: target ITP 500 kira-kira 30 benar di List
 
 ## 4. Konsep pengerjaan
 
-1. Pilih tes → pilih tujuan (hanya pertama kali, sesudahnya lewat "Ganti") → halaman set: pilih Set 1, 2, atau 3, lalu lihat isi, durasi, dan aturannya. Set pertama yang belum dikerjakan sudah terpilih.
+1. Pilih tes → pilih tujuan (hanya pertama kali, sesudahnya lewat "Ganti tujuan") → halaman set: pilih Set 1, 2, atau 3, lalu lihat isi, durasi, dan aturannya. Set pertama yang belum dikerjakan sudah terpilih.
 2. Dua mode: **Ujian penuh** (semua bagian berurutan) dan **Per bagian** (satu bagian dengan waktu asli).
 3. Cek suara sebelum Listening, cek mikrofon sebelum Speaking. Tiap part dibuka petunjuk singkat yang juga dibacakan di Listening (layar `Petunjuk`).
 4. Selama ujian tidak ada jawaban benar, terjemahan, pelan-pelan, atau putar ulang.

@@ -171,7 +171,7 @@ const PilihSet = ({
       judul={nama}
       ke="Simulasi tes"
       onKembali={onKembali}
-      className="max-w-[960px] gap-3.5 md:gap-6"
+      className="gap-3.5 md:gap-6"
     >
       <div className="flex flex-col gap-1">
         <JudulLayar>Pilih set</JudulLayar>
@@ -184,9 +184,9 @@ const PilihSet = ({
           </p>
           <TextButton
             onClick={onGanti}
-            className="-my-3 inline-flex min-h-11 min-w-11 items-center text-sm! font-semibold!"
+            className="-my-3 inline-flex min-h-11 shrink-0 items-center text-sm! font-semibold! whitespace-nowrap"
           >
-            Ganti<span className="sr-only"> tujuan</span>
+            Ganti tujuan
           </TextButton>
         </div>
       </div>
