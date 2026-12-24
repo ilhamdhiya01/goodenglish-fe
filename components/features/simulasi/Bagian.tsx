@@ -83,8 +83,8 @@ interface LayarProps {
 }
 
 /** Layar di bawah halaman depan: di HP kepala dengan panah kembali (menu
- * bawah hilang), di tablet satu baris tautan. Mulai 1100px kembalinya lewat
- * jejak halaman di bar atas. */
+ * bawah hilang), selain itu satu baris tautan. Mulai 1100px jejak halaman di
+ * bar atas juga bisa dipakai. */
 export const Layar = ({
   judul,
   ke,
@@ -97,7 +97,7 @@ export const Layar = ({
     <button
       type="button"
       onClick={onKembali}
-      className="-mt-2 mb-1 inline-flex min-h-11 cursor-pointer items-center gap-1 self-start rounded-md text-sm font-semibold text-ink-2 focus-ring hover:text-ink max-md:hidden lg:hidden"
+      className="-mt-2 mb-1 inline-flex min-h-11 cursor-pointer items-center gap-1 self-start rounded-md text-sm font-semibold text-ink-2 focus-ring hover:text-ink max-md:hidden"
     >
       <LuChevronLeft aria-hidden size={16} />
       {ke}

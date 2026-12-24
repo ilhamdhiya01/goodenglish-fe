@@ -377,8 +377,8 @@ Rencana dan keputusan lengkapnya di
   reload selalu mulai dari halaman depan.
 - Selama waktu ujian berjalan, tombol kembali browser menanyakan dulu, sama
   seperti ✕.
-- Kembali di desktop lewat jejak halaman di bar atas (`useJejakStore`). Di
-  700–1099 px jejak tidak tampil, jadi `Layar` masih punya tautan kembali.
+- Kembali di desktop lewat tautan di atas judul (`Layar`) atau jejak halaman di
+  bar atas (`useJejakStore`). Jejaknya baru tampil mulai 1100 px.
 - Selama ujian, halaman di belakangnya `inert` (`useLatarMati`). Dialog dan
   lembar harus dipasang langsung di `<body>`.
 
