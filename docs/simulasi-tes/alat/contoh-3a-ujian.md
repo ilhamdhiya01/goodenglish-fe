@@ -1,0 +1,25 @@
+Tugas: Tahap 3a bagian kedua, yaitu LAYAR SAAT UJIAN untuk IELTS Listening dan Reading (Academic dan General Training). Logikanya sudah di-commit: lib/simulasi/_ielts_.ts, ketik.ts, sorotan.ts, jadwal.ts, ujian.ts, stores/useSimulasiStore.ts, dan dua set contoh (contoh-ielts, contoh-ielts-2). Pakai itu, jangan ditulis ulang. Baca areas/simulasi.md dulu.
+
+Layar (mock di docs/simulasi-tes/mock/project/, fotonya di docs/simulasi-tes/mock/shots/, buka KEDUANYA; H = HP 390 px, D = desktop 1280 px): IeltsSuara, IeltsListening (isian formulir), IeltsDenah (denah dan waktu membaca), IeltsReading (True/False, sorot, catatan), IeltsJudul (mencocokkan), IeltsUmum (GT), IeltsTinjau (Review), IeltsPeriksa (2 menit setelah audio), IeltsSelesai (konfirmasi). Jeda antar bagian, keluar, unduh, kembali ke audio, dan waktu habis memakai layar yang sudah ada (AntarBagian, Keluar, Unduh, KembaliAudio, WaktuHabis) dengan isi IELTS. Pemilik meminta layarnya SESUAI MOCK: ukuran, jarak, teks, dan urutannya diambil dari sana.
+
+Belum dibuat sekarang (tugas berikutnya): halaman depan, tujuan, set, hasil, pembahasan IELTS, Writing, Speaking. Setelah bagian terakhir selesai cukup panggil callback onSelesai seperti UjianToeic.
+
+Ketentuan:
+
+- Pakai ulang komponen di components/features/simulasi/ sebanyak mungkin. Kalau perlu dibuat lebih umum, ubah sekecil mungkin; layar ITP dan TOEIC TIDAK BOLEH berubah tampilan atau perilakunya. Select memakai komponen aplikasi yang sudah ada. Sheet juga.
+- Bentuk soal yang belum ada di mock (pilihan ganda, pilih dua, tabel, bagan alir, kotak kata, akhir kalimat, jawaban singkat, nama, informasi, Yes/No) mengikuti gaya kelompok soal di mock yang paling dekat: judul "Questions 11-14", perintahnya, lalu soalnya. Batas kata ditebalkan seperti di mock.
+- Listening: audio mengikuti jadwal dan diputar sekali; satu elemen audio yang dibuka dalam ketukan; unduh penuh sebelum waktu berjalan; satu ketukan setelah reload. Semua part bisa dibuka kapan saja lewat navigasi bawah. Saat jadwal masuk ke part baru layar berpindah sendiri ke soal pertama potongan itu; saat potongan kedua mulai dan pelajar masih di part yang sama, cukup gulir ke kelompok soalnya; kalau pelajar sedang mengetik di kolom isian jangan memindah fokusnya. Panel audio menunjukkan sedang memutar, sedang membaca soal dengan hitung mundurnya, atau sedang memeriksa. Setelah audio terakhir, layar "Check your answers" 2 menit; "Finish Listening" baru ada di sana.
+- Isian: kolom ketik di dalam teksnya, dengan nomor soal di dalam atau di samping kolom seperti mock; autocomplete, autocorrect, autocapitalize, dan spellcheck mati; Enter pindah ke kolom berikutnya; label aksesibel berisi nomornya. Di HP, saat keyboard terbuka kolom yang aktif harus tetap terlihat dan navigasi bawah tidak menutupinya. Ukuran huruf kolom minimal 16 px di HP supaya iPhone tidak memperbesar layar.
+- Denah dirender sebagai SVG dari datanya, memakai warna tema, dan tetap terbaca di 390 px dan di tema gelap.
+- Pilih dua: paling banyak dua terpilih; sesudah dua, huruf lain tidak bisa dipilih sampai satu dilepas. Kedua nomornya terhitung sendiri-sendiri di navigasi dan Review.
+- Sorot dan catatan di Reading: pilih teks lalu muncul menu kecil "Highlight" dan "Add note". Harus bekerja dengan mouse, sentuhan (HP tidak boleh bertabrakan dengan menu bawaan sistem), dan keyboard; ketuk sorotan untuk menghapus atau membaca dan mengubah catatannya. Tetap ada setelah reload. Teks yang dirender dari Blok juga bisa disorot.
+- Navigasi: desktop baris Part dan nomor di bawah dengan panah dan Review; HP tab Part dan deretan nomor yang bisa digulir. Nomor terjawab, aktif, dan kosong dibedakan seperti mock, tidak hanya dengan warna. Reading di HP: teks di atas, soal di panel bawah yang dibuka dan ditutup satu tombol, seperti ITP.
+- Timer berubah warna di 10 menit terakhir Reading. Bagian yang waktunya habis ditutup sendiri.
+- Wake Lock, inert, sudut kecil di HP, tema lain terbaca, keyboard, prefers-reduced-motion, axe bersih: sama seperti ITP dan TOEIC.
+- Teks di layar soal berbahasa Inggris; cek suara, jeda, dan konfirmasi berbahasa Indonesia, sama seperti mock.
+- Pintu coba: app/dev/simulasi bisa memulai ujian IELTS contoh dengan kedua versi (misalnya ?tes=ielts&versi=umum). Tidak ada tautan dari aplikasi; SET_IELTS tetap kosong.
+- lib/simulasi/set/ sedang ditulis agent lain (folder ielts-1): jangan menyentuhnya, dan abaikan error typecheck dari sana.
+
+Cek: unit test untuk logika baru dan komponen (jangan mengulang yang sudah ada), typecheck, eslint, prettier, vitest untuk file terkait. Server pengembangan di port 3002 milik pengguna: boleh dibuka untuk memotret dengan cookie `session=e2e` dan panggilan /api/v1 diblokir, tetapi jangan dimatikan dan jangan menghapus .next. Jangan menjalankan dev server kedua atau E2E. Bandingkan tiap layar dengan mocknya di 390 dan 1280 px, dan perbaiki bedanya. Skrip sementara di folder scratch di luar repo.
+
+Jangan mengubah RENCANA.md atau STATUS.md, jangan commit. Perbarui areas/simulasi.md. Laporkan perbedaan dengan mock yang tersisa dan keputusan yang kamu ambil sendiri.

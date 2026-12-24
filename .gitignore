@@ -57,4 +57,5 @@ next-env.d.ts
 !CHANGELOG.md
 !STATUS.md
 !docs/simulasi-tes/RENCANA.md
+!docs/simulasi-tes/alat/*.md
 !.claude/agents/*.md
