@@ -11,7 +11,8 @@ find $K -type f \( -name '*.sh' -o -name '*.py' -o -name '*.mjs' \) -exec sed -i
 Perintah `find` itu berlaku di macOS dan Linux.
 
 - `panggil.sh <agent> <tugas> [batas usd]`: menjalankan agent dari `tugas/<tugas>.md`, laporannya ke `hasil/<tugas>.json`. Jalur program Claude di dalamnya dari ekstensi VS Code.
-- Soal IELTS, pola untuk iBT: `briefI.py`, `i.mjs`, `iuji.sh`, `ipipa.sh`, `ikuat*.sh`, `ibaiki.sh`, `isemua.sh`; Writing dan Speaking: `briefWS.py`, `ws.sh`; cek ketiga set: `tcekI.mjs`.
+- Soal iBT: `briefB.py`, `b.mjs`, `buji.sh`, `bpipa.sh`, `bkuat*.sh`, `bdua.sh`; Writing dan Speaking: `briefWSB.py`, `susun.mjs`, `wsb.sh`; cek ketiga set: `tcekB.mjs`, dan `utuh.mjs` setelah audionya jadi (`lama.mjs`: panjang tiap modul). `b.mjs` memakai salinan `lib/` dan `const/` FE di `$K/beku/`, dan `susun.mjs` di `$K/beku2/`, supaya cek tidak terganggu kode yang sedang diubah agent. Buat dulu salinannya: `mkdir -p $K/beku $K/beku2 && cp -R $FE/lib $FE/const $K/beku/ && cp -R $FE/lib $FE/const $K/beku2/`.
+- Soal IELTS: `briefI.py`, `i.mjs`, `iuji.sh`, `ipipa.sh`, `ikuat*.sh`, `ibaiki.sh`, `isemua.sh`; Writing dan Speaking: `briefWS.py`, `ws.sh`; cek ketiga set: `tcekI.mjs`.
 - Foto layar dan pembanding mock: `pot/*.mjs`, `jejerI.py` (perlu Pillow). Foto mock (`docs/simulasi-tes/mock/shots/`) tidak ikut Git; cara membuatnya di `../mock/README.md`.
-- `konsisten.mjs`: uji konsistensi penilai AI. Memakai Gemini sungguhan dan berbayar; bentuk masukannya ada di awal filenya.
-- `4a-logika.md`: tugas berikutnya (logika TOEFL iBT), belum dijalankan. `contoh-*.md`: tugas IELTS yang sudah selesai, contoh untuk iBT.
+- `konsisten.mjs`: uji konsistensi penilai AI IELTS dan iBT. Memakai Gemini sungguhan (kuota gratis hanya 20 panggilan per hari); bentuk masukannya ada di awal filenya. Contoh jawabannya di `uji/`, dan rekamannya dibuat `uji/buat.py` lewat TTS lokal, jadi bukan suara pelajar sungguhan. Jalankan dari `$K/uji`: `node ../konsisten.mjs ibt-email.json 5`.
+- `contoh-*.md` dan `4a-logika.md`: tugas IELTS dan iBT yang sudah selesai, contoh untuk set baru.

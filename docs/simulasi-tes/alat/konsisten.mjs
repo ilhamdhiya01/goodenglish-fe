@@ -1,5 +1,5 @@
-// Uji konsistensi Tahap 3b: menilai satu berkas jawaban N kali dengan
-// NilaiIeltsService yang asli, lalu mencetak band per kriteria.
+// Uji konsistensi Tahap 3b dan 4b: menilai satu berkas jawaban N kali dengan
+// NilaiIeltsService atau NilaiIbtService yang asli, lalu mencetak nilainya.
 //
 //   node konsisten.mjs <berkas.json> [N=5]
 //
@@ -11,6 +11,9 @@
 // Speaking: {"soal":[{"part":1,"pertanyaan":"...","detik":20,"rekaman":"a.webm"}]}
 //   rekaman: lokasi file, dihitung dari letak berkas.json; hapus kalau tidak
 //   dijawab.
+// TOEFL iBT: tambahkan "tes":"ibt". Writing: tugas email | discussion.
+//   Speaking: {"tes":"ibt","soal":[{"jenis":"ulang","teks":"...","detik":8,"rekaman":"u1.webm"}]}
+//   jenis: ulang | wawancara
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -46,9 +49,11 @@ const { AiQuotaService } = require(`${BE}/src/modules/ai/ai-quota.service.ts`);
 const { SimulasiModule } = require(
   `${BE}/src/modules/simulasi/simulasi.module.ts`,
 );
-const { NilaiIeltsService } = require(
-  `${BE}/src/modules/simulasi/nilai-ielts.service.ts`,
-);
+const ibt = isi.tes === "ibt";
+const Penilai = ibt
+  ? require(`${BE}/src/modules/simulasi/nilai-ibt.service.ts`).NilaiIbtService
+  : require(`${BE}/src/modules/simulasi/nilai-ielts.service.ts`)
+      .NilaiIeltsService;
 
 class SkripModule {}
 Module({ imports: [CommonModule, SimulasiModule] })(SkripModule);
@@ -60,7 +65,7 @@ try {
   const kuota = app.get(AiQuotaService, { strict: false });
   kuota.consume = async () => {};
   kuota.refund = async () => {};
-  const penilai = app.get(NilaiIeltsService, { strict: false });
+  const penilai = app.get(Penilai, { strict: false });
   const akses = {
     tokenId: "konsisten",
     menus: ["SIMULASI"],
@@ -78,6 +83,24 @@ try {
       rekaman.set(i + 1, { buffer, size: buffer.length });
     });
 
+  // Angka yang dibandingkan. iBT: satu nilai per tugas, atau per soal dan
+  // rata-rata per jenis di Speaking.
+  const angka = (h) => {
+    if (!ibt)
+      return [...h.kriteria.map((k) => [k.id, k.band]), ["rata-rata", h.band]];
+    if (!speaking) return [["nilai", h.nilai]];
+    const rata = ["ulang", "wawancara"].flatMap((j) => {
+      const n = h.soal
+        .filter((s) => isi.soal[s.nomor - 1].jenis === j)
+        .map((s) => s.nilai);
+      return n.length
+        ? [[`rata-rata ${j}`, n.reduce((a, b) => a + b) / n.length]]
+        : [];
+    });
+    return [...h.soal.map((s) => [`no ${s.nomor}`, s.nilai]), ...rata];
+  };
+  const batas = (id) => (ibt && !id.startsWith("rata") ? 1 : 0.5);
+
   const hasil = [];
   for (let i = 1; i <= kali; i++) {
     const mulai = Date.now();
@@ -86,9 +109,11 @@ try {
         ? await penilai.speaking(akses, isi, rekaman)
         : await penilai.writing(akses, isi);
       hasil.push(h);
-      const band = h.kriteria.map((k) => `${k.id} ${k.band}`).join(" · ");
+      const nilai = angka(h)
+        .map(([id, n]) => `${id} ${n}`)
+        .join(" · ");
       const detik = ((Date.now() - mulai) / 1000).toFixed(1);
-      console.log(`${i}. ${band} · rata-rata ${h.band} (${detik} d)`);
+      console.log(`${i}. ${nilai} (${detik} d)`);
       if (i === 1) {
         h.kriteria.forEach((k) => console.log(`   ${k.id}: ${k.catatan}`));
         console.log(`   contoh: ${JSON.stringify(h.contoh)}`);
@@ -103,16 +128,14 @@ try {
   if (hasil.length) {
     const selisih = (v) => Math.max(...v) - Math.min(...v);
     console.log("\nSelisih terbesar:");
-    const semua = hasil[0].kriteria.map(({ id }, i) => {
-      const d = selisih(hasil.map((h) => h.kriteria[i].band));
-      console.log(`  ${id}: ${d}`);
-      return d;
+    let aman = hasil.length === kali;
+    angka(hasil[0]).forEach(([id], i) => {
+      const d = selisih(hasil.map((h) => angka(h)[i][1]));
+      console.log(`  ${id}: ${d.toFixed(2)} (batas ${batas(id)})`);
+      if (d > batas(id) + 1e-9) aman = false;
     });
-    const rata = selisih(hasil.map((h) => h.band));
-    console.log(`  rata-rata: ${rata}`);
-    const lulus = hasil.length === kali && Math.max(...semua, rata) <= 0.5;
     console.log(
-      `\n${lulus ? "LULUS" : "TIDAK LULUS"}: ${hasil.length} dari ${kali} berhasil, batas selisih 0,5.`,
+      `\n${aman ? "LULUS" : "TIDAK LULUS"}: ${hasil.length} dari ${kali} berhasil.`,
     );
   }
 } finally {
