@@ -1,10 +1,10 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `97b5cf4`
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `55e225b`
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `origin/main`, dan produksi sudah memakai service worker yang mendukung pengingat. Typecheck bersih dan 1.821 unit test lulus (2026-12-24, lokal, branch `feat/simulasi-tes`). E2E terakhir hanya untuk Simulasi tes, bukan seluruh aplikasi.
+Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `origin/main`, dan produksi sudah memakai service worker yang mendukung pengingat. Typecheck bersih dan 1.829 unit test lulus (2026-12-24, lokal, branch `feat/simulasi-tes`). E2E terakhir hanya untuk Simulasi tes, bukan seluruh aplikasi.
 
 ## Selesai (terbaru)
 
@@ -36,9 +36,15 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 3. Buka Claude Code dari `goodenglish-be` dengan `--add-dir ../goodenglish-fe` (kebiasaan pemilik), lalu minta: "Baca STATUS.md dan RENCANA bagian 7 di goodenglish-fe", lalu sebutkan pekerjaannya. Dari BE, keenam agent tidak terbaca langsung; panggil lewat `alat/panggil.sh`, yang menjalankannya dari folder FE.
 4. Pasang script kerja menurut `docs/simulasi-tes/alat/README.md`.
 
-E2E Simulasi terakhir (2026-12-24): TOEFL iBT 54/54 (termasuk ketiga set asli dengan jumlah soal penuh), TOEIC dan IELTS 60/60, ITP 26/26, di HP dan desktop, setelah render layar ujian dikurangi (`97b5cf4`). Set asli iBT belum pernah dikerjakan utuh 90 menit tanpa dipercepat.
+E2E Simulasi terakhir (2026-12-24, `55e225b`): TOEFL iBT 54/54, IELTS 34/34, TOEIC 26/26, ITP 26/26, alamat per tes 15/15, dan bar atas (`shell.spec.ts`) 31/31, di HP dan desktop. Set asli iBT belum pernah dikerjakan utuh 90 menit tanpa dipercepat.
 
-Masukan pemilik setelah menguji: (1) render berlebih di layar ujian (React Scan). Reading, Writing, dan banner halaman depan turun dari 4–5 menjadi 1 kali per detik; Listening dari 5 menjadi 4 dan sengaja tidak diubah lebih jauh, karena bebannya kecil (di bawah 4% CPU dengan CPU diperlambat 6 kali) dan jamnya mengatur pergantian soal. Commit-nya masih lokal, belum di-push.
+Masukan pemilik setelah menguji, semuanya selesai (commit masih lokal, belum di-push):
+
+1. Render berlebih di layar ujian (React Scan). Di Reading, Writing, dan banner halaman depan hanya angka waktunya yang digambar ulang, 1 kali per detik. Listening tetap 4 kali per detik, karena jamnya mengatur pergantian soal dan bebannya kecil (di bawah 4% CPU dengan CPU diperlambat 6 kali).
+2. Tampilan: bilah waktu hanya menit, "Pilih set" dan halaman tujuan selebar halaman, "Ganti tujuan" ditulis jelas, tautan kembali di desktop, dan keterangan warna di HP.
+3. Tiap tes punya alamat sendiri, misalnya `/simulasi/toeic`. Aturannya di `areas/simulasi.md`, "Menu dan perpindahan layar".
+4. Halaman Hasil menampilkan jumlah benar (ITP dan TOEIC) serta label "terendah" dan "tertinggi" di skala skor. Rumus skornya tidak berubah. Dua tombolnya sekarang muat di HP 360 px.
+5. Kotak cari di bar atas tidak lagi bergeser saat jejak halamannya memanjang; jejaknya yang disingkat.
 
 Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak di-merge ke `main` dan tanpa PR.
 

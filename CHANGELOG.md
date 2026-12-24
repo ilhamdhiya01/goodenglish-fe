@@ -14,6 +14,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - TOEIC di menu **Simulasi tes**: 3 set berisi 200 soal, 120 menit, dengan foto, grafik, tanda soal, dan halaman Review. Jawaban Part 5 yang salah masuk Buku kesalahanku.
 - IELTS di menu **Simulasi tes**: 3 set untuk Academic dan General Training, sekitar 2 jam 45 menit, dengan rekaman jawaban Speaking. Listening dan Reading mendapat perkiraan band; Writing dan Speaking mendapat catatan AI, belum ada band-nya. Tiap ujian memakai 3 jatah Tanya AI. `[butuh BE]`
 - TOEFL iBT format Januari 2026 di menu **Simulasi tes**: 3 set, sekitar 90 menit. Modul 2 Reading dan Listening menjadi lebih mudah atau lebih sulit menurut hasil modul 1. Ada Build a Sentence, menulis email, diskusi kelas, dan 11 rekaman Speaking. Reading dan Listening mendapat perkiraan band; Writing dan Speaking mendapat catatan AI, belum ada band-nya. Ujian penuh memakai 3 jatah Tanya AI. `[butuh BE]`
+- Tiap tes di **Simulasi tes** punya alamat sendiri (`/simulasi/toefl-itp`, `/simulasi/toeic`, `/simulasi/ielts`, `/simulasi/toefl-ibt`), jadi bisa dibagikan atau disimpan. Memuat ulang halaman set, hasil, atau pembahasan tetap di halaman itu.
 - Dokumentasi `CHANGELOG.md` dan `STATUS.md`, beserta aturan pembaruannya di `CLAUDE.md`. Keduanya dikecualikan dari aturan `*.md` di `.gitignore`.
 
 ### Diubah

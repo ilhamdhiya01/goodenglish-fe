@@ -19,7 +19,8 @@ Rencana dan keputusan lengkapnya di
   tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`,
   `UjianToeic.tsx`, `UjianIelts.tsx`, dan `UjianIbt.tsx`, keadaannya di
   `useUjian.ts`
-- `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
+- `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`), dipasang di
+  `layout.tsx`; `[tes]/page.tsx` hanya menolak alamat yang tidak ada
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
   hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
   TOEIC di samping ITP, `?tes=ielts` ketiganya, `?tes=ibt` keempatnya. Di iBT
@@ -372,9 +373,17 @@ Rencana dan keputusan lengkapnya di
 
 - Menu tampil hanya kalau `SET_ITP`, `SET_TOEIC`, `SET_IELTS`, atau `SET_IBT` berisi. Satu penjaga: `SIMULASI_TAMPIL`
   (`daftar-set.ts`), dipakai `NAV`, `MENU_OPTIONS`, dan halamannya (404).
-- Tiap layar satu entri riwayat browser di `history.state`, alamatnya tetap
-  `/simulasi` (`useLayar.ts`). Kembali dari menu lain membuka layar terakhir;
-  reload selalu mulai dari halaman depan.
+- Tiap layar satu entri riwayat browser di `history.state` (`useLayar.ts`).
+  Tiap tes punya alamat `/simulasi/<alamat>` (`INFO_TES`) untuk tujuan, set,
+  hasil, pembahasan, dan catatan AI. Halaman depan dan ujian memakai
+  `/simulasi`, supaya ujian tidak bisa dibuka lewat tautan.
+- Reload di alamat satu tes membuka layar yang sama, dan tautannya membuka
+  setnya (atau tujuannya, kalau belum dipilih). Reload di `/simulasi` membuka
+  halaman depan. Kembali dari menu lain membuka layar terakhir.
+- Pindah layar memakai `history.pushState`, bukan `router.push`, dan menunya di
+  layout: kalau `Simulasi` dibongkar, penilaian AI yang berjalan terputus.
+- `/dev/simulasi` tidak berganti alamat, jadi reload di sana selalu ke halaman
+  depan.
 - Selama waktu ujian berjalan, tombol kembali browser menanyakan dulu, sama
   seperti ✕.
 - Kembali di desktop lewat tautan di atas judul (`Layar`) atau jejak halaman di

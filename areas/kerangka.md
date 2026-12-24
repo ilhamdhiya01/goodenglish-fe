@@ -157,9 +157,9 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   melayang (<1100px) dan di ≥1440px, 340px di antaranya.
 - Kolom pencarian di bar atas `minmax(220px, min(560px, 36vw))`.
 - Jejak halaman di bar atas (`top-bar/JejakHalaman`): nama menunya, atau isi
-  `useJejakStore` untuk menu yang punya layar di dalamnya. Selama jejaknya
-  panjang, kolom pencarian menyempit (220–300px) dan nama level hilang di
-  bawah 1280px.
+  `useJejakStore` untuk menu yang punya layar di dalamnya. Kolom
+  pencarian tidak pernah bergeser; jejak yang panjang yang disingkat: nama level
+  hilang di bawah 1700px, dan yang pertama dari tiga hilang di bawah 1520px.
 - Menu yang belum boleh tampil disaring di `NAV` dan `MENU_OPTIONS`. Halaman
   awal token hanya dipilih dari menu yang ada di `NAV`.
 - Tema: Terang (datar), Gelap, Retro, Buku tulis.
