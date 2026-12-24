@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { isActivePath } from "@/const/nav.constant";
 import type { SemuaTugasAi, Tes } from "@/lib/simulasi/data";
+import { tujuanAktif } from "@/lib/simulasi/hasil";
+import { INFO_TES, SEMUA_TES } from "@/lib/simulasi/tes";
 import { keadaan, type Mode, sudahDimulai } from "@/lib/simulasi/ujian";
+import { ROUTES } from "@/routes";
 import { useConfirmStore } from "@/stores/useConfirmStore";
+import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { tanyaKeluar } from "./tanya";
@@ -23,6 +28,37 @@ export type LayarBuka =
 
 export const BERANDA: LayarBuka = { nama: "beranda" };
 
+/** Halaman satu tes: pilih set, atau tujuannya dulu kalau belum ada. */
+export const layarTes = (tes: Tes): LayarBuka =>
+  tujuanAktif(
+    useHasilSimulasiStore.getState().tujuan[tes],
+    INFO_TES[tes].tujuan,
+  )
+    ? { nama: "set", tes }
+    : { nama: "tujuan", tes, dari: "beranda" };
+
+const alamatTes = (tes: Tes) => ROUTES.simulasiTes(INFO_TES[tes].alamat);
+
+const diMenu = (alamat: string) => isActivePath(alamat, ROUTES.SIMULASI);
+
+/** Layar untuk alamat yang dibuka tanpa riwayat. */
+const layarDari = (alamat: string): LayarBuka => {
+  const tes = SEMUA_TES.find((t) => alamatTes(t) === alamat);
+  return tes ? layarTes(tes) : BERANDA;
+};
+
+/** Ujian memakai alamat halaman depan, supaya tidak bisa dibuka lewat tautan.
+ * Di luar menu yang asli (/dev/simulasi) alamatnya tidak diganti. */
+const alamatLayar = (l: LayarBuka): string | undefined => {
+  if (!diMenu(window.location.pathname)) return undefined;
+  const tes =
+    "tes" in l
+      ? l.tes
+      : "id" in l &&
+        useHasilSimulasiStore.getState().hasil.find((h) => h.id === l.id)?.tes;
+  return tes ? alamatTes(tes) : ROUTES.SIMULASI;
+};
+
 /** Yang disimpan di riwayat browser untuk tiap layar. */
 interface Catatan {
   layar: LayarBuka;
@@ -40,16 +76,17 @@ const tulis = (
   dari: Catatan["dari"],
 ) => {
   const simulasi: Catatan = { layar, dari, muat: performance.timeOrigin };
-  window.history[cara]({ simulasi }, "");
+  window.history[cara]({ simulasi }, "", alamatLayar(layar));
 };
 
 const ujianAda = () => !!useSimulasiStore.getState().ujian;
 
 /**
  * Layar yang terbuka di menu Simulasi, satu entri riwayat per layar, jadi
- * tombol kembali browser berpindah antar layar. Alamatnya tetap: setelah
- * reload menu ini selalu mulai dari halaman depan. Selama waktu ujian
- * berjalan, tombol kembali menanyakan dulu, sama seperti ✕.
+ * tombol kembali browser berpindah antar layar. Tiap tes punya alamat, dan
+ * reload di sana membuka layar yang sama; ujian dan halaman depan mulai lagi
+ * dari halaman depan. Selama waktu ujian berjalan, tombol kembali menanyakan
+ * dulu, sama seperti ✕.
  */
 export const useLayar = () => {
   const [layar, setLayar] = useState<LayarBuka>(BERANDA);
@@ -95,25 +132,29 @@ export const useLayar = () => {
     kembali(BERANDA);
   }, [kembali]);
 
-  /** Saat menu dibuka: layar terakhir kalau kembali dari menu lain, halaman
-   * depan setelah reload. */
+  /** Saat menu dibuka: layar terakhir kalau kembali dari menu lain atau setelah
+   * reload di halaman satu tes, selain itu layar milik alamatnya. */
   const pulihkan = useCallback(() => {
     const c = catatan();
-    if (!c) return;
+    const l = layarDari(window.location.pathname);
     const sah =
-      c.muat === performance.timeOrigin &&
-      (c.layar.nama !== "ujian" || ujianAda());
-    if (sah) tampil(c.layar);
-    else ganti(BERANDA);
+      c?.muat === performance.timeOrigin
+        ? c.layar.nama !== "ujian" || ujianAda()
+        : l !== BERANDA;
+    if (c && sah) tampil(c.layar);
+    else if (c || l !== BERANDA) ganti(l);
   }, [ganti, tampil]);
 
   useEffect(() => {
-    const alamat = window.location.pathname;
+    const awal = window.location.pathname;
+    const diSini = (alamat: string) =>
+      alamat === awal || (diMenu(awal) && diMenu(alamat));
     const mundur = () => {
+      const alamat = window.location.pathname;
       // Pindah ke menu lain: bukan urusan layar ini.
-      if (window.location.pathname !== alamat) return;
+      if (!diSini(alamat)) return;
       useConfirmStore.getState().settle(false);
-      const ke = catatan()?.layar ?? BERANDA;
+      const ke = catatan()?.layar ?? layarDari(alamat);
       const { ujian, hapus } = useSimulasiStore.getState();
       if (kini.current.nama === "ujian" && ujian) {
         const k = keadaan(ujian, Date.now());
@@ -128,11 +169,12 @@ export const useLayar = () => {
       }
       tampil(ke.nama === "ujian" && !ujianAda() ? BERANDA : ke);
     };
-    // Menu "Simulasi tes" diklik saat sudah di dalamnya. Alamatnya sama, jadi
-    // Next tidak memberi tahu halamannya.
+    // Menu atau tab "Simulasi tes" diklik saat sudah di dalamnya. Layout-nya
+    // tetap terpasang, jadi Next tidak memberi tahu layar ini.
     const klik = (e: MouseEvent) => {
       const a = (e.target as Element).closest("a");
-      if (e.defaultPrevented && a?.pathname === alamat) tampil(BERANDA);
+      if (e.defaultPrevented && a && diSini(a.pathname))
+        tampil(layarDari(a.pathname));
     };
     window.addEventListener("popstate", mundur);
     window.addEventListener("click", klik);

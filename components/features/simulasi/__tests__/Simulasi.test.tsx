@@ -87,7 +87,7 @@ beforeEach(async () => {
   vi.useFakeTimers();
   vi.setSystemTime(T);
   localStorage.clear();
-  window.history.replaceState(null, "");
+  window.history.replaceState(null, "", "/");
   window.scrollTo = () => {};
   Element.prototype.scrollIntoView = () => {};
   kontak.WA_ADMIN = "";
@@ -342,4 +342,132 @@ it("makes the page behind an exam inert, but not the dialogs", async () => {
   await klik("Keluar");
   expect(mati()).toHaveLength(0);
   expect(document.activeElement?.hasAttribute("data-simulasi")).toBe(true);
+});
+
+describe("address", () => {
+  const ITP = "/simulasi/toefl-itp";
+  const alamat = () => window.location.pathname;
+  const pergi = async (cara: "back" | "forward") => {
+    window.history[cara]();
+    await maju(0.1);
+  };
+  const bukaDi = async (ke: string) => {
+    window.history.pushState(null, "", ke);
+    await buka();
+  };
+  /** Reload yang riwayat browsernya tetap ada, seperti di browser. */
+  const muatUlang = async () => {
+    cleanup();
+    vi.spyOn(performance, "timeOrigin", "get").mockReturnValue(Math.random());
+    await buka();
+  };
+  const pilihSet = () => screen.queryByRole("heading", { name: "Pilih set" });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("follows the screen, back and forward", async () => {
+    simpan(lama("contoh-itp"));
+    await bukaDi("/simulasi");
+    expect(alamat()).toBe("/simulasi");
+    await klik("Pilih set");
+    expect(alamat()).toBe(ITP);
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    await klik("Lihat pembahasan");
+    expect(alamat()).toBe(ITP);
+    await pergi("back");
+    await pergi("back");
+    expect(alamat()).toBe(ITP);
+    expect(pilihSet()).toBeTruthy();
+    await pergi("back");
+    expect(alamat()).toBe("/simulasi");
+    expect(screen.getByText("Skor 490–500")).toBeTruthy();
+    await pergi("forward");
+    expect(alamat()).toBe(ITP);
+    expect(pilihSet()).toBeTruthy();
+  });
+
+  it("stays put outside the menu", async () => {
+    simpan();
+    await bukaDi("/dev/simulasi?tes=itp");
+    await klik("Mulai");
+    expect(alamat() + window.location.search).toBe("/dev/simulasi?tes=itp");
+    await muatUlang();
+    expect(pilihSet()).toBeNull();
+  });
+
+  it("opens the goal first, then the sets, and leads to the list", async () => {
+    await bukaDi(ITP);
+    expect(screen.getByText("TOEFL ITP untuk apa?")).toBeTruthy();
+    expect(tombol("Pakai tujuan ini")).toBeTruthy();
+    cleanup();
+    simpan();
+    await bukaDi(ITP);
+    expect(pilihSet()).toBeTruthy();
+    act(() => useJejakStore.getState().jejak[0].onClick!());
+    expect(alamat()).toBe("/simulasi");
+    expect(tombol("Mulai")).toBeTruthy();
+  });
+
+  it("keeps the screen after a reload", async () => {
+    simpan(lama("contoh-itp"));
+    await bukaDi("/simulasi");
+    await klik("Pilih set");
+    await muatUlang();
+    expect(pilihSet()).toBeTruthy();
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    await muatUlang();
+    expect(tombol("Lihat pembahasan")).toBeTruthy();
+    expect(alamat()).toBe(ITP);
+    await pergi("back");
+    expect(pilihSet()).toBeTruthy();
+  });
+
+  it("gives an exam none of its own, running or finished", async () => {
+    simpan();
+    await bukaDi("/simulasi");
+    await mulaiStructure();
+    expect(alamat()).toBe("/simulasi");
+    await pergi("back");
+    expect(screen.getByText("Keluar dari simulasi?")).toBeTruthy();
+    await klik("Lanjut mengerjakan");
+    expect(alamat()).toBe("/simulasi");
+    await muatUlang();
+    expect(alamat()).toBe("/simulasi");
+    expect(screen.queryByRole("timer")).toBeNull();
+    await klik("Lanjutkan");
+    expect(screen.getByRole("timer")).toBeTruthy();
+    await maju(31);
+    expect(screen.getByText(/Perkiraan skor Structure/)).toBeTruthy();
+    expect(alamat()).toBe(ITP);
+    await pergi("back");
+    expect(screen.queryByRole("timer")).toBeNull();
+  });
+
+  it("follows the menu and its tab while inside", async () => {
+    simpan(lama("contoh-itp"));
+    await bukaDi("/simulasi");
+    await klik("Pilih set");
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    // Next menangani klik tautannya dan menulis alamatnya sendiri.
+    const tautan = async (ke: string) => {
+      const a = document.createElement("a");
+      a.href = ke;
+      a.onclick = (e) => {
+        e.preventDefault();
+        window.history.pushState(null, "", ke);
+      };
+      document.body.append(a);
+      fireEvent.click(a);
+      a.remove();
+      await maju(0.1);
+    };
+    await tautan(ITP);
+    expect(pilihSet()).toBeTruthy();
+    await tautan("/simulasi");
+    expect(screen.getByText("Skor 490–500")).toBeTruthy();
+    await pergi("back");
+    expect(pilihSet()).toBeTruthy();
+  });
 });

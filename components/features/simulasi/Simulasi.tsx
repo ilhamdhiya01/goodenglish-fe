@@ -57,7 +57,7 @@ import UjianIbt from "./UjianIbt";
 import UjianIelts from "./UjianIelts";
 import UjianItp from "./UjianItp";
 import UjianToeic from "./UjianToeic";
-import { BERANDA, useLayar } from "./useLayar";
+import { BERANDA, layarTes, useLayar } from "./useLayar";
 import { type TugasDinilai, usePenilaian } from "./usePenilaian";
 
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
@@ -212,7 +212,6 @@ const Simulasi = ({
   const namaTes = INFO_TES[tes].nama;
   const tujuanTes = (t: Tes) => tujuanAktif(tujuan[t], INFO_TES[t].tujuan);
   const aktif = tujuanTes(tes);
-  const adaTujuan = !!aktif;
   // Hasil atau tujuan yang dibuka bisa tidak ada lagi.
   const nama =
     (idHasil && !h) || (layar.nama === "set" && !aktif)
@@ -226,12 +225,7 @@ const Simulasi = ({
       jejak.push(
         {
           label: namaTes,
-          onClick: () =>
-            kembali(
-              adaTujuan
-                ? { nama: "set", tes }
-                : { nama: "tujuan", tes, dari: "beranda" },
-            ),
+          onClick: () => kembali(layarTes(tes)),
         },
         {
           label: { hasil: "Hasil", bahas: "Pembahasan", nilai: "Catatan AI" }[
@@ -242,7 +236,7 @@ const Simulasi = ({
     else if (nama !== "beranda") jejak.push({ label: namaTes });
     useJejakStore.getState().setJejak(jejak);
     return () => useJejakStore.getState().setJejak([]);
-  }, [nama, tes, namaTes, adaTujuan, keluar, kembali]);
+  }, [nama, tes, namaTes, keluar, kembali]);
 
   if (kunci !== simpan) return null;
 
@@ -453,13 +447,7 @@ const Simulasi = ({
         nilaiAi={nilaiAi}
         teruji={paksaTeruji}
         ujian={ujian}
-        onBuka={(t) =>
-          buka(
-            tujuanTes(t)
-              ? { nama: "set", tes: t }
-              : { nama: "tujuan", tes: t, dari: "beranda" },
-          )
-        }
+        onBuka={(t) => buka(layarTes(t))}
         onLanjut={() => buka({ nama: "ujian" })}
         onHabis={onHabis}
       />
