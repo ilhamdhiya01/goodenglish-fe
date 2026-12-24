@@ -1,8 +1,7 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP dan TOEIC. Semua layar IELTS sudah ada, tetapi
-belum tampil karena `SET_IELTS` masih kosong.
+Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -95,8 +94,7 @@ Rencana dan keputusan lengkapnya di
   `readingAcademic` dan `readingUmum` dibuat dua. Susunannya part → kelompok →
   soal, nomor 1–40 di tiap bagian. Tiap set harus lulus `periksaSetIelts` dan
   `periksaAudioIelts`, dan semua set sekaligus `soalKembarIelts`.
-- Didaftarkan di `SET_IELTS`. Masih kosong, jadi IELTS tidak tampil; cukup
-  mengisi daftarnya.
+- Didaftarkan di `SET_IELTS`.
 - Versi (`academic` atau `umum`) wajib di `buatUjian`, dan tersimpan di ujian,
   hasil, dan tujuan. `hasilTerakhir` butuh versinya. `ulangan` menganggap
   Listening sama di kedua versi (`PER_VERSI` di `hasil.ts`: bagian yang berbeda).

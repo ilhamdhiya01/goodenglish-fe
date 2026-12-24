@@ -341,8 +341,9 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 ### Tahap 3: IELTS
 
 - [x] Mock dicocokkan dengan tes latihan resmi IDP (2026-12-23).
-- [ ] **3a. Listening dan Reading** (Academic dan GT): jawaban ketik dengan batas kata, mencocokkan, denah SVG, sorot dan catatan. → Unit test penilai jawaban ketik; ketiga set lulus pemeriksaan.
-- [ ] **3b. Writing dan Speaking,** 3 set: endpoint penilaian, kuota, rekaman 2 menit (sekarang maksimal 60 detik). → Uji konsistensi: jawaban contoh yang sama dinilai 5 kali, selisih band paling banyak 0,5. Bila gagal, yang ditampilkan hanya komentar per kriteria tanpa angka.
+- [x] **3a. Listening dan Reading** (Academic dan GT): jawaban ketik dengan batas kata, mencocokkan, denah SVG, sorot dan catatan. → Unit test penilai jawaban ketik; ketiga set lulus pemeriksaan.
+- [x] **3b. Writing dan Speaking,** 3 set: endpoint penilaian, kuota, rekaman 2 menit (sekarang maksimal 60 detik). → Uji konsistensi: jawaban contoh yang sama dinilai 5 kali, selisih band paling banyak 0,5. Bila gagal, yang ditampilkan hanya komentar per kriteria tanpa angka.
+- [ ] **Uji konsistensi 3b belum dijalankan** (2026-12-24): key Gemini tidak ada di database lokal. Sampai lulus, `BAND_AI_TERUJI` di `lib/simulasi/skor-ielts.ts` tetap `false`, jadi band Writing, Speaking, dan total tidak tampil.
 
 ### Tahap 4: TOEFL iBT
 
