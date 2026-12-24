@@ -1,8 +1,7 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. Semua layar TOEFL iBT sudah ada,
-tetapi belum tampil karena `SET_IBT` masih kosong.
+Keempat tes sudah tampil.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -184,8 +183,7 @@ Rencana dan keputusan lengkapnya di
   modul 2, dan kedua jalur memakai nomor yang sama. Tiap set harus lulus
   `periksaSetIbt` dan `periksaAudioIbt`, dan semua set sekaligus
   `soalKembarIbt`.
-- Didaftarkan di `SET_IBT`. Selama kosong, iBT tidak tampil. Mengisinya cukup
-  untuk menampilkannya; jangan diisi sebelum setnya lulus.
+- Didaftarkan di `SET_IBT`. Jangan didaftarkan sebelum setnya lulus.
 - Complete the Words: kata yang dilubangi ditulis utuh dalam `[kurung siku]`.
   Potongan yang tampil dan jawabannya dihitung `pecahKata`; kata ganjil
   kehilangan bagian yang lebih besar ("sm" + "all").
