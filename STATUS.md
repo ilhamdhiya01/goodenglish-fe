@@ -1,10 +1,10 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `7601fc7`
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `9add43c`
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `origin/main`, dan produksi sudah memakai service worker yang mendukung pengingat. Typecheck bersih dan 1.559 unit test lulus (2026-12-24, lokal, branch `feat/simulasi-tes`). E2E terakhir hanya untuk Simulasi tes, bukan seluruh aplikasi.
+Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `origin/main`, dan produksi sudah memakai service worker yang mendukung pengingat. Typecheck bersih dan 1.811 unit test lulus (2026-12-24, lokal, branch `feat/simulasi-tes`). E2E terakhir hanya untuk Simulasi tes, bukan seluruh aplikasi.
 
 ## Selesai (terbaru)
 
@@ -20,22 +20,23 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
-- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Pemilik sudah memberi aba-aba: lanjut otomatis sampai Tahap 4b. TOEFL ITP (Tahap 1) selesai: 3 set, 420 soal, audio 18 MB; titik siap merge FE `30458ff`, BE `ab257e0`. TOEIC (Tahap 2) selesai: 3 set, 600 soal, 18 foto, audio 37 MB; titik siap merge FE `a16e82f`, BE tetap `ab257e0`. IELTS (Tahap 3) selesai: 3 set, 360 soal Listening dan Reading ditambah Writing dan Speaking, audio 27 MB; titik siap merge FE `7601fc7`, BE `1692508`. BE dideploy lebih dulu.** Berikutnya Tahap 4a, TOEFL iBT. Audio ketiga tes sekitar 83 MB; dengan iBT kemungkinan melewati batas 100 MB (RENCANA bagian 5). Set didaftarkan di `lib/simulasi/daftar-set.ts`. Branch `feat/simulasi-tes` di kedua repo. Sesi boleh dibuka dari BE atau FE, dengan repo satunya lewat `--add-dir`. Penjaga keenam agent sudah dicoba dan bekerja. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
+- **Simulasi tes** (TOEFL ITP, TOEIC, IELTS, TOEFL iBT; 3 set per tes). Semua tahap di RENCANA bagian 7 selesai, dan keempat tes tampil di aplikasi. Tinggal diuji pemilik. Branch `feat/simulasi-tes` di kedua repo. **BE dideploy lebih dulu.** Mock: [170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ). File: `docs/simulasi-tes/RENCANA.md`, `areas/simulasi.md`, `docs/simulasi-tes/alat/README.md` (script untuk membuat set baru).
+
+  | Tes       | Isi                               | Audio | Titik siap merge FE | BE        |
+  | --------- | --------------------------------- | ----- | ------------------- | --------- |
+  | TOEFL ITP | 420 soal                          | 18 MB | `30458ff`           | `ab257e0` |
+  | TOEIC     | 600 soal, 18 foto                 | 37 MB | `a16e82f`           | `ab257e0` |
+  | IELTS     | 360 soal, Writing, Speaking       | 27 MB | `7601fc7`           | `1692508` |
+  | TOEFL iBT | 450 soal (120 dikerjakan per set) | 20 MB | `9add43c`           | `ee8cdf7` |
 
 ### Melanjutkan di perangkat lain
 
 1. Clone kedua repo berdampingan, `git switch feat/simulasi-tes` di keduanya, `pnpm install`, dan isi `.env` masing-masing (tidak ada di Git).
 2. BE: database lokal dengan `prisma migrate deploy`. Container TTS (8200) dan STT (8100) dari repo BE hanya perlu untuk membuat dan mengecek audio.
-3. Buka Claude Code dari `goodenglish-be` dengan `--add-dir ../goodenglish-fe` (kebiasaan pemilik), lalu minta: "Baca STATUS.md dan RENCANA bagian 7 di goodenglish-fe, lanjutkan Simulasi tes." Dari BE, keenam agent tidak terbaca langsung; panggil lewat `alat/panggil.sh`, yang menjalankannya dari folder FE.
+3. Buka Claude Code dari `goodenglish-be` dengan `--add-dir ../goodenglish-fe` (kebiasaan pemilik), lalu minta: "Baca STATUS.md dan RENCANA bagian 7 di goodenglish-fe", lalu sebutkan pekerjaannya. Dari BE, keenam agent tidak terbaca langsung; panggil lewat `alat/panggil.sh`, yang menjalankannya dari folder FE.
 4. Pasang script kerja menurut `docs/simulasi-tes/alat/README.md`.
 
-Urutan kerjanya:
-
-1. Ambil `main` terbaru ke branch ini.
-2. Tahap 4a, TOEFL iBT Reading dan Listening, dengan tugas `docs/simulasi-tes/alat/4a-logika.md` (belum dijalankan).
-3. Tahap 4b, Writing dan Speaking iBT.
-
-E2E Simulasi terakhir (2026-12-24): set contoh ketiga tes 74/74, set asli IELTS 12/12, di HP dan desktop.
+E2E Simulasi terakhir (2026-12-24): TOEFL iBT 54/54 (termasuk ketiga set asli dengan jumlah soal penuh), TOEIC dan IELTS 60/60, ITP 26/26, di HP dan desktop. Set asli iBT belum pernah dikerjakan utuh 90 menit tanpa dipercepat.
 
 Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak di-merge ke `main` dan tanpa PR.
 
@@ -50,8 +51,10 @@ Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak 
 Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 - **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
-- **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS juga rekaman Speaking, menyorot teks dengan jari, dan mengetik dengan papan ketik HP.
-- **Key Gemini di Admin › Tanya AI versi lokal,** untuk mencoba penilaian IELTS ke Gemini sungguhan dan menjalankan uji konsistensinya. Uji ini memakai kuota Gemini berbayar. Sampai lulus, band Writing, Speaking, dan total tidak tampil.
+- **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS dan iBT juga rekaman Speaking dan mengetik dengan papan ketik HP; di IELTS menyorot teks dengan jari.
+- **Model Gemini.** Admin › Tanya AI versi lokal memakai `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari. Pemilik memakai `gemini-3.5-flash-lite` (500 per hari); ganti di Admin lokal dan samakan di produksi.
+- **Band Writing dan Speaking (IELTS dan iBT).** Uji konsistensi dengan `gemini-3.5-flash-lite` belum lulus: Speaking di kedua tes dan IELTS Task 1 General bisa berselisih 1 poin untuk jawaban yang sama. Jadi yang tampil hanya catatan AI. Pilihan: biarkan begitu (dipakai sekarang), atau nilai tiap jawaban 3 kali dan ambil nilai tengahnya dengan kuota 3 kali lipat, lalu uji lagi.
+- **Audio keempat tes sekitar 103 MB (bersama foto TOEIC),** melewati batas 100 MB di RENCANA bagian 5. File audionya ikut di Git dan image Docker. Putuskan apakah dibiarkan atau dipindah dari repo.
 - **Pengumuman resmi KAI** dengan syarat skor TOEFL ITP dan TOEIC, kalau pemilik punya. Angkanya hanya ada di berita, jadi target BUMN sekarang "isi sendiri". Angka LPDP sudah dicek ke buku panduan resminya.
 - **Keputusan merilis IELTS:** situs resminya melarang memakai merek IELTS tanpa izin dan tidak membahas tes latihan pihak lain. Pengerjaannya tanpa logo dan tanpa soal resmi, dengan catatan tidak disetujui pemiliknya (RENCANA bagian 8).
 
@@ -60,7 +63,8 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 - **Ulang:** konteks kata sudah ada di `lib/content/meaning-context.ts` (termasuk kata benda/kerja/sifat) dan jawaban setara di `lib/content/alternatives.ts`. Keduanya disusun untuk kartu bawaan; kata dari admin dan kata pribadi belum punya konteks.
 - **Simulasi, Listening ITP Set 3:** model AI besar menebak 43/50 dari pilihannya saja (model kecil 18/50), sebagian karena tahu topiknya. Belum diuji ke pelajar sungguhan.
 - **Simulasi, TOEIC:** ditebak dari pilihannya saja oleh model besar, Set 1/2/3: Part 3 26/28/21 dari 39, Part 7 31/28/37 dari 54 (model kecil mendekati asal pilih). Skornya memakai rentang buatan sendiri karena ETS tidak menerbitkan tabelnya.
-- **Simulasi, IELTS:** ditebak tanpa bacaan atau rekamannya oleh model besar, yang tertinggi Academic Reading Set 2 Part 1: 9 dari 13 (model kecil 1), lalu 7 dari 13–14 di beberapa part lain. Penilaian AI belum pernah dicoba ke Gemini sungguhan. Sebelum rilis, nginx VPS perlu diatur untuk rekaman Speaking (rinciannya di `STATUS.md` BE).
+- **Simulasi, IELTS:** ditebak tanpa bacaan atau rekamannya oleh model besar, yang tertinggi Academic Reading Set 2 Part 1: 9 dari 13 (model kecil 1), lalu 7 dari 13–14 di beberapa part lain. Sebelum rilis, nginx VPS perlu diatur untuk rekaman Speaking IELTS dan iBT (rinciannya di `STATUS.md` BE).
+- **Simulasi, TOEFL iBT:** ditebak dari pilihannya saja oleh model besar, yang tertinggi Listening modul 1: 25, 23, dan 12 dari 32 di Set 1, 2, dan 3 (model kecil 5, 5, dan 3; asal pilih 8). Batas jalur modul 2 dan tabel band-nya pilihan sendiri, karena ETS tidak menerbitkannya. Suara contoh di uji penilai AI buatan TTS, bukan pelajar sungguhan.
 - **Checkpoint Menyimak tipis:** hanya dari dikte satu kalimat (minimal 80%).
 - **Editor Menyimak admin** belum bisa mengubah nama dan gender pembicara.
 
