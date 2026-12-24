@@ -15,6 +15,7 @@ export const ROUTES = {
   ADMIN_LISTENING: "/admin/listening",
   READING: "/reading",
   PROGRESS: "/progress",
+  SIMULASI: "/simulasi",
   ADMIN_LEARNERS: "/admin/learners",
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",
@@ -24,6 +25,7 @@ export const ROUTES = {
   roleplay: (scenarioId: string) => `/scenario/roleplay/${scenarioId}`,
   listeningAudio: (id: string) => `/listening/${id}`,
   readingText: (id: string) => `/reading/${id}`,
+  simulasiTes: (alamat: string) => `/simulasi/${alamat}`,
 } as const;
 
 // API endpoints (consumed by services/*.service.ts)
@@ -96,6 +98,12 @@ export const API_ADMIN_READING_PUBLISH = (id: string) =>
   `${API_ADMIN_READING_TEXT(id)}/publish`;
 export const API_ADMIN_READING_UNPUBLISH = (id: string) =>
   `${API_ADMIN_READING_TEXT(id)}/unpublish`;
+// Simulasi IELTS: penilaian Writing dan Speaking
+export const API_SIMULASI_WRITING = `${API_BASE_URL}/simulasi/ielts/writing`;
+export const API_SIMULASI_SPEAKING = `${API_BASE_URL}/simulasi/ielts/speaking`;
+// Simulasi TOEFL iBT: penilaian Writing dan Speaking
+export const API_SIMULASI_IBT_WRITING = `${API_BASE_URL}/simulasi/ibt/writing`;
+export const API_SIMULASI_IBT_SPEAKING = `${API_BASE_URL}/simulasi/ibt/speaking`;
 export const API_ADMIN_WORD_MEANINGS = `${API_BASE_URL}/admin/word-meanings`;
 export const API_ADMIN_WORD_MEANING = (id: string) =>
   `${API_ADMIN_WORD_MEANINGS}/${id}`;

@@ -12,6 +12,12 @@ interface SheetProps {
   /** Accessible name; also shown as the sheet's title. */
   label: string;
   onClose: () => void;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
+  /** Extra classes for the title. */
+  titleClassName?: string;
+  /** Extra classes for the handle and title row. */
+  headClassName?: string;
   /** Phones: no title row (the content heads itself, as Arti kata's word
    * does); tap outside or Escape closes. */
   untitled?: boolean;
@@ -22,7 +28,15 @@ interface SheetProps {
 // behavior as Modal — Escape / tap outside closes, focus stays inside —
 // sliding up from the bottom edge, clear of the home bar. Phones also get a
 // close button beside the title.
-const Sheet = ({ label, onClose, untitled, children }: SheetProps) => {
+const Sheet = ({
+  label,
+  onClose,
+  closeLabel = "Tutup",
+  titleClassName,
+  headClassName,
+  untitled,
+  children,
+}: SheetProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
   useDialog(boxRef, onClose);
 
@@ -39,12 +53,13 @@ const Sheet = ({ label, onClose, untitled, children }: SheetProps) => {
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className="flex max-h-[85vh] w-full max-w-[520px] animate-[sheet-up_200ms_var(--ease-lompat)] flex-col rounded-t-xl border-2 border-b-0 border-line bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-overlay outline-none max-md:rounded-t-[22px] max-md:pb-[max(28px,env(safe-area-inset-bottom))] flat:border-0"
+        className="flex max-h-[85vh] w-full max-w-[520px] animate-[sheet-up_200ms_var(--ease-lompat)] flex-col rounded-t-xl border-2 border-b-0 border-line bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-overlay outline-none max-md:rounded-t-(--sheet-radius) max-md:pb-[max(28px,env(safe-area-inset-bottom))] flat:border-0"
       >
         <div
           className={classNames(
             "flex flex-col items-center gap-3 px-4 pt-2.5 pb-2 max-md:gap-[18px] max-md:px-5 max-md:pb-[18px]",
             untitled && "max-md:pb-2.5",
+            headClassName,
           )}
         >
           <span
@@ -57,11 +72,16 @@ const Sheet = ({ label, onClose, untitled, children }: SheetProps) => {
               untitled && "max-md:hidden",
             )}
           >
-            <span className="text-base leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] max-md:font-extrabold">
+            <span
+              className={classNames(
+                "text-base leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] max-md:font-extrabold",
+                titleClassName,
+              )}
+            >
               {label}
             </span>
             <IconButton
-              aria-label="Tutup"
+              aria-label={closeLabel}
               onClick={onClose}
               className="md:hidden"
             >

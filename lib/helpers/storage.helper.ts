@@ -33,6 +33,7 @@ const DOC_KEYS: Record<string, ProgressKey> = {
   [STORAGE_KEYS.exam]: "exam",
   [STORAGE_KEYS.activity]: "activity",
   [STORAGE_KEYS.guide]: "guide",
+  [STORAGE_KEYS.simulasi]: "simulasi",
 };
 
 let snapshot: ProgressMap = {};

@@ -7,6 +7,7 @@ import {
   mergeMistakeData,
   normalizeMistakes,
 } from "@/lib/helpers/mistakes.helper";
+import { gabungSimulasi } from "@/lib/simulasi/data";
 import type { ActivityData, ActivityDay } from "@/lib/types/activity.types";
 import type { MistakeRecord } from "@/lib/types/mistake.types";
 import type {
@@ -353,6 +354,9 @@ export const mergeProgressDoc = (
     case "exam":
       // Attempts are only ever added; the later placement, the first base.
       return mergeExam(normalizeExam(mine), theirs);
+    case "simulasi":
+      // Results are only ever added; per test the goal changed last.
+      return gabungSimulasi(mine, theirs);
     case "activity":
       return mergeActivityDoc(base, mine, theirs, T);
     default:

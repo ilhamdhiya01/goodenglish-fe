@@ -84,9 +84,18 @@ interface Options {
   onRecorded: (clip: RecordedClip) => void;
   /** Called right before recording starts (e.g. to silence other audio). */
   onBeforeRecord?: () => void;
+  /** Recording stops by itself after this long. */
+  maxSec?: number;
+  /** Default: whatever the browser picks. */
+  audioBitsPerSecond?: number;
 }
 
-export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
+export const useVoiceRecorder = ({
+  onRecorded,
+  onBeforeRecord,
+  maxSec = MAX_RECORD_SEC,
+  audioBitsPerSecond,
+}: Options) => {
   const supported = useRecorderSupported();
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -96,6 +105,7 @@ export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
   const [denied, setDenied] = useState(false);
   const live = useRef<Live | null>(null);
   const starting = useRef(false);
+  const gone = useRef(false);
   const onRecordedRef = useRef(onRecorded);
   useEffect(() => {
     onRecordedRef.current = onRecorded;
@@ -142,10 +152,25 @@ export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
       return fail("other", name);
     }
 
+    // Left the page while the browser was still opening the microphone.
+    if (gone.current) {
+      starting.current = false;
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+
     const mime = pickMimeType();
     let rec: MediaRecorder;
     try {
-      rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      rec = new MediaRecorder(
+        stream,
+        mime || audioBitsPerSecond
+          ? {
+              ...(mime && { mimeType: mime }),
+              ...(audioBitsPerSecond && { audioBitsPerSecond }),
+            }
+          : undefined,
+      );
     } catch (err) {
       starting.current = false;
       stream.getTracks().forEach((t) => t.stop());
@@ -181,7 +206,7 @@ export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
     const timer = setInterval(() => {
       const sec = Math.floor((Date.now() - startedAt) / 1000);
       setSeconds(sec);
-      if (sec >= MAX_RECORD_SEC) stop();
+      if (sec >= maxSec) stop();
     }, 250);
     live.current = { rec, stream, timer };
     // One chunk per second keeps memory flat and, on iOS, makes sure data
@@ -189,11 +214,13 @@ export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
     rec.start(1000);
     starting.current = false;
     setRecording(true);
-  }, [fail, stop, onBeforeRecord]);
+  }, [fail, stop, onBeforeRecord, maxSec, audioBitsPerSecond]);
 
   // Leaving the page while recording must free the microphone.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
       const l = live.current;
       if (!l) return;
       clearInterval(l.timer);
@@ -201,9 +228,8 @@ export const useVoiceRecorder = ({ onRecorded, onBeforeRecord }: Options) => {
       if (l.rec.state !== "inactive") l.rec.stop();
       l.stream.getTracks().forEach((t) => t.stop());
       live.current = null;
-    },
-    [],
-  );
+    };
+  }, []);
 
   return {
     supported,

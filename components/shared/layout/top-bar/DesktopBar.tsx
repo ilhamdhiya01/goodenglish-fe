@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -12,6 +13,7 @@ import { isActivePath, NAV } from "@/const/nav.constant";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { useGuideStore } from "@/stores/useGuideStore";
+import { useJejakStore } from "@/stores/useJejakStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useShellStore } from "@/stores/useShellStore";
 
@@ -19,6 +21,7 @@ import AccountMenu from "../account/AccountMenu";
 import type { AccountAction } from "../account/useAccountActions";
 import GlobalSearch from "../global-search";
 import LevelPicker from "../level-picker";
+import JejakHalaman from "./JejakHalaman";
 
 interface DesktopBarProps {
   actions: AccountAction[];
@@ -47,6 +50,7 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
     else useShellStore.getState().setOverlayOpen(!overlayOpen);
   };
   const level = useLevelStore((s) => s.level);
+  const panjang = useJejakStore((s) => s.jejak.length > 0);
   const page = NAV.find((n) => isActivePath(pathname, n.path))?.label;
 
   return (
@@ -72,27 +76,23 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
         </Link>
         {/* Where you are: the level, then the page. The level gives way
             first when the bar is short. */}
-        <nav
-          aria-label="Jejak halaman"
-          className="flex min-w-0 items-center gap-2 text-[13px] font-semibold whitespace-nowrap max-lg:hidden"
-        >
-          <span aria-hidden className="text-ink-3">
-            /
+        <JejakHalaman halaman={page ?? null}>
+          {/* The search never moves, so below 1700px a longer trail
+              (Simulasi tes / TOEFL ITP / Hasil) has no room for the level. */}
+          <span
+            className={classNames(
+              "flex min-w-0 shrink-[9999] gap-2",
+              panjang && "max-[106.25rem]:hidden",
+            )}
+          >
+            <span aria-hidden className="text-ink-3">
+              /
+            </span>
+            <span className="min-w-0 truncate text-ink-2">
+              {levelName(level)}
+            </span>
           </span>
-          <span className="min-w-0 truncate text-ink-2">
-            {levelName(level)}
-          </span>
-          {page && (
-            <>
-              <span aria-hidden className="text-ink-3">
-                /
-              </span>
-              <span aria-current="page" className="shrink-0 text-ink">
-                {page}
-              </span>
-            </>
-          )}
-        </nav>
+        </JejakHalaman>
       </div>
       <GlobalSearch />
       <div className="flex min-w-0 items-center justify-end gap-2">

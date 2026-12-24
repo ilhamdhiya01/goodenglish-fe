@@ -1,0 +1,71 @@
+{
+  "tes": "ibt",
+  "soal": [
+    {
+      "jenis": "ulang",
+      "teks": "Welcome to the museum.",
+      "detik": 2.4,
+      "rekaman": "u1.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "Please keep your ticket with you.",
+      "detik": 2.7,
+      "rekaman": "u2.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "The main hall is on your left.",
+      "detik": 2.6,
+      "rekaman": "u3.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "You can take photos, but please don't use flash.",
+      "detik": 3.9,
+      "rekaman": "u4.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "The next space show starts in fifteen minutes upstairs.",
+      "detik": 4.4,
+      "rekaman": "u5.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "If you have a large bag, you can leave it in a locker near the entrance.",
+      "detik": 4.5,
+      "rekaman": "u6.webm"
+    },
+    {
+      "jenis": "ulang",
+      "teks": "Children under twelve need to stay with an adult while they are using the machines on this floor.",
+      "detik": 4.7,
+      "rekaman": "u7.webm"
+    },
+    {
+      "jenis": "wawancara",
+      "teks": "Thank you for joining this survey about shopping. First, how often do you buy things online, and what do you usually buy?",
+      "detik": 14.6,
+      "rekaman": "w1.webm"
+    },
+    {
+      "jenis": "wawancara",
+      "teks": "Can you tell me about something you bought online that was different from what you expected?",
+      "detik": 15.6,
+      "rekaman": "w2.webm"
+    },
+    {
+      "jenis": "wawancara",
+      "teks": "Some people like to see and touch a product before they pay for it. How important is that for you?",
+      "detik": 15.8,
+      "rekaman": "w3.webm"
+    },
+    {
+      "jenis": "wawancara",
+      "teks": "Some people say that small local stores will disappear because of online shopping. Do you agree? Why or why not?",
+      "detik": 19.7,
+      "rekaman": "w4.webm"
+    }
+  ]
+}

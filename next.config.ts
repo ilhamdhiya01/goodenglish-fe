@@ -47,6 +47,15 @@ const nextConfig: NextConfig = {
         { key: "Content-Type", value: "application/javascript; charset=utf-8" },
       ],
     },
+    // Practice test audio and photos: kept by the browser for a week, so a
+    // replaced file needs a new name. `private` because they need a session
+    // (proxy.ts) and a CDN copy would skip that check; without the cookie the
+    // answer is a redirect to /access, which must not be kept.
+    {
+      source: "/simulasi/:set/:berkas",
+      has: [{ type: "cookie", key: "session" }],
+      headers: [{ key: "Cache-Control", value: "private, max-age=604800" }],
+    },
   ],
 };
 

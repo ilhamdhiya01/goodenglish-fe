@@ -15,7 +15,9 @@ File ini tidak mencatat progres atau branch. Tempatnya di `STATUS.md`.
 - Berbahasa Indonesia santai ("gw/lu"); balas dengan gaya yang sama.
 - Mau **mock dulu sebelum perubahan UI** (mock dibuat sebagai artifact claude.ai). Tidak suka desain ramai atau yang "terlalu AI". Beri satu rekomendasi, bukan daftar panjang.
 - Sangat teliti membandingkan hasil dengan mock: cocokkan ukuran, jarak, animasi.
-- **Jangan commit atau push** kecuali diminta. Pengguna commit sendiri; siapkan pesan commit untuk FE dan BE.
+- **Commit bertahap atas nama pengguna**, setelah bagian kecilnya lulus cek. Pakai identitas git yang ada; jangan menambahkan `Co-Authored-By` atau menyebut Claude/AI sebagai pembuat. Kalau memakai subagent, hanya sesi utama yang commit.
+- **Jangan push, membuat PR, merge ke main, atau menyentuh produksi** kecuali diminta.
+- Simulasi tes punya aturan kerja sendiri di `docs/simulasi-tes/RENCANA.md` bagian 7.
 
 ## Proyek
 

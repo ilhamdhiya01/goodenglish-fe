@@ -14,7 +14,6 @@ import TtsBootstrap from "@/components/providers/TtsBootstrap";
 import WebVitals from "@/components/providers/WebVitals";
 import ConnectionError from "@/components/shared/connection-error";
 import IosInstallSheet from "@/components/shared/install";
-import { NON_TAB_MENUS } from "@/const/access.constant";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { loadExId, loadGoalPacks, loadLevelNotes } from "@/lib/content";
@@ -219,9 +218,9 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   useEffect(() => {
     if (!ready || !session) return;
     const menu = menuOfPath(pathname);
-    // "ai" (the floating chat) and "roleplay" (inside Skenario) are never a
-    // page to land on.
-    const home = session.menus.find((m) => !NON_TAB_MENUS.includes(m));
+    // Only a menu with a page to land on: not "ai" (the floating chat),
+    // "roleplay" (inside Skenario), or a menu this version doesn't show yet.
+    const home = session.menus.find((m) => NAV.some((n) => n.id === m));
     if (!session.menus.includes(menu) && home) router.replace("/" + home);
   }, [ready, session, pathname, router]);
 

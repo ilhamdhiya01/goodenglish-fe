@@ -1,0 +1,1654 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T10:30:00Z"
+  },
+  "title": "GoodEnglish — Mock simulasi tes",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Halaman depan · desktop",
+      "is_interactive": true
+    },
+    "BerandaBerjalanD.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Halaman depan, waktu masih berjalan · desktop",
+      "is_interactive": true
+    },
+    "BerandaItpD.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Halaman depan saat rilis pertama, baru TOEFL ITP · desktop",
+      "is_interactive": true
+    },
+    "IsiTargetD.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Tujuan, isi target sendiri · desktop",
+      "is_interactive": true
+    },
+    "PilihBagianD.dc.html": {
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Pilih satu bagian · desktop",
+      "is_interactive": true
+    },
+    "CekSuaraD.dc.html": {
+      "x": 6800,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Cek suara sebelum Listening · desktop",
+      "is_interactive": true
+    },
+    "UnduhD.dc.html": {
+      "x": 8160,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Cek suara, audio sedang diunduh · desktop",
+      "is_interactive": true
+    },
+    "UnduhGagalD.dc.html": {
+      "x": 9520,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Cek suara, unduhan gagal · desktop",
+      "is_interactive": true
+    },
+    "CekMikrofonD.dc.html": {
+      "x": 10880,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Cek mikrofon sebelum Speaking · desktop",
+      "is_interactive": true
+    },
+    "PetunjukD.dc.html": {
+      "x": 12240,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Petunjuk sebelum tiap part · desktop",
+      "is_interactive": true
+    },
+    "AntarBagianD.dc.html": {
+      "x": 13600,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Jeda antar bagian · desktop",
+      "is_interactive": true
+    },
+    "KeluarD.dc.html": {
+      "x": 14960,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Keluar di tengah ujian · desktop",
+      "is_interactive": true
+    },
+    "SelesaiBagianD.dc.html": {
+      "x": 16320,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Selesai sebelum waktunya habis · desktop",
+      "is_interactive": true
+    },
+    "KembaliAudioD.dc.html": {
+      "x": 17680,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Kembali ke Listening yang berjalan · desktop",
+      "is_interactive": true
+    },
+    "WaktuHabisD.dc.html": {
+      "x": 19040,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Waktu satu bagian habis · desktop",
+      "is_interactive": true
+    },
+    "PembahasanD.dc.html": {
+      "x": 20400,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Pembahasan per soal · desktop",
+      "is_interactive": true
+    },
+    "BerandaH.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Halaman depan · HP",
+      "is_interactive": true
+    },
+    "BerandaBerjalanH.dc.html": {
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Halaman depan, waktu masih berjalan · HP",
+      "is_interactive": true
+    },
+    "BerandaItpH.dc.html": {
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Halaman depan saat rilis pertama, baru TOEFL ITP · HP",
+      "is_interactive": true
+    },
+    "IsiTargetH.dc.html": {
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Tujuan, isi target sendiri · HP",
+      "is_interactive": true
+    },
+    "PilihBagianH.dc.html": {
+      "x": 1880,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Pilih satu bagian · HP",
+      "is_interactive": true
+    },
+    "CekSuaraH.dc.html": {
+      "x": 2350,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Cek suara sebelum Listening · HP",
+      "is_interactive": true
+    },
+    "UnduhH.dc.html": {
+      "x": 2820,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Cek suara, audio sedang diunduh · HP",
+      "is_interactive": true
+    },
+    "UnduhGagalH.dc.html": {
+      "x": 3290,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Cek suara, unduhan gagal · HP",
+      "is_interactive": true
+    },
+    "CekMikrofonH.dc.html": {
+      "x": 3760,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Cek mikrofon sebelum Speaking · HP",
+      "is_interactive": true
+    },
+    "PetunjukH.dc.html": {
+      "x": 4230,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Petunjuk sebelum tiap part · HP",
+      "is_interactive": true
+    },
+    "AntarBagianH.dc.html": {
+      "x": 4700,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Jeda antar bagian · HP",
+      "is_interactive": true
+    },
+    "KeluarH.dc.html": {
+      "x": 5170,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Keluar di tengah ujian · HP",
+      "is_interactive": true
+    },
+    "SelesaiBagianH.dc.html": {
+      "x": 5640,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Selesai sebelum waktunya habis · HP",
+      "is_interactive": true
+    },
+    "KembaliAudioH.dc.html": {
+      "x": 6110,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Kembali ke Listening yang berjalan · HP",
+      "is_interactive": true
+    },
+    "WaktuHabisH.dc.html": {
+      "x": 6580,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Waktu satu bagian habis · HP",
+      "is_interactive": true
+    },
+    "DaftarNomorH.dc.html": {
+      "x": 7050,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Daftar nomor soal · HP",
+      "is_interactive": true
+    },
+    "PembahasanH.dc.html": {
+      "x": 7520,
+      "y": 1300,
+      "w": 390,
+      "h": 960,
+      "title": "Pembahasan per soal · HP",
+      "is_interactive": true
+    },
+    "ItpTujuanD.dc.html": {
+      "x": 0,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "1 · Tujuan · desktop",
+      "is_interactive": true
+    },
+    "ItpPaketD.dc.html": {
+      "x": 1360,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "2 · Pilih set · desktop",
+      "is_interactive": true
+    },
+    "ItpSetHabisD.dc.html": {
+      "x": 2720,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "3 · Semua set selesai · desktop",
+      "is_interactive": true
+    },
+    "ItpPutarD.dc.html": {
+      "x": 4080,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "4 · Listening, audio diputar · desktop",
+      "is_interactive": true
+    },
+    "ItpListeningD.dc.html": {
+      "x": 5440,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "5 · Listening, waktu menjawab · desktop",
+      "is_interactive": true
+    },
+    "ItpKuliahD.dc.html": {
+      "x": 6800,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "6 · Listening, percakapan panjang dan kuliah · desktop",
+      "is_interactive": true
+    },
+    "ItpKuliahTanyaD.dc.html": {
+      "x": 8160,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "7 · Listening, kuliah, soal 39 sedang ditanyakan · desktop",
+      "is_interactive": true
+    },
+    "ItpStructureD.dc.html": {
+      "x": 9520,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "8 · Structure · desktop",
+      "is_interactive": true
+    },
+    "ItpWrittenD.dc.html": {
+      "x": 10880,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "9 · Written Expression · desktop",
+      "is_interactive": true
+    },
+    "ItpReadingD.dc.html": {
+      "x": 12240,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "10 · Reading · desktop",
+      "is_interactive": true
+    },
+    "ItpHasilD.dc.html": {
+      "x": 13600,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "11 · Hasil · desktop",
+      "is_interactive": true
+    },
+    "ItpHasilBagianD.dc.html": {
+      "x": 14960,
+      "y": 2800,
+      "w": 1280,
+      "h": 800,
+      "title": "12 · Hasil, mode per bagian · desktop",
+      "is_interactive": true
+    },
+    "ItpTujuanH.dc.html": {
+      "x": 0,
+      "y": 4100,
+      "w": 390,
+      "h": 850,
+      "title": "1 · Tujuan · HP",
+      "is_interactive": true
+    },
+    "ItpPaketH.dc.html": {
+      "x": 470,
+      "y": 4100,
+      "w": 390,
+      "h": 860,
+      "title": "2 · Pilih set · HP",
+      "is_interactive": true
+    },
+    "ItpSetHabisH.dc.html": {
+      "x": 940,
+      "y": 4100,
+      "w": 390,
+      "h": 860,
+      "title": "3 · Semua set selesai · HP",
+      "is_interactive": true
+    },
+    "ItpPutarH.dc.html": {
+      "x": 1410,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Listening, audio diputar · HP",
+      "is_interactive": true
+    },
+    "ItpListeningH.dc.html": {
+      "x": 1880,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Listening, waktu menjawab · HP",
+      "is_interactive": true
+    },
+    "ItpKuliahH.dc.html": {
+      "x": 2350,
+      "y": 4100,
+      "w": 390,
+      "h": 1130,
+      "title": "6 · Listening, percakapan panjang dan kuliah · HP",
+      "is_interactive": true
+    },
+    "ItpKuliahTanyaH.dc.html": {
+      "x": 2820,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Listening, kuliah, soal 39 sedang ditanyakan · HP",
+      "is_interactive": true
+    },
+    "ItpStructureH.dc.html": {
+      "x": 3290,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Structure · HP",
+      "is_interactive": true
+    },
+    "ItpWrittenH.dc.html": {
+      "x": 3760,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "9 · Written Expression · HP",
+      "is_interactive": true
+    },
+    "ItpReadingH.dc.html": {
+      "x": 4230,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "10 · Reading · HP",
+      "is_interactive": true
+    },
+    "ItpTeksH.dc.html": {
+      "x": 4700,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Reading, soal ditutup · HP",
+      "is_interactive": true
+    },
+    "ItpHasilH.dc.html": {
+      "x": 5170,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Hasil · HP",
+      "is_interactive": true
+    },
+    "ItpHasilBagianH.dc.html": {
+      "x": 5640,
+      "y": 4100,
+      "w": 390,
+      "h": 844,
+      "title": "13 · Hasil, mode per bagian · HP",
+      "is_interactive": true
+    },
+    "ToeicTujuanD.dc.html": {
+      "x": 0,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "1 · Tujuan · desktop",
+      "is_interactive": true
+    },
+    "ToeicPaketD.dc.html": {
+      "x": 1360,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "2 · Pilih set · desktop",
+      "is_interactive": true
+    },
+    "ToeicSuaraD.dc.html": {
+      "x": 2720,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "3 · Cek suara · desktop",
+      "is_interactive": true
+    },
+    "ToeicFotoD.dc.html": {
+      "x": 4080,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "4 · Listening, Part 1 (foto) · desktop",
+      "is_interactive": true
+    },
+    "ToeicResponsD.dc.html": {
+      "x": 5440,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "5 · Listening, Part 2 (3 pilihan) · desktop",
+      "is_interactive": true
+    },
+    "ToeicPercakapanD.dc.html": {
+      "x": 6800,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "6 · Listening, Part 3 dan 4 (dengan grafik) · desktop",
+      "is_interactive": true
+    },
+    "ToeicRumpangD.dc.html": {
+      "x": 8160,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "7 · Reading, Part 5 (timer disembunyikan) · desktop",
+      "is_interactive": true
+    },
+    "ToeicTeksD.dc.html": {
+      "x": 9520,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "8 · Reading, Part 6 · desktop",
+      "is_interactive": true
+    },
+    "ToeicBacaD.dc.html": {
+      "x": 10880,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "9 · Reading, Part 7 · desktop",
+      "is_interactive": true
+    },
+    "ToeicTinjauD.dc.html": {
+      "x": 12240,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "10 · Review · desktop",
+      "is_interactive": true
+    },
+    "ToeicSelesaiD.dc.html": {
+      "x": 13600,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "11 · Selesai lebih cepat, konfirmasi · desktop",
+      "is_interactive": true
+    },
+    "ToeicHasilD.dc.html": {
+      "x": 14960,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "12 · Hasil · desktop",
+      "is_interactive": true
+    },
+    "ToeicSatuBagianD.dc.html": {
+      "x": 16320,
+      "y": 5600,
+      "w": 1280,
+      "h": 800,
+      "title": "13 · Hasil, mode per bagian · desktop",
+      "is_interactive": true
+    },
+    "ToeicTujuanH.dc.html": {
+      "x": 0,
+      "y": 6900,
+      "w": 390,
+      "h": 850,
+      "title": "1 · Tujuan · HP",
+      "is_interactive": true
+    },
+    "ToeicPaketH.dc.html": {
+      "x": 470,
+      "y": 6900,
+      "w": 390,
+      "h": 860,
+      "title": "2 · Pilih set · HP",
+      "is_interactive": true
+    },
+    "ToeicSuaraH.dc.html": {
+      "x": 940,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Cek suara · HP",
+      "is_interactive": true
+    },
+    "ToeicFotoH.dc.html": {
+      "x": 1410,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Listening, Part 1 (foto) · HP",
+      "is_interactive": true
+    },
+    "ToeicResponsH.dc.html": {
+      "x": 1880,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Listening, Part 2 (3 pilihan) · HP",
+      "is_interactive": true
+    },
+    "ToeicPercakapanH.dc.html": {
+      "x": 2350,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Listening, Part 3 dan 4 (dengan grafik) · HP",
+      "is_interactive": true
+    },
+    "ToeicRumpangH.dc.html": {
+      "x": 2820,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Reading, Part 5 (timer disembunyikan) · HP",
+      "is_interactive": true
+    },
+    "ToeicTeksH.dc.html": {
+      "x": 3290,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Reading, Part 6 · HP",
+      "is_interactive": true
+    },
+    "ToeicBacaH.dc.html": {
+      "x": 3760,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "9 · Reading, Part 7 · HP",
+      "is_interactive": true
+    },
+    "ToeicTinjauH.dc.html": {
+      "x": 4230,
+      "y": 6900,
+      "w": 390,
+      "h": 1080,
+      "title": "10 · Review · HP",
+      "is_interactive": true
+    },
+    "ToeicSelesaiH.dc.html": {
+      "x": 4700,
+      "y": 6900,
+      "w": 390,
+      "h": 1080,
+      "title": "11 · Selesai lebih cepat, konfirmasi · HP",
+      "is_interactive": true
+    },
+    "ToeicHasilH.dc.html": {
+      "x": 5170,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Hasil · HP",
+      "is_interactive": true
+    },
+    "ToeicSatuBagianH.dc.html": {
+      "x": 5640,
+      "y": 6900,
+      "w": 390,
+      "h": 844,
+      "title": "13 · Hasil, mode per bagian · HP",
+      "is_interactive": true
+    },
+    "IeltsTujuanD.dc.html": {
+      "x": 0,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "1 · Tujuan · desktop",
+      "is_interactive": true
+    },
+    "IeltsPaketD.dc.html": {
+      "x": 1360,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "2 · Pilih set · desktop",
+      "is_interactive": true
+    },
+    "IeltsSuaraD.dc.html": {
+      "x": 2720,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "3 · Cek suara · desktop",
+      "is_interactive": true
+    },
+    "IeltsListeningD.dc.html": {
+      "x": 4080,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "4 · Listening, isi formulir · desktop",
+      "is_interactive": true
+    },
+    "IeltsDenahD.dc.html": {
+      "x": 5440,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "5 · Listening, denah dan mencocokkan · desktop",
+      "is_interactive": true
+    },
+    "IeltsPeriksaD.dc.html": {
+      "x": 6800,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "6 · Listening, 2 menit memeriksa setelah audio · desktop",
+      "is_interactive": true
+    },
+    "IeltsJudulD.dc.html": {
+      "x": 8160,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "7 · Reading, mencocokkan judul · desktop",
+      "is_interactive": true
+    },
+    "IeltsReadingD.dc.html": {
+      "x": 9520,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "8 · Academic Reading · desktop",
+      "is_interactive": true
+    },
+    "IeltsUmumD.dc.html": {
+      "x": 10880,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "9 · General Training Reading · desktop",
+      "is_interactive": true
+    },
+    "IeltsTinjauD.dc.html": {
+      "x": 12240,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "10 · Reading, Review sebelum selesai · desktop",
+      "is_interactive": true
+    },
+    "IeltsSelesaiD.dc.html": {
+      "x": 13600,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "11 · Selesai lebih cepat, konfirmasi · desktop",
+      "is_interactive": true
+    },
+    "IeltsWritingD.dc.html": {
+      "x": 14960,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "12 · Academic Writing · desktop",
+      "is_interactive": true
+    },
+    "IeltsSuratD.dc.html": {
+      "x": 16320,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "13 · General Training Writing, surat · desktop",
+      "is_interactive": true
+    },
+    "IeltsEsaiD.dc.html": {
+      "x": 17680,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "14 · Writing Part 2, sedang mengetik, 10 menit terakhir · desktop",
+      "is_interactive": true
+    },
+    "IeltsBicaraD.dc.html": {
+      "x": 19040,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "15 · Speaking Part 1 dan 3, penguji bertanya · desktop",
+      "is_interactive": true
+    },
+    "IeltsJawabD.dc.html": {
+      "x": 20400,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "16 · Speaking Part 1 dan 3, menjawab · desktop",
+      "is_interactive": true
+    },
+    "IeltsSiapD.dc.html": {
+      "x": 21760,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "17 · Speaking Part 2, persiapan · desktop",
+      "is_interactive": true
+    },
+    "IeltsSpeakingD.dc.html": {
+      "x": 23120,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "18 · Speaking, Part 2 · desktop",
+      "is_interactive": true
+    },
+    "IeltsHasilD.dc.html": {
+      "x": 24480,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "19 · Hasil · desktop",
+      "is_interactive": true
+    },
+    "IeltsHasilBagianD.dc.html": {
+      "x": 25840,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "20 · Hasil, target di tiap bagian · desktop",
+      "is_interactive": true
+    },
+    "IeltsSatuBagianD.dc.html": {
+      "x": 27200,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "21 · Hasil, mode per bagian · desktop",
+      "is_interactive": true
+    },
+    "IeltsNilaiD.dc.html": {
+      "x": 28560,
+      "y": 8400,
+      "w": 1280,
+      "h": 800,
+      "title": "22 · Catatan AI untuk Writing dan Speaking · desktop",
+      "is_interactive": true
+    },
+    "IeltsTujuanH.dc.html": {
+      "x": 0,
+      "y": 9700,
+      "w": 390,
+      "h": 1060,
+      "title": "1 · Tujuan · HP",
+      "is_interactive": true
+    },
+    "IeltsPaketH.dc.html": {
+      "x": 470,
+      "y": 9700,
+      "w": 390,
+      "h": 1000,
+      "title": "2 · Pilih set · HP",
+      "is_interactive": true
+    },
+    "IeltsSuaraH.dc.html": {
+      "x": 940,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Cek suara · HP",
+      "is_interactive": true
+    },
+    "IeltsListeningH.dc.html": {
+      "x": 1410,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Listening, isi formulir · HP",
+      "is_interactive": true
+    },
+    "IeltsDenahH.dc.html": {
+      "x": 1880,
+      "y": 9700,
+      "w": 390,
+      "h": 880,
+      "title": "5 · Listening, denah dan mencocokkan · HP",
+      "is_interactive": true
+    },
+    "IeltsPeriksaH.dc.html": {
+      "x": 2350,
+      "y": 9700,
+      "w": 390,
+      "h": 980,
+      "title": "6 · Listening, 2 menit memeriksa setelah audio · HP",
+      "is_interactive": true
+    },
+    "IeltsJudulH.dc.html": {
+      "x": 2820,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Reading, mencocokkan judul · HP",
+      "is_interactive": true
+    },
+    "IeltsReadingH.dc.html": {
+      "x": 3290,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Academic Reading · HP",
+      "is_interactive": true
+    },
+    "IeltsUmumH.dc.html": {
+      "x": 3760,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "9 · General Training Reading · HP",
+      "is_interactive": true
+    },
+    "IeltsTinjauH.dc.html": {
+      "x": 4230,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "10 · Reading, Review sebelum selesai · HP",
+      "is_interactive": true
+    },
+    "IeltsSelesaiH.dc.html": {
+      "x": 4700,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Selesai lebih cepat, konfirmasi · HP",
+      "is_interactive": true
+    },
+    "IeltsWritingH.dc.html": {
+      "x": 5170,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Academic Writing · HP",
+      "is_interactive": true
+    },
+    "IeltsSuratH.dc.html": {
+      "x": 5640,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "13 · General Training Writing, surat · HP",
+      "is_interactive": true
+    },
+    "IeltsEsaiH.dc.html": {
+      "x": 6110,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "14 · Writing Part 2, sedang mengetik, 10 menit terakhir · HP",
+      "is_interactive": true
+    },
+    "IeltsBicaraH.dc.html": {
+      "x": 6580,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "15 · Speaking Part 1 dan 3, penguji bertanya · HP",
+      "is_interactive": true
+    },
+    "IeltsJawabH.dc.html": {
+      "x": 7050,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "16 · Speaking Part 1 dan 3, menjawab · HP",
+      "is_interactive": true
+    },
+    "IeltsSiapH.dc.html": {
+      "x": 7520,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "17 · Speaking Part 2, persiapan · HP",
+      "is_interactive": true
+    },
+    "IeltsSpeakingH.dc.html": {
+      "x": 7990,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "18 · Speaking, Part 2 · HP",
+      "is_interactive": true
+    },
+    "IeltsHasilH.dc.html": {
+      "x": 8460,
+      "y": 9700,
+      "w": 390,
+      "h": 1000,
+      "title": "19 · Hasil · HP",
+      "is_interactive": true
+    },
+    "IeltsHasilBagianH.dc.html": {
+      "x": 8930,
+      "y": 9700,
+      "w": 390,
+      "h": 1000,
+      "title": "20 · Hasil, target di tiap bagian · HP",
+      "is_interactive": true
+    },
+    "IeltsSatuBagianH.dc.html": {
+      "x": 9400,
+      "y": 9700,
+      "w": 390,
+      "h": 844,
+      "title": "21 · Hasil, mode per bagian · HP",
+      "is_interactive": true
+    },
+    "IeltsNilaiH.dc.html": {
+      "x": 9870,
+      "y": 9700,
+      "w": 390,
+      "h": 940,
+      "title": "22 · Catatan AI untuk Writing dan Speaking · HP",
+      "is_interactive": true
+    },
+    "IbtTujuanD.dc.html": {
+      "x": 0,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "1 · Tujuan · desktop",
+      "is_interactive": true
+    },
+    "IbtPaketD.dc.html": {
+      "x": 1360,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "2 · Pilih set · desktop",
+      "is_interactive": true
+    },
+    "IbtWordsD.dc.html": {
+      "x": 2720,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "3 · Reading, Complete the Words · desktop",
+      "is_interactive": true
+    },
+    "IbtDailyD.dc.html": {
+      "x": 4080,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "4 · Read in Daily Life · desktop",
+      "is_interactive": true
+    },
+    "IbtAkademikD.dc.html": {
+      "x": 5440,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "5 · Read an Academic Passage · desktop",
+      "is_interactive": true
+    },
+    "IbtSelesaiD.dc.html": {
+      "x": 6800,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "6 · Akhir modul 1, konfirmasi · desktop",
+      "is_interactive": true
+    },
+    "IbtModulD.dc.html": {
+      "x": 8160,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "7 · Pergantian modul · desktop",
+      "is_interactive": true
+    },
+    "IbtSuaraD.dc.html": {
+      "x": 9520,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "8 · Cek suara · desktop",
+      "is_interactive": true
+    },
+    "IbtListeningD.dc.html": {
+      "x": 10880,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "9 · Listening, Choose a Response · desktop",
+      "is_interactive": true
+    },
+    "IbtPercakapanD.dc.html": {
+      "x": 12240,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "10 · Listening, audio Conversation, Announcement, Talk · desktop",
+      "is_interactive": true
+    },
+    "IbtKuliahD.dc.html": {
+      "x": 13600,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "11 · Listening, soal Conversation, Announcement, Talk · desktop",
+      "is_interactive": true
+    },
+    "IbtSusunD.dc.html": {
+      "x": 14960,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "12 · Writing, Build a Sentence · desktop",
+      "is_interactive": true
+    },
+    "IbtEmailD.dc.html": {
+      "x": 16320,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "13 · Writing, Write an Email · desktop",
+      "is_interactive": true
+    },
+    "IbtDiskusiD.dc.html": {
+      "x": 17680,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "14 · Writing, Academic Discussion · desktop",
+      "is_interactive": true
+    },
+    "IbtDengarUlangD.dc.html": {
+      "x": 19040,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "15 · Speaking, Listen and Repeat, mendengarkan · desktop",
+      "is_interactive": true
+    },
+    "IbtUlangD.dc.html": {
+      "x": 20400,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "16 · Speaking, Listen and Repeat, merekam · desktop",
+      "is_interactive": true
+    },
+    "IbtDengarTanyaD.dc.html": {
+      "x": 21760,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "17 · Speaking, Interview, mendengarkan · desktop",
+      "is_interactive": true
+    },
+    "IbtInterviewD.dc.html": {
+      "x": 23120,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "18 · Speaking, Interview, menjawab · desktop",
+      "is_interactive": true
+    },
+    "IbtHasilD.dc.html": {
+      "x": 24480,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "19 · Hasil · desktop",
+      "is_interactive": true
+    },
+    "IbtSatuBagianD.dc.html": {
+      "x": 25840,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "20 · Hasil, mode per bagian · desktop",
+      "is_interactive": true
+    },
+    "IbtNilaiD.dc.html": {
+      "x": 27200,
+      "y": 11200,
+      "w": 1280,
+      "h": 800,
+      "title": "21 · Catatan AI untuk Writing dan Speaking · desktop",
+      "is_interactive": true
+    },
+    "IbtTujuanH.dc.html": {
+      "x": 0,
+      "y": 12500,
+      "w": 390,
+      "h": 850,
+      "title": "1 · Tujuan · HP",
+      "is_interactive": true
+    },
+    "IbtPaketH.dc.html": {
+      "x": 470,
+      "y": 12500,
+      "w": 390,
+      "h": 1000,
+      "title": "2 · Pilih set · HP",
+      "is_interactive": true
+    },
+    "IbtWordsH.dc.html": {
+      "x": 940,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Reading, Complete the Words · HP",
+      "is_interactive": true
+    },
+    "IbtDailyH.dc.html": {
+      "x": 1410,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Read in Daily Life · HP",
+      "is_interactive": true
+    },
+    "IbtAkademikH.dc.html": {
+      "x": 1880,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Read an Academic Passage · HP",
+      "is_interactive": true
+    },
+    "IbtSelesaiH.dc.html": {
+      "x": 2350,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Akhir modul 1, konfirmasi · HP",
+      "is_interactive": true
+    },
+    "IbtModulH.dc.html": {
+      "x": 2820,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Pergantian modul · HP",
+      "is_interactive": true
+    },
+    "IbtSuaraH.dc.html": {
+      "x": 3290,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Cek suara · HP",
+      "is_interactive": true
+    },
+    "IbtListeningH.dc.html": {
+      "x": 3760,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "9 · Listening, Choose a Response · HP",
+      "is_interactive": true
+    },
+    "IbtPercakapanH.dc.html": {
+      "x": 4230,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "10 · Listening, audio Conversation, Announcement, Talk · HP",
+      "is_interactive": true
+    },
+    "IbtKuliahH.dc.html": {
+      "x": 4700,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Listening, soal Conversation, Announcement, Talk · HP",
+      "is_interactive": true
+    },
+    "IbtSusunH.dc.html": {
+      "x": 5170,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Writing, Build a Sentence · HP",
+      "is_interactive": true
+    },
+    "IbtEmailH.dc.html": {
+      "x": 5640,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "13 · Writing, Write an Email · HP",
+      "is_interactive": true
+    },
+    "IbtDiskusiH.dc.html": {
+      "x": 6110,
+      "y": 12500,
+      "w": 390,
+      "h": 900,
+      "title": "14 · Writing, Academic Discussion · HP",
+      "is_interactive": true
+    },
+    "IbtDengarUlangH.dc.html": {
+      "x": 6580,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "15 · Speaking, Listen and Repeat, mendengarkan · HP",
+      "is_interactive": true
+    },
+    "IbtUlangH.dc.html": {
+      "x": 7050,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "16 · Speaking, Listen and Repeat, merekam · HP",
+      "is_interactive": true
+    },
+    "IbtDengarTanyaH.dc.html": {
+      "x": 7520,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "17 · Speaking, Interview, mendengarkan · HP",
+      "is_interactive": true
+    },
+    "IbtInterviewH.dc.html": {
+      "x": 7990,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "18 · Speaking, Interview, menjawab · HP",
+      "is_interactive": true
+    },
+    "IbtHasilH.dc.html": {
+      "x": 8460,
+      "y": 12500,
+      "w": 390,
+      "h": 1000,
+      "title": "19 · Hasil · HP",
+      "is_interactive": true
+    },
+    "IbtSatuBagianH.dc.html": {
+      "x": 8930,
+      "y": 12500,
+      "w": 390,
+      "h": 1000,
+      "title": "20 · Hasil, mode per bagian · HP",
+      "is_interactive": true
+    },
+    "IbtNilaiH.dc.html": {
+      "x": 9400,
+      "y": 12500,
+      "w": 390,
+      "h": 940,
+      "title": "21 · Catatan AI untuk Writing dan Speaking · HP",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "BerandaBerjalanD.dc.html",
+    "BerandaItpD.dc.html",
+    "IsiTargetD.dc.html",
+    "PilihBagianD.dc.html",
+    "CekSuaraD.dc.html",
+    "UnduhD.dc.html",
+    "UnduhGagalD.dc.html",
+    "CekMikrofonD.dc.html",
+    "PetunjukD.dc.html",
+    "AntarBagianD.dc.html",
+    "KeluarD.dc.html",
+    "SelesaiBagianD.dc.html",
+    "KembaliAudioD.dc.html",
+    "WaktuHabisD.dc.html",
+    "PembahasanD.dc.html",
+    "BerandaH.dc.html",
+    "BerandaBerjalanH.dc.html",
+    "BerandaItpH.dc.html",
+    "IsiTargetH.dc.html",
+    "PilihBagianH.dc.html",
+    "CekSuaraH.dc.html",
+    "UnduhH.dc.html",
+    "UnduhGagalH.dc.html",
+    "CekMikrofonH.dc.html",
+    "PetunjukH.dc.html",
+    "AntarBagianH.dc.html",
+    "KeluarH.dc.html",
+    "SelesaiBagianH.dc.html",
+    "KembaliAudioH.dc.html",
+    "WaktuHabisH.dc.html",
+    "DaftarNomorH.dc.html",
+    "PembahasanH.dc.html",
+    "ItpTujuanD.dc.html",
+    "ItpPaketD.dc.html",
+    "ItpSetHabisD.dc.html",
+    "ItpPutarD.dc.html",
+    "ItpListeningD.dc.html",
+    "ItpKuliahD.dc.html",
+    "ItpKuliahTanyaD.dc.html",
+    "ItpStructureD.dc.html",
+    "ItpWrittenD.dc.html",
+    "ItpReadingD.dc.html",
+    "ItpHasilD.dc.html",
+    "ItpHasilBagianD.dc.html",
+    "ItpTujuanH.dc.html",
+    "ItpPaketH.dc.html",
+    "ItpSetHabisH.dc.html",
+    "ItpPutarH.dc.html",
+    "ItpListeningH.dc.html",
+    "ItpKuliahH.dc.html",
+    "ItpKuliahTanyaH.dc.html",
+    "ItpStructureH.dc.html",
+    "ItpWrittenH.dc.html",
+    "ItpReadingH.dc.html",
+    "ItpTeksH.dc.html",
+    "ItpHasilH.dc.html",
+    "ItpHasilBagianH.dc.html",
+    "ToeicTujuanD.dc.html",
+    "ToeicPaketD.dc.html",
+    "ToeicSuaraD.dc.html",
+    "ToeicFotoD.dc.html",
+    "ToeicResponsD.dc.html",
+    "ToeicPercakapanD.dc.html",
+    "ToeicRumpangD.dc.html",
+    "ToeicTeksD.dc.html",
+    "ToeicBacaD.dc.html",
+    "ToeicTinjauD.dc.html",
+    "ToeicSelesaiD.dc.html",
+    "ToeicHasilD.dc.html",
+    "ToeicSatuBagianD.dc.html",
+    "ToeicTujuanH.dc.html",
+    "ToeicPaketH.dc.html",
+    "ToeicSuaraH.dc.html",
+    "ToeicFotoH.dc.html",
+    "ToeicResponsH.dc.html",
+    "ToeicPercakapanH.dc.html",
+    "ToeicRumpangH.dc.html",
+    "ToeicTeksH.dc.html",
+    "ToeicBacaH.dc.html",
+    "ToeicTinjauH.dc.html",
+    "ToeicSelesaiH.dc.html",
+    "ToeicHasilH.dc.html",
+    "ToeicSatuBagianH.dc.html",
+    "IeltsTujuanD.dc.html",
+    "IeltsPaketD.dc.html",
+    "IeltsSuaraD.dc.html",
+    "IeltsListeningD.dc.html",
+    "IeltsDenahD.dc.html",
+    "IeltsPeriksaD.dc.html",
+    "IeltsJudulD.dc.html",
+    "IeltsReadingD.dc.html",
+    "IeltsUmumD.dc.html",
+    "IeltsTinjauD.dc.html",
+    "IeltsSelesaiD.dc.html",
+    "IeltsWritingD.dc.html",
+    "IeltsSuratD.dc.html",
+    "IeltsEsaiD.dc.html",
+    "IeltsBicaraD.dc.html",
+    "IeltsJawabD.dc.html",
+    "IeltsSiapD.dc.html",
+    "IeltsSpeakingD.dc.html",
+    "IeltsHasilD.dc.html",
+    "IeltsHasilBagianD.dc.html",
+    "IeltsSatuBagianD.dc.html",
+    "IeltsNilaiD.dc.html",
+    "IeltsTujuanH.dc.html",
+    "IeltsPaketH.dc.html",
+    "IeltsSuaraH.dc.html",
+    "IeltsListeningH.dc.html",
+    "IeltsDenahH.dc.html",
+    "IeltsPeriksaH.dc.html",
+    "IeltsJudulH.dc.html",
+    "IeltsReadingH.dc.html",
+    "IeltsUmumH.dc.html",
+    "IeltsTinjauH.dc.html",
+    "IeltsSelesaiH.dc.html",
+    "IeltsWritingH.dc.html",
+    "IeltsSuratH.dc.html",
+    "IeltsEsaiH.dc.html",
+    "IeltsBicaraH.dc.html",
+    "IeltsJawabH.dc.html",
+    "IeltsSiapH.dc.html",
+    "IeltsSpeakingH.dc.html",
+    "IeltsHasilH.dc.html",
+    "IeltsHasilBagianH.dc.html",
+    "IeltsSatuBagianH.dc.html",
+    "IeltsNilaiH.dc.html",
+    "IbtTujuanD.dc.html",
+    "IbtPaketD.dc.html",
+    "IbtWordsD.dc.html",
+    "IbtDailyD.dc.html",
+    "IbtAkademikD.dc.html",
+    "IbtSelesaiD.dc.html",
+    "IbtModulD.dc.html",
+    "IbtSuaraD.dc.html",
+    "IbtListeningD.dc.html",
+    "IbtPercakapanD.dc.html",
+    "IbtKuliahD.dc.html",
+    "IbtSusunD.dc.html",
+    "IbtEmailD.dc.html",
+    "IbtDiskusiD.dc.html",
+    "IbtDengarUlangD.dc.html",
+    "IbtUlangD.dc.html",
+    "IbtDengarTanyaD.dc.html",
+    "IbtInterviewD.dc.html",
+    "IbtHasilD.dc.html",
+    "IbtSatuBagianD.dc.html",
+    "IbtNilaiD.dc.html",
+    "IbtTujuanH.dc.html",
+    "IbtPaketH.dc.html",
+    "IbtWordsH.dc.html",
+    "IbtDailyH.dc.html",
+    "IbtAkademikH.dc.html",
+    "IbtSelesaiH.dc.html",
+    "IbtModulH.dc.html",
+    "IbtSuaraH.dc.html",
+    "IbtListeningH.dc.html",
+    "IbtPercakapanH.dc.html",
+    "IbtKuliahH.dc.html",
+    "IbtSusunH.dc.html",
+    "IbtEmailH.dc.html",
+    "IbtDiskusiH.dc.html",
+    "IbtDengarUlangH.dc.html",
+    "IbtUlangH.dc.html",
+    "IbtDengarTanyaH.dc.html",
+    "IbtInterviewH.dc.html",
+    "IbtHasilH.dc.html",
+    "IbtSatuBagianH.dc.html",
+    "IbtNilaiH.dc.html"
+  ],
+  "notes": {
+    "umum-D": {
+      "x": 0,
+      "y": -260,
+      "text": "Alur umum · desktop",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "umum-H": {
+      "x": 0,
+      "y": 1040,
+      "text": "Alur umum · HP",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "umum-cat": {
+      "x": 8010,
+      "y": 1300,
+      "w": 420,
+      "text": "Digambar dengan TOEFL ITP dan IELTS, tetapi berlaku untuk semua tes. Bilah berwarna memakai skala yang sama, jadi lama tiap tes langsung terbanding. Saat rilis pertama hanya TOEFL ITP yang tampil. Daftar nomor hanya ada di HP; di desktop nomornya di bawah layar.",
+      "fill": "orange"
+    },
+    "itp-D": {
+      "x": 0,
+      "y": 2540,
+      "text": "TOEFL ITP · desktop",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "itp-H": {
+      "x": 0,
+      "y": 3840,
+      "text": "TOEFL ITP · HP",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "itp-cat": {
+      "x": 6130,
+      "y": 4100,
+      "w": 420,
+      "text": "Aturannya meniru tes kertas, susunan layarnya buatan sendiri: pertanyaan Listening tidak ditulis, pilihan jawabannya terlihat sejak awal, dan bacaan memakai nomor baris. Di HP nomor baris berubah, jadi soalnya menyebut paragraf. Di kuliah, soal yang sedang ditanyakan diberi bingkai, dan di HP layar pindah sendiri ke sana.",
+      "fill": "orange"
+    },
+    "toeic-D": {
+      "x": 0,
+      "y": 5340,
+      "text": "TOEIC · desktop",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "toeic-H": {
+      "x": 0,
+      "y": 6640,
+      "text": "TOEIC · HP",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "toeic-cat": {
+      "x": 6130,
+      "y": 6900,
+      "w": 420,
+      "text": "Desktop meniru versi komputer menurut buku panduan 2026: timer di kanan atas bisa disembunyikan, Mark item for review di kiri bawah, Review, Back, dan Next di kanan bawah. Part 4 memakai layar yang sama dengan Part 3. Gambar rapat ini ilustrasi sementara; soal jadinya memakai foto.",
+      "fill": "orange"
+    },
+    "ielts-D": {
+      "x": 0,
+      "y": 8140,
+      "text": "IELTS · desktop",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "ielts-H": {
+      "x": 0,
+      "y": 9440,
+      "text": "IELTS · HP",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "ielts-cat": {
+      "x": 10360,
+      "y": 9700,
+      "w": 420,
+      "text": "Desktop dicocokkan dengan tes latihan resmi IDP: kotak petunjuk di atas, teks di kiri dan soal di kanan, nomor soal tiap Part di bawah, lalu halaman Review sebelum selesai. Timer di tengah atas menurut penjelasan IDP, karena tes latihannya tidak memakai waktu; warnanya berubah di 10 menit terakhir. Panahnya masuk kaki halaman supaya tidak menutupi jawaban. Pilihan ganda, isian, dan jawaban singkat memakai bentuk yang sudah ada di layar lain. Setelah audio terakhir ada 2 menit untuk memeriksa Listening.",
+      "fill": "orange"
+    },
+    "ibt-D": {
+      "x": 0,
+      "y": 10940,
+      "text": "TOEFL iBT · desktop",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "ibt-H": {
+      "x": 0,
+      "y": 12240,
+      "text": "TOEFL iBT · HP",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "ibt-cat": {
+      "x": 9890,
+      "y": 12500,
+      "w": 420,
+      "text": "Soal berjalan satu per satu. Isi, perintah, dan susunan kiri-kanan dicocokkan dengan contoh resmi ETS. Di Listening, jamnya per soal dan tidak ada tombol kembali. Letak persis Next dan timer tidak ada di dokumen resminya. Tes aslinya memakai foto pembicara, gambar tempat, dan video pewawancara; di sini memakai bola suara. Conversation, Announcement, dan Talk memakai satu bentuk layar. Di Reading dan Writing, timer berubah warna saat sisa waktu di bawah 1 menit.",
+      "fill": "orange"
+    }
+  },
+  "designSystems": []
+}

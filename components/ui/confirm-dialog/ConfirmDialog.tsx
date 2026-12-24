@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
@@ -37,7 +38,10 @@ const Box = ({ req }: { req: Request }) => {
         aria-labelledby="confirm-title"
         aria-describedby={req.message ? "confirm-message" : undefined}
         tabIndex={-1}
-        className="flex w-full max-w-[420px] flex-col gap-4 rounded-xl border-2 border-line bg-surface px-6 pt-5 pb-5 shadow-overlay outline-none max-md:px-[18px]"
+        className={classNames(
+          "flex w-full max-w-[420px] flex-col gap-4 rounded-xl border-2 border-line bg-surface px-6 pt-5 pb-5 shadow-overlay outline-none max-md:px-[18px]",
+          req.boxClassName,
+        )}
       >
         <div className="flex items-start gap-3.5">
           <Gegi mood={danger ? "sedih" : "berpikir"} size={64} />
@@ -59,13 +63,18 @@ const Box = ({ req }: { req: Request }) => {
           </div>
         </div>
         <div className="flex flex-wrap justify-end gap-2.5 max-sm:flex-col-reverse">
-          <Button variant="outline" onClick={cancel}>
+          <Button
+            variant="outline"
+            onClick={cancel}
+            className={req.buttonClassName}
+          >
             {req.cancelLabel ?? "Batal"}
           </Button>
           <Button
             ref={okRef}
-            variant={danger ? "danger" : "accent"}
+            variant={danger ? "danger" : req.cta ? "cta" : "accent"}
             onClick={() => settle(true)}
+            className={req.buttonClassName}
           >
             {req.confirmLabel ?? "Ya"}
           </Button>

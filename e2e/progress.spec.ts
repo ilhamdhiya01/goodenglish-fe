@@ -158,14 +158,14 @@ test.describe("pelajar", () => {
     ).toBeVisible();
   });
 
-  test("ekspor berisi log aktivitas (v9)", async ({ page }) => {
+  test("ekspor berisi log aktivitas (v10)", async ({ page }) => {
     await openApp(page, "/plan");
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       clickAccountAction(page, "Ekspor progres"),
     ]);
     const data = JSON.parse(await readFile(await download.path(), "utf8"));
-    expect(data.v).toBe(9);
+    expect(data.v).toBe(10);
     expect(data.activity.days[today()].m.vocab).toBeGreaterThanOrEqual(600);
     expect(data.activity.since).toBe(today() - 20);
   });

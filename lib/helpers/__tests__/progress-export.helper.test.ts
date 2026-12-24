@@ -167,7 +167,7 @@ describe("Buku kesalahanku in Export/Import", () => {
 });
 
 describe("Progres activity log in Export/Import", () => {
-  it("exports v9 with the log and merges it on import; v8 files leave it alone", async () => {
+  it("exports v10 with the log and merges it on import; v8 files leave it alone", async () => {
     const { useActivityStore } = await import("@/stores/useActivityStore");
     const { exportProgress } = await import("../progress-export.helper");
     const { today } = await import("@/lib/helpers/storage.helper");
@@ -189,7 +189,7 @@ describe("Progres activity log in Export/Import", () => {
     exportProgress();
     vi.unstubAllGlobals();
     const file = JSON.parse(text) as { v: number; activity: { days: object } };
-    expect(file.v).toBe(9);
+    expect(file.v).toBe(10);
     expect(file.activity.days).toEqual({ [T]: { m: { vocab: 120 } } });
 
     applyImport({ v: 8, exportedAt: "", known: {}, srs: {}, own: {} });

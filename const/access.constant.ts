@@ -1,4 +1,5 @@
 import { LEVELS } from "@/const/levels.constant";
+import { SIMULASI_TAMPIL } from "@/lib/simulasi/daftar-set";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 
 // Backend error codes (errors[0].message) → what the learner reads.
@@ -71,6 +72,16 @@ export const ACCESS_ERRORS: Record<string, string> = {
   lookup_bad_word: "Kata ini tidak bisa dicari.",
   level_not_allowed: "Level ini tidak dibuka untuk token ini.",
   review_not_allowed: "Token ini belum bisa membuka Ulang. Hubungi admin.",
+  simulasi_not_allowed:
+    "Token ini belum bisa membuka Simulasi tes. Hubungi admin.",
+  simulasi_length_required: "Rekamannya gagal terkirim. Coba lagi.",
+  simulasi_audio_too_large: "Rekamannya terlalu besar untuk dinilai.",
+  simulasi_audio_too_long: "Ada rekaman yang melewati batas waktunya.",
+  simulasi_bad_audio: "Ada rekaman yang tidak bisa dibaca.",
+  simulasi_audio_unknown_question:
+    "Rekamannya tidak cocok dengan pertanyaannya.",
+  simulasi_too_many_questions:
+    "Jumlah pertanyaannya tidak cocok dengan server.",
   stt_no_speech: "Suaramu tidak terdengar, coba lagi ya.",
   stt_not_english:
     "Kedengarannya bukan bahasa Inggris. Ucapkan ungkapannya dalam bahasa Inggris, ya.",
@@ -102,7 +113,7 @@ export const AI_MODELS_WARNINGS: Record<string, string> = {
 export const accessErrorText = (code?: string) =>
   (code && ACCESS_ERRORS[code]) || "Terjadi kesalahan. Coba lagi.";
 
-export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
+const SEMUA_MENU: { id: MenuId; label: string }[] = [
   { id: "plan", label: "Rencana" },
   { id: "vocab", label: "Kosakata" },
   { id: "review", label: "Ulang hari ini" },
@@ -116,7 +127,12 @@ export const MENU_OPTIONS: { id: MenuId; label: string }[] = [
   { id: "cheatsheet", label: "Cheat sheet" },
   { id: "ai", label: "Tanya AI" },
   { id: "roleplay", label: "Main peran" },
+  { id: "simulasi", label: "Simulasi tes" },
 ];
+
+export const MENU_OPTIONS = SEMUA_MENU.filter(
+  (m) => m.id !== "simulasi" || SIMULASI_TAMPIL,
+);
 
 // Menus that are not pages: a learner token needs at least one other one.
 export const NON_TAB_MENUS: MenuId[] = ["ai", "roleplay"];

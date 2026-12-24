@@ -28,7 +28,8 @@ Bersama: cek kalimat dan `check-sentences.service.ts` di
 - Kartu di Ulang mengulang soal dalam bentuk aslinya lewat `form` di record
   (PG / Susun kata / Ketik isian / Ketik). Yang mengisinya: Latihan Grammar
   dan Ujian (`mistakeForm` di `bank-practice.helper.ts`). Kuis ulang tidak
-  menimpa `form`. Record tanpa `form` (lama, Kalimatku, Main peran) memakai
+  menimpa `form`. Simulasi tes mengirim PG dengan "___": pilihannya mengisi
+  kalimatnya (`lib/simulasi/salah-itp.ts`). Record tanpa `form` (lama, Kalimatku, Main peran) memakai
   kartu ketik kalimat; Dikte memakai kartu dengar. PG dan Susun kata hanya
   benar/salah, tanpa "Hampir".
 
