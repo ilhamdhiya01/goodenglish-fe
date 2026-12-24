@@ -293,14 +293,14 @@ const BarisTes = ({ onBuka, ...t }: TesProps) => {
   );
 };
 
-/** Arti warna bilah, hanya di desktop. */
+/** Arti warna bilah. */
 const Keterangan = ({ tes }: { tes: Tes[] }) => (
   <div
     aria-hidden
-    className="flex items-center justify-between gap-4 border-b border-line pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-2 max-md:hidden"
+    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-2 max-md:pb-2.5"
   >
     <span>Panjang bilah = lama tes, angkanya menit</span>
-    <span className="flex gap-3.5">
+    <span className="grid grid-cols-3 gap-x-3.5 gap-y-1 md:flex md:flex-wrap">
       {[
         ...new Set(tes.flatMap((t) => INFO_TES[t].bagian.map((b) => b.id))),
       ].map((b) => (
