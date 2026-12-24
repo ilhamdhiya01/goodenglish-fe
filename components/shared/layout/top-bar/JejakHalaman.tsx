@@ -6,7 +6,9 @@ import React from "react";
 import { useJejakStore } from "@/stores/useJejakStore";
 
 /** "/ Skenario", or "/ Simulasi tes / TOEFL ITP / Hasil" with a way back to
- * each screen before the last. */
+ * each screen before the last. The room is fixed (the search beside it never
+ * moves): below 1520px a trail of three drops the first, whose name is also on
+ * the page tab, and the screens before the last are cut first. */
 const JejakHalaman = ({
   halaman,
   className,
@@ -29,8 +31,14 @@ const JejakHalaman = ({
       )}
     >
       {children}
-      {isi.map(({ label, onClick }: (typeof jejak)[number]) => (
-        <React.Fragment key={label}>
+      {isi.map(({ label, onClick }: (typeof jejak)[number], i) => (
+        <span
+          key={label}
+          className={classNames(
+            "contents",
+            i === 0 && isi.length > 2 && "max-[95rem]:hidden",
+          )}
+        >
           <span aria-hidden className="text-ink-3">
             /
           </span>
@@ -38,16 +46,23 @@ const JejakHalaman = ({
             <button
               type="button"
               onClick={onClick}
-              className="shrink-0 cursor-pointer rounded-sm text-ink focus-ring hover:underline"
+              title={label}
+              className="min-w-6 shrink-[999] cursor-pointer truncate rounded-sm text-ink focus-ring hover:underline"
             >
               {label}
             </button>
           ) : (
-            <span aria-current="page" className="shrink-0 text-ink">
+            <span
+              aria-current="page"
+              className={classNames(
+                "text-ink",
+                i === 0 ? "shrink-0" : "min-w-0 truncate",
+              )}
+            >
               {label}
             </span>
           )}
-        </React.Fragment>
+        </span>
       ))}
     </nav>
   );

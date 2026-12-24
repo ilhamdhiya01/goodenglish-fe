@@ -54,16 +54,7 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
   const page = NAV.find((n) => isActivePath(pathname, n.path))?.label;
 
   return (
-    <header
-      className={classNames(
-        "sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid",
-        // A longer trail (Simulasi tes / TOEFL ITP / Hasil) needs the room:
-        // 220px of search at 1100px, 300px from 1280px.
-        panjang
-          ? "lg:grid-cols-[minmax(0,1fr)_clamp(220px,44vw-264px,300px)_auto]"
-          : "lg:grid-cols-[1fr_minmax(220px,min(560px,36vw))_1fr]",
-      )}
-    >
+    <header className="sticky top-(--stripe-h) z-30 hidden h-(--bar-h) grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-line bg-chrome px-4 notebook-lines md:grid lg:grid-cols-[1fr_minmax(220px,min(560px,36vw))_1fr]">
       <div className="flex min-w-0 items-center gap-2">
         <IconButton
           aria-label={
@@ -86,11 +77,12 @@ const DesktopBar = React.memo(({ actions, hasPanel }: DesktopBarProps) => {
         {/* Where you are: the level, then the page. The level gives way
             first when the bar is short. */}
         <JejakHalaman halaman={page ?? null}>
-          {/* No room for the level beside a longer trail below 1280px. */}
+          {/* The search never moves, so below 1700px a longer trail
+              (Simulasi tes / TOEFL ITP / Hasil) has no room for the level. */}
           <span
             className={classNames(
-              "flex min-w-0 gap-2",
-              panjang && "max-[80rem]:hidden",
+              "flex min-w-0 shrink-[9999] gap-2",
+              panjang && "max-[106.25rem]:hidden",
             )}
           >
             <span aria-hidden className="text-ink-3">

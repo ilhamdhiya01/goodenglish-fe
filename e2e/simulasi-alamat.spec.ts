@@ -163,3 +163,34 @@ test("tab dan menu Simulasi tes, di desktop", async ({ page }, info) => {
   await expect(tombol(page, /^TOEFL ITP/)).toBeVisible();
   await di(page, "/simulasi");
 });
+
+test("kotak cari di bar atas tidak bergeser saat jejaknya memanjang", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === "mobile", "Bar atas ini mulai 700 px");
+  const bar = page.locator("header").first();
+  const kotak = async () => {
+    const b = await bar.getByRole("combobox").boundingBox();
+    return { x: Math.round(b!.x), lebar: Math.round(b!.width) };
+  };
+  for (const width of [1100, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await openApp(page, "/simulasi");
+    await expect(tombol(page, /^TOEFL ITP/)).toBeVisible();
+    const awal = await kotak();
+    await tombol(page, /^TOEFL ITP/).click();
+    await bukaHasil(page);
+    await tombol(page, "Lihat pembahasan").click();
+    const jejak = bar.getByRole("navigation", { name: "Jejak halaman" });
+    await expect(jejak).toContainText("Pembahasan");
+    expect(await kotak(), `lebar ${width}`).toEqual(awal);
+    const akhir = await jejak
+      .getByText("Pembahasan")
+      .evaluate((e) => e.getBoundingClientRect().right);
+    expect(akhir, `lebar ${width}`).toBeLessThanOrEqual(awal.x);
+    await jejak.getByRole("button", { name: "TOEFL ITP" }).click();
+    await expect(judul(page, "Pilih set")).toBeVisible();
+    await jejak.getByRole("button", { name: "Simulasi tes" }).click();
+    await di(page, "/simulasi");
+  }
+});
