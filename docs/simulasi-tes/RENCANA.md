@@ -184,6 +184,7 @@ Diputuskan saat pengerjaan (2026-12-24), karena sumber resminya tidak menyebut. 
 - Poin Writing: Build a Sentence 10, Email 5, Discussion 5 (total 20). Speaking: 11 soal × 5 (total 55). Persentasenya jadi band: 95 → 5,5–6; 87 → 5–5,5; 78 → 4,5–5; 66 → 4–4,5; 54 → 3,5–4; 42 → 3–3,5; 30 → 2,5–3; 18 → 2–2,5; 7 → 1,5–2; di bawahnya 1–1,5.
 - Tidak ada perintah lisan sebelum soal. Cek suara memakai contoh suara sendiri (`contoh.mp3`).
 - Uji konsistensi iBT: nilai per tugas berupa bilangan bulat 0–5, jadi selisih tiap nilai paling banyak 1 dan selisih rata-rata Speaking paling banyak 0,5.
+- Hasilnya (2026-12-24, `gemini-3.5-flash-lite`, tiap jawaban 5 kali): Email dan Discussion selalu sama (4, 4, dan 2 untuk jawaban lemah). Speaking **tidak lulus**: rata-rata wawancara berselisih 1,0 dan satu kalimat Listen and Repeat berselisih 2. `BAND_AI_IBT_TERUJI` tetap `false`. Hasil uji hanya berlaku untuk model yang diuji; ganti model berarti diuji ulang.
 
 ## 3. Tujuan per tes
 
@@ -354,7 +355,7 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 - [x] Mock dicocokkan dengan tes latihan resmi IDP (2026-12-23).
 - [x] **3a. Listening dan Reading** (Academic dan GT): jawaban ketik dengan batas kata, mencocokkan, denah SVG, sorot dan catatan. → Unit test penilai jawaban ketik; ketiga set lulus pemeriksaan.
 - [x] **3b. Writing dan Speaking,** 3 set: endpoint penilaian, kuota, rekaman 2 menit (sekarang maksimal 60 detik). → Uji konsistensi: jawaban contoh yang sama dinilai 5 kali, selisih band paling banyak 0,5. Bila gagal, yang ditampilkan hanya komentar per kriteria tanpa angka.
-- [ ] **Uji konsistensi 3b belum dijalankan** (2026-12-24): key Gemini tidak ada di database lokal. Sampai lulus, `BAND_AI_TERUJI` di `lib/simulasi/skor-ielts.ts` tetap `false`, jadi band Writing, Speaking, dan total tidak tampil.
+- [x] **Uji konsistensi 3b dijalankan** (2026-12-24, `gemini-3.5-flash-lite`, tiap jawaban 5 kali) dan **tidak lulus**: Task 1 Academic dan Task 2 paling banyak berselisih 0,5, tetapi kosakata di Task 1 General serta kosakata dan grammar di Speaking berselisih 1,0. Rata-rata bandnya tidak pernah lebih dari 0,5. `BAND_AI_TERUJI` di `lib/simulasi/skor-ielts.ts` tetap `false`, jadi band Writing, Speaking, dan total tidak tampil.
 
 ### Tahap 4: TOEFL iBT
 

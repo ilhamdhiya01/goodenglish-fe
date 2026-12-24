@@ -66,6 +66,18 @@ try {
   kuota.consume = async () => {};
   kuota.refund = async () => {};
   const penilai = app.get(Penilai, { strict: false });
+  // MODEL=gemini-3.5-flash-lite: menguji model lain tanpa mengubah setelan Admin.
+  if (process.env.MODEL) {
+    const { AiSettingsService } = require(
+      `${BE}/src/modules/ai/ai-settings.service.ts`,
+    );
+    const setelan = app.get(AiSettingsService, { strict: false });
+    const asli = setelan.active.bind(setelan);
+    setelan.active = async () => {
+      const aktif = await asli();
+      return aktif && { ...aktif, model: process.env.MODEL };
+    };
+  }
   const akses = {
     tokenId: "konsisten",
     menus: ["SIMULASI"],
