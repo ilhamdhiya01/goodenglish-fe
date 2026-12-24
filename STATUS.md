@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `2fe77fa`
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `610f83f`
 
 ## Ringkasan
 
@@ -38,7 +38,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 
 E2E Simulasi terakhir (2026-12-24, `55e225b`): TOEFL iBT 54/54, IELTS 34/34, TOEIC 26/26, ITP 26/26, alamat per tes 15/15, dan bar atas (`shell.spec.ts`) 31/31, di HP dan desktop. Set asli iBT belum pernah dikerjakan utuh 90 menit tanpa dipercepat.
 
-Masukan pemilik setelah menguji, semuanya selesai (nomor 6 dan 7 masih lokal, belum di-push):
+Masukan pemilik setelah menguji, semuanya selesai (nomor 6 dan 7 sudah di-push):
 
 1. Render berlebih di layar ujian (React Scan). Di Reading, Writing, dan banner halaman depan hanya angka waktunya yang digambar ulang, 1 kali per detik. Listening tetap 4 kali per detik, karena jamnya mengatur pergantian soal dan bebannya kecil (di bawah 4% CPU dengan CPU diperlambat 6 kali).
 2. Tampilan: bilah waktu hanya menit, "Pilih set" dan halaman tujuan selebar halaman, "Ganti tujuan" ditulis jelas, tautan kembali di desktop, dan keterangan warna di HP.
@@ -62,11 +62,11 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 - **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
 - **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS dan iBT juga rekaman Speaking dan mengetik dengan papan ketik HP; di IELTS menyorot teks dengan jari.
-- **Model Gemini.** Admin › Tanya AI versi lokal memakai `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari. Pemilik memakai `gemini-3.5-flash-lite` (500 per hari); ganti di Admin lokal dan samakan di produksi.
+- **Model Gemini.** Di produksi sudah `gemini-3.5-flash-lite` menurut pemilik (2026-12-24). Admin lokal masih `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari.
 - **Band Writing dan Speaking (IELTS dan iBT).** Uji konsistensi dengan `gemini-3.5-flash-lite` belum lulus: Speaking di kedua tes dan IELTS Task 1 General bisa berselisih 1 poin untuk jawaban yang sama. Jadi yang tampil hanya catatan AI. Pilihan: biarkan begitu (dipakai sekarang), atau nilai tiap jawaban 3 kali dan ambil nilai tengahnya dengan kuota 3 kali lipat, lalu uji lagi.
-- **Audio keempat tes sekitar 103 MB (bersama foto TOEIC),** melewati batas 100 MB di RENCANA bagian 5. File audionya ikut di Git dan image Docker. Putuskan apakah dibiarkan atau dipindah dari repo.
+- **Audio dan foto Simulasi sekitar 103 MB** ada di Git dan image Docker; saran sekarang dibiarkan di repo. Browser menyimpannya 7 hari (`next.config.ts`), jadi file pengganti harus diberi nama baru. Jangan disimpan di cache CDN, karena filenya hanya untuk yang sudah masuk.
 - **Pengumuman resmi KAI** dengan syarat skor TOEFL ITP dan TOEIC, kalau pemilik punya. Angkanya hanya ada di berita, jadi target BUMN sekarang "isi sendiri". Angka LPDP sudah dicek ke buku panduan resminya.
-- **Keputusan merilis IELTS:** situs resminya melarang memakai merek IELTS tanpa izin dan tidak membahas tes latihan pihak lain. Pengerjaannya tanpa logo dan tanpa soal resmi, dengan catatan tidak disetujui pemiliknya (RENCANA bagian 8).
+- **IELTS ikut dirilis** (keputusan pemilik, 2026-12-24). Risikonya tetap ada: situs resminya melarang memakai merek IELTS tanpa izin. Pengerjaannya tanpa logo dan tanpa soal resmi, dengan catatan tidak disetujui pemiliknya (RENCANA bagian 8).
 
 ## Masalah dan hambatan
 
