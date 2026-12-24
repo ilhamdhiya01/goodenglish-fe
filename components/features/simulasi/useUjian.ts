@@ -2,12 +2,28 @@ import { useEffect } from "react";
 
 import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type { Tes } from "@/lib/simulasi/data";
-import { bagianUjian, keadaan, tutupYangHabis } from "@/lib/simulasi/ujian";
+import {
+  bagianUjian,
+  keadaan,
+  tutupYangHabis,
+  type Ujian,
+} from "@/lib/simulasi/ujian";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { useLayarMenyala, useSekarang } from "./hooks";
 import { tanyaKeluar } from "./tanya";
+
+/** Yang di layar ujian bergantung pada waktu: sisa detiknya. Layar Listening
+ * mengikuti audionya, dan Speaking punya jamnya sendiri. */
+const kunciLayar = (ujian: Ujian | null, now: number) => {
+  const k = ujian && keadaan(ujian, now);
+  if (k?.status !== "berjalan") return k?.status;
+  if (k.bagian === "listening") return now;
+  return k.bagian === "speaking"
+    ? k.status
+    : `${k.tahap} ${Math.ceil(k.sisa / 1000)}`;
+};
 
 /**
  * Ujian yang sedang berjalan di useSimulasiStore, untuk layar ujian semua tes.
@@ -23,7 +39,7 @@ export const useUjian = (
   const tersimpan = useSimulasiStore((s) =>
     s.ujian?.set === set.id ? s.ujian : null,
   );
-  const now = useSekarang();
+  const now = useSekarang((t) => kunciLayar(tersimpan, t));
   // Bagian yang waktunya habis langsung dianggap tertutup, juga sebelum
   // penutupannya tersimpan.
   const ujian = tersimpan && tutupYangHabis(tersimpan, now);

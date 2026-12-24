@@ -2,6 +2,7 @@ import {
   type RefObject,
   useCallback,
   useEffect,
+  useEffectEvent,
   useReducer,
   useState,
 } from "react";
@@ -17,16 +18,25 @@ import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { perlihatkan } from "./gulir";
 
-/** Waktu sekarang, cukup sering untuk hitungan detik di layar. */
-export const useSekarang = (): number => {
+/**
+ * Waktu sekarang, cukup sering untuk hitungan detik di layar. Dengan `kunci`,
+ * waktunya (dan layarnya) hanya berganti kalau hasil `kunci` berganti.
+ */
+export const useSekarang = (
+  kunci: (now: number) => unknown = (now) => now,
+): number => {
   const [now, setNow] = useState(() => Date.now());
+  const baca = useEffectEvent(() => {
+    const baru = Date.now();
+    if (kunci(baru) !== kunci(now)) setNow(baru);
+  });
   useEffect(() => {
-    const baca = () => setNow(Date.now());
-    const id = setInterval(baca, 250);
-    document.addEventListener("visibilitychange", baca);
+    const detik = () => baca();
+    const id = setInterval(detik, 250);
+    document.addEventListener("visibilitychange", detik);
     return () => {
       clearInterval(id);
-      document.removeEventListener("visibilitychange", baca);
+      document.removeEventListener("visibilitychange", detik);
     };
   }, []);
   return now;

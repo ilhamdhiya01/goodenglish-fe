@@ -75,7 +75,6 @@ const SatuSoal = ({
   const [fase, setFase] = useState<"dengar" | "siap" | "rekam">("dengar");
   const [siapSejak, setSiapSejak] = useState(0);
   const [audioGagal, setAudioGagal] = useState(false);
-  const now = useSekarang();
   const { audio, detik } = soal;
   /** Kartu dan persiapan; hanya di IELTS Part 2. */
   const part2 =
@@ -83,6 +82,10 @@ const SatuSoal = ({
       ? { kartu: set.speaking.part2.kartu, siap: detikSiap(set) }
       : null;
   const lamaSiap = part2?.siap ?? 0;
+  const sisaSiap = (t: number) => Math.min(siapSejak - t, 0) + lamaSiap * 1000;
+  const now = useSekarang((t) =>
+    fase === "siap" ? Math.ceil(sisaSiap(t) / 1000) : fase,
+  );
   const { start, stop, recording, seconds, error, clearError } =
     useVoiceRecorder({
       onRecorded: (k) => void onRekaman(k),
@@ -122,7 +125,7 @@ const SatuSoal = ({
     };
   }, [dengar, audio, lamaSiap, ambilPemutar]);
 
-  const sisa = siapSejak + lamaSiap * 1000 - now;
+  const sisa = sisaSiap(now);
   if (fase === "siap" && sisa <= 0) setFase("rekam");
 
   const rekam = fase === "rekam";
