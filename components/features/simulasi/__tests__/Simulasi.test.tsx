@@ -421,6 +421,13 @@ describe("address", () => {
     expect(alamat()).toBe(ITP);
     await pergi("back");
     expect(pilihSet()).toBeTruthy();
+    await pergi("forward");
+    expect(tombol("Lihat pembahasan")).toBeTruthy();
+    // Hasilnya hilang, misalnya dibuka dengan akun lain: ke tesnya.
+    simpan();
+    await muatUlang();
+    expect(pilihSet()).toBeTruthy();
+    expect(alamat()).toBe(ITP);
   });
 
   it("gives an exam none of its own, running or finished", async () => {

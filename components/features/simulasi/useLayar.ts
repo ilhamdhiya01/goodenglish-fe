@@ -81,6 +81,13 @@ const tulis = (
 
 const ujianAda = () => !!useSimulasiStore.getState().ujian;
 
+/** Ujian atau hasil di layar ini masih tersimpan. */
+const masihAda = (l: LayarBuka) =>
+  l.nama === "ujian"
+    ? ujianAda()
+    : !("id" in l) ||
+      useHasilSimulasiStore.getState().hasil.some((h) => h.id === l.id);
+
 /**
  * Layar yang terbuka di menu Simulasi, satu entri riwayat per layar, jadi
  * tombol kembali browser berpindah antar layar. Tiap tes punya alamat, dan
@@ -137,11 +144,8 @@ export const useLayar = () => {
   const pulihkan = useCallback(() => {
     const c = catatan();
     const l = layarDari(window.location.pathname);
-    const sah =
-      c?.muat === performance.timeOrigin
-        ? c.layar.nama !== "ujian" || ujianAda()
-        : l !== BERANDA;
-    if (c && sah) tampil(c.layar);
+    const sah = c?.muat === performance.timeOrigin || l !== BERANDA;
+    if (c && sah && masihAda(c.layar)) tampil(c.layar);
     else if (c || l !== BERANDA) ganti(l);
   }, [ganti, tampil]);
 
