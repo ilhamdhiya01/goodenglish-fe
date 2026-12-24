@@ -9,6 +9,7 @@ import {
 
 import type { IsiSet, SetTerdaftar } from "@/lib/simulasi/daftar-set";
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
+import type { Ujian } from "@/lib/simulasi/ujian";
 import {
   alamatAudio,
   kemajuanUnduh,
@@ -41,6 +42,22 @@ export const useSekarang = (
   }, []);
   return now;
 };
+
+const tanpaTerlihat = (u: Ujian | null) =>
+  JSON.stringify(u, (k, v) => (k === "terlihat" ? undefined : v));
+
+let terakhir: Ujian | null = null;
+const pilihUjian = ({ ujian }: { ujian: Ujian | null }) => {
+  if (ujian !== terakhir && tanpaTerlihat(ujian) !== tanpaTerlihat(terakhir))
+    terakhir = ujian;
+  return terakhir;
+};
+
+/**
+ * Ujian di useSimulasiStore. `terlihat`-nya bisa ketinggalan: useDetak
+ * mencatatnya tiap detik, dan itu saja tidak menggambar ulang layar.
+ */
+export const useUjianTersimpan = () => useSimulasiStore(pilihUjian);
 
 /** Mencatat bahwa layar ujian masih terbuka. */
 export const useDetak = (aktif: boolean) => {

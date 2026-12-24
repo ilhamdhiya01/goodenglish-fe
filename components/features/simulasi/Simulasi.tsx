@@ -48,7 +48,7 @@ import CatatanAi from "./CatatanAi";
 import Hasil from "./Hasil";
 import HasilIbt from "./HasilIbt";
 import HasilIelts from "./HasilIelts";
-import { useIsiSet, useLatarMati } from "./hooks";
+import { useIsiSet, useLatarMati, useUjianTersimpan } from "./hooks";
 import Pembahasan from "./Pembahasan";
 import PilihSet from "./PilihSet";
 import { tanya } from "./tanya";
@@ -119,7 +119,7 @@ const Simulasi = ({
   penilai,
   teruji: paksaTeruji,
 }: SimulasiProps) => {
-  const ujian = useSimulasiStore((s) => s.ujian);
+  const ujian = useUjianTersimpan();
   const { hasil, tujuan, nilaiAi, kunci } = useHasilSimulasiStore();
   const { layar, buka, kembali, keluar, pulihkan } = useLayar();
 

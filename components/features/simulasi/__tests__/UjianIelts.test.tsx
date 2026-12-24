@@ -38,8 +38,12 @@ const buka = () =>
       <ConfirmDialog />
     </>,
   );
-const maju = (detik: number) =>
-  act(() => vi.advanceTimersByTimeAsync(detik * 1000));
+/** Per 250 ms, seperti jam di layar: satu act() menggabungkan semua render di
+ * dalamnya. */
+const maju = async (detik: number) => {
+  for (let ms = detik * 1000; ms > 0; ms -= 250)
+    await act(() => vi.advanceTimersByTimeAsync(Math.min(ms, 250)));
+};
 const klik = (nama: string | RegExp) =>
   fireEvent.click(screen.getByRole("button", { name: nama }));
 const siapkan = (mode: Mode, versi: Versi = "academic") =>

@@ -206,6 +206,10 @@ const BagianListening = ({
     };
   }, [terbuka, mulai, sumber]);
   useDetak(terbuka);
+  // `terlihat` di `catatan` bisa ketinggalan (useUjianTersimpan).
+  const terlihat = useSimulasiStore((s) =>
+    terbuka ? 0 : (s.ujian?.bagian.listening?.terlihat ?? 0),
+  );
 
   const buka = () => {
     ambilPemutar().buka(seharusnya(sumber));
@@ -252,7 +256,7 @@ const BagianListening = ({
       <KembaliAudio
         tes={tes}
         sisa={sisa}
-        keluar={now - catatan.terlihat}
+        keluar={now - terlihat}
         {...(isi.tes === "ielts"
           ? {
               soal: soalAudio(isi.set.listening, isi.jadwal, lewat),
@@ -260,7 +264,7 @@ const BagianListening = ({
                 isi.set.listening,
                 isi.jadwal,
                 catatan.jawaban,
-                catatan.terlihat - catatan.mulai,
+                terlihat - catatan.mulai,
                 lewat,
               ),
             }
@@ -269,7 +273,7 @@ const BagianListening = ({
               terlewat: soalTerlewat(
                 jadwal,
                 catatan.jawaban,
-                catatan.terlihat - catatan.mulai,
+                terlihat - catatan.mulai,
                 lewat,
               ),
             })}

@@ -11,7 +11,7 @@ import {
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
-import { useLayarMenyala, useSekarang } from "./hooks";
+import { useLayarMenyala, useSekarang, useUjianTersimpan } from "./hooks";
 import { tanyaKeluar } from "./tanya";
 
 /** Yang di layar ujian bergantung pada waktu: sisa detiknya. Layar Listening
@@ -36,9 +36,8 @@ export const useUjian = (
   onSelesai: () => void,
   onKeluar: () => void,
 ) => {
-  const tersimpan = useSimulasiStore((s) =>
-    s.ujian?.set === set.id ? s.ujian : null,
-  );
+  const ada = useUjianTersimpan();
+  const tersimpan = ada?.set === set.id ? ada : null;
   const now = useSekarang((t) => kunciLayar(tersimpan, t));
   // Bagian yang waktunya habis langsung dianggap tertutup, juga sebelum
   // penutupannya tersimpan.
