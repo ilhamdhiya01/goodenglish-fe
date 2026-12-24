@@ -421,8 +421,8 @@ describe("goals", () => {
   });
 });
 
-it("isn't in the app while it has no released set", () => {
-  expect(SET_IELTS).toEqual([]);
+it("is in the app, with the size and time of the real test", () => {
+  expect(SET_IELTS.map((s) => s.id)).toEqual(["ielts-1", "ielts-2", "ielts-3"]);
   expect(SEMUA_TES).toContain("ielts");
   expect(INFO_TES.ielts.bagian.map((b) => [b.id, b.soal, b.menit])).toEqual([
     ["listening", 40, 32],

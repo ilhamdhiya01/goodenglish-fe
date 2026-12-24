@@ -34,8 +34,11 @@ export const SET_TOEIC: SetTerdaftar<SetToeic>[] = [
   { id: "toeic-3", muat: () => import("@/lib/simulasi/set/toeic-3") },
 ];
 
-/** Kosong sampai setnya lulus, jadi IELTS belum tampil di aplikasi. */
-export const SET_IELTS: SetTerdaftar<SetIelts>[] = [];
+export const SET_IELTS: SetTerdaftar<SetIelts>[] = [
+  { id: "ielts-1", muat: () => import("@/lib/simulasi/set/ielts-1") },
+  { id: "ielts-2", muat: () => import("@/lib/simulasi/set/ielts-2") },
+  { id: "ielts-3", muat: () => import("@/lib/simulasi/set/ielts-3") },
+];
 
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
 export const SIMULASI_TAMPIL =
