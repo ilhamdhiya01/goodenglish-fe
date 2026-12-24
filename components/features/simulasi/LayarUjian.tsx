@@ -43,6 +43,11 @@ interface LayarUjianProps {
   hampirHabis?: boolean;
   /** IELTS desktop: baris petunjuk part di bawah kepala layar. */
   petunjuk?: { part: string; teks: string };
+  /** iBT Listening: waktunya hanya untuk satu soal, jadi "1 minute left" tidak
+   * dibacakan. */
+  perSoal?: boolean;
+  /** iBT desktop: Back dan Next di samping timer. */
+  aksi?: React.ReactNode;
   /** Layar soal berbahasa Inggris, selain itu Indonesia. */
   inggris?: boolean;
   onKeluar: () => void;
@@ -63,6 +68,8 @@ const LayarUjian = ({
   waktuTersembunyi,
   hampirHabis,
   petunjuk,
+  perSoal,
+  aksi,
   inggris,
   onKeluar,
   children,
@@ -74,9 +81,9 @@ const LayarUjian = ({
     if (document.activeElement?.matches("body, [data-simulasi]"))
       main.current?.focus({ preventScroll: true });
   }, []);
-  // Hanya IELTS yang punya kolom ketik.
   const ielts = tes === "ielts";
-  const papan = usePapanKetik(ielts);
+  // Hanya IELTS dan iBT yang punya kolom ketik.
+  const papan = usePapanKetik(ielts || tes === "ibt");
 
   return (
     <div
@@ -112,7 +119,12 @@ const LayarUjian = ({
           </span>
         </div>
         {posisi && (
-          <span className="shrink-0 pr-3.5 text-sm leading-5 font-semibold text-ink-2 max-md:hidden">
+          <span
+            className={classNames(
+              "shrink-0 text-sm leading-5 font-semibold text-ink-2 max-md:hidden",
+              !aksi && "pr-3.5",
+            )}
+          >
             {posisi}
           </span>
         )}
@@ -166,10 +178,17 @@ const LayarUjian = ({
                 {jam(sisa)}
               </span>
             )}
-            <span role="status" lang="en" className="sr-only">
-              {kabarSisa(sisa)}
-            </span>
+            {!perSoal && (
+              <span role="status" lang="en" className="sr-only">
+                {kabarSisa(sisa)}
+              </span>
+            )}
           </>
+        )}
+        {aksi && (
+          <div lang="en" className="ml-4 flex shrink-0 gap-2 max-md:hidden">
+            {aksi}
+          </div>
         )}
         <IconButton
           aria-label="Keluar dari simulasi"

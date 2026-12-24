@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { KACA, nomori } from "../contoh/set-contoh-ibt";
+import { KACA, nomori, PASAR } from "../contoh/set-contoh-ibt";
 import { SET_PENUH_IBT } from "../contoh/set-penuh-ibt";
 import {
   jalurDari,
+  kataUtuh,
   kelompokIbt,
   nilaiKata,
   nomorIbt,
@@ -39,6 +40,35 @@ describe("Complete the Words", () => {
       .map((p) => ("teks" in p ? p.teks : p.tampil + p.hilang))
       .join("");
     expect(utuh).toBe(KACA.paragraf.replace(/[[\]]/g, ""));
+  });
+  it("keeps punctuation with its gap, and the last word with its text", () => {
+    const utuh = kataUtuh(PASAR);
+    const lubang = utuh.flatMap((p) => (typeof p === "string" ? [] : [p]));
+    expect(lubang.map((p) => p.depan + p.tampil + "_" + p.belakang)).toEqual([
+      "br_",
+      "fr_",
+      "br_",
+      "t_",
+      "squ_.",
+      "fi_",
+      "co_",
+      "ea_,",
+      "t_",
+      "fo_",
+    ]);
+    expect(utuh.at(-1)).toMatch(/^ sells .* warm and dry\.$/);
+    expect(kataUtuh({ ...PASAR, paragraf: "A “[good]” day" })[1]).toMatchObject(
+      { depan: "“", belakang: "”" },
+    );
+    expect(
+      utuh
+        .map((p) =>
+          typeof p === "string"
+            ? p
+            : p.depan + p.tampil + p.hilang + p.belakang,
+        )
+        .join(""),
+    ).toBe(PASAR.paragraf.replace(/[[\]]/g, ""));
   });
   it("ignores case, but not spelling", () => {
     expect(nilaiKata("small", "all")).toBe(true);

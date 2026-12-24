@@ -1,25 +1,30 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 
 import Simulasi from "@/components/features/simulasi/Simulasi";
 import JejakHalaman from "@/components/shared/layout/top-bar/JejakHalaman";
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import {
+  SET_CONTOH_IBT,
   SET_CONTOH_IELTS,
   SET_CONTOH_ITP,
   SET_CONTOH_TOEIC,
 } from "@/lib/simulasi/daftar-set";
+import type { Jalur } from "@/lib/simulasi/data";
 
+import { paksaJalur } from "./paksa-jalur";
 import { penilaiTiruan } from "./penilai-tiruan";
 
 const ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [], ibt: [] };
 const DENGAN_TOEIC = { ...ITP, toeic: SET_CONTOH_TOEIC };
+const DENGAN_IELTS = { ...DENGAN_TOEIC, ielts: SET_CONTOH_IELTS };
 /** Tes yang tampil: yang diminta dan yang sebelumnya. */
 const DAFTAR = {
   itp: ITP,
   toeic: DENGAN_TOEIC,
-  ielts: { ...DENGAN_TOEIC, ielts: SET_CONTOH_IELTS },
+  ielts: DENGAN_IELTS,
+  ibt: { ...DENGAN_IELTS, ibt: SET_CONTOH_IBT },
 };
 
 interface SimulasiContohProps {
@@ -28,14 +33,22 @@ interface SimulasiContohProps {
   ai?: string;
   /** Seperti BAND_AI_TERUJI = true. */
   teruji?: boolean;
+  /** iBT: jalur modul 2, apa pun jawaban modul 1-nya. */
+  jalur?: Jalur;
 }
 
 // Pintu masuk sementara ke menu Simulasi dengan tiga set contoh per tes. Hanya untuk
 // pengembangan (app/dev/simulasi/page.tsx). <main> dan ruang menu sampingnya
 // meniru AppShell, supaya ukurannya sama seperti nanti di aplikasi. Jejak
 // halamannya menggantikan yang di bar atas.
-const SimulasiContoh = ({ tes = "itp", ai, teruji }: SimulasiContohProps) => {
+const SimulasiContoh = ({
+  tes = "itp",
+  ai,
+  teruji,
+  jalur,
+}: SimulasiContohProps) => {
   const penilai = useMemo(() => penilaiTiruan(ai), [ai]);
+  useEffect(() => paksaJalur(jalur), [jalur]);
   return (
     <div className="min-h-dvh lg:pl-[224px]">
       <JejakHalaman halaman="Simulasi tes" className="h-14 px-8" />

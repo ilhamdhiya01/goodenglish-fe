@@ -1,4 +1,8 @@
-import type { BagianIbt, TugasIbt } from "@/lib/simulasi/ibt.types";
+import type {
+  BagianIbt,
+  KelompokRekaman,
+  TugasIbt,
+} from "@/lib/simulasi/ibt.types";
 import type { IsiBagian } from "@/lib/simulasi/tampilan-itp";
 
 // Teks untuk layar TOEFL iBT.
@@ -35,3 +39,32 @@ export const NAMA_TUGAS_IBT: Record<
   pengumuman: { nama: "Announcement", pendek: "Announcement" },
   kuliah: { nama: "Academic Talk", pendek: "Talk" },
 };
+
+/** Kepala layar soal di HP. */
+export const JUDUL_TUGAS_IBT: Record<TugasIbt, string> = {
+  kata: "Complete the Words",
+  harian: "Read in Daily Life",
+  akademik: "Read an Academic Passage",
+  respons: "Choose a Response",
+  percakapan: "Listen to a Conversation",
+  pengumuman: "Listen to an Announcement",
+  kuliah: "Listen to an Academic Talk",
+};
+
+/** Kalimat selama dan sesudah rekaman diputar. */
+export const REKAMAN_IBT: Record<
+  KelompokRekaman["tugas"],
+  { dengar: string; nama: string }
+> = {
+  percakapan: { dengar: "Listen to a conversation", nama: "conversation" },
+  pengumuman: { dengar: "Listen to an announcement", nama: "announcement" },
+  kuliah: { dengar: "Listen to an academic talk", nama: "talk" },
+};
+
+/** Lama Listening modul 2. Rentangnya mencakup kedua jalur, supaya jalurnya
+ * tidak ketahuan. */
+export const LAMA_DENGAR_2 = "7–11 menit";
+
+/** Contoh suara di cek suara, di folder tiap set. iBT tidak punya audio
+ * petunjuk, dan memutar soalnya berarti membocorkannya. */
+export const CONTOH_SUARA_IBT = "contoh.mp3";

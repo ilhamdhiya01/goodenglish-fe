@@ -1,4 +1,5 @@
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import type { Modul } from "@/lib/simulasi/soal-ibt";
 import { MIN_KATA } from "@/lib/simulasi/soal-writing";
 import { lamaKasar, lamaTepat, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { confirmDialog, type ConfirmOptions } from "@/stores/useConfirmStore";
@@ -31,6 +32,17 @@ export const tanyaSelesai = (
     cancelLabel: "Periksa lagi",
   });
 
+/** Menutup modul 1 iBT. Modul 2 memakai tanyaSelesai, karena bagiannya ikut
+ * tertutup. */
+export const tanyaSelesaiModul = (kosong: number, sisa: number) =>
+  tanya({
+    cta: false,
+    title: "Selesaikan modul 1?",
+    message: `${kosong ? `${kosong} soal belum dijawab` : "Semua soal sudah dijawab"} dan waktumu masih ${lamaKasar(sisa)}. Setelah modul 2 dimulai, modul ini tidak bisa dibuka lagi.`,
+    confirmLabel: "Selesaikan",
+    cancelLabel: "Periksa lagi",
+  });
+
 /** Menutup Writing. `kata` = jumlah kata Part 1 dan Part 2. */
 export const tanyaSelesaiWriting = (kata: number[], sisa: number) =>
   tanya({
@@ -51,14 +63,19 @@ export const tanyaLewatiSpeaking = (sudah: number) =>
     tone: "danger",
   });
 
-/** Keluar saat waktunya berjalan. Speaking tidak punya waktu keseluruhan. */
-export const tanyaKeluar = (k: { bagian: BagianTes; sisa: number }) =>
+/** Keluar saat waktunya berjalan. Speaking tidak punya waktu keseluruhan. Di
+ * iBT sisanya hanya untuk modul yang berjalan. */
+export const tanyaKeluar = (k: {
+  bagian: BagianTes;
+  sisa: number;
+  modul?: Modul;
+}) =>
   tanya({
     title: "Keluar dari simulasi?",
     message:
       k.bagian === "speaking"
         ? "Jawaban yang sudah direkam tersimpan. Pertanyaan yang sedang dikerjakan diulang saat Speaking dilanjutkan."
-        : `Waktu tetap berjalan seperti di tes asli. Jawabanmu tersimpan. ${NAMA_BAGIAN[k.bagian].pendek} masih bisa dilanjutkan dalam ${lamaTepat(k.sisa)}.`,
+        : `Waktu tetap berjalan seperti di tes asli. Jawabanmu tersimpan. ${NAMA_BAGIAN[k.bagian].pendek}${k.modul === 1 ? " modul 1" : ""} masih bisa dilanjutkan dalam ${lamaTepat(k.sisa)}.`,
     confirmLabel: "Keluar",
     cancelLabel: "Lanjut mengerjakan",
     tone: "danger",

@@ -166,7 +166,8 @@ def naskah_ibt():
     d = json.loads(
         jalan("node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", kode).stdout
     )
-    hasil = {}
+    # iBT tidak punya petunjuk yang dibacakan, jadi cek suaranya punya audio sendiri.
+    hasil = {"contoh.mp3": [(NARATOR, "This is a sound check. If you can hear this clearly, you are ready to begin.")]}
     for i, k in enumerate(d["L"]):
         siapa = {n: s[i % 2] for n, s in SUARA.items()}
         siapa |= {f"{n} 2": s[(i + 1) % 2] for n, s in SUARA.items()}

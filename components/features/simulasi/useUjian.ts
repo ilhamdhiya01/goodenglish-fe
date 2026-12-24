@@ -30,6 +30,7 @@ export const useUjian = (
   const k = ujian && keadaan(ujian, now);
   const status = k?.status;
   const bagian = k && k.status !== "selesai" ? k.bagian : null;
+  const modul = k && k.status !== "selesai" ? k.modul : undefined;
   const selesaiSebelum = ujian
     ? bagianUjian(ujian.mode, tes).filter((b) => ujian.bagian[b]?.ditutup)
     : [];
@@ -42,15 +43,16 @@ export const useUjian = (
     if (habis) useSimulasiStore.getState().detak();
   }, [habis]);
 
-  // Mode per bagian langsung dimulai: tombol mulainya ada di halaman set.
+  // Mode per bagian, dan bagian pertama ujian penuh (Reading di iBT), langsung
+  // dimulai: tombol mulainya ada di halaman set.
   // Listening dan Speaking tidak: suara dan mikrofonnya dicek dulu.
   // Modul 2 iBT juga tidak: ada layar di antara kedua modulnya.
   const langsung =
     k?.status === "siap" &&
-    !k.modul &&
+    !modul &&
     bagian !== "listening" &&
     bagian !== "speaking" &&
-    ujian?.mode !== "penuh";
+    (ujian?.mode !== "penuh" || !selesaiSebelum.length);
   useEffect(() => {
     if (langsung) useSimulasiStore.getState().mulai(set);
   }, [langsung, set]);
@@ -63,7 +65,7 @@ export const useUjian = (
   // Dialog yang masih terbuka tidak berlaku lagi setelah layarnya berganti.
   useEffect(
     () => () => useConfirmStore.getState().settle(false),
-    [status, bagian],
+    [status, bagian, modul],
   );
 
   if (!ujian || !k || k.status === "selesai" || langsung) return null;

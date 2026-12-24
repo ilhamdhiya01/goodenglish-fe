@@ -50,6 +50,7 @@ import Pembahasan from "./Pembahasan";
 import PilihSet from "./PilihSet";
 import { tanya } from "./tanya";
 import Tujuan from "./Tujuan";
+import UjianIbt from "./UjianIbt";
 import UjianIelts from "./UjianIelts";
 import UjianItp from "./UjianItp";
 import UjianToeic from "./UjianToeic";
@@ -312,7 +313,14 @@ const Simulasi = ({
               onSelesai={onSelesai}
               onKeluar={keluar}
             />
-          ) : null,
+          ) : (
+            <UjianIbt
+              set={isi.isi.set}
+              lama={isi.isi.lama}
+              onSelesai={onSelesai}
+              onKeluar={keluar}
+            />
+          ),
           document.body,
         )
       ) : (
@@ -387,7 +395,7 @@ const Simulasi = ({
         return (
           <Hasil {...umum} set={isiHasil} target={aktif?.target ?? null} />
         );
-      // Layar iBT belum ada, dan setnya belum terdaftar.
+      // Layar hasil iBT belum ada, dan setnya belum terdaftar.
       if (!("readingAcademic" in isiHasil)) return null;
       if (layar.nama === "nilai")
         return (

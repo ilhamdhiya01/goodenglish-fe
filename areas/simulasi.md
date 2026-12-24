@@ -1,8 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. TOEFL iBT baru logikanya
-(Reading dan Listening), belum ada layarnya.
+Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. TOEFL iBT baru punya layar
+ujian Reading dan Listening; hasil, pembahasan, Writing, dan Speaking belum ada.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -18,11 +18,14 @@ Rencana dan keputusan lengkapnya di
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
   tujuan, set, hasil, pembahasan); layar saat ujian di `UjianItp.tsx`,
-  `UjianToeic.tsx`, dan `UjianIelts.tsx`, keadaannya di `useUjian.ts`
+  `UjianToeic.tsx`, `UjianIelts.tsx`, dan `UjianIbt.tsx`, keadaannya di
+  `useUjian.ts`
 - `app/(main)/simulasi/`: menunya di aplikasi (`SimulasiPage.tsx`)
 - `app/dev/simulasi/` dan `components/dev/SimulasiContoh.tsx`: set contoh,
   hanya di development; hasilnya hanya di perangkat. `?tes=toeic` menampilkan
-  TOEIC di samping ITP, `?tes=ielts` ketiganya. Penilai AI-nya tiruan
+  TOEIC di samping ITP, `?tes=ielts` ketiganya, `?tes=ibt` keempatnya. Di iBT
+  `&jalur=mudah` atau `&jalur=sulit` memaksa jalur modul 2 dengan mengganti
+  jawaban modul 1 saat ditutup (`paksa-jalur.ts`). Penilai AI-nya tiruan
   (`penilai-tiruan.ts`): `&ai=habis`, `&ai=gagal`, atau `&ai=lama`. `&band=1`
   menampilkan band Writing dan Speaking
 - `public/simulasi/<id set>/`: audio
@@ -208,6 +211,30 @@ Rencana dan keputusan lengkapnya di
 - Set contoh: `contoh-ibt` dan `contoh-ibt-3` (kecil, semua jenis tugas) dan
   `contoh-ibt-2` (jumlah soal dan waktu asli). Audionya tautan ke `contoh-itp`,
   jadi tidak sama dengan naskahnya.
+
+### Layar ujian TOEFL iBT
+
+- Dipakai bersama tes lain: `BagianListening`, `AntarBagian`, `CekSuara`,
+  `KembaliAudio`, `LayarUjian`, `BelahSoal`, `Opsi`, dan `KotakTeks`
+  (`TeksToeic.tsx`). Yang khusus: `BagianReadingIbt`, `KataIbt`,
+  `LayarListeningIbt`, `AntarModul`, dan kerangkanya `LayarIbt` (Back dan Next di
+  kepala layar di desktop, di bawah di HP).
+- Jalur (mudah atau sulit) dan soal tanpa skor tidak boleh terlihat selama
+  ujian. Karena itu jumlah soal dan lama modul 2 ditulis sama untuk kedua jalur
+  (`LAMA_DENGAR_2`), dan audio kedua jalur diunduh di awal.
+- Complete the Words: tiap lubang satu `<input>` transparan di atas kotak
+  hurufnya. Hurufnya monospace dan selebar kotak, supaya kursornya pas. Tanda baca
+  yang menempel ikut lubangnya (`kataUtuh`), jadi tidak terpisah saat baris
+  berganti.
+- Listening: `BagianListening` tetap terpasang di antara kedua modul, supaya
+  elemen audionya sama. Audio dan `lewat` selalu dihitung dari catatan terbaru,
+  karena Next menggeser jadwalnya. Klik kedua dari klik ganda di Next diabaikan:
+  tidak ada Back.
+- Cek suara memutar `contoh.mp3` di folder audio set (`CONTOH_SUARA_IBT`). Tiap
+  set rilis wajib punya, juga di `lama.ts`; tanpa itu unduhannya gagal. Dijaga
+  `set-rilis.test.ts`.
+- Bagian pertama ujian penuh adalah Reading, jadi `useUjian` langsung
+  memulainya.
 
 ### Layar ujian IELTS
 

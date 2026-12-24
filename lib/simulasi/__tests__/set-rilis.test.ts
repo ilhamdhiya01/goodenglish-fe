@@ -18,6 +18,7 @@ import { periksaSetIelts, soalKembarIelts } from "../periksa-ielts";
 import { periksaSetItp, soalKembarItp } from "../periksa-itp";
 import { periksaSetToeic, soalKembarToeic } from "../periksa-toeic";
 import { soalSpeaking } from "../soal-speaking";
+import { CONTOH_SUARA_IBT } from "../tampilan-ibt";
 import { alamatAudio } from "../unduh-audio";
 
 // Set yang tampil di aplikasi (RENCANA.md bagian 6 nomor 1).
@@ -80,7 +81,10 @@ describe.each(SET_IBT.map((s) => [s.id, s] as const))("%s", (id, s) => {
     expect(periksaSetIbt(set)).toEqual([]);
     expect(periksaAudioIbt(set, lama)).toEqual([]);
     const { modul1, mudah, sulit } = set.listening;
-    const audio = [...modul1, ...mudah, ...sulit].map((k) => k.audio).sort();
+    const audio = [
+      ...[...modul1, ...mudah, ...sulit].map((k) => k.audio),
+      CONTOH_SUARA_IBT,
+    ].sort();
     expect(Object.keys(lama).sort()).toEqual(audio);
     expect(readdirSync(`public/simulasi/${id}`).sort()).toEqual(audio);
   });

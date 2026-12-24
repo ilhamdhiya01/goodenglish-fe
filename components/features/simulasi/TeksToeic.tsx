@@ -155,11 +155,25 @@ interface KotakTeksProps {
   kini?: number;
   /** Jarak antar potongan; Part 6 sedikit lebih renggang. */
   renggang?: boolean;
+  /** Read in Daily Life di iBT: huruf dan jaraknya lebih besar. */
+  ibt?: boolean;
 }
 
+const KOTAK_IBT = "bg-paper text-base leading-[25px] md:leading-[27px]";
+/** Judul pertama besar; judul kedua tepat di bawahnya lebih kecil. */
+const ISI_IBT =
+  "gap-3.5 px-5 pt-[18px] pb-5 [&>h2]:text-lg [&>h2]:leading-[25px] [&>h2]:font-extrabold [&>h2+*]:-mt-0.5 [&>h2:not(:first-child)]:text-base [&>h2:not(:first-child)]:leading-6 [&>h2:not(:first-child)]:font-bold [&>h2+h2]:-mt-3.5";
+
 /** Satu teks bacaan atau grafik di dalam kotaknya. */
-export const KotakTeks = ({ teks, kini, renggang }: KotakTeksProps) => (
-  <div className="overflow-hidden rounded-md border border-line bg-surface text-[15.5px] leading-6 md:text-base md:leading-[26px]">
+export const KotakTeks = ({ teks, kini, renggang, ibt }: KotakTeksProps) => (
+  <div
+    className={classNames(
+      "overflow-hidden rounded-md border border-line",
+      ibt
+        ? KOTAK_IBT
+        : "bg-surface text-[15.5px] leading-6 md:text-base md:leading-[26px]",
+    )}
+  >
     {kelompokkan(teks).map(({ lebar, isi }, i) => {
       const [b] = isi;
       if (b.tipe === "tabel")
@@ -181,8 +195,8 @@ export const KotakTeks = ({ teks, kini, renggang }: KotakTeksProps) => (
         <div
           key={i}
           className={classNames(
-            "flex flex-col px-[18px] py-4",
-            renggang ? "gap-3.5" : "gap-3",
+            "flex flex-col",
+            ibt ? ISI_IBT : ["px-[18px] py-4", renggang ? "gap-3.5" : "gap-3"],
           )}
         >
           {isi.map(

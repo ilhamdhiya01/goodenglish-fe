@@ -46,6 +46,37 @@ export const potonganKata = (k: KelompokKata): PotonganKata[] =>
     )
     .filter((p) => !("teks" in p) || p.teks);
 
+type Lubang = Exclude<PotonganKata, { teks: string }>;
+
+/**
+ * Yang sama untuk layar: tanda baca yang menempel di sebuah lubang ikut
+ * dengannya (`depan`, `belakang`), supaya tidak terpisah saat baris berganti.
+ */
+export const kataUtuh = (
+  k: KelompokKata,
+): (string | (Lubang & { depan: string; belakang: string }))[] => {
+  const hasil: ReturnType<typeof kataUtuh> = [];
+  let depan = "";
+  potonganKata(k).forEach((p) => {
+    if (!("teks" in p)) {
+      hasil.push({ ...p, depan, belakang: "" });
+      depan = "";
+      return;
+    }
+    let { teks } = p;
+    const lalu = hasil.at(-1);
+    if (typeof lalu === "object") {
+      lalu.belakang = /^\S*/.exec(teks)![0];
+      teks = teks.slice(lalu.belakang.length);
+    }
+    depan = /\S*$/.exec(teks)![0];
+    hasil.push(teks.slice(0, teks.length - depan.length));
+  });
+  // Potongan terakhir berupa teks tidak diikuti lubang.
+  if (depan) hasil.push(`${hasil.pop() as string}${depan}`);
+  return hasil;
+};
+
 /** Ketikan = huruf yang hilang saja. Huruf besar kecil diabaikan, salah eja
  * salah. */
 export const nilaiKata = (kata: string, ketikan: string): boolean =>
