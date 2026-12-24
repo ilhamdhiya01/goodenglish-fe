@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `55e225b`
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `5b0a786`
 
 ## Ringkasan
 
@@ -38,13 +38,14 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 
 E2E Simulasi terakhir (2026-12-24, `55e225b`): TOEFL iBT 54/54, IELTS 34/34, TOEIC 26/26, ITP 26/26, alamat per tes 15/15, dan bar atas (`shell.spec.ts`) 31/31, di HP dan desktop. Set asli iBT belum pernah dikerjakan utuh 90 menit tanpa dipercepat.
 
-Masukan pemilik setelah menguji, semuanya selesai (commit masih lokal, belum di-push):
+Masukan pemilik setelah menguji, semuanya selesai (nomor 6 masih lokal, belum di-push):
 
 1. Render berlebih di layar ujian (React Scan). Di Reading, Writing, dan banner halaman depan hanya angka waktunya yang digambar ulang, 1 kali per detik. Listening tetap 4 kali per detik, karena jamnya mengatur pergantian soal dan bebannya kecil (di bawah 4% CPU dengan CPU diperlambat 6 kali).
 2. Tampilan: bilah waktu hanya menit, "Pilih set" dan halaman tujuan selebar halaman, "Ganti tujuan" ditulis jelas, tautan kembali di desktop, dan keterangan warna di HP.
 3. Tiap tes punya alamat sendiri, misalnya `/simulasi/toeic`. Aturannya di `areas/simulasi.md`, "Menu dan perpindahan layar".
 4. Halaman Hasil menampilkan jumlah benar (ITP dan TOEIC) serta label "terendah" dan "tertinggi" di skala skor. Rumus skornya tidak berubah. Dua tombolnya sekarang muat di HP 360 px.
 5. Kotak cari di bar atas tidak lagi bergeser saat jejak halamannya memanjang; jejaknya yang disingkat.
+6. Halaman tujuan: kolom skor langsung terfokus, dan pesan salahnya dibedakan (kosong, di luar batas, bukan kelipatan 5). E2E ITP, TOEIC, dan alamat 67/67 di `5b0a786`. Tujuan Simulasi sengaja tidak mengikuti tujuan belajar.
 
 Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak di-merge ke `main` dan tanpa PR.
 
