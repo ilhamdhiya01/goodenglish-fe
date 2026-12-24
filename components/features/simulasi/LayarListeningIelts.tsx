@@ -140,8 +140,8 @@ const LayarListeningIelts = ({
     tes: "ielts" as const,
     judulHp: "Listening",
     sub: "Listening",
-    sisa,
-    hampirHabis: akhir,
+    sisa: () => sisa,
+    hampirHabis: akhir ? Infinity : undefined,
     inggris: true,
     onKeluar,
   };

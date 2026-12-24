@@ -10,10 +10,11 @@ import {
   NAMA_BAGIAN,
   nomorBagian,
 } from "@/lib/simulasi/tampilan-itp";
-import type {
-  CatatanBagian,
-  JawabanPilihan,
-  Pilihan,
+import {
+  type CatatanBagian,
+  type JawabanPilihan,
+  type Pilihan,
+  sisaWaktu,
 } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
@@ -28,24 +29,18 @@ interface BagianSoalProps {
   set: SetItp;
   bagian: "structure" | "reading";
   catatan: CatatanBagian;
-  sisa: number;
   onKeluar: () => void;
 }
 
 // Structure dan Reading: satu soal per layar, bebas maju mundur di dalam
 // bagiannya. Next di soal terakhir menanyakan dulu sebelum bagiannya ditutup.
-const BagianSoal = ({
-  set,
-  bagian,
-  catatan,
-  sisa,
-  onKeluar,
-}: BagianSoalProps) => {
+const BagianSoal = ({ set, bagian, catatan, onKeluar }: BagianSoalProps) => {
   const jawaban = catatan.jawaban as JawabanPilihan;
   const nomor = nomorBagian(set, bagian);
   const [i, setI] = useState(() => kosongPertama(nomor, jawaban));
   const [lembar, setLembar] = useState(false);
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const no = nomor[i];
   const nama = NAMA_BAGIAN[bagian];
@@ -54,7 +49,7 @@ const BagianSoal = ({
 
   const selesaikan = async () => {
     const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
-    if (await tanyaSelesai(bagian, kosong, sisa))
+    if (await tanyaSelesai(bagian, kosong, sisaWaktu(catatan)))
       useSimulasiStore.getState().selesaikan(bagian);
   };
 

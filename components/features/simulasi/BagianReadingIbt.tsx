@@ -9,7 +9,11 @@ import type {
 } from "@/lib/simulasi/ibt.types";
 import { nomorIbt } from "@/lib/simulasi/soal-ibt";
 import { jumlahTerjawab, kosongPertama } from "@/lib/simulasi/tampilan-itp";
-import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
+import {
+  type CatatanBagian,
+  type Pilihan,
+  sisaWaktu,
+} from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { TEBAL } from "./Bagian";
@@ -36,7 +40,6 @@ const susunHalaman = (kelompok: KelompokBaca[]): Halaman[] =>
 interface BagianReadingIbtProps {
   set: SetIbt;
   catatan: CatatanBagian;
-  sisa: number;
   onKeluar: () => void;
 }
 
@@ -45,7 +48,6 @@ interface BagianReadingIbtProps {
 const BagianReadingIbt = ({
   set,
   catatan,
-  sisa,
   onKeluar,
 }: BagianReadingIbtProps) => {
   const { jawaban } = catatan;
@@ -58,6 +60,7 @@ const BagianReadingIbt = ({
   const nomor = halaman.flatMap((h) => h.nomor);
   const [no, setNo] = useState(() => nomor[kosongPertama(nomor, jawaban)]);
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const i = halaman.findIndex((h) => h.nomor.includes(no));
   const h = halaman[i];
@@ -72,8 +75,8 @@ const BagianReadingIbt = ({
     const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
     const ya =
       modul === 1
-        ? await tanyaSelesaiModul(kosong, sisa)
-        : await tanyaSelesai("reading", kosong, sisa, false);
+        ? await tanyaSelesaiModul(kosong, sisaWaktu(catatan))
+        : await tanyaSelesai("reading", kosong, sisaWaktu(catatan), false);
     if (ya) useSimulasiStore.getState().selesaikan("reading", undefined, modul);
   };
 

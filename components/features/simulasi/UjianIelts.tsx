@@ -105,7 +105,6 @@ const UjianIelts = ({ set, lama, onSelesai, onKeluar }: UjianIeltsProps) => {
       set={set}
       versi={versi}
       catatan={(writing ?? reading)!}
-      sisa={k.sisa}
       onKeluar={keluar}
     />
   );

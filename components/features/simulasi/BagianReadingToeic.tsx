@@ -14,7 +14,11 @@ import type {
   SoalTeks,
   TeksRumpang,
 } from "@/lib/simulasi/toeic.types";
-import type { CatatanBagian, Pilihan } from "@/lib/simulasi/ujian";
+import {
+  type CatatanBagian,
+  type Pilihan,
+  sisaWaktu,
+} from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import BelahSoal from "./BelahSoal";
@@ -73,7 +77,6 @@ const TombolTandai = ({
 interface BagianReadingToeicProps {
   set: SetToeic;
   catatan: CatatanBagian;
-  sisa: number;
   onKeluar: () => void;
 }
 
@@ -82,7 +85,6 @@ interface BagianReadingToeicProps {
 const BagianReadingToeic = ({
   set,
   catatan,
-  sisa,
   onKeluar,
 }: BagianReadingToeicProps) => {
   const { jawaban, ditandai = [] } = catatan;
@@ -92,6 +94,7 @@ const BagianReadingToeic = ({
   const [tinjau, setTinjau] = useState(false);
   const [waktuTersembunyi, setWaktuTersembunyi] = useState(false);
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const h = halaman[i];
   const { no, pilihan } = h.soal;
@@ -105,7 +108,7 @@ const BagianReadingToeic = ({
 
   const selesaikan = async () => {
     const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
-    if (await tanyaSelesai("reading", kosong, sisa, false))
+    if (await tanyaSelesai("reading", kosong, sisaWaktu(catatan), false))
       useSimulasiStore.getState().selesaikan("reading");
   };
 

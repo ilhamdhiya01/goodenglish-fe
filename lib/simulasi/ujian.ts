@@ -236,6 +236,13 @@ export const tutupYangHabis = (ujian: Ujian, now: number): Ujian => {
   return now >= selesai ? tutupYangHabis(tutup(ujian, b, selesai), now) : ujian;
 };
 
+/** Sisa waktu bagian, modul, atau tugas Writing yang berjalan. */
+export const sisaWaktu = (c: CatatanBagian, now = Date.now()): number => {
+  // Jam yang dimundurkan tidak menambah waktu di layar.
+  const mulai = c.modul?.dua?.mulai ?? c.tulis?.mulai ?? c.mulai;
+  return Math.min(c.selesai - now, c.selesai - mulai);
+};
+
 export const keadaan = (ujian: Ujian, now: number): Keadaan => {
   const u = tutupYangHabis(ujian, now);
   const bagian = urutan(u).find((b) => !u.bagian[b]?.ditutup);
@@ -244,14 +251,11 @@ export const keadaan = (ujian: Ujian, now: number): Keadaan => {
   if (!c) return { status: "siap", bagian };
   if (antarModul(c)) return { status: "siap", bagian, modul: 2 };
   const modul = modulBerjalan(c);
-  // Jam yang dimundurkan tidak menambah waktu di layar.
-  const mulai = c.modul?.dua?.mulai ?? c.tulis?.mulai ?? c.mulai;
-  const sisa = Math.min(c.selesai - now, c.selesai - mulai);
   const tahap = tahapBerjalan(c);
   return {
     status: "berjalan",
     bagian,
-    sisa,
+    sisa: sisaWaktu(c, now),
     ...(modul && { modul }),
     ...(tahap && { tahap }),
   };

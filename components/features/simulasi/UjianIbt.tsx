@@ -127,7 +127,6 @@ const UjianIbt = ({ set, lama, onSelesai, onKeluar }: UjianIbtProps) => {
         key={k.tahap}
         set={set}
         catatan={writing!}
-        sisa={k.sisa}
         onKeluar={keluar}
       />
     );
@@ -136,7 +135,6 @@ const UjianIbt = ({ set, lama, onSelesai, onKeluar }: UjianIbtProps) => {
       key={k.modul}
       set={set}
       catatan={reading!}
-      sisa={k.sisa}
       onKeluar={keluar}
     />
   );

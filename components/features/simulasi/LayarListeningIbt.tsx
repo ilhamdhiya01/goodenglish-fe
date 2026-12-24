@@ -100,7 +100,7 @@ const LayarListeningIbt = ({
     <LayarIbt
       {...umum}
       posisi={`${soal.no} of ${akhir}`}
-      sisa={jalan ? undefined : langkah.selesai - lewat}
+      sisa={jalan ? undefined : () => langkah.selesai - lewat}
       next={{
         mati: jalan,
         // Klik ganda tidak boleh melewati soal berikutnya: tidak ada Back.

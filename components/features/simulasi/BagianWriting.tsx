@@ -20,7 +20,7 @@ import {
   tugasWriting,
 } from "@/lib/simulasi/soal-writing";
 import { ISI_BAGIAN_IELTS } from "@/lib/simulasi/tampilan-ielts";
-import type { CatatanBagian } from "@/lib/simulasi/ujian";
+import { type CatatanBagian, sisaWaktu } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import GrafikIelts from "./GrafikIelts";
@@ -98,7 +98,6 @@ interface BagianWritingProps {
   set: SetIelts;
   versi: Versi;
   catatan: CatatanBagian;
-  sisa: number;
   onKeluar: () => void;
 }
 
@@ -108,7 +107,6 @@ const BagianWriting = ({
   set,
   versi,
   catatan,
-  sisa,
   onKeluar,
 }: BagianWritingProps) => {
   const tulisan = (no: NomorTugas) => String(catatan.jawaban[no] ?? "");
@@ -116,6 +114,7 @@ const BagianWriting = ({
   const [tab, setTab] = useState<"soal" | "jawab">("soal");
   const id = useId();
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const { nama } = ISI_BAGIAN_IELTS[versi].writing;
   const { task1, task2 } = tugasWriting(set, versi);
@@ -125,7 +124,7 @@ const BagianWriting = ({
 
   const selesaikan = async () => {
     const jumlah = TUGAS.map((n) => hitungKata(tulisan(n)));
-    if (await tanyaSelesaiWriting(jumlah, sisa))
+    if (await tanyaSelesaiWriting(jumlah, sisaWaktu(catatan)))
       useSimulasiStore.getState().selesaikan("writing");
   };
 
@@ -136,7 +135,7 @@ const BagianWriting = ({
       subHp={`Part ${no}, about ${MENIT_TUGAS[no]} minutes`}
       sub={nama}
       sisa={sisa}
-      hampirHabis={sisa <= HAMPIR}
+      hampirHabis={HAMPIR}
       petunjuk={{
         part: `Part ${no}`,
         teks: `${kalimatWaktu(no)} ${kalimatMinimal(no)}`,

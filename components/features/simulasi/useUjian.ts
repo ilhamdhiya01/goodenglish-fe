@@ -14,15 +14,12 @@ import { useSimulasiStore } from "@/stores/useSimulasiStore";
 import { useLayarMenyala, useSekarang, useUjianTersimpan } from "./hooks";
 import { tanyaKeluar } from "./tanya";
 
-/** Yang di layar ujian bergantung pada waktu: sisa detiknya. Layar Listening
- * mengikuti audionya, dan Speaking punya jamnya sendiri. */
+/** Layar Listening mengikuti audionya. Di layar lain hanya timernya yang
+ * berganti tiap detik, dan itu punya jamnya sendiri (LayarUjian). */
 const kunciLayar = (ujian: Ujian | null, now: number) => {
   const k = ujian && keadaan(ujian, now);
   if (k?.status !== "berjalan") return k?.status;
-  if (k.bagian === "listening") return now;
-  return k.bagian === "speaking"
-    ? k.status
-    : `${k.tahap} ${Math.ceil(k.sisa / 1000)}`;
+  return k.bagian === "listening" ? now : `${k.status} ${k.tahap}`;
 };
 
 /**
@@ -87,7 +84,8 @@ export const useUjian = (
   if (!ujian || !k || k.status === "selesai" || langsung) return null;
 
   const keluar = async () => {
-    if (k.status !== "berjalan" || (await tanyaKeluar(k))) onKeluar();
+    const kini = keadaan(ujian, Date.now());
+    if (kini.status !== "berjalan" || (await tanyaKeluar(kini))) onKeluar();
   };
   return {
     ujian,

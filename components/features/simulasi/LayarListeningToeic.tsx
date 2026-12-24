@@ -101,7 +101,7 @@ const LayarListeningToeic = ({
           ? `${nomor.includes("–") ? "Questions" : "Question"} ${nomor} of ${total}`
           : undefined
       }
-      sisa={sisa}
+      sisa={() => sisa}
       inggris
       onKeluar={onKeluar}
     >

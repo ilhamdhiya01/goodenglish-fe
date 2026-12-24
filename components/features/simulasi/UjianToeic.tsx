@@ -60,14 +60,7 @@ const UjianToeic = ({ set, lama, onSelesai, onKeluar }: UjianToeicProps) => {
         onKeluar={keluar}
       />
     );
-  return (
-    <BagianReadingToeic
-      set={set}
-      catatan={reading!}
-      sisa={k.sisa}
-      onKeluar={keluar}
-    />
-  );
+  return <BagianReadingToeic set={set} catatan={reading!} onKeluar={keluar} />;
 };
 
 export default UjianToeic;

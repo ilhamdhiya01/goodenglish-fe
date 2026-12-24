@@ -32,7 +32,17 @@ import UjianItp from "../UjianItp";
 import UjianToeic from "../UjianToeic";
 
 // Layar yang didiamkan hanya boleh digambar ulang saat angkanya berganti.
-const tombolLanjut = vi.hoisted(() => vi.fn());
+const [tombolLanjut, tombolKeluar] = vi.hoisted(() => [vi.fn(), vi.fn()]);
+vi.mock("@/components/ui/icon-button", async (asli) => {
+  const { default: IconButton } =
+    await asli<typeof import("@/components/ui/icon-button")>();
+  return {
+    default: (p: React.ComponentProps<typeof IconButton>) => {
+      if (p["aria-label"] === "Keluar dari simulasi") tombolKeluar();
+      return <IconButton {...p} />;
+    },
+  };
+});
 vi.mock("@/components/ui/button", async (asli) => {
   const { default: Button } =
     await asli<typeof import("@/components/ui/button")>();
@@ -138,18 +148,22 @@ describe("an idle exam screen", () => {
         ] as const,
     ),
   ] as const)(
-    "%s is drawn once a second, not on every clock tick",
+    "%s only redraws its timer, once a second",
     async (_, set, bagian, layar) => {
       act(() => S().buat(set, bagian, "academic"));
       await buka(layar);
+      // Simpanan pertama setelah mulai masih menggambar ulang sekali.
+      await diam(1);
       const waktu = () =>
         document.querySelector("[data-simulasi] header")!.textContent;
       const awal = waktu();
       gambar.mockClear();
+      tombolKeluar.mockClear();
       await diam(10);
       expect(waktu()).not.toBe(awal);
       expect(gambar.mock.calls.length).toBeGreaterThanOrEqual(10);
       expect(gambar.mock.calls.length).toBeLessThanOrEqual(11);
+      expect(tombolKeluar).not.toHaveBeenCalled();
     },
   );
 

@@ -22,7 +22,7 @@ import {
   tahapTulis,
   TUGAS_TULIS,
 } from "@/lib/simulasi/tulis-bicara-ibt";
-import type { CatatanBagian } from "@/lib/simulasi/ujian";
+import { type CatatanBagian, sisaWaktu } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import { TANPA_BANTUAN } from "./BagianWriting";
@@ -194,8 +194,6 @@ const Tulis = ({ set, no, isi, kata }: TulisProps) => {
 interface BagianWritingIbtProps {
   set: SetIbt;
   catatan: CatatanBagian;
-  /** Hanya untuk tugas yang terbuka. */
-  sisa: number;
   onKeluar: () => void;
 }
 
@@ -204,7 +202,6 @@ interface BagianWritingIbtProps {
 const BagianWritingIbt = ({
   set,
   catatan,
-  sisa,
   onKeluar,
 }: BagianWritingIbtProps) => {
   const { jawaban } = catatan;
@@ -214,6 +211,7 @@ const BagianWritingIbt = ({
   const isi = String(jawaban[no] ?? "");
   const kata = hitungKata(isi);
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const soal = set.writing.susun.find((s) => s.no === no);
   const next = async () => {
@@ -222,7 +220,13 @@ const BagianWritingIbt = ({
     const kurang = set.writing.susun.filter(
       (x) => potonganDari(jawaban[x.no]).length < x.potongan.length,
     ).length;
-    if (await tanyaSelesaiTugas(tahap, tahap === 1 ? kurang : kata, sisa))
+    if (
+      await tanyaSelesaiTugas(
+        tahap,
+        tahap === 1 ? kurang : kata,
+        sisaWaktu(catatan),
+      )
+    )
       s.selesaikan("writing", undefined, tahap);
   };
 
@@ -232,7 +236,7 @@ const BagianWritingIbt = ({
       tugas={tugas}
       posisi={`${no} of ${NO_DISKUSI}`}
       sisa={sisa}
-      hampirHabis={sisa <= HAMPIR}
+      hampirHabis={HAMPIR}
       kiri={
         !soal && (
           <span

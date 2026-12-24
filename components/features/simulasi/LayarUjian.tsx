@@ -6,7 +6,7 @@ import IconButton from "@/components/ui/icon-button";
 import type { Tes } from "@/lib/simulasi/data";
 import { jam, kabarSisa } from "@/lib/simulasi/tampilan-itp";
 
-import { usePapanKetik } from "./hooks";
+import { usePapanKetik, useSekarang } from "./hooks";
 
 const NAMA_TES: Record<Tes, string> = {
   itp: "TOEFL ITP",
@@ -34,13 +34,14 @@ interface LayarUjianProps {
   posisi?: string;
   /** Speaking: part ke berapa dari tiga. */
   tahap?: number;
-  /** Sisa waktu; kosong kalau waktunya tidak berjalan. */
-  sisa?: number;
+  /** Sisa waktu pada `now`; kosong kalau waktunya tidak berjalan. */
+  sisa?: (now: number) => number;
   /** TOEIC Reading: waktunya bisa disembunyikan. */
   onWaktu?: () => void;
   waktuTersembunyi?: boolean;
-  /** Warna timer saat waktunya hampir habis (IELTS dan iBT Writing). */
-  hampirHabis?: boolean;
+  /** Warna timer berubah mulai sisa waktu ini, milidetik (IELTS dan iBT
+   * Writing). */
+  hampirHabis?: number;
   /** IELTS desktop: baris petunjuk part di bawah kepala layar. */
   petunjuk?: { part: string; teks: string };
   /** iBT Listening: waktunya hanya untuk satu soal, jadi "1 minute left" tidak
@@ -53,6 +54,71 @@ interface LayarUjianProps {
   onKeluar: () => void;
   children: React.ReactNode;
 }
+
+/** Timer di kepala layar. Jamnya sendiri, supaya soal di bawahnya tidak ikut
+ * digambar ulang tiap detik. */
+const Waktu = ({
+  sisa,
+  hampirHabis = -1,
+  onWaktu,
+  tersembunyi,
+  perSoal,
+  ielts,
+}: Pick<LayarUjianProps, "hampirHabis" | "onWaktu" | "perSoal"> & {
+  sisa: (now: number) => number;
+  tersembunyi?: boolean;
+  ielts: boolean;
+}) => {
+  const ms = sisa(useSekarang((t) => Math.ceil(sisa(t) / 1000)));
+  return (
+    <>
+      {onWaktu && (
+        <button
+          type="button"
+          lang="en"
+          onClick={onWaktu}
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums focus-ring"
+        >
+          {!tersembunyi && (
+            <>
+              <LuTimer aria-hidden size={16} />
+              {jam(ms)}
+            </>
+          )}
+          <LuEye aria-hidden size={17} className="text-ink-2" />
+          <span className={tersembunyi ? undefined : "sr-only"}>
+            {tersembunyi ? "Show time" : "Hide time"}
+          </span>
+        </button>
+      )}
+      {!tersembunyi && (
+        <>
+          {!onWaktu && (
+            <span
+              role="timer"
+              aria-label="Time left"
+              lang="en"
+              className={classNames(
+                "inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md px-3 font-bold whitespace-nowrap tabular-nums",
+                ms <= hampirHabis ? "bg-warn-bg text-warn" : "bg-sunken",
+                // Di tengah atas, seperti tes aslinya.
+                ielts && "md:absolute md:left-1/2 md:-translate-x-1/2",
+              )}
+            >
+              <LuTimer aria-hidden size={16} />
+              {jam(ms)}
+            </span>
+          )}
+          {!perSoal && (
+            <span role="status" lang="en" className="sr-only">
+              {kabarSisa(ms)}
+            </span>
+          )}
+        </>
+      )}
+    </>
+  );
+};
 
 // Kerangka semua layar ujian: kepala dengan timer dan ✕, lalu isinya. Menutupi
 // seluruh layar. data-simulasi memperkecil sudut kotak di HP (globals.css).
@@ -141,49 +207,15 @@ const LayarUjian = ({
             ))}
           </span>
         )}
-        {onWaktu && (
-          <button
-            type="button"
-            lang="en"
-            onClick={onWaktu}
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-[7px] rounded-md bg-sunken px-3 font-bold whitespace-nowrap tabular-nums focus-ring"
-          >
-            {!waktuTersembunyi && (
-              <>
-                <LuTimer aria-hidden size={16} />
-                {jam(sisa ?? 0)}
-              </>
-            )}
-            <LuEye aria-hidden size={17} className="text-ink-2" />
-            <span className={waktuTersembunyi ? undefined : "sr-only"}>
-              {waktuTersembunyi ? "Show time" : "Hide time"}
-            </span>
-          </button>
-        )}
-        {sisa !== undefined && !waktuTersembunyi && (
-          <>
-            {!onWaktu && (
-              <span
-                role="timer"
-                aria-label="Time left"
-                lang="en"
-                className={classNames(
-                  "inline-flex h-9 shrink-0 items-center gap-[7px] rounded-md px-3 font-bold whitespace-nowrap tabular-nums",
-                  hampirHabis ? "bg-warn-bg text-warn" : "bg-sunken",
-                  // Di tengah atas, seperti tes aslinya.
-                  ielts && "md:absolute md:left-1/2 md:-translate-x-1/2",
-                )}
-              >
-                <LuTimer aria-hidden size={16} />
-                {jam(sisa)}
-              </span>
-            )}
-            {!perSoal && (
-              <span role="status" lang="en" className="sr-only">
-                {kabarSisa(sisa)}
-              </span>
-            )}
-          </>
+        {sisa && (
+          <Waktu
+            sisa={sisa}
+            hampirHabis={hampirHabis}
+            onWaktu={onWaktu}
+            tersembunyi={waktuTersembunyi}
+            perSoal={perSoal}
+            ielts={ielts}
+          />
         )}
         {aksi && (
           <div lang="en" className="ml-4 flex shrink-0 gap-2 max-md:hidden">

@@ -15,7 +15,7 @@ import {
   teksJawaban,
 } from "@/lib/simulasi/tampilan-ielts";
 import { jumlahTerjawab, kosongPertama } from "@/lib/simulasi/tampilan-itp";
-import type { CatatanBagian } from "@/lib/simulasi/ujian";
+import { type CatatanBagian, sisaWaktu } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
 import BelahSoal from "./BelahSoal";
@@ -35,7 +35,6 @@ interface BagianReadingIeltsProps {
   set: SetIelts;
   versi: Versi;
   catatan: CatatanBagian;
-  sisa: number;
   onKeluar: () => void;
 }
 
@@ -45,7 +44,6 @@ const BagianReadingIelts = ({
   set,
   versi,
   catatan,
-  sisa,
   onKeluar,
 }: BagianReadingIeltsProps) => {
   const { jawaban, sorotan = {} } = catatan;
@@ -58,6 +56,7 @@ const BagianReadingIelts = ({
   /** Letak gulir teks tiap part, supaya tidak mulai dari atas lagi. */
   const letak = useRef<Record<number, number>>({});
   useDetak(true);
+  const sisa = (now: number) => sisaWaktu(catatan, now);
 
   const { nama } = ISI_BAGIAN_IELTS[versi].reading;
   const layar = {
@@ -65,7 +64,7 @@ const BagianReadingIelts = ({
     judulHp: nama,
     sub: nama,
     sisa,
-    hampirHabis: sisa <= HAMPIR,
+    hampirHabis: HAMPIR,
     inggris: true,
     onKeluar,
   };
@@ -73,7 +72,7 @@ const BagianReadingIelts = ({
   if (tinjau) {
     const selesaikan = async () => {
       const kosong = nomor.length - jumlahTerjawab(nomor, jawaban);
-      if (await tanyaSelesai("reading", kosong, sisa, false))
+      if (await tanyaSelesai("reading", kosong, sisaWaktu(catatan), false))
         useSimulasiStore.getState().selesaikan("reading");
     };
     return (

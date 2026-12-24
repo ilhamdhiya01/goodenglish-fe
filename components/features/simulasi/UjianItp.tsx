@@ -61,7 +61,6 @@ const UjianItp = ({ set, lama, onSelesai, onKeluar }: UjianItpProps) => {
       set={set}
       bagian={k.bagian as "structure" | "reading"}
       catatan={ujian.bagian[k.bagian]!}
-      sisa={k.sisa}
       onKeluar={keluar}
     />
   );

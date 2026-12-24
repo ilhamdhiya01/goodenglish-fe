@@ -128,7 +128,7 @@ const LayarListening = ({
       subHp="Listening"
       sub={`Section 1 · Listening, Part ${part}`}
       posisi={posisi}
-      sisa={sisa}
+      sisa={() => sisa}
       inggris
       onKeluar={onKeluar}
     >

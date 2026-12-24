@@ -23,10 +23,10 @@ interface LayarIbtProps {
   /** "4 of 35", atau "13–14 of 32" selama rekamannya diputar. */
   posisi: string;
   /** Kosong selama audio diputar. */
-  sisa?: number;
+  sisa?: (now: number) => number;
   perSoal?: boolean;
-  /** Warna timer saat waktunya hampir habis (Writing). */
-  hampirHabis?: boolean;
+  /** Lihat LayarUjian (Writing). */
+  hampirHabis?: number;
   /** HP: di kiri tombol bawah. */
   kiri?: React.ReactNode;
   /** Listening tidak punya. */
