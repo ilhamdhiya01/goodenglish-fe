@@ -325,6 +325,11 @@ Rencana dan keputusan lengkapnya di
 
 ### Layar ujian
 
+- `useSekarang(kunci)` hanya menggambar ulang kalau hasil `kunci` berganti.
+  Tanpa `kunci` layarnya digambar 4 kali per detik. Bacaan ujian di komponen
+  lewat `useUjianTersimpan`, yang mengabaikan catatan `terlihat` tiap detik;
+  yang butuh `terlihat` membacanya langsung dari store. Dijaga
+  `renderJam.test.tsx`.
 - Audio Listening diunduh penuh sebelum waktu berjalan (`unduh-audio.ts`).
 - Satu elemen audio, dibuka di dalam ketukan, dipakai sampai Listening
   selesai (`pemutar-listening.ts`). Posisinya selalu mengikuti jadwal, bukan
