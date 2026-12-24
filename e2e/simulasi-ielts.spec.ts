@@ -1124,9 +1124,13 @@ test("ujian penuh dengan waktu habis, Speaking dilewati karena mikrofon ditolak"
 
 // ── Set rilis, di menu Simulasi yang asli ────────────────────────────────────
 
-/** API tiruan tidak menyimpan tujuan, jadi dipilih lagi tiap halaman dibuka. */
+/** API tiruan bisa mengembalikan data tanpa tujuan, jadi tujuannya dipilih lagi
+ * tiap halaman dibuka, baik yang terbuka layar tujuan maupun layar set. */
 const pilihAsli = async (page: Page, versi: string) => {
   await tombol(page, /^IELTS/).click();
+  const ganti = tombol(page, /^Ganti/);
+  await expect(judul(page, "IELTS untuk apa?").or(ganti)).toBeVisible();
+  if (await ganti.isVisible()) await ganti.click();
   await tombol(page, /^Latihan saja/).click();
   await tombol(page, versi).click();
   await tombol(page, "Pakai tujuan ini").click();
