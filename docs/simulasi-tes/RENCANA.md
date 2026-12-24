@@ -174,6 +174,17 @@ Skor asli: band 1–6 per bagian, kelipatan 0,5; total = rata-rata. Writing (ema
 
 Padanan resmi band total ke skala lama 0–120: 6 = 114+, 5,5 = 107+, 5 = 95+, 4,5 = 86+, 4 = 72+, 3,5 = 58+, 3 = 44+.
 
+Diputuskan saat pengerjaan (2026-12-24), karena sumber resminya tidak menyebut. Semuanya **[pilihan kita]**:
+
+- Jam modul 2 baru berjalan setelah pelajar menekan "Mulai modul 2", di Reading dan Listening.
+- Jalur mudah berarti paling banyak 11 benar di modul 1, jadi benarnya paling banyak 26. Baris 30–35 di tabel jalur mudah tidak akan tercapai.
+- Kelompok 5 soal Reading tanpa skor boleh berupa Daily Life atau Academic Passage.
+- Writing memakai tiga jam terpisah: Build a Sentence 6 menit, Email 7, Academic Discussion 10. Jam tugas berikutnya langsung berjalan begitu tugas sebelumnya ditutup.
+- Speaking: waktu mengulang kalimat 8, 10, atau 12 detik menurut panjang kalimatnya; wawancara 45 detik.
+- Poin Writing: Build a Sentence 10, Email 5, Discussion 5 (total 20). Speaking: 11 soal × 5 (total 55). Persentasenya jadi band: 95 → 5,5–6; 87 → 5–5,5; 78 → 4,5–5; 66 → 4–4,5; 54 → 3,5–4; 42 → 3–3,5; 30 → 2,5–3; 18 → 2–2,5; 7 → 1,5–2; di bawahnya 1–1,5.
+- Tidak ada perintah lisan sebelum soal. Cek suara memakai contoh suara sendiri (`contoh.mp3`).
+- Uji konsistensi iBT: nilai per tugas berupa bilangan bulat 0–5, jadi selisih tiap nilai paling banyak 1 dan selisih rata-rata Speaking paling banyak 0,5.
+
 ## 3. Tujuan per tes
 
 Tafsiran: setelah memilih tes, pelajar memilih tujuannya. Tujuan mengubah **target skor, versi tes (IELTS), dan isi halaman hasil** (jarak ke target, bagian yang paling perlu dinaikkan). Tujuan **tidak** mengubah soal, karena tes aslinya juga sama untuk semua peserta: semua tujuan memakai 3 set yang sama. Khusus IELTS, tiap versi punya 3 set; Listening dan Speaking-nya sama, yang berbeda Reading dan Writing Task 1. Terpisah dari tujuan belajar (`const/tujuan.constant.ts`).
