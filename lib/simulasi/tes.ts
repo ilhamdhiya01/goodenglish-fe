@@ -22,6 +22,8 @@ import { bagianUjian } from "@/lib/simulasi/ujian";
 
 interface InfoTes {
   nama: string;
+  /** Bagian akhir alamatnya: /simulasi/<alamat>. */
+  alamat: string;
   untuk: string;
   /** Pemilik tesnya, untuk "Tidak dibuat atau disetujui oleh …". */
   pemilik: string;
@@ -41,6 +43,7 @@ const susun = (tes: Tes, isi: Partial<Record<BagianTes, IsiBagian>>) =>
 export const INFO_TES: Record<Tes, InfoTes> = {
   itp: {
     nama: "TOEFL ITP",
+    alamat: "toefl-itp",
     untuk: "Kampus dan beasiswa dalam negeri",
     pemilik: "ETS",
     bagian: susun("itp", ISI_BAGIAN),
@@ -54,6 +57,7 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   },
   toeic: {
     nama: "TOEIC",
+    alamat: "toeic",
     untuk: "Lamaran kerja dan karier",
     pemilik: "ETS",
     bagian: susun("toeic", ISI_BAGIAN_TOEIC),
@@ -67,6 +71,7 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   },
   ielts: {
     nama: "IELTS",
+    alamat: "ielts",
     untuk: "Kuliah, kerja, pindah negara",
     pemilik: "British Council, IDP, atau Cambridge",
     lama: "±2 jam 45 menit",
@@ -81,6 +86,7 @@ export const INFO_TES: Record<Tes, InfoTes> = {
   },
   ibt: {
     nama: "TOEFL iBT",
+    alamat: "toefl-ibt",
     untuk: "Kuliah dan beasiswa luar negeri",
     pemilik: "ETS",
     lama: "±90 menit",

@@ -25,6 +25,7 @@ export const ROUTES = {
   roleplay: (scenarioId: string) => `/scenario/roleplay/${scenarioId}`,
   listeningAudio: (id: string) => `/listening/${id}`,
   readingText: (id: string) => `/reading/${id}`,
+  simulasiTes: (alamat: string) => `/simulasi/${alamat}`,
 } as const;
 
 // API endpoints (consumed by services/*.service.ts)
