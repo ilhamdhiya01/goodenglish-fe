@@ -1,4 +1,4 @@
-"""Membuat audio satu set TOEFL ITP, TOEIC, atau IELTS dari naskahnya.
+"""Membuat audio satu set TOEFL ITP, TOEIC, IELTS, atau TOEFL iBT dari naskahnya.
 
     python3 docs/simulasi-tes/buat-audio.py itp-1            buat yang berubah
     python3 docs/simulasi-tes/buat-audio.py itp-1 --cek      transkrip ulang dan bandingkan
@@ -44,6 +44,8 @@ SUARA_IELTS = [
     ("am_michael", "af_bella", "bm_george", "bf_emma"),
 ]
 PENGUJI = "bf_emma"  # Speaking IELTS
+# Speaking iBT: (Listen and Repeat, Interview). iBT semua Amerika, seperti ITP.
+PENGUJI_IBT = ("af_heart", "am_michael")
 # Bawaannya 185-235 kata per menit, terlalu cepat untuk tes ini; sasarannya
 # 150-165. Tiap suara: (laju di TTS, atempo di ffmpeg). TTS paling lambat 0.8.
 LAJU = {
@@ -154,8 +156,32 @@ def naskah_ielts():
     return hasil
 
 
+def naskah_ibt():
+    kode = f"""
+      const L = [];
+      for (const u of ["d1", "dm", "ds"]) L.push(...(await import("{AKAR}/lib/simulasi/set/{nama}/" + u + ".ts"))[u.toUpperCase()]);
+      const {{ existsSync }} = await import("node:fs");
+      const s = "{AKAR}/lib/simulasi/set/{nama}/s.ts";
+      console.log(JSON.stringify({{ L, S: existsSync(s) ? (await import(s)).S : null }}));"""
+    d = json.loads(
+        jalan("node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", kode).stdout
+    )
+    hasil = {}
+    for i, k in enumerate(d["L"]):
+        siapa = {n: s[i % 2] for n, s in SUARA.items()}
+        siapa |= {f"{n} 2": s[(i + 1) % 2] for n, s in SUARA.items()}
+        hasil[k["audio"]] = [(siapa[b["oleh"]], b["teks"]) for b in k["naskah"]]
+    if d["S"]:
+        for suara, tugas in zip(PENGUJI_IBT, ("ulang", "wawancara")):
+            for q in d["S"][tugas]["soal"]:
+                hasil[q["audio"]] = [(suara, q["teks"])]
+    return hasil
+
+
 def naskah():
     """Nama file -> [(suara, teks, jeda sebelumnya kalau bukan JEDA_GILIR)]."""
+    if nama.startswith("ibt"):
+        return naskah_ibt()
     if nama.startswith("ielts"):
         return naskah_ielts()
     return naskah_toeic() if nama.startswith("toeic") else naskah_itp()
