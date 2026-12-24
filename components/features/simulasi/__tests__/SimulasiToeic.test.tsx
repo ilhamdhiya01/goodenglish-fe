@@ -25,8 +25,13 @@ import Simulasi from "../Simulasi";
 // Simulasi.test.tsx.
 
 const T = 1_800_000_000_000;
-const KEDUANYA = { itp: SET_CONTOH_ITP, toeic: SET_CONTOH_TOEIC, ielts: [] };
-const HANYA_ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [] };
+const KEDUANYA = {
+  itp: SET_CONTOH_ITP,
+  toeic: SET_CONTOH_TOEIC,
+  ielts: [],
+  ibt: [],
+};
+const HANYA_ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [], ibt: [] };
 const PENUH = SET_PENUH_TOEIC.id;
 
 const maju = (detik: number) =>

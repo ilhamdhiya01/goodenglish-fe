@@ -37,7 +37,7 @@ const buka = async (kunci: string = STORAGE_KEYS.simulasiContoh) => {
   render(
     <>
       <Simulasi
-        daftar={{ itp: SET_CONTOH_ITP, toeic: [], ielts: [] }}
+        daftar={{ itp: SET_CONTOH_ITP, toeic: [], ielts: [], ibt: [] }}
         owner="ani"
         simpan={kunci}
       />

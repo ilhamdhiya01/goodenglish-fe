@@ -5,13 +5,19 @@ import type { Jawaban, Mode } from "@/lib/simulasi/ujian";
 // cara menggabungkannya dari dua perangkat. Dimuat di semua halaman lewat
 // sinkron progres, jadi jangan mengimpor tabel skor atau soal di sini.
 
-export type Tes = "itp" | "toeic" | "ielts";
+export type Tes = "itp" | "toeic" | "ielts" | "ibt";
 
 /** Versi IELTS: Academic atau General Training. Tes lain tidak punya versi. */
 export type Versi = "academic" | "umum";
 
 export const adalahVersi = (x: unknown): x is Versi =>
   x === "academic" || x === "umum";
+
+/** Modul 2 iBT Reading dan Listening. */
+export type Jalur = "mudah" | "sulit";
+
+export const adalahJalur = (x: unknown): x is Jalur =>
+  x === "mudah" || x === "sulit";
 
 export interface HasilSimulasi {
   /** Dari set, mode, dan waktu mulainya: ujian yang sama selalu ber-id sama. */
@@ -21,6 +27,8 @@ export interface HasilSimulasi {
   mode: Mode;
   /** Selalu ada di IELTS. */
   versi?: Versi;
+  /** Selalu ada di iBT, untuk tiap bagian bermodul yang dikerjakan. */
+  jalur?: Partial<Record<BagianTes, Jalur>>;
   /** Kapan bagian pertama dimulai dan bagian terakhir ditutup (milidetik). */
   mulai: number;
   selesai: number;
@@ -106,6 +114,12 @@ const objek = (x: unknown): x is Objek =>
 const angka = (x: unknown): x is number =>
   typeof x === "number" && Number.isFinite(x);
 
+/** Tanpa jalurnya, soal modul 2 yang dikerjakan tidak diketahui. */
+const jalurUtuh = (jawaban: Objek, jalur: unknown): boolean =>
+  ["reading", "listening"].every(
+    (b) => !(b in jawaban) || (objek(jalur) && adalahJalur(jalur[b])),
+  );
+
 const hasilUtuh = (x: unknown): x is HasilSimulasi =>
   objek(x) &&
   [x.id, x.tes, x.set, x.mode].every((s) => typeof s === "string") &&
@@ -113,7 +127,8 @@ const hasilUtuh = (x: unknown): x is HasilSimulasi =>
   angka(x.selesai) &&
   objek(x.jawaban) &&
   objek(x.benar) &&
-  (x.tes !== "ielts" || adalahVersi(x.versi));
+  (x.tes !== "ielts" || adalahVersi(x.versi)) &&
+  (x.tes !== "ibt" || jalurUtuh(x.jawaban, x.jalur));
 
 const tujuanUtuh = (x: unknown): x is TujuanTersimpan =>
   objek(x) &&

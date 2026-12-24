@@ -2,10 +2,18 @@ import { existsSync, readdirSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { type IsiSet, SET_IELTS, SET_ITP, SET_TOEIC } from "../daftar-set";
+import {
+  type IsiSet,
+  SET_IBT,
+  SET_IELTS,
+  SET_ITP,
+  SET_TOEIC,
+} from "../daftar-set";
+import { periksaAudioIbt } from "../jadwal-ibt";
 import { buatJadwalIelts, periksaAudioIelts } from "../jadwal-ielts";
 import { buatJadwal, periksaAudioItp } from "../jadwal-itp";
 import { buatJadwalToeic, periksaAudioToeic } from "../jadwal-toeic";
+import { periksaSetIbt, soalKembarIbt } from "../periksa-ibt";
 import { periksaSetIelts, soalKembarIelts } from "../periksa-ielts";
 import { periksaSetItp, soalKembarItp } from "../periksa-itp";
 import { periksaSetToeic, soalKembarToeic } from "../periksa-toeic";
@@ -65,6 +73,19 @@ describe.each(SET_IELTS.map((s) => [s.id, s] as const))("%s", (id, s) => {
   });
 });
 
+describe.each(SET_IBT.map((s) => [s.id, s] as const))("%s", (id, s) => {
+  it("has the shape of the real test, and all its audio", async () => {
+    const { set, lama } = await s.muat();
+    expect(set.id).toBe(id);
+    expect(periksaSetIbt(set)).toEqual([]);
+    expect(periksaAudioIbt(set, lama)).toEqual([]);
+    const { modul1, mudah, sulit } = set.listening;
+    const audio = [...modul1, ...mudah, ...sulit].map((k) => k.audio).sort();
+    expect(Object.keys(lama).sort()).toEqual(audio);
+    expect(readdirSync(`public/simulasi/${id}`).sort()).toEqual(audio);
+  });
+});
+
 it("has no question twice across the sets", async () => {
   const semua: IsiSet[] = await Promise.all(SET_ITP.map((s) => s.muat()));
   expect(soalKembarItp(semua.map((x) => x.set))).toEqual([]);
@@ -72,4 +93,6 @@ it("has no question twice across the sets", async () => {
   expect(soalKembarToeic(toeic.map((x) => x.set))).toEqual([]);
   const ielts = await Promise.all(SET_IELTS.map((s) => s.muat()));
   expect(soalKembarIelts(ielts.map((x) => x.set))).toEqual([]);
+  const ibt = await Promise.all(SET_IBT.map((s) => s.muat()));
+  expect(soalKembarIbt(ibt.map((x) => x.set))).toEqual([]);
 });

@@ -3,8 +3,9 @@ import { create } from "zustand";
 import { load, remove, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
 import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type { Versi } from "@/lib/simulasi/data";
-import type { Jadwal } from "@/lib/simulasi/jadwal";
+import type { SumberJadwal } from "@/lib/simulasi/jadwal";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import type { Modul } from "@/lib/simulasi/soal-ibt";
 import type { KunciTeks, Sorotan } from "@/lib/simulasi/sorotan";
 import {
   bacaUjian,
@@ -12,6 +13,7 @@ import {
   detak,
   type IsiJawaban,
   jawab,
+  lanjutSoal,
   type Mode,
   mulaiBagian,
   selesaikanBagian,
@@ -33,22 +35,25 @@ interface SimulasiState {
   /** Ujian baru, menggantikan yang lama. Waktunya belum berjalan. `versi`
    * wajib di IELTS. */
   buat: (set: string, mode: Mode, versi?: Versi) => void;
-  /** `jadwal` wajib di Listening TOEIC dan IELTS. */
-  mulai: (set: SetTes, jadwal?: Jadwal) => void;
+  /** Bagian berikutnya, atau modul 2 iBT. `jadwal` wajib di Listening TOEIC,
+   * IELTS, dan iBT. */
+  mulai: (set: SetTes, jadwal?: SumberJadwal) => void;
   /** `isi` null menghapus jawabannya. */
   jawab: (
     bagian: BagianTes,
     no: number,
     isi: IsiJawaban | null,
-    jadwal?: Jadwal,
+    jadwal?: SumberJadwal,
   ) => void;
+  /** iBT Listening: Next di soal ini. */
+  lanjut: (no: number, jadwal: SumberJadwal) => void;
   tandai: (bagian: BagianTes, no: number, ya: boolean) => void;
   /** IELTS Reading: sorotan di satu teks (lib/simulasi/sorotan.ts). */
   sorot: (teks: KunciTeks, ubah: (daftar: Sorotan[]) => Sorotan[]) => void;
   /** IELTS Speaking: catatan persiapan Part 2. */
   coret: (isi: string) => void;
-  /** `jadwal` wajib di Listening IELTS. */
-  selesaikan: (bagian: BagianTes, jadwal?: Jadwal) => void;
+  /** `jadwal` wajib di Listening IELTS, `modul` di iBT. */
+  selesaikan: (bagian: BagianTes, jadwal?: SumberJadwal, modul?: Modul) => void;
   detak: () => void;
   hapus: () => void;
 }
@@ -81,12 +86,13 @@ export const useSimulasiStore = create<SimulasiState>((set, get) => {
     mulai: (isi, jadwal) => ubah((u, now) => mulaiBagian(u, isi, now, jadwal)),
     jawab: (bagian, no, isi, jadwal) =>
       ubah((u, now) => jawab(u, bagian, no, isi, now, jadwal)),
+    lanjut: (no, jadwal) => ubah((u, now) => lanjutSoal(u, no, now, jadwal)),
     tandai: (bagian, no, ya) =>
       ubah((u, now) => tandai(u, bagian, no, ya, now)),
     sorot: (teks, f) => ubah((u, now) => ubahSorotan(u, teks, f, now)),
     coret: (isi) => ubah((u) => ubahCoretan(u, isi)),
-    selesaikan: (bagian, jadwal) =>
-      ubah((u, now) => selesaikanBagian(u, bagian, now, jadwal)),
+    selesaikan: (bagian, jadwal, modul) =>
+      ubah((u, now) => selesaikanBagian(u, bagian, now, jadwal, modul)),
     detak: () => ubah(detak),
     hapus: () => {
       remove(kunci());

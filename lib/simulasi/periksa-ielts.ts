@@ -73,7 +73,7 @@ const sumberBlok = (blok: Blok[]): string[] => [
     return b.tipe === "tabel" ? b.baris.map((x) => x.join(" ")) : [];
   }),
 ];
-const sumberParagraf = (x: string | Blok[]) =>
+export const sumberParagraf = (x: string | Blok[]) =>
   typeof x === "string" ? [x] : sumberBlok(x);
 
 /** Tertulis utuh, tidak menempel pada huruf, angka, atau tanda hubung lain.
@@ -93,9 +93,9 @@ const sekitarKosong = (isi: Blok[]) =>
       .map((sesudah, i) => ({ sebelum: p[i].trim(), sesudah: sesudah.trim() }));
   });
 
-type Cek = (benar: boolean, pesan: string) => void;
+export type Cek = (benar: boolean, pesan: string) => void;
 
-const cekTabel = (cek: Cek, nama: string, isi: Blok[]) =>
+export const cekTabel = (cek: Cek, nama: string, isi: Blok[]) =>
   isi.forEach((b) => {
     if (b.tipe === "tabel")
       cek(

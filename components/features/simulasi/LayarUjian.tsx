@@ -12,6 +12,7 @@ const NAMA_TES: Record<Tes, string> = {
   itp: "TOEFL ITP",
   toeic: "TOEIC",
   ielts: "IELTS",
+  ibt: "TOEFL iBT",
 };
 
 /** Kepala layar Listening di luar soal. */
@@ -19,6 +20,7 @@ export const JUDUL_LISTENING: Record<Tes, string> = {
   itp: "Section 1 · Listening",
   toeic: "Listening",
   ielts: "Listening",
+  ibt: "Listening",
 };
 
 interface LayarUjianProps {

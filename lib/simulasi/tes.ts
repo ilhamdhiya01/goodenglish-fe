@@ -1,4 +1,5 @@
 import {
+  TUJUAN_IBT,
   TUJUAN_IELTS,
   TUJUAN_ITP,
   TUJUAN_TOEIC,
@@ -6,9 +7,11 @@ import {
 } from "@/const/simulasi-tujuan.constant";
 import type { Tes, Versi } from "@/lib/simulasi/data";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import { SKOR_IBT } from "@/lib/simulasi/skor-ibt";
 import { SKOR_IELTS } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, SKOR_ITP } from "@/lib/simulasi/skor-itp";
 import { SKOR_TOEIC } from "@/lib/simulasi/skor-toeic";
+import { ISI_BAGIAN_IBT } from "@/lib/simulasi/tampilan-ibt";
 import { ISI_BAGIAN_IELTS } from "@/lib/simulasi/tampilan-ielts";
 import { ISI_BAGIAN, type IsiBagian } from "@/lib/simulasi/tampilan-itp";
 import { ISI_BAGIAN_TOEIC } from "@/lib/simulasi/tampilan-toeic";
@@ -76,10 +79,24 @@ export const INFO_TES: Record<Tes, InfoTes> = {
     tujuan: TUJUAN_IELTS,
     skor: SKOR_IELTS,
   },
+  ibt: {
+    nama: "TOEFL iBT",
+    untuk: "Kuliah dan beasiswa luar negeri",
+    pemilik: "ETS",
+    // Termasuk Writing dan Speaking (Tahap 4b).
+    lama: "±90 menit",
+    bagian: susun("ibt", ISI_BAGIAN_IBT),
+    aturan: [
+      "Audio diputar satu kali. Boleh mencatat.",
+      "Reading dan Listening punya 2 modul. Modul 2 bisa lebih mudah atau lebih sulit, tergantung hasil modul 1. Modul 1 tidak bisa dibuka lagi.",
+    ],
+    tujuan: TUJUAN_IBT,
+    skor: SKOR_IBT,
+  },
 };
 
 /** Urutan tes di halaman depan. */
-export const SEMUA_TES: Tes[] = ["itp", "toeic", "ielts"];
+export const SEMUA_TES: Tes[] = ["itp", "toeic", "ielts", "ibt"];
 
 /** Bagian satu tes, urut. Di IELTS isinya mengikuti versinya. */
 export const bagianTes = (tes: Tes, versi?: Versi): InfoTes["bagian"] =>

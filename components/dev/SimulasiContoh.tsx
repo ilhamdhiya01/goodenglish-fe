@@ -10,11 +10,10 @@ import {
   SET_CONTOH_ITP,
   SET_CONTOH_TOEIC,
 } from "@/lib/simulasi/daftar-set";
-import type { Tes } from "@/lib/simulasi/data";
 
 import { penilaiTiruan } from "./penilai-tiruan";
 
-const ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [] };
+const ITP = { itp: SET_CONTOH_ITP, toeic: [], ielts: [], ibt: [] };
 const DENGAN_TOEIC = { ...ITP, toeic: SET_CONTOH_TOEIC };
 /** Tes yang tampil: yang diminta dan yang sebelumnya. */
 const DAFTAR = {
@@ -24,7 +23,7 @@ const DAFTAR = {
 };
 
 interface SimulasiContohProps {
-  tes?: Tes;
+  tes?: keyof typeof DAFTAR;
   /** Keadaan penilai AI tiruan (penilai-tiruan.ts). */
   ai?: string;
   /** Seperti BAND_AI_TERUJI = true. */

@@ -88,7 +88,9 @@ const soalDibahas = (set: SetTes, h: HasilSimulasi) =>
     ? soalBahas(set, h)
     : "part1" in set
       ? soalBahasToeic(set, h)
-      : soalBahasIelts(set, h);
+      : "readingAcademic" in set
+        ? soalBahasIelts(set, h)
+        : [];
 
 interface SimulasiProps {
   /** Set yang bisa dikerjakan per tes, urut Set 1, 2, 3. Tes yang kosong tidak
@@ -186,7 +188,7 @@ const Simulasi = ({
   const isiSet = isi.isi?.set;
   const penilaian = usePenilaian(
     owner,
-    isiSet && !("structure" in isiSet) && !("part1" in isiSet) ? isiSet : null,
+    isiSet && "readingAcademic" in isiSet ? isiSet : null,
     h ?? null,
     penilai,
   );
@@ -303,14 +305,14 @@ const Simulasi = ({
               onSelesai={onSelesai}
               onKeluar={keluar}
             />
-          ) : (
+          ) : "readingAcademic" in isi.isi.set ? (
             <UjianIelts
               set={isi.isi.set}
               lama={isi.isi.lama}
               onSelesai={onSelesai}
               onKeluar={keluar}
             />
-          ),
+          ) : null,
           document.body,
         )
       ) : (
@@ -385,6 +387,8 @@ const Simulasi = ({
         return (
           <Hasil {...umum} set={isiHasil} target={aktif?.target ?? null} />
         );
+      // Layar iBT belum ada, dan setnya belum terdaftar.
+      if (!("readingAcademic" in isiHasil)) return null;
       if (layar.nama === "nilai")
         return (
           <CatatanAi

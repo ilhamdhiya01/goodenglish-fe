@@ -44,8 +44,10 @@ export const useUjian = (
 
   // Mode per bagian langsung dimulai: tombol mulainya ada di halaman set.
   // Listening dan Speaking tidak: suara dan mikrofonnya dicek dulu.
+  // Modul 2 iBT juga tidak: ada layar di antara kedua modulnya.
   const langsung =
-    status === "siap" &&
+    k?.status === "siap" &&
+    !k.modul &&
     bagian !== "listening" &&
     bagian !== "speaking" &&
     ujian?.mode !== "penuh";

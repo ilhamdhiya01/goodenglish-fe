@@ -94,3 +94,39 @@ describe("AI scores on two devices", () => {
     expect(bacaData(rusak).nilaiAi).toEqual({ a: {} });
   });
 });
+
+it("needs the path of every iBT section, and keeps the old tests as they are", () => {
+  const utuh = (id: string, x: object = {}) =>
+    h(id, {
+      set: "s",
+      mode: "penuh",
+      mulai: 1,
+      selesai: 2,
+      jawaban: {},
+      benar: {},
+      ...x,
+    });
+  const ibt = (id: string, jalur?: unknown) =>
+    utuh(id, {
+      tes: "ibt",
+      jawaban: { reading: { 1: "ve" }, listening: {} },
+      ...(jalur !== undefined && { jalur }),
+    });
+  const lama = [
+    utuh("a"),
+    utuh("b", { tes: "toeic" }),
+    utuh("c", { tes: "ielts", versi: "umum" }),
+  ];
+  const { hasil } = bacaData({
+    hasil: [
+      ...lama,
+      ibt("d", { reading: "mudah", listening: "sulit" }),
+      ibt("e"),
+      ibt("f", { reading: "mudah" }),
+      ibt("g", { reading: "mudah", listening: "lain" }),
+    ],
+    tujuan: {},
+  });
+  expect(hasil.map((x) => x.id)).toEqual(["a", "b", "c", "d"]);
+  expect(hasil.slice(0, 3)).toEqual(lama);
+});

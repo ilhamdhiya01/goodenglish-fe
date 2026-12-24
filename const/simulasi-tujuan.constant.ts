@@ -115,3 +115,35 @@ export const TUJUAN_IELTS: TujuanSimulasi[] = [
     versi: ["academic", "umum"],
   },
 ];
+
+// Skor lama dari buku panduan LPDP; padanan di skala baru dipilih satu tingkat
+// aman di atasnya (RENCANA bagian 3).
+export const TUJUAN_IBT: TujuanSimulasi[] = [
+  {
+    id: "s2-luar-negeri",
+    label: "S2 luar negeri",
+    target: 4.5,
+    sumber: "LPDP 2026 · setara 80 di skala lama",
+  },
+  {
+    id: "s3-luar-negeri",
+    label: "S3 luar negeri",
+    target: 5,
+    sumber: "LPDP 2026 · setara 94 di skala lama",
+  },
+  {
+    id: "dalam-negeri",
+    label: "S2 atau S3 dalam negeri",
+    target: 4,
+    sumber: "LPDP 2026 · setara 61–70 di skala lama",
+  },
+  { id: "latihan", label: "Latihan saja", target: null, sumber: "" },
+];
+
+/** Dua kalimat di layar tujuan iBT: `skala` di kotak, `visa` di bawah "Syarat
+ * bisa berubah". */
+export const CATATAN_TUJUAN_IBT = {
+  skala:
+    "Format baru sejak Januari 2026 memakai skala 1 sampai 6, bukan 0 sampai 120.",
+  visa: "Untuk visa Australia, tesnya TOEFL iBT Australia, bukan yang ini. Kamu bisa berlatih lewat IELTS.",
+};

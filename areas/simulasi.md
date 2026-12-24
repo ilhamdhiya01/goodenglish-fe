@@ -1,7 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS.
+Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. TOEFL iBT baru logikanya
+(Reading dan Listening), belum ada layarnya.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -39,7 +40,7 @@ Rencana dan keputusan lengkapnya di
 
 - Dipakai semua tes: `ujian.ts`, `jadwal.ts`, `nilai.ts`, `periksa.ts`,
   `salah.ts`, `data.ts`, dan `hasil.ts`. Yang khusus satu tes berakhiran `-itp`,
-  `-toeic`, atau `-ielts`.
+  `-toeic`, `-ielts`, atau `-ibt`.
 - Mesin ujian (`ujian.ts`, `jadwal*.ts`, `nilai*.ts`) hanya fungsi murni;
   waktu sekarang selalu diberikan sebagai argumen (milidetik).
 - Ujian yang berjalan disimpan di perangkat, satu per token, dan tidak
@@ -172,6 +173,42 @@ Rencana dan keputusan lengkapnya di
   yang tampil "Ini jawaban soal …" (`alasanPilihan`).
 - Jawaban IELTS yang salah tidak masuk Buku kesalahanku.
 
+### TOEFL iBT (logika)
+
+- Bentuk setnya di `ibt.types.ts`: tiap bagian berisi `modul1`, `mudah`, dan
+  `sulit`, masing-masing daftar kelompok menurut `tugas`. Nomor soal lanjut di
+  modul 2, dan kedua jalur memakai nomor yang sama. Tiap set harus lulus
+  `periksaSetIbt` dan `periksaAudioIbt`, dan semua set sekaligus
+  `soalKembarIbt`.
+- Didaftarkan di `SET_IBT`. Selama kosong, iBT tidak tampil. Jangan diisi
+  sebelum layar iBT dan Tahap 4b selesai.
+- Complete the Words: kata yang dilubangi ditulis utuh dalam `[kurung siku]`.
+  Potongan yang tampil dan jawabannya dihitung `pecahKata`; kata ganjil
+  kehilangan bagian yang lebih besar ("sm" + "all").
+- Dua modul ada di `CatatanBagian.modul`. Modul 1 ditutup (`tutup1`) saat
+  waktunya habis atau diselesaikan, dan sejak itu jawabannya terkunci. Lalu
+  `keadaan` = "siap" dengan `modul: 2`: waktunya baru berjalan setelah
+  `mulai` dipanggil lagi. Berlaku di Reading dan Listening.
+- Jalur dihitung `jalurDari` dari soal berskor modul 1 dan disimpan saat modul 2
+  dimulai, bukan saat modul 1 ditutup, karena waktu bisa habis tanpa isi soalnya
+  dimuat. Hasilnya sama, karena jawabannya sudah terkunci.
+- `selesaikan` di iBT wajib menyebut modulnya, supaya konfirmasi yang terlambat
+  di tab lain tidak menutup modul 2.
+- Listening: jam per soal, jadi jadwalnya bergeser tiap Next. Yang disimpan
+  kapan Next ditekan (`modul.next`); `buatJadwalIbt` membuat fungsi yang
+  menghitung jadwal dari catatan itu. Ke store berikan fungsinya, bukan
+  jadwalnya, supaya tab yang ketinggalan tetap memakai catatan terbaru.
+  Waktunya tetap sejak bagian dimulai, juga di modul 2.
+- Perkiraan lama modul Listening = semua audio + 20 detik per soal
+  (`lamaModulIbt`). Itu juga lama terpanjangnya.
+- Soal tanpa skor (`tanpaSkor` di kelompoknya, hanya di modul 1) ikut dibahas,
+  tetapi tidak dihitung di jalur, `benar`, dan rincian hasil.
+- Hasil menyimpan `jalur` per bagian; tanpa itu hasil iBT tidak dibaca. Band dari
+  `bandIbt`. Band total null sampai Tahap 4b.
+- Set contoh: `contoh-ibt` dan `contoh-ibt-3` (kecil, semua jenis tugas) dan
+  `contoh-ibt-2` (jumlah soal dan waktu asli). Audionya tautan ke `contoh-itp`,
+  jadi tidak sama dengan naskahnya.
+
 ### Layar ujian IELTS
 
 - Dipakai bersama tes lain: `BagianListening`, `AntarBagian`, `CekSuara`,
@@ -259,7 +296,7 @@ Rencana dan keputusan lengkapnya di
 
 ### Menu dan perpindahan layar
 
-- Menu tampil hanya kalau `SET_ITP`, `SET_TOEIC`, atau `SET_IELTS` berisi. Satu penjaga: `SIMULASI_TAMPIL`
+- Menu tampil hanya kalau `SET_ITP`, `SET_TOEIC`, `SET_IELTS`, atau `SET_IBT` berisi. Satu penjaga: `SIMULASI_TAMPIL`
   (`daftar-set.ts`), dipakai `NAV`, `MENU_OPTIONS`, dan halamannya (404).
 - Tiap layar satu entri riwayat browser di `history.state`, alamatnya tetap
   `/simulasi` (`useLayar.ts`). Kembali dari menu lain membuka layar terakhir;
@@ -273,4 +310,4 @@ Rencana dan keputusan lengkapnya di
 
 ## Tes
 
-- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useSimulasiStoreIelts.test.ts stores/__tests__/useHasilSimulasiStore.test.ts stores/__tests__/usePenilaianStore.test.ts lib/hooks/__tests__/useVoiceRecorder.test.ts`
+- `npx vitest run lib/simulasi components/features/simulasi stores/__tests__/useSimulasiStore.test.ts stores/__tests__/useSimulasiStoreToeic.test.ts stores/__tests__/useSimulasiStoreIelts.test.ts stores/__tests__/useSimulasiStoreIbt.test.ts stores/__tests__/useHasilSimulasiStore.test.ts stores/__tests__/usePenilaianStore.test.ts lib/hooks/__tests__/useVoiceRecorder.test.ts`

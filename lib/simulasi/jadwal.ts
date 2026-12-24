@@ -1,9 +1,9 @@
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
-import type { Jawaban } from "@/lib/simulasi/ujian";
+import type { CatatanBagian, Jawaban } from "@/lib/simulasi/ujian";
 
 // Jadwal Listening yang sama di semua tes. Lama jedanya diatur tiap tes
-// (jadwal-itp.ts, jadwal-toeic.ts, jadwal-ielts.ts). Waktu di jadwal = milidetik sejak bagian
-// dimulai.
+// (jadwal-itp.ts, jadwal-toeic.ts, jadwal-ielts.ts, jadwal-ibt.ts). Waktu di
+// jadwal = milidetik sejak bagian dimulai.
 
 export interface LangkahDengar<P = unknown> {
   /** "baca" (waktu membaca soal) dan "periksa" hanya ada di IELTS. */
@@ -33,6 +33,18 @@ export interface Jadwal<P = unknown> {
   bolehSelesai?: number;
 }
 
+/**
+ * Jadwal yang dibutuhkan mesin ujian. Di iBT berupa fungsi: jadwalnya bergeser
+ * tiap Next ditekan, jadi selalu dihitung dari catatan yang tersimpan, bukan
+ * dari yang terakhir dilihat layar (tab kedua bisa ketinggalan).
+ */
+export type SumberJadwal = Jadwal | ((catatan: CatatanBagian) => Jadwal);
+
+export const jadwalDari = (
+  sumber: SumberJadwal | null,
+  catatan: CatatanBagian,
+): Jadwal | null => (typeof sumber === "function" ? sumber(catatan) : sumber);
+
 /** Audio yang lamanya belum tercatat. */
 export const periksaLama = (audio: string[], lama: LamaAudio): string[] =>
   audio
@@ -61,7 +73,8 @@ export const posisiListening = <P>(
   jadwal: Jadwal<P>,
   lewat: number,
 ): { langkah: LangkahDengar<P>; detik: number } | null => {
-  const t = Math.max(0, lewat);
+  // Jadwal iBT modul 2 tidak mulai dari 0.
+  const t = Math.max(jadwal.langkah[0]?.mulai ?? 0, lewat);
   const langkah = jadwal.langkah.find((l) => t < l.selesai);
   return langkah ? { langkah, detik: (t - langkah.mulai) / 1000 } : null;
 };

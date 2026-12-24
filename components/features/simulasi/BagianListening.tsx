@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-import type { SetTes } from "@/lib/simulasi/daftar-set";
+import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import {
   type Jadwal,
   posisiListening,
@@ -27,11 +27,12 @@ import {
   type Pemutar,
   type Seharusnya,
 } from "@/lib/simulasi/pemutar-listening";
-import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
+import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
 import { nomorPart } from "@/lib/simulasi/soal-ielts";
 import { soalBagianToeic } from "@/lib/simulasi/soal-toeic";
 import { menit, soalBerikut } from "@/lib/simulasi/tampilan-itp";
 import { berkasListening } from "@/lib/simulasi/tampilan-toeic";
+import type { SetToeic } from "@/lib/simulasi/toeic.types";
 import type {
   CatatanBagian,
   JawabanPilihan,
@@ -57,8 +58,11 @@ const seharusnya = (jadwal: Jadwal, mulai: number): Seharusnya => {
   return { audio: p?.langkah.audio ?? null, detik: p?.detik ?? 0 };
 };
 
+/** iBT belum punya layarnya. */
+type SetDengar = SetItp | SetToeic | SetIelts;
+
 /** Yang berbeda di tiap tes. */
-const isiTes = (set: SetTes, lama: LamaAudio) => {
+const isiTes = (set: SetDengar, lama: LamaAudio) => {
   if ("structure" in set) {
     const jadwal = buatJadwal(set, lama);
     return {
@@ -93,7 +97,7 @@ const isiTes = (set: SetTes, lama: LamaAudio) => {
 };
 
 interface BagianListeningProps {
-  set: SetTes;
+  set: SetDengar;
   lama: LamaAudio;
   /** Kosong selama bagian ini belum dimulai. */
   catatan?: CatatanBagian;

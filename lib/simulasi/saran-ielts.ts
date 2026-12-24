@@ -118,7 +118,8 @@ export const jenisIelts = (
 
 // ── Target ───────────────────────────────────────────────────────────────────
 
-const kalimatLetak = (target: number, skor: Rentang): string =>
+/** Letak satu band terhadap target, juga dipakai iBT. */
+export const kalimatLetak = (target: number, skor: Rentang): string =>
   ({
     bawah: `Target ${koma(target)} tercapai`,
     dalam: "Batas atasnya menyentuh target",

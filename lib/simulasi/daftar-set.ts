@@ -1,4 +1,5 @@
 import type { Tes } from "@/lib/simulasi/data";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import type { LamaAudio, SetItp } from "@/lib/simulasi/simulasi.types";
 import type { SetToeic } from "@/lib/simulasi/toeic.types";
@@ -9,7 +10,7 @@ export interface IsiSet<S = SetItp> {
 }
 
 /** Set dari tes mana pun. */
-export type SetTes = SetItp | SetToeic | SetIelts;
+export type SetTes = SetItp | SetToeic | SetIelts | SetIbt;
 
 /** Satu set yang bisa dikerjakan. Isinya baru dimuat saat dibuka. */
 export interface SetTerdaftar<S = SetItp> {
@@ -40,9 +41,12 @@ export const SET_IELTS: SetTerdaftar<SetIelts>[] = [
   { id: "ielts-3", muat: () => import("@/lib/simulasi/set/ielts-3") },
 ];
 
+/** Kosong sampai setnya lulus dan layarnya jadi: iBT tidak tampil. */
+export const SET_IBT: SetTerdaftar<SetIbt>[] = [];
+
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */
 export const SIMULASI_TAMPIL =
-  SET_ITP.length + SET_TOEIC.length + SET_IELTS.length > 0;
+  SET_ITP.length + SET_TOEIC.length + SET_IELTS.length + SET_IBT.length > 0;
 
 /**
  * Set contoh untuk tes dan app/dev/simulasi, bukan soal rilis. Dua yang pertama
@@ -119,10 +123,36 @@ export const SET_CONTOH_IELTS: SetTerdaftar<SetIelts>[] = [
   setKecilIelts("contoh-ielts-3"),
 ];
 
+const setKecilIbt = (id: string): SetTerdaftar<SetIbt> => ({
+  id,
+  muat: async () => {
+    const m = await import("@/lib/simulasi/contoh/set-contoh-ibt");
+    return { set: { ...m.SET_KECIL_IBT, id }, lama: m.LAMA_CONTOH_IBT };
+  },
+});
+
+/** Set contoh iBT: yang pertama dan ketiga kecil dan berwaktu pendek, berisi
+ * semua jenis tugas di kedua jalur; yang kedua berukuran asli, untuk hasil. */
+export const SET_CONTOH_IBT: SetTerdaftar<SetIbt>[] = [
+  setKecilIbt("contoh-ibt"),
+  {
+    id: "contoh-ibt-2",
+    muat: async () => {
+      const [{ SET_PENUH_IBT }, { LAMA_CONTOH_IBT }] = await Promise.all([
+        import("@/lib/simulasi/contoh/set-penuh-ibt"),
+        import("@/lib/simulasi/contoh/set-contoh-ibt"),
+      ]);
+      return { set: SET_PENUH_IBT, lama: LAMA_CONTOH_IBT };
+    },
+  },
+  setKecilIbt("contoh-ibt-3"),
+];
+
 /** Tes sebuah set; null kalau setnya tidak terdaftar. */
 export const tesSet = (id: unknown): Tes | null => {
   const ada = (daftar: { id: string }[]) => daftar.some((s) => s.id === id);
   if (ada(SET_ITP) || ada(SET_CONTOH_ITP)) return "itp";
   if (ada(SET_TOEIC) || ada(SET_CONTOH_TOEIC)) return "toeic";
-  return ada(SET_IELTS) || ada(SET_CONTOH_IELTS) ? "ielts" : null;
+  if (ada(SET_IELTS) || ada(SET_CONTOH_IELTS)) return "ielts";
+  return ada(SET_IBT) || ada(SET_CONTOH_IBT) ? "ibt" : null;
 };

@@ -46,6 +46,7 @@ const DAFTAR = {
   itp: SET_CONTOH_ITP,
   toeic: SET_CONTOH_TOEIC,
   ielts: SET_CONTOH_IELTS,
+  ibt: [],
 };
 const PENUH = SET_PENUH_IELTS.id;
 
