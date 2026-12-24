@@ -322,6 +322,8 @@ test("ujian penuh: Listening sampai hasil, satu arah", async ({ page }) => {
 
   await expect(judul(page, "310")).toBeVisible();
   await expect(page.getByText("Perkiraan skor Set 1")).toBeVisible();
+  await expect(page.getByText("12 dari 13 benar")).toBeVisible();
+  await expect(page.getByText("310 terendah")).toBeVisible();
   const baris = page.getByRole("listitem");
   for (const [bagian, benar] of [
     ["Listening", "6 dari 6 benar"],

@@ -62,10 +62,10 @@ export const BilahSkor = ({
         </>
       )}
       <span className="absolute top-10 left-0 text-xs leading-4 text-ink-2">
-        {min}
+        {min} terendah
       </span>
       <span className="absolute top-10 right-0 text-xs leading-4 text-ink-2">
-        {maks}
+        {maks} tertinggi
       </span>
     </div>
   );

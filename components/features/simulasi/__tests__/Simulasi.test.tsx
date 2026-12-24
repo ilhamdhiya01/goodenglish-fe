@@ -248,6 +248,22 @@ describe("sets", () => {
     expect(tombol(/^Set 1/).textContent).toContain("Ulangan");
   });
 
+  it("shows the correct answers and names both ends of the score scale", async () => {
+    // Dua benar belum menaikkan skor dari yang terendah.
+    simpan({
+      ...lama("contoh-itp"),
+      jawaban: { listening: { 1: 0, 2: 0, 3: 0 }, structure: { 1: 0 } },
+    });
+    await buka();
+    await klik("Pilih set");
+    await klik(/^Set 1/);
+    await klik(/^Lihat hasil/);
+    expect(screen.getByRole("heading", { name: "310" })).toBeTruthy();
+    expect(screen.getByText(/^\d+ dari 13 benar$/)).toBeTruthy();
+    expect(screen.getByText("310 terendah")).toBeTruthy();
+    expect(screen.getByText("677 tertinggi")).toBeTruthy();
+  });
+
   it("points to the admin when all are done, with a button only if there is a number", async () => {
     simpan(...SET_CONTOH_ITP.map((s) => lama(s.id)));
     await buka();

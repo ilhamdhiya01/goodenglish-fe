@@ -84,6 +84,12 @@ const Hasil = ({
   const { nama, skor: batas } = INFO_TES[toeic ? "toeic" : "itp"];
   const penuh = hasil.mode === "penuh";
   const kalimat = kalimatTarget(nilai, target, penuh);
+  let benar = 0;
+  let jumlah = 0;
+  for (const b of nilai.bagian) {
+    benar += b.benar;
+    jumlah += b.jumlah;
+  }
 
   const naik =
     !toeic && penuh && target !== null ? saranNaik(nilai.bagian, target) : null;
@@ -140,7 +146,14 @@ const Hasil = ({
       judul={`Hasil ${nama}`}
       ke={ke}
       atas={`Perkiraan skor ${penuh ? "" : `${NAMA_BAGIAN[nilai.bagian[0].bagian].pendek}, `}Set ${no}${ulangan ? " · Ulangan" : ""}`}
-      skor={<h2 className={KELAS_SKOR}>{teksRentang(nilai.skor)}</h2>}
+      skor={
+        <>
+          <h2 className={KELAS_SKOR}>{teksRentang(nilai.skor)}</h2>
+          <span className="text-[15px] leading-[22px] text-ink-2">
+            {benar} dari {jumlah} benar
+          </span>
+        </>
+      }
       kalimat={kalimat}
       bilah={
         <BilahSkor
