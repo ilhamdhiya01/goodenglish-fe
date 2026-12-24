@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `115d5de` dan sesudahnya
+**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `7601fc7`
 
 ## Ringkasan
 
@@ -20,7 +20,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
-- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Pemilik sudah memberi aba-aba: lanjut otomatis sampai Tahap 4b. TOEFL ITP (Tahap 1) selesai: 3 set, 420 soal, audio 18 MB; titik siap merge FE `30458ff`, BE `ab257e0`. TOEIC (Tahap 2) selesai: 3 set, 600 soal, 18 foto, audio 37 MB; titik siap merge FE `a16e82f`, BE tetap `ab257e0`. IELTS (Tahap 3) hampir selesai: 3 set, 360 soal Listening dan Reading ditambah Writing dan Speaking, audio 27 MB; BE `1692508`; titik siap merge FE **belum ditetapkan**, karena E2E set aslinya belum lulus (lihat "Melanjutkan di perangkat lain"). BE dideploy lebih dulu.** Berikutnya Tahap 4a, TOEFL iBT. Audio ketiga tes sekitar 83 MB; dengan iBT kemungkinan melewati batas 100 MB (RENCANA bagian 5). Set didaftarkan di `lib/simulasi/daftar-set.ts`. Branch `feat/simulasi-tes` di kedua repo. Buka sesi dari `goodenglish-fe` dengan `--add-dir ../goodenglish-be`. Penjaga keenam agent sudah dicoba dan bekerja. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
+- **Simulasi tes** (TOEFL ITP → TOEIC → IELTS → TOEFL iBT, 3 set per tes). Jadi: rencana, dan [mock 170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ) untuk HP dan desktop. Mock disetujui 2026-12-23; sudut kecil di HP hanya untuk Simulasi, dan kontak admin memakai tombol WhatsApp (nomornya belum ada). Enam agent (`.claude/agents/`) dan aturan kerja (RENCANA bagian 7) sudah siap. **Pemilik sudah memberi aba-aba: lanjut otomatis sampai Tahap 4b. TOEFL ITP (Tahap 1) selesai: 3 set, 420 soal, audio 18 MB; titik siap merge FE `30458ff`, BE `ab257e0`. TOEIC (Tahap 2) selesai: 3 set, 600 soal, 18 foto, audio 37 MB; titik siap merge FE `a16e82f`, BE tetap `ab257e0`. IELTS (Tahap 3) selesai: 3 set, 360 soal Listening dan Reading ditambah Writing dan Speaking, audio 27 MB; titik siap merge FE `7601fc7`, BE `1692508`. BE dideploy lebih dulu.** Berikutnya Tahap 4a, TOEFL iBT. Audio ketiga tes sekitar 83 MB; dengan iBT kemungkinan melewati batas 100 MB (RENCANA bagian 5). Set didaftarkan di `lib/simulasi/daftar-set.ts`. Branch `feat/simulasi-tes` di kedua repo. Buka sesi dari `goodenglish-fe` dengan `--add-dir ../goodenglish-be`. Penjaga keenam agent sudah dicoba dan bekerja. File: `docs/simulasi-tes/RENCANA.md`, `docs/simulasi-tes/mock/README.md` (cara mengubah mock).
 
 ### Melanjutkan di perangkat lain
 
@@ -31,9 +31,11 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 
 Urutan kerjanya:
 
-1. Jalankan `pnpm -s e2e e2e/simulasi-ielts.spec.ts -g "Set [123]:" --project=mobile --project=desktop --workers=2`. Dua putaran pertama gagal karena testnya, bukan aplikasinya; perbaikannya sudah masuk, hasilnya belum ada. E2E set contoh ketiga tes lulus 74/74.
-2. Kalau lulus, tulis hash titik siap merge IELTS di atas.
-3. Ambil `main` terbaru, lalu Tahap 4a dengan tugas `docs/simulasi-tes/alat/4a-logika.md`, sesudah itu 4b.
+1. Ambil `main` terbaru ke branch ini.
+2. Tahap 4a, TOEFL iBT Reading dan Listening, dengan tugas `docs/simulasi-tes/alat/4a-logika.md` (belum dijalankan).
+3. Tahap 4b, Writing dan Speaking iBT.
+
+E2E Simulasi terakhir (2026-12-24): set contoh ketiga tes 74/74, set asli IELTS 12/12, di HP dan desktop.
 
 Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak di-merge ke `main` dan tanpa PR.
 
