@@ -1,4 +1,4 @@
-"""Membuat audio Listening satu set TOEFL ITP, TOEIC, atau IELTS dari naskahnya.
+"""Membuat audio satu set TOEFL ITP, TOEIC, atau IELTS dari naskahnya.
 
     python3 docs/simulasi-tes/buat-audio.py itp-1            buat yang berubah
     python3 docs/simulasi-tes/buat-audio.py itp-1 --cek      transkrip ulang dan bandingkan
@@ -43,6 +43,7 @@ SUARA_IELTS = [
     ("bm_george", "bf_emma", "am_michael", "af_heart"),
     ("am_michael", "af_bella", "bm_george", "bf_emma"),
 ]
+PENGUJI = "bf_emma"  # Speaking IELTS
 # Bawaannya 185-235 kata per menit, terlalu cepat untuk tes ini; sasarannya
 # 150-165. Tiap suara: (laju di TTS, atempo di ffmpeg). TTS paling lambat 0.8.
 LAJU = {
@@ -136,16 +137,20 @@ def naskah_ielts():
     kode = f"""
       const L = [];
       for (const p of [1, 2, 3, 4]) L.push((await import("{AKAR}/lib/simulasi/set/{nama}/l" + p + ".ts"))["L" + p]);
-      console.log(JSON.stringify(L));"""
-    L = json.loads(
+      const {{ S }} = await import("{AKAR}/lib/simulasi/set/{nama}/s.ts");
+      console.log(JSON.stringify({{ L, S }}));"""
+    d = json.loads(
         jalan("node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", kode).stdout
     )
     hasil = {}
-    for suara, part in zip(SUARA_IELTS, L):
+    for suara, part in zip(SUARA_IELTS, d["L"]):
         siapa = dict(zip(("Man", "Woman", "Man 2", "Woman 2"), suara))
         for r in part["rekaman"]:
             hasil[r["pengantar"]["audio"]] = [(NARATOR, r["pengantar"]["teks"])]
             hasil[r["audio"]] = [(siapa[b["oleh"]], b["teks"]) for b in r["naskah"]]
+    S = d["S"]
+    for q in [*(q for t in S["part1"] for q in t["soal"]), S["part2"]["pengantar"], *S["part3"]]:
+        hasil[q["audio"]] = [(PENGUJI, q["teks"])]
     return hasil
 
 
