@@ -188,7 +188,7 @@ const Tujuan = ({ tes, awal, ke, onKembali, onPakai }: TujuanProps) => {
       judul={nama}
       ke={ke}
       onKembali={onKembali}
-      className="max-w-[940px] gap-3.5 md:gap-[22px]"
+      className="gap-3.5 md:gap-[22px]"
     >
       <div className="flex flex-col gap-1">
         <JudulLayar>{nama} untuk apa?</JudulLayar>
