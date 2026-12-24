@@ -108,7 +108,9 @@ describe("tujuan", () => {
       target: { value: "900" },
     });
     await klik("Pakai tujuan ini");
-    expect(screen.getByRole("alert").textContent).toContain("310");
+    expect(screen.getByRole("alert").textContent).toBe(
+      "✕ Skor TOEFL ITP antara 310 dan 677.",
+    );
     fireEvent.change(screen.getByLabelText("Skor yang diminta"), {
       target: { value: "475" },
     });

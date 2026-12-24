@@ -174,6 +174,15 @@ const Tujuan = ({ tes, awal, ke, onKembali, onPakai }: TujuanProps) => {
     tes === "itp" && typeof target === "number" ? setaraTarget(target) : null;
   const versi = boleh?.find((v) => v === dipilih) ?? boleh?.[0];
 
+  const pesanSalah = () => {
+    const n = teks.trim();
+    if (!n) return `Isi dulu skornya, antara ${min} dan ${maks}.`;
+    // Hanya TOEIC yang menolak angka di dalam batasnya.
+    if (/^\d+$/.test(n) && +n >= min && +n <= maks)
+      return `Skor ${nama} kelipatan 5, misalnya 600 atau 605.`;
+    return `Skor ${nama} antara ${min} dan ${maks}.`;
+  };
+
   const pakai = () => {
     if (target === "isi" && isi === null) {
       setSalah(true);
@@ -228,6 +237,7 @@ const Tujuan = ({ tes, awal, ke, onKembali, onPakai }: TujuanProps) => {
                   </label>
                   <Input
                     ref={kolom}
+                    autoFocus
                     id={idKolom}
                     inputMode="numeric"
                     autoComplete="off"
@@ -249,8 +259,9 @@ const Tujuan = ({ tes, awal, ke, onKembali, onPakai }: TujuanProps) => {
                       salah ? "font-semibold text-bad" : "text-ink-2",
                     )}
                   >
-                    {salah && "✕ "}Isi antara {min} dan {maks}
-                    {tes === "toeic" && ", kelipatan 5"}.
+                    {salah
+                      ? `✕ ${pesanSalah()}`
+                      : `Isi antara ${min} dan ${maks}${tes === "toeic" ? ", kelipatan 5" : ""}.`}
                   </span>
                 </form>
               )}

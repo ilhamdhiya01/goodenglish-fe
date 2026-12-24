@@ -179,8 +179,11 @@ const Simulasi = ({
       return;
     }
     window.scrollTo(0, 0);
-    // Layar ujian mengurus fokusnya sendiri.
-    if (layar.nama !== "ujian") kotak.current?.focus({ preventScroll: true });
+    // Layar ujian mengurus fokusnya sendiri. Kolom skor di layar tujuan sudah
+    // terfokus sejak dipasang.
+    if (layar.nama === "ujian") return;
+    if (document.activeElement instanceof HTMLInputElement) return;
+    kotak.current?.focus({ preventScroll: true });
   }, [layar]);
 
   const idHasil =

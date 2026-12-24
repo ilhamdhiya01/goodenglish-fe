@@ -168,13 +168,26 @@ describe("front page", () => {
 
     await klikBaris("TOEIC");
     expect(teks()).not.toMatch(/KAI/);
+    // Tujuan pertamanya "isi sendiri": langsung bisa diketik.
+    const terfokus = () =>
+      expect(document.activeElement).toBe(
+        screen.getByLabelText("Skor yang diminta"),
+      );
+    terfokus();
+    await klik(/^Latihan saja/);
     await klik(/^Lamaran/);
+    terfokus();
     const kolom = screen.getByLabelText("Skor yang diminta");
-    fireEvent.change(kolom, { target: { value: "603" } });
-    await klik("Pakai tujuan ini");
-    expect(screen.getByRole("alert").textContent).toContain(
-      "Isi antara 10 dan 990, kelipatan 5.",
-    );
+    for (const [isi, pesan] of [
+      ["", "✕ Isi dulu skornya, antara 10 dan 990."],
+      ["995", "✕ Skor TOEIC antara 10 dan 990."],
+      ["abc", "✕ Skor TOEIC antara 10 dan 990."],
+      ["603", "✕ Skor TOEIC kelipatan 5, misalnya 600 atau 605."],
+    ]) {
+      fireEvent.change(kolom, { target: { value: isi } });
+      await klik("Pakai tujuan ini");
+      expect(screen.getByRole("alert").textContent).toBe(pesan);
+    }
     fireEvent.change(kolom, { target: { value: "605" } });
     await klik("Pakai target 605");
     expect(

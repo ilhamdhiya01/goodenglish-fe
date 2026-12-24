@@ -518,7 +518,7 @@ test.describe("axe", () => {
     await tombol(page, /^Syarat kampus/).click();
     await tombol(page, "Pakai tujuan ini").click();
     await expect(
-      page.getByRole("alert").filter({ hasText: "Isi antara" }),
+      page.getByRole("alert").filter({ hasText: "Isi dulu skornya" }),
     ).toBeVisible();
     await tanpaPelanggaran(page, "tujuan isi sendiri salah");
     await tanpaGeser(page, "tujuan isi sendiri");
