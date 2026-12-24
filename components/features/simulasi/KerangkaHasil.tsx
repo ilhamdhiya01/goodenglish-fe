@@ -10,6 +10,9 @@ import { teksRentang } from "@/lib/simulasi/tampilan-itp";
 import { BARIS_AKSI, Kotak, Layar, TEBAL } from "./Bagian";
 import { TOMBOL } from "./LayarUjian";
 
+/** Dua tombol berdampingan harus muat di HP 360 px. */
+const TOMBOL_HASIL = classNames(TOMBOL, "flex-1 max-md:px-3!");
+
 // Potongan halaman hasil yang dipakai Hasil (ITP dan TOEIC), HasilIelts, dan HasilIbt.
 
 export const desimal = (n: number) => n.toLocaleString("id-ID");
@@ -196,16 +199,13 @@ const KerangkaHasil = ({
         {bilah}
         <ActionBar className={classNames(BARIS_AKSI, "max-md:flex-row!")}>
           <div className="flex w-full gap-2.5">
-            <Button
-              className={classNames(TOMBOL, "flex-1")}
-              onClick={lanjut.onClick}
-            >
+            <Button className={TOMBOL_HASIL} onClick={lanjut.onClick}>
               {lanjut.label}
             </Button>
             {utama && (
               <Button
                 variant="accent"
-                className={classNames(TOMBOL, "flex-1")}
+                className={TOMBOL_HASIL}
                 onClick={utama.onClick}
               >
                 {utama.label}

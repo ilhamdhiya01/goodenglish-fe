@@ -244,6 +244,11 @@ test("ujian penuh: halaman depan, Part 1–4 sendiri, jeda, Reading, hasil", asy
     "Reading, terutama Part 7: 0 dari 7 benar",
   );
   await periksa(page, "hasil ujian penuh");
+  // Bilah tombol di HP tidak ikut terbaca tanpaGeser.
+  const kanan = await tombol(page, "Lihat pembahasan").evaluate(
+    (b) => b.getBoundingClientRect().right,
+  );
+  expect(kanan).toBeLessThanOrEqual(page.viewportSize()!.width);
 
   const data = await simpanan(page, HASIL);
   expect(data.hasil).toHaveLength(1);
