@@ -391,13 +391,14 @@ test("Listening setelah reload: audio terus berjalan, lanjut ke soal yang tepat"
   await expect(
     page.getByRole("group", { name: "Question 3", exact: true }),
   ).toHaveAttribute("aria-current", "true");
-  await audioBerjalan(page);
   await soalTerbuka(page, 3, "The library");
   await pilih(page, 3, "The library").click();
   expect((await simpanan(page, UJIAN)).bagian.listening.jawaban).toEqual({
     1: 1,
     3: 2,
   });
+  // Setelah menjawab: suara soal 3 habis di detik ke-31, lalu hening sampai 36.
+  await audioBerjalan(page);
 
   // Waktu Listening habis selama aplikasi ditutup.
   await mundurkan(page, 60_000, UJIAN);
