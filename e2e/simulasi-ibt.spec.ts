@@ -1,7 +1,15 @@
 import type { Page } from "@playwright/test";
 
+import type { KelompokBaca } from "@/lib/simulasi/ibt.types";
+import { set as ibt1 } from "@/lib/simulasi/set/ibt-1";
+import { set as ibt2 } from "@/lib/simulasi/set/ibt-2";
+import { set as ibt3 } from "@/lib/simulasi/set/ibt-3";
+import { kataBerlubang, pecahKata } from "@/lib/simulasi/soal-ibt";
+
+import { openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
+  audioBerjalan,
   banner,
   judul,
   mulaiPerBagian,
@@ -1230,3 +1238,173 @@ test("Speaking per bagian: mikrofon ditolak punya jalan keluar", async ({
   await expect(banner(page)).toHaveCount(0);
   expect(await simpanan(page, UJIAN)).toBeNull();
 });
+
+// ── Set rilis, di menu Simulasi yang asli ────────────────────────────────────
+
+/** Ukuran penuh: 35 + 15 soal Reading, 32 + 15 soal Listening. */
+const SET_RILIS = [ibt1, ibt2, ibt3];
+
+const mulaiAsli = async (page: Page, no: number, bagian: Bagian) => {
+  await page.goto("/simulasi");
+  await tombol(page, /^TOEFL iBT/).click();
+  // API tiruan bisa mengembalikan data tanpa tujuan.
+  const tujuan = tombol(page, /^Latihan saja/);
+  await expect(tujuan.or(judul(page, "Pilih set"))).toBeVisible();
+  if (await tujuan.isVisible()) {
+    await tujuan.click();
+    await tombol(page, "Pakai tujuan ini").click();
+  }
+  await mulaiPerBagian(page, no, bagian);
+};
+
+/** Ujian asli yang berjalan dimundurkan 40 menit; `jawaban` ditambahkan. */
+const lewatiModul = async (page: Page, jawaban: Record<number, number>) => {
+  await page.goto("/dev/ui");
+  await page.evaluate(
+    ([tambah, ms]) => {
+      const k = Object.keys(localStorage).find((x) =>
+        x.startsWith("ge-simulasi-ujian-v1:"),
+      )!;
+      const u = JSON.parse(localStorage.getItem(k)!);
+      const c = u.bagian.listening;
+      Object.assign(c.jawaban, tambah);
+      for (const f of ["mulai", "selesai", "terlihat"]) c[f] -= ms as number;
+      if (c.modul.tutup1) c.modul.tutup1 -= ms as number;
+      if (c.modul.dua) c.modul.dua.mulai -= ms as number;
+      localStorage.setItem(k, JSON.stringify(u));
+    },
+    [jawaban, 40 * 60_000] as const,
+  );
+  await page.goto("/simulasi");
+};
+
+const jelajahiPembahasan = async (page: Page, jumlah: number) => {
+  await tombol(page, "Lihat pembahasan").click();
+  await tombol(page, `Semua, ${jumlah}`).click();
+  await keSoalPertama(page);
+  for (let no = 1; no <= jumlah; no++) {
+    await expect(
+      page
+        .getByRole("status")
+        .filter({ hasText: new RegExp(`Soal ${no}(?!\\d)`) }),
+    ).toBeVisible();
+    await expect(page.getByText("Contoh pembahasan.")).toHaveCount(0);
+    await tanpaGeser(page, `pembahasan soal ${no}`);
+    if (no < jumlah) await tombol(page, "Berikutnya").click();
+  }
+};
+
+for (const [i, set] of SET_RILIS.entries()) {
+  const no = i + 1;
+
+  for (const jalur of ["sulit", "mudah"] as const)
+    test(`Set ${no}: semua soal Reading, jalur ${jalur}`, async ({ page }) => {
+      test.setTimeout(300_000);
+      await openApp(page, "/simulasi");
+      await mulaiAsli(page, no, "Reading");
+      const kerjakan = async (kelompok: KelompokBaca[], benar: boolean) => {
+        for (const k of kelompok) {
+          if (k.tugas === "kata") {
+            const awal = k.soal[0].no;
+            await expect(lubang(page, awal)).toBeVisible();
+            await tanpaGeser(page, `soal ${awal}`);
+            if (benar)
+              await isiKata(
+                page,
+                kataBerlubang(k).map((kata) => pecahKata(kata).hilang),
+                awal,
+              );
+            await next(page);
+            continue;
+          }
+          for (const q of k.soal) {
+            await expect(
+              pilihBaca(page, q.no, q.pilihan[q.kunci]),
+            ).toBeVisible();
+            await tanpaGeser(page, `soal ${q.no}`);
+            if (benar) await pilihBaca(page, q.no, q.pilihan[q.kunci]).click();
+            await next(page);
+          }
+        }
+      };
+      expect(await sisa(page)).toBeGreaterThan(20 * 60);
+      await kerjakan(set.reading.modul1, jalur === "sulit");
+      await selesaikanDialog(page);
+      await tombol(page, "Mulai modul 2").click();
+      await expect(lubang(page, 36)).toBeVisible();
+      expect(await sisa(page)).toBeGreaterThan(8 * 60);
+      await kerjakan(set.reading[jalur], false);
+      await expect(dialog(page)).toContainText("15 soal belum dijawab");
+      await selesaikanDialog(page);
+      await jelajahiPembahasan(page, 50);
+    });
+
+  test(`Set ${no}: Listening di kedua jalur, dengan pembahasannya`, async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    await rekamAudio(page);
+    await openApp(page, "/simulasi");
+    for (const jalur of ["sulit", "mudah"] as const) {
+      await mulaiAsli(page, no, "Listening");
+      await mulaiListening(page);
+      await audioBerjalan(page);
+      await periksa(page, "Listening soal 1");
+      const kunci = Object.fromEntries(
+        set.listening.modul1.flatMap((k) =>
+          k.soal.map((q) => [q.no, q.kunci] as const),
+        ),
+      );
+      await lewatiModul(page, jalur === "sulit" ? kunci : {});
+      await tombol(page, "Lanjutkan").click();
+      await tombol(page, "Mulai modul 2").click();
+      await audioBerjalan(page);
+      await diSoal(page, 33);
+      await lewatiModul(page, {});
+      await jelajahiPembahasan(page, 47);
+      await expect(
+        page.getByText(set.listening[jalur].at(-1)!.soal.at(-1)!.pilihan[0]),
+      ).toBeVisible();
+      await tombol(page, "Dengarkan lagi").click();
+      await audioBerjalan(page);
+    }
+  });
+
+  test(`Set ${no}: semua soal Writing, dan awal Speaking`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await rekamAudio(page);
+    await openApp(page, "/simulasi");
+    await mulaiAsli(page, no, "Speaking");
+    await cekMikrofon(page);
+    await audioBerjalan(page);
+    await expect(judul(page, "Repeat the sentence")).toBeVisible({
+      timeout: 30_000,
+    });
+    await tombol(page, "Keluar dari simulasi").click();
+    await dialog(page)
+      .getByRole("button", { name: /^Keluar/ })
+      .click();
+    await page.goto("/dev/ui");
+    await page.evaluate(() => {
+      for (const k of Object.keys(localStorage))
+        if (k.startsWith("ge-simulasi-ujian-v1:")) localStorage.removeItem(k);
+    });
+
+    await mulaiAsli(page, no, "Writing");
+    for (const q of set.writing.susun) {
+      await expect(page.getByText(q.tanya, { exact: true })).toBeVisible();
+      await susun(page, q.potongan);
+      await tanpaGeser(page, `Writing soal ${q.no}`);
+      await next(page);
+    }
+    await selesaikanDialog(page);
+    await diSoal(page, 11);
+    await expect(page.getByText(set.writing.email.poin[2])).toBeVisible();
+    await periksa(page, "Write an Email");
+    await next(page);
+    await selesaikanDialog(page);
+    await diSoal(page, 12);
+    await expect(page.getByText(set.writing.diskusi.dosen.teks)).toBeVisible();
+    await periksa(page, "Academic Discussion");
+  });
+}

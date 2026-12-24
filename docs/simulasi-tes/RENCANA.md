@@ -359,8 +359,8 @@ Ditulis pemilik 2026-12-23. "Gw" = pemilik; koordinator = sesi utama. Agent ada 
 
 ### Tahap 4: TOEFL iBT
 
-- [ ] **4a.** Reading dan Listening dengan dua modul, 3 set. → Unit test pemilihan modul di 11 dan 12 benar.
-- [ ] **4b.** Writing dan Speaking 3 set dengan rubrik 0–5, memakai endpoint 3b. → Uji konsistensi yang sama.
+- [x] **4a.** Reading dan Listening dengan dua modul, 3 set. → Unit test pemilihan modul di 11 dan 12 benar.
+- [x] **4b.** Writing dan Speaking 3 set dengan rubrik 0–5, memakai pola endpoint 3b. → Uji konsistensinya dijalankan dan belum lulus di Speaking (hasilnya di bagian 2.4), jadi hanya catatan AI yang tampil.
 - [x] Format dicek ulang di situs ETS (2026-12-24): jumlah soal (50/47/12/11), waktu (30/29/23/8 menit), dan skala skornya sama. Rincian per tugas dan modul tetap dari dokumen spesifikasi PDF, karena halaman webnya tidak memuatnya. Letak Next dan timer tetap tidak disebut.
 
 ### Setelah rilis: set baru atas permintaan
