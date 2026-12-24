@@ -33,6 +33,16 @@ import BilahWaktu, { WARNA_BAGIAN } from "./BilahWaktu";
 import { useSekarang } from "./hooks";
 import { TOMBOL } from "./LayarUjian";
 
+/** "Sisa 14 menit 32 detik". Terpisah, supaya hanya ini yang digambar ulang tiap
+ * detik. */
+const SisaWaktu = ({ ujian }: { ujian: Ujian }) => {
+  const teks = (now: number) => {
+    const k = keadaan(ujian, now);
+    return k.status === "berjalan" ? `Sisa ${lamaTepat(k.sisa)}` : "";
+  };
+  return teks(useSekarang(teks));
+};
+
 /** Ujian yang belum selesai: waktunya berjalan, atau sedang di antara bagian. */
 const Berjalan = ({
   tes,
@@ -48,7 +58,10 @@ const Berjalan = ({
   /** Bagian terakhirnya habis waktu selama layar ini terbuka. */
   onHabis: () => void;
 }) => {
-  const now = useSekarang();
+  const now = useSekarang((t) => {
+    const k = keadaan(ujian, t);
+    return k.status === "berjalan" ? `${k.status} ${k.tahap}` : k.status;
+  });
   const k = keadaan(ujian, now);
   const selesai = k.status === "selesai";
   useEffect(() => {
@@ -94,7 +107,8 @@ const Berjalan = ({
             `${nama} Set ${no}. ${terjawab} pertanyaan sudah dijawab.`
           ) : berjalan ? (
             <>
-              {`${nama} Set ${no}. Sisa ${lamaTepat(k.sisa)}`}
+              {`${nama} Set ${no}. `}
+              <SisaWaktu ujian={ujian} />
               {!perTahap && (
                 <span className="max-md:hidden">
                   , {terjawab} dari {soal} {satuan} terjawab
