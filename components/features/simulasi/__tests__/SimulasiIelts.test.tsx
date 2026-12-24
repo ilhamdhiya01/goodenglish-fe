@@ -264,6 +264,19 @@ describe("goal and sets", () => {
     });
   });
 
+  it("says before the start that the clock keeps running, except in Speaking", async () => {
+    simpan([]);
+    await buka();
+    await klik(/^IELTS/);
+    const kalimat =
+      "Waktu tetap berjalan walaupun kamu keluar atau aplikasinya tertutup";
+    expect(screen.getByText(`${kalimat}, kecuali di Speaking.`)).toBeTruthy();
+    await klik(/^Per bagian/);
+    expect(teks()).toContain(`${kalimat}. `);
+    await klik(/^Speaking/);
+    expect(teks()).not.toContain(kalimat);
+  });
+
   it("keeps the status of each version apart", async () => {
     simpan([hasil()], { id: "latihan", versi: "umum" });
     await buka();

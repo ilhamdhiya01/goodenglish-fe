@@ -116,6 +116,11 @@ describe("tujuan", () => {
     });
     await klik("Pakai target 475");
     expect(screen.getByText("Target 475 · Syarat kampus")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Waktu tetap berjalan walaupun kamu keluar atau aplikasinya tertutup.",
+      ),
+    ).toBeTruthy();
     await reload();
     await klik("Mulai");
     expect(screen.getByText("Target 475 · Syarat kampus")).toBeTruthy();

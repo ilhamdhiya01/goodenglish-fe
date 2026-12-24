@@ -105,6 +105,10 @@ const PilihMode = ({
   </button>
 );
 
+/** Berlaku juga saat aplikasi tertutup, jadi disebut sebelum mulai. */
+const WAKTU_BERJALAN =
+  "Waktu tetap berjalan walaupun kamu keluar atau aplikasinya tertutup";
+
 interface PilihSetProps {
   tes: Tes;
   /** Id set, urut Set 1, 2, 3. */
@@ -140,9 +144,13 @@ const PilihSet = ({
   const { versi } = tujuan;
   const semua = bagianTes(tes, versi);
   // Hanya tes yang punya Speaking yang dinilai AI.
-  const aturan = semua.some((b) => b.id === "speaking")
-    ? [...INFO_TES[tes].aturan, aturanAi(teruji)]
-    : INFO_TES[tes].aturan;
+  const adaSpeaking = semua.some((b) => b.id === "speaking");
+  const aturan = [
+    // Speaking dilanjutkan dari pertanyaan yang sedang dikerjakan (tanya.ts).
+    `${WAKTU_BERJALAN}${adaSpeaking ? ", kecuali di Speaking" : ""}.`,
+    ...INFO_TES[tes].aturan,
+    ...(adaSpeaking ? [aturanAi(teruji)] : []),
+  ];
   const terakhir = (id: string, mode: Mode) =>
     hasilTerakhir(hasil, id, mode, versi);
   const teksSkor = (h: HasilSimulasi) => {
@@ -332,6 +340,7 @@ const PilihSet = ({
           {!penuh && (
             <p className="m-0 text-sm leading-[21px] text-ink-2">
               Waktunya sama dengan ujian penuh.{" "}
+              {bagian !== "speaking" && `${WAKTU_BERJALAN}. `}
               {tanpaSkor
                 ? "Hasilnya catatan AI, belum ada skornya."
                 : "Hasilnya hanya skor bagian ini, bukan skor total."}
