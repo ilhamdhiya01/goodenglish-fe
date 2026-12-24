@@ -12,6 +12,7 @@ import {
   namaGrafik,
   nomoriRumpang,
   pecahRumpang,
+  tandaiBukti,
 } from "@/lib/simulasi/tampilan-toeic";
 import type { Blok } from "@/lib/simulasi/toeic.types";
 
@@ -77,5 +78,31 @@ describe("nomoriRumpang", () => {
       { teks: " it. ", no: null },
       { teks: "132", no: 132 },
     ]);
+  });
+});
+
+describe("tandaiBukti", () => {
+  const teks: Blok[] = [
+    { tipe: "judul", teks: "Pool hours" },
+    {
+      tipe: "tabel",
+      kolom: ["Day", "Open"],
+      baris: [["Monday", "7 a.m. to 9 p.m."]],
+    },
+    { tipe: "paragraf", teks: "Bring your student card." },
+  ];
+  it("marks a quote inside one block", () => {
+    expect(tandaiBukti(teks, "your student card")[2]).toEqual({
+      tipe: "paragraf",
+      teks: "Bring ⟦your student card⟧.",
+    });
+  });
+  it("marks a table row across its cells", () => {
+    expect(tandaiBukti(teks, "Monday 7 a.m.")[1]).toMatchObject({
+      baris: [["⟦Monday⟧", "⟦7 a.m.⟧ to 9 p.m."]],
+    });
+  });
+  it("leaves the text alone when the quote is not there", () => {
+    expect(tandaiBukti(teks, "Sunday")).toEqual(teks);
   });
 });
