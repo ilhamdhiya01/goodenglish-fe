@@ -2,29 +2,98 @@ import classNames from "classnames";
 import React, { useId, useState } from "react";
 
 import Tabs from "@/components/ui/tabs";
-import type { HasilSimulasi, TugasAi } from "@/lib/simulasi/data";
+import type { HasilSimulasi, SemuaTugasAi } from "@/lib/simulasi/data";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import { hitungKata } from "@/lib/simulasi/ketik";
+import { nilaiTugasIbt } from "@/lib/simulasi/nilai-ibt";
 import { bandTugas } from "@/lib/simulasi/nilai-ielts";
-import { tidakDijawab } from "@/lib/simulasi/penilaian";
+import {
+  NAMA_TUGAS_AI,
+  tidakDijawab,
+  tulisanTugas,
+} from "@/lib/simulasi/penilaian";
 import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
-import { NAMA_KRITERIA, NAMA_TUGAS } from "@/lib/simulasi/tampilan-ielts";
+import { JUDUL_TUGAS_IBT, namaKriteriaIbt } from "@/lib/simulasi/tampilan-ibt";
+import { NAMA_KRITERIA } from "@/lib/simulasi/tampilan-ielts";
+import { soalBicaraIbt } from "@/lib/simulasi/tulis-bicara-ibt";
 
 import { JudulLayar, Kotak, Layar, TEBAL } from "./Bagian";
 import KabarNilai from "./KabarNilai";
-import { desimal } from "./KerangkaHasil";
+import { desimal, rata } from "./KerangkaHasil";
 import KotakJawaban from "./KotakJawaban";
 import type { TugasDinilai } from "./usePenilaian";
 
 const JUDUL = "m-0 text-base leading-[22px] font-bold";
 
+/** Yang berbeda antar tes di catatan satu tugas. */
+interface IsiCatatan {
+  tes: string;
+  judul: string;
+  /** Skornya; null kalau belum ada atau belum boleh tampil. */
+  skor: string | null;
+  sumber: string;
+  /** `band` null kalau tidak ditampilkan. */
+  kriteria: {
+    id: string;
+    nama: string;
+    catatan: string;
+    band: number | null;
+  }[];
+}
+
+const isiIelts = (t: TugasDinilai, teruji: boolean): IsiCatatan => {
+  const { band, kriteria } =
+    t.nilai && "band" in t.nilai
+      ? bandTugas(t.nilai, teruji)
+      : { band: null, kriteria: [] };
+  return {
+    tes: "IELTS",
+    judul:
+      t.tugas === "speaking" ? "Speaking" : `Writing ${NAMA_TUGAS_AI[t.tugas]}`,
+    skor: band === null ? null : `Perkiraan band ${desimal(band)}.`,
+    sumber: "Dinilai AI memakai empat kriteria resmi IELTS, bukan band resmi.",
+    kriteria: kriteria.map((k) => ({
+      ...k,
+      nama: NAMA_KRITERIA[k.id]?.resmi ?? k.id,
+    })),
+  };
+};
+
+/** iBT: satu nilai 0–5 per tugas, dan kriterianya hanya komentar. */
+const isiIbt = (t: TugasDinilai, teruji: boolean): IsiCatatan => {
+  const speaking = t.tugas === "speaking-ibt";
+  const n = nilaiTugasIbt(t.nilai ? { [t.tugas]: t.nilai } : {}, teruji);
+  const nilai = t.tugas === "email" ? n.email : n.discussion;
+  return {
+    tes: "TOEFL iBT",
+    judul: speaking
+      ? "Speaking"
+      : JUDUL_TUGAS_IBT[t.tugas === "email" ? "email" : "diskusi"],
+    skor: speaking
+      ? n.ulang === null || n.wawancara === null
+        ? null
+        : `Perkiraan nilai rata-rata: Listen and Repeat ${rata(n.ulang)} dan Interview ${rata(n.wawancara)} dari 5.`
+      : nilai === null
+        ? null
+        : `Perkiraan nilai ${nilai} dari 5.`,
+    sumber: "Dinilai AI memakai rubrik resmi ETS, bukan skor resmi.",
+    kriteria: (t.nilai?.kriteria ?? []).map(({ id, catatan }) => ({
+      id,
+      nama: namaKriteriaIbt(id, speaking),
+      catatan,
+      band: null,
+    })),
+  };
+};
+
 interface CatatanAiProps {
-  set: SetIelts;
+  set: SetIelts | SetIbt;
   hasil: HasilSimulasi;
   penilaian: TugasDinilai[];
   /** Tab yang terbuka lebih dulu. */
-  awal: TugasAi;
-  /** Lihat BAND_AI_TERUJI. */
+  awal: SemuaTugasAi;
+  /** Lihat BAND_AI_TERUJI dan BAND_AI_IBT_TERUJI. */
   teruji: boolean;
   onKembali: () => void;
 }
@@ -38,21 +107,23 @@ const CatatanAi = ({
   teruji,
   onKembali,
 }: CatatanAiProps) => {
+  const ielts = "readingAcademic" in set;
   const [tugas, setTugas] = useState(awal);
   const id = useId();
   const t = penilaian.find((x) => x.tugas === tugas) ?? penilaian[0];
-  const speaking = t.tugas === "speaking";
+  // Tugas yang kosong tetap dinilai (0), tetapi tidak ada catatannya.
   const nilai = tidakDijawab(hasil, t.tugas) ? undefined : t.nilai;
-  const { band, kriteria } = nilai
-    ? bandTugas(nilai, teruji)
-    : { band: null, kriteria: [] };
+  const { tes, judul, skor, sumber, kriteria } = (ielts ? isiIelts : isiIbt)(
+    { ...t, nilai } as TugasDinilai,
+    teruji,
+  );
   const contoh = nilai?.contoh;
-  const tulisan = speaking
-    ? ""
-    : String(hasil.jawaban.writing?.[t.tugas === "writing-1" ? 1 : 2] ?? "");
-  const pertanyaan =
-    contoh?.nomor &&
-    soalSpeaking(set).find((s) => s.no === contoh.nomor)?.pertanyaan;
+  const tulisan = tulisanTugas(hasil, t.tugas);
+  const pertanyaan = !contoh?.nomor
+    ? null
+    : ielts
+      ? soalSpeaking(set).find((s) => s.no === contoh.nomor)?.pertanyaan
+      : soalBicaraIbt(set).find((s) => s.no === contoh.nomor)?.teks;
 
   const isi = (
     <div className="grid gap-4 @min-[50rem]:grid-cols-[minmax(0,1fr)_380px] @min-[50rem]:grid-rows-[auto_1fr] @min-[50rem]:items-start @min-[50rem]:gap-x-12 @min-[50rem]:gap-y-6">
@@ -75,13 +146,13 @@ const CatatanAi = ({
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <h3
-                    lang="en"
+                    lang={ielts ? "en" : undefined}
                     className={classNames(
                       "m-0 text-[15px] leading-[21px]",
                       TEBAL,
                     )}
                   >
-                    {NAMA_KRITERIA[k.id]?.resmi ?? k.id}
+                    {k.nama}
                   </h3>
                   <p className="m-0 text-[14.5px] leading-[21px] text-ink-2">
                     {k.catatan}
@@ -114,7 +185,7 @@ const CatatanAi = ({
           <KotakJawaban
             nada="biasa"
             tanda="✕"
-            nama={speaking ? "Ucapanmu" : "Tulisanmu"}
+            nama={tulisan === null ? "Ucapanmu" : "Tulisanmu"}
           >
             {contoh.kutipan}
           </KotakJawaban>
@@ -162,18 +233,18 @@ const CatatanAi = ({
 
   return (
     <Layar
-      judul="Hasil IELTS"
+      judul={`Hasil ${tes}`}
       ke="Hasil"
       onKembali={onKembali}
       className="max-w-[960px] gap-4 md:gap-5"
     >
       <div className="flex flex-col gap-1">
         <JudulLayar className="max-md:text-[22px]! max-md:leading-[30px]! md:leading-[30px]!">
-          {speaking ? "Speaking" : `Writing ${NAMA_TUGAS[t.tugas]}`}
+          {judul}
         </JudulLayar>
         <p className="m-0 text-ink-2">
-          {band !== null && `Perkiraan band ${desimal(band)}. `}
-          Dinilai AI memakai empat kriteria resmi IELTS, bukan band resmi.
+          {skor && `${skor} `}
+          {sumber}
           {!teruji &&
             " Angkanya belum ditampilkan karena penilainya masih diuji."}
         </p>
@@ -185,14 +256,14 @@ const CatatanAi = ({
               label="Bagian yang dinilai"
               items={penilaian.map((x) => ({
                 id: x.tugas,
-                label: NAMA_TUGAS[x.tugas],
+                label: NAMA_TUGAS_AI[x.tugas],
               }))}
               value={t.tugas}
               onChange={setTugas}
               className="rounded-xl! [&>button]:rounded-md"
             />
           </div>
-          <div role="tabpanel" aria-label={NAMA_TUGAS[t.tugas]}>
+          <div role="tabpanel" aria-label={NAMA_TUGAS_AI[t.tugas]}>
             {isi}
           </div>
         </>

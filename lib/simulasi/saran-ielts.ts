@@ -16,7 +16,7 @@ import { awalKecil, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 /** Kalimat yang sebagian katanya ditulis tebal. */
 export type Potong = { teks: string; tebal?: boolean }[];
 
-const koma = (n: number) => n.toLocaleString("id-ID");
+export const koma = (n: number) => n.toLocaleString("id-ID");
 
 /** "Listening", "Listening dan Reading", "Listening, Reading, dan Writing" */
 export const sebutkan = (nama: string[]): string =>
@@ -137,6 +137,23 @@ const AKHIR: Record<Letak, string> = {
 export const kabarTarget = (target: number, letak: Letak): string =>
   `Target ${koma(target)} ${{ bawah: "tercapai", dalam: "belum pasti tercapai", atas: "belum tercapai" }[letak]}`;
 
+const PER_LETAK = ["bawah", "dalam", "atas"] as const;
+
+/** Sebagian band belum ada: hanya bagian yang sudah ada yang disebut. "Target
+ * 6,5: Listening sudah tercapai, Reading belum pasti". Juga dipakai iBT. */
+export const kalimatSebagian = (
+  target: number,
+  ada: { bagian: BagianTes; skor: Rentang }[],
+): string | null => {
+  const isi = PER_LETAK.flatMap((l) => {
+    const xs = ada.filter((x) => letakPatokan(target, x.skor) === l);
+    return xs.length
+      ? [`${sebutkan(xs.map((x) => NAMA_BAGIAN[x.bagian].pendek))} ${AKHIR[l]}`]
+      : [];
+  });
+  return isi.length ? `Target ${koma(target)}: ${isi.join(", ")}` : null;
+};
+
 // ── Gabungannya ──────────────────────────────────────────────────────────────
 
 interface RingkasanIelts {
@@ -201,12 +218,7 @@ export const ringkasanIelts = (
       if (!belum) return `${ANGKA[ragu]} bagian belum pasti mencapai target`;
       return `${ANGKA[belum]} bagian belum mencapai target${ragu ? `, ${awalKecil(ANGKA[ragu])} belum pasti` : ""}`;
     }
-    // Sebagian band belum ada: hanya yang sudah ada yang disebut.
-    const isi = (["bawah", "dalam", "atas"] as const).flatMap((l) => {
-      const xs = letak(l);
-      return xs.length ? [`${sebutkan(nama(xs))} ${AKHIR[l]}`] : [];
-    });
-    return isi.length ? `Target ${koma(target)}: ${isi.join(", ")}` : null;
+    return kalimatSebagian(target, ada);
   };
 
   if (tiapBagian && target !== null) {

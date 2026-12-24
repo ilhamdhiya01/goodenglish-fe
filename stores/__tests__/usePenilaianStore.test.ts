@@ -9,7 +9,7 @@ import { ACCESS_ERRORS } from "@/const/access.constant";
 import { setProgressSnapshot } from "@/lib/helpers/storage.helper";
 import { SET_KECIL_IBT } from "@/lib/simulasi/contoh/set-contoh-ibt";
 import { SET_KECIL_IELTS } from "@/lib/simulasi/contoh/set-contoh-ielts";
-import type { HasilPenilai, HasilSimulasi } from "@/lib/simulasi/data";
+import type { HasilPenilai, HasilSimulasi, TugasAi } from "@/lib/simulasi/data";
 
 vi.mock("@/lib/helpers/progress-sync.helper", () => ({
   queueProgress: vi.fn(),
@@ -53,7 +53,7 @@ const tunggu = () => act(() => new Promise((ok) => setTimeout(ok, 0)));
 const buka = async (x = h) => {
   const r = renderHook(() => usePenilaian("ani", SET_KECIL_IELTS, x, penilai));
   await tunggu();
-  return r.result as { current: TugasDinilai[] };
+  return r.result as { current: TugasDinilai<TugasAi>[] };
 };
 
 beforeEach(() => {

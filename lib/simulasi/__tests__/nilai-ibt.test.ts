@@ -80,7 +80,10 @@ describe("the result mocks", () => {
     // Band total menunggu Writing dan Speaking.
     expect(n.skor).toBeNull();
     const r = ringkasanIbt(n, true, 4.5);
-    expect(r.kalimat).toBeNull();
+    expect(r.kalimat).toBe(
+      "Target 4,5: Reading sudah tercapai, Listening belum pasti",
+    );
+    expect(ringkasanIbt(n, true, null).kalimat).toBeNull();
     expect(r.saran!.map((p) => p.teks).join("")).toBe(
       "Paling cepat naik lewat Listening: 21 dari 35 benar, paling banyak salah di Academic Talk.",
     );

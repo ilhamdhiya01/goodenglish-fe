@@ -145,9 +145,9 @@ export const letakBukti = (s: SoalBahasIelts, teks: TeksBaca): Sorotan[] => {
   }, []);
 };
 
-/** Kutipan bukti di tiap baris naskah. */
+/** Kutipan bukti di tiap baris naskah, atau di tiap paragraf. */
 export const letakBuktiNaskah = (
-  naskah: PotonganDengar["naskah"],
+  naskah: { teks: string }[],
   bukti: string[],
 ): Sorotan[][] => {
   const hasil: Sorotan[][] = naskah.map(() => []);

@@ -5,6 +5,11 @@ import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
 import {
+  alasanBahasIbt,
+  kunciBahasIbt,
+  type SoalBahasIbt,
+} from "@/lib/simulasi/bahas-ibt";
+import {
   alasanBahas,
   kunciBahas,
   type SoalBahasIelts,
@@ -18,12 +23,13 @@ import { alamatAudio } from "@/lib/simulasi/unduh-audio";
 import { ParagrafAlir } from "./BacaanSoal";
 import { BARIS_AKSI, JudulLayar, Layar, TEBAL } from "./Bagian";
 import {
+  JawabanPilihan,
   KALIMAT,
   KalimatKosong,
   KotakGulir,
   Naskah,
-  OpsiBahas,
 } from "./BahanBahas";
+import BahanIbt, { JawabanIbt } from "./BahanIbt";
 import BahanIelts from "./BahanIelts";
 import BahanToeic from "./BahanToeic";
 import DengarkanLagi from "./DengarkanLagi";
@@ -92,40 +98,64 @@ const Bahan = ({ set, s }: { set: string; s: SoalBahas }) => {
   return <KalimatKosong kalimat={s.soal.kalimat} />;
 };
 
-type Soal = SoalBahas | SoalBahasToeic | SoalBahasIelts;
+type Soal = SoalBahas | SoalBahasToeic | SoalBahasIelts | SoalBahasIbt;
 
-/** Nomornya; dua di "pilih dua" IELTS. */
-const nomor = (s: Soal): number[] => ("k" in s ? s.nomor : [s.soal.no]);
-const banyakSalah = (s: Soal): number =>
-  "k" in s ? s.salah : salah(s) ? 1 : 0;
-const kosong = (s: Soal): boolean =>
-  "k" in s ? s.jawab.every((j) => j === undefined) : s.jawab === undefined;
+/** Yang dibutuhkan halaman ini dari satu soal tes mana pun. */
+const ringkas = (
+  s: Soal,
+): {
+  /** Dua di "pilih dua" IELTS. */
+  nomor: number[];
+  /** Berapa nomornya yang salah atau tidak dijawab. */
+  salah: number;
+  kosong: boolean;
+  kunci: string;
+  bahas: string;
+} => {
+  if ("tugas" in s)
+    return {
+      nomor: [s.no],
+      salah: s.benar ? 0 : 1,
+      kosong: s.jawab === undefined,
+      kunci: kunciBahasIbt(s),
+      bahas: alasanBahasIbt(s),
+    };
+  if ("nomor" in s)
+    return {
+      nomor: s.nomor,
+      salah: s.salah,
+      kosong: s.jawab.every((j) => j === undefined),
+      kunci: kunciBahas(s),
+      bahas: alasanBahas(s).bahas,
+    };
+  return {
+    nomor: [s.soal.no],
+    salah: salah(s) ? 1 : 0,
+    kosong: s.jawab === undefined,
+    kunci: HURUF[s.soal.kunci],
+    bahas: s.soal.bahas,
+  };
+};
 
-/** Empat pilihan dengan kuncinya, di ITP dan TOEIC. */
-const JawabanPilihan = ({ s }: { s: SoalBahas | SoalBahasToeic }) => {
-  const { kunci } = s.soal;
-  const perbaikan = "betul" in s.soal ? s.soal.betul : null;
+const BahanSoal = ({ set, s }: { set: string; s: Soal }) => {
+  if ("tugas" in s) return <BahanIbt set={set} s={s} />;
+  if ("nomor" in s) return <BahanIelts set={set} s={s} />;
+  if ("part" in s) return <BahanToeic set={set} s={s} />;
+  return <Bahan set={set} s={s} />;
+};
+
+const Jawaban = ({ s }: { s: Soal }) => {
+  if ("tugas" in s) return <JawabanIbt s={s} />;
+  if ("nomor" in s) return <JawabanIelts s={s} />;
+  const { soal } = s;
   return (
-    <div className="flex flex-col gap-2">
-      {s.pilihan.map((teks, i) => (
-        <OpsiBahas
-          key={`${s.letak}-${s.soal.no}-${i}`}
-          huruf={HURUF[i]}
-          state={i === kunci ? "correct" : i === s.jawab ? "wrong" : "dimmed"}
-          note={
-            perbaikan !== null && i === kunci ? (
-              <>
-                Seharusnya: <b lang="en">{perbaikan}</b>
-              </>
-            ) : i === s.jawab && "kenapaSalah" in s.soal ? (
-              s.soal.kenapaSalah[i] || null
-            ) : null
-          }
-        >
-          {teks}
-        </OpsiBahas>
-      ))}
-    </div>
+    <JawabanPilihan
+      pilihan={s.pilihan}
+      kunci={soal.kunci}
+      jawab={s.jawab}
+      kenapaSalah={"kenapaSalah" in soal ? soal.kenapaSalah : undefined}
+      perbaikan={"betul" in soal ? soal.betul : undefined}
+    />
   );
 };
 
@@ -141,15 +171,14 @@ interface PembahasanProps {
 
 // Pembahasan per soal: bahannya, jawabannya dengan kuncinya, dan alasannya.
 const Pembahasan = ({ judul, set, no, soal, onKembali }: PembahasanProps) => {
-  const yangSalah = soal.filter(banyakSalah);
+  const yangSalah = soal.filter((x) => ringkas(x).salah);
   const [hanyaSalah, setHanyaSalah] = useState(yangSalah.length > 0);
   const [ke, setKe] = useState(0);
   const daftar = hanyaSalah ? yangSalah : soal;
   const s = daftar[ke];
-  const [kunci, bahas] =
-    "k" in s
-      ? [kunciBahas(s), alasanBahas(s).bahas]
-      : [HURUF[s.soal.kunci], s.soal.bahas];
+  const { nomor, kosong, kunci, bahas } = ringkas(s);
+  // Dipasang ulang tiap soal: audionya berhenti, bacaannya digulir lagi.
+  const kunciSoal = `${s.letak}-${nomor[0]}`;
 
   const saring = (x: boolean) => {
     setHanyaSalah(x);
@@ -183,42 +212,40 @@ const Pembahasan = ({ judul, set, no, soal, onKembali }: PembahasanProps) => {
             className="min-h-11! px-3.5! font-bold!"
             onClick={() => saring(true)}
           >
-            Yang salah, {soal.reduce((n, x) => n + banyakSalah(x), 0)}
+            Yang salah, {soal.reduce((n, x) => n + ringkas(x).salah, 0)}
           </Pill>
           <Pill
             on={!hanyaSalah}
             className="min-h-11! px-3.5! font-bold!"
             onClick={() => saring(false)}
           >
-            Semua, {soal.reduce((n, x) => n + nomor(x).length, 0)}
+            Semua, {soal.reduce((n, x) => n + ringkas(x).nomor.length, 0)}
           </Pill>
         </div>
       </div>
       <div className="grid gap-4 @min-[50rem]:grid-cols-[400px_minmax(0,1fr)] @min-[50rem]:items-start @min-[50rem]:gap-12">
         <div className="flex min-w-0 flex-col gap-4">
           <span role="status" className="leading-[21px] font-bold text-ink-2">
-            {s.letak} · Soal {nomor(s).join("–")}
-            {kosong(s) && " · Tidak dijawab"}
+            {s.letak} · Soal {nomor.join("–")}
+            {kosong && " · Tidak dijawab"}
           </span>
-          {/* Dipasang ulang tiap soal: audionya berhenti, bacaannya digulir
-              lagi. */}
-          {"k" in s ? (
-            <BahanIelts key={`${s.bagian}-${s.nomor[0]}`} set={set} s={s} />
-          ) : "part" in s ? (
-            <BahanToeic key={s.soal.no} set={set} s={s} />
-          ) : (
-            <Bahan key={`${s.bagian}-${s.soal.no}`} set={set} s={s} />
+          {"tugas" in s && s.tanpaSkor && (
+            <p className="m-0 -mt-3 text-[13.5px] leading-[19px] text-ink-2">
+              Soal ini tidak dihitung di skormu. Di tes asli juga ada soal
+              seperti ini.
+            </p>
           )}
+          <BahanSoal key={kunciSoal} set={set} s={s} />
         </div>
         <div className="flex min-w-0 flex-col gap-4">
-          {"k" in s ? <JawabanIelts s={s} /> : <JawabanPilihan s={s} />}
+          <Jawaban key={kunciSoal} s={s} />
           <div className="flex flex-col gap-1">
             <h3 className="m-0 text-[15px] leading-[21px] font-bold">
               Kenapa {kunci}
             </h3>
             <p className="m-0 leading-[23px]">{bahas}</p>
           </div>
-          {"k" in s && <BuktiIelts s={s} />}
+          {"nomor" in s && <BuktiIelts s={s} />}
           <ActionBar className={BARIS_AKSI}>
             <div className="flex gap-2.5">
               <Button

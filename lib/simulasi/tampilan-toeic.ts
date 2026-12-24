@@ -1,4 +1,5 @@
 import type { JadwalToeic, PartListening } from "@/lib/simulasi/jadwal-toeic";
+import { isiBlok } from "@/lib/simulasi/soal-toeic";
 import type { IsiBagian } from "@/lib/simulasi/tampilan-itp";
 import type { BagianToeic, Blok, SetToeic } from "@/lib/simulasi/toeic.types";
 
@@ -54,14 +55,9 @@ export const berkasListening = (
 export const namaGrafik = (rujukan: string): string =>
   rujukan.replace(/^.*? and /, "");
 
-/**
- * Mengganti tiap "___" di teks Part 6 dengan "___131___", urut nomor soalnya,
- * supaya tiap rumpang bisa digambar tanpa menghitung lagi.
- */
-export const nomoriRumpang = (teks: Blok[], nomor: number[]): Blok[] => {
-  let i = 0;
-  const isi = (s: string) => s.replace(/___/g, () => `___${nomor[i++]}___`);
-  return teks.map((b): Blok => {
+/** Mengganti semua tulisan di dalam teks, urut seperti isiBlok. */
+const ubahTulisan = (teks: Blok[], isi: (s: string) => string): Blok[] =>
+  teks.map((b): Blok => {
     if (b.tipe === "isian")
       return {
         ...b,
@@ -74,8 +70,42 @@ export const nomoriRumpang = (teks: Blok[], nomor: number[]): Blok[] => {
         kolom: b.kolom.map(isi),
         baris: b.baris.map((r) => r.map(isi)),
       };
+    if (b.tipe === "pesan")
+      return {
+        ...b,
+        oleh: isi(b.oleh),
+        jam: isi(b.jam),
+        teks: isi(b.teks),
+      };
     return { ...b, teks: isi(b.teks) };
   });
+
+/**
+ * Mengapit kutipan bukti dengan ⟦ dan ⟧, yang digambar KotakTeks sebagai
+ * sorotan. Kutipan satu baris tabel atau isian melewati beberapa sel, yang
+ * disambung spasi.
+ */
+export const tandaiBukti = (teks: Blok[], bukti: string): Blok[] => {
+  const mulai = isiBlok(teks).join(" ").indexOf(bukti);
+  if (mulai < 0) return teks;
+  let lewat = 0;
+  return ubahTulisan(teks, (s) => {
+    const a = Math.max(0, mulai - lewat);
+    const b = Math.min(s.length, mulai + bukti.length - lewat);
+    lewat += s.length + 1;
+    return a < b ? `${s.slice(0, a)}⟦${s.slice(a, b)}⟧${s.slice(b)}` : s;
+  });
+};
+
+/**
+ * Mengganti tiap "___" di teks Part 6 dengan "___131___", urut nomor soalnya,
+ * supaya tiap rumpang bisa digambar tanpa menghitung lagi.
+ */
+export const nomoriRumpang = (teks: Blok[], nomor: number[]): Blok[] => {
+  let i = 0;
+  return ubahTulisan(teks, (s) =>
+    s.replace(/___/g, () => `___${nomor[i++]}___`),
+  );
 };
 
 /** Teks dari nomoriRumpang, dipotong; `no` = nomor soal di rumpangnya. */

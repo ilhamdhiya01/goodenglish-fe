@@ -10,9 +10,11 @@ import { teksRentang } from "@/lib/simulasi/tampilan-itp";
 import { BARIS_AKSI, Kotak, Layar, TEBAL } from "./Bagian";
 import { TOMBOL } from "./LayarUjian";
 
-// Potongan halaman hasil yang dipakai Hasil (ITP dan TOEIC) dan HasilIelts.
+// Potongan halaman hasil yang dipakai Hasil (ITP dan TOEIC), HasilIelts, dan HasilIbt.
 
 export const desimal = (n: number) => n.toLocaleString("id-ID");
+/** Rata-rata nilai 0–5 iBT, satu angka di belakang koma. */
+export const rata = (n: number) => desimal(Math.round(n * 10) / 10);
 
 /** Letak skor di antara nilai terendah dan tertinggi, dengan garis target. */
 export const BilahSkor = ({

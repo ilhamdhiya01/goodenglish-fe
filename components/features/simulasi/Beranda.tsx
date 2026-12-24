@@ -13,11 +13,7 @@ import {
 } from "@/lib/simulasi/hasil";
 import { sebutkan } from "@/lib/simulasi/saran-ielts";
 import { teksBand } from "@/lib/simulasi/tampilan-ielts";
-import {
-  lamaTepat,
-  NAMA_BAGIAN,
-  teksRentang,
-} from "@/lib/simulasi/tampilan-itp";
+import { lamaTepat, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import {
   INFO_TES,
   isiBagian,
@@ -25,7 +21,12 @@ import {
   jumlahMenit,
   lamaBagian,
 } from "@/lib/simulasi/tes";
-import { keadaan, sudahDimulai, type Ujian } from "@/lib/simulasi/ujian";
+import {
+  bagianUjian,
+  keadaan,
+  sudahDimulai,
+  type Ujian,
+} from "@/lib/simulasi/ujian";
 
 import { JudulLayar, TEBAL } from "./Bagian";
 import BilahWaktu, { WARNA_BAGIAN } from "./BilahWaktu";
@@ -56,11 +57,18 @@ const Berjalan = ({
   if (k.status === "selesai") return null;
 
   const { nama, bagian } = INFO_TES[tes];
-  const { pendek } = NAMA_BAGIAN[k.bagian];
+  // Di iBT waktu dan jedanya per modul, jadi modulnya ikut disebut.
+  const { modul } = k;
+  const pendek =
+    NAMA_BAGIAN[k.bagian].pendek + (modul ? ` Modul ${modul}` : "");
   const berjalan = k.status === "berjalan";
+  const perTahap = !!modul || (berjalan && !!k.tahap);
   const i = bagian.findIndex((b) => b.id === k.bagian);
   const lewat = bagian.slice(0, i).map((b) => NAMA_BAGIAN[b.id].pendek);
   const sisa = bagian.slice(i);
+  const lagi = bagianUjian(ujian.mode, tes)
+    .slice(bagianUjian(ujian.mode, tes).indexOf(k.bagian) + 1)
+    .map((b) => NAMA_BAGIAN[b].pendek);
   const terjawab = Object.keys(ujian.bagian[k.bagian]?.jawaban ?? {}).length;
   const { soal, satuan = "soal" } = isiBagian(tes, k.bagian);
   const speaking = k.bagian === "speaking";
@@ -87,11 +95,17 @@ const Berjalan = ({
           ) : berjalan ? (
             <>
               {`${nama} Set ${no}. Sisa ${lamaTepat(k.sisa)}`}
-              <span className="max-md:hidden">
-                , {terjawab} dari {soal} {satuan} terjawab
-              </span>
+              {!perTahap && (
+                <span className="max-md:hidden">
+                  , {terjawab} dari {soal} {satuan} terjawab
+                </span>
+              )}
               .
             </>
+          ) : modul ? (
+            `Modul 1 sudah selesai. ${
+              lagi.length ? `Setelah ini ${sebutkan(lagi)}` : "Tinggal Modul 2"
+            }.`
           ) : (
             <>
               <span className="max-md:hidden">
@@ -139,13 +153,12 @@ const riwayat = ({
 
 /** Skor terakhir dan jumlah set yang sudah selesai. */
 const SkorTes = ({
-  tes,
   set,
   versi,
   hasil,
   nilaiAi,
   teruji,
-}: Omit<TesProps, "onBuka">) => {
+}: Omit<TesProps, "tes" | "onBuka">) => {
   const { selesai, terakhir } = riwayat({ set, versi, hasil });
   const skor = terakhir && skorPenuh(terakhir, nilaiAi[terakhir.id], teruji);
   return (
@@ -153,7 +166,7 @@ const SkorTes = ({
       <span className="flex shrink-0 flex-col items-end text-right">
         {skor && (
           <span className={classNames("leading-5", TEBAL)}>
-            Skor {tes === "ielts" ? teksBand(skor) : teksRentang(skor)}
+            Skor {teksBand(skor)}
           </span>
         )}
         <span className="text-[13px] leading-[18px] text-ink-2">
@@ -219,7 +232,13 @@ const BarisTes = ({ onBuka, ...t }: TesProps) => {
   const { nama, untuk, bagian, lama } = INFO_TES[t.tes];
   const menit = jumlahMenit(bagian);
   return (
-    <li className="border-b border-line">
+    <li
+      className={classNames(
+        "border-b border-line",
+        // Di mock baris terakhirnya tanpa garis; daftar tanpa iBT tetap bergaris.
+        t.tes === "ibt" && "last:border-b-0",
+      )}
+    >
       <button
         type="button"
         onClick={onBuka}

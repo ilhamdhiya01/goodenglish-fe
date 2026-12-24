@@ -26,7 +26,18 @@ export const Rumpang = ({ no, kini }: { no: number; kini?: number }) => {
 const Tulisan = ({ teks, kini }: { teks: string; kini?: number }) =>
   pecahRumpang(teks).map(({ teks: t, no }, i) =>
     no === null ? (
-      <React.Fragment key={i}>{t}</React.Fragment>
+      <React.Fragment key={i}>
+        {/* Bukti di pembahasan (tandaiBukti). */}
+        {t.split(/⟦([^⟧]*)⟧/).map((x, j) =>
+          j % 2 ? (
+            <mark key={j} className="bg-sorot text-ink">
+              {x}
+            </mark>
+          ) : (
+            x
+          ),
+        )}
+      </React.Fragment>
     ) : (
       <Rumpang key={i} no={no} kini={kini} />
     ),

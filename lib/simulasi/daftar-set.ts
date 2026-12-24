@@ -41,7 +41,7 @@ export const SET_IELTS: SetTerdaftar<SetIelts>[] = [
   { id: "ielts-3", muat: () => import("@/lib/simulasi/set/ielts-3") },
 ];
 
-/** Kosong sampai setnya lulus dan layarnya jadi: iBT tidak tampil. */
+/** Kosong sampai setnya lulus: selama itu iBT tidak tampil. */
 export const SET_IBT: SetTerdaftar<SetIbt>[] = [];
 
 /** Menu Simulasi tes baru ada kalau sudah ada set yang bisa dikerjakan. */

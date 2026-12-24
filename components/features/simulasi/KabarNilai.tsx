@@ -3,8 +3,7 @@ import React from "react";
 import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
 import type { HasilSimulasi } from "@/lib/simulasi/data";
-import { tidakDijawab } from "@/lib/simulasi/penilaian";
-import { NAMA_TUGAS } from "@/lib/simulasi/tampilan-ielts";
+import { NAMA_TUGAS_AI, tidakDijawab } from "@/lib/simulasi/penilaian";
 
 import type { TugasDinilai } from "./usePenilaian";
 
@@ -26,8 +25,8 @@ const teksKabar = (
   return "Sedang dinilai AI. Kamu boleh membuka halaman lain dulu.";
 };
 
-/** Kabar penilaian AI di hasil dan di catatan AI. Part 1 dan Part 2 disebut
- * hanya kalau keadaannya berbeda. */
+/** Kabar penilaian AI di hasil dan di catatan AI. Nama tugasnya disebut
+ * kalau keadaannya berbeda. */
 const KabarNilai = ({
   hasil,
   penilaian,
@@ -36,11 +35,14 @@ const KabarNilai = ({
   penilaian: TugasDinilai[];
 }) => {
   const semua = penilaian.map((t) => ({ t, teks: teksKabar(hasil, t) }));
-  const sama = semua.every((x) => x.teks === semua[0].teks);
+  const kosong = (t: TugasDinilai) => tidakDijawab(hasil, t.tugas);
+  // Di iBT Writing juga berisi Build a Sentence, jadi yang kosong disebut.
+  const sama =
+    semua.every((x) => x.teks === semua[0].teks) &&
+    !(hasil.tes === "ibt" && penilaian.length > 1 && penilaian.every(kosong));
   // Writing yang kosong tetap perlu dinilai supaya band-nya 0, jadi ikut dikirim
   // lagi bersama yang lain; tombolnya sendiri hanya membingungkan.
   const gagal = (t: TugasDinilai) => t.status?.jenis === "gagal";
-  const kosong = (t: TugasDinilai) => tidakDijawab(hasil, t.tugas);
   const cobaLagi = (t: TugasDinilai) =>
     penilaian
       .filter((x) => gagal(x) && (sama || x === t || kosong(x)))
@@ -53,7 +55,7 @@ const KabarNilai = ({
     >
       {kabar.map(({ t, teks }) => (
         <div key={t.tugas}>
-          {!sama && <b className="text-ink">{NAMA_TUGAS[t.tugas]}: </b>}
+          {!sama && <b className="text-ink">{NAMA_TUGAS_AI[t.tugas]}: </b>}
           {teks}{" "}
           {gagal(t) && !kosong(t) && (
             <TextButton
@@ -62,7 +64,7 @@ const KabarNilai = ({
             >
               Coba lagi
               {!sama && (
-                <span className="sr-only"> untuk {NAMA_TUGAS[t.tugas]}</span>
+                <span className="sr-only"> untuk {NAMA_TUGAS_AI[t.tugas]}</span>
               )}
             </TextButton>
           )}

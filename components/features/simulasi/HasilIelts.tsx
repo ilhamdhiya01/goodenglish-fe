@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import React from "react";
 
-import type { HasilSimulasi, TugasAi } from "@/lib/simulasi/data";
+import type { HasilSimulasi, SemuaTugasAi, TugasAi } from "@/lib/simulasi/data";
 import type { TujuanAktif } from "@/lib/simulasi/hasil";
 import type { BagianAi, SetIelts } from "@/lib/simulasi/ielts.types";
 import { hitungKata } from "@/lib/simulasi/ketik";
@@ -11,7 +11,6 @@ import {
   type NilaiAiUjian,
   nilaiJawabanIelts,
 } from "@/lib/simulasi/nilai-ielts";
-import { tidakDijawab } from "@/lib/simulasi/penilaian";
 import { kabarTarget, ringkasanIelts } from "@/lib/simulasi/saran-ielts";
 import { type BarisNilai, barisNilai } from "@/lib/simulasi/saran-itp";
 import type { Rentang } from "@/lib/simulasi/skor-itp";
@@ -23,8 +22,14 @@ import {
 import { awalKecil, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { INFO_TES } from "@/lib/simulasi/tes";
 
-import { TEBAL } from "./Bagian";
-import KabarNilai from "./KabarNilai";
+import {
+  BarisAi,
+  bisaDibuka,
+  labelBuka,
+  sebabTanpaSkor,
+  TanpaSkor,
+  teksSaran,
+} from "./HasilAi";
 import KerangkaHasil, {
   BarisHasil,
   BilahSkor,
@@ -39,41 +44,6 @@ const [MIN, MAKS] = INFO_TES.ielts.skor.total;
 const persenBand = (band: number) =>
   Math.max(0, ((band - MIN) / (MAKS - MIN)) * 100);
 
-/** Tempat skor selama skor itu belum ada. */
-const TanpaSkor = ({ judul, teks }: { judul: string; teks: string }) => (
-  <>
-    <h2
-      className={classNames(
-        "m-0 pt-1 text-xl leading-7 md:text-[22px] md:leading-[30px]",
-        TEBAL,
-      )}
-    >
-      {judul}
-    </h2>
-    <p className="m-0 pb-1 text-ink-2">{teks}</p>
-  </>
-);
-
-/** Kenapa skor total atau band satu bagian belum ada. */
-const sebabTanpaSkor = (
-  h: HasilSimulasi,
-  penilaian: TugasDinilai[],
-  teruji: boolean,
-): string => {
-  const penuh = h.mode === "penuh";
-  if (!teruji)
-    return penuh
-      ? "Penilai AI untuk Writing dan Speaking masih diuji. Sekarang yang ada baru skor Listening dan Reading."
-      : "Penilai AI masih diuji. Sekarang yang ada baru catatannya.";
-  const yang = penuh ? "skor total" : "band-nya";
-  const belum = penilaian.filter((t) => !t.nilai);
-  if (belum.some((t) => t.tugas === "speaking" && tidakDijawab(h, "speaking")))
-    return `Speaking tidak dijawab, jadi ${yang} tidak bisa dihitung.`;
-  if (belum.some((t) => t.status?.jenis === "tanpa-rekaman"))
-    return `Speaking belum bisa dinilai, jadi ${yang} belum bisa dihitung.`;
-  return `${penuh ? "Skor total" : "Band-nya"} muncul setelah ${penuh ? "Writing dan Speaking" : NAMA_BAGIAN[h.mode as BagianAi].pendek} selesai dinilai AI.`;
-};
-
 /** Urutan rinciannya selalu "True · False · Not given", bukan urutan soal. */
 const URUT_BENAR = ["True", "Yes", "False", "No", "Not given"];
 const urutkan = (rinci: BarisNilai["rinci"]) =>
@@ -81,7 +51,7 @@ const urutkan = (rinci: BarisNilai["rinci"]) =>
     (a, b) => URUT_BENAR.indexOf(a.nama) - URUT_BENAR.indexOf(b.nama),
   );
 
-const kriteriaPendek = (t: TugasDinilai, teruji: boolean) =>
+const kriteriaPendek = (t: TugasDinilai<TugasAi>, teruji: boolean) =>
   t.nilai && teruji
     ? bandTugas(t.nilai, teruji)
         .kriteria.map(
@@ -119,14 +89,14 @@ interface HasilIeltsProps {
   ulangan: boolean;
   /** Null kalau tujuannya untuk versi lain. */
   tujuan: TujuanAktif | null;
-  penilaian: TugasDinilai[];
+  penilaian: TugasDinilai<TugasAi>[];
   /** Lihat BAND_AI_TERUJI. */
   teruji: boolean;
   ke: string;
   lanjut: { label: string; onClick: () => void };
   onBahas: () => void;
   /** Membuka catatan AI satu tugas. */
-  onNilai: (tugas: TugasAi) => void;
+  onNilai: (tugas: SemuaTugasAi) => void;
   onKembali: () => void;
 }
 
@@ -172,14 +142,6 @@ const HasilIelts = ({
   const dibaca = !!nilai.bagian.length;
   const nama = penuh ? "" : NAMA_BAGIAN[mode].pendek;
 
-  /** Tugas yang catatannya, atau tulisannya, bisa dibuka. */
-  const bisaDibuka = (ts: TugasDinilai[]) => {
-    const ada = ts.filter((t) => !tidakDijawab(hasil, t.tugas));
-    return ada.find((t) => t.nilai) ?? ada.find((t) => t.tugas !== "speaking");
-  };
-  const labelBuka = (t: TugasDinilai) =>
-    t.nilai ? "Lihat catatan AI" : "Lihat jawabanmu";
-
   /** Baris Writing atau Speaking, atau satu Part di mode per bagian. */
   const barisAi = (
     b: {
@@ -191,34 +153,23 @@ const HasilIelts = ({
       sorot?: boolean;
       letak?: Letak | null;
     },
-    ts: TugasDinilai[],
-  ) => {
-    const buka = bisaDibuka(ts);
-    return (
-      <BarisHasil
-        key={b.nama}
-        nama={b.nama}
-        ket={b.ket}
-        kanan={b.skor ?? undefined}
-        persen={b.band === null ? undefined : persenBand(b.band)}
-        rinci={b.rinci || undefined}
-        sorot={b.sorot}
-      >
-        <KabarTarget target={target} letak={b.letak} />
-        <KabarNilai hasil={hasil} penilaian={ts} />
-        {buka && (
-          <button
-            type="button"
-            onClick={() => onNilai(buka.tugas)}
-            className="relative cursor-pointer self-start rounded-sm text-sm leading-5 font-bold text-ink underline underline-offset-[3px] focus-ring after:absolute after:-inset-3"
-          >
-            {labelBuka(buka)}
-            <span className="sr-only"> {b.nama}</span>
-          </button>
-        )}
-      </BarisHasil>
-    );
-  };
+    ts: TugasDinilai<TugasAi>[],
+  ) => (
+    <BarisAi
+      key={b.nama}
+      hasil={hasil}
+      tugas={ts}
+      onNilai={onNilai}
+      nama={b.nama}
+      ket={b.ket}
+      kanan={b.skor ?? undefined}
+      persen={b.band === null ? undefined : persenBand(b.band)}
+      rinci={b.rinci || undefined}
+      sorot={b.sorot}
+    >
+      <KabarTarget target={target} letak={b.letak} />
+    </BarisAi>
+  );
 
   const tengah = (r: Rentang | null) => r && (r[0] + r[1]) / 2;
   const tugas = (b: BagianAi) =>
@@ -312,7 +263,7 @@ const HasilIelts = ({
       : "Catatan AI memakai kriteria resmi IELTS, tetapi bukan penilaian resmi.";
   };
 
-  const buka = bisaDibuka(penilaian);
+  const buka = bisaDibuka(hasil, penilaian);
   const ekor = `Set ${no}${ulangan ? " · Ulangan" : ""}`;
   return (
     <KerangkaHasil
@@ -359,15 +310,7 @@ const HasilIelts = ({
       catatan={catatan()}
       rinci={penuh ? "Per bagian" : dibaca ? "Per jenis soal" : "Catatan AI"}
       baris={penuh ? barisPenuh() : barisBagian()}
-      saran={
-        saran?.map((p, i) =>
-          p.tebal ? (
-            <b key={i}>{p.teks}</b>
-          ) : (
-            <React.Fragment key={i}>{p.teks}</React.Fragment>
-          ),
-        ) ?? null
-      }
+      saran={teksSaran(saran)}
       onKembali={onKembali}
     />
   );

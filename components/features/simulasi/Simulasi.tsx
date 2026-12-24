@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { soalBahasIbt } from "@/lib/simulasi/bahas-ibt";
 import { soalBahasIelts } from "@/lib/simulasi/bahas-ielts";
 import { soalBahas } from "@/lib/simulasi/bahas-itp";
 import { soalBahasToeic } from "@/lib/simulasi/bahas-toeic";
@@ -12,7 +13,7 @@ import {
   type SetTes,
   tesSet,
 } from "@/lib/simulasi/daftar-set";
-import type { Tes } from "@/lib/simulasi/data";
+import type { SemuaTugasAi, Tes, TugasAi } from "@/lib/simulasi/data";
 import {
   hasilDari,
   type HasilSimulasi,
@@ -45,6 +46,7 @@ import { Layar, MuatSoal } from "./Bagian";
 import Beranda from "./Beranda";
 import CatatanAi from "./CatatanAi";
 import Hasil from "./Hasil";
+import HasilIbt from "./HasilIbt";
 import HasilIelts from "./HasilIelts";
 import { useIsiSet, useLatarMati } from "./hooks";
 import Pembahasan from "./Pembahasan";
@@ -77,7 +79,8 @@ const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
 const cariSet = (daftar: SimulasiProps["daftar"], id: string | undefined) =>
   SEMUA_TES.flatMap((t) => daftar[t]).find((s) => s.id === id);
 
-/** Jawaban salah yang bisa diulang di Buku kesalahanku; IELTS belum punya. */
+/** Jawaban salah yang bisa diulang di Buku kesalahanku; IELTS dan iBT belum
+ * punya. */
 const kesalahanDari = (set: SetTes, h: HasilSimulasi, level: LevelId) =>
   "structure" in set
     ? kesalahanStructure(set, h, level)
@@ -92,7 +95,7 @@ const soalDibahas = (set: SetTes, h: HasilSimulasi) =>
       ? soalBahasToeic(set, h)
       : "readingAcademic" in set
         ? soalBahasIelts(set, h)
-        : [];
+        : soalBahasIbt(set, h);
 
 interface SimulasiProps {
   /** Set yang bisa dikerjakan per tes, urut Set 1, 2, 3. Tes yang kosong tidak
@@ -400,14 +403,12 @@ const Simulasi = ({
         return (
           <Hasil {...umum} set={isiHasil} target={aktif?.target ?? null} />
         );
-      // Layar hasil iBT belum ada, dan setnya belum terdaftar.
-      if (!("readingAcademic" in isiHasil)) return null;
       if (layar.nama === "nilai")
         return (
           <CatatanAi
             set={isiHasil}
             hasil={h}
-            penilaian={penilaian as TugasDinilai[]}
+            penilaian={penilaian}
             awal={layar.tugas}
             teruji={teruji}
             onKembali={() =>
@@ -415,17 +416,29 @@ const Simulasi = ({
             }
           />
         );
+      const ai = {
+        teruji,
+        onNilai: (tugas: SemuaTugasAi) =>
+          buka({ nama: "nilai", id: h.id, dari: layar.dari, tugas }),
+      };
+      if (!("readingAcademic" in isiHasil))
+        return (
+          <HasilIbt
+            {...umum}
+            {...ai}
+            set={isiHasil}
+            target={aktif?.target ?? null}
+            penilaian={penilaian}
+          />
+        );
       return (
         <HasilIelts
           {...umum}
+          {...ai}
           set={isiHasil}
           // Targetnya untuk versi tujuan yang sedang dipakai saja.
           tujuan={aktif?.versi === h.versi ? aktif : null}
-          penilaian={penilaian as TugasDinilai[]}
-          teruji={teruji}
-          onNilai={(tugas) =>
-            buka({ nama: "nilai", id: h.id, dari: layar.dari, tugas })
-          }
+          penilaian={penilaian as TugasDinilai<TugasAi>[]}
         />
       );
     }

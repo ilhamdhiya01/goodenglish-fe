@@ -1,11 +1,13 @@
 import type { NilaiBagianIbt, NilaiIbt } from "@/lib/simulasi/nilai-ibt";
 import {
   kalimatLetak,
+  kalimatSebagian,
   type Potong,
   salahTerbanyak,
 } from "@/lib/simulasi/saran-ielts";
+import { skalaLama } from "@/lib/simulasi/skor-ibt";
 import { NAMA_TUGAS_IBT } from "@/lib/simulasi/tampilan-ibt";
-import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
+import { NAMA_BAGIAN, teksRentang } from "@/lib/simulasi/tampilan-itp";
 
 // Kalimat target dan saran di halaman hasil iBT.
 
@@ -28,8 +30,9 @@ const KIAT: Record<string, string> = {
 };
 
 interface RingkasanIbt {
-  /** Satu kalimat di bawah skor; null kalau tanpa target atau bandnya belum
-   * ada. */
+  /** Satu kalimat di bawah skor. Ujian penuh: padanannya di skala lama, atau
+   * letak targetnya di tiap bagian selama skor total belum ada. Null kalau
+   * tidak ada yang bisa disebut. */
   kalimat: string | null;
   /** Null kalau semuanya benar. */
   saran: Potong | null;
@@ -41,11 +44,25 @@ const tinggi = ({ skor }: NilaiBagianIbt) => skor[0] + skor[1];
 const salah = (n: NilaiBagianIbt) => n.jumlah - n.benar;
 
 export const ringkasanIbt = (
-  { bagian, skor }: NilaiIbt,
+  { bagian, ai, skor }: NilaiIbt,
   penuh: boolean,
   target: number | null,
 ): RingkasanIbt => {
-  const kalimat = target === null || !skor ? null : kalimatLetak(target, skor);
+  const kalimat =
+    penuh && skor
+      ? `Setara ${teksRentang(skalaLama(skor))} di skala lama 0–120`
+      : target === null
+        ? null
+        : skor
+          ? kalimatLetak(target, skor)
+          : penuh
+            ? kalimatSebagian(
+                target,
+                [...bagian, ...ai].flatMap((n) =>
+                  n.skor ? [{ bagian: n.bagian, skor: n.skor }] : [],
+                ),
+              )
+            : null;
   // Band terendah, lalu yang paling banyak salah.
   const [n] = [...bagian].sort(
     (a, b) => tinggi(a) - tinggi(b) || salah(b) - salah(a),

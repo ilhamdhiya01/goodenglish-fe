@@ -6,11 +6,10 @@ import { adalahJalur } from "@/lib/simulasi/data";
 // Menu Simulasi dengan set contoh, penjagaannya sama dengan
 // app/dev/ui/page.tsx: hanya di `next dev` atau build dengan
 // NEXT_PUBLIC_DEV_UI=1. Tidak ditautkan dari mana pun. ?tes=toeic
-// menampilkan TOEIC juga, ?tes=ielts ketiganya, ?tes=ibt semuanya (iBT belum
-// punya layar hasil). Penilai AI-nya tiruan: &ai=habis (jatah habis), &ai=gagal,
-// atau &ai=lama (masih dinilai). &band=1 menampilkan band Writing dan Speaking.
-// &jalur=mudah atau &jalur=sulit menentukan modul 2 iBT; tanpa itu dihitung dari
-// jawabannya.
+// menampilkan TOEIC juga, ?tes=ielts ketiganya, ?tes=ibt semuanya. Penilai
+// AI-nya tiruan: &ai=habis (jatah habis), &ai=gagal, atau &ai=lama (masih
+// dinilai). &band=1 menampilkan band Writing dan Speaking. &jalur=mudah atau
+// &jalur=sulit menentukan modul 2 iBT; tanpa itu dihitung dari jawabannya.
 const DevSimulasiPage = async ({
   searchParams,
 }: {

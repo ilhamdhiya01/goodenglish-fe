@@ -4,7 +4,10 @@ import React, { useId, useRef, useState } from "react";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
-import type { TujuanSimulasi } from "@/const/simulasi-tujuan.constant";
+import {
+  CATATAN_TUJUAN_IBT,
+  type TujuanSimulasi,
+} from "@/const/simulasi-tujuan.constant";
 import type { Tes, Versi } from "@/lib/simulasi/data";
 import type { TujuanTersimpan } from "@/lib/simulasi/hasil";
 import { setaraTarget } from "@/lib/simulasi/saran-itp";
@@ -283,9 +286,19 @@ const Tujuan = ({ tes, awal, ke, onKembali, onPakai }: TujuanProps) => {
               </p>
             </Kotak>
           )}
-          <p className="m-0 text-[13px] leading-[18px] text-ink-2">
-            Syarat bisa berubah. Cek lagi di situs resminya sebelum mendaftar.
-          </p>
+          {tes === "ibt" && (
+            <Kotak>
+              <p className="m-0 text-sm leading-[21px]">
+                {CATATAN_TUJUAN_IBT.skala}
+              </p>
+            </Kotak>
+          )}
+          <div className="flex flex-col gap-2 text-[13px] leading-[18px] text-ink-2">
+            <p className="m-0">
+              Syarat bisa berubah. Cek lagi di situs resminya sebelum mendaftar.
+            </p>
+            {tes === "ibt" && <p className="m-0">{CATATAN_TUJUAN_IBT.visa}</p>}
+          </div>
           <ActionBar className={BARIS_AKSI}>
             <Button
               variant="cta"

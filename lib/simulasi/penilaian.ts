@@ -1,9 +1,4 @@
-import type {
-  HasilSimulasi,
-  SemuaTugasAi,
-  Tes,
-  TugasAi,
-} from "@/lib/simulasi/data";
+import type { HasilSimulasi, SemuaTugasAi, Tes } from "@/lib/simulasi/data";
 import type { SetIbt, TugasBicara } from "@/lib/simulasi/ibt.types";
 import type { BagianAi, SetIelts } from "@/lib/simulasi/ielts.types";
 import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
@@ -13,6 +8,7 @@ import {
   teksTugas,
   tugasWriting,
 } from "@/lib/simulasi/soal-writing";
+import { NAMA_TUGAS } from "@/lib/simulasi/tampilan-ielts";
 import {
   NO_DISKUSI,
   NO_EMAIL,
@@ -67,11 +63,37 @@ export const tugasHasil = ({
       : [],
   );
 
+/** Nama pendek tiap tugas, di tab dan kabar penilaiannya. */
+export const NAMA_TUGAS_AI: Record<SemuaTugasAi, string> = {
+  ...NAMA_TUGAS,
+  email: "Email",
+  discussion: "Discussion",
+  "speaking-ibt": "Speaking",
+};
+
+/** Nomor jawabannya di Writing; Speaking tidak punya tulisan. */
+const NO_TULISAN: Partial<Record<SemuaTugasAi, number>> = {
+  "writing-1": 1,
+  "writing-2": 2,
+  email: NO_EMAIL,
+  discussion: NO_DISKUSI,
+};
+
+/** Tulisan pelajar; null di Speaking. */
+export const tulisanTugas = (
+  h: HasilSimulasi,
+  tugas: SemuaTugasAi,
+): string | null => {
+  const no = NO_TULISAN[tugas];
+  return no ? String(h.jawaban.writing?.[no] ?? "") : null;
+};
+
 /** Tidak ada jawaban yang bisa dinilai. */
-export const tidakDijawab = (h: HasilSimulasi, tugas: TugasAi): boolean =>
-  tugas === "speaking"
-    ? !Object.values(h.jawaban.speaking ?? {}).some((d) => Number(d) > 0)
-    : !h.jawaban.writing?.[tugas === "writing-1" ? 1 : 2];
+export const tidakDijawab = (h: HasilSimulasi, tugas: SemuaTugasAi): boolean =>
+  !(
+    tulisanTugas(h, tugas) ??
+    Object.values(h.jawaban.speaking ?? {}).some((d) => Number(d) > 0)
+  );
 
 export const mintaWriting = (
   set: SetIelts,

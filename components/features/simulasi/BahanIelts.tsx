@@ -27,7 +27,7 @@ import { IsiTeks } from "./TeksIelts";
 import { Rumpang } from "./TeksToeic";
 
 /** Tulisan dengan kutipan buktinya disorot. */
-const Bersorot = ({
+export const Bersorot = ({
   teks,
   mulai = 0,
   bukti,
@@ -46,11 +46,12 @@ const Bersorot = ({
     ),
   );
 
-const Naskah = ({
+export const Naskah = ({
   naskah,
   bukti,
 }: {
   naskah: PotonganDengar["naskah"];
+  /** Per baris (letakBuktiNaskah). */
   bukti: Sorotan[][];
 }) => (
   <KotakGulir label="Naskah" className="bg-sunken px-4 py-3.5">

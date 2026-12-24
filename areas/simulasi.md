@@ -1,8 +1,8 @@
 # Simulasi
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
-Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. TOEFL iBT baru punya layar
-ujian keempat bagiannya; hasil, pembahasan, dan catatan AI belum ada.
+Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. Semua layar TOEFL iBT sudah ada,
+tetapi belum tampil karena `SET_IBT` masih kosong.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -184,8 +184,8 @@ Rencana dan keputusan lengkapnya di
   modul 2, dan kedua jalur memakai nomor yang sama. Tiap set harus lulus
   `periksaSetIbt` dan `periksaAudioIbt`, dan semua set sekaligus
   `soalKembarIbt`.
-- Didaftarkan di `SET_IBT`. Selama kosong, iBT tidak tampil. Jangan diisi
-  sebelum layar iBT dan Tahap 4b selesai.
+- Didaftarkan di `SET_IBT`. Selama kosong, iBT tidak tampil. Mengisinya cukup
+  untuk menampilkannya; jangan diisi sebelum setnya lulus.
 - Complete the Words: kata yang dilubangi ditulis utuh dalam `[kurung siku]`.
   Potongan yang tampil dan jawabannya dihitung `pecahKata`; kata ganjil
   kehilangan bagian yang lebih besar ("sm" + "all").
@@ -231,6 +231,25 @@ Rencana dan keputusan lengkapnya di
 - Set contoh: `contoh-ibt` dan `contoh-ibt-3` (kecil, semua jenis tugas) dan
   `contoh-ibt-2` (jumlah soal dan waktu asli). Audionya tautan ke `contoh-itp`,
   jadi tidak sama dengan naskahnya.
+
+### TOEFL iBT di luar ujian
+
+- Halaman depan, tujuan, set, dan pembahasan sama dengan tes lain. Hasilnya
+  `HasilIbt.tsx`; bagian yang sama dengan IELTS (skor belum ada, baris Writing
+  dan Speaking, saran) ada di `HasilAi.tsx`, catatan AI-nya `CatatanAi.tsx`.
+- Kalimat di bawah skor (`saran-ibt.ts`): padanan skala lama kalau skor total
+  ada. Kalau belum ada, letak target di Reading dan Listening saja.
+- Kriteria penilai AI hanya nama dan komentar. Namanya di `namaKriteriaIbt`,
+  sama dengan rubriknya di server.
+- Pembahasan: `soalBahasIbt` (`bahas-ibt.ts`) dan `BahanIbt.tsx`. Isinya Reading,
+  Listening, dan Build a Sentence, hanya jalur modul 2 yang dikerjakan. Complete
+  the Words satu halaman per kata, dengan paragraf utuh di setiap halaman. Email,
+  diskusi, dan Speaking hanya punya catatan AI.
+- Soal tanpa skor ikut dibahas dengan satu keterangan kecil.
+- Bukti Daily Life disorot lewat `tandaiBukti` (`tampilan-toeic.ts`): kutipannya
+  diapit ⟦ dan ⟧ di dalam `Blok`, dan digambar `TeksToeic.tsx`.
+- Ujian yang belum selesai di halaman depan menyebut modulnya, karena waktu dan
+  jedanya per modul.
 
 ### Layar ujian TOEFL iBT
 

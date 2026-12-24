@@ -25,11 +25,7 @@ import {
 } from "@/lib/simulasi/hasil";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
 import { aturanAi, teksBand } from "@/lib/simulasi/tampilan-ielts";
-import {
-  type IsiBagian,
-  NAMA_BAGIAN,
-  teksRentang,
-} from "@/lib/simulasi/tampilan-itp";
+import { type IsiBagian, NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import {
   bagianTes,
   INFO_TES,
@@ -115,7 +111,7 @@ interface PilihSetProps {
   set: string[];
   hasil: HasilSimulasi[];
   nilaiAi: SemuaNilaiAi;
-  /** Lihat BAND_AI_TERUJI. */
+  /** Lihat BAND_AI_TERUJI dan BAND_AI_IBT_TERUJI. */
   teruji: boolean;
   tujuan: TujuanAktif;
   /** Set dan mode yang terpilih saat layar dibuka. */
@@ -142,16 +138,16 @@ const PilihSet = ({
 }: PilihSetProps) => {
   const { nama, pemilik, lama } = INFO_TES[tes];
   const { versi } = tujuan;
-  const ielts = tes === "ielts";
   const semua = bagianTes(tes, versi);
-  const aturan = ielts
+  // Hanya tes yang punya Speaking yang dinilai AI.
+  const aturan = semua.some((b) => b.id === "speaking")
     ? [...INFO_TES[tes].aturan, aturanAi(teruji)]
     : INFO_TES[tes].aturan;
   const terakhir = (id: string, mode: Mode) =>
     hasilTerakhir(hasil, id, mode, versi);
   const teksSkor = (h: HasilSimulasi) => {
     const skor = skorPenuh(h, nilaiAi[h.id], teruji);
-    return skor && (ielts ? teksBand(skor) : teksRentang(skor));
+    return skor && teksBand(skor);
   };
   const [dipilih, setDipilih] = useState(
     () => awal?.set ?? set.find((id) => !terakhir(id, "penuh")) ?? set[0],

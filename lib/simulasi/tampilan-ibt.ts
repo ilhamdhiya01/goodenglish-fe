@@ -74,6 +74,20 @@ export const JUDUL_TUGAS_IBT: Record<
   wawancara: "Take an Interview",
 };
 
+/** Nama kriteria penilai AI, sama dengan rubriknya di server. "isi" di Speaking
+ * hanya untuk wawancaranya. */
+export const namaKriteriaIbt = (id: string, speaking: boolean): string =>
+  ({
+    isi: speaking ? "Isi jawaban wawancara" : "Isi dan rincian",
+    variasi: "Variasi kalimat dan pilihan kata",
+    kesopanan: "Kesopanan dan format",
+    sumbangan: "Sumbangan ke diskusi",
+    grammar: "Ketepatan grammar",
+    pengulangan: "Ketepatan mengulang",
+    kelancaran: "Kelancaran dan kejelasan ucapan",
+    bahasa: "Kosakata dan tata bahasa",
+  })[id] ?? id;
+
 /** Kalimat selama dan sesudah rekaman diputar. */
 export const REKAMAN_IBT: Record<
   KelompokRekaman["tugas"],

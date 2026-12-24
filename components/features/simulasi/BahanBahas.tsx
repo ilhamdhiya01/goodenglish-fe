@@ -4,10 +4,11 @@ import React, { useEffect, useRef } from "react";
 import AnswerOption, {
   type AnswerState,
 } from "@/components/shared/patterns/answer-option/AnswerOption";
+import { HURUF } from "@/lib/simulasi/tampilan-itp";
 
 import { Kotak } from "./Bagian";
 
-// Potongan bahan soal di pembahasan, dipakai ITP dan TOEIC.
+// Potongan bahan soal di pembahasan, dipakai semua tes.
 
 export const KALIMAT =
   "m-0 text-lg leading-[1.6] font-semibold md:text-[19px] md:leading-[1.6]";
@@ -55,6 +56,43 @@ export const OpsiBahas = ({
   >
     <span lang="en">{children}</span>
   </AnswerOption>
+);
+
+/** Semua pilihan satu soal, dengan kuncinya dan pilihan pelajar. */
+export const JawabanPilihan = ({
+  pilihan,
+  kunci,
+  jawab,
+  kenapaSalah,
+  perbaikan,
+}: {
+  pilihan: readonly string[];
+  kunci: number;
+  jawab: unknown;
+  kenapaSalah?: readonly string[];
+  /** Written Expression: yang seharusnya tertulis. */
+  perbaikan?: string;
+}) => (
+  <div className="flex flex-col gap-2">
+    {pilihan.map((teks, i) => (
+      <OpsiBahas
+        key={i}
+        huruf={HURUF[i]}
+        state={i === kunci ? "correct" : i === jawab ? "wrong" : "dimmed"}
+        note={
+          perbaikan !== undefined && i === kunci ? (
+            <>
+              Seharusnya: <b lang="en">{perbaikan}</b>
+            </>
+          ) : i === jawab ? (
+            kenapaSalah?.[i] || null
+          ) : null
+        }
+      >
+        {teks}
+      </OpsiBahas>
+    ))}
+  </div>
 );
 
 /** Naskah audio, diakhiri pertanyaannya. */
