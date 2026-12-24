@@ -62,8 +62,9 @@ JEDA_PILIHAN = 0.9  # sebelum tiap pilihan yang dibacakan (TOEIC Part 1-2)
 VOLUME = -20.0  # dB rata-rata
 
 nama = sys.argv[1]
-if nama.startswith("toeic"):
-    # Dengan laju ITP, Listening-nya melewati 47 menit.
+if nama.startswith("toeic") or nama in ("ibt-2", "ibt-3"):
+    # Dengan laju ITP, Listening TOEIC melewati 47 menit, dan modul 1 kedua set
+    # iBT ini melewati 20 menit. Hasilnya selaju ibt-1, sekitar 160 kata/menit.
     LAJU = {k: (tts, round(tempo * 1.06, 3)) for k, (tts, tempo) in LAJU.items()}
 AKAR = Path.cwd()
 KELUAR = AKAR / "public/simulasi" / nama
