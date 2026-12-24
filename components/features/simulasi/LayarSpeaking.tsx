@@ -84,15 +84,18 @@ const BULAT =
 const KEDIP = "animate-[rec-pulse_2s_infinite]";
 
 /** Tanda merekam, waktunya, dan kapan berhenti sendiri. */
-const Merekam = ({
+export const Merekam = ({
   jalan,
   detik,
   batas,
+  mundur,
   onStop,
 }: {
   jalan: boolean;
   detik: number;
   batas: number;
+  /** iBT: angkanya sisa waktu. */
+  mundur?: boolean;
   /** Part 2: tandanya juga tombol berhenti. */
   onStop?: () => void;
 }) => (
@@ -119,8 +122,14 @@ const Merekam = ({
         <LuMic size={24} />
       </span>
     )}
-    <span role="timer" aria-label="Recording time" className={ANGKA}>
-      {jam(Math.min(detik, batas) * 1000)}
+    <span
+      role="timer"
+      aria-label={mundur ? "Time left" : "Recording time"}
+      className={ANGKA}
+    >
+      {jam(
+        (mundur ? Math.max(0, batas - detik) : Math.min(detik, batas)) * 1000,
+      )}
     </span>
     <span
       role="status"
@@ -134,7 +143,7 @@ const Merekam = ({
         )}
       />
       {jalan
-        ? `Recording, stops at ${jam(batas * 1000)}`
+        ? `Recording, stops at ${jam(mundur ? 0 : batas * 1000)}`
         : "Starting the microphone"}
     </span>
   </div>

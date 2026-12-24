@@ -26,6 +26,14 @@ import {
   type Sorotan,
 } from "@/lib/simulasi/sorotan";
 import type { BagianToeic } from "@/lib/simulasi/toeic.types";
+import {
+  bacaSusunan,
+  NO_DISKUSI,
+  NO_EMAIL,
+  type TahapTulis,
+  tahapTulis,
+  waktuTulisIbt,
+} from "@/lib/simulasi/tulis-bicara-ibt";
 
 // Mesin ujian: fungsi murni, waktu dalam milidetik dan "sekarang" selalu
 // diberikan. Fungsi yang ditolak mengembalikan ujian yang sama. Dipakai semua
@@ -38,7 +46,8 @@ export type Mode = "penuh" | BagianTes;
 export type Pilihan = 0 | 1 | 2 | 3;
 /** IELTS: indeks pilihan di daftar yang bisa lebih dari empat, atau ketikan.
  * iBT: 0–3, atau huruf yang hilang di Complete the Words.
- * Writing: nomor tugas → tulisannya. Speaking: nomor pertanyaan yang sudah
+ * Writing: nomor tugas → tulisannya; Build a Sentence → urutan potongannya
+ * (bacaSusunan). Speaking: nomor pertanyaan yang sudah
  * selesai → lama rekamannya dalam detik. */
 export type IsiJawaban = number | string;
 export type Jawaban = Partial<Record<number, IsiJawaban>>;
@@ -59,10 +68,21 @@ export interface CatatanModul {
   next: Partial<Record<number, number>>;
 }
 
+/** iBT Writing: tiga tugas, masing-masing dengan jamnya sendiri. Jam tugas
+ * berikutnya langsung berjalan begitu yang sebelumnya ditutup. */
+export interface CatatanTulis {
+  /** Soal yang terbuka (NOMOR_TULIS). Hanya bisa maju. */
+  no: number;
+  /** Kapan jam tugas ini mulai. */
+  mulai: number;
+  /** Milidetik tiap tugas. */
+  lama: [number, number, number];
+}
+
 export interface CatatanBagian {
   mulai: number;
   /** Waktu habisnya, bukan sisa detik. TANPA_BATAS di Speaking. Di iBT: habisnya
-   * modul yang sedang atau terakhir dikerjakan. */
+   * modul atau tugas Writing yang sedang atau terakhir dikerjakan. */
   selesai: number;
   /** Kapan ditutup; sama dengan `selesai` kalau waktunya habis. */
   ditutup: number | null;
@@ -78,6 +98,8 @@ export interface CatatanBagian {
   coretan?: string;
   /** Selalu ada di iBT Reading dan Listening. */
   modul?: CatatanModul;
+  /** Selalu ada di iBT Writing. */
+  tulis?: CatatanTulis;
 }
 
 /** Speaking tidak punya waktu keseluruhan: waktunya per pertanyaan. Angka,
@@ -96,16 +118,22 @@ export type Keadaan =
   /** Belum mulai atau sedang istirahat; `bagian` = yang berikutnya. `modul` 2 =
    * di antara kedua modul iBT. */
   | { status: "siap"; bagian: BagianTes; modul?: 2 }
-  /** `modul` hanya ada di iBT Reading dan Listening. */
-  | { status: "berjalan"; bagian: BagianTes; sisa: number; modul?: Modul }
+  /** `modul` hanya ada di iBT Reading dan Listening, `tahap` (tugas ke berapa)
+   * di iBT Writing; `sisa` lalu hanya untuk modul atau tugas itu. */
+  | {
+      status: "berjalan";
+      bagian: BagianTes;
+      sisa: number;
+      modul?: Modul;
+      tahap?: TahapTulis;
+    }
   | { status: "selesai" };
 
 const URUTAN: Record<Tes, BagianTes[]> = {
   itp: ["listening", "structure", "reading"],
   toeic: ["listening", "reading"],
   ielts: ["listening", "reading", "writing", "speaking"],
-  // Writing dan Speaking menyusul (Tahap 4b).
-  ibt: ["reading", "listening"],
+  ibt: ["reading", "listening", "writing", "speaking"],
 };
 
 export const bagianUjian = (mode: Mode, tes: Tes): BagianTes[] =>
@@ -164,6 +192,9 @@ const antarModul = ({ modul }: CatatanBagian) =>
 const modulBerjalan = ({ modul }: CatatanBagian): Modul | undefined =>
   modul && (modul.dua ? 2 : 1);
 
+const tahapBerjalan = ({ tulis }: CatatanBagian): TahapTulis | undefined =>
+  tulis && tahapTulis(tulis.no);
+
 /** Bagian yang waktunya sedang berjalan. */
 const terbuka = (ujian: Ujian) =>
   urutan(ujian).find((b) => {
@@ -171,9 +202,19 @@ const terbuka = (ujian: Ujian) =>
     return c?.ditutup === null && !antarModul(c);
   });
 
-/** Menutup bagian yang terbuka, atau modul 1-nya kalau itu yang berjalan. */
+/** Menutup bagian yang terbuka, atau hanya modul 1 atau tugas Writing-nya kalau
+ * masih ada sesudahnya. */
 const tutup = (ujian: Ujian, bagian: BagianTes, kapan: number): Ujian => {
-  const { modul } = ujian.bagian[bagian]!;
+  const { modul, tulis } = ujian.bagian[bagian]!;
+  if (tulis && tulis.no < NO_DISKUSI) {
+    const no = tulis.no < NO_EMAIL ? NO_EMAIL : NO_DISKUSI;
+    // Jam yang dimundurkan tidak memajukan mulainya.
+    const mulai = Math.max(kapan, tulis.mulai);
+    return ubahBagian(ujian, bagian, {
+      selesai: mulai + tulis.lama[tahapTulis(no) - 1],
+      tulis: { ...tulis, no, mulai },
+    });
+  }
   return ubahBagian(
     ujian,
     bagian,
@@ -184,14 +225,15 @@ const tutup = (ujian: Ujian, bagian: BagianTes, kapan: number): Ujian => {
 };
 
 /**
- * Menutup bagian (di iBT: modul) yang waktunya sudah lewat. Penutupannya dicatat, jadi bagian
- * itu tetap tertutup walaupun jam perangkat dimundurkan.
+ * Menutup bagian (di iBT: modul atau tugas Writing) yang waktunya sudah lewat.
+ * Penutupannya dicatat, jadi tetap tertutup walaupun jam perangkat dimundurkan.
  */
 export const tutupYangHabis = (ujian: Ujian, now: number): Ujian => {
   const b = terbuka(ujian);
   if (!b) return ujian;
   const { selesai } = ujian.bagian[b]!;
-  return now >= selesai ? tutup(ujian, b, selesai) : ujian;
+  // Diulang: tugas Writing berikutnya bisa juga sudah habis.
+  return now >= selesai ? tutupYangHabis(tutup(ujian, b, selesai), now) : ujian;
 };
 
 export const keadaan = (ujian: Ujian, now: number): Keadaan => {
@@ -203,9 +245,16 @@ export const keadaan = (ujian: Ujian, now: number): Keadaan => {
   if (antarModul(c)) return { status: "siap", bagian, modul: 2 };
   const modul = modulBerjalan(c);
   // Jam yang dimundurkan tidak menambah waktu di layar.
-  const mulai = c.modul?.dua?.mulai ?? c.mulai;
+  const mulai = c.modul?.dua?.mulai ?? c.tulis?.mulai ?? c.mulai;
   const sisa = Math.min(c.selesai - now, c.selesai - mulai);
-  return { status: "berjalan", bagian, sisa, ...(modul && { modul }) };
+  const tahap = tahapBerjalan(c);
+  return {
+    status: "berjalan",
+    bagian,
+    sisa,
+    ...(modul && { modul }),
+    ...(tahap && { tahap }),
+  };
 };
 
 const lamaJadwal = (jadwal: SumberJadwal, c: CatatanBagian) =>
@@ -263,8 +312,10 @@ export const mulaiBagian = (
   const u = tutupYangHabis(ujian, now);
   const k = keadaan(u, now);
   if (k.status !== "siap" || set.id !== u.set) return u;
-  if (!("structure" in set || "part1" in set || "readingAcademic" in set))
-    return mulaiModul(u, set, k.bagian as BagianIbt, now, sumber);
+  const ibt = "writing" in set ? set : null;
+  if (ibt && (k.bagian === "reading" || k.bagian === "listening"))
+    return mulaiModul(u, ibt, k.bagian, now, sumber);
+  const lama = ibt && k.bagian === "writing" ? waktuTulisIbt(ibt) : null;
   // Hanya jadwal iBT yang berupa fungsi.
   const jadwal = typeof sumber === "function" ? null : sumber;
   const waktu =
@@ -272,7 +323,9 @@ export const mulaiBagian = (
       ? waktuBagian(set, k.bagian as BagianItp)
       : "part1" in set
         ? waktuBagianToeic(set, k.bagian as BagianToeic, jadwal)
-        : waktuBagianIelts(set, k.bagian as BagianIelts | BagianAi, jadwal);
+        : "readingAcademic" in set
+          ? waktuBagianIelts(set, k.bagian as BagianIelts | BagianAi, jadwal)
+          : (lama?.[0] ?? TANPA_BATAS);
   if (waktu === null) return u;
   return ubahBagian(u, k.bagian, {
     mulai: now,
@@ -280,6 +333,7 @@ export const mulaiBagian = (
     ditutup: null,
     terlihat: now,
     jawaban: {},
+    ...(lama && { tulis: { no: 1, mulai: now, lama } }),
   });
 };
 
@@ -295,7 +349,10 @@ const bacaJawaban = (
   x: unknown,
   tes: Tes,
   bagian: BagianTes,
+  no: number,
 ): IsiJawaban | undefined => {
+  if (tes === "ibt" && bagian === "writing" && no < NO_EMAIL)
+    return bacaSusunan(x);
   if (bagian === "writing")
     return typeof x === "string" ? bersihkanTulisan(x) || undefined : undefined;
   if (bagian === "speaking")
@@ -312,7 +369,9 @@ const bacaJawaban = (
 
 /**
  * Menyimpan satu jawaban; null atau ketikan kosong menghapusnya. Di Listening `jadwal` wajib ada: soal yang sudah
- * lewat atau belum tampil ditolak. Di iBT soal dari modul lain juga ditolak.
+ * lewat atau belum tampil ditolak. Di iBT soal dari modul lain, dan soal Writing
+ * selain yang terbuka, juga ditolak. Pertanyaan Speaking iBT yang sudah direkam
+ * tidak bisa diganti.
  */
 export const jawab = (
   ujian: Ujian,
@@ -331,8 +390,11 @@ export const jawab = (
   )
     return u;
   if (c.modul && no > c.modul.akhir1 !== !!c.modul.dua) return u;
+  if (c.tulis && no !== c.tulis.no) return u;
+  const tes = tesSet(u.set)!;
+  if (tes === "ibt" && bagian === "speaking" && no in c.jawaban) return u;
   const jawaban = { ...c.jawaban };
-  const baru = bacaJawaban(isi, tesSet(u.set)!, bagian);
+  const baru = bacaJawaban(isi, tes, bagian, no);
   if (baru === undefined) delete jawaban[no];
   else jawaban[no] = baru;
   return ubahBagian(u, bagian, { jawaban });
@@ -357,6 +419,19 @@ export const lanjutSoal = (
   const modul = { ...c.modul, next: { ...c.modul.next, [no]: next } };
   const selesai = c.mulai + lamaJadwal(jadwal, { ...c, modul });
   return tutupYangHabis(ubahBagian(u, "listening", { modul, selesai }), now);
+};
+
+/**
+ * Next di Build a Sentence: soal ini tidak bisa dibuka lagi. Ditolak kalau bukan
+ * soal yang terbuka, jadi tidak bisa ditekan dua kali. Soal terakhirnya ditutup
+ * selesaikanBagian.
+ */
+export const lanjutSusun = (ujian: Ujian, no: number, now: number): Ujian => {
+  const u = tutupYangHabis(ujian, now);
+  const tulis = u.bagian.writing?.tulis;
+  if (!tulis || terbuka(u) !== "writing") return u;
+  if (no !== tulis.no || no + 1 >= NO_EMAIL) return u;
+  return ubahBagian(u, "writing", { tulis: { ...tulis, no: no + 1 } });
 };
 
 /** Menandai soal untuk ditinjau lagi, atau melepas tandanya. Listening tidak
@@ -396,9 +471,9 @@ export const ubahCoretan = (ujian: Ujian, isi: string): Ujian =>
     : ujian;
 
 /**
- * Menutup bagian sebelum waktunya habis. Di iBT `modul` wajib: modul yang mau
- * ditutup, supaya konfirmasi modul 1 yang terlambat tidak menutup modul 2 yang
- * sudah dimulai di tab lain. Listening ITP, TOEIC, dan iBT tidak bisa,
+ * Menutup bagian sebelum waktunya habis. Di iBT `tahap` wajib (kecuali
+ * Speaking): modul atau tugas Writing yang mau ditutup, supaya konfirmasi yang
+ * terlambat tidak menutup yang sesudahnya. Listening ITP, TOEIC, dan iBT tidak bisa,
  * karena soalnya berganti sendiri sampai akhir; Listening IELTS baru bisa
  * setelah audio terakhir, dan `jadwal` wajib ada.
  */
@@ -407,12 +482,12 @@ export const selesaikanBagian = (
   bagian: BagianTes,
   now: number,
   jadwal: SumberJadwal | null = null,
-  modul?: Modul,
+  tahap?: TahapTulis,
 ): Ujian => {
   const u = tutupYangHabis(ujian, now);
   if (terbuka(u) !== bagian) return u;
   const c = u.bagian[bagian]!;
-  if (modulBerjalan(c) !== modul) return u;
+  if ((modulBerjalan(c) ?? tahapBerjalan(c)) !== tahap) return u;
   const sejak =
     bagian === "listening"
       ? (jadwalDari(jadwal, c)?.bolehSelesai ?? Infinity)
@@ -448,6 +523,20 @@ const bacaModul = (x: unknown): CatatanModul | null => {
   return { akhir1, tutup1, dua: { jalur: dua.jalur, mulai: dua.mulai }, next };
 };
 
+const bacaTulis = (x: unknown): CatatanTulis | null => {
+  if (!objek(x) || !angka(x.mulai) || !Array.isArray(x.lama)) return null;
+  const { no, mulai, lama } = x;
+  if (
+    !Number.isInteger(no) ||
+    (no as number) < 1 ||
+    (no as number) > NO_DISKUSI
+  )
+    return null;
+  // Tidak ada lama yang nol, jadi tutupYangHabis pasti berhenti.
+  if (lama.length !== 3 || !lama.every((n) => angka(n) && n > 0)) return null;
+  return { no: no as number, mulai, lama: lama as CatatanTulis["lama"] };
+};
+
 const bacaCatatan = (
   x: unknown,
   tes: Tes,
@@ -461,11 +550,14 @@ const bacaCatatan = (
     tes === "ibt" && (bagian === "reading" || bagian === "listening");
   const modul = bermodul ? bacaModul(x.modul) : null;
   if (bermodul && (!modul || (ditutup !== null && !modul.dua))) return null;
+  const bertugas = tes === "ibt" && bagian === "writing";
+  const tulis = bertugas ? bacaTulis(x.tulis) : null;
+  if (bertugas && !tulis) return null;
   // Satu jawaban yang rusak tidak membuang jawaban lainnya.
   const jawaban = Object.fromEntries(
     Object.entries(x.jawaban).flatMap(([no, isi]) => {
       const j = /^[1-9]\d*$/.test(no)
-        ? bacaJawaban(isi, tes, bagian)
+        ? bacaJawaban(isi, tes, bagian, Number(no))
         : undefined;
       return j === undefined ? [] : [[no, j]];
     }),
@@ -485,6 +577,7 @@ const bacaCatatan = (
       coretan: bersihkanTulisan(x.coretan),
     }),
     ...(modul && { modul }),
+    ...(tulis && { tulis }),
   };
 };
 

@@ -98,6 +98,7 @@ export const buatSetIbt = (id = "ibt-x"): SetIbt => {
     });
   };
 
+  const tulisan = (n: number) => kata(kodeBaru(), n).join(" ");
   const kali = <T>(n: number, x: T): T[] => deret(n, () => x);
   const baca = (...x: Parameters<typeof modul>) =>
     modul(...x) as KelompokBaca[];
@@ -152,6 +153,50 @@ export const buatSetIbt = (id = "ibt-x"): SetIbt => {
         ["kuliah", 4],
       ]),
     },
+    writing: {
+      susun: deret(10, (i) => {
+        const potongan = kata(kodeBaru(), 5);
+        return {
+          no: i + 1,
+          tanya: `What about ${potongan[0]}?`,
+          potongan,
+          acak: [4, 2, 0, 3, 1],
+          akhir: i % 3 ? "." : "?",
+          bahas: "Karena begitu.",
+        } as const;
+      }),
+      email: {
+        situasi: tulisan(40),
+        perintah: `Write an email to Mr. ${kodeBaru()}, who runs it. In your email, do the following:`,
+        poin: ["Say one thing", "Say another thing", "Ask a question"],
+        kepada: "Mr. Lee",
+        subjek: "The subject",
+      },
+      diskusi: {
+        kelas: "history",
+        dosen: { nama: "Dr. Lee", teks: tulisan(50) },
+        siswa: [
+          { nama: "Ann", teks: tulisan(30) },
+          { nama: "Ben", teks: tulisan(30) },
+        ],
+      },
+    },
+    speaking: {
+      ulang: {
+        konteks: "You are learning to do a job.",
+        soal: [4, 6, 8, 10, 12, 15, 18].map((n, i) => ({
+          audio: `u${i + 1}.mp3`,
+          teks: tulisan(n),
+        })),
+      },
+      wawancara: {
+        konteks: "You agreed to answer some questions.",
+        soal: [15, 20, 25, 30].map((n, i) => ({
+          audio: `w${i + 1}.mp3`,
+          teks: `${tulisan(n)}?`,
+        })),
+      },
+    },
   };
 };
 
@@ -162,7 +207,14 @@ const LAMA: Record<string, number> = {
   kuliah: 90,
 };
 /** Lama audio yang wajar untuk panjang naskahnya. */
-export const lamaIbt = ({ listening: l }: SetIbt): LamaAudio =>
-  Object.fromEntries(
-    [...l.modul1, ...l.mudah, ...l.sulit].map((k) => [k.audio, LAMA[k.tugas]]),
-  );
+export const lamaIbt = ({ listening: l, speaking }: SetIbt): LamaAudio =>
+  Object.fromEntries([
+    ...[...l.modul1, ...l.mudah, ...l.sulit].map((k) => [
+      k.audio,
+      LAMA[k.tugas],
+    ]),
+    ...[...speaking.ulang.soal, ...speaking.wawancara.soal].map((x) => [
+      x.audio,
+      6,
+    ]),
+  ]);

@@ -99,7 +99,11 @@ describe("counts and numbers", () => {
       "Listening modul 1: jenis tugasnya harus urut",
       (s) => s.listening.modul1.reverse(),
     ],
-    ["own time", "Waktu", (s) => (s.waktu = { reading: [1, 1], jawab: 1 })],
+    [
+      "own time",
+      "Waktu",
+      (s) => (s.waktu = structuredClone(SET_KECIL_IBT.waktu)),
+    ],
   ])("%s", (_, pesan, ubah) => {
     expect(rusak(ubah)).toContain(pesan);
   });

@@ -1,9 +1,14 @@
-import type { HasilPenilai, NilaiKriteria } from "@/lib/simulasi/data";
+import type {
+  HasilBicaraIbt,
+  HasilPenilai,
+  HasilTulisIbt,
+  NilaiKriteria,
+} from "@/lib/simulasi/data";
 import { hitungKata } from "@/lib/simulasi/ketik";
 import type { Penilai } from "@/stores/usePenilaianStore";
 
-// Pengganti endpoint penilaian IELTS di app/dev/simulasi. Isinya seperti mock
-// IeltsNilai, dan bentuknya sama dengan jawaban server.
+// Pengganti endpoint penilaian IELTS dan iBT di app/dev/simulasi. Isinya seperti
+// mock IeltsNilai dan IbtNilai, dan bentuknya sama dengan jawaban server.
 
 const kriteria = (
   ...isi: [id: string, band: number, catatan: string][]
@@ -108,6 +113,84 @@ const speaking = () =>
     ),
   );
 
+// ── TOEFL iBT ────────────────────────────────────────────────────────────────
+
+const komentar = (...isi: [id: string, catatan: string][]) =>
+  isi.map(([id, catatan]) => ({ id, catatan }));
+
+const email = (jumlahKata: number): HasilTulisIbt => ({
+  nilai: 4,
+  kriteria: komentar(
+    [
+      "isi",
+      "Masalahnya jelas dan kamu menyebut usaha yang sudah dilakukan. Permintaan di akhir terlalu singkat.",
+    ],
+    [
+      "variasi",
+      "Kalimat dengan “when” dan “that” sudah tepat. Tiga kalimat dimulai dengan “I”.",
+    ],
+    [
+      "kesopanan",
+      "Salam pembuka tepat. Permintaan memakai kalimat perintah, jadi terdengar kurang sopan.",
+    ],
+    ["grammar", "Hampir tidak ada kesalahan."],
+  ),
+  contoh: contoh("Tell me what to do next.", [
+    ["Could you let me know", true],
+    ["what I should do next?"],
+  ]),
+  jumlahKata,
+});
+
+const diskusi = (jumlahKata: number): HasilTulisIbt => ({
+  nilai: 3,
+  kriteria: komentar(
+    ["isi", "Pendapatmu jelas, tetapi alasannya baru satu."],
+    ["variasi", "Kosakatanya cukup, tetapi kebanyakan kalimatnya pendek."],
+    ["sumbangan", "Pendapat Lena ditanggapi, tetapi belum ada gagasan baru."],
+    ["grammar", "Bentuk lampau kadang tertukar dengan bentuk sekarang."],
+  ),
+  contoh: contoh("Buses is better because it is cheap.", [
+    ["Buses"],
+    ["are better because they are cheap.", true],
+  ]),
+  jumlahKata,
+});
+
+const kosongIbt = (ketiga: "kesopanan" | "sumbangan"): HasilTulisIbt => ({
+  nilai: 0,
+  kriteria: komentar(
+    ...["isi", "variasi", ketiga, "grammar"].map((id): [string, string] => [
+      id,
+      "Soal ini tidak dijawab.",
+    ]),
+  ),
+  contoh: null,
+  jumlahKata: 0,
+});
+
+/** Yang tidak dijawab bernilai 0, seperti di server. */
+const bicara = (soal: { jenis: string; detik: number }[]): HasilBicaraIbt => ({
+  soal: soal.map(({ jenis, detik }, i) => ({
+    nomor: i + 1,
+    nilai: !detik ? 0 : jenis === "ulang" ? 4 : 3,
+  })),
+  kriteria: komentar(
+    [
+      "pengulangan",
+      "Kalimat pendek diulang lengkap. Dua kata hilang di yang panjang.",
+    ],
+    ["isi", "Pertanyaannya terjawab, tetapi contohnya masih sedikit."],
+    ["kelancaran", "Bicaramu lancar, tetapi sering berhenti mencari kata."],
+    ["bahasa", "Kalimatnya benar, tetapi kebanyakan pendek."],
+  ),
+  contoh: contoh(
+    "I go to work with bus every day.",
+    [["I go to work"], ["by bus", true], ["every day."]],
+    8,
+  ),
+});
+
 /** Kode kesalahan yang bisa dicoba lewat &ai=. */
 const GAGAL: Record<string, string> = {
   habis: "ai_quota_exceeded",
@@ -116,7 +199,7 @@ const GAGAL: Record<string, string> = {
 
 /** `keadaan`: "habis", "gagal", "lama" (tidak selesai), selain itu berhasil. */
 export const penilaiTiruan = (keadaan = ""): Penilai => {
-  const jawab = async (isi: HasilPenilai) => {
+  const jawab = async <T>(isi: T) => {
     await new Promise((ok) =>
       setTimeout(ok, keadaan === "lama" ? 3_600_000 : 1500),
     );
@@ -135,5 +218,12 @@ export const penilaiTiruan = (keadaan = ""): Penilai => {
       return jawab(kata ? task1(kata) : kosong("task-achievement"));
     },
     speaking: () => jawab(speaking()),
+    writingIbt: ({ tugas, jawaban }) => {
+      const kata = hitungKata(jawaban);
+      if (tugas === "email")
+        return jawab(kata ? email(kata) : kosongIbt("kesopanan"));
+      return jawab(kata ? diskusi(kata) : kosongIbt("sumbangan"));
+    },
+    speakingIbt: ({ soal }) => jawab(bicara(soal)),
   };
 };

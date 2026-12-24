@@ -2,21 +2,35 @@ import type { AxiosError } from "axios";
 import { create } from "zustand";
 
 import {
+  bicaraIbtUtuh,
+  type HasilBicaraIbt,
   type HasilPenilai,
   type HasilSimulasi,
+  type HasilTulisIbt,
   penilaiUtuh,
-  type TugasAi,
+  type SemuaTugasAi,
+  tulisIbtUtuh,
 } from "@/lib/simulasi/data";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import {
   type MintaSpeaking,
   mintaSpeaking,
+  type MintaSpeakingIbt,
+  mintaSpeakingIbt,
   type MintaWriting,
   mintaWriting,
+  type MintaWritingIbt,
+  mintaWritingIbt,
 } from "@/lib/simulasi/penilaian";
 import { bacaRekaman, hapusRekaman } from "@/lib/simulasi/rekaman";
 import type { ApiResponse, ErrorResponse } from "@/lib/types/api.types";
-import { nilaiSpeaking, nilaiWriting } from "@/services/simulasi.service";
+import {
+  nilaiSpeaking,
+  nilaiSpeakingIbt,
+  nilaiWriting,
+  nilaiWritingIbt,
+} from "@/services/simulasi.service";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 
 // Penilaian AI yang sedang berjalan atau gagal, per hasil dan per tugas.
@@ -35,8 +49,15 @@ export type StatusTugas =
 export interface Penilai {
   writing: (isi: MintaWriting) => Promise<ApiResponse<HasilPenilai>>;
   speaking: (isi: MintaSpeaking) => Promise<ApiResponse<HasilPenilai>>;
+  writingIbt: (isi: MintaWritingIbt) => Promise<ApiResponse<HasilTulisIbt>>;
+  speakingIbt: (isi: MintaSpeakingIbt) => Promise<ApiResponse<HasilBicaraIbt>>;
 }
-const SERVER: Penilai = { writing: nilaiWriting, speaking: nilaiSpeaking };
+const SERVER: Penilai = {
+  writing: nilaiWriting,
+  speaking: nilaiSpeaking,
+  writingIbt: nilaiWritingIbt,
+  speakingIbt: nilaiSpeakingIbt,
+};
 
 const kodeGalat = (e: unknown): string => {
   const res = (e as AxiosError<ErrorResponse>).response;
@@ -48,7 +69,7 @@ const kodeGalat = (e: unknown): string => {
   );
 };
 
-export const kunciTugas = (id: string, tugas: TugasAi) => `${id}|${tugas}`;
+export const kunciTugas = (id: string, tugas: SemuaTugasAi) => `${id}|${tugas}`;
 
 interface PenilaianState {
   status: Partial<Record<string, StatusTugas>>;
@@ -56,9 +77,9 @@ interface PenilaianState {
    * `penilai` hanya diganti di pintu coba dan test. */
   nilai: (
     owner: string,
-    set: SetIelts,
+    set: SetIelts | SetIbt,
     h: HasilSimulasi,
-    tugas: TugasAi,
+    tugas: SemuaTugasAi,
     penilai?: Penilai,
   ) => Promise<void>;
 }
@@ -73,33 +94,49 @@ export const usePenilaianStore = create<PenilaianState>((set, get) => ({
     if (get().status[kunci]?.jenis === "jalan") return;
     if (simpan.nilaiAi[h.id]?.[tugas]) return;
     catat({ jenis: "jalan" });
+    const bicara = tugas === "speaking" || tugas === "speaking-ibt";
     try {
       let hilang: number[] = [];
-      let jawab: ApiResponse<HasilPenilai>;
-      if (tugas === "speaking") {
-        const { hilang: tidakAda, ...minta } = mintaSpeaking(
-          isi,
-          h,
-          await bacaRekaman(owner, h.id),
+      /** Null kalau tidak ada rekaman yang bisa dikirim. */
+      const kirim = async (): Promise<ApiResponse<unknown> | null> => {
+        if (bicara) {
+          const rekaman = await bacaRekaman(owner, h.id);
+          if ("readingAcademic" in isi) {
+            const minta = mintaSpeaking(isi, h, rekaman);
+            hilang = minta.hilang;
+            return minta.rekaman.length ? penilai.speaking(minta) : null;
+          }
+          const minta = mintaSpeakingIbt(isi, h, rekaman);
+          hilang = minta.hilang;
+          return minta.rekaman.length ? penilai.speakingIbt(minta) : null;
+        }
+        if ("readingAcademic" in isi)
+          return penilai.writing(
+            mintaWriting(isi, h, tugas === "writing-1" ? 1 : 2),
+          );
+        return penilai.writingIbt(
+          mintaWritingIbt(isi, h, tugas === "email" ? tugas : "discussion"),
         );
-        hilang = tidakAda;
-        if (!minta.rekaman.length)
-          return catat({ jenis: hilang.length ? "tanpa-rekaman" : "kosong" });
-        jawab = await penilai.speaking(minta);
-      } else {
-        jawab = await penilai.writing(
-          mintaWriting(isi, h, tugas === "writing-1" ? 1 : 2),
-        );
-      }
-      if (!penilaiUtuh(jawab.data))
-        return catat({ jenis: "gagal", kode: "ai_failed" });
+      };
+      const jawab = await kirim();
+      if (!jawab)
+        return catat({ jenis: hilang.length ? "tanpa-rekaman" : "kosong" });
+      const { data } = jawab;
+      const utuh =
+        "readingAcademic" in isi
+          ? penilaiUtuh
+          : bicara
+            ? bicaraIbtUtuh
+            : tulisIbtUtuh;
+      if (!utuh(data)) return catat({ jenis: "gagal", kode: "ai_failed" });
       simpan.catatNilai(h.id, tugas, {
-        ...jawab.data,
+        ...data,
         dinilai: Date.now(),
         ...(hilang.length && { hilang }),
-      });
+        // Bentuknya sudah diperiksa `utuh` menurut tugasnya.
+      } as never);
       catat(undefined);
-      if (tugas === "speaking") void hapusRekaman(owner, h.id);
+      if (bicara) void hapusRekaman(owner, h.id);
     } catch (e) {
       catat({ jenis: "gagal", kode: kodeGalat(e) });
     }

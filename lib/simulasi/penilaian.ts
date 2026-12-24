@@ -1,5 +1,11 @@
-import type { HasilSimulasi, TugasAi } from "@/lib/simulasi/data";
-import type { SetIelts } from "@/lib/simulasi/ielts.types";
+import type {
+  HasilSimulasi,
+  SemuaTugasAi,
+  Tes,
+  TugasAi,
+} from "@/lib/simulasi/data";
+import type { SetIbt, TugasBicara } from "@/lib/simulasi/ibt.types";
+import type { BagianAi, SetIelts } from "@/lib/simulasi/ielts.types";
 import { soalSpeaking } from "@/lib/simulasi/soal-speaking";
 import {
   type NomorTugas,
@@ -7,9 +13,16 @@ import {
   teksTugas,
   tugasWriting,
 } from "@/lib/simulasi/soal-writing";
+import {
+  NO_DISKUSI,
+  NO_EMAIL,
+  soalBicaraIbt,
+  teksDiskusi,
+  teksEmail,
+} from "@/lib/simulasi/tulis-bicara-ibt";
 import { bagianUjian } from "@/lib/simulasi/ujian";
 
-// Isi permintaan ke penilai AI IELTS (modul simulasi di goodenglish-be).
+// Isi permintaan ke penilai AI IELTS dan TOEFL iBT (modul simulasi di goodenglish-be).
 
 export interface MintaWriting {
   tugas: "task1-academic" | "task1-umum" | "task2";
@@ -26,17 +39,33 @@ export interface MintaSpeaking {
   rekaman: { no: number; isi: Blob }[];
 }
 
+export interface MintaWritingIbt {
+  tugas: "email" | "discussion";
+  soal: string;
+  jawaban: string;
+}
+
+export interface MintaSpeakingIbt {
+  soal: { jenis: TugasBicara; teks: string; detik: number }[];
+  rekaman: MintaSpeaking["rekaman"];
+}
+
 /** Yang dinilai AI di satu hasil. */
-export const tugasHasil = ({ tes, mode }: HasilSimulasi): TugasAi[] =>
-  tes !== "ielts"
-    ? []
-    : bagianUjian(mode, tes).flatMap((b): TugasAi[] =>
-        b === "writing"
-          ? ["writing-1", "writing-2"]
-          : b === "speaking"
-            ? ["speaking"]
-            : [],
-      );
+const TUGAS_AI: Partial<Record<Tes, Record<BagianAi, SemuaTugasAi[]>>> = {
+  ielts: { writing: ["writing-1", "writing-2"], speaking: ["speaking"] },
+  ibt: { writing: ["email", "discussion"], speaking: ["speaking-ibt"] },
+};
+export const tugasHasil = ({
+  tes,
+  mode,
+  jawaban,
+}: HasilSimulasi): SemuaTugasAi[] =>
+  bagianUjian(mode, tes).flatMap((b) =>
+    // Hasil iBT lama hanya punya Reading dan Listening.
+    (b === "writing" || b === "speaking") && (tes !== "ibt" || jawaban[b])
+      ? (TUGAS_AI[tes]?.[b] ?? [])
+      : [],
+  );
 
 /** Tidak ada jawaban yang bisa dinilai. */
 export const tidakDijawab = (h: HasilSimulasi, tugas: TugasAi): boolean =>
@@ -63,26 +92,75 @@ export const mintaWriting = (
     : { tugas: "task1-umum", soal, jawaban };
 };
 
-/** `hilang` = dijawab, tetapi rekamannya tidak ada di perangkat ini. */
+/** Rekaman yang dikirim, dan lama tiap jawaban: 0 kalau tidak dijawab atau
+ * rekamannya `hilang` (dijawab, tetapi tidak ada di perangkat ini). */
+const kumpulkan = (
+  nomor: number[],
+  h: HasilSimulasi,
+  rekaman: Map<number, Blob>,
+) => {
+  const dijawab = (no: number) => Number(h.jawaban.speaking?.[no] ?? 0);
+  return {
+    detik: (no: number) => (rekaman.has(no) ? dijawab(no) : 0),
+    rekaman: nomor.flatMap((no) => {
+      const isi = rekaman.get(no);
+      return isi && dijawab(no) ? [{ no, isi }] : [];
+    }),
+    hilang: nomor.filter((no) => dijawab(no) > 0 && !rekaman.has(no)),
+  };
+};
+
 export const mintaSpeaking = (
   set: SetIelts,
   h: HasilSimulasi,
   rekaman: Map<number, Blob>,
 ): MintaSpeaking & { hilang: number[] } => {
   const semua = soalSpeaking(set);
-  const detik = (no: number) => Number(h.jawaban.speaking?.[no] ?? 0);
+  const { detik, ...kirim } = kumpulkan(
+    semua.map((s) => s.no),
+    h,
+    rekaman,
+  );
   return {
     soal: semua.map(({ no, part, pertanyaan }) => ({
       part,
       pertanyaan,
-      detik: rekaman.has(no) ? detik(no) : 0,
+      detik: detik(no),
     })),
-    rekaman: semua.flatMap(({ no }) => {
-      const isi = rekaman.get(no);
-      return isi && detik(no) ? [{ no, isi }] : [];
-    }),
-    hilang: semua
-      .map((s) => s.no)
-      .filter((no) => detik(no) > 0 && !rekaman.has(no)),
+    ...kirim,
+  };
+};
+
+export const mintaWritingIbt = (
+  { writing }: SetIbt,
+  h: HasilSimulasi,
+  tugas: MintaWritingIbt["tugas"],
+): MintaWritingIbt => {
+  const email = tugas === "email";
+  return {
+    tugas,
+    soal: email ? teksEmail(writing.email) : teksDiskusi(writing.diskusi),
+    jawaban: String(h.jawaban.writing?.[email ? NO_EMAIL : NO_DISKUSI] ?? ""),
+  };
+};
+
+export const mintaSpeakingIbt = (
+  set: SetIbt,
+  h: HasilSimulasi,
+  rekaman: Map<number, Blob>,
+): MintaSpeakingIbt & { hilang: number[] } => {
+  const semua = soalBicaraIbt(set);
+  const { detik, ...kirim } = kumpulkan(
+    semua.map((s) => s.no),
+    h,
+    rekaman,
+  );
+  return {
+    soal: semua.map(({ no, tugas, teks }) => ({
+      jenis: tugas,
+      teks,
+      detik: detik(no),
+    })),
+    ...kirim,
   };
 };

@@ -39,7 +39,7 @@ interface LayarUjianProps {
   /** TOEIC Reading: waktunya bisa disembunyikan. */
   onWaktu?: () => void;
   waktuTersembunyi?: boolean;
-  /** Warna timer saat waktunya hampir habis (IELTS). */
+  /** Warna timer saat waktunya hampir habis (IELTS dan iBT Writing). */
   hampirHabis?: boolean;
   /** IELTS desktop: baris petunjuk part di bawah kepala layar. */
   petunjuk?: { part: string; teks: string };

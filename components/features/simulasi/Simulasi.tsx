@@ -22,6 +22,7 @@ import {
 } from "@/lib/simulasi/hasil";
 import { kesalahanStructure } from "@/lib/simulasi/salah-itp";
 import { kesalahanPart5 } from "@/lib/simulasi/salah-toeic";
+import { BAND_AI_IBT_TERUJI } from "@/lib/simulasi/skor-ibt";
 import { BAND_AI_TERUJI } from "@/lib/simulasi/skor-ielts";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
 import { INFO_TES, SEMUA_TES } from "@/lib/simulasi/tes";
@@ -55,7 +56,7 @@ import UjianIelts from "./UjianIelts";
 import UjianItp from "./UjianItp";
 import UjianToeic from "./UjianToeic";
 import { BERANDA, useLayar } from "./useLayar";
-import { usePenilaian } from "./usePenilaian";
+import { type TugasDinilai, usePenilaian } from "./usePenilaian";
 
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
 const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
@@ -103,6 +104,7 @@ interface SimulasiProps {
   simpan?: string;
   /** Hanya diganti di pintu coba dan test. */
   penilai?: Penilai;
+  /** Kosong: tetapan tiap tesnya (BAND_AI_TERUJI, BAND_AI_IBT_TERUJI). */
   teruji?: boolean;
 }
 
@@ -112,7 +114,7 @@ const Simulasi = ({
   owner,
   simpan = STORAGE_KEYS.simulasi,
   penilai,
-  teruji = BAND_AI_TERUJI,
+  teruji: paksaTeruji,
 }: SimulasiProps) => {
   const ujian = useSimulasiStore((s) => s.ujian);
   const { hasil, tujuan, nilaiAi, kunci } = useHasilSimulasiStore();
@@ -189,7 +191,8 @@ const Simulasi = ({
   const isiSet = isi.isi?.set;
   const penilaian = usePenilaian(
     owner,
-    isiSet && "readingAcademic" in isiSet ? isiSet : null,
+    // Hanya IELTS dan iBT yang dinilai AI.
+    isiSet && !("structure" in isiSet || "part1" in isiSet) ? isiSet : null,
     h ?? null,
     penilai,
   );
@@ -201,6 +204,8 @@ const Simulasi = ({
     layar.nama === "tujuan" || layar.nama === "set"
       ? layar.tes
       : (h?.tes ?? tesSet(idSet) ?? "itp");
+  const teruji =
+    paksaTeruji ?? (tes === "ibt" ? BAND_AI_IBT_TERUJI : BAND_AI_TERUJI);
   const namaTes = INFO_TES[tes].nama;
   const tujuanTes = (t: Tes) => tujuanAktif(tujuan[t], INFO_TES[t].tujuan);
   const aktif = tujuanTes(tes);
@@ -402,7 +407,7 @@ const Simulasi = ({
           <CatatanAi
             set={isiHasil}
             hasil={h}
-            penilaian={penilaian}
+            penilaian={penilaian as TugasDinilai[]}
             awal={layar.tugas}
             teruji={teruji}
             onKembali={() =>
@@ -416,7 +421,7 @@ const Simulasi = ({
           set={isiHasil}
           // Targetnya untuk versi tujuan yang sedang dipakai saja.
           tujuan={aktif?.versi === h.versi ? aktif : null}
-          penilaian={penilaian}
+          penilaian={penilaian as TugasDinilai[]}
           teruji={teruji}
           onNilai={(tugas) =>
             buka({ nama: "nilai", id: h.id, dari: layar.dari, tugas })
@@ -433,7 +438,7 @@ const Simulasi = ({
         })).filter((d) => d.set.length)}
         hasil={hasil}
         nilaiAi={nilaiAi}
-        teruji={teruji}
+        teruji={paksaTeruji}
         ujian={ujian}
         onBuka={(t) =>
           buka(

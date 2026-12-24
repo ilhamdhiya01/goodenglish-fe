@@ -15,23 +15,25 @@ export interface SoalBahasIbt extends SoalDinilaiIbt {
   letak: string;
 }
 
-/** Semua soal yang dikerjakan di satu hasil, urut seperti saat ujian. Jalur
+/** Soal Reading dan Listening yang dikerjakan di satu hasil, urut seperti saat ujian. Jalur
  * yang tidak dikerjakan tidak ikut. */
 export const soalBahasIbt = (
   set: SetIbt,
   hasil: HasilSimulasi,
 ): SoalBahasIbt[] =>
-  (bagianUjian(hasil.mode, "ibt") as BagianIbt[]).flatMap((bagian) =>
-    soalDinilaiIbt(
-      set,
-      bagian,
-      hasil.jalur?.[bagian],
-      hasil.jawaban[bagian] ?? {},
-    ).map((s) => ({
-      ...s,
-      bagian,
-      letak: `${NAMA_BAGIAN[bagian].pendek}, Modul ${s.modul}`,
-    })),
+  bagianUjian(hasil.mode, "ibt").flatMap((bagian) =>
+    bagian === "reading" || bagian === "listening"
+      ? soalDinilaiIbt(
+          set,
+          bagian,
+          hasil.jalur?.[bagian],
+          hasil.jawaban[bagian] ?? {},
+        ).map((s) => ({
+          ...s,
+          bagian,
+          letak: `${NAMA_BAGIAN[bagian].pendek}, Modul ${s.modul}`,
+        }))
+      : [],
   );
 
 /** Jawaban benarnya, untuk "Kenapa …": "B", atau "“small”". */

@@ -12,6 +12,7 @@ import {
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import { useVoiceRecorder } from "@/lib/hooks/useVoiceRecorder";
+import type { Tes } from "@/lib/simulasi/data";
 
 import { Baris, BarisUnduh, KECIL } from "./CekSuara";
 import type { Unduhan } from "./hooks";
@@ -22,6 +23,7 @@ import { useHalangan, useIzinMikrofon } from "./useMikrofon";
 const DETIK_COBA = 5;
 
 interface CekMikrofonProps {
+  tes: Tes;
   /** "3 bagian, 11–14 menit" */
   ringkas: string;
   /** Speaking yang sudah berjalan: lanjut dari mana. */
@@ -41,6 +43,7 @@ interface CekMikrofonProps {
 // hasilnya. Tombol mulainya aktif setelah mikrofonnya diizinkan, supaya
 // pertanyaan izin tidak muncul di tengah tes.
 const CekMikrofon = ({
+  tes,
   ringkas,
   lanjut,
   unduhan,
@@ -66,7 +69,7 @@ const CekMikrofon = ({
 
   return (
     <LayarUjian
-      tes="ielts"
+      tes={tes}
       judulHp="Speaking"
       subHp={ringkas}
       sub="Speaking"

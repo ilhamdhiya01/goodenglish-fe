@@ -5,11 +5,16 @@ import type { BarisToeic, Blok } from "@/lib/simulasi/toeic.types";
 // punya dua modul: semua orang mengerjakan `modul1`, lalu `mudah` atau `sulit`
 // menurut hasilnya. Susunannya modul → kelompok → soal. Nomor soal mulai dari 1
 // dan lanjut di modul 2: Reading 1–35 lalu 36–50, Listening 1–32 lalu 33–47;
-// `mudah` dan `sulit` memakai nomor yang sama. Harus lulus periksaSetIbt()
-// sebelum rilis. Writing dan Speaking menyusul di Tahap 4b.
+// `mudah` dan `sulit` memakai nomor yang sama. Writing bernomor 1–12 dan
+// Speaking 1–11 (lihat tulis-bicara-ibt.ts). Harus lulus periksaSetIbt()
+// sebelum rilis.
 
 /** Bagian yang bermodul. */
 export type BagianIbt = "reading" | "listening";
+
+/** Tugas Writing dan Speaking. */
+export type TugasTulis = "susun" | "email" | "diskusi";
+export type TugasBicara = "ulang" | "wawancara";
 
 export type TugasBaca = "kata" | "harian" | "akademik";
 export type TugasDengar = "respons" | "percakapan" | "pengumuman" | "kuliah";
@@ -87,6 +92,70 @@ export interface KelompokRekaman extends DasarKelompok {
 
 export type KelompokDengar = KelompokRespons | KelompokRekaman;
 
+// ── Writing ──────────────────────────────────────────────────────────────────
+
+/** Build a Sentence: menyusun potongan menjadi balasan atas `tanya`. */
+export interface SoalSusun {
+  /** 1–10. */
+  no: number;
+  /** Kalimat orang lain. */
+  tanya: string;
+  /** Urutan benar, 4–7 potongan. Yang muncul di tengah kalimat berhuruf
+   * kecil. */
+  potongan: string[];
+  /** Urutan tampil: indeks di `potongan`. Tidak boleh sudah benar. */
+  acak: number[];
+  /** Urutan lain yang juga benar. */
+  lain?: number[][];
+  /** Tanda baca penutup kalimatnya. */
+  akhir: "." | "?";
+  bahas: string;
+}
+
+export interface EmailIbt {
+  situasi: string;
+  /** "Write an email to …, who …. In your email, do the following:" */
+  perintah: string;
+  poin: [string, string, string];
+  kepada: string;
+  /** Sudah terisi di layar, tidak diketik. */
+  subjek: string;
+}
+
+export interface TulisanKelas {
+  nama: string;
+  teks: string;
+}
+
+export interface DiskusiIbt {
+  /** "city planning", untuk "a class on …". */
+  kelas: string;
+  dosen: TulisanKelas;
+  siswa: [TulisanKelas, TulisanKelas];
+}
+
+export interface WritingIbt {
+  susun: SoalSusun[];
+  email: EmailIbt;
+  diskusi: DiskusiIbt;
+}
+
+// ── Speaking ─────────────────────────────────────────────────────────────────
+
+/** Kalimatnya hanya terdengar, tidak pernah ditulis di layar. */
+interface UcapanIbt {
+  audio: string;
+  teks: string;
+}
+
+export interface SpeakingIbt {
+  /** Listen and Repeat: u1.mp3–u7.mp3, makin panjang. `konteks` tampil selama
+   * audionya diputar. */
+  ulang: { konteks: string; soal: UcapanIbt[] };
+  /** Take an Interview: w1.mp3–w4.mp3. */
+  wawancara: { konteks: string; soal: UcapanIbt[] };
+}
+
 // ── Set ──────────────────────────────────────────────────────────────────────
 
 /** Kelompoknya urut seperti saat dikerjakan. */
@@ -100,9 +169,17 @@ export type KelompokIbt = KelompokBaca | KelompokDengar;
 
 export interface SetIbt {
   id: string;
-  /** Hanya untuk set contoh, dalam detik: Reading modul 1 dan 2, dan waktu
-   * menjawab tiap soal Listening. */
-  waktu?: { reading: [modul1: number, modul2: number]; jawab: number };
+  /** Hanya untuk set contoh, dalam detik: Reading modul 1 dan 2, waktu
+   * menjawab tiap soal Listening, ketiga tugas Writing, dan lama menjawab satu
+   * pertanyaan wawancara. */
+  waktu?: {
+    reading: [modul1: number, modul2: number];
+    jawab: number;
+    writing: [susun: number, email: number, diskusi: number];
+    wawancara: number;
+  };
   reading: BagianModul<KelompokBaca>;
   listening: BagianModul<KelompokDengar>;
+  writing: WritingIbt;
+  speaking: SpeakingIbt;
 }

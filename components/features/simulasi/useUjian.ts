@@ -31,6 +31,7 @@ export const useUjian = (
   const status = k?.status;
   const bagian = k && k.status !== "selesai" ? k.bagian : null;
   const modul = k && k.status !== "selesai" ? k.modul : undefined;
+  const tahap = k?.status === "berjalan" ? k.tahap : undefined;
   const selesaiSebelum = ujian
     ? bagianUjian(ujian.mode, tes).filter((b) => ujian.bagian[b]?.ditutup)
     : [];
@@ -65,7 +66,7 @@ export const useUjian = (
   // Dialog yang masih terbuka tidak berlaku lagi setelah layarnya berganti.
   useEffect(
     () => () => useConfirmStore.getState().settle(false),
-    [status, bagian, modul],
+    [status, bagian, modul, tahap],
   );
 
   if (!ujian || !k || k.status === "selesai" || langsung) return null;

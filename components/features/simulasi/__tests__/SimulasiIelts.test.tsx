@@ -50,7 +50,12 @@ const DAFTAR = {
 };
 const PENUH = SET_PENUH_IELTS.id;
 
-const penilai = { writing: vi.fn(), speaking: vi.fn() };
+const penilai = {
+  writing: vi.fn(),
+  speaking: vi.fn(),
+  writingIbt: vi.fn(),
+  speakingIbt: vi.fn(),
+};
 const maju = (detik: number) =>
   act(() => vi.advanceTimersByTimeAsync(detik * 1000));
 const tombol = (nama: string | RegExp) =>

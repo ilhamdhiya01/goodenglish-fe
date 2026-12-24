@@ -222,10 +222,12 @@ describe("the stored result", () => {
 it("is known as a test, but not offered until it has sets", () => {
   expect(tesSet("contoh-ibt")).toBe("ibt");
   expect(SET_IBT).toEqual([]);
-  expect(jumlahMenit(bagianTes("ibt"))).toBe(59);
+  expect(jumlahMenit(bagianTes("ibt"))).toBe(90);
   expect(INFO_TES.ibt.bagian.map((b) => [b.id, b.soal])).toEqual([
     ["reading", 50],
     ["listening", 47],
+    ["writing", 12],
+    ["speaking", 11],
   ]);
 });
 

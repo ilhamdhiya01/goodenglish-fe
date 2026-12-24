@@ -5,6 +5,10 @@ import type { Rentang } from "@/lib/simulasi/skor-itp";
 // menerbitkan batas jalur maupun tabel jumlah benar → band, jadi keduanya
 // pilihan sendiri. Band total = rata-rata bagian, sama dengan skorTotalIelts.
 
+/** Seperti BAND_AI_TERUJI, khusus iBT. Selama false, band Writing, Speaking, dan
+ * total serta nilai 0–5 dari AI tidak ditampilkan. */
+export const BAND_AI_IBT_TERUJI: boolean = false;
+
 /** Skor terendah dan tertinggi. */
 export const SKOR_IBT: Record<"total" | "bagian", Rentang> = {
   total: [1, 6],
@@ -41,6 +45,32 @@ export const bandIbt = (jalur: Jalur, benar: number): Rentang => {
   const tabel = TABEL[jalur];
   return (tabel.find(([min]) => benar >= min) ?? tabel.at(-1)!)[1];
 };
+
+/** Nilai tertinggi: Writing = Build a Sentence (10) + Email (5) + Discussion
+ * (5); Speaking = 11 soal × 5. */
+export const MAKS_AI = { writing: 20, speaking: 55 } as const;
+
+/** Persen paling sedikit → band Writing dan Speaking. Pilihan kita: ETS tidak
+ * menerbitkan tabelnya. */
+const TABEL_PERSEN: [min: number, band: Rentang][] = [
+  [95, [5.5, 6]],
+  [87, [5, 5.5]],
+  [78, [4.5, 5]],
+  [66, [4, 4.5]],
+  [54, [3.5, 4]],
+  [42, [3, 3.5]],
+  [30, [2.5, 3]],
+  [18, [2, 2.5]],
+  [7, [1.5, 2]],
+  [0, [1, 1.5]],
+];
+
+/** Dikalikan, bukan dibagi, supaya tepat di batasnya tidak meleset. */
+export const bandAiIbt = (
+  bagian: keyof typeof MAKS_AI,
+  nilai: number,
+): Rentang =>
+  TABEL_PERSEN.find(([min]) => nilai * 100 >= min * MAKS_AI[bagian])![1];
 
 /** Padanan resmi band total ke skala lama. */
 const SKALA_LAMA: [band: number, min: number][] = [

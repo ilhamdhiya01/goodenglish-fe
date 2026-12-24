@@ -2,12 +2,17 @@
 
 import React, { useState } from "react";
 
-import type { BagianIbt, SetIbt } from "@/lib/simulasi/ibt.types";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import { waktuReadingIbt } from "@/lib/simulasi/jadwal-ibt";
 import type { BagianTes, LamaAudio } from "@/lib/simulasi/simulasi.types";
 import { kelompokIbt, nomorIbt } from "@/lib/simulasi/soal-ibt";
 import { ISI_BAGIAN_IBT } from "@/lib/simulasi/tampilan-ibt";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
+import {
+  NOMOR_TULIS,
+  soalBicaraIbt,
+  waktuTulisIbt,
+} from "@/lib/simulasi/tulis-bicara-ibt";
 import { bagianUjian } from "@/lib/simulasi/ujian";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
 
@@ -15,6 +20,8 @@ import AntarBagian from "./AntarBagian";
 import AntarModul from "./AntarModul";
 import BagianListening from "./BagianListening";
 import BagianReadingIbt from "./BagianReadingIbt";
+import BagianSpeaking from "./BagianSpeaking";
+import BagianWritingIbt from "./BagianWritingIbt";
 import { useUjian } from "./useUjian";
 
 interface UjianIbtProps {
@@ -26,33 +33,34 @@ interface UjianIbtProps {
   onKeluar: () => void;
 }
 
-// Layar saat ujian TOEFL iBT. Writing dan Speaking menyusul (Tahap 4b).
+// Layar saat ujian TOEFL iBT.
 const UjianIbt = ({ set, lama, onSelesai, onKeluar }: UjianIbtProps) => {
   const u = useUjian("ibt", set, onSelesai, onKeluar);
-  /** Jeda sebelum Listening sudah ditutup, jadi cek suaranya tampil. */
-  const [cekSuara, setCekSuara] = useState(false);
+  /** Listening atau Speaking yang jedanya sudah ditutup, jadi cek suara atau
+   * mikrofonnya tampil. */
+  const [cek, setCek] = useState<BagianTes>();
   if (!u) return null;
   const { ujian, k, now, tadi, keluar } = u;
-  const { reading, listening } = ujian.bagian;
+  const { reading, listening, writing, speaking } = ujian.bagian;
+  const penuh = ujian.mode === "penuh";
   const urutan = bagianUjian(ujian.mode, "ibt");
 
-  // Kedua jalur jumlah soalnya sama.
-  const nomor = (b: BagianTes) =>
-    nomorIbt(
-      kelompokIbt(
-        set,
-        b as BagianIbt,
-        ujian.bagian[b]?.modul?.dua?.jalur ?? "mudah",
-      ).map((x) => x.k),
+  const nomor = (b: BagianTes) => {
+    if (b === "writing") return NOMOR_TULIS;
+    if (b === "speaking") return soalBicaraIbt(set).map((s) => s.no);
+    // Kedua jalur jumlah soalnya sama.
+    const jalur = ujian.bagian[b]?.modul?.dua?.jalur ?? "mudah";
+    return nomorIbt(
+      kelompokIbt(set, b === "reading" ? b : "listening", jalur).map(
+        (x) => x.k,
+      ),
     );
+  };
   const sesudah = urutan[urutan.indexOf(k.bagian) + 1];
   const setelah =
     sesudah && `${NAMA_BAGIAN[sesudah].pendek}, ${nomor(sesudah).length} soal`;
 
-  if (
-    k.bagian === "listening" &&
-    (listening || cekSuara || ujian.mode !== "penuh")
-  )
+  if (k.bagian === "listening" && (listening || cek === "listening" || !penuh))
     return (
       <BagianListening
         set={set}
@@ -63,6 +71,17 @@ const UjianIbt = ({ set, lama, onSelesai, onKeluar }: UjianIbtProps) => {
         antarModul={k.status === "siap" && k.modul === 2}
         setelah={setelah}
         onKeluar={keluar}
+      />
+    );
+  if (k.bagian === "speaking" && (speaking || cek === "speaking" || !penuh))
+    return (
+      <BagianSpeaking
+        set={set}
+        lama={lama}
+        catatan={speaking}
+        penuh={penuh}
+        onKeluar={keluar}
+        onTutup={onKeluar}
       />
     );
   if (k.status === "siap" && k.modul)
@@ -84,13 +103,31 @@ const UjianIbt = ({ set, lama, onSelesai, onKeluar }: UjianIbtProps) => {
         waktu={(b) =>
           b === "reading"
             ? waktuReadingIbt(set, 1) + waktuReadingIbt(set, 2)
-            : ISI_BAGIAN_IBT[b as BagianIbt].menit * 60_000
+            : b === "writing"
+              ? waktuTulisIbt(set).reduce((n, x) => n + x, 0)
+              : ISI_BAGIAN_IBT[b === "speaking" ? b : "listening"].menit *
+                60_000
         }
         ket={{ listening: ISI_BAGIAN_IBT.listening }}
         ujian={ujian}
         tadi={tadi}
         berikut={k.bagian}
-        onMulai={() => setCekSuara(true)}
+        onMulai={() =>
+          k.bagian === "writing"
+            ? useSimulasiStore.getState().mulai(set)
+            : setCek(k.bagian)
+        }
+        onKeluar={keluar}
+      />
+    );
+  if (k.bagian === "writing")
+    return (
+      <BagianWritingIbt
+        // Tugas baru mulai dengan layar baru, juga kalau berganti sendiri.
+        key={k.tahap}
+        set={set}
+        catatan={writing!}
+        sisa={k.sisa}
         onKeluar={keluar}
       />
     );

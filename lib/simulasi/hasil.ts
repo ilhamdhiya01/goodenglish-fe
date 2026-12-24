@@ -5,18 +5,21 @@ import {
 import type { SetTes } from "@/lib/simulasi/daftar-set";
 import type {
   HasilSimulasi,
+  NilaiTugas,
   TujuanTersimpan,
   Versi,
 } from "@/lib/simulasi/data";
-import { jalurUjian, nilaiIbt } from "@/lib/simulasi/nilai-ibt";
 import {
-  bandAi,
-  type NilaiAiUjian,
-  nilaiIelts,
-} from "@/lib/simulasi/nilai-ielts";
+  bandBagianAi,
+  jalurUjian,
+  type NilaiBagianAiIbt,
+  nilaiIbt,
+} from "@/lib/simulasi/nilai-ibt";
+import { bandAi, nilaiIelts } from "@/lib/simulasi/nilai-ielts";
 import { nilaiItp } from "@/lib/simulasi/nilai-itp";
 import { nilaiToeic } from "@/lib/simulasi/nilai-toeic";
 import type { BagianTes } from "@/lib/simulasi/simulasi.types";
+import { bandIbt } from "@/lib/simulasi/skor-ibt";
 import { bandBagian, skorTotalIelts } from "@/lib/simulasi/skor-ielts";
 import { type Rentang, skorTotalItp } from "@/lib/simulasi/skor-itp";
 import { skorTotalToeic } from "@/lib/simulasi/skor-toeic";
@@ -45,6 +48,7 @@ export const hasilDari = (set: SetTes, ujian: Ujian): HasilSimulasi | null => {
           ? (["ielts", nilaiIelts(set, ujian, { target: null })] as const)
           : (["ibt", nilaiIbt(set, ujian, null)] as const);
   if (!nilai) return null;
+  const ai: NilaiBagianAiIbt[] = "ai" in nilai ? nilai.ai : [];
   const urutan = bagianUjian(ujian.mode, tes);
   const { mulai } = ujian.bagian[urutan[0]]!;
   return {
@@ -57,7 +61,12 @@ export const hasilDari = (set: SetTes, ujian: Ujian): HasilSimulasi | null => {
     mulai,
     selesai: ujian.bagian[urutan.at(-1)!]!.ditutup!,
     jawaban: jawabanUjian(ujian),
-    benar: Object.fromEntries(nilai.bagian.map((n) => [n.bagian, n.benar])),
+    benar: Object.fromEntries([
+      ...nilai.bagian.map((n) => [n.bagian, n.benar]),
+      ...ai.flatMap(({ bagian, susun }) =>
+        susun ? [[bagian, susun.benar]] : [],
+      ),
+    ]),
   };
 };
 
@@ -94,11 +103,12 @@ export const ulangan = (hasil: HasilSimulasi[], h: HasilSimulasi): boolean =>
       ),
   );
 
-/** Perkiraan skor total sebuah ujian penuh; null di IELTS selama band Writing
- * atau Speaking belum ada (bandAi), dan di iBT sampai Tahap 4b. `nilaiAi` = nilai AI hasil ini. */
+/** Perkiraan skor total sebuah ujian penuh; null di IELTS dan iBT selama band
+ * Writing atau Speaking belum ada. `nilaiAi` = nilai AI hasil ini. Tanpa
+ * `teruji` dipakai tetapan tesnya sendiri. */
 export const skorPenuh = (
   h: HasilSimulasi,
-  nilaiAi: NilaiAiUjian = {},
+  nilaiAi: Partial<NilaiTugas> = {},
   teruji?: boolean,
 ): Rentang | null => {
   if (h.tes === "ielts") {
@@ -113,7 +123,19 @@ export const skorPenuh = (
         ])
       : null;
   }
-  if (h.tes === "ibt") return null;
+  if (h.tes === "ibt") {
+    const { reading = 0, listening = 0, writing: susun = 0 } = h.benar;
+    const writing = bandBagianAi("writing", susun, nilaiAi, teruji);
+    const speaking = bandBagianAi("speaking", 0, nilaiAi, teruji);
+    return writing && speaking
+      ? skorTotalIelts([
+          bandIbt(h.jalur!.reading!, reading),
+          bandIbt(h.jalur!.listening!, listening),
+          writing,
+          speaking,
+        ])
+      : null;
+  }
   return h.tes === "toeic"
     ? skorTotalToeic({ listening: 0, reading: 0, ...h.benar })
     : skorTotalItp({ listening: 0, structure: 0, reading: 0, ...h.benar });

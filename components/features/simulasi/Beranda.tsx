@@ -120,8 +120,8 @@ interface TesProps {
   versi?: Versi;
   hasil: HasilSimulasi[];
   nilaiAi: SemuaNilaiAi;
-  /** Lihat BAND_AI_TERUJI. */
-  teruji: boolean;
+  /** Lihat Simulasi. */
+  teruji?: boolean;
   onBuka: () => void;
 }
 
@@ -290,7 +290,7 @@ interface BerandaProps {
   daftar: Pick<TesProps, "tes" | "set" | "versi">[];
   hasil: HasilSimulasi[];
   nilaiAi: SemuaNilaiAi;
-  teruji: boolean;
+  teruji?: boolean;
   ujian: Ujian | null;
   onBuka: (tes: Tes) => void;
   onLanjut: () => void;

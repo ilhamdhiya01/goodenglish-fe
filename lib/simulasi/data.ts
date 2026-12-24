@@ -36,11 +36,12 @@ export interface HasilSimulasi {
    * nomor tugas → tulisannya. Speaking: nomor pertanyaan → lama jawabannya
    * dalam detik; rekamannya tidak pernah ada di sini. */
   jawaban: Partial<Record<BagianTes, Jawaban>>;
-  /** Jumlah benar, supaya skornya bisa tampil tanpa memuat soalnya. */
+  /** Jumlah benar, supaya skornya bisa tampil tanpa memuat soalnya. iBT
+   * Writing: hanya Build a Sentence. */
   benar: Partial<Record<BagianTes, number>>;
 }
 
-/** Satu panggilan ke penilai AI. */
+/** Satu panggilan ke penilai AI IELTS. */
 export type TugasAi = "writing-1" | "writing-2" | "speaking";
 export const SEMUA_TUGAS_AI: TugasAi[] = ["writing-1", "writing-2", "speaking"];
 
@@ -68,20 +69,46 @@ export interface HasilPenilai {
   jumlahKata?: number;
 }
 
-export interface NilaiAi extends HasilPenilai {
+interface Dinilai {
   dinilai: number;
   /** Speaking: pertanyaan yang dijawab tetapi rekamannya sudah tidak ada saat
    * dinilai, jadi dinilai seperti tidak dijawab. */
   hilang?: number[];
 }
+export interface NilaiAi extends HasilPenilai, Dinilai {}
+
+/** Satu panggilan ke penilai AI iBT. */
+export type TugasAiIbt = "email" | "discussion" | "speaking-ibt";
+
+/** Kriteria iBT hanya komentar: nilainya satu per tugas, 0–5. */
+interface DasarPenilaiIbt extends Pick<HasilPenilai, "contoh"> {
+  /** Email: isi, variasi, kesopanan, grammar. Discussion: isi, variasi,
+   * sumbangan, grammar. Speaking: pengulangan, isi, kelancaran, bahasa. */
+  kriteria: Pick<NilaiKriteria, "id" | "catatan">[];
+}
+/** Jawaban endpoint penilaian iBT. */
+export interface HasilTulisIbt extends DasarPenilaiIbt {
+  nilai: number;
+  jumlahKata?: number;
+}
+export interface HasilBicaraIbt extends DasarPenilaiIbt {
+  /** Per kalimat dan pertanyaan, bernomor 1–11. */
+  soal: { nomor: number; nilai: number }[];
+}
+export interface NilaiTulisIbt extends HasilTulisIbt, Dinilai {}
+export interface NilaiBicaraIbt extends HasilBicaraIbt, Dinilai {}
+
+/** Nilai per tugas dari semua tes. */
+export type NilaiTugas = Record<TugasAi, NilaiAi> &
+  Record<"email" | "discussion", NilaiTulisIbt> &
+  Record<"speaking-ibt", NilaiBicaraIbt>;
+export type SemuaTugasAi = keyof NilaiTugas;
 
 /**
  * Id hasil → tugas → nilainya. Terpisah dari `hasil`, karena datang belakangan
  * sedangkan isi hasil tidak boleh berubah.
  */
-export type SemuaNilaiAi = Partial<
-  Record<string, Partial<Record<TugasAi, NilaiAi>>>
->;
+export type SemuaNilaiAi = Partial<Record<string, Partial<NilaiTugas>>>;
 
 export interface TujuanTersimpan {
   /** Id di daftar tujuan tesnya (simulasi-tujuan.constant.ts). */
@@ -159,8 +186,36 @@ export const penilaiUtuh = (x: unknown): x is HasilPenilai =>
   x.kriteria.every(kriteriaUtuh) &&
   contohUtuh(x.contoh);
 
-const nilaiUtuh = (x: unknown): x is NilaiAi =>
-  penilaiUtuh(x) && angka((x as unknown as Objek).dinilai);
+const nol5 = (x: unknown): boolean => angka(x) && x >= 0 && x <= 5;
+
+const dasarIbtUtuh = (x: unknown): x is Objek =>
+  objek(x) &&
+  Array.isArray(x.kriteria) &&
+  x.kriteria.length > 0 &&
+  x.kriteria.every(
+    (k) =>
+      objek(k) && typeof k.id === "string" && typeof k.catatan === "string",
+  ) &&
+  contohUtuh(x.contoh);
+
+export const tulisIbtUtuh = (x: unknown): x is HasilTulisIbt =>
+  dasarIbtUtuh(x) && nol5(x.nilai);
+
+export const bicaraIbtUtuh = (x: unknown): x is HasilBicaraIbt =>
+  dasarIbtUtuh(x) &&
+  Array.isArray(x.soal) &&
+  x.soal.length > 0 &&
+  x.soal.every((s) => objek(s) && angka(s.nomor) && nol5(s.nilai));
+
+const UTUH_IBT: Record<TugasAiIbt, (x: unknown) => boolean> = {
+  email: tulisIbtUtuh,
+  discussion: tulisIbtUtuh,
+  "speaking-ibt": bicaraIbtUtuh,
+};
+
+const nilaiUtuh = ([tugas, x]: [string, unknown]): boolean =>
+  (tugas in UTUH_IBT ? UTUH_IBT[tugas as TugasAiIbt](x) : penilaiUtuh(x)) &&
+  angka((x as Objek).dinilai);
 
 /** Yang bisa ditampilkan versi ini. Hanya untuk dibaca: yang disimpan lagi
  * harus dokumennya (bacaDokumen), supaya isi yang tidak dikenal tetap ada. */
@@ -174,7 +229,7 @@ export const bacaData = (x: unknown): DataSimulasi => {
     nilaiAi: Object.fromEntries(
       Object.entries(d.nilaiAi ?? {}).map(([id, x]) => [
         id,
-        Object.fromEntries(Object.entries(x).filter(([, n]) => nilaiUtuh(n))),
+        Object.fromEntries(Object.entries(x).filter(nilaiUtuh)),
       ]),
     ),
   };

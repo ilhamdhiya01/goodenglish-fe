@@ -5,6 +5,7 @@ import type {
   KelompokKata,
   SetIbt,
   SoalIbt,
+  SoalSusun,
   TugasIbt,
 } from "@/lib/simulasi/ibt.types";
 import { hitungKata } from "@/lib/simulasi/ketik";
@@ -17,6 +18,15 @@ import {
 import { kataBerlubang } from "@/lib/simulasi/soal-ibt";
 import { isiBlok } from "@/lib/simulasi/soal-toeic";
 import { HURUF } from "@/lib/simulasi/tampilan-itp";
+import {
+  JUMLAH_ULANG,
+  kalimatBenar,
+  kalimatSusun,
+  NO_EMAIL,
+  soalBicaraIbt,
+  teksDiskusi,
+  teksEmail,
+} from "@/lib/simulasi/tulis-bicara-ibt";
 
 // Pemeriksaan struktur satu set TOEFL iBT (RENCANA.md bagian 6 nomor 1).
 // Hasilnya daftar masalah; set hanya boleh rilis kalau daftarnya kosong. Lama
@@ -231,6 +241,143 @@ const cekKelompok = (cek: Cek, nama: string, k: KelompokIbt) => {
   );
 };
 
+// ── Writing dan Speaking ─────────────────────────────────────────────────────
+
+/** Potongan per kalimat. */
+const POTONGAN: [number, number] = [4, 7];
+const JUMLAH_WAWANCARA = 4;
+/** Kata di tiap tulisan dan ucapan; pilihan kita, mencakup contoh di mock. */
+const PANJANG_TULIS: Record<string, [number, number]> = {
+  situasi: [20, 70],
+  dosen: [25, 80],
+  siswa: [12, 60],
+  ulang: [3, 20],
+  wawancara: [8, 50],
+};
+/** Batas huruf di server penilai. */
+const PANJANG_SOAL = 3000;
+const PANJANG_UCAPAN = 1000;
+
+const cekPanjang = (cek: Cek, nama: string, jenis: string, teks: string) => {
+  const n = hitungKata(teks);
+  const [min, maks] = PANJANG_TULIS[jenis];
+  cek(
+    n >= min && n <= maks,
+    `${nama}: ${n} kata, harus ${antara([min, maks])}`,
+  );
+};
+
+const cekSusun = (cek: Cek, s: SoalSusun) => {
+  const nama = `Build a Sentence ${s.no}`;
+  const n = s.potongan.length;
+  cek(
+    n >= POTONGAN[0] && n <= POTONGAN[1],
+    `${nama}: ${n} potongan, harus ${antara(POTONGAN)}`,
+  );
+  cek(
+    s.potongan.every((p) => p && p === p.trim() && !/[.?!]$/.test(p)),
+    `${nama}: ada potongan kosong, berspasi di ujung, atau bertanda baca akhir`,
+  );
+  cek(
+    !!s.tanya.trim() && !!s.bahas.trim(),
+    `${nama}: kalimat orang lain atau pembahasan kosong`,
+  );
+  cek(s.akhir === "." || s.akhir === "?", `${nama}: tanda akhirnya salah`);
+  const sah = (u: number[]) =>
+    u.length === n && s.potongan.every((_, i) => u.includes(i));
+  cek(
+    sah(s.acak),
+    `${nama}: acak harus memuat tiap potongan satu kali (0–${n - 1})`,
+  );
+  cek(
+    (s.lain ?? []).every(sah),
+    `${nama}: urutan lain harus memuat tiap potongan satu kali`,
+  );
+  // Dibandingkan sebagai kalimat: potongan yang sama boleh bertukar.
+  const benar = kalimatBenar(s);
+  cek(
+    !kembar(benar).length,
+    `${nama}: ada urutan lain yang kalimatnya sama dengan urutan benar`,
+  );
+  cek(
+    !benar.includes(kalimatSusun(s, s.acak)),
+    `${nama}: potongannya sudah urut benar saat tampil`,
+  );
+};
+
+const cekWriting = (cek: Cek, { susun, email, diskusi }: SetIbt["writing"]) => {
+  const jumlah = NO_EMAIL - 1;
+  cek(
+    susun.length === jumlah && susun.every((s, i) => s.no === i + 1),
+    `Build a Sentence: ${susun.length} soal, harus ${jumlah} dan bernomor urut mulai 1`,
+  );
+  susun.forEach((s) => cekSusun(cek, s));
+
+  cek(
+    [...email.poin, email.kepada, email.subjek].every((x) => x.trim()) &&
+      email.poin.length === 3,
+    "Email: harus 3 poin, dengan penerima dan subjek",
+  );
+  cek(
+    /^Write an email to .+ In your email, do the following:$/.test(
+      email.perintah,
+    ),
+    'Email: perintahnya harus "Write an email to …. In your email, do the following:"',
+  );
+  cekPanjang(cek, "Email, situasi", "situasi", email.situasi);
+  cek(!!diskusi.kelas.trim(), "Diskusi: nama kelasnya kosong");
+  const orang = [diskusi.dosen, ...diskusi.siswa];
+  cek(
+    diskusi.siswa.length === 2 &&
+      orang.every((x) => x.nama.trim()) &&
+      !kembar(orang.map((x) => x.nama)).length,
+    "Diskusi: harus satu dosen dan dua siswa dengan nama berbeda",
+  );
+  orang.forEach((x, i) =>
+    cekPanjang(cek, `Diskusi, ${x.nama}`, i ? "siswa" : "dosen", x.teks),
+  );
+  for (const [nama, teks] of [
+    ["Email", teksEmail(email)],
+    ["Diskusi", teksDiskusi(diskusi)],
+  ])
+    cek(
+      teks.length <= PANJANG_SOAL,
+      `${nama}: soalnya lebih dari ${PANJANG_SOAL} huruf`,
+    );
+};
+
+const cekSpeaking = (cek: Cek, set: SetIbt) => {
+  const { ulang, wawancara } = set.speaking;
+  for (const [nama, { konteks, soal }, jumlah, awalan] of [
+    ["Listen and Repeat", ulang, JUMLAH_ULANG, "u"],
+    ["Take an Interview", wawancara, JUMLAH_WAWANCARA, "w"],
+  ] as const) {
+    cek(!!konteks.trim(), `${nama}: konteksnya kosong`);
+    cek(
+      soal.length === jumlah,
+      `${nama}: ${soal.length} soal, harus ${jumlah}`,
+    );
+    cek(
+      soal.every((s, i) => s.audio === `${awalan}${i + 1}.mp3`),
+      `${nama}: audionya harus ${awalan}1.mp3–${awalan}${jumlah}.mp3, urut`,
+    );
+  }
+  soalBicaraIbt(set).forEach(({ tugas, ke, teks }) => {
+    const nama =
+      tugas === "ulang" ? `Listen and Repeat ${ke}` : `Interview ${ke}`;
+    cekPanjang(cek, nama, tugas, teks);
+    cek(
+      teks.length <= PANJANG_UCAPAN,
+      `${nama}: lebih dari ${PANJANG_UCAPAN} huruf`,
+    );
+  });
+  const kata = ulang.soal.map((s) => hitungKata(s.teks));
+  cek(
+    kata.every((n, i) => !i || n >= kata[i - 1]) && kata[0] < kata.at(-1)!,
+    `Listen and Repeat: kalimatnya harus makin panjang, sekarang ${kata.join(", ")} kata`,
+  );
+};
+
 // ── Modul dan bagian ─────────────────────────────────────────────────────────
 
 const jumlahSoal = (kelompok: KelompokIbt[]) =>
@@ -339,27 +486,46 @@ export const periksaSetIbt = (set: SetIbt): string[] => {
     );
   });
 
-  kembar(
-    semuaKelompok(set.listening).flatMap((k) => ("audio" in k ? k.audio : [])),
-  ).forEach((a) => masalah.push(`Audio ${a}: dipakai lebih dari sekali`));
+  cekWriting(cek, set.writing);
+  cekSpeaking(cek, set);
+
+  kembar([
+    ...semuaKelompok(set.listening).flatMap((k) =>
+      "audio" in k ? k.audio : [],
+    ),
+    ...soalBicaraIbt(set).map((s) => s.audio),
+  ]).forEach((a) => masalah.push(`Audio ${a}: dipakai lebih dari sekali`));
 
   return [...masalah, ...soalKembarIbt([set])];
 };
 
-/** Paragraf, teks, rekaman, atau pertanyaan yang muncul lebih dari sekali di
+/** Tulisan dan ucapan di Writing dan Speaking. */
+const isiTulisBicara = (set: SetIbt): string[] => {
+  const { susun, email, diskusi } = set.writing;
+  return [
+    ...susun.map((s) => s.potongan.join(" ")),
+    email.situasi,
+    ...[diskusi.dosen, ...diskusi.siswa].map((x) => x.teks),
+    ...soalBicaraIbt(set).map((s) => s.teks),
+  ];
+};
+
+/** Paragraf, teks, rekaman, kalimat, atau pertanyaan yang muncul lebih dari sekali di
  * dalam dan antar set. */
 export const soalKembarIbt = (sets: SetIbt[]): string[] =>
   kembar(
-    sets
-      .flatMap((s) => [
-        ...semuaKelompok(s.reading),
-        ...semuaKelompok(s.listening),
-      ])
-      .flatMap((k) => [
-        isi(k),
-        ...soalPilihan(k).map((s) =>
-          ["tanya" in s ? s.tanya : "", ...s.pilihan].join(" "),
-        ),
-      ])
-      .map(polos),
+    [
+      ...sets
+        .flatMap((s) => [
+          ...semuaKelompok(s.reading),
+          ...semuaKelompok(s.listening),
+        ])
+        .flatMap((k) => [
+          isi(k),
+          ...soalPilihan(k).map((s) =>
+            ["tanya" in s ? s.tanya : "", ...s.pilihan].join(" "),
+          ),
+        ]),
+      ...sets.flatMap(isiTulisBicara),
+    ].map(polos),
   ).map((t) => `Kembar: "${t.slice(0, 60)}"`);

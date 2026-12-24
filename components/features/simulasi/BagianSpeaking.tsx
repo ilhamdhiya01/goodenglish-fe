@@ -7,6 +7,7 @@ import {
   type RecordedClip,
   useVoiceRecorder,
 } from "@/lib/hooks/useVoiceRecorder";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import { buatPemutar, type Pemutar } from "@/lib/simulasi/pemutar-listening";
 import { bersihkanRekaman, simpanRekaman } from "@/lib/simulasi/rekaman";
@@ -16,7 +17,12 @@ import {
   type SoalSpeaking,
   soalSpeaking,
 } from "@/lib/simulasi/soal-speaking";
+import { ISI_BAGIAN_IBT, JUDUL_TUGAS_IBT } from "@/lib/simulasi/tampilan-ibt";
 import { ISI_BAGIAN_IELTS } from "@/lib/simulasi/tampilan-ielts";
+import {
+  type SoalBicaraIbt,
+  soalBicaraIbt,
+} from "@/lib/simulasi/tulis-bicara-ibt";
 import { type CatatanBagian, idHasil } from "@/lib/simulasi/ujian";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useSimulasiStore } from "@/stores/useSimulasiStore";
@@ -29,6 +35,7 @@ import {
   PengujiBicara,
   Persiapan,
 } from "./LayarSpeaking";
+import { DengarIbt, RekamIbt } from "./LayarSpeakingIbt";
 import LayarUjian, { IsiTengah, TOMBOL } from "./LayarUjian";
 import { tanyaLewatiSpeaking } from "./tanya";
 import { useHalangan } from "./useMikrofon";
@@ -37,8 +44,10 @@ import { useHalangan } from "./useMikrofon";
 const BIT = 32_000;
 
 interface SatuSoalProps {
-  set: SetIelts;
-  soal: SoalSpeaking;
+  set: SetIelts | SetIbt;
+  soal: SoalSpeaking | SoalBicaraIbt;
+  /** Jumlah pertanyaan di seluruh Speaking. */
+  banyak: number;
   terakhir: boolean;
   coretan: string;
   ambilPemutar: () => Pemutar;
@@ -49,11 +58,12 @@ interface SatuSoalProps {
   onKeluar: () => void;
 }
 
-// Satu pertanyaan: penguji bicara, Part 2 bersiap, lalu merekam. Rekamannya
-// mulai sendiri dan berhenti sendiri di batas waktunya.
+// Satu pertanyaan: penguji bicara, IELTS Part 2 bersiap, lalu merekam.
+// Rekamannya mulai sendiri dan berhenti sendiri di batas waktunya.
 const SatuSoal = ({
   set,
   soal,
+  banyak,
   terakhir,
   coretan,
   ambilPemutar,
@@ -66,7 +76,13 @@ const SatuSoal = ({
   const [siapSejak, setSiapSejak] = useState(0);
   const [audioGagal, setAudioGagal] = useState(false);
   const now = useSekarang();
-  const { audio, part, detik } = soal;
+  const { audio, detik } = soal;
+  /** Kartu dan persiapan; hanya di IELTS Part 2. */
+  const part2 =
+    "readingAcademic" in set && "part" in soal && soal.part === 2
+      ? { kartu: set.speaking.part2.kartu, siap: detikSiap(set) }
+      : null;
+  const lamaSiap = part2?.siap ?? 0;
   const { start, stop, recording, seconds, error, clearError } =
     useVoiceRecorder({
       onRecorded: (k) => void onRekaman(k),
@@ -76,7 +92,7 @@ const SatuSoal = ({
   const galat = useHalangan(error);
   const halangan = audioGagal
     ? {
-        judul: "Suara penguji tidak bisa diputar",
+        judul: `${"tugas" in soal ? "Audionya" : "Suara penguji"} tidak bisa diputar`,
         teks: "Coba putar lagi. Jawabanmu yang sudah direkam tetap ada.",
       }
     : galat;
@@ -87,7 +103,7 @@ const SatuSoal = ({
     const p = ambilPemutar();
     const tamat = () => {
       setSiapSejak(Date.now());
-      setFase(part === 2 ? "siap" : "rekam");
+      setFase(lamaSiap ? "siap" : "rekam");
     };
     const rusak = () => setAudioGagal(true);
     p.el.addEventListener("ended", tamat);
@@ -104,9 +120,9 @@ const SatuSoal = ({
       p.el.removeEventListener("error", rusak);
       p.tutup();
     };
-  }, [dengar, audio, part, ambilPemutar]);
+  }, [dengar, audio, lamaSiap, ambilPemutar]);
 
-  const sisa = siapSejak + detikSiap(set) * 1000 - now;
+  const sisa = siapSejak + lamaSiap * 1000 - now;
   if (fase === "siap" && sisa <= 0) setFase("rekam");
 
   const rekam = fase === "rekam";
@@ -114,22 +130,30 @@ const SatuSoal = ({
     if (rekam) void start();
   }, [rekam, start]);
 
-  const { kartu } = set.speaking.part2;
-  const layar = {
-    tes: "ielts" as const,
-    judulHp: `Speaking · Part ${part}`,
-    subHp: `Part ${part} of 3`,
-    sub: `Speaking · Part ${part}`,
-    tahap: part,
-    onKeluar,
-  };
+  const layar =
+    "tugas" in soal
+      ? {
+          tes: "ibt" as const,
+          judulHp: JUDUL_TUGAS_IBT[soal.tugas],
+          subHp: `Speaking, ${soal.no} of ${banyak}`,
+          sub: `Speaking · ${JUDUL_TUGAS_IBT[soal.tugas]}`,
+          onKeluar,
+        }
+      : {
+          tes: "ielts" as const,
+          judulHp: `Speaking · Part ${soal.part}`,
+          subHp: `Part ${soal.part} of 3`,
+          sub: `Speaking · Part ${soal.part}`,
+          tahap: soal.part,
+          onKeluar,
+        };
 
   if (halangan && !recording) {
     const cobaLagi = () => {
       setAudioGagal(false);
       clearError();
       // Pertanyaannya diputar lagi; kartu Part 2 masih terbaca di layar.
-      if (part !== 2 || audioGagal) setFase("dengar");
+      if (!part2 || audioGagal) setFase("dengar");
       else void start();
     };
     return (
@@ -178,19 +202,25 @@ const SatuSoal = ({
           sampai penilaiannya selesai.
         </p>
       )}
-      {fase === "dengar" ? (
-        <PengujiBicara soal={soal} siap={detikSiap(set)} />
-      ) : fase === "siap" ? (
+      {"tugas" in soal ? (
+        rekam ? (
+          <RekamIbt soal={soal} jalan={recording} detik={seconds} />
+        ) : (
+          <DengarIbt soal={soal} />
+        )
+      ) : fase === "dengar" ? (
+        <PengujiBicara soal={soal} siap={lamaSiap} />
+      ) : part2 && fase === "siap" ? (
         <Persiapan
-          kartu={kartu}
+          kartu={part2.kartu}
           coretan={coretan}
           sisa={sisa}
           onCoret={(isi) => useSimulasiStore.getState().coret(isi)}
           onMulai={() => setFase("rekam")}
         />
-      ) : part === 2 ? (
+      ) : part2 ? (
         <BicaraPanjang
-          kartu={kartu}
+          kartu={part2.kartu}
           coretan={coretan}
           jalan={recording}
           detik={seconds}
@@ -211,7 +241,7 @@ const SatuSoal = ({
 };
 
 interface BagianSpeakingProps {
-  set: SetIelts;
+  set: SetIelts | SetIbt;
   lama: LamaAudio;
   /** Kosong sebelum dimulai. */
   catatan: CatatanBagian | undefined;
@@ -222,7 +252,17 @@ interface BagianSpeakingProps {
   onTutup: () => void;
 }
 
-// Speaking dari cek mikrofon sampai pertanyaan terakhir. Setelah dibuka ulang
+const semuaSoal = (set: SetIelts | SetIbt): (SoalSpeaking | SoalBicaraIbt)[] =>
+  "readingAcademic" in set ? soalSpeaking(set) : soalBicaraIbt(set);
+
+/** "Part 1, pertanyaan 3", "Listen and Repeat, kalimat 4". */
+const letak = (s: SoalSpeaking | SoalBicaraIbt): string => {
+  if ("tugas" in s)
+    return `${JUDUL_TUGAS_IBT[s.tugas]}, ${s.tugas === "ulang" ? "kalimat" : "pertanyaan"} ${s.ke}`;
+  return `Part ${s.part}${s.part === 2 ? "" : `, pertanyaan ${s.ke}`}`;
+};
+
+// Speaking IELTS dan iBT dari cek mikrofon sampai pertanyaan terakhir. Setelah dibuka ulang
 // mulai lagi dari pertanyaan pertama yang belum selesai direkam.
 const BagianSpeaking = ({
   set,
@@ -232,8 +272,9 @@ const BagianSpeaking = ({
   onKeluar,
   onTutup,
 }: BagianSpeakingProps) => {
-  const semua = useMemo(() => soalSpeaking(set), [set]);
+  const semua = useMemo(() => semuaSoal(set), [set]);
   const jawaban = catatan?.jawaban ?? {};
+  const ielts = "readingAcademic" in set;
   const kini = semua.find((s) => jawaban[s.no] === undefined);
   const [berkas] = useState(() =>
     semua.filter((s) => jawaban[s.no] === undefined).map((s) => s.audio),
@@ -289,11 +330,16 @@ const BagianSpeaking = ({
   if (!terbuka)
     return (
       <CekMikrofon
-        ringkas={`3 bagian, ${ISI_BAGIAN_IELTS.academic.speaking.lama}`}
+        tes={ielts ? "ielts" : "ibt"}
+        ringkas={
+          ielts
+            ? `3 bagian, ${ISI_BAGIAN_IELTS.academic.speaking.lama}`
+            : `${semua.length} soal, ${ISI_BAGIAN_IBT.speaking.menit} menit`
+        }
         lanjut={
           catatan &&
           kini &&
-          `Lanjut dari Part ${kini.part}${kini.part === 2 ? "" : `, pertanyaan ${kini.ke}`}. Jawaban sebelumnya sudah tersimpan.`
+          `Lanjut dari ${letak(kini)}. Jawaban sebelumnya sudah tersimpan.`
         }
         unduhan={unduhan}
         putarJalan={putarJalan}
@@ -313,7 +359,14 @@ const BagianSpeaking = ({
           const { hasil, nilaiAi } = useHasilSimulasiStore.getState();
           void bersihkanRekaman(owner, [
             idHasil(ujian!)!,
-            ...hasil.filter((h) => !nilaiAi[h.id]?.speaking).map((h) => h.id),
+            ...hasil
+              .filter(
+                (h) =>
+                  !nilaiAi[h.id]?.[
+                    h.tes === "ibt" ? "speaking-ibt" : "speaking"
+                  ],
+              )
+              .map((h) => h.id),
           ]);
           setTerbuka(true);
         }}
@@ -327,12 +380,17 @@ const BagianSpeaking = ({
       key={kini.no}
       set={set}
       soal={kini}
+      banyak={semua.length}
       terakhir={kini === semua.at(-1)}
       coretan={catatan?.coretan ?? ""}
       ambilPemutar={ambilPemutar}
       takTersimpan={takTersimpan}
       onRekaman={async ({ blob, seconds }) => {
+        // Dibaca ulang: tab lain bisa sudah menjawab soal ini, dan rekamannya
+        // tidak boleh tertimpa.
+        useSimulasiStore.getState().detak();
         const { owner, ujian } = useSimulasiStore.getState();
+        if (ujian!.bagian.speaking?.jawaban[kini.no] !== undefined) return;
         // Rekamannya dulu, baru jawabannya: yang tercatat pasti ada isinya.
         const aman = await simpanRekaman(
           owner,

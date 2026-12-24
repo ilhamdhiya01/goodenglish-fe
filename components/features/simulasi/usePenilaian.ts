@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 
-import type { HasilSimulasi, NilaiAi, TugasAi } from "@/lib/simulasi/data";
+import type {
+  HasilSimulasi,
+  NilaiTugas,
+  SemuaTugasAi,
+  TugasAi,
+} from "@/lib/simulasi/data";
+import type { SetIbt } from "@/lib/simulasi/ibt.types";
 import type { SetIelts } from "@/lib/simulasi/ielts.types";
 import { tugasHasil } from "@/lib/simulasi/penilaian";
 import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
@@ -11,9 +17,10 @@ import {
   usePenilaianStore,
 } from "@/stores/usePenilaianStore";
 
-export interface TugasDinilai {
-  tugas: TugasAi;
-  nilai?: NilaiAi;
+/** Bawaannya tugas IELTS. */
+export interface TugasDinilai<T extends SemuaTugasAi = TugasAi> {
+  tugas: T;
+  nilai?: NilaiTugas[T];
   /** Kosong sebelum dimulai dan setelah dinilai. */
   status?: StatusTugas;
   cobaLagi: () => void;
@@ -25,10 +32,10 @@ export interface TugasDinilai {
  */
 export const usePenilaian = (
   owner: string,
-  set: SetIelts | null,
+  set: SetIelts | SetIbt | null,
   h: HasilSimulasi | null,
   penilai?: Penilai,
-): TugasDinilai[] => {
+): TugasDinilai<SemuaTugasAi>[] => {
   const nilaiAi = useHasilSimulasiStore((s) => h && s.nilaiAi[h.id]);
   const status = usePenilaianStore((s) => s.status);
   const siap = set && h && set.id === h.set;

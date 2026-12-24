@@ -8,9 +8,9 @@ import {
   type DokumenSimulasi,
   gabungSimulasi,
   type HasilSimulasi,
-  type NilaiAi,
+  type NilaiTugas,
+  type SemuaTugasAi,
   type Tes,
-  type TugasAi,
   type Versi,
 } from "@/lib/simulasi/data";
 
@@ -25,7 +25,11 @@ interface HasilSimulasiState extends DataSimulasi {
    * tercatat sekali. */
   catat: (hasil: HasilSimulasi) => void;
   /** Nilai AI satu tugas. Yang sudah ada tidak pernah ditimpa. */
-  catatNilai: (id: string, tugas: TugasAi, nilai: NilaiAi) => void;
+  catatNilai: <T extends SemuaTugasAi>(
+    id: string,
+    tugas: T,
+    nilai: NilaiTugas[T],
+  ) => void;
   /** `isi` = target yang diisi sendiri. `versi` hanya di IELTS. */
   pilihTujuan: (
     tes: Tes,

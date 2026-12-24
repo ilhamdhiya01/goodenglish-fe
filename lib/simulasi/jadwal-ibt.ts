@@ -10,6 +10,7 @@ import {
 } from "@/lib/simulasi/jadwal";
 import type { LamaAudio } from "@/lib/simulasi/simulasi.types";
 import { nomorIbt } from "@/lib/simulasi/soal-ibt";
+import { soalBicaraIbt } from "@/lib/simulasi/tulis-bicara-ibt";
 import type { CatatanBagian } from "@/lib/simulasi/ujian";
 
 // Waktu TOEFL iBT. Reading satu jam per modul. Listening jamnya per soal dan
@@ -68,7 +69,7 @@ export const lamaModulIbt = (
 export const periksaAudioIbt = (set: SetIbt, lama: LamaAudio): string[] => {
   const { modul1, mudah, sulit } = set.listening;
   const masalah = periksaLama(
-    [...modul1, ...mudah, ...sulit].map((k) => k.audio),
+    [...modul1, ...mudah, ...sulit, ...soalBicaraIbt(set)].map((k) => k.audio),
     lama,
   );
   if (masalah.length || set.waktu) return masalah;

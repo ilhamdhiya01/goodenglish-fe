@@ -11,7 +11,9 @@ import {
   PERPUSTAKAAN,
   PETA,
   RAWA,
+  SPEAKING_CONTOH,
   TAGIHAN,
+  WRITING_CONTOH,
 } from "@/lib/simulasi/contoh/set-contoh-ibt";
 import type { KelompokDengar, SetIbt } from "@/lib/simulasi/ibt.types";
 
@@ -40,7 +42,12 @@ const kota = sebanyak(KOTA, 5);
 
 export const SET_PENUH_IBT: SetIbt = {
   id: "contoh-ibt-2",
-  waktu: { reading: [21 * 60, 9 * 60], jawab: 20 },
+  waktu: {
+    reading: [21 * 60, 9 * 60],
+    jawab: 20,
+    writing: [360, 420, 600],
+    wawancara: 45,
+  },
   reading: {
     modul1: nomori([
       KACA,
@@ -72,4 +79,6 @@ export const SET_PENUH_IBT: SetIbt = {
     ),
     sulit: nomori([...respons(3), kamera, kamera, peta, peta], 33),
   },
+  writing: WRITING_CONTOH,
+  speaking: SPEAKING_CONTOH,
 };

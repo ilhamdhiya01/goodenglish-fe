@@ -6,7 +6,10 @@ import type {
   KelompokRekaman,
   KelompokRespons,
   SetIbt,
+  SoalSusun,
   SoalTanya,
+  SpeakingIbt,
+  WritingIbt,
 } from "@/lib/simulasi/ibt.types";
 import type { EmpatPilihan, LamaAudio } from "@/lib/simulasi/simulasi.types";
 
@@ -312,11 +315,143 @@ export const dengan = <K extends KelompokRespons | KelompokRekaman>(
   audio: string,
 ): K => ({ ...k, audio });
 
+// Kalimat pertamanya dari mock; sisanya mengisi sepuluh soal.
+const SUSUN: Omit<SoalSusun, "no" | "bahas">[] = [
+  {
+    tanya: "Where did you find that jacket?",
+    potongan: ["I", "bought", "it", "at the market", "near my office"],
+    acak: [1, 2, 0, 4, 3],
+    akhir: ".",
+  },
+  {
+    tanya: "Are you coming to the picnic on Saturday?",
+    potongan: ["it", "depends on", "whether", "the weather", "gets better"],
+    acak: [2, 4, 1, 0, 3],
+    akhir: ".",
+  },
+  {
+    tanya: "I left my notebook in the lecture hall.",
+    potongan: ["do you", "remember", "which row", "you", "were sitting in"],
+    acak: [4, 2, 0, 3, 1],
+    akhir: "?",
+  },
+  {
+    tanya: "How was the cooking class last night?",
+    potongan: ["the teacher", "showed us", "how to", "make", "fresh pasta"],
+    acak: [3, 0, 4, 2, 1],
+    akhir: ".",
+  },
+  {
+    tanya: "Why is the library closed today?",
+    potongan: ["they are", "replacing", "the old", "carpet", "on every floor"],
+    acak: [2, 4, 1, 3, 0],
+    akhir: ".",
+  },
+  {
+    tanya: "The train to the airport was delayed again.",
+    potongan: ["did they", "tell you", "how long", "you", "had to wait"],
+    acak: [3, 1, 4, 0, 2],
+    akhir: "?",
+  },
+  {
+    tanya: "Did Sofia finish her presentation?",
+    potongan: ["she", "asked me", "to check", "the last", "two slides"],
+    acak: [4, 0, 2, 1, 3],
+    akhir: ".",
+  },
+  {
+    tanya: "What did you think of the new cafe?",
+    potongan: ["the coffee", "was good", "but", "the music", "was too loud"],
+    lain: [[3, 4, 2, 0, 1]],
+    acak: [2, 1, 4, 3, 0],
+    akhir: ".",
+  },
+  {
+    tanya: "My phone stopped working this morning.",
+    potongan: ["have you", "tried", "turning it off", "and", "on again"],
+    acak: [1, 3, 0, 4, 2],
+    akhir: "?",
+  },
+  {
+    tanya: "Who is going to water the plants while we are away?",
+    potongan: ["my neighbor", "said that", "she would", "be happy", "to do it"],
+    acak: [3, 1, 4, 0, 2],
+    akhir: ".",
+  },
+];
+
+/** Isi mock IbtSusun, IbtEmail, dan IbtDiskusi. */
+export const WRITING_CONTOH: WritingIbt = {
+  susun: SUSUN.map((s, i) => ({ ...s, no: i + 1, bahas })),
+  email: {
+    situasi:
+      "You borrowed a camera from the campus media centre for a class project. Today you noticed that the battery cover is missing.",
+    perintah:
+      "Write an email to Ms. Alvarez, who runs the centre. In your email, do the following:",
+    poin: [
+      "Explain what you found",
+      "Say what you have already tried",
+      "Ask what you should do next",
+    ],
+    kepada: "Ms. Alvarez",
+    subjek: "Missing battery cover",
+  },
+  diskusi: {
+    kelas: "city planning",
+    dosen: {
+      nama: "Dr. Okafor",
+      teks: "This week we are looking at how cities can reduce traffic. Some argue for higher parking fees, others for more buses. Which would work better, and why?",
+    },
+    siswa: [
+      {
+        nama: "Lena",
+        teks: "I would start with buses. People need another way to travel before you charge them more.",
+      },
+      {
+        nama: "Marco",
+        teks: "Fees change habits faster. In my town, the center was quieter within a month.",
+      },
+    ],
+  },
+};
+
+/** Konteksnya dari mock IbtDengarUlang; audionya bukan kalimat ini. */
+export const SPEAKING_CONTOH: SpeakingIbt = {
+  ulang: {
+    konteks:
+      "You are learning to welcome visitors to a science museum. Listen to your manager and repeat what she says. Repeat only once.",
+    soal: [
+      "Welcome to the museum.",
+      "The main entrance is over there.",
+      "Please leave your large bags at the desk.",
+      "The planetarium show starts every hour on the second floor.",
+      "You can touch anything in this room except the glass cases by the window.",
+      "If you would like a guided tour, you can sign up at the desk before noon.",
+      "Visitors who arrive after four can use the same ticket tomorrow, as long as they show it at the entrance.",
+    ].map((teks, i) => ({ audio: `u${i + 1}.mp3`, teks })),
+  },
+  wawancara: {
+    konteks:
+      "You have agreed to take part in a short study about how people travel around their city. The interviewer will ask you four questions.",
+    soal: [
+      "Thank you for joining me today. First, how do you usually get to work or school?",
+      "Can you describe a trip in your city that you enjoyed, and explain why you enjoyed it?",
+      "Some people say that cities should close their centers to private cars. Do you agree or disagree, and why?",
+      "Looking ahead, how do you think people in your city will travel twenty years from now, and what should the city do to prepare?",
+    ].map((teks, i) => ({ audio: `w${i + 1}.mp3`, teks })),
+  },
+};
+
 /** Modul 1: 14 soal Reading (12 berskor) dan 8 soal Listening (7 berskor), jadi
  * jalur sulit mulai dari 8 dan 5 benar. */
 export const SET_KECIL_IBT: SetIbt = {
   id: "contoh-ibt",
-  waktu: { reading: [120, 60], jawab: 10 },
+  waktu: {
+    reading: [120, 60],
+    jawab: 10,
+    writing: [90, 60, 60],
+    wawancara: 10,
+  },
   reading: {
     modul1: nomori([KACA, PENGUMUMAN_AIR, { ...KOTA, tanpaSkor: true }]),
     mudah: nomori([PASAR, TAGIHAN], 15),
@@ -347,6 +482,8 @@ export const SET_KECIL_IBT: SetIbt = {
       9,
     ),
   },
+  writing: WRITING_CONTOH,
+  speaking: SPEAKING_CONTOH,
 };
 
 /** Lama tiap tautan, sama dengan berkas aslinya di contoh-itp. */
@@ -362,4 +499,15 @@ export const LAMA_CONTOH_IBT: LamaAudio = {
   "a2.mp3": 5,
   "t1.mp3": 6,
   "t2.mp3": 6,
+  "u1.mp3": 2,
+  "u2.mp3": 2,
+  "u3.mp3": 2,
+  "u4.mp3": 2,
+  "u5.mp3": 2,
+  "u6.mp3": 2,
+  "u7.mp3": 2,
+  "w1.mp3": 3,
+  "w2.mp3": 3,
+  "w3.mp3": 3,
+  "w4.mp3": 3,
 };

@@ -1,15 +1,18 @@
 import type {
   BagianIbt,
   KelompokRekaman,
+  TugasBicara,
   TugasIbt,
+  TugasTulis,
 } from "@/lib/simulasi/ibt.types";
+import type { BagianAi } from "@/lib/simulasi/ielts.types";
 import type { IsiBagian } from "@/lib/simulasi/tampilan-itp";
 
 // Teks untuk layar TOEFL iBT.
 
 /** Isi satu set di halaman depan dan halaman set, sama di semua set rilis
  * (dijaga periksaSetIbt). Listening lebih lama di jalur sulit. */
-export const ISI_BAGIAN_IBT: Record<BagianIbt, IsiBagian> = {
+export const ISI_BAGIAN_IBT: Record<BagianIbt | BagianAi, IsiBagian> = {
   reading: {
     nama: "Reading",
     isi: "Lengkapi kata, teks sehari-hari, bacaan akademik",
@@ -22,6 +25,18 @@ export const ISI_BAGIAN_IBT: Record<BagianIbt, IsiBagian> = {
     soal: 47,
     menit: 29,
     lama: "25–29 menit",
+  },
+  writing: {
+    nama: "Writing",
+    isi: "Susun kalimat, email, diskusi kelas",
+    soal: 12,
+    menit: 23,
+  },
+  speaking: {
+    nama: "Speaking",
+    isi: "Ulangi kalimat, wawancara",
+    soal: 11,
+    menit: 8,
   },
 };
 
@@ -41,7 +56,10 @@ export const NAMA_TUGAS_IBT: Record<
 };
 
 /** Kepala layar soal di HP. */
-export const JUDUL_TUGAS_IBT: Record<TugasIbt, string> = {
+export const JUDUL_TUGAS_IBT: Record<
+  TugasIbt | TugasTulis | TugasBicara,
+  string
+> = {
   kata: "Complete the Words",
   harian: "Read in Daily Life",
   akademik: "Read an Academic Passage",
@@ -49,6 +67,11 @@ export const JUDUL_TUGAS_IBT: Record<TugasIbt, string> = {
   percakapan: "Listen to a Conversation",
   pengumuman: "Listen to an Announcement",
   kuliah: "Listen to an Academic Talk",
+  susun: "Build a Sentence",
+  email: "Write an Email",
+  diskusi: "Academic Discussion",
+  ulang: "Listen and Repeat",
+  wawancara: "Take an Interview",
 };
 
 /** Kalimat selama dan sesudah rekaman diputar. */

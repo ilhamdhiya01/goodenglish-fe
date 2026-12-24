@@ -50,7 +50,8 @@ export const ringkasanIbt = (
   const [n] = [...bagian].sort(
     (a, b) => tinggi(a) - tinggi(b) || salah(b) - salah(a),
   );
-  const s = salahTerbanyak(n);
+  // Mode Writing dan Speaking tidak punya bagian yang dihitung benar.
+  const s = n && salahTerbanyak(n);
   if (!s) return { kalimat, saran: null, sorot: null };
   return penuh
     ? {

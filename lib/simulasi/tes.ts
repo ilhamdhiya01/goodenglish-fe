@@ -83,7 +83,6 @@ export const INFO_TES: Record<Tes, InfoTes> = {
     nama: "TOEFL iBT",
     untuk: "Kuliah dan beasiswa luar negeri",
     pemilik: "ETS",
-    // Termasuk Writing dan Speaking (Tahap 4b).
     lama: "±90 menit",
     bagian: susun("ibt", ISI_BAGIAN_IBT),
     aturan: [

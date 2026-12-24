@@ -2,7 +2,7 @@
 
 Latihan tes utuh: TOEFL ITP, lalu TOEIC, IELTS, dan TOEFL iBT, 3 set per tes.
 Yang sudah tampil: TOEFL ITP, TOEIC, dan IELTS. TOEFL iBT baru punya layar
-ujian Reading dan Listening; hasil, pembahasan, Writing, dan Speaking belum ada.
+ujian keempat bagiannya; hasil, pembahasan, dan catatan AI belum ada.
 Rencana dan keputusan lengkapnya di
 `docs/simulasi-tes/RENCANA.md`, tampilannya di `docs/simulasi-tes/mock/`.
 
@@ -13,7 +13,7 @@ Rencana dan keputusan lengkapnya di
 - `stores/useHasilSimulasiStore.ts`: hasil dan tujuan (progress key `simulasi`);
   bentuk dan penggabungannya di `lib/simulasi/data.ts`
 - `stores/usePenilaianStore.ts` dan `services/simulasi.service.ts`: penilaian
-  AI IELTS Writing dan Speaking
+  AI Writing dan Speaking (IELTS dan TOEFL iBT)
 - `const/simulasi-tujuan.constant.ts`, `const/kontak.constant.ts` (nomor
   WhatsApp admin; selama kosong tombolnya tidak tampil)
 - `components/features/simulasi/`: akarnya `Simulasi.tsx` (halaman depan,
@@ -165,8 +165,9 @@ Rencana dan keputusan lengkapnya di
 - Hasil: `HasilIelts.tsx`, susunannya (`KerangkaHasil.tsx`) dipakai bersama
   `Hasil.tsx` (ITP dan TOEIC). Kalimat target dan saran di `saran-ielts.ts`,
   hanya dari band yang boleh tampil.
-- `teruji` di props = `BAND_AI_TERUJI`; hanya diganti di pintu coba dan test.
-  Setelah penilainya teruji cukup mengubah konstantanya.
+- `teruji` di props kosong = konstanta tiap tesnya (`BAND_AI_TERUJI` untuk
+  IELTS, `BAND_AI_IBT_TERUJI` untuk iBT); hanya diisi di pintu coba dan test.
+  Setelah penilainya teruji cukup mengubah konstanta tes itu.
 - Keadaan penilaian (dinilai, gagal, jatah habis, tidak dijawab, rekaman tidak
   ada) hanya ditulis di `KabarNilai.tsx`, dipakai hasil dan `CatatanAi.tsx`.
 - Pembahasan: `soalBahasIelts` (`bahas-ielts.ts`), `BahanIelts.tsx` (naskah atau
@@ -195,8 +196,8 @@ Rencana dan keputusan lengkapnya di
 - Jalur dihitung `jalurDari` dari soal berskor modul 1 dan disimpan saat modul 2
   dimulai, bukan saat modul 1 ditutup, karena waktu bisa habis tanpa isi soalnya
   dimuat. Hasilnya sama, karena jawabannya sudah terkunci.
-- `selesaikan` di iBT wajib menyebut modulnya, supaya konfirmasi yang terlambat
-  di tab lain tidak menutup modul 2.
+- `selesaikan` di iBT wajib menyebut modul atau tugas Writing-nya, supaya
+  konfirmasi yang terlambat di tab lain tidak menutup yang sesudahnya.
 - Listening: jam per soal, jadi jadwalnya bergeser tiap Next. Yang disimpan
   kapan Next ditekan (`modul.next`); `buatJadwalIbt` membuat fungsi yang
   menghitung jadwal dari catatan itu. Ke store berikan fungsinya, bukan
@@ -207,7 +208,26 @@ Rencana dan keputusan lengkapnya di
 - Soal tanpa skor (`tanpaSkor` di kelompoknya, hanya di modul 1) ikut dibahas,
   tetapi tidak dihitung di jalur, `benar`, dan rincian hasil.
 - Hasil menyimpan `jalur` per bagian; tanpa itu hasil iBT tidak dibaca. Band dari
-  `bandIbt`. Band total null sampai Tahap 4b.
+  `bandIbt`.
+- Writing (`CatatanBagian.tulis`): tiga tugas dengan jam sendiri, 6, 7, dan 10
+  menit. Hanya bisa maju: yang disimpan soal yang terbuka (`no`, 1–12), dan
+  jawaban untuk soal lain ditolak. Begitu satu tugas ditutup atau habis, jam
+  berikutnya langsung berjalan, juga selama aplikasi ditutup. `selesai` = habisnya
+  tugas yang terbuka.
+- Jawaban Build a Sentence = deret indeks potongannya ("201"), dibandingkan
+  sebagai kalimat (`nilaiSusun`): potongan yang sama boleh bertukar tempat.
+- Speaking tanpa batas waktu, seperti IELTS. Lama rekaman ulangan 8, 10, atau 12
+  detik dari jumlah katanya (`detikUlang`), wawancara 45. Pertanyaan yang sudah
+  punya jawaban ditolak, jadi tidak bisa direkam dua kali.
+- Penilaian memakai mesin yang sama dengan IELTS (`usePenilaianStore`), dengan
+  tugas `email`, `discussion`, dan `speaking-ibt`. Bentuk nilainya lain: satu
+  nilai 0–5 per tugas atau per soal, dan kriterianya tanpa angka (`NilaiTugas`).
+- Band Writing dan Speaking dari persentase (`bandAiIbt`), tabel buatan sendiri.
+  Selama `BAND_AI_IBT_TERUJI` false, band Writing, Speaking, dan total serta
+  nilai 0–5 tidak boleh tampil: ambil lewat `nilaiJawabanIbt`, `nilaiTugasIbt`,
+  atau `skorPenuh`, jangan dari `nilaiAi`. Jumlah benar Build a Sentence boleh.
+- Hasil dari sebelum Writing dan Speaking ada tidak punya `jawaban.writing`:
+  tidak dikirim ke penilai, dan totalnya null.
 - Set contoh: `contoh-ibt` dan `contoh-ibt-3` (kecil, semua jenis tugas) dan
   `contoh-ibt-2` (jumlah soal dan waktu asli). Audionya tautan ke `contoh-itp`,
   jadi tidak sama dengan naskahnya.
@@ -235,6 +255,11 @@ Rencana dan keputusan lengkapnya di
   `set-rilis.test.ts`.
 - Bagian pertama ujian penuh adalah Reading, jadi `useUjian` langsung
   memulainya.
+- Writing: `BagianWritingIbt` (email dan diskusi) dan `SusunKalimat`. Tidak ada
+  Back. Next di soal 10, 11, dan 12 menanyakan dulu (`tanyaSelesaiTugas`).
+- Speaking: alurnya `BagianSpeaking` yang sama dengan IELTS, isinya
+  `LayarSpeakingIbt.tsx`. Tidak ada tombol sama sekali, dan kalimat atau
+  pertanyaannya tidak ditulis. Waktunya menghitung mundur.
 
 ### Layar ujian IELTS
 

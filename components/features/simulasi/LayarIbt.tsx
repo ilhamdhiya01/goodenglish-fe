@@ -2,7 +2,7 @@ import React from "react";
 import { LuChevronLeft } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
-import type { BagianIbt, TugasIbt } from "@/lib/simulasi/ibt.types";
+import type { BagianIbt, TugasIbt, TugasTulis } from "@/lib/simulasi/ibt.types";
 import type { Modul } from "@/lib/simulasi/soal-ibt";
 import { JUDUL_TUGAS_IBT } from "@/lib/simulasi/tampilan-ibt";
 import { NAMA_BAGIAN } from "@/lib/simulasi/tampilan-itp";
@@ -16,14 +16,19 @@ interface Tombol {
 }
 
 interface LayarIbtProps {
-  bagian: BagianIbt;
-  modul: Modul;
-  tugas: TugasIbt;
+  bagian: BagianIbt | "writing";
+  /** Writing tidak bermodul. */
+  modul?: Modul;
+  tugas: TugasIbt | TugasTulis;
   /** "4 of 35", atau "13–14 of 32" selama rekamannya diputar. */
   posisi: string;
   /** Kosong selama audio diputar. */
   sisa?: number;
   perSoal?: boolean;
+  /** Warna timer saat waktunya hampir habis (Writing). */
+  hampirHabis?: boolean;
+  /** HP: di kiri tombol bawah. */
+  kiri?: React.ReactNode;
   /** Listening tidak punya. */
   back?: Tombol;
   /** Kosong selama rekaman yang soalnya belum terlihat. */
@@ -34,7 +39,7 @@ interface LayarIbtProps {
 
 const KECIL = "px-3.5!";
 
-// Layar soal iBT. Back dan Next ada di kepala layar di desktop, dan di bawah di
+// Layar soal iBT selain Speaking. Back dan Next ada di kepala layar di desktop, dan di bawah di
 // HP, juga saat papan ketik terbuka.
 const LayarIbt = ({
   bagian,
@@ -43,6 +48,8 @@ const LayarIbt = ({
   posisi,
   sisa,
   perSoal,
+  hampirHabis,
+  kiri,
   back,
   next,
   onKeluar,
@@ -54,10 +61,11 @@ const LayarIbt = ({
       tes="ibt"
       judulHp={JUDUL_TUGAS_IBT[tugas]}
       subHp={`${nama}, ${posisi}`}
-      sub={`${nama} · Module ${modul}`}
+      sub={`${nama} · ${modul ? `Module ${modul}` : JUDUL_TUGAS_IBT[tugas]}`}
       posisi={posisi}
       sisa={sisa}
       perSoal={perSoal}
+      hampirHabis={hampirHabis}
       aksi={
         next && (
           <>
@@ -89,6 +97,7 @@ const LayarIbt = ({
       {children}
       {next && (
         <footer className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:hidden">
+          {kiri && <div className="mr-auto">{kiri}</div>}
           {back && (
             <Button
               aria-label="Back"
