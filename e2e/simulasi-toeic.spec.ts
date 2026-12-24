@@ -678,7 +678,11 @@ for (const [no, muat] of [
       ).map((m) => [m.refId, m.count, m.source]);
     const sekali = [[`${set.id}:part5:101`, 1, "Simulasi"]];
     await expect.poll(buku).toEqual(sekali);
+    // Reload tetap di hasilnya; membuka menu lagi juga tidak mencatat ulang.
     await page.reload();
+    await expect(judul(page, "5–60")).toBeVisible();
+    expect(buku()).toEqual(sekali);
+    await page.goto("/simulasi");
     await expect(tombol(page, /^TOEIC/)).toBeVisible();
     expect(buku()).toEqual(sekali);
   });
