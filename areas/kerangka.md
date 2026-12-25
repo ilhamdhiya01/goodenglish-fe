@@ -7,7 +7,6 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 ## Lingkup
 
 - `app/layout.tsx`
-- `app/page.tsx`
 - `app/not-found.tsx`
 - `app/error.tsx`
 - `app/manifest.ts`

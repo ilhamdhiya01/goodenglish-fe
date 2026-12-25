@@ -1,0 +1,105 @@
+.landing {
+  .beda .kepala {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .beda table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .beda th,
+  .beda td {
+    text-align: left;
+    vertical-align: top;
+    font-weight: 500;
+    padding: 1px;
+  }
+  .beda .g {
+    background: var(--biru);
+    color: #fff;
+  }
+  @media (max-width: 699px) {
+    .beda .kepala {
+      margin-bottom: 22px;
+    }
+    .beda thead {
+      display: none;
+    }
+    .beda tbody,
+    .beda tr,
+    .beda th,
+    .beda td {
+      display: block;
+    }
+    .beda tr {
+      padding-bottom: 14px;
+    }
+    .beda tbody th {
+      font: 700 20px/1.2 var(--judul);
+      margin-bottom: 4px;
+    }
+    .beda td {
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+    .beda td:not(.g)::before {
+      content: "Chatbot AI: ";
+      font-weight: 800;
+    }
+    .beda td.g {
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 7px;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+  @media (min-width: 700px) {
+    .beda .kepala {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .beda th,
+    .beda td {
+      padding: 12px 26px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16.5px;
+      line-height: 1.45;
+    }
+    .beda tbody th {
+      font: 700 21px/1.25 var(--judul);
+      padding-left: 0;
+      width: 24%;
+    }
+    .beda td {
+      width: 36%;
+    }
+    .beda thead th {
+      font-weight: 700;
+      font-size: 15.5px;
+      vertical-align: bottom;
+    }
+    .beda .g {
+      border-color: #4a7be4;
+      padding-inline: 30px;
+    }
+    .beda thead .g {
+      border-radius: 22px 22px 0 0;
+      font: 800 24px var(--judul);
+      padding-top: 22px;
+    }
+    .beda tbody tr:last-child .g {
+      border-radius: 0 0 22px 22px;
+      border: 0;
+      padding-bottom: 24px;
+    }
+    .beda tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  }
+}

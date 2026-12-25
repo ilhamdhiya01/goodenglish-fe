@@ -47,6 +47,12 @@ const nextConfig: NextConfig = {
         { key: "Content-Type", value: "application/javascript; charset=utf-8" },
       ],
     },
+    // "/" depends on the session cookie (proxy.ts): the landing page must not
+    // be kept and shown to someone who has signed in since.
+    {
+      source: "/",
+      headers: [{ key: "Cache-Control", value: "private, no-cache" }],
+    },
     // Practice test audio and photos: kept by the browser for a week, so a
     // replaced file needs a new name. `private` because they need a session
     // (proxy.ts) and a CDN copy would skip that check; without the cookie the

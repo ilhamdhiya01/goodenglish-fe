@@ -1,0 +1,15 @@
+/* Gaya landing page. Semua aturannya ada di dalam `.landing`, jadi tidak bocor ke
+   aplikasi. Urutannya penting: bagian yang di bawah menang. */
+@import "./gaya/dasar.css";
+@import "./gaya/kedai.css";
+@import "./gaya/malam.css";
+@import "./gaya/beda.css";
+@import "./gaya/situasi.css";
+@import "./gaya/sehari.css";
+@import "./gaya/latihan.css";
+@import "./gaya/level.css";
+@import "./gaya/simulasi.css";
+@import "./gaya/mulai.css";
+@import "./gaya/tanya.css";
+@import "./gaya/penutup.css";
+@import "./gaya/lapisan.css";

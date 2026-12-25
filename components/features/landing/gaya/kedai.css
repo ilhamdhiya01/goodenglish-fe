@@ -1,0 +1,572 @@
+.landing {
+  .kedai {
+    background: var(--biru);
+    color: #fff;
+    padding: 0;
+    overflow: clip;
+  }
+  .tenda {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 143%;
+    max-width: none;
+    height: 72px;
+    z-index: 6;
+    overflow: visible;
+    transform: scale(0.7);
+    transform-origin: 0 0;
+  }
+  .kedai .lantai {
+    display: grid;
+    padding-top: 72px;
+  }
+  .kata {
+    display: grid;
+    gap: 14px;
+  }
+  .kata .lead {
+    color: #e9f0ff;
+  }
+  .bar {
+    position: relative;
+    height: 244px;
+    margin-inline: calc(var(--sisi) * -1);
+  }
+  .bar > svg:not(.gelas) {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .bar .gegi {
+    position: absolute;
+    right: 18px;
+    bottom: -26px;
+    width: 206px;
+    height: 206px;
+    z-index: 2;
+    transform-origin: 50% 90%;
+  }
+  .bar .gegi img {
+    width: 100%;
+  }
+  .slab {
+    position: absolute;
+    inset: auto 0 0;
+    height: 18px;
+    margin-bottom: -18px;
+    background: #d2744b;
+    z-index: 3;
+  }
+  .ucapan {
+    position: absolute;
+    z-index: 4;
+    left: var(--sisi);
+    top: 22px;
+    max-width: 222px;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 14px 10px 14px 18px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    transform-origin: 85% 110%;
+  }
+  .ucapan::after {
+    content: "";
+    position: absolute;
+    right: 26px;
+    bottom: -17px;
+    border: solid transparent;
+    border-width: 18px 0 0 24px;
+    border-top-color: #fff;
+  }
+  .ucapan b {
+    display: block;
+    font: 700 21px/1.15 var(--judul);
+  }
+  .ucapan small {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+  .ucapan.muncul {
+    animation: muncul 0.45s var(--pantul);
+  }
+  .gelas {
+    position: absolute;
+    z-index: 4;
+    bottom: -8px;
+    width: 52px;
+    height: 66px;
+    overflow: visible;
+    opacity: 0;
+    transform: translateX(90px);
+  }
+  .gelas.saji {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.6s var(--ease),
+      opacity 0.2s;
+  }
+  .g1 {
+    right: 206px;
+  }
+  .g2 {
+    right: 150px;
+  }
+  .gelas.g2.saji {
+    transition-delay: 0.16s;
+  }
+  .giliran {
+    position: relative;
+    z-index: 5;
+    margin-inline: calc(var(--sisi) * -1);
+    padding: 30px var(--sisi) 14px;
+    background: var(--terakota-t);
+    min-height: 256px;
+    display: grid;
+    align-content: start;
+  }
+  .kedai .aksi {
+    margin-inline: calc(var(--sisi) * -1);
+    padding: 0 var(--sisi) 22px;
+    background: var(--terakota-t);
+  }
+  @media (max-width: 699px) {
+    .kedai .aksi .garis,
+    .hp-tidak {
+      display: none;
+    }
+  }
+  .kedai .aksi .kecil {
+    width: 100%;
+  }
+  .meja {
+    background: var(--terakota-t);
+    position: relative;
+    z-index: 3;
+  }
+  .fakta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+    padding-block: 16px 20px;
+    border-top: 1.5px solid #b9663f;
+  }
+  .fakta b {
+    display: block;
+    white-space: nowrap;
+    font: 800 23px/1.1 var(--judul);
+  }
+  @media (max-width: 699px) {
+    .fakta b {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+  }
+  @media (max-width: 380px) {
+    .fakta b {
+      font-size: 18px;
+    }
+  }
+  .fakta span {
+    font-size: 14px;
+    line-height: 1.35;
+    display: block;
+  }
+
+  .tugas {
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .tugas span {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .kubilang {
+    justify-self: end;
+    background: var(--tint);
+    color: var(--ink);
+    border-radius: 18px 18px 4px 18px;
+    padding: 9px 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    max-width: 92%;
+    overflow-wrap: anywhere;
+    animation: muncul 0.35s var(--pantul);
+    transform-origin: 100% 100%;
+  }
+  .jawab {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .jawab button.p {
+    min-height: 48px;
+    text-align: left;
+    border: 0;
+    border-radius: 18px 18px 4px 18px;
+    background: #fff;
+    color: var(--ink);
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3;
+    transition:
+      transform 0.2s var(--ease),
+      background 0.15s;
+  }
+  .jawab button.p:hover {
+    background: var(--kuning);
+    transform: translateX(-4px);
+  }
+  .isian {
+    display: flex;
+    gap: 8px;
+  }
+  .isian input {
+    width: 100%;
+    min-height: 52px;
+    border: 1.5px solid var(--control);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+  .isian input::placeholder {
+    color: #6e6c65;
+    opacity: 1;
+  }
+  .isian .btn {
+    width: auto;
+    flex: none;
+  }
+  .asing {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .struk {
+    background: #fff;
+    color: var(--ink);
+    padding: 18px 18px 26px;
+    display: grid;
+    gap: 10px;
+    animation: cetak 0.8s cubic-bezier(0.3, 0.6, 0.4, 1);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 9px),
+      95% 100%,
+      90% calc(100% - 9px),
+      85% 100%,
+      80% calc(100% - 9px),
+      75% 100%,
+      70% calc(100% - 9px),
+      65% 100%,
+      60% calc(100% - 9px),
+      55% 100%,
+      50% calc(100% - 9px),
+      45% 100%,
+      40% calc(100% - 9px),
+      35% 100%,
+      30% calc(100% - 9px),
+      25% 100%,
+      20% calc(100% - 9px),
+      15% 100%,
+      10% calc(100% - 9px),
+      5% 100%,
+      0 calc(100% - 9px)
+    );
+  }
+  .struk .jd {
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .struk .jd span {
+    font: 600 13.5px var(--font);
+    color: var(--ink-2);
+  }
+  .struk li {
+    border-top: 1.5px dashed #cfcabd;
+    padding-top: 9px;
+    display: grid;
+    gap: 1px;
+  }
+  .struk ul {
+    display: grid;
+    gap: 9px;
+  }
+  .struk s,
+  .salah {
+    color: var(--bad);
+  }
+  .struk li b {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .struk li .kecil {
+    color: var(--ink-2);
+  }
+  .ulir {
+    text-decoration: underline wavy var(--bad) 2px;
+    text-underline-offset: 5px;
+    color: var(--bad);
+  }
+
+  .mesin {
+    display: none;
+  }
+  @media (min-width: 1500px) {
+    .mesin {
+      display: inline;
+    }
+  }
+  .uap {
+    animation: uap 2.6s ease-in-out infinite;
+    opacity: 0;
+  }
+  .uap:nth-of-type(2) {
+    animation-delay: 0.9s;
+  }
+  .uap:nth-of-type(3) {
+    animation-delay: 1.7s;
+  }
+  .lampu {
+    display: none;
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: ayun 5s ease-in-out infinite alternate;
+  }
+  .lampu.b {
+    animation-delay: -2.2s;
+  }
+  .gegi.napas {
+    animation: napas 3.2s ease-in-out infinite;
+  }
+
+  @media (min-width: 900px) {
+    .kedai .lantai {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      grid-template-rows: 1fr auto 26px;
+      column-gap: 36px;
+      height: clamp(590px, 100svh - 196px, 700px);
+      padding-top: 0;
+    }
+    .tenda {
+      width: 100%;
+      transform: none;
+    }
+    .kata {
+      grid-area: 1/1;
+      align-content: end;
+      gap: 20px;
+      padding-bottom: 26px;
+    }
+    .kedai .aksi {
+      grid-area: 2/1;
+      background: none;
+      margin: 0;
+      padding: 0 0 52px;
+    }
+    .bar {
+      grid-area: 1/2/4/3;
+      height: auto;
+      margin: 0;
+    }
+    .bar .gegi {
+      right: 4px;
+      width: 296px;
+      height: 296px;
+      bottom: -32px;
+    }
+    .slab {
+      display: none;
+    }
+    .lampu {
+      display: inline;
+    }
+    .kedai .aksi {
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .kedai .aksi .btn {
+      padding-inline: 16px;
+      white-space: nowrap;
+    }
+    .ucapan {
+      left: 0;
+      top: 118px;
+      max-width: 290px;
+      padding: 18px 12px 18px 22px;
+    }
+    .ucapan b {
+      font-size: 26px;
+    }
+    .ucapan small {
+      font-size: 14.5px;
+    }
+    .ucapan::after {
+      right: 20px;
+    }
+    .giliran {
+      grid-area: 1/2/4/3;
+      align-self: end;
+      justify-self: start;
+      width: 326px;
+      min-height: 0;
+      margin: 0 0 -38px;
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 16px 0 -8px rgb(18 29 69/0.22);
+    }
+    .giliran .jawab button.p {
+      background: var(--tint);
+    }
+    .giliran .jawab button.p:hover {
+      background: var(--kuning);
+    }
+    .giliran.cetak {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .giliran .asing {
+      color: var(--warn);
+    }
+    .gelas {
+      width: 66px;
+      height: 84px;
+      bottom: -14px;
+    }
+    .g1 {
+      right: 236px;
+    }
+    .g2 {
+      right: 164px;
+    }
+    .meja {
+      border-top: 24px solid #d2744b;
+    }
+    .fakta {
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      border: 0;
+      padding-block: 28px 28px;
+    }
+    .fakta li {
+      display: grid;
+      align-content: start;
+    }
+    .fakta li:last-child {
+      padding-right: 0;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1179px) {
+    .bar .gegi {
+      right: 0;
+      width: 250px;
+      height: 250px;
+    }
+    .g1 {
+      right: 120px;
+    }
+    .g2 {
+      right: 52px;
+    }
+    .giliran {
+      width: 310px;
+    }
+    h1 {
+      font-size: clamp(40px, 4.4vw, 50px);
+    }
+    .kata {
+      gap: 14px;
+    }
+    .kata .lead {
+      font-size: 16.5px;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1023px) {
+    .giliran {
+      width: 268px;
+      padding: 14px;
+    }
+    .isian .btn {
+      padding-inline: 12px;
+    }
+    .bar .gegi {
+      width: 206px;
+      height: 206px;
+      right: -14px;
+      bottom: -22px;
+    }
+    .g1 {
+      right: 104px;
+    }
+    .g2 {
+      right: 40px;
+    }
+  }
+}
+@keyframes muncul {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes cetak {
+  from {
+    transform: translateY(-22px) scaleY(0.12);
+    transform-origin: 50% 0;
+  }
+  to {
+    transform-origin: 50% 0;
+  }
+}
+@keyframes uap {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+@keyframes ayun {
+  from {
+    transform: rotate(-0.9deg);
+  }
+  to {
+    transform: rotate(0.9deg);
+  }
+}
+@keyframes napas {
+  50% {
+    transform: translateY(-5px) rotate(1.2deg);
+  }
+}
