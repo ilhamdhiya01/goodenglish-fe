@@ -17,6 +17,7 @@ const ROUTES = [
   "/cheatsheet",
   "/admin/tokens",
   "/dev/ui",
+  "/dev/landing",
 ];
 
 const globalSetup = async (config: FullConfig) => {
