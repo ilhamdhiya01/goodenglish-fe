@@ -26,7 +26,7 @@ const Modal = ({ label, onClose, size = "md", children }: ModalProps) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex animate-[fade-in_200ms_var(--ease-lompat)] overflow-y-auto bg-ink/40 md:items-start md:justify-center md:px-4 md:py-[max(16px,6vh)]"
+      className="fixed inset-0 z-50 flex animate-[fade-in_200ms_var(--ease-lompat)] overflow-y-auto bg-scrim md:items-start md:justify-center md:px-4 md:py-[max(16px,6vh)]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

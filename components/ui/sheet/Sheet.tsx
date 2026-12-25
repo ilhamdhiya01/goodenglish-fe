@@ -42,7 +42,7 @@ const Sheet = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex animate-[fade-in_200ms_var(--ease-lompat)] items-end justify-center bg-ink/40"
+      className="fixed inset-0 z-50 flex animate-[fade-in_200ms_var(--ease-lompat)] items-end justify-center bg-scrim"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

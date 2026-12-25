@@ -62,6 +62,11 @@
   --color-accent-mark: #f0d3c5; /* garis bawah tebal pada kata target */
   --color-accent-wash: #fbf4ef; /* isi kartu yang sedang giliran (Card ink) */
   --color-on-accent: #ffffff; /* teks di atas accent dan bad */
+  --color-scrim: color-mix(
+    in oklab,
+    var(--color-ink) 40%,
+    transparent
+  ); /* latar di belakang dialog dan lembar */
   --color-accent-on-dark: #f0a585; /* "English" pada logo di latar gelap/biru */
 
   /* Semantik */
@@ -177,7 +182,6 @@
   --edge-offset: inset 0 -2px 0;
   --edge-card-offset: inset 0 -3px 0;
   --card-border: 2px; /* tebal garis Card */
-  --speak-border: 0px; /* garis tombol speaker */
   --progress-border: 0px; /* garis rel ProgressBar */
   --mark-height: 8px; /* garis bawah kata target */
   --sheet-radius: 22px; /* sudut atas lembar bawah (Sheet) di HP */
@@ -201,7 +205,7 @@
   }
 }
 /* Tema Terang (tanpa data-theme): datar, garis 1px tanpa tepi bawah tebal,
-   di HP maupun desktop. Gelap, Retro dan Buku tulis tetap tebal. */
+   di HP maupun desktop. Retro, Buku tulis, dan Gelap di HP tetap tebal. */
 :root:not([data-theme]) {
   --edge-offset: 0 0 0;
   --edge-card-offset: 0 0 0;
@@ -248,93 +252,109 @@
     display: none;
   }
 }
-/* flat: = tema Terang (blok di atas) di semua lebar, untuk komponen dasar:
-   garis 1px dan tombol rata. :where() menjaga bobotnya setara satu kelas,
-   jadi hover:/focus:/disabled: tetap menang. */
+/* flat: = tema Terang (blok di atas) di semua lebar, dan Gelap di desktop,
+   untuk komponen dasar: garis 1px dan tombol rata. :where() menjaga bobotnya
+   setara satu kelas, jadi hover:/focus:/disabled: tetap menang. */
 @custom-variant flat {
   &:where(:root:not([data-theme]) *) {
     @slot;
+  }
+  @media (min-width: 43.75rem) {
+    &:where([data-theme="gelap"] *) {
+      @slot;
+    }
   }
 }
 
 /* Tema pilihan pelajar (Menu akun › Tema), dipasang sebagai data-theme di
    <html> oleh lib/theme/theme.ts sebelum halaman tampil. Tanpa atribut =
    Terang, nilai di atas. Nilainya mengikuti mock di kanvas desain
-   (GoodEnglish — Mock tema), termasuk warna tombol utama: hijau di Gelap,
+   (GoodEnglish — Mock tema), termasuk warna tombol utama:
    bata di Retro. Kontrasnya dicek di lib/theme/__tests__. */
+/* Gelap: versi malam dari Terang. Netral hangat, satu aksen terakota yang
+   dinyalakan, dan permukaan makin terang makin dekat ke pengguna. */
 :root[data-theme="gelap"] {
   color-scheme: dark;
-  --color-paper: #13161b;
-  --color-surface: #1e232b;
-  --color-chrome: #1e232b;
-  --color-sunken: #262c35;
-  --color-chip: #262c35;
-  --color-ink: #e7eaf0;
-  --color-ink-2: #a9b2bf;
-  --color-ink-3: #98a2af;
-  --color-line: #343b47;
-  --color-control: #e7eaf0;
-  --color-track: #1e232b;
-  --color-empty: #2c333e;
-  --color-heat-1: #2f5e48;
-  --color-heat-2: #3f9a6b;
-  --color-heat-3: #5ccb8f;
-  --color-accent: #5ccb8f;
-  --color-accent-edge: #5ccb8f;
-  --color-accent-tint: #1f2c47;
-  --color-orb: #22352b;
-  --color-bubble-a: #22352b;
-  --color-bubble-b: #1f2c47;
-  --color-wave-b: #8fb0ff;
-  --color-orbit-well: #171b22;
-  --color-orbit-raise: #262c35;
-  --color-orbit-edge: #4a5364;
-  --color-orbit-accent-edge: #3f9c6a;
-  --color-orbit-on: #0e1116;
-  --color-accent-line: #4c6ab0;
-  --color-accent-mark: #8fb0ff;
-  --color-accent-wash: #1f2c47;
-  --color-on-accent: #0e1116;
-  --color-accent-on-dark: #8fb0ff;
-  --color-ok: #5ccb8f;
-  --color-ok-bg: #18352a;
-  --color-ok-line: #5ccb8f;
-  --color-bad: #ff8a80;
-  --color-bad-edge: #e0645a;
-  --color-bad-bg: #3a2222;
-  --color-bad-line: #7a4040;
-  --color-warn: #f0b45a;
-  --color-warn-bg: #3a2f18;
-  --color-ilustrasi: #f0b45a;
-  --color-link: #e7eaf0;
-  --color-link-line: #e7eaf0;
-  --color-nav-active: #4a4320;
-  --color-nav-active-line: #6b5f2a;
-  --color-nav-icon: #e7eaf0;
-  --color-active: #4a4320;
-  --color-active-line: #6b5f2a;
-  --color-on-active: #e7eaf0;
-  --color-pill-on: #e7eaf0;
-  --color-pill-on-line: #e7eaf0;
-  --color-on-pill-on: #1e232b;
-  --color-speak: #4a4320;
-  --color-speak-hover: #6b5f2a;
-  --color-on-speak: #e7eaf0;
-  --color-hi: #4a4320;
-  --color-note: #262c35;
-  --color-note-line: #343b47;
-  --color-rumus: #1e232b;
-  --color-progress: #8fb0ff;
-  --color-bubble-me: #8fb0ff;
-  --color-field: #1e232b;
-  --color-turn: #1e232b;
-  --color-turn-line: #e7eaf0;
-  --color-step: #4a4320;
-  --color-on-step: #e7eaf0;
-  --color-on-bubble-me: #0e1116;
-  --color-brand: #2f6fed;
-  --color-badge: transparent;
-  --color-sorot: #4a4320;
+  /* Permukaan: makin dekat ke pengguna, makin terang */
+  --color-chrome: #141211;
+  --color-paper: #1b1917;
+  --color-surface: #262320;
+  --color-sunken: #312d29;
+  --color-chip: #3a3531;
+  --color-field: #312d29;
+  /* Teks */
+  --color-ink: #efe9e1;
+  --color-ink-2: #bcb4aa;
+  --color-ink-3: #a59c91;
+  /* Garis */
+  --color-line: #3d3834;
+  --color-control: #918a80;
+  --color-track: #3a3531;
+  --color-empty: #3a3531;
+  /* Satu aksen: terakota yang dinyalakan */
+  --color-accent: #e3855a;
+  --color-accent-edge: #e3855a;
+  --color-on-accent: #1f120b;
+  --color-accent-tint: #3d2920;
+  --color-accent-wash: #2c2521;
+  --color-accent-line: #7e4a33;
+  --color-accent-mark: #b5653f;
+  --color-accent-on-dark: #f0a585;
+  --color-brand: #e3855a;
+  --color-link: #e3855a;
+  --color-link-line: #7e4a33;
+  --color-progress: #e3855a;
+  --color-heat-1: #6b3f2b;
+  --color-heat-2: #a65c3b;
+  --color-heat-3: #e3855a;
+  /* Hijau, merah, kuning: hanya hasil jawaban dan peringatan */
+  --color-ok: #7fcb9f;
+  --color-ok-bg: #1e3327;
+  --color-ok-line: #3f7a5a;
+  --color-bad: #f48a93;
+  --color-bad-edge: #db6d77;
+  --color-bad-bg: #3e2228;
+  --color-bad-line: #8f4a55;
+  --color-warn: #e9bf66;
+  --color-warn-bg: #38301b;
+  --color-ilustrasi: #e9bf66;
+  /* Yang aktif */
+  --color-nav-active: #312d29;
+  --color-nav-active-line: #3d3834;
+  --color-nav-icon: #e3855a;
+  --color-active: #3d2920;
+  --color-active-line: #7e4a33;
+  --color-on-active: #f3c3aa;
+  --color-pill-on: #3d2920;
+  --color-pill-on-line: #7e4a33;
+  --color-on-pill-on: #f3c3aa;
+  --color-turn: #2c2521;
+  --color-turn-line: #7e4a33;
+  --color-step: #e3855a;
+  --color-on-step: #1f120b;
+  /* Suara dan percakapan */
+  --color-speak: #3d2920;
+  --color-speak-hover: #503527;
+  --color-on-speak: #e3855a;
+  --color-orb: #74432c;
+  --color-bubble-a: #35271f;
+  --color-bubble-b: #232c35;
+  --color-wave-b: #93b4d3;
+  --color-bubble-me: #7a4530;
+  --color-on-bubble-me: #fff3ea;
+  /* Kartu catatan */
+  --color-note: #262320;
+  --color-note-line: #3d3834;
+  --color-rumus: #3d2920;
+  --color-badge: #3a3531;
+  /* Orbit Menyimak */
+  --color-orbit-well: #211f1d;
+  --color-orbit-raise: #3a3531;
+  --color-orbit-edge: #57524a;
+  --color-orbit-accent-edge: #a85a39;
+  --color-orbit-on: #1f120b;
+  /* Simulasi */
+  --color-sorot: #4d3f1c;
   --color-listening: #22384d;
   --color-on-listening: #cfe0f1;
   --color-structure: #453a1c;
@@ -345,41 +365,48 @@
   --color-on-writing: #f5d5c5;
   --color-speaking: #1f3a32;
   --color-on-speaking: #cfe5dd;
-  --color-grafik-3: #f0b45a;
-  --color-grafik-4: #d2a8f0;
-  --color-grafik-5: #ff9ab8;
-  --color-grafik-6: #a9b2bf;
-  --color-denah-taman: #1d2a22;
-  --color-denah-gedung: #262c35;
+  --color-grafik-3: #e9bf66;
+  --color-grafik-4: #c9a9e6;
+  --color-grafik-5: #f29cb9;
+  --color-grafik-6: #bcb4aa;
+  --color-denah-taman: #232a21;
+  --color-denah-gedung: #312d29;
   --color-denah-jalan: #5b5340;
   --color-denah-pohon: #3d5a43;
   --color-denah-air: #22384d;
   --color-denah-air-line: #46708f;
   --color-on-denah-air: #cfe0f1;
+  /* Latar dialog: hitam, karena ink di sini terang */
+  --color-scrim: rgb(8 7 6 / 0.62);
+  /* Bentuk di HP; di desktop mengikuti Terang (blok di bawah) */
   --radius-sm: 4px;
   --radius-md: 4px;
   --radius-lg: 6px;
   --radius-xl: 14px;
-  --shadow-overlay: 0 18px 40px rgba(0, 0, 0, 0.5);
   --edge-offset: 2px 3px 0;
   --edge-card-offset: 0 0 0;
-  --edge-color: #0d0f13;
+  --edge-color: #0d0c0b;
   --card-border: 1px;
-  --speak-border: 2px;
-  --progress-border: 2px;
   --mark-height: 3px;
-  --hi-pad: 4px;
-  --rumus-border: 2px;
-  --badge-border: 1px;
-  --display-weight: 900;
-  --label-weight: 800;
-  --label-case: uppercase;
-  --label-tracking: 0.06em;
+  --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+/* Gelap di desktop/tablet: huruf, sudut dan garis Terang. */
+@media (min-width: 43.75rem) {
+  :root[data-theme="gelap"] {
+    --font-sans:
+      var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    --radius-sm: 5px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 10px;
+    --edge-offset: 0 0 0;
+  }
 }
 
 /* gelap:… — for the few things that swap rather than recolour (the logo). */
 @custom-variant gelap (&:where([data-theme="gelap"], [data-theme="gelap"] *));
 @custom-variant retro (&:where([data-theme="retro"], [data-theme="retro"] *));
+@custom-variant buku (&:where([data-theme="buku"], [data-theme="buku"] *));
 
 /* Buku tulis: kertas bergaris, tinta, stabilo kuning, tulisan tangan.
    Dekorasinya (garis kertas, spiral, selotip, pin) ada di utility
@@ -465,7 +492,6 @@
   --edge-card-offset: 3px 4px 0;
   --edge-color: #d8cfb8;
   --card-border: 1px;
-  --speak-border: 2px;
   --progress-border: 2px;
   --mark-height: 3px;
   --hi-pad: 4px;
@@ -569,7 +595,6 @@
   --edge-card-offset: 5px 5px 0;
   --edge-color: #2b1d14;
   --card-border: 3px;
-  --speak-border: 2px;
   --progress-border: 2px;
   --mark-height: 3px;
   --hi-pad: 4px;
@@ -820,19 +845,10 @@ input::placeholder {
     padding-inline: 8px;
   }
 }
-/* Header Tanya AI di Gelap, Retro dan Buku tulis (seperti mock): tombol
-   ikon tanpa bingkai dan pill kuota bergaris tipis. Terang tidak punya
-   data-theme, jadi tetap berbingkai. */
+/* Header Tanya AI di Gelap, Retro dan Buku tulis (seperti mock): pill kuota
+   (hanya saat panelnya melayang) bergaris tipis. */
 @utility ai-head {
-  [data-theme] & button {
-    border-color: transparent;
-    background: transparent;
-    box-shadow: none;
-    &:hover:not(:disabled) {
-      background: var(--color-sunken);
-    }
-  }
-  [data-theme] & > span[title] {
+  [data-theme] & > span[title].border-2 {
     border-width: 1px;
   }
 }
