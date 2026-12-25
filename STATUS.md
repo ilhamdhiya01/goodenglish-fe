@@ -1,10 +1,10 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `610f83f`
+**Terakhir diperbarui:** 2026-12-25 · branch `feat/landing-page` · commit `73f3093`
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `origin/main`, dan produksi sudah memakai service worker yang mendukung pengingat. Typecheck bersih dan 1.830 unit test lulus (satu perlu diulang karena lewat batas waktu saat laptop sibuk) (2026-12-24, lokal, branch `feat/simulasi-tes`). E2E seluruh aplikasi (2026-12-24, lokal): 696 lulus, 149 dilewati, 1 gagal.
+Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page selesai di branch lokal `feat/landing-page`, belum di-push. Di branch itu typecheck bersih, 1.886 unit test lulus, dan build berhasil (2026-12-25, lokal). E2E seluruh aplikasi terakhir dijalankan sebelum landing page (2026-12-24): 696 lulus, 149 dilewati, 1 gagal.
 
 ## Selesai (terbaru)
 
@@ -17,10 +17,11 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 
 ## Sedang dikerjakan
 
+- **Landing page** di `/` untuk yang belum masuk. Kodenya selesai; yang punya sesi tetap langsung ke `/plan`, dan `/app` mengarah ke `/plan`. **Belum boleh dirilis sebelum nomor WhatsApp admin diisi** (lihat "Perlu dari pemilik"). Branch lokal `feat/landing-page`. E2E landing dan spec yang terdampak (`access`, `brand`, `install`, `shell`, `admin`, `themes`, `a11y`) lulus semua di 390 dan 1280 px. Suaranya 88 rekaman dari model aplikasi (1,4 MB, `public/landing/suara/`), dimuat saat tombolnya ditekan. Cerita malamnya sudah diperlambat; di HP sisa ruang sampai batas tinggi halaman tinggal 21 px setelah data pemilik diisi. Belum diuji di Safari, iPhone, atau Android asli, terutama putar percakapannya, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`, `docs/landing/RENCANA.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
-- **Simulasi tes** (TOEFL ITP, TOEIC, IELTS, TOEFL iBT; 3 set per tes). Semua tahap di RENCANA bagian 7 selesai, dan keempat tes tampil di aplikasi. Tinggal diuji pemilik. Branch `feat/simulasi-tes` di kedua repo. **BE dideploy lebih dulu.** Mock: [170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ). File: `docs/simulasi-tes/RENCANA.md`, `areas/simulasi.md`, `docs/simulasi-tes/alat/README.md` (script untuk membuat set baru).
+- **Simulasi tes** (TOEFL ITP, TOEIC, IELTS, TOEFL iBT; 3 set per tes). Semua tahap di RENCANA bagian 7 selesai, dan sudah masuk `main` (PR #42, 24 Des). Tinggal diuji pemilik di HP asli. Mock: [170 layar](https://claude.ai/artifact/BVEsCn5hvHH9YLDUtfRMeQ). File: `docs/simulasi-tes/RENCANA.md`, `areas/simulasi.md`, `docs/simulasi-tes/alat/README.md` (script untuk membuat set baru).
 
   | Tes       | Isi                               | Audio | Titik siap merge FE | BE        |
   | --------- | --------------------------------- | ----- | ------------------- | --------- |
@@ -48,8 +49,6 @@ Masukan pemilik setelah menguji, semuanya selesai (nomor 6 dan 7 sudah di-push):
 6. Halaman tujuan: kolom skor langsung terfokus, dan pesan salahnya dibedakan (kosong, di luar batas, bukan kelipatan 5). E2E ITP, TOEIC, dan alamat 67/67 di `5b0a786`. Tujuan Simulasi sengaja tidak mengikuti tujuan belajar.
 7. Halaman "Pilih set" menyebut sebelum mulai bahwa waktu tetap berjalan walaupun keluar atau aplikasinya tertutup, kecuali di Speaking. Tur Panduan untuk Simulasi sengaja tidak dibuat.
 
-Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak di-merge ke `main` dan tanpa PR.
-
 ## Berikutnya
 
 1. Uji pengingat di HP Android dan iPhone asli.
@@ -60,7 +59,8 @@ Permintaan pemilik: semua layar harus sesuai mock; branch di-push, tetapi tidak 
 
 Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
-- **Nomor WhatsApp admin.** Selama belum ada, tombolnya disembunyikan.
+- **Nomor WhatsApp admin** (`WA_ADMIN` di `const/kontak.constant.ts`). Wajib sebelum landing page dirilis. Di Simulasi, selama belum ada, tombolnya disembunyikan.
+- **Data landing page** di file yang sama: biaya dan masa berlaku token, lama balasan, nama, cerita, dan foto pembuat, serta penanggung jawab privasi. Yang kosong tidak tampil. Isi dialog privasi (`/#privasi`) juga perlu dibaca dan disetujui, termasuk apakah key Gemini di produksi berbayar dan apakah ada cadangan database.
 - **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS dan iBT juga rekaman Speaking dan mengetik dengan papan ketik HP; di IELTS menyorot teks dengan jari.
 - **Model Gemini.** Di produksi sudah `gemini-3.5-flash-lite` menurut pemilik (2026-12-24). Admin lokal masih `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari.
 - **Band Writing dan Speaking (IELTS dan iBT).** Uji konsistensi dengan `gemini-3.5-flash-lite` belum lulus: Speaking di kedua tes dan IELTS Task 1 General bisa berselisih 1 poin untuk jawaban yang sama. Jadi yang tampil hanya catatan AI. Pilihan: biarkan begitu (dipakai sekarang), atau nilai tiap jawaban 3 kali dan ambil nilai tengahnya dengan kuota 3 kali lipat, lalu uji lagi.

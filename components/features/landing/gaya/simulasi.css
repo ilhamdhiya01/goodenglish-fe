@@ -1,0 +1,98 @@
+.landing {
+  .sim .kepala {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .ljk {
+    background: #fff;
+    border: 2px solid var(--terakota);
+    border-radius: 6px;
+    padding: 4px 16px;
+  }
+  .ljk li {
+    display: grid;
+    gap: 6px;
+    padding: 11px 0;
+    border-top: 1.5px solid #ecc9b9;
+  }
+  .ljk li:first-child {
+    border: 0;
+  }
+  .ljk h3 {
+    font-size: 22px;
+  }
+  .ljk h3 + p {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .bul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .bul div {
+    display: grid;
+    gap: 5px;
+  }
+  .bul small {
+    display: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .rinci {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .bul span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .bul i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.6px solid var(--terakota);
+  }
+  .bul i.h {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .sim .kecil {
+    margin-top: 12px;
+    color: var(--ink-2);
+    max-width: 92ch;
+  }
+  @media (min-width: 900px) {
+    .sim .kepala {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .ljk {
+      padding: 4px 30px;
+    }
+    .ljk li {
+      grid-template-columns: 236px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .rinci {
+      display: none;
+    }
+    .bul {
+      gap: 12px 30px;
+    }
+    .bul small {
+      display: block;
+    }
+    .bul i {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
