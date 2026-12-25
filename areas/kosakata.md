@@ -113,6 +113,10 @@ dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
   US/UK ditulis eksplisit, misalnya "(di Amerika)".
 - Alternatif harus benar-benar setara arti dan nada; yang meragukan dibuang,
   bukan dipaksakan.
+- Ulang paling banyak 20 kartu per hari (`RENCANA.ulangKartu`), kata dan
+  kesalahan digabung. Batasnya dihitung `leftToday` di halaman Ulang, angka
+  menu, sapaan Gegi, dan Progres; tanggal jatuh tempo kartu tidak diubah.
+  Urutannya: yang paling lama terlambat dulu.
 - Tes cepat "Minggu ini" (20 soal, lulus 16) dibuka dari `/vocab?tes` dan
   dihitung checkpoint Kosakata ([rencana](rencana.md)).
 - Satu komponen untuk desktop dan HP; HP hanya beda gaya.

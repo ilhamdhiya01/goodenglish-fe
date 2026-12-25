@@ -22,6 +22,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Ulang dibatasi 20 kartu per hari, kata dan kesalahan digabung, seperti yang tertulis di Rencana. Yang paling lama terlambat muncul dulu, sisanya di hari berikutnya, dan "Ulang 20 lagi" menambah untuk hari itu. Angka di menu dan di Progres ikut batas ini.
 - `docs/CONTEXT-CLAUDE.md` hanya berisi kebiasaan kerja, keputusan desain, dan jebakan teknis; progres pindah ke `STATUS.md`.
 
 ### Dihapus

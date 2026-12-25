@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-25 · branch `feat/landing-page` · commit `73f3093`
+**Terakhir diperbarui:** 2026-12-25 · branch `feat/batas-ulang` · commit `fb494ae`
 
 ## Ringkasan
 
@@ -8,6 +8,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Selesai (terbaru)
 
+- Batas 20 kartu Ulang per hari, branch lokal `feat/batas-ulang` dari `main`, belum di-push (25 Des).
 - Pengingat belajar dan orbit yang bisa digeser (23 Des).
 - Jawaban setara diterima di soal ketik (22 Des).
 - Maskot Gegi, logo, dan ikon baru (21–22 Des).
