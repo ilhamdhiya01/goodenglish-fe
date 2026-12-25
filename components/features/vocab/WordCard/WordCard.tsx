@@ -22,6 +22,10 @@ import TextButton from "@/components/ui/text-button";
 import TypeBadge from "@/components/ui/type-badge";
 import { hasNote, idOf } from "@/lib/content";
 import { isCompare } from "@/lib/helpers/level-data.helper";
+import {
+  confirmMoreWords,
+  wordsBeforeAsking,
+} from "@/lib/helpers/more-words.helper";
 import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
@@ -753,8 +757,15 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                     }))
                   )
                     return;
-                  // Marking known asks for the word first (KnownProof).
+                  // Marking known asks for the word first (KnownProof), and
+                  // before that whether to go on, above 6 words a day.
                   if (!kn) {
+                    const { week } = useLevelStore.getState();
+                    const n = wordsBeforeAsking(
+                      level,
+                      itemKey(level, week, t, en) === k ? week : 0,
+                    );
+                    if (n && !(await confirmMoreWords(n))) return;
                     setProving(true);
                     return;
                   }

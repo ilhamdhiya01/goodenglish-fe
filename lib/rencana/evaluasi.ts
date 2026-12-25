@@ -154,7 +154,10 @@ export const mingguHabis = (laporan: Laporan[], k: KonteksMinggu) => {
 };
 
 /** Words marked today and still marked (unmarking the same day counts back). */
-const bersih = (hariIni: Laporan[], ok: (l: Laporan) => boolean): Laporan[] => {
+export const bersih = (
+  hariIni: Laporan[],
+  ok: (l: Laporan) => boolean,
+): Laporan[] => {
   const last = new Map<string, Laporan>();
   for (const l of hariIni) {
     if (l.jenis !== "kata_ditandai" && l.jenis !== "kata_batal") continue;

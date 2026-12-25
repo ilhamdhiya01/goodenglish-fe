@@ -10,6 +10,7 @@ import {
 import { expect, test } from "./support/fixtures";
 import {
   adminSession,
+  lapor,
   readingSession,
   readingText,
   slowVoice,
@@ -297,6 +298,61 @@ test.describe("pelajar", () => {
 });
 
 // Bacaan harian: the server makes one text a day and sends this week's.
+test.describe("lebih dari 6 kata sehari", () => {
+  test.use({
+    mock: {
+      session: readingSession,
+      progress: { level: "pre" },
+      laporan: Array.from({ length: 6 }, (_, i) =>
+        lapor("kata_ditandai", today(), { kunci: `1:w:x${i}`, sisa: 20 }),
+      ),
+    },
+  });
+
+  test("ditanya sebelum disimpan; Escape hanya menutup pertanyaannya", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/reading/rt1");
+    await expect
+      .poll(() => JSON.stringify(api.lastPut("plan") ?? ""))
+      .toContain('"v2":true');
+    await page.getByRole("button", { name: "quokka", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: 'Arti kata "quokka"' });
+    const save = sheet.getByRole("button", { name: "Simpan ke Ulang" });
+    const ask = page.getByRole("alertdialog", {
+      name: "Sudah 6 kata hari ini. Mau tambah lagi?",
+    });
+
+    await save.click();
+    const no = ask.getByRole("button", { name: "Cukup dulu" });
+    const yes = ask.getByRole("button", { name: "Lanjut" });
+    await expect(yes).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(no).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(ask).toBeHidden();
+    await expect(save).toBeVisible();
+    expect(api.lastPut("custom")).toBeUndefined();
+
+    await save.click();
+    await yes.click();
+    await expect(
+      sheet.getByText(/Disimpan sebagai kartu pribadi/),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+
+    // Agreed once: the next word is saved right away.
+    await page.getByRole("button", { name: "jump", exact: true }).click();
+    const jump = page.getByRole("dialog", { name: 'Arti kata "jump"' });
+    await jump.getByRole("button", { name: "Simpan ke Ulang" }).click();
+    await expect(
+      jump.getByText(/Disimpan sebagai kartu pribadi/),
+    ).toBeVisible();
+  });
+});
+
 test.describe("bacaan harian", () => {
   test.use({
     mock: {
