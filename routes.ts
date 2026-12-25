@@ -146,4 +146,4 @@ export const API_ADMIN_TOKEN_SUMMARY = (id: string) =>
 
 // Consumed by proxy.ts. Everything is private (needs a `session` cookie)
 // unless listed here, so a forgotten page fails safe.
-export const publicRoutes = [ROUTES.ACCESS] as const;
+export const publicRoutes = [ROUTES.ROOT, ROUTES.ACCESS] as const;

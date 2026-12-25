@@ -12,9 +12,13 @@ export const proxy = async (request: NextRequest) => {
   const hasSession = !!request.cookies.get("session")?.value;
   const isPublic = publicRoutes.some((route) => path === route);
 
+  // "/" is the landing page; whoever has a session goes straight to the app.
+  if (hasSession && path === ROUTES.ROOT)
+    return NextResponse.redirect(new URL(ROUTES.PLAN, url));
+
   if (!hasSession && !isPublic) {
     const accessUrl = new URL(ROUTES.ACCESS, url);
-    if (path !== ROUTES.ROOT) accessUrl.searchParams.set("callbackUrl", path);
+    accessUrl.searchParams.set("callbackUrl", path);
     return NextResponse.redirect(accessUrl);
   }
 
@@ -25,8 +29,9 @@ export const config = {
   // Icons and the PWA files (manifest, service worker, app icons, the logo and
   // Gegi in /brand) must load before there is a session too: the browser
   // fetches them on the token screen, and a redirect to /access would make
-  // the app uninstallable.
+  // the app uninstallable. The landing page's images (/landing) are for
+  // visitors without a session, and for link previews.
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icon1.png|icon2.png|apple-icon.png|manifest.webmanifest|sw.js|brand/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|icon1.png|icon2.png|apple-icon.png|manifest.webmanifest|sw.js|brand/|landing/).*)",
   ],
 };
