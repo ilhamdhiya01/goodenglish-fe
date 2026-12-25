@@ -6,8 +6,6 @@
 export const PILOT = {
   /** Learning day of a token without its own time zone. */
   defaultTimeZone: "Asia/Jakarta",
-  /** Ulang: cards per day before "lanjut" (the rest move to tomorrow). */
-  reviewDailyLimit: 20,
   /** Ulang: every n-th word card is typed instead of self-graded. */
   typedEvery: 3,
   /** Blok Ulang with nothing due: a quiz of this many questions instead. */

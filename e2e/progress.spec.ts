@@ -86,7 +86,7 @@ test.describe("pelajar", () => {
     );
     // "be" in two levels counts once.
     await expect(stat(page, "kata hafal (semua level)")).toContainText("2");
-    await expect(stat(page, "kartu jatuh tempo hari ini")).toContainText("1");
+    await expect(stat(page, "kartu Ulang tersisa hari ini")).toContainText("1");
     await expect(page.getByText(/mulai dicatat sejak/)).toBeVisible();
     if (isPhone(page)) {
       await phoneTabs(page);

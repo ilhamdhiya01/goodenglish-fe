@@ -10,6 +10,7 @@ import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import Sheet from "@/components/ui/sheet";
 import { type Sapaan as SapaanData, sapaan } from "@/lib/helpers/sapaan.helper";
+import { leftToday } from "@/lib/helpers/srs.helper";
 import { currentTimeZone } from "@/lib/helpers/storage.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { ROUTES } from "@/routes";
@@ -137,7 +138,8 @@ export const HariBeres = () => (
 // tomorrow.
 const Sapaan = ({ s, onClose }: { s: SapaanData; onClose: () => void }) => {
   const router = useRouter();
-  const due = useShellData().dueKeys.length;
+  const { dueKeys, doneToday } = useShellData();
+  const due = leftToday(dueKeys.length, doneToday);
   if (s.jenis === "balik")
     return (
       <Sheet label="Lama nggak ketemu!" onClose={onClose}>

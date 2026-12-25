@@ -1,3 +1,4 @@
+import { RENCANA } from "@/const/rencana.config";
 import { GAPS } from "@/const/srs.constant";
 import type { SrsEntry } from "@/lib/types/progress.types";
 
@@ -26,3 +27,11 @@ export const nextSrs = (
   const lapses = (cur.lapses ?? 0) + (how === "forgot" ? 1 : 0);
   return { st, due: T + gap, gap, ...(lapses ? { lapses } : {}) };
 };
+
+/** Cards still to answer today, words and mistakes together: at most the
+ * day's limit. The rest keep their due day and come up on the next days. */
+export const leftToday = (
+  due: number,
+  doneToday: number,
+  limit: number = RENCANA.ulangKartu,
+) => Math.min(due, Math.max(0, limit - doneToday));

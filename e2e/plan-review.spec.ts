@@ -1,6 +1,6 @@
 import { openAiPanel, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { DUE_KEYS, progressWithDue } from "./support/mock-api";
+import { DUE_KEYS, progressWithDue, today } from "./support/mock-api";
 
 // Ulang's keyboard shortcuts, and Rencana's Ulang step ticking from what
 // Ulang reports (the rest of Rencana: rencana.spec.ts).
@@ -127,5 +127,39 @@ test.describe("ulang: pintasan keyboard", () => {
       .first()
       .click();
     await done();
+  });
+});
+
+// 20 cards a day, words and mistakes together: 18 are done and three are
+// due, so two are left; the third waits, or comes on request.
+test.describe("ulang: batas 20 kartu per hari", () => {
+  test.use({
+    mock: { progress: { ...progressWithDue(), done: { day: today(), n: 18 } } },
+  });
+
+  test("berhenti di 20, sisanya menunggu, dan bisa dilanjutkan", async ({
+    page,
+  }) => {
+    const ingat = async () => {
+      await page.getByRole("button", { name: "Buka jawaban" }).click();
+      await page.getByRole("button", { name: /Ingat/ }).click();
+    };
+    await openApp(page, "/review");
+    await expect(page.getByText("2 lagi", { exact: true })).toBeVisible();
+    // The menu badge counts the same two.
+    await expect(
+      page.getByRole("link", { name: /\b2 kata jatuh tempo/ }).first(),
+    ).toBeVisible();
+    await ingat();
+    await ingat();
+    await expect(
+      page.getByText(/20 kartu diulang\. Masih ada 1 kartu yang menunggu/),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Ulang 1 lagi" }).click();
+    await ingat();
+    await expect(page.getByText(/21 kartu diulang\./)).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Ulang \d/ })).toHaveCount(
+      0,
+    );
   });
 });

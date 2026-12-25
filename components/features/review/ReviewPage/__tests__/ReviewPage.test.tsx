@@ -1,17 +1,21 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // One due word card ("lesson"); data hooks are stubbed, the stores are real.
 const KEY = "1:w:lesson";
+// The day's limit: how many cards are due, and how many are already done.
+const day = vi.hoisted(() => ({ due: 1, done: 0 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/lib/hooks/useShellData", () => ({
   useShellData: () => ({
-    dueKeys: [KEY],
+    dueKeys: Array.from({ length: day.due }, (_, i) =>
+      i ? `${KEY}${i}` : KEY,
+    ),
     scheduled: 1,
-    doneToday: 0,
+    doneToday: day.done,
     allLevels: { pre: { V: {} } },
     srs: { [KEY]: { st: 1, due: 0 } },
     own: {},
@@ -46,6 +50,7 @@ const { default: ReviewPage } = await import("../ReviewPage");
 const { useProgressStore } = await import("@/stores/useProgressStore");
 const { useVocabUiStore } = await import("@/stores/useVocabUiStore");
 const { useMistakeStore } = await import("@/stores/useMistakeStore");
+const { usePlanStore } = await import("@/stores/usePlanStore");
 
 const bumpSrs = vi.fn();
 const typeAnswer = (text: string) => {
@@ -184,5 +189,51 @@ describe("ReviewPage › word card, Inggris → Indo", () => {
     fireEvent.click(screen.getByRole("button", { name: /Buka jawaban/ }));
     fireEvent.click(screen.getByRole("button", { name: /Ingat/ }));
     expect(bumpSrs).toHaveBeenCalledWith(KEY, "good");
+  });
+});
+
+describe("ReviewPage › at most 20 cards a day", () => {
+  beforeEach(() => {
+    useVocabUiStore.setState({ flip: true });
+    day.due = 105;
+    day.done = 0;
+    // Reviewed today, so the quiz has nothing to replace.
+    usePlanStore.getState().bumpTally("rev");
+  });
+  afterEach(() => {
+    day.due = 1;
+    day.done = 0;
+  });
+
+  it("counts to 20, not to everything that is due", () => {
+    render(<ReviewPage />);
+    expect(screen.getByText("20 lagi")).toBeTruthy();
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuemax")).toBe(
+      "20",
+    );
+  });
+
+  it("stops at 20, says what is left, and goes on when asked", () => {
+    day.due = 85;
+    day.done = 20;
+    render(<ReviewPage />);
+    expect(screen.getByText("Selesai untuk hari ini")).toBeTruthy();
+    expect(
+      screen.getByText(/20 kartu diulang\. Masih ada 85 kartu yang menunggu/),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText(/Ketik kata Inggris/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Ulang 20 lagi" }));
+    expect(screen.getByLabelText(/Ketik kata Inggris/)).toBeTruthy();
+    expect(screen.getByText("20 lagi")).toBeTruthy();
+  });
+
+  it("offers nothing more when the queue is really empty", () => {
+    day.due = 0;
+    day.done = 20;
+    render(<ReviewPage />);
+    expect(screen.getByText("Selesai untuk hari ini")).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: /^Ulang \d+ lagi/ }),
+    ).toBeNull();
   });
 });

@@ -12,7 +12,8 @@ import type { JenisAktivitas } from "@/lib/rencana/rencana.contract";
 import type { MenuId } from "@/lib/types/session.types";
 
 export const RENCANA = {
-  /** Ulang: selesai setelah kartu sebanyak ini diulang hari itu. */
+  /** Ulang: kartu per hari (kata dan kesalahan digabung). Halaman Ulang
+   * berhenti di angka ini, dan langkahnya selesai. */
   ulangKartu: 20,
   /** Kata: kata minggu aktif yang ditandai hafal hari itu. */
   kataHarian: 6,

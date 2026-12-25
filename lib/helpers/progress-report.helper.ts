@@ -8,6 +8,7 @@ import {
   normalizeMistakes,
 } from "@/lib/helpers/mistakes.helper";
 import { quizPassed } from "@/lib/helpers/quiz-pass.helper";
+import { leftToday } from "@/lib/helpers/srs.helper";
 import {
   dayStrength,
   mondayOf,
@@ -127,6 +128,7 @@ export interface ProgressReport {
     streak: number;
     minutes7d: number | null;
     known: number;
+    /** Ulang cards left for today, as in the menu badge. */
     dueToday: number;
   };
   /** Last 12 weeks (Monday first), blocks of Rencana done per day. */
@@ -199,6 +201,7 @@ export const buildProgressReport = (
   const known = obj<Record<string, 1>>(map.known, {});
   const srs = obj<Record<string, SrsEntry>>(map.srs, {});
   const mistakes = normalizeMistakes(map.mistakes ?? [], T);
+  const done = obj<{ day?: number; n?: number }>(map.done, {});
   const can = (href: string) =>
     !opts.menus || opts.menus.includes(href.split("/")[1] as MenuId);
 
@@ -421,8 +424,10 @@ export const buildProgressReport = (
         ? Math.round(sumDays(activity, T - 6, T, (x) => secOf(x)) / 60)
         : null,
       known: uniqueKnown,
-      dueToday:
+      dueToday: leftToday(
         dueKeysOf(srs, known).length + dueMistakesOf(mistakes, T).length,
+        done.day === T ? (done.n ?? 0) : 0,
+      ),
     },
     calendar,
     learned,

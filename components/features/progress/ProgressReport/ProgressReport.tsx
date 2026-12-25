@@ -142,7 +142,7 @@ const PhoneReport = ({ report: r }: { report: Report }) => {
                 [r.summary.streak, "hari berturut-turut (streak)"],
                 [r.summary.minutes7d ?? "–", "menit belajar, 7 hari terakhir"],
                 [r.summary.known, "kata hafal (semua level)"],
-                [r.summary.dueToday, "kartu jatuh tempo hari ini"],
+                [r.summary.dueToday, "kartu Ulang tersisa hari ini"],
               ] as const
             ).map(([value, label]) => (
               <div
@@ -412,7 +412,7 @@ const ProgressReport = ({
             <Stat value={r.summary.known} label="kata hafal (semua level)" />
             <Stat
               value={r.summary.dueToday}
-              label="kartu jatuh tempo hari ini"
+              label="kartu Ulang tersisa hari ini"
             />
           </div>
           {sinceNote && (
