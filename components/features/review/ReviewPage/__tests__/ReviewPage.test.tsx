@@ -192,7 +192,7 @@ describe("ReviewPage › word card, Inggris → Indo", () => {
   });
 });
 
-describe("ReviewPage › at most 20 cards a day", () => {
+describe("ReviewPage › at most 30 cards a day", () => {
   beforeEach(() => {
     useVocabUiStore.setState({ flip: true });
     day.due = 105;
@@ -205,31 +205,31 @@ describe("ReviewPage › at most 20 cards a day", () => {
     day.done = 0;
   });
 
-  it("counts to 20, not to everything that is due", () => {
+  it("counts to 30, not to everything that is due", () => {
     render(<ReviewPage />);
-    expect(screen.getByText("20 lagi")).toBeTruthy();
+    expect(screen.getByText("30 lagi")).toBeTruthy();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuemax")).toBe(
-      "20",
+      "30",
     );
   });
 
-  it("stops at 20, says what is left, and goes on when asked", () => {
-    day.due = 85;
-    day.done = 20;
+  it("stops at 30, says what is left, and goes on when asked", () => {
+    day.due = 75;
+    day.done = 30;
     render(<ReviewPage />);
     expect(screen.getByText("Selesai untuk hari ini")).toBeTruthy();
     expect(
-      screen.getByText(/20 kartu diulang\. Masih ada 85 kartu yang menunggu/),
+      screen.getByText(/30 kartu diulang\. Masih ada 75 kartu yang menunggu/),
     ).toBeTruthy();
     expect(screen.queryByLabelText(/Ketik kata Inggris/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Ulang 20 lagi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ulang 30 lagi" }));
     expect(screen.getByLabelText(/Ketik kata Inggris/)).toBeTruthy();
-    expect(screen.getByText("20 lagi")).toBeTruthy();
+    expect(screen.getByText("30 lagi")).toBeTruthy();
   });
 
   it("offers nothing more when the queue is really empty", () => {
     day.due = 0;
-    day.done = 20;
+    day.done = 30;
     render(<ReviewPage />);
     expect(screen.getByText("Selesai untuk hari ini")).toBeTruthy();
     expect(

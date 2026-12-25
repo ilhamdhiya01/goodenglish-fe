@@ -130,14 +130,14 @@ test.describe("ulang: pintasan keyboard", () => {
   });
 });
 
-// 20 cards a day, words and mistakes together: 18 are done and three are
+// 30 cards a day, words and mistakes together: 28 are done and three are
 // due, so two are left; the third waits, or comes on request.
-test.describe("ulang: batas 20 kartu per hari", () => {
+test.describe("ulang: batas 30 kartu per hari", () => {
   test.use({
-    mock: { progress: { ...progressWithDue(), done: { day: today(), n: 18 } } },
+    mock: { progress: { ...progressWithDue(), done: { day: today(), n: 28 } } },
   });
 
-  test("berhenti di 20, sisanya menunggu, dan bisa dilanjutkan", async ({
+  test("berhenti di 30, sisanya menunggu, dan bisa dilanjutkan", async ({
     page,
   }) => {
     const ingat = async () => {
@@ -153,11 +153,11 @@ test.describe("ulang: batas 20 kartu per hari", () => {
     await ingat();
     await ingat();
     await expect(
-      page.getByText(/20 kartu diulang\. Masih ada 1 kartu yang menunggu/),
+      page.getByText(/30 kartu diulang\. Masih ada 1 kartu yang menunggu/),
     ).toBeVisible();
     await page.getByRole("button", { name: "Ulang 1 lagi" }).click();
     await ingat();
-    await expect(page.getByText(/21 kartu diulang\./)).toBeVisible();
+    await expect(page.getByText(/31 kartu diulang\./)).toBeVisible();
     await expect(page.getByRole("button", { name: /^Ulang \d/ })).toHaveCount(
       0,
     );

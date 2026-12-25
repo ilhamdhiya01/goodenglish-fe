@@ -13,8 +13,10 @@ import type { MenuId } from "@/lib/types/session.types";
 
 export const RENCANA = {
   /** Ulang: kartu per hari (kata dan kesalahan digabung). Halaman Ulang
-   * berhenti di angka ini, dan langkahnya selesai. */
-  ulangKartu: 20,
+   * berhenti di angka ini. */
+  ulangKartu: 30,
+  /** Ulang: langkahnya (dan streak) selesai setelah kartu sebanyak ini. */
+  ulangSelesai: 20,
   /** Kata: kata minggu aktif yang ditandai hafal hari itu. */
   kataHarian: 6,
   /** Bacaan dihitung selesai dengan skor ≥ ini (dari 5). */
@@ -176,14 +178,14 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "ulang",
     judul: "Ulang",
-    isi: "Kartu yang jatuh tempo hari ini (paling banyak 20).",
+    isi: "Kartu yang jatuh tempo hari ini, paling banyak 30. Langkah ini selesai di 20 kartu.",
     tautan: "/review",
     menu: ["review"],
     hari: SEMUA_HARI,
     durasi: SEMUA_DURASI,
     streak: SEMUA_HARI,
     selesaiBila: [
-      { jenis: "kartu_diulang", ambang: RENCANA.ulangKartu },
+      { jenis: "kartu_diulang", ambang: RENCANA.ulangSelesai },
       {
         jenis: "ulang_habis",
         ambang: 1,

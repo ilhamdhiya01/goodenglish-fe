@@ -46,11 +46,11 @@ describe("buildProgressReport", () => {
     };
     const left = (done?: { day: number; n: number }) =>
       buildProgressReport({ ...map, done }, { today: T }).summary.dueToday;
-    expect(left()).toBe(20);
-    expect(left({ day: T, n: 15 })).toBe(5);
-    expect(left({ day: T, n: 20 })).toBe(0);
+    expect(left()).toBe(30);
+    expect(left({ day: T, n: 25 })).toBe(5);
+    expect(left({ day: T, n: 30 })).toBe(0);
     // Yesterday's count says nothing about today.
-    expect(left({ day: T - 1, n: 20 })).toBe(20);
+    expect(left({ day: T - 1, n: 30 })).toBe(30);
   });
 
   it("builds 12 weeks of calendar, words and retention", () => {
