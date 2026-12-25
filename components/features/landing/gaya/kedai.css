@@ -49,6 +49,9 @@
     z-index: 2;
     transform-origin: 50% 90%;
   }
+  .bar .gegi img {
+    width: 100%;
+  }
   .slab {
     position: absolute;
     inset: auto 0 0;

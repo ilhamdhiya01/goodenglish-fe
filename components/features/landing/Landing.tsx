@@ -7,8 +7,11 @@ import type { DataPemilik } from "@/const/kontak.constant";
 
 import DialogPrivasi from "./DialogPrivasi";
 import DialogWa from "./DialogWa";
+import { GERAK_SCRIPT } from "./gerak";
 import IsiPrivasi from "./IsiPrivasi";
+import Kedai from "./Kedai";
 import Kepala from "./Kepala";
+import Malam from "./Malam";
 import Penutup from "./Penutup";
 
 // Judul landing page. Font lainnya dari app/layout.tsx.
@@ -26,9 +29,14 @@ interface LandingProps {
 
 /** Halaman `/` untuk yang belum masuk. Tidak memanggil backend. */
 const Landing = ({ data, simulasi }: LandingProps) => (
-  <div className={`landing ${gabarito.variable}`}>
+  // GERAK_SCRIPT menambah kelas sebelum React berjalan.
+  <div className={`landing ${gabarito.variable}`} suppressHydrationWarning>
+    <script dangerouslySetInnerHTML={{ __html: GERAK_SCRIPT }} />
     <Kepala wa={data.wa} simulasi={simulasi} />
-    <main id="awal" />
+    <main>
+      <Kedai wa={data.wa} simulasi={simulasi} />
+      <Malam />
+    </main>
     <Penutup wa={data.wa} simulasi={simulasi} />
     {!data.wa && <DialogWa />}
     <DialogPrivasi>

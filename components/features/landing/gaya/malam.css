@@ -77,6 +77,12 @@
     display: grid;
     gap: 4px;
   }
+  .betulan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
   .pagi-k .hasil {
     font-weight: var(--tebal);
     border-radius: 12px;
@@ -158,20 +164,18 @@
     display: none;
   }
   /* Versi bergerak: hanya kalau pengunjung tidak meminta gerakan minimal. */
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-    .ganti {
-      height: 170svh;
-    }
-    .pentas {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      min-height: 600px;
-      padding: 0;
-    }
-    .langit {
-      display: block;
-    }
+  &.gerak .ganti {
+    height: 170svh;
+  }
+  &.gerak .pentas {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 600px;
+    padding: 0;
+  }
+  &.gerak .langit {
+    display: block;
   }
   .senja {
     background: linear-gradient(#b5532f 0 58%, #e08a4c);
@@ -184,13 +188,11 @@
     background: linear-gradient(#2b62d9 0 62%, #7fabff);
     opacity: 0;
   }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-    .atap {
-      display: block;
-      top: auto;
-      height: clamp(120px, 24svh, 220px);
-      z-index: 2;
-    }
+  &.gerak .atap {
+    display: block;
+    top: auto;
+    height: clamp(120px, 24svh, 220px);
+    z-index: 2;
   }
   .atap svg {
     position: absolute;
@@ -198,99 +200,100 @@
     width: 100%;
     height: 100%;
   }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-    .surya {
-      display: block;
-      position: absolute;
-      z-index: 1;
-      left: 54%;
-      top: 52%;
-      width: clamp(110px, 15vw, 210px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--kuning);
-    }
-    .bulan {
-      display: block;
-      position: absolute;
-      z-index: 1;
-      right: 9%;
-      top: 13%;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      box-shadow: inset -22px -8px 0 0 #fff3cf;
-      opacity: 0;
-    }
-    .bintang {
-      display: block;
-      position: absolute;
-      inset: 0 0 40%;
-      width: 100%;
-      height: 60%;
-    }
-    .isi-g {
-      height: 100%;
-      padding-block: 84px 0;
-      align-content: start;
-      gap: 18px;
-    }
-    .tahap-g {
-      grid-template-areas: "a";
-      margin-top: 12px;
-    }
-    .tahap-g p {
-      grid-area: a;
-      opacity: 0;
-    }
-    .tahap-g p:first-child {
-      opacity: 1;
-    }
-    .ruang {
-      grid-template-areas: "a";
-      align-items: start;
-      position: relative;
-    }
-    :is(.slip, .pagi-k) {
-      grid-area: a;
-      width: 100%;
-      will-change: transform, opacity;
-    }
-    .slip {
-      transform: rotate(-1.6deg);
-    }
-    .pagi-k {
-      opacity: 0;
-      visibility: hidden;
-    }
-    .buku-k {
-      display: grid;
-      justify-items: center;
-      gap: 8px;
-      grid-area: a;
-      justify-self: center;
-      margin-top: 96px;
-      opacity: 0;
-      font-weight: var(--tebal);
-      text-align: center;
-    }
+  /* Diubah langit.ts selagi digulir. */
+  .a-malam,
+  .a-pagi {
+    opacity: 0;
+  }
+  &.gerak .surya {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 54%;
+    top: 52%;
+    width: clamp(110px, 15vw, 210px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--kuning);
+  }
+  &.gerak .bulan {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    right: 9%;
+    top: 13%;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    box-shadow: inset -22px -8px 0 0 #fff3cf;
+    opacity: 0;
+  }
+  &.gerak .bintang {
+    display: block;
+    position: absolute;
+    inset: 0 0 40%;
+    width: 100%;
+    height: 60%;
+  }
+  &.gerak .isi-g {
+    height: 100%;
+    padding-block: 84px 0;
+    align-content: start;
+    gap: 18px;
+  }
+  &.gerak .tahap-g {
+    grid-template-areas: "a";
+    margin-top: 12px;
+  }
+  &.gerak .tahap-g p {
+    grid-area: a;
+    opacity: 0;
+  }
+  &.gerak .tahap-g p:first-child {
+    opacity: 1;
+  }
+  &.gerak .ruang {
+    grid-template-areas: "a";
+    align-items: start;
+    position: relative;
+  }
+  &.gerak :is(.slip, .pagi-k) {
+    grid-area: a;
+    width: 100%;
+    will-change: transform, opacity;
+  }
+  &.gerak .slip {
+    transform: rotate(-1.6deg);
+  }
+  &.gerak .pagi-k {
+    opacity: 0;
+    visibility: hidden;
+  }
+  &.gerak .buku-k {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    grid-area: a;
+    justify-self: center;
+    margin-top: 96px;
+    opacity: 0;
+    font-weight: var(--tebal);
+    text-align: center;
   }
   .buku-k svg {
     width: 108px;
     height: 100px;
   }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-    .jejak {
-      position: absolute;
-      inset: auto 0 0;
-      border-radius: 20px 20px 0 0;
-      padding-bottom: 26px;
-      margin-inline: auto;
-      opacity: 0;
-    }
-    .ket-g {
-      display: none;
-    }
+  &.gerak .jejak {
+    position: absolute;
+    inset: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: 26px;
+    margin-inline: auto;
+    opacity: 0;
+  }
+  &.gerak .ket-g {
+    display: none;
   }
   @media (min-width: 900px) {
     .isi-g {
@@ -305,39 +308,33 @@
     .tahap-g p {
       font-size: 19px;
     }
-    @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-      .isi-g {
-        align-content: center;
-        padding-block: 64px 150px;
-        gap: 80px;
-      }
-      .tahap-g {
-        margin-top: 22px;
-      }
-      .ruang {
-        align-items: center;
-        min-height: 330px;
-      }
-      .buku-k {
-        margin-top: 0;
-      }
+    &.gerak .isi-g {
+      align-content: center;
+      padding-block: 64px 150px;
+      gap: 80px;
+    }
+    &.gerak .tahap-g {
+      margin-top: 22px;
+    }
+    &.gerak .ruang {
+      align-items: center;
+      min-height: 330px;
+    }
+    &.gerak .buku-k {
+      margin-top: 0;
     }
     .buku-k svg {
       width: 150px;
       height: 138px;
     }
-    @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-      .ganti {
-        height: 200svh;
-      }
+    &.gerak .ganti {
+      height: 200svh;
     }
     .jejak {
       padding: 18px 20px;
     }
-    @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-      .jejak {
-        padding-bottom: 38px;
-      }
+    &.gerak .jejak {
+      padding-bottom: 38px;
     }
     .jejak li {
       font-size: 15px;

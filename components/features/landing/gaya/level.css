@@ -50,22 +50,20 @@
     bottom: calc(100% - 7px);
     width: 84px;
   }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-    .tangga li {
-      clip-path: inset(-170px -30px 0 -30px);
-    }
-    .tangga:not(.tiba) li {
-      clip-path: inset(82% -30px 0 -30px);
-    }
-    .tangga li {
-      transition: clip-path 0.8s var(--ease) calc(var(--n) * 90ms);
-    }
-    .tangga:not(.tiba) img {
-      opacity: 0;
-    }
-    .tangga img {
-      transition: opacity 0.2s 0.9s;
-    }
+  &.gerak .tangga li {
+    clip-path: inset(-170px -30px 0 -30px);
+  }
+  &.gerak .tangga:not(.tiba) li {
+    clip-path: inset(82% -30px 0 -30px);
+  }
+  &.gerak .tangga li {
+    transition: clip-path 0.8s var(--ease) calc(var(--n) * 90ms);
+  }
+  &.gerak .tangga:not(.tiba) img {
+    opacity: 0;
+  }
+  &.gerak .tangga img {
+    transition: opacity 0.2s 0.9s;
   }
   .bukti {
     display: grid;
