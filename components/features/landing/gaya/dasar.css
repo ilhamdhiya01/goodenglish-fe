@@ -1,0 +1,320 @@
+/* Warna halaman ini tetap, tidak mengikuti tema yang tersimpan di browser. Token
+   aplikasi yang dipakai Logo, Gegi, dan bola suara dikembalikan ke Terang.
+   :root dua kali supaya menang atas :root[data-theme=…] di globals.css. */
+:root:root:has(.landing) {
+  color-scheme: light;
+  scroll-padding-top: 76px;
+  scrollbar-color: rgb(31 30 29 / 0.2) transparent;
+  background: #fdfcf9;
+  --color-paper: #fdfcf9;
+  --color-ink: #1f1e1d;
+  --color-accent: #b5532f;
+  --color-brand: #b5532f;
+  --color-orb: #f7e8e0;
+  --color-on-accent: #fff;
+}
+
+.landing {
+  /* Palet halaman: biru dan kuning diambil dari Gegi, terakota dan krem dari
+   tema Terang aplikasi. Terakota dipakai untuk "salah" dan meja kedai. */
+  --biru: #2b62d9;
+  --biru-t: #1c469f;
+  --biru-m: #dce8ff;
+  --malam: #121d45;
+  --kuning: #ffc21a;
+  --terakota: #b5532f;
+  --terakota-t: #96411f;
+  --pasir: #f3ead9;
+  --paper: #fdfcf9;
+  --surface: #fff;
+  --sunken: #f0eee6;
+  --ink: #1f1e1d;
+  --ink-2: #5f5e58;
+  --line: #e6e3d8;
+  --control: #8d897e;
+  --accent: #b5532f;
+  --accent-edge: #9a4426;
+  --tint: #f7e8e0;
+  --mark: #f0d3c5;
+  --ok: #2f6b49;
+  --ok-bg: #e3f0e6;
+  --bad: #b3382c;
+  --bad-bg: #fbe9e5;
+  --warn: #8a5300;
+  --font: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  --judul:
+    var(--font-gabarito), "Gabarito", var(--font-nunito), "Nunito", system-ui,
+    sans-serif;
+  --tebal: 800;
+  --sisi: 20px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pantul: cubic-bezier(0.3, 1.5, 0.5, 1);
+  @media (min-width: 700px) {
+    --font: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    --tebal: 700;
+    --sisi: 32px;
+  }
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.55 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: auto;
+  * {
+    min-width: 0;
+  }
+  svg {
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .gelap :focus-visible {
+    outline-color: #fff;
+  }
+  .i {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .wrap {
+    width: min(1180px, 100% - var(--sisi) * 2);
+    margin-inline: auto;
+  }
+  section {
+    position: relative;
+    padding-block: 42px;
+  }
+  h1,
+  h2,
+  h3,
+  .jd {
+    font-family: var(--judul);
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(42px, 4.85vw, 62px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(34px, 4.3vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  .lead {
+    font-size: clamp(17px, 1.4vw, 19px);
+    line-height: 1.55;
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .kecil {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @media (min-width: 900px) {
+    section {
+      padding-block: 72px;
+    }
+  }
+
+  /* Tombol: bentuknya mengikuti tombol aplikasi (HP: penuh, 52px, sudut besar) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    transition:
+      background 0.15s,
+      transform 0.15s;
+  }
+  .btn:active {
+    transform: translateY(2px);
+  }
+  .btn.cta {
+    background: var(--kuning);
+    border-color: var(--kuning);
+  }
+  .btn.cta:hover {
+    background: #ffd152;
+  }
+  .btn.app {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.app:hover {
+    background: var(--accent-edge);
+  }
+  .btn.garis {
+    background: none;
+    border: 1.5px solid currentColor;
+    color: inherit;
+  }
+  .btn:disabled {
+    background: var(--sunken);
+    border-color: var(--line);
+    color: #6e6c65;
+    cursor: not-allowed;
+  }
+  @media (min-width: 700px) {
+    .btn {
+      width: auto;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+  }
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .speak {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 19px;
+    transition: background 0.15s;
+  }
+  .speak:hover,
+  .speak.on {
+    background: var(--mark);
+  }
+  .tanda {
+    display: inline-block;
+    border: 1.5px dashed currentColor;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: var(--tebal);
+  }
+
+  /* Papan nama toko */
+  .papan {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--paper);
+  }
+  .papan .wrap {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    min-height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    flex: none;
+  }
+  /* Logo dari aplikasi, sedikit lebih kecil di HP. */
+  .logo > span {
+    gap: 8px;
+  }
+  .logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+  .logo svg {
+    width: 112px;
+    height: 24px;
+  }
+  .papan nav {
+    display: none;
+    gap: 26px;
+    margin-left: auto;
+  }
+  .papan nav a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  .papan nav a:hover {
+    color: var(--ink);
+  }
+  .papan .masuk {
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: var(--tebal);
+    text-decoration: none;
+    color: var(--ink);
+    padding: 11px 6px;
+    white-space: nowrap;
+  }
+  .papan .btn {
+    width: auto;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  @media (max-width: 699px) {
+    .papan .wrap {
+      gap: 8px;
+      min-height: 60px;
+    }
+    .logo svg {
+      width: 98px;
+      height: 21px;
+    }
+    .papan .btn {
+      border-radius: 12px;
+      padding: 8px 13px;
+    }
+    .pt {
+      display: none;
+    }
+  }
+  @media (min-width: 1040px) {
+    .papan nav {
+      display: flex;
+    }
+    .papan .masuk {
+      margin-left: 0;
+    }
+  }
+}

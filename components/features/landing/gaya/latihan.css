@@ -1,0 +1,383 @@
+.landing {
+  .latihan {
+    background: var(--malam);
+    color: #fff;
+  }
+  .latihan .kepala {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .latihan .lead {
+    color: #d5def8;
+  }
+  .mozaik {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(330px, 86%);
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--sisi) * -1);
+    padding-inline: var(--sisi);
+    scroll-padding-inline: var(--sisi);
+    scrollbar-width: none;
+  }
+  .ubin {
+    scroll-snap-align: start;
+    border-radius: 24px;
+    padding: 20px;
+    color: var(--ink);
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 404px;
+  }
+  .ubin h3 {
+    font-size: 24px;
+  }
+  .ubin .u-k {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .geser {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 14.5px;
+  }
+  .geser button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid #50619c;
+    background: none;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+  }
+  .geser div {
+    display: flex;
+    gap: 8px;
+  }
+  .u-baca .par {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .par button {
+    background: none;
+    border: 0;
+    padding: 3px 1px;
+    margin: 0 -1px;
+    font: inherit;
+    line-height: 1.4;
+    border-radius: 5px;
+  }
+  .par button:hover {
+    background: var(--biru-m);
+  }
+  .par button.kos {
+    font-weight: 700;
+    box-shadow: inset 0 -2.5px 0 var(--biru);
+  }
+  .par button.pilih {
+    background: var(--kuning);
+  }
+  .kata-k {
+    margin-top: auto;
+    background: var(--biru-m);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    align-items: center;
+  }
+  .kata-k b {
+    font: 700 21px/1.2 var(--judul);
+  }
+  .kata-k span {
+    font-size: 15px;
+  }
+  .kata-k .btn {
+    grid-column: 1/-1;
+    min-height: 46px;
+    margin-top: 8px;
+    width: 100%;
+  }
+  .kata-k .simpan-ok {
+    grid-column: 1/-1;
+    font-weight: var(--tebal);
+    color: var(--ok);
+    font-size: 15px;
+    min-height: 46px;
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .u-kosa {
+    background: var(--kuning);
+  }
+  .flip {
+    margin-top: auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 236px;
+    box-shadow:
+      0 10px 0 -5px #fff6da,
+      0 20px 0 -10px #ffe59b;
+    margin-bottom: 12px;
+  }
+  .flip.balik {
+    animation: balik 0.4s var(--ease);
+  }
+  .flip .en {
+    font: 700 30px/1.15 var(--judul);
+  }
+  .flip .kaki {
+    margin-top: auto;
+  }
+  .flip .baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .flip .btn {
+    width: 100%;
+  }
+  .nilai {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .nilai button {
+    min-height: 56px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+    padding: 6px 2px;
+  }
+  .nilai small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .nilai .l {
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+  .nilai .r {
+    background: var(--sunken);
+  }
+  .nilai .g {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .u-gram {
+    background: var(--terakota);
+    color: #fff;
+  }
+  .soal {
+    font: 700 27px/1.25 var(--judul);
+    margin-top: auto;
+  }
+  .opsi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opsi button {
+    min-height: 46px;
+    padding: 8px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #fff;
+    background: none;
+    font-weight: 800;
+    color: #fff;
+  }
+  .opsi button.ok {
+    background: #fff;
+    color: var(--ok);
+  }
+  .opsi button.bad {
+    background: #fff;
+    color: var(--bad);
+  }
+  .kenapa {
+    font-size: 15px;
+    line-height: 1.45;
+    min-height: 66px;
+  }
+  .u-simak {
+    background: #f7e8e0;
+  }
+  .u-simak .orb {
+    margin: auto;
+    width: 132px;
+    height: 132px;
+  }
+  .u-simak .teks-s {
+    font-size: 15px;
+    text-align: center;
+    font-weight: 600;
+    min-height: 46px;
+  }
+  .u-lafal {
+    background: var(--biru);
+    color: #fff;
+  }
+  .dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .dua button {
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--ink);
+    font: 800 34px/1 var(--judul);
+    min-height: 112px;
+    transition: background 0.2s;
+  }
+  .dua button.ok {
+    background: var(--kuning);
+  }
+  .dua button.bad {
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .u-lafal .btn {
+    background: none;
+    color: #fff;
+    border: 1.5px solid #fff;
+    width: 100%;
+  }
+  .u-lafal .u-j {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .u-tanya {
+    background: #fff;
+  }
+  .tny {
+    margin-top: auto;
+    display: grid;
+    gap: 10px;
+  }
+  .tny .aku {
+    justify-self: end;
+    background: var(--tint);
+    border-radius: 18px 18px 4px 18px;
+    padding: 10px 14px;
+    font-weight: 700;
+    max-width: 92%;
+  }
+  .tny .ai {
+    background: var(--biru-m);
+    border-radius: 18px 18px 18px 4px;
+    padding: 12px 15px;
+    display: grid;
+    gap: 3px;
+  }
+  .tny .ai b {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .cap {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    font-size: 14.5px;
+    font-weight: var(--tebal);
+    color: var(--ok);
+  }
+  @media (min-width: 900px) {
+    .latihan {
+      padding-top: 144px;
+    }
+    .latihan .kepala {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+    .mozaik {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-columns: auto;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      gap: 16px;
+    }
+    .ubin {
+      min-height: 0;
+      padding: 20px 22px;
+    }
+    .geser {
+      display: none;
+    }
+    .u-baca {
+      grid-column: span 7;
+      grid-row: span 2;
+      padding: 32px;
+    }
+    .u-baca .par {
+      font-size: 23px;
+      line-height: 1.95;
+    }
+    .u-kosa {
+      grid-column: span 5;
+    }
+    .u-gram {
+      grid-column: span 5;
+    }
+    .u-simak {
+      grid-column: span 3;
+    }
+    .u-lafal {
+      grid-column: span 5;
+    }
+    .u-tanya {
+      grid-column: span 4;
+    }
+    .flip {
+      min-height: 186px;
+      padding: 16px;
+    }
+    .u-simak .orb {
+      margin: auto;
+    }
+    .kenapa {
+      min-height: 44px;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .latihan {
+      padding-top: 200px;
+    }
+  }
+}
+@keyframes balik {
+  from {
+    transform: perspective(900px) rotateY(80deg);
+  }
+}

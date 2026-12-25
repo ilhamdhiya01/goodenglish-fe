@@ -1,0 +1,184 @@
+.landing {
+  .naik {
+    background: var(--biru-m);
+  }
+  .naik .kepala {
+    display: grid;
+    gap: 14px;
+  }
+  .tangga {
+    display: grid;
+    grid-template-columns: 8fr 9.6fr 8fr 8fr 8fr;
+    align-items: end;
+    gap: 3px;
+    margin-top: 12px;
+    position: relative;
+  }
+  .tangga li {
+    background: var(--w);
+    color: var(--c);
+    height: calc(var(--n) * 30px + 50px);
+    border-radius: 10px 10px 0 0;
+    padding: 10px 0 0 7px;
+    position: relative;
+  }
+  .tangga b {
+    font: 800 25px/1 var(--judul);
+    display: block;
+  }
+  .tangga span {
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 600;
+    display: block;
+    margin-top: 3px;
+  }
+  .tangga em {
+    display: none;
+    font-style: normal;
+  }
+  .tangga img {
+    position: absolute;
+    max-width: none;
+  }
+  .tangga .puncak {
+    display: none;
+  }
+  .tangga .dasar {
+    left: -7px;
+    bottom: calc(100% - 7px);
+    width: 84px;
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
+    .tangga li {
+      clip-path: inset(-170px -30px 0 -30px);
+    }
+    .tangga:not(.tiba) li {
+      clip-path: inset(82% -30px 0 -30px);
+    }
+    .tangga li {
+      transition: clip-path 0.8s var(--ease) calc(var(--n) * 90ms);
+    }
+    .tangga:not(.tiba) img {
+      opacity: 0;
+    }
+    .tangga img {
+      transition: opacity 0.2s 0.9s;
+    }
+  }
+  .bukti {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    gap: 18px 14px;
+    margin-top: 22px;
+    align-items: center;
+  }
+  .bukti figure {
+    display: grid;
+    gap: 10px;
+  }
+  .bukti figcaption {
+    font-size: 14px;
+    color: #454b5c;
+  }
+  .prog {
+    border-radius: 18px;
+    overflow: hidden;
+    height: 216px;
+    border: 1px solid #c3d4f5;
+    background: var(--paper);
+  }
+  .prog img {
+    width: 100%;
+    margin-top: -16%;
+  }
+  .sertif img {
+    width: 100%;
+    box-shadow: 0 14px 0 -6px rgb(28 70 159/0.16);
+  }
+  .syarat {
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    grid-column: 1/-1;
+    order: 3;
+  }
+  .syarat li {
+    display: grid;
+    gap: 2px;
+  }
+  .syarat b {
+    font: 700 21px/1.2 var(--judul);
+  }
+  @media (min-width: 900px) {
+    .naik .wrap {
+      position: relative;
+    }
+    .naik .kepala {
+      max-width: 560px;
+      position: absolute;
+      z-index: 1;
+    }
+    .tangga {
+      grid-template-columns: 8fr 12fr 8fr 8fr 8fr;
+      padding-top: 84px;
+      gap: 5px;
+      margin: 0;
+    }
+    .tangga li {
+      height: calc(var(--n) * 56px + 76px);
+      padding: 18px 0 0 18px;
+      border-radius: 16px 16px 0 0;
+    }
+    .tangga b {
+      font-size: 40px;
+    }
+    .tangga span {
+      font-size: 15px;
+    }
+    .tangga em {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+      margin-top: 12px;
+      padding-right: 10px;
+    }
+    .tangga .dasar {
+      display: none;
+    }
+    .tangga .puncak {
+      display: block;
+      width: 150px;
+      right: 8px;
+      bottom: calc(100% - 10px);
+    }
+    .bukti {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: 44px;
+      margin-top: 40px;
+      align-items: center;
+    }
+    .syarat {
+      grid-column: auto;
+      order: 0;
+      gap: 16px;
+    }
+    .sertif {
+      transform: rotate(-2deg);
+    }
+    .prog {
+      height: 290px;
+      border-radius: 22px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .tangga li {
+      padding-left: 5px;
+    }
+    .tangga span {
+      font-size: 12px;
+    }
+  }
+}

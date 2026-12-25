@@ -1,0 +1,113 @@
+.landing {
+  .tutup {
+    background: var(--biru);
+    color: #fff;
+    overflow: clip;
+    padding-block: 0;
+    position: relative;
+  }
+  .ajak {
+    display: grid;
+    grid-template-columns: 1fr 128px;
+    align-items: end;
+    gap: 10px;
+    padding-block: 70px 0;
+    position: relative;
+  }
+  .ajak > div {
+    display: contents;
+  }
+  .ajak h2 {
+    grid-column: 1/-1;
+  }
+  .ajak .lead {
+    padding-bottom: 18px;
+  }
+  .ajak .aksi {
+    grid-column: 1/-1;
+    order: 3;
+    background: var(--terakota-t);
+    border-top: 18px solid #d2744b;
+    margin: 0 calc(var(--sisi) * -1);
+    padding: 22px var(--sisi) 6px;
+    position: relative;
+    z-index: 2;
+  }
+  .ajak img {
+    width: 150px;
+    max-width: none;
+    margin: 0 0 -28px -14px;
+    position: relative;
+  }
+  .kaki-h {
+    background: var(--terakota-t);
+    position: relative;
+    z-index: 2;
+    --color-accent-on-dark: #ffd9c7;
+  }
+  .kaki-h .wrap {
+    display: grid;
+    gap: 8px;
+    padding-block: 18px 24px;
+  }
+  .kaki-h nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .kaki-h nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .kaki-h p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 96ch;
+  }
+  .kaki-h .tanda {
+    justify-self: start;
+  }
+  @media (min-width: 900px) {
+    .ajak {
+      grid-template-columns: 1fr 340px;
+      padding-top: 104px;
+      column-gap: 40px;
+    }
+    .ajak > div {
+      padding-bottom: 56px;
+      display: grid;
+      gap: 18px;
+      align-content: end;
+    }
+    .ajak .lead {
+      padding: 0;
+    }
+    .ajak .aksi {
+      background: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .ajak img {
+      width: 320px;
+      margin: 0 0 -34px;
+      align-self: end;
+    }
+    .kaki-h {
+      border-top: 24px solid #d2744b;
+    }
+    .kaki-h .wrap {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px 40px;
+    }
+    .kaki-h p {
+      grid-column: 1/-1;
+    }
+  }
+}
