@@ -1,0 +1,73 @@
+# Landing page
+
+Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan mengarahkan ke
+admin lewat WhatsApp. Yang punya sesi langsung ke `/plan`. Analisa isi dan
+keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun pemilik:
+https://claude.ai/artifact/NQHJUXKyUCApN29vzxTK2X.
+
+## Lingkup
+
+- `components/features/landing/`
+- `const/kontak.constant.ts`
+- `app/page.tsx`
+- `app/app/page.tsx`
+- `app/dev/landing/`
+- `e2e/landing.spec.ts`
+
+Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
+`components/ui/play-pulse/` (bola suara). Gambarnya di `public/landing/`.
+
+## Isi folder
+
+- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Beda`,
+  `Situasi`, `sehari/`, `latihan/`, `Level`, `Simulasi`, `Mulai`, `Tanya`,
+  `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan kedua dialog.
+- `data.ts`: semua isi contoh dan `SIMULASI_DI_LANDING`. `periksa.ts`: penilai
+  kalimat di demo.
+- `useLandingStore.ts`: pilihan pengunjung yang dipakai lebih dari satu bagian
+  (tujuan, menit, kalimat yang salah). Tidak disimpan di browser.
+- `gaya/`: satu file CSS per bagian, digabung di `landing.css`.
+
+## Aturan dan keputusan
+
+- **Demo memakai naskah tetap.** Tidak ada panggilan ke AI atau backend. Suaranya
+  dari browser (`suara.ts`), karena `/tts` butuh sesi.
+- **Angka dan klaim harus cocok dengan isi aplikasi.** `__tests__/fakta.test.ts`
+  gagal kalau situasi, kosakata, topik grammar, minggu, langkah, atau waktu tesnya
+  berubah. Ubah kalimat di halaman, bukan tesnya.
+- **Data pemilik** (nomor WhatsApp, biaya, masa berlaku, lama balasan, pembuat,
+  penanggung jawab privasi) hanya di `const/kontak.constant.ts`. Yang kosong
+  tidak tampil sama sekali. Nomor WhatsApp yang sama dipakai tombol "Hubungi admin"
+  di Simulasi. Selama nomornya kosong, "Minta akses" membuka pesan untuk disalin,
+  dan halamannya belum boleh dirilis.
+- **Simulasi dimatikan** lewat `SIMULASI_DI_LANDING`. Foto komputer di `sehari/`
+  tetap memuat menu "Simulasi tes", jadi perlu difoto ulang kalau dimatikan.
+- **Klaim:** "dirancang mengacu pada CEFR", bukan "sertifikat CEFR". Skor simulasi
+  selalu disebut perkiraan, tanpa logo tes. Jatah AI ditulis "biasanya", karena
+  bisa berbeda per token.
+- **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
+  sesi Main peran, riwayat Tanya AI). Kalau aturan simpannya berubah, ubah
+  `IsiPrivasi.tsx` juga.
+- **CSS ditulis di dalam `.landing { … }`** dengan warna tetap, jadi tidak masuk ke
+  aplikasi dan tidak ikut tema tersimpan. Token yang dipakai Logo, Gegi, dan bola
+  suara dikembalikan ke Terang di `gaya/dasar.css`.
+- **Gerak hanya kalau kelas `gerak` ada**, dipasang skrip di `Landing.tsx` sebelum
+  halaman tampil. Tanpa JavaScript atau dengan gerakan minimal, semuanya diam dan
+  tetap terbaca.
+- `/` diberi `Cache-Control: private, no-cache` (`next.config.ts`), karena isinya
+  bergantung pada sesi.
+- **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
+  `pratinjau.jpg` perlu nama baru.
+- Panjang halaman dibatasi 9.507 px (1280×800) dan 10.214 px (390×844), dijaga e2e.
+
+## Melihat keadaan lain
+
+`/dev/landing` (hanya `next dev` atau `NEXT_PUBLIC_DEV_UI=1`, perlu sesi):
+`?data=contoh` mengisi semua data pemilik, `?simulasi=mati` menyembunyikan
+simulasi.
+
+## Tes
+
+- `npx vitest run components/features/landing`
+- E2E: `landing.spec.ts`. Kalau `proxy.ts` atau `routes.ts` berubah, juga
+  `access.spec.ts`, `shell.spec.ts`, `admin.spec.ts`, dan `install.spec.ts`.

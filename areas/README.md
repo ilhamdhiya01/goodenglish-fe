@@ -31,6 +31,7 @@ kenapa kartu ini ...`. Claude membaca peta itu dulu dan bekerja di dalam
 | [simulasi](simulasi.md)   | Simulasi TOEFL ITP, TOEIC, IELTS, TOEFL iBT                   |
 | [progres](progres.md)     | Halaman Progres dan laporannya                                |
 | [admin](admin.md)         | Panel admin: token, pelajar, konten, AI, peta minggu          |
+| [landing](landing.md)     | Halaman `/` untuk yang belum masuk, dan data kontak admin     |
 | [kerangka](kerangka.md)   | Akses, layout, tema, suara, sinkron progres, komponen bersama |
 
 ## Format peta
