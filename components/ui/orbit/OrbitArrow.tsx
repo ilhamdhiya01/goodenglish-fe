@@ -22,7 +22,7 @@ const OrbitArrow = ({
       aria-label={label}
       onClick={onClick}
       className={classNames(
-        "relative flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-line border-b-orbit-edge bg-orbit-raise leading-none font-extrabold text-ink-2 focus-ring active:translate-y-0.5 active:border-b-2",
+        "relative flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-line border-b-orbit-edge bg-orbit-raise leading-none font-extrabold text-ink-2 focus-ring active:translate-y-0.5 active:border-b-2 retro:border-transparent buku:border-transparent",
         phone
           ? "hit-44 size-10 border-b-[3px] pb-0.5 text-[19px]"
           : // Desktop Terang: flat, a thin line and a soft shadow.

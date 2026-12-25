@@ -25,12 +25,15 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - Ulang dibatasi 30 kartu per hari, kata dan kesalahan digabung. Kata yang baru saja lupa muncul dulu, lalu yang paling lama terlambat; sisanya di hari berikutnya, dan "Ulang 30 lagi" menambah untuk hari itu. Angka di menu dan di Progres ikut batas ini. Langkah Ulang di Rencana tetap selesai di 20 kartu.
 - Menandai lebih dari 6 kata sehari (Kosakata dan Bacaan digabung) ditanya dulu, sekali sehari, dan tetap boleh lanjut. Kata yang masih dibutuhkan misi hari itu tidak ditanya.
 - Langkah Kata di Rencana bisa dilewati pada hari dengan lebih dari 30 kartu Ulang, tanpa memutus streak.
+- Tema **Gelap** jadi versi malam dari Terang: latar hangat dan satu aksen terakota. Hijau dan merah sekarang hanya berarti benar dan salah. Di komputer, huruf dan garisnya sama dengan Terang.
+- Tombol yang hanya berisi ikon tampil tanpa bingkai di semua tema, termasuk Retro dan Buku tulis.
 - `docs/CONTEXT-CLAUDE.md` hanya berisi kebiasaan kerja, keputusan desain, dan jebakan teknis; progres pindah ke `STATUS.md`.
 
 ### Diperbaiki
 
 - Escape dan Tab hanya berlaku untuk kotak paling atas. Dulu, pertanyaan yang muncul di atas lembar ikut menutup lembarnya.
 - Langkah Kata hari Jumat (kuis) tidak lagi menampilkan "lewati" yang tidak berfungsi.
+- Di tema Gelap, layar di belakang dialog menggelap, tidak lagi memutih.
 
 ### Dihapus
 

@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-25 · branch `feat/batas-ulang` · commit `fb494ae`
+**Terakhir diperbarui:** 2026-12-25 · branch `feat/batas-ulang` · commit `df8a0ac`
 
 ## Ringkasan
 
@@ -8,7 +8,8 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Selesai (terbaru)
 
-- Batas 20 kartu Ulang per hari, branch lokal `feat/batas-ulang` dari `main`, belum di-push (25 Des).
+- Batas 30 kartu Ulang per hari, pertanyaan di atas 6 kata baru sehari, dan langkah Kata yang bisa dilewati saat antrean penuh, dari branch `feat/batas-ulang` (25 Des).
+- Tema Gelap baru (versi malam dari Terang) dan ikon tanpa bingkai di semua tema, sudah masuk `main` (PR #43, 25 Des).
 - Pengingat belajar dan orbit yang bisa digeser (23 Des).
 - Jawaban setara diterima di soal ketik (22 Des).
 - Maskot Gegi, logo, dan ikon baru (21–22 Des).
@@ -71,6 +72,7 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 ## Masalah dan hambatan
 
+- **Build Docker mengunduh font dari Google.** Kalau satu unduhan putus, build berhenti dengan "Module not found" di `[next]/internal/font/google/…`; di `main` ini menggagalkan rilis landing page (25 Des). `Dockerfile` sekarang mencoba dua kali. Kalau masih gagal, jalankan ulang job-nya.
 - **Ulang:** konteks kata sudah ada di `lib/content/meaning-context.ts` (termasuk kata benda/kerja/sifat) dan jawaban setara di `lib/content/alternatives.ts`. Keduanya disusun untuk kartu bawaan; kata dari admin dan kata pribadi belum punya konteks.
 - **Simulasi, Listening ITP Set 3:** model AI besar menebak 43/50 dari pilihannya saja (model kecil 18/50), sebagian karena tahu topiknya. Belum diuji ke pelajar sungguhan.
 - **Simulasi, TOEIC:** ditebak dari pilihannya saja oleh model besar, Set 1/2/3: Part 3 26/28/21 dari 39, Part 7 31/28/37 dari 54 (model kecil mendekati asal pilih). Skornya memakai rentang buatan sendiri karena ETS tidak menerbitkan tabelnya.

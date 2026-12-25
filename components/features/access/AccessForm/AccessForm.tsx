@@ -105,7 +105,7 @@ const RefusalBox = ({ r, onClose }: { r: Refusal; onClose: () => void }) => {
   useDialog(boxRef, onClose);
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex animate-[fade-in_150ms_var(--ease-lompat)] items-center justify-center bg-ink/40 px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-0 z-[60] flex animate-[fade-in_150ms_var(--ease-lompat)] items-center justify-center bg-scrim px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

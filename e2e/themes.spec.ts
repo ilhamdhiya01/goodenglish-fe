@@ -11,7 +11,7 @@ import { fullSession, progressWithDue } from "./support/mock-api";
 
 const session = {
   ...fullSession,
-  menus: [...fullSession.menus, "listening" as const],
+  menus: [...fullSession.menus, "listening" as const, "roleplay" as const],
 };
 const THEMES = ["terang", "gelap", "retro", "buku"];
 
@@ -86,4 +86,82 @@ test("Buku tulis: kertas bergaris sampai bawah layar di halaman pendek", async (
     screen: window.innerHeight,
   }));
   expect(paper).toBeGreaterThanOrEqual(screen);
+});
+
+// Retro and Buku tulis draw icons bare, like Terang: no line and no hard
+// shadow around any button that holds only an icon.
+const framedIcons = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("button[aria-label]")]
+      .filter((b) => b.checkVisibility() && b.innerText.trim().length <= 1)
+      .filter((b) => {
+        const s = getComputedStyle(b);
+        return (
+          (parseFloat(s.borderTopWidth) > 0 &&
+            s.borderTopColor !== "rgba(0, 0, 0, 0)") ||
+          /[1-9]\d*px 0px 0px/.test(s.boxShadow)
+        );
+      })
+      .map((b) => b.getAttribute("aria-label")),
+  );
+const ICON_SCREENS: Screen[] = [
+  ["Rencana", "/plan"],
+  ["Kosakata", "/vocab"],
+  ["Ulang", "/review"],
+  ["Menyimak", "/listening/li1"],
+  [
+    "Main peran",
+    "/scenario/roleplay/order",
+    async (page) => {
+      await page
+        .getByRole("button", { name: /Mulai main peran/ })
+        .first()
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Bicara (mikrofon)" }),
+      ).toBeVisible();
+    },
+  ],
+];
+
+for (const theme of ["retro", "buku"])
+  test(`tombol ikon tanpa bingkai · ${theme}`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.addInitScript(
+      (t) => localStorage.setItem("ge-theme-v1", t),
+      theme,
+    );
+    for (const [name, path, setup] of ICON_SCREENS) {
+      await openApp(page, path);
+      await setup?.(page);
+      expect(await framedIcons(page), name).toEqual([]);
+    }
+  });
+
+// A dialog dims the page behind it in every theme (Gelap's ink is light, so
+// a scrim made of ink would whiten the screen instead).
+test("latar dialog menggelapkan layar di semua tema", async ({ page }) => {
+  await openApp(page, "/vocab");
+  await page.getByRole("button", { name: /^Mode/ }).first().click();
+  if (page.viewportSize()!.width >= 700) {
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Menu akun" }).click();
+    await page.getByRole("menuitem", { name: "Tema" }).click();
+  }
+  await expect(page.getByRole("dialog").first()).toBeVisible();
+  for (const theme of THEMES) {
+    const scrim = await page.evaluate((t) => {
+      const root = document.documentElement;
+      if (t === "terang") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", t);
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      ctx.fillStyle = getComputedStyle(
+        document.querySelector(".bg-scrim")!,
+      ).backgroundColor;
+      ctx.fillRect(0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data];
+    }, theme);
+    expect(Math.max(...scrim.slice(0, 3)), theme).toBeLessThan(90);
+    expect(scrim[3], theme).toBeGreaterThan(60);
+  }
 });
