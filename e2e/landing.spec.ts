@@ -111,7 +111,17 @@ test.describe("kedai dan malam", () => {
     await keMalam(page, 0.4);
     await expect(page.locator(".pagi-k")).toHaveJSProperty("inert", true);
     await expect(page.locator(".pagi-k")).toBeHidden();
-    await keMalam(page, 0.98);
+    // Lompatan gulir tidak melompati malamnya: dua bingkai kemudian belum pagi.
+    expect(
+      await page.evaluate(async () => {
+        const g = document.getElementById("cara-kerja")!;
+        scrollBy(0, (g.offsetHeight - innerHeight) * 0.58);
+        await new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        );
+        return document.querySelector<HTMLElement>(".pagi-k")!.inert;
+      }),
+    ).toBe(true);
     await expect(page.locator(".pagi-k")).toHaveJSProperty("inert", false);
     await expect(page.locator(".pagi-k")).toBeVisible();
   });

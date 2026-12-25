@@ -65,6 +65,10 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
 - Panjang halaman dibatasi 9.507 px (1280×800) dan 10.214 px (390×844), dijaga e2e.
+  Dengan data pemilik terisi (`?data=contoh`) sisanya tinggal 45 px dan 21 px.
+- **Tempo cerita malam** (`langit.ts`): jarak gulirnya dari tinggi `.ganti`, dan
+  gambarnya menyusul gulir dengan halus. Kalau masih terlalu cepat, tinggi `.ganti`
+  di HP hanya bisa ditambah dengan memendekkan bagian lain.
 
 ## Melihat keadaan lain
 

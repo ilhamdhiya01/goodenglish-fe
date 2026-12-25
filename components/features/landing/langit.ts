@@ -1,7 +1,7 @@
 import { bergerak } from "./gerak";
 
 // Cerita "satu malam berlalu": posisi gulir menggerakkan langit, matahari, dan
-// kartunya. Ditulis langsung ke elemen (bukan lewat state React), karena berjalan
+// kartunya, yang menyusul dengan halus. Ditulis langsung ke elemen (bukan lewat state React), karena berjalan
 // tiap bingkai. Hanya transform dan opacity yang berubah.
 
 const jepit = (x: number) => Math.min(1, Math.max(0, x));
@@ -97,22 +97,37 @@ export const pasangLangit = (bagian: HTMLElement) => {
     jam.textContent = `${menit >= 24 * 60 ? "Besok" : "Hari ini"}, ${pukul}`;
   };
 
+  /** Posisi cerita menurut gulirnya. Petangnya mulai sebelum bagian ini menempel,
+   * jadi seluruh jarak menempelnya terpakai untuk adegan berikutnya. */
+  const tujuan = () => {
+    const h = window.innerHeight;
+    const { top, height } = bagian.getBoundingClientRect();
+    return top > 0
+      ? 0.16 * jepit(1 - top / (0.3 * h))
+      : 0.16 + 0.8 * jepit(-top / (height - h));
+  };
+
+  let kini = tujuan();
   let antre = 0;
-  const perbarui = () => {
-    antre = 0;
-    const r = bagian.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > -50)
-      gambar(jepit(-r.top / (r.height - window.innerHeight)));
+  let waktu = 0;
+  // Menyusul sedikit di belakang gulir, supaya putaran roda atau usapan yang cepat
+  // tidak melompati adegannya.
+  const susul = (t: number) => {
+    const p = tujuan();
+    kini += (p - kini) * (1 - Math.exp(-Math.min(t - waktu, 50) / 180));
+    waktu = t;
+    if (Math.abs(p - kini) < 0.001) kini = p;
+    gambar(kini);
+    antre = kini === p ? 0 : requestAnimationFrame(susul);
   };
   const gulir = () => {
-    antre ||= requestAnimationFrame(perbarui);
+    antre ||= requestAnimationFrame(susul);
   };
   const ukuran = () => {
     dulu = -1;
     gulir();
   };
-  gambar(jepit(-bagian.getBoundingClientRect().top / window.innerHeight));
-  perbarui();
+  gambar(kini);
   window.addEventListener("scroll", gulir, { passive: true });
   window.addEventListener("resize", ukuran);
   return () => {
@@ -143,7 +158,7 @@ export const keBesok = () => {
   const mulai = performance.now();
   const maju = (t: number) => {
     if (henti.signal.aborted) return;
-    const x = jepit((t - mulai) / 3600);
+    const x = jepit((t - mulai) / 5000);
     const halus = x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
     window.scrollTo(0, dari + (ke - dari) * halus);
     if (x < 1) {
