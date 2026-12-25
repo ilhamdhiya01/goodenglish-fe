@@ -108,6 +108,9 @@
     --ha: 90;
     --accent: var(--ak);
     --tint: var(--orb);
+    /* Bola suara dan Gegi dari aplikasi ikut tema yang dipilih di sini. */
+    --color-accent: var(--ak);
+    --color-orb: var(--orb);
     --accent-edge: color-mix(in srgb, var(--ak), #000 14%);
     --ruled: none;
   }
@@ -771,6 +774,27 @@
     border-color: var(--ak);
     color: var(--akt);
   }
+  .apk .lbl {
+    margin-top: 9px;
+  }
+  .apk .besar {
+    font-size: 26px;
+  }
+  .apk .kecil-18 {
+    font-size: 18px;
+  }
+  .apk .jarak {
+    margin-top: 10px;
+  }
+  .apk small.jarak {
+    margin-top: 7px;
+  }
+  .isi-orbit {
+    display: contents;
+  }
+  .utuh {
+    white-space: nowrap;
+  }
   .brs {
     display: flex;
     align-items: center;
@@ -839,10 +863,6 @@
     gap: 10px;
     padding: 4px 0;
     text-align: center;
-  }
-  .dgr .orb {
-    width: 78px;
-    height: 78px;
   }
   .gbg {
     display: grid;
@@ -1096,10 +1116,6 @@
     }
     .apk .ket-r {
       margin-bottom: 18px;
-    }
-    .dgr .orb {
-      width: 86px;
-      height: 86px;
     }
   }
   @media (min-width: 900px) and (max-width: 1399px) {

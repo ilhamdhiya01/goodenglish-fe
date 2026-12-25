@@ -14,6 +14,7 @@ import Kedai from "./Kedai";
 import Kepala from "./Kepala";
 import Malam from "./Malam";
 import Penutup from "./Penutup";
+import Sehari from "./sehari/Sehari";
 import Situasi from "./Situasi";
 
 // Judul landing page. Font lainnya dari app/layout.tsx.
@@ -40,6 +41,7 @@ const Landing = ({ data, simulasi }: LandingProps) => (
       <Malam />
       <Beda />
       <Situasi />
+      <Sehari wa={data.wa} />
     </main>
     <Penutup wa={data.wa} simulasi={simulasi} />
     {!data.wa && <DialogWa />}
