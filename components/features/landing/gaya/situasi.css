@@ -108,10 +108,6 @@
   .gel li.baca {
     outline: 3px solid var(--ink);
   }
-  .putar .orb {
-    width: 80px;
-    height: 80px;
-  }
   .putar {
     display: flex;
     align-items: center;
@@ -165,10 +161,6 @@
     margin-top: 1px;
   }
   @media (min-width: 900px) {
-    .putar .orb {
-      width: 96px;
-      height: 96px;
-    }
     .situasi-s .kepala {
       grid-template-columns: 1.1fr 1fr;
       gap: 48px;

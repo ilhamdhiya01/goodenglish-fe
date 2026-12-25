@@ -62,6 +62,11 @@
   * {
     min-width: 0;
   }
+  /* Ukuran di file-file ini dihitung tanpa garis tepi di ::before dan ::after. */
+  *::before,
+  *::after {
+    box-sizing: content-box;
+  }
   svg {
     max-width: 100%;
   }

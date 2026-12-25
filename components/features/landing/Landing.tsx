@@ -5,6 +5,7 @@ import React from "react";
 
 import type { DataPemilik } from "@/const/kontak.constant";
 
+import Beda from "./Beda";
 import DialogPrivasi from "./DialogPrivasi";
 import DialogWa from "./DialogWa";
 import { GERAK_SCRIPT } from "./gerak";
@@ -13,6 +14,7 @@ import Kedai from "./Kedai";
 import Kepala from "./Kepala";
 import Malam from "./Malam";
 import Penutup from "./Penutup";
+import Situasi from "./Situasi";
 
 // Judul landing page. Font lainnya dari app/layout.tsx.
 const gabarito = Gabarito({
@@ -36,6 +38,8 @@ const Landing = ({ data, simulasi }: LandingProps) => (
     <main>
       <Kedai wa={data.wa} simulasi={simulasi} />
       <Malam />
+      <Beda />
+      <Situasi />
     </main>
     <Penutup wa={data.wa} simulasi={simulasi} />
     {!data.wa && <DialogWa />}
