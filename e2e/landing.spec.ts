@@ -247,6 +247,83 @@ test("sehari: tema mengganti HP dan komputer bersamaan", async ({ page }) => {
   await expect(bagian).toHaveAttribute("data-tema", "buku");
 });
 
+test.describe("suara", () => {
+  // Suara browser diganti pencatat: yang dibacakan masuk ke `__dibacakan`.
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      const dibacakan: string[] = [];
+      Object.assign(window, { __dibacakan: dibacakan });
+      window.speechSynthesis.speak = (u) => {
+        dibacakan.push(u.text);
+        setTimeout(() => u.onend?.(new Event("end") as never), 50);
+      };
+    }),
+  );
+  const dibacakanBrowser = (page: Page) =>
+    page.evaluate(
+      () => (window as unknown as { __dibacakan: string[] }).__dibacakan,
+    );
+  const berkas = (page: Page, nama: string) =>
+    page.waitForResponse(
+      (r) => r.url().endsWith(`/landing/suara/${nama}.mp3`) && r.ok(),
+    );
+
+  test("memakai rekaman, dan percakapan diputar berurutan", async ({
+    page,
+  }) => {
+    await buka(page);
+    const sapa = berkas(page, "hi-what-can-i-get-for-you");
+    await page.getByRole("button", { name: "Dengarkan Gegi" }).click();
+    await sapa;
+
+    const bola = page.getByRole("button", { name: "Dengarkan percakapan ini" });
+    const baris = [
+      "hi-what-can-i-get-for-you--michael",
+      "can-i-have-an-iced-latte-please",
+      "sure-what-size--michael",
+    ].map((nama) => berkas(page, nama));
+    await bola.click();
+    for (const [i, b] of baris.entries()) {
+      await b;
+      await expect(page.locator(".gel li").nth(i)).toHaveClass(/baca/);
+    }
+    await expect(bola).toHaveAttribute("data-state", "playing");
+    await expect(bola).toHaveAttribute("data-state", "idle", {
+      timeout: 10_000,
+    });
+    expect(await dibacakanBrowser(page)).toEqual([]);
+  });
+
+  test("suara browser hanya untuk kalimat bebas atau rekaman yang gagal", async ({
+    page,
+  }) => {
+    await buka(page);
+    const kedai = page.getByRole("group", { name: /Coba pesan kopi/ });
+    await kedai.getByRole("textbox").fill("we want two iced latte");
+    await page.keyboard.press("Enter");
+    await kedai.getByRole("button", { name: "How much is it?" }).click();
+    await kedai.getByRole("button", { name: "Lihat besok paginya" }).click();
+    const kartu = page.locator(".pagi-k");
+    const jawab = kartu.getByRole("textbox");
+    await expect(jawab).toBeFocused({ timeout: 10_000 });
+    await jawab.fill("we want two iced lattes");
+    await page.keyboard.press("Enter");
+    await kartu.getByRole("button", { name: /^Dengarkan/ }).click();
+    await expect
+      .poll(() => dibacakanBrowser(page))
+      .toEqual(["We want two iced lattes."]);
+
+    await page.route("**/landing/suara/**", (r) => r.abort());
+    await page
+      .locator(".u-kosa")
+      .getByRole("button", { name: "Dengarkan: run out of" })
+      .click();
+    await expect
+      .poll(() => dibacakanBrowser(page))
+      .toEqual(["We want two iced lattes.", "run out of"]);
+  });
+});
+
 test("latihan: keenam contohnya bisa dicoba", async ({ page }) => {
   await buka(page);
   const bagian = page.locator("#materi");

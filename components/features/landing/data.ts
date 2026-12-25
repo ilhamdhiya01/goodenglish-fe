@@ -122,6 +122,8 @@ export interface Situasi {
   judul: string;
   tempat: string;
   misi: string[];
+  /** "Kamu" di percakapan ini pria (suaranya). */
+  pria?: boolean;
   baris: { siapa: "AI" | "Kamu"; en: string; id: string }[];
 }
 
@@ -247,6 +249,7 @@ export const TUJUAN: Tujuan[] = [
         level: "A1",
         judul: "Izin sakit lewat telepon",
         tempat: "Menelepon atasan pagi hari karena sakit",
+        pria: true,
         misi: [
           "Sebut namamu dan bilang kamu sakit",
           "Bilang tidak bisa ke kantor hari ini",
@@ -611,6 +614,9 @@ export const ARTIKEL = [
 
 export const KALIMAT_AUDIO =
   "The deadline is Friday, so let's finish the report tomorrow.";
+
+/** Yang didengar di langkah Lancar. */
+export const KALIMAT_LANCAR = "We ran out of gas on the way to the office.";
 
 /** Dua kata yang bunyinya mirip (menu Pelafalan). */
 export const PASANGAN = [

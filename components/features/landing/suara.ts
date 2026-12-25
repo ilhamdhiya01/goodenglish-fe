@@ -1,20 +1,29 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 
-// Suara browser. Suara aplikasi (/tts) butuh sesi, jadi tidak bisa dipakai di
-// halaman yang terbuka untuk semua orang.
+import { alamatRekaman, type Suara } from "./rekaman";
+
+// Suara di landing page: rekaman dari model aplikasi (rekaman.ts). Kalimat yang
+// tidak direkam, atau rekaman yang gagal dimuat, dibacakan suara browser.
 
 const useMenyala = create<{ kunci: string | null }>(() => ({ kunci: null }));
 let giliran = 0;
+// Satu untuk semua: di Safari hanya elemen yang pernah diputar lewat ketukan
+// yang boleh memutar baris percakapan berikutnya sendiri.
+let pemutar: HTMLAudioElement | null = null;
 
-const adaSuara = () =>
+const adaSuaraBrowser = () =>
   "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
 const tidakBerubah = () => () => {};
 
-/** Apakah browsernya bisa bersuara. Kalau tidak, tombol suara tidak tampil. */
-export const useAdaSuara = () =>
-  useSyncExternalStore(tidakBerubah, adaSuara, () => true);
+/** Apakah teks ini bisa dibacakan. Kalau tidak, tombol suaranya tidak tampil. */
+export const useAdaSuara = (teks: string) =>
+  useSyncExternalStore(
+    tidakBerubah,
+    () => !!alamatRekaman(teks, "af_heart") || adaSuaraBrowser(),
+    () => true,
+  );
 
 /** Apakah suara dengan `kunci` ini sedang diputar. */
 export const useSedangBunyi = (kunci: string) =>
@@ -22,16 +31,13 @@ export const useSedangBunyi = (kunci: string) =>
 
 export const hentikanSuara = () => {
   giliran++;
-  if (adaSuara()) window.speechSynthesis.cancel();
+  pemutar?.pause();
+  if (adaSuaraBrowser()) window.speechSynthesis.cancel();
   useMenyala.setState({ kunci: null });
 };
 
-/** Mengucapkan `teks`; `kunci` menandai tombol mana yang menyala. `selesai`
- * tidak dipanggil kalau dipotong suara lain. */
-export const ucap = (teks: string, kunci: string, selesai?: () => void) => {
-  hentikanSuara();
-  if (!adaSuara()) return;
-  const no = giliran;
+const ucapBrowser = (teks: string, usai: () => void) => {
+  if (!adaSuaraBrowser()) return usai();
   const u = new SpeechSynthesisUtterance(teks);
   u.lang = "en-US";
   u.rate = 0.92;
@@ -39,16 +45,38 @@ export const ucap = (teks: string, kunci: string, selesai?: () => void) => {
     .getVoices()
     .find((v) => /^en[-_]US/i.test(v.lang));
   if (suara) u.voice = suara;
+  u.onend = usai;
+  u.onerror = usai;
+  // Sebagian browser tidak pernah memberi tahu bahwa suaranya selesai.
+  setTimeout(usai, 1200 + teks.length * 110);
+  window.speechSynthesis.speak(u);
+};
+
+interface PilihanUcap {
+  /** Tidak dipanggil kalau dipotong suara lain. */
+  selesai?: () => void;
+  suara?: Suara;
+}
+
+/** Mengucapkan `teks`; `kunci` menandai tombol mana yang menyala. */
+export const ucap = (
+  teks: string,
+  kunci: string,
+  { selesai, suara = "af_heart" }: PilihanUcap = {},
+) => {
+  hentikanSuara();
+  const no = giliran;
   const usai = () => {
     if (no !== giliran) return;
     giliran++;
     useMenyala.setState({ kunci: null });
     selesai?.();
   };
-  u.onend = usai;
-  u.onerror = usai;
-  // Sebagian browser tidak pernah memberi tahu bahwa suaranya selesai.
-  setTimeout(usai, 1200 + teks.length * 110);
   useMenyala.setState({ kunci });
-  window.speechSynthesis.speak(u);
+  const alamat = alamatRekaman(teks, suara);
+  if (!alamat) return ucapBrowser(teks, usai);
+  pemutar ??= new Audio();
+  pemutar.onended = usai;
+  pemutar.src = alamat;
+  pemutar.play().catch(() => no === giliran && ucapBrowser(teks, usai));
 };

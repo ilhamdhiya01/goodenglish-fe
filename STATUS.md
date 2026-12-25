@@ -1,10 +1,10 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-25 · branch `feat/landing-page` · commit `ac48cc2`
+**Terakhir diperbarui:** 2026-12-25 · branch `feat/landing-page` · commit `3dadb2e`
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page selesai di branch lokal `feat/landing-page`, belum di-push. Di branch itu typecheck bersih, 1.882 unit test lulus, dan build berhasil (2026-12-25, lokal). E2E seluruh aplikasi terakhir dijalankan sebelum landing page (2026-12-24): 696 lulus, 149 dilewati, 1 gagal.
+Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page selesai di branch lokal `feat/landing-page`, belum di-push. Di branch itu typecheck bersih, 1.886 unit test lulus, dan build berhasil (2026-12-25, lokal). E2E seluruh aplikasi terakhir dijalankan sebelum landing page (2026-12-24): 696 lulus, 149 dilewati, 1 gagal.
 
 ## Selesai (terbaru)
 
@@ -17,7 +17,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Landing page** di `/` untuk yang belum masuk. Kodenya selesai; yang punya sesi tetap langsung ke `/plan`, dan `/app` mengarah ke `/plan`. **Belum boleh dirilis sebelum nomor WhatsApp admin diisi** (lihat "Perlu dari pemilik"). Branch lokal `feat/landing-page`. E2E landing dan spec yang terdampak (`access`, `brand`, `install`, `shell`, `admin`, `themes`, `a11y`) lulus semua di 390 dan 1280 px. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`, `docs/landing/RENCANA.md`.
+- **Landing page** di `/` untuk yang belum masuk. Kodenya selesai; yang punya sesi tetap langsung ke `/plan`, dan `/app` mengarah ke `/plan`. **Belum boleh dirilis sebelum nomor WhatsApp admin diisi** (lihat "Perlu dari pemilik"). Branch lokal `feat/landing-page`. E2E landing dan spec yang terdampak (`access`, `brand`, `install`, `shell`, `admin`, `themes`, `a11y`) lulus semua di 390 dan 1280 px. Suaranya 88 rekaman dari model aplikasi (1,4 MB, `public/landing/suara/`), dimuat saat tombolnya ditekan. Belum diuji di Safari, iPhone, atau Android asli, terutama putar percakapannya, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`, `docs/landing/RENCANA.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.

@@ -41,7 +41,8 @@ Yang tersisa hanya data pemilik (bagian 5).
 - Font: Nunito, Plus Jakarta, dan font tema dipakai ulang dari `app/layout.tsx`. Hanya
   Gabarito (judul) yang baru, dipasang di `app/page.tsx`.
 - Bola suara `PlayPulse`, `Gegi`, dan `Logo` dipakai apa adanya; ukurannya diatur dari
-  CSS landing. Suara memakai suara browser, karena endpoint `/tts` butuh login.
+  CSS landing. Suaranya rekaman dari model aplikasi, bukan endpoint `/tts`, karena
+  endpoint itu butuh login. Suara browser hanya cadangan.
 - `/dev/landing` (pola `/dev/ui`) menampilkan halaman dengan simulasi mati atau data
   pemilik contoh, untuk e2e dan pembandingan.
 

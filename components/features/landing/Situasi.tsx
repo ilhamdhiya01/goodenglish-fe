@@ -10,7 +10,8 @@ import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { type Situasi as IsiSituasi, TUJUAN } from "./data";
 import { gerakanMinimal } from "./gerak";
 import { panah } from "./panah";
-import { hentikanSuara, ucap, useAdaSuara, useSedangBunyi } from "./suara";
+import { suaraBaris } from "./rekaman";
+import { hentikanSuara, ucap, useSedangBunyi } from "./suara";
 import { useLandingStore } from "./useLandingStore";
 
 const SUARA = "situasi";
@@ -18,12 +19,16 @@ const SUARA = "situasi";
 /** Cuplikan percakapan satu situasi dan misinya. */
 const Percakapan = ({ s, hp }: { s: IsiSituasi; hp: boolean }) => {
   const [dibaca, setDibaca] = useState(-1);
-  const ada = useAdaSuara();
   const bunyi = useSedangBunyi(SUARA);
 
   const putar = (i: number) => {
     setDibaca(i < s.baris.length ? i : -1);
-    if (i < s.baris.length) ucap(s.baris[i].en, SUARA, () => putar(i + 1));
+    const b = s.baris[i];
+    if (b)
+      ucap(b.en, SUARA, {
+        selesai: () => putar(i + 1),
+        suara: suaraBaris(s, b.siapa),
+      });
   };
 
   return (
@@ -46,17 +51,15 @@ const Percakapan = ({ s, hp }: { s: IsiSituasi; hp: boolean }) => {
           </li>
         ))}
       </ol>
-      {ada && (
-        <div className="putar">
-          <PlayPulse
-            playing={bunyi}
-            label="Dengarkan percakapan ini"
-            onClick={() => putar(0)}
-            size={hp ? 80 : 96}
-          />
-          <span>Dengarkan percakapannya</span>
-        </div>
-      )}
+      <div className="putar">
+        <PlayPulse
+          playing={bunyi}
+          label="Dengarkan percakapan ini"
+          onClick={() => putar(0)}
+          size={hp ? 80 : 96}
+        />
+        <span>Dengarkan percakapannya</span>
+      </div>
       <details className="misi" open={!hp}>
         <summary>
           Misimu

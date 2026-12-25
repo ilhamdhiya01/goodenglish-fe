@@ -29,7 +29,7 @@ interface TombolSuaraProps {
 
 const TombolSuara = ({ teks, label }: TombolSuaraProps) => {
   const kunci = useId();
-  const ada = useAdaSuara();
+  const ada = useAdaSuara(teks);
   const bunyi = useSedangBunyi(kunci);
   if (!ada) return null;
   return (

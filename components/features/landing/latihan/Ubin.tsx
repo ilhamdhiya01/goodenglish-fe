@@ -14,7 +14,7 @@ import {
   PASANGAN,
 } from "../data";
 import { fokuskan } from "../sehari/Layar";
-import { ucap, useAdaSuara, useSedangBunyi } from "../suara";
+import { ucap, useSedangBunyi } from "../suara";
 import TombolSuara, { IkonSuara } from "../TombolSuara";
 
 // Enam contoh latihan. Jawabannya contoh tetap, dan tidak ada yang disimpan.
@@ -190,28 +190,27 @@ const SUARA_SIMAK = "simak";
 
 export const Simak = () => {
   const [didengar, setDidengar] = useState(false);
-  const ada = useAdaSuara();
   const bunyi = useSedangBunyi(SUARA_SIMAK);
   return (
     <article className="ubin u-simak">
       <h3>Audio baru tiap hari</h3>
       <p className="u-k">Dari paham isinya sampai menulis ulang kalimatnya.</p>
-      {ada && (
-        <div className="orb">
-          <PlayPulse
-            playing={bunyi}
-            label="Putar contoh audio"
-            onClick={() =>
-              ucap(KALIMAT_AUDIO, SUARA_SIMAK, () => setDidengar(true))
-            }
-            size={132}
-          />
-        </div>
-      )}
+      <div className="orb">
+        <PlayPulse
+          playing={bunyi}
+          label="Putar contoh audio"
+          onClick={() =>
+            ucap(KALIMAT_AUDIO, SUARA_SIMAK, {
+              selesai: () => setDidengar(true),
+            })
+          }
+          size={132}
+        />
+      </div>
       <p className="teks-s" role="status">
         {bunyi ? (
           "Dengarkan dulu…"
-        ) : didengar || !ada ? (
+        ) : didengar ? (
           <span lang="en">“{KALIMAT_AUDIO}”</span>
         ) : (
           "Tekan bolanya"
@@ -229,7 +228,6 @@ export const Lafal = () => {
     benar: boolean;
     target: string;
   } | null>(null);
-  const ada = useAdaSuara();
 
   const putar = () => {
     if (target !== null) return ucap(target, "tebak");
@@ -250,15 +248,13 @@ export const Lafal = () => {
     <article className="ubin u-lafal gelap">
       <h3>Telingamu bisa bedakan?</h3>
       <p className="u-j" role="status">
-        {!ada && "Bunyinya mirip, artinya jauh."}
-        {ada && target !== null && "Yang mana?"}
-        {ada &&
-          target === null &&
-          (jawaban
-            ? jawaban.benar
+        {target !== null
+          ? "Yang mana?"
+          : !jawaban
+            ? "Putar satu kata, lalu tebak yang mana."
+            : jawaban.benar
               ? "Tepat! Putar lagi untuk pasangan lain."
-              : `Bukan, tadi “${jawaban.target}”. Ketuk keduanya dan bandingkan.`
-            : "Putar satu kata, lalu tebak yang mana.")}
+              : `Bukan, tadi “${jawaban.target}”. Ketuk keduanya dan bandingkan.`}
       </p>
       <div className="dua">
         {PASANGAN[ke].map((k) => (
@@ -275,12 +271,10 @@ export const Lafal = () => {
           </button>
         ))}
       </div>
-      {ada && (
-        <button className="btn" type="button" onClick={putar}>
-          <IkonSuara />
-          Putar satu kata
-        </button>
-      )}
+      <button className="btn" type="button" onClick={putar}>
+        <IkonSuara />
+        Putar satu kata
+      </button>
     </article>
   );
 };

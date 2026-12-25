@@ -9,13 +9,14 @@ import {
   type IdLangkah,
   KALIMAT,
   KALIMAT_AUDIO,
+  KALIMAT_LANCAR,
   KARTU,
   type Kata as IsiKata,
   NAMA_ORANG,
 } from "../data";
 import { kapanLagi } from "../Malam";
 import { CONTOH, type Nilai, nilai, polos } from "../periksa";
-import { ucap, useAdaSuara, useSedangBunyi } from "../suara";
+import { ucap, useSedangBunyi } from "../suara";
 import { useHariIni } from "../tanggal";
 import TombolSuara from "../TombolSuara";
 import Layar, { fokuskan } from "./Layar";
@@ -393,11 +394,8 @@ const Pakai = ({ selesaikan }: LangkahProps) => {
   );
 };
 
-const BENSIN = "We ran out of gas on the way to the office.";
-
 const Lancar = ({ selesaikan }: LangkahProps) => {
   const [dipilih, setDipilih] = useState<number | null>(null);
-  const ada = useAdaSuara();
   const bunyi = useSedangBunyi("lancar");
   const lebar = useMediaQuery("(min-width: 900px)");
   return (
@@ -407,21 +405,13 @@ const Lancar = ({ selesaikan }: LangkahProps) => {
       bawah={<TombolMati>Pilih satu jawaban</TombolMati>}
     >
       <div className="dgr">
-        {ada ? (
-          <>
-            <PlayPulse
-              playing={bunyi}
-              label="Putar kalimatnya"
-              onClick={() => ucap(BENSIN, "lancar")}
-              size={lebar ? 86 : 78}
-            />
-            <p>Ketuk untuk memutar.</p>
-          </>
-        ) : (
-          <p className="bs" lang="en">
-            We ran out of gas.
-          </p>
-        )}
+        <PlayPulse
+          playing={bunyi}
+          label="Putar kalimatnya"
+          onClick={() => ucap(KALIMAT_LANCAR, "lancar")}
+          size={lebar ? 86 : 78}
+        />
+        <p>Ketuk untuk memutar.</p>
       </div>
       <p>
         <b>Apa yang terjadi?</b>
@@ -441,7 +431,7 @@ const Lancar = ({ selesaikan }: LangkahProps) => {
       />
       <Hasil jenis={dipilih === null ? null : dipilih === 0 ? "ok" : "bad"}>
         {dipilih === 0 ? <b>Tepat.</b> : "Belum."} Kalimatnya:{" "}
-        <span lang="en">{BENSIN}</span>
+        <span lang="en">{KALIMAT_LANCAR}</span>
       </Hasil>
     </Layar>
   );
