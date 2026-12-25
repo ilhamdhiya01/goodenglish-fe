@@ -12,6 +12,8 @@ import { GERAK_SCRIPT } from "./gerak";
 import IsiPrivasi from "./IsiPrivasi";
 import Kedai from "./Kedai";
 import Kepala from "./Kepala";
+import Latihan from "./latihan/Latihan";
+import Level from "./Level";
 import Malam from "./Malam";
 import Penutup from "./Penutup";
 import Sehari from "./sehari/Sehari";
@@ -42,6 +44,8 @@ const Landing = ({ data, simulasi }: LandingProps) => (
       <Beda />
       <Situasi />
       <Sehari wa={data.wa} />
+      <Latihan />
+      <Level />
     </main>
     <Penutup wa={data.wa} simulasi={simulasi} />
     {!data.wa && <DialogWa />}

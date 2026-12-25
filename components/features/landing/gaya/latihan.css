@@ -192,6 +192,11 @@
     background: var(--terakota);
     color: #fff;
   }
+  .isi-gram {
+    margin-top: auto;
+    display: grid;
+    gap: 12px;
+  }
   .soal {
     font: 700 27px/1.25 var(--judul);
     margin-top: auto;
@@ -228,8 +233,6 @@
   }
   .u-simak .orb {
     margin: auto;
-    width: 132px;
-    height: 132px;
   }
   .u-simak .teks-s {
     font-size: 15px;
@@ -361,9 +364,6 @@
     .flip {
       min-height: 186px;
       padding: 16px;
-    }
-    .u-simak .orb {
-      margin: auto;
     }
     .kenapa {
       min-height: 44px;

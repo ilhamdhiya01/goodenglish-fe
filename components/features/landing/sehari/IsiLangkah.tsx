@@ -285,7 +285,7 @@ const Masuk = ({ selesaikan }: LangkahProps) => {
         )}
       </p>
       {kata && (
-        <div className="lbr">
+        <div className="lbr" tabIndex={-1}>
           <div className="brs">
             <p>
               <span className="bs" lang="en">
@@ -298,14 +298,18 @@ const Masuk = ({ selesaikan }: LangkahProps) => {
           <p>{kata.arti}</p>
           {kata.arti !== NAMA_ORANG &&
             (disimpan.includes(kata.dasar) ? (
-              <p ref={fokuskan} tabIndex={-1} className="hsl ok" role="status">
+              <p className="hsl ok" role="status">
                 <b>Tersimpan.</b> Muncul di Ulang besok.
               </p>
             ) : (
               <button
                 type="button"
                 className="btn"
-                onClick={() => setDisimpan([...disimpan, kata.dasar])}
+                onClick={(e) => {
+                  // Tombolnya hilang, jadi fokusnya pindah ke kartunya.
+                  fokuskan(e.currentTarget.parentElement);
+                  setDisimpan([...disimpan, kata.dasar]);
+                }}
               >
                 Simpan ke Ulang
               </button>
