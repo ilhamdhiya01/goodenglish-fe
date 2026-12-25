@@ -19,7 +19,13 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Tema **Gelap** jadi versi malam dari Terang: latar hangat dan satu aksen terakota. Hijau dan merah sekarang hanya berarti benar dan salah. Di komputer, huruf dan garisnya sama dengan Terang.
+- Tombol yang hanya berisi ikon tampil tanpa bingkai di semua tema, termasuk Retro dan Buku tulis.
 - `docs/CONTEXT-CLAUDE.md` hanya berisi kebiasaan kerja, keputusan desain, dan jebakan teknis; progres pindah ke `STATUS.md`.
+
+### Diperbaiki
+
+- Di tema Gelap, layar di belakang dialog menggelap, tidak lagi memutih.
 
 ### Dihapus
 

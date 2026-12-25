@@ -162,7 +162,11 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   hilang di bawah 1700px, dan yang pertama dari tiga hilang di bawah 1520px.
 - Menu yang belum boleh tampil disaring di `NAV` dan `MENU_OPTIONS`. Halaman
   awal token hanya dipilih dari menu yang ada di `NAV`.
-- Tema: Terang (datar), Gelap, Retro, Buku tulis.
+- Tema: Terang (datar), Gelap (versi malam dari Terang: aksen terakota yang sama,
+  datar di ≥700px, tombol HP tetap bertepi), Retro, Buku tulis. Hijau dan merah hanya
+  berarti benar dan salah. Latar dialog memakai `bg-scrim`, bukan `bg-ink/40`.
+- Tombol yang hanya berisi ikon tidak pernah berbingkai di Retro dan Buku tulis
+  (dijaga `e2e/themes.spec.ts`).
 - Progres disimpan di server (`ProgressDoc`) dengan versi; konflik
   digabung (`progress-merge`).
 - BE: migrasi produksi jalan otomatis lewat service `migrate` di compose.

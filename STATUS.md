@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-24 · branch `feat/simulasi-tes` · commit `610f83f`
+**Terakhir diperbarui:** 2026-12-25 · branch `feat/tema-gelap` · commit `9c28066`
 
 ## Ringkasan
 
@@ -8,6 +8,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Semua commit `main` sudah ada di `o
 
 ## Selesai (terbaru)
 
+- Tema Gelap baru (versi malam dari Terang) dan ikon tanpa bingkai di semua tema, branch lokal `feat/tema-gelap`, belum di-push (25 Des).
 - Pengingat belajar dan orbit yang bisa digeser (23 Des).
 - Jawaban setara diterima di soal ketik (22 Des).
 - Maskot Gegi, logo, dan ikon baru (21–22 Des).
