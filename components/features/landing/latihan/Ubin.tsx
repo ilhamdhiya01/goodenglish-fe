@@ -29,22 +29,29 @@ export const Baca = () => {
       <p className="u-k">Ketuk kata mana saja untuk melihat artinya.</p>
       <p className="par" lang="en">
         {KALIMAT.map((kalimat, i) =>
-          kalimat.map((k, j) =>
-            typeof k === "string" ? (
-              k
-            ) : (
+          kalimat.map((k, j) => {
+            if (typeof k === "string") return null;
+            const berikut = kalimat[j + 1];
+            return (
               <React.Fragment key={`${i}-${j}`}>
-                {(j ? kalimat[j - 1] !== "“" : i > 0) && " "}
-                <button
-                  type="button"
-                  className={classNames(k.baru && "kos", k === kata && "pilih")}
-                  onClick={() => setKata(k)}
-                >
-                  {k.teks}
-                </button>
+                {(i > 0 || j > 0) && " "}
+                {/* Tanda bacanya tidak pindah ke awal baris sendirian. */}
+                <span className="utuh">
+                  <button
+                    type="button"
+                    className={classNames(
+                      k.baru && "kos",
+                      k === kata && "pilih",
+                    )}
+                    onClick={() => setKata(k)}
+                  >
+                    {k.teks}
+                  </button>
+                  {typeof berikut === "string" && berikut}
+                </span>
               </React.Fragment>
-            ),
-          ),
+            );
+          }),
         )}
       </p>
       <div className="kata-k" aria-live="polite" tabIndex={-1}>
