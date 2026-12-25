@@ -13,6 +13,12 @@ test.use(TANPA_SESI);
 const buka = async (page: Page, alamat = "/") => {
   await page.goto(alamat);
   await page.evaluate(() => document.fonts.ready);
+  // Ketukan sebelum React terpasang tidak berbuat apa-apa.
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector(".landing button")!).some((k) =>
+      k.startsWith("__react"),
+    ),
+  );
 };
 
 /** Bagian layar yang digulir ke tengah cerita malam (0 petang, 1 besok pagi). */
@@ -82,6 +88,20 @@ test.describe("kedai dan malam", () => {
     await kedai.getByRole("button", { name: "Pesan lagi" }).click();
     await expect(kedai).toContainText("1 dari 2");
     await expect(page.locator(".gelas.saji")).toHaveCount(0);
+  });
+
+  test("kesalahan selain contohnya juga muncul besok pagi", async ({
+    page,
+  }) => {
+    await buka(page);
+    const kedai = page.getByRole("group", { name: /Coba pesan kopi/ });
+    await kedai.getByRole("textbox").fill("we want two iced latte");
+    await page.keyboard.press("Enter");
+    await kedai.getByRole("button", { name: "How much is it?" }).click();
+    await kedai.getByRole("button", { name: "Lihat besok paginya" }).click();
+    const kartu = page.locator(".pagi-k");
+    await expect(kartu.getByRole("textbox")).toBeFocused({ timeout: 10_000 });
+    await expect(kartu).toContainText("e want two iced latte");
   });
 
   test("kartu besok pagi baru bisa dipakai setelah tampil", async ({

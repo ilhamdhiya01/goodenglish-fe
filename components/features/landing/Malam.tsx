@@ -154,7 +154,8 @@ const Malam = () => {
   const hariIni = useHariIni();
   const k = salah[0] ?? CONTOH;
 
-  useEffect(() => pasangLangit(bagian.current!), []);
+  // Kalimat lain berarti elemen kartu yang baru, jadi ceritanya dipasang ulang.
+  useEffect(() => pasangLangit(bagian.current!), [k.salah]);
 
   return (
     <section ref={bagian} className="ganti gelap" id="cara-kerja">
