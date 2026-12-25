@@ -32,7 +32,7 @@ Mock desktop: https://claude.ai/artifact/3mJXNjH729M23kj4gREqmc. Mock Kosakata: 
 - **Tab riwayat:** satu tab per menu, disimpan per sesi browser, tab terakhir tidak bisa ditutup, tidak tampil di HP.
 - **Rencana:** tab Hari ini / Minggu ini / Progres. Tombol kepala "Mulai/Lanjut: <langkah>". Menu "⋯" hanya berisi "Mulai ulang minggu ini"; pindah minggu ada di tab Minggu ini.
 - **Kosakata:** arah kartu memakai tombol **bendera**, jangan diganti teks EN/ID. Kata hafal ditandai teks hijau, tanpa blok abu.
-- **Tombol utama:** hitam di tema Terang desktop. Varian `cta` tetap terakota, untuk satu ajakan utama di kepala halaman.
+- **Tombol utama:** hitam di tema Terang desktop, krem di Gelap desktop. Varian `cta` tetap terakota, untuk satu ajakan utama di kepala halaman.
 - **Tombol ke atas (desktop):** ikon bulat tanpa tulisan di tepi kanan kolom isi.
 
 Belum diputuskan pengguna:
@@ -43,7 +43,7 @@ Belum diputuskan pengguna:
 ## Detail teknis penting
 
 - Breakpoint: md = 700px, lg = 1100px. Cek HP di kode: `useMediaQuery("(width < 43.75rem)")`.
-- Varian `flat:` = tema Terang di semua lebar; `md:flat:` = Terang di desktop.
+- Varian `flat:` = tema Terang di semua lebar dan Gelap di ≥700px; `md:flat:` = keduanya di desktop.
 - Variabel CSS: `--frame-top` (bar atas + strip; dipakai sidebar, rel, panel kanan), `--tabs-h` (40px di md, 0 di HP), `--shell-top` = frame-top + tabs-h (untuk bagian menempel di dalam halaman).
 - Warna dan sudut tiap tema ada di `app/globals.css`; pakai tokennya, jangan menulis hex di komponen.
 - `OrbitRing` (`components/ui/orbit/`) memutar suara gear dari `lib/sound/gear.ts`; `warmGear` menyiapkannya di waktu luang supaya putaran pertama tidak tersendat.

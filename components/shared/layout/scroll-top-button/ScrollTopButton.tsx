@@ -36,10 +36,11 @@ const ScrollTopButton = React.memo(({ panel = false }: Props) => {
 
   return (
     <>
+      {/* It floats over the page, so it keeps a fill in the other themes. */}
       <IconButton
         {...shared}
         className={classNames(
-          "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(var(--nav-h)+var(--action-h,0px)+16px)] z-20 transition-opacity duration-200 md:hidden",
+          "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(var(--nav-h)+var(--action-h,0px)+16px)] z-20 transition-opacity duration-200 md:hidden [[data-theme]_&]:bg-surface",
           fade,
         )}
       >
@@ -49,7 +50,7 @@ const ScrollTopButton = React.memo(({ panel = false }: Props) => {
         type="button"
         {...shared}
         className={classNames(
-          "fixed bottom-10 z-20 hidden size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink shadow-[0_6px_18px_-6px_rgb(31_30_29/0.3)] focus-ring transition-[opacity,background-color] duration-200 hover:bg-sunken md:inline-flex",
+          "fixed bottom-10 z-20 hidden size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink shadow-[0_6px_18px_-6px_rgb(31_30_29/0.3)] focus-ring transition-[opacity,background-color] duration-200 hover:bg-sunken md:inline-flex retro:border-transparent buku:border-transparent",
           panel ? "right-[calc(var(--panel-w)+32px)]" : "right-8",
           fade,
         )}
