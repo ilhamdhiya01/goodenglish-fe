@@ -181,7 +181,7 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "ulang",
     judul: "Ulang",
-    isi: "Kartu yang jatuh tempo hari ini, paling banyak 30. Langkah ini selesai di 20 kartu.",
+    isi: "Kartu yang jatuh tempo hari ini, paling banyak 30. Cukup 20 untuk selesai.",
     tautan: "/review",
     menu: ["review"],
     hari: SEMUA_HARI,
