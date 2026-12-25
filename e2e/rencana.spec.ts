@@ -210,6 +210,40 @@ test.describe("hari kerja", () => {
   });
 });
 
+// 29 cards answered and two due: 31 today, one more than the daily limit.
+test.describe("antrean Ulang penuh", () => {
+  const T = dayOf(MONDAY);
+  test.use({
+    mock: {
+      session: semua,
+      progress: {
+        level: "pre",
+        weeks: { pre: "1" },
+        known: { "1:w:be": 1, "1:w:have": 1 },
+        srs: {
+          "1:w:be": { st: 1, due: T },
+          "1:w:have": { st: 1, due: T },
+        },
+        done: { day: T, n: 29 },
+      },
+    },
+  });
+
+  test("Kata boleh dilewati, dan langkahnya selesai", async ({ page, api }) => {
+    await at(page, MONDAY);
+    await step(page, "Kata").click();
+    await page
+      .getByRole("button", {
+        name: "Antrean Ulang masih panjang · lewati kata baru hari ini",
+      })
+      .click();
+    await expectStep(page, "Kata", "selesai");
+    await expect
+      .poll(() => api.laporan.map((l) => l.jenis))
+      .toContain("langkah_dilewati");
+  });
+});
+
 test.describe("orbit digeser", () => {
   test.use({
     hasTouch: true,

@@ -159,7 +159,7 @@ const PlanOrbit = ({
               {CHECKPOINT.find((c) => c.id === l.checkpoint)?.judul}
             </span>
           )}
-          {!l.selesai && (l.alternatif || l.bolehLewati) && (
+          {!l.selesai && (l.alternatif || l.lewati) && (
             <span className="flex flex-wrap justify-center gap-x-4 gap-y-1">
               {l.alternatif && (
                 <Link
@@ -169,10 +169,8 @@ const PlanOrbit = ({
                   {l.alternatif.judul} →
                 </Link>
               )}
-              {l.bolehLewati && (
-                <TextButton onClick={() => onSkip(l)}>
-                  Semua kata minggu ini sudah ditandai · lewati
-                </TextButton>
+              {l.lewati && (
+                <TextButton onClick={() => onSkip(l)}>{l.lewati}</TextButton>
               )}
             </span>
           )}

@@ -65,6 +65,7 @@ const ctx = (T: number, laporan: Laporan[], o: Partial<KonteksHari> = {}) =>
     latihan: latihanHarian("pre", T),
     skenario: "hotel",
     mainPeranTersedia: true,
+    antreanPenuh: false,
     ...o,
   });
 
@@ -174,7 +175,9 @@ describe("Kata", () => {
   it("week already all marked: any word, or skip", () => {
     const habis = lap("status_kata_minggu", MON, { sisa: 0, total: 30 });
     const r = ctx(MON, [habis]);
-    expect(r.langkah.find((l) => l.id === "kata")?.bolehLewati).toBe(true);
+    expect(r.langkah.find((l) => l.id === "kata")?.lewati).toBe(
+      "Semua kata minggu ini sudah ditandai · lewati",
+    );
     expect(done(ctx(MON, [habis, ...kata(MON, 1, { week: 2 })]), "kata")).toBe(
       true,
     );
@@ -187,6 +190,37 @@ describe("Kata", () => {
     // Fewer than 6 left: done once they are all marked.
     const last = lap("kata_ditandai", MON, { kunci: "3:w:z", sisa: 0 });
     expect(done(ctx(MON, [last]), "kata")).toBe(true);
+  });
+
+  it("more Ulang cards than the daily limit: may be skipped, streak safe", () => {
+    const lewati = (r: ReturnType<typeof evaluasiHari>) =>
+      r.langkah.find((l) => l.id === "kata")?.lewati;
+    const penuh = { antreanPenuh: true, durasi: 15 as const };
+    expect(lewati(ctx(MON, []))).toBeUndefined();
+    expect(lewati(ctx(MON, [], penuh))).toBe(
+      "Antrean Ulang masih panjang · lewati kata baru hari ini",
+    );
+    // The mission itself is unchanged, and marking 6 words still finishes it.
+    expect(lewati(ctx(MON, kata(MON, 5), penuh))).toBeDefined();
+    expect(done(ctx(MON, kata(MON, 5), penuh), "kata")).toBe(false);
+    expect(done(ctx(MON, kata(MON, 6), penuh), "kata")).toBe(true);
+
+    const skip = lap("langkah_dilewati", MON, { langkah: "kata" });
+    const hari = [
+      ...kartu(MON, 20),
+      lap("dialog_diputar", MON, { scenarioId: "hotel" }),
+      ...Array.from({ length: 3 }, () =>
+        lap("kalimat_dicek", MON, { benar: true, sumber: "rencana" }),
+      ),
+    ];
+    expect(ctx(MON, hari, penuh).streak).toBe(false);
+    expect(ctx(MON, [...hari, skip], penuh).streak).toBe(true);
+    // Once skipped it stays done, also when the queue gets shorter later.
+    expect(ctx(MON, [...hari, skip], { durasi: 15 }).streak).toBe(true);
+    // Only for that day.
+    expect(done(ctx(TUE, [skip], penuh), "kata")).toBe(false);
+    // Friday's step is the quiz: there is nothing to skip.
+    expect(lewati(ctx(FRI, [], penuh))).toBeUndefined();
   });
 
   it("Friday: the 5-question mistakes quiz", () => {

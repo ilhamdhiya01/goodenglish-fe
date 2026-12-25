@@ -44,6 +44,8 @@ export interface KonteksHari extends KonteksMinggu {
   durasi: Durasi;
   /** Main peran menu on and sessions left today. */
   mainPeranTersedia: boolean;
+  /** More Ulang cards today than the daily limit. */
+  antreanPenuh: boolean;
 }
 
 export interface StatusLangkah {
@@ -56,8 +58,9 @@ export interface StatusLangkah {
   /** Progress towards the main condition (e.g. 3/6 kata). */
   progres: { n: number; dari: number } | null;
   alternatif?: { judul: string; tautan: string };
-  /** "Lewati" may be offered (e.g. no words left this week). */
-  bolehLewati: boolean;
+  /** Text of the "lewati" button, when it may be offered (e.g. no words
+   * left this week). */
+  lewati?: string;
   /** The checkpoint requirement this step also counts for. */
   checkpoint?: CheckpointId;
 }
@@ -186,7 +189,7 @@ export const evaluasiHari = (k: KonteksHari): HasilHari => {
       ? mingguHabis(k.laporan, k)
       : b === "tanpa_main_peran"
         ? !k.mainPeranTersedia
-        : false;
+        : k.antreanPenuh;
 
   const langkah: StatusLangkah[] = [];
   const streakIds: LangkahId[] = [];
@@ -222,6 +225,12 @@ export const evaluasiHari = (k: KonteksHari): HasilHari => {
       }
     }
 
+    // Only where skipping finishes the step (not Friday's quiz).
+    const lewati =
+      !selesai && v.selesaiBila.some((s) => s.jenis === "langkah_dilewati")
+        ? def.lewati?.find((x) => kondisi(x.bila))?.teks
+        : undefined;
+
     langkah.push({
       id: def.id,
       judul: v.judul,
@@ -231,7 +240,7 @@ export const evaluasiHari = (k: KonteksHari): HasilHari => {
       selesai,
       progres: progres && progres.dari > 1 ? progres : null,
       ...(def.alternatif ? { alternatif: def.alternatif } : {}),
-      bolehLewati: !selesai && !!def.lewati && kondisi(def.lewati),
+      ...(lewati ? { lewati } : {}),
       ...(def.checkpoint ? { checkpoint: def.checkpoint } : {}),
     });
     if (def.streak.includes(hari)) streakIds.push(def.id);
