@@ -275,21 +275,33 @@ test.describe("kosakata", () => {
     await expect(gegi(page)).toHaveAttribute("alt", "");
   });
 
-  test("semua yang tampil sudah hafal: senang", async ({ page }, info) => {
-    test.setTimeout(120_000);
-    await openApp(page, "/vocab");
-    await toggleVocabMode(page, /Sembunyikan yang hafal/);
-    await pickVocabType(page, "Phrasal verb");
-    const unmarked = page.locator("article").filter({
-      has: page.getByRole("button", { name: "Tandai hafal", exact: true }),
+  // More than 6 words a day was already agreed to, so nothing asks.
+  test.describe("banyak kata sehari", () => {
+    test.use({
+      mock: {
+        progress: {
+          level: "pre",
+          plan: { tally: { day: today(), lebih: true } },
+        },
+      },
     });
-    // Known cards are hidden, so the first card is always the next one to
-    // mark (a filtered locator would jump to another card mid-proof).
-    for (let i = 0; i < 80 && (await unmarked.count()); i++)
-      await markKnown(page.locator("article").first());
-    await expect(page.getByText(/^Semua item di filter ini/)).toBeVisible();
-    await expectMood(page.locator("main"), "senang");
-    await shot(page, info, "kosakata-hafal");
+
+    test("semua yang tampil sudah hafal: senang", async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await openApp(page, "/vocab");
+      await toggleVocabMode(page, /Sembunyikan yang hafal/);
+      await pickVocabType(page, "Phrasal verb");
+      const unmarked = page.locator("article").filter({
+        has: page.getByRole("button", { name: "Tandai hafal", exact: true }),
+      });
+      // Known cards are hidden, so the first card is always the next one to
+      // mark (a filtered locator would jump to another card mid-proof).
+      for (let i = 0; i < 80 && (await unmarked.count()); i++)
+        await markKnown(page.locator("article").first());
+      await expect(page.getByText(/^Semua item di filter ini/)).toBeVisible();
+      await expectMood(page.locator("main"), "senang");
+      await shot(page, info, "kosakata-hafal");
+    });
   });
 
   test("tes cepat: hasil memakai senang atau biasa sesuai skor", async ({
