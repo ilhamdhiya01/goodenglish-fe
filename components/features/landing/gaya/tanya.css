@@ -16,14 +16,6 @@
     width: 104px;
     height: 104px;
   }
-  .gegi-j .jwb,
-  .wrap:has(details[open]) .gegi-j img:not(.jwb),
-  .wrap:has(details[open]) .sapa {
-    display: none;
-  }
-  .wrap:has(details[open]) .gegi-j .jwb {
-    display: block;
-  }
   .sapa,
   .meja-j {
     display: none;
@@ -91,6 +83,7 @@
     }
     .tj .wrap {
       grid-template-columns: minmax(0, 1fr) var(--lp);
+      grid-template-rows: auto 1fr;
       column-gap: clamp(36px, 5vw, 72px);
       align-items: start;
     }
@@ -120,6 +113,8 @@
     .gegi-j {
       grid-area: 1/2/3/3;
       align-self: stretch;
+      /* Jawaban terpanjang tidak menutupi Gegi walau pertanyaannya sedikit. */
+      min-height: 417px;
       position: relative;
       overflow: clip;
       border-radius: 28px;

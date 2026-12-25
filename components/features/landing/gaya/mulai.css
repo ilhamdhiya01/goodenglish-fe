@@ -89,18 +89,18 @@
     text-align: center;
   }
   .pembuat {
-    border: 1.5px dashed #a58e68;
+    border: 1.5px solid #a58e68;
     border-radius: 22px;
     padding: 18px;
-    display: grid;
-    grid-template-columns: 60px 1fr;
+    display: flex;
     gap: 14px;
     align-items: center;
   }
-  .pembuat > i {
+  .pembuat img {
     width: 60px;
     height: 60px;
-    border: 1.5px dashed #a58e68;
+    flex: none;
+    object-fit: cover;
     border-radius: 50%;
   }
   .pembuat p {

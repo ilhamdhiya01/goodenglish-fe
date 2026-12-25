@@ -3,7 +3,8 @@
 // aplikasi; `__tests__/fakta.test.ts` menjaga supaya tetap cocok.
 
 /** Simulasi tes di landing page. `false` menyembunyikan bagian, menu, tanya
- * jawab, dan angka yang menyebutnya. */
+ * jawab, dan angka yang menyebutnya. Foto komputer di bagian Sehari tetap
+ * memuat menu "Simulasi tes": foto ulang kalau ini dimatikan. */
 export const SIMULASI_DI_LANDING = true;
 
 export interface Fakta {
