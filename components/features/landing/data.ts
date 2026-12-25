@@ -504,7 +504,7 @@ export const LANGKAH: Langkah[] = [
   {
     id: "ulang",
     nama: "Ulang",
-    isi: "Kartu yang jatuh tempo hari ini, paling banyak 20.",
+    isi: "Kartu yang jatuh tempo hari ini, paling banyak 30.",
     ringkas: "Betulkan yang salah kemarin",
     warna: "#d97757",
     menit: 15,

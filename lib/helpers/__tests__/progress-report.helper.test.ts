@@ -38,6 +38,21 @@ describe("buildProgressReport", () => {
     expect(r.summary.dueToday).toBe(1);
   });
 
+  it("counts the due cards up to the day's limit, less the ones done", () => {
+    const keys = Array.from({ length: 105 }, (_, i) => `1:w:word${i}`);
+    const map = {
+      known: Object.fromEntries(keys.map((k) => [k, 1])),
+      srs: Object.fromEntries(keys.map((k) => [k, { st: 1, due: T - 1 }])),
+    };
+    const left = (done?: { day: number; n: number }) =>
+      buildProgressReport({ ...map, done }, { today: T }).summary.dueToday;
+    expect(left()).toBe(30);
+    expect(left({ day: T, n: 25 })).toBe(5);
+    expect(left({ day: T, n: 30 })).toBe(0);
+    // Yesterday's count says nothing about today.
+    expect(left({ day: T - 1, n: 30 })).toBe(30);
+  });
+
   it("builds 12 weeks of calendar, words and retention", () => {
     const m = mondayOf(T);
     const r = buildProgressReport(

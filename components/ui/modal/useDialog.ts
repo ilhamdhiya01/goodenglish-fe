@@ -1,22 +1,32 @@
 "use client";
 
-import { type RefObject, useEffect } from "react";
+import { type RefObject, useEffect, useEffectEvent } from "react";
 
 import { lockScroll } from "@/lib/helpers/scroll-lock.helper";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
+// Open boxes, the top one last (a question can open over a sheet).
+const boxes: RefObject<HTMLElement | null>[] = [];
+
 // Shared by Modal and Sheet: Escape closes, Tab cycles inside the box, the
 // page behind doesn't scroll, and focus moves in on open and back on close.
+// Only the box on top listens to the keyboard.
 export const useDialog = (
   boxRef: RefObject<HTMLElement | null>,
   onClose: () => void,
 ) => {
+  const close = useEffectEvent(onClose);
+
+  // Listens from open to close, so a box below always hears a key before the
+  // one on top has closed.
   useEffect(() => {
+    boxes.push(boxRef);
     const onKey = (e: KeyboardEvent) => {
+      if (boxes.at(-1) !== boxRef) return;
       if (e.key === "Escape") {
-        onClose();
+        close();
         return;
       }
       if (e.key !== "Tab" || !boxRef.current) return;
@@ -41,8 +51,11 @@ export const useDialog = (
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [boxRef, onClose]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      boxes.splice(boxes.indexOf(boxRef), 1);
+    };
+  }, [boxRef]);
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;

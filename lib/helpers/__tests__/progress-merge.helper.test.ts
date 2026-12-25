@@ -129,6 +129,22 @@ describe("mergeProgressDoc", () => {
     expect(out).toMatchObject({ tujuan: "kerja", durasi: 40 });
   });
 
+  it("plan: a yes to more words on either device holds for that day", () => {
+    const merge = (mine: object, theirs: object) =>
+      (
+        mergeProgressDoc(
+          "plan",
+          { tally: { day: T, known: 6 } },
+          { tally: { day: T, known: 6, ...mine } },
+          { tally: { day: T, known: 6, ...theirs } },
+          T,
+        ) as { tally: unknown }
+      ).tally;
+    const yes = { day: T, known: 6, lebih: true };
+    expect(merge({ lebih: true }, {})).toEqual(yes);
+    expect(merge({}, { lebih: true })).toEqual(yes);
+  });
+
   it("plan: a tally from an older day gives way to today's", () => {
     const out = mergeProgressDoc(
       "plan",

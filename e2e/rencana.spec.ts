@@ -8,7 +8,12 @@ import {
   roleplaySettings,
 } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { ALL_MENUS, checkpointLulus, fullSession } from "./support/mock-api";
+import {
+  ALL_MENUS,
+  checkpointLulus,
+  fullSession,
+  lapor,
+} from "./support/mock-api";
 
 // Rencana harian: steps from the activity log (never from opening a page),
 // duration, streak, the weekly checkpoint, and old data.
@@ -207,6 +212,74 @@ test.describe("hari kerja", () => {
     await expect
       .poll(() => JSON.stringify(api.lastPut("plan") ?? {}))
       .toContain('"mulai":');
+  });
+});
+
+// Six words of another week don't finish the step: this week's words are
+// still needed, so marking them isn't questioned.
+test.describe("kata minggu lain", () => {
+  test.use({
+    mock: {
+      session: semua,
+      progress: { level: "pre", weeks: { pre: "1" } },
+      laporan: Array.from({ length: 6 }, (_, i) =>
+        lapor(
+          "kata_ditandai",
+          dayOf(MONDAY),
+          { kunci: `2:w:x${i}`, sisa: 20 },
+          { week: 2 },
+        ),
+      ),
+    },
+  });
+
+  test("kata yang masih dibutuhkan misi tidak ditanya", async ({ page }) => {
+    await at(page, MONDAY);
+    await expectStep(page, "Kata", "0/6");
+    await page
+      .getByRole("link", { name: /^Kosakata/ })
+      .first()
+      .click();
+    await markKnown(await beCard(page));
+    await page
+      .getByRole("link", { name: /^Rencana/ })
+      .first()
+      .click();
+    await expectStep(page, "Kata", "1/6");
+  });
+});
+
+// 29 cards answered and two due: 31 today, one more than the daily limit.
+test.describe("antrean Ulang penuh", () => {
+  const T = dayOf(MONDAY);
+  test.use({
+    mock: {
+      session: semua,
+      progress: {
+        level: "pre",
+        weeks: { pre: "1" },
+        known: { "1:w:be": 1, "1:w:have": 1 },
+        srs: {
+          "1:w:be": { st: 1, due: T },
+          "1:w:have": { st: 1, due: T },
+        },
+        done: { day: T, n: 29 },
+      },
+    },
+  });
+
+  test("Kata boleh dilewati, dan langkahnya selesai", async ({ page, api }) => {
+    await at(page, MONDAY);
+    await step(page, "Kata").click();
+    await page
+      .getByRole("button", {
+        name: "Antrean Ulang masih panjang · lewati kata baru hari ini",
+      })
+      .click();
+    await expectStep(page, "Kata", "selesai");
+    await expect
+      .poll(() => api.laporan.map((l) => l.jenis))
+      .toContain("langkah_dilewati");
   });
 });
 

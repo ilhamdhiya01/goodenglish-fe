@@ -21,22 +21,32 @@ export const allLevelData = (
   return o;
 };
 
+const baruLupa = (e: SrsEntry) => e.st === 0 && !!e.lapses;
+
 /** Kunci-kata yang jatuh tempo hari ini (hanya yang ditandai hafal). Dengan
  * `allLevels`, kunci yang katanya sudah tidak ada (kata bersama dihapus admin,
  * Kataku dihapus) tidak dihitung: Ulang melewatinya, jadi hitungan jatuh
- * tempo, badge, dan blok Ulang tidak boleh menunggu kartu itu. */
+ * tempo, badge, dan blok Ulang tidak boleh menunggu kartu itu. Ulang dibatasi
+ * per hari (`leftToday`), jadi urutannya penting: kata yang terakhir dijawab
+ * lupa duluan, lalu yang paling lama terlambat. */
 export const dueKeysOf = (
   srs: Record<string, SrsEntry>,
   known: Record<string, 1>,
   allLevels?: Record<string, LevelData>,
   T: number = today(),
 ): string[] =>
-  Object.keys(srs).filter(
-    (k) =>
-      srs[k].due <= T &&
-      known[k] &&
-      (!allLevels || !!resolveItemKey(allLevels, k)),
-  );
+  Object.keys(srs)
+    .filter(
+      (k) =>
+        srs[k].due <= T &&
+        known[k] &&
+        (!allLevels || !!resolveItemKey(allLevels, k)),
+    )
+    .sort(
+      (a, b) =>
+        Number(baruLupa(srs[b])) - Number(baruLupa(srs[a])) ||
+        srs[a].due - srs[b].due,
+    );
 
 /** Kunci → item kata. Format: "[level|]minggu:tipe:kataInggris" (level 'pre' tanpa prefix).
  * Kunci lama tanpa segmen tipe masih dikenali dan diarahkan ke item pertama yang cocok. */

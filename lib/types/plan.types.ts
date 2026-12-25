@@ -28,6 +28,8 @@ export interface PlanTally {
   rev?: number;
   /** Kuis 5 soal pengganti Ulang (hari tanpa kartu jatuh tempo) selesai. */
   q1?: boolean;
+  /** "Lanjut" dijawab saat menandai lebih dari 6 kata: tidak ditanya lagi. */
+  lebih?: boolean;
 }
 
 /** Per level|week. rec/gpt: old manual checkpoint ticks (kept, unused). */

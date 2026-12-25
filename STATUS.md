@@ -1,14 +1,15 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-25 · branch `feat/tema-gelap` · commit `9c28066`
+**Terakhir diperbarui:** 2026-12-26 · branch `main` (lokal, belum di-push) · commit `7c2de9d`
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page selesai di branch lokal `feat/landing-page`, belum di-push. Di branch itu typecheck bersih, 1.886 unit test lulus, dan build berhasil (2026-12-25, lokal). E2E seluruh aplikasi terakhir dijalankan sebelum landing page (2026-12-24): 696 lulus, 149 dilewati, 1 gagal.
+Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page (PR #44) dan tema Gelap (PR #43) juga sudah di `main`. Di `7c2de9d` typecheck bersih, 1.907 unit test lulus, dan build berhasil. E2E seluruh aplikasi di commit yang sama: 764 lulus, 125 dilewati, 1 gagal (tema Gelap di HP, lihat "Masalah dan hambatan").
 
 ## Selesai (terbaru)
 
-- Tema Gelap baru (versi malam dari Terang) dan ikon tanpa bingkai di semua tema, branch lokal `feat/tema-gelap`, belum di-push (25 Des).
+- Batas 30 kartu Ulang per hari, pertanyaan di atas 6 kata baru sehari, dan langkah Kata yang bisa dilewati saat antrean penuh. Sudah di-merge ke `main` lokal, belum di-push (26 Des).
+- Tema Gelap baru (versi malam dari Terang) dan ikon tanpa bingkai di semua tema, sudah masuk `main` (PR #43, 25 Des).
 - Pengingat belajar dan orbit yang bisa digeser (23 Des).
 - Jawaban setara diterima di soal ketik (22 Des).
 - Maskot Gegi, logo, dan ikon baru (21–22 Des).
@@ -77,6 +78,7 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 - **Simulasi, TOEIC:** ditebak dari pilihannya saja oleh model besar, Set 1/2/3: Part 3 26/28/21 dari 39, Part 7 31/28/37 dari 54 (model kecil mendekati asal pilih). Skornya memakai rentang buatan sendiri karena ETS tidak menerbitkan tabelnya.
 - **Simulasi, IELTS:** ditebak tanpa bacaan atau rekamannya oleh model besar, yang tertinggi Academic Reading Set 2 Part 1: 9 dari 13 (model kecil 1), lalu 7 dari 13–14 di beberapa part lain. Nginx VPS sudah diatur untuk rekaman Speaking IELTS dan iBT (rinciannya di `STATUS.md` BE).
 - **Simulasi, TOEFL iBT:** ditebak dari pilihannya saja oleh model besar, yang tertinggi Listening modul 1: 25, 23, dan 12 dari 32 di Set 1, 2, dan 3 (model kecil 5, 5, dan 3; asal pilih 8). Batas jalur modul 2 dan tabel band-nya pilihan sendiri, karena ETS tidak menerbitkannya. Suara contoh di uji penilai AI buatan TTS, bukan pelajar sungguhan.
+- **E2E tema Gelap versi HP gagal** (`e2e/dev-ui-phone.spec.ts`, "Gelap tetap bergaris tebal dengan tepi bawah"): tes meminta bayangan di tepi bawah tombol utama, tetapi tombolnya sekarang tanpa bayangan. Sudah gagal di `main` (`2e14f4b`) sebelum batas Ulang masuk. Perlu diputuskan: tesnya yang diperbarui, atau bayangannya dikembalikan.
 - **E2E Pelafalan versi HP kadang gagal** (`e2e/content.spec.ts`, 1 dari 10 ulangan): server tiruan menjawab 503 untuk suara, lalu notifikasi "Suara gagal dimuat" menutupi tombol bagian sampai waktu tesnya habis. CI mengulang tes yang gagal satu kali. Kode Pelafalan tidak berubah di branch Simulasi.
 - **Checkpoint Menyimak tipis:** hanya dari dikte satu kalimat (minimal 80%).
 - **Editor Menyimak admin** belum bisa mengubah nama dan gender pembicara.

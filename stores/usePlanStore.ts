@@ -24,6 +24,8 @@ interface PlanState {
   bumpTally: (k: "known" | "ask" | "pron" | "rev", by?: number) => void;
   /** Kuis pengganti Ulang selesai hari ini (blok Ulang). */
   markQuizDone: () => void;
+  /** Setuju menambah kata di atas 6 hari ini (tidak ditanya lagi). */
+  markMoreWords: () => void;
   reset: () => void;
   /** Rencana: duration chosen for the day (kept as the last choice). */
   setDurasi: (d: 15 | 25 | 40) => void;
@@ -88,6 +90,13 @@ export const usePlanStore = create<PlanState>((set, get) => ({
       const T = today();
       const cur = p.tally?.day === T ? p.tally : { day: T };
       return { ...p, tally: { ...cur, q1: true } };
+    }),
+
+  markMoreWords: () =>
+    get().setPlan((p) => {
+      const T = today();
+      const cur = p.tally?.day === T ? p.tally : { day: T };
+      return { ...p, tally: { ...cur, lebih: true } };
     }),
 
   reset: () => get().setPlan(() => ({})),

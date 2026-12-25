@@ -49,6 +49,13 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
 - `TodayChecks` dipakai di panel kanan desktop dan di halaman Rencana di HP;
   jangan buat versi terpisah.
 - Peta minggu admin hanya mengatur skenario; topik grammar tidak lagi dipakai.
+- Langkah Ulang selesai di 20 kartu (`ulangSelesai`) atau saat antreannya
+  habis, walaupun batas hariannya 30 (`ulangKartu`).
+- Langkah Kata boleh dilewati (`lewati` di `LANGKAH`, teks tombolnya di sana)
+  bila kata minggu ini habis atau kartu Ulang hari itu lebih dari 30
+  (`antreanPenuh` di `useRencana`, termasuk kartu yang sudah dijawab). Tanpa
+  ini antrean pelajar yang rajin tidak pernah habis. Yang sudah dilewati
+  tetap selesai sampai hari berganti dan dihitung untuk streak.
 - Kuis kesalahan 5 soal: di hari tanpa kartu jatuh tempo menggantikan Ulang
   (`pengganti: true`, mencentang Ulang). Dari langkah "Kata" hari Jumat
   (`/review?kuis=1`) kuis tampil duluan dan kartu jatuh tempo menyusul;

@@ -7,18 +7,19 @@ import {
   NAV_GROUP_LABEL,
   type NavGroup,
 } from "@/const/nav.constant";
+import { leftToday } from "@/lib/helpers/srs.helper";
 import { useDueMistakeCount, useShellData } from "@/lib/hooks/useShellData";
 import { useAccessStore } from "@/stores/useAccessStore";
 
 // The menus this token may open, which one is active, and the "Ulang" badge
-// (word and mistake cards due for review). On a phone the first four go in the bottom nav and
+// (word and mistake cards left for today). On a phone the first four go in the bottom nav and
 // the rest in "Lainnya" — unless there are four or fewer, then all fit.
 export const useNavItems = () => {
   const pathname = usePathname();
   const menus = useAccessStore((s) => s.session?.menus);
-  const { dueKeys } = useShellData();
+  const { dueKeys, doneToday } = useShellData();
   const dueMistakeCount = useDueMistakeCount();
-  const due = dueKeys.length + dueMistakeCount;
+  const due = leftToday(dueKeys.length + dueMistakeCount, doneToday);
 
   const items = NAV.filter((n) => menus?.includes(n.id)).map((n) => ({
     ...n,

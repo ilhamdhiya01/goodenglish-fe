@@ -7,6 +7,7 @@ import { VOCAB_SCEN } from "@/lib/content";
 import { cocokTujuan, skenarioUntuk } from "@/lib/helpers/scenario.helper";
 import { streakOf } from "@/lib/helpers/streak.helper";
 import { roleplayKeys } from "@/lib/hooks/roleplay/useRoleplayUsage";
+import { useDueMistakeCount, useShellData } from "@/lib/hooks/useShellData";
 import { useToday } from "@/lib/hooks/useToday";
 import {
   evaluasiCheckpoint,
@@ -109,6 +110,12 @@ export const useRencana = () => {
     punyaMainPeran &&
     (sudahMainPeran || !u || u.limit === null || u.used < u.limit);
 
+  // Cards already answered count too: the answer stays the same all day.
+  const { dueKeys, doneToday } = useShellData();
+  const kartuHariIni = dueKeys.length + useDueMistakeCount() + doneToday;
+  const antreanPenuh =
+    menus.includes("review") && kartuHariIni > RENCANA.ulangKartu;
+
   const hari = useMemo(
     () =>
       evaluasiHari({
@@ -118,6 +125,7 @@ export const useRencana = () => {
         menus,
         durasi,
         mainPeranTersedia,
+        antreanPenuh,
       }),
     // k's fields are listed one by one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -127,6 +135,7 @@ export const useRencana = () => {
       menus,
       durasi,
       mainPeranTersedia,
+      antreanPenuh,
       k.level,
       k.minggu,
       k.latihan,

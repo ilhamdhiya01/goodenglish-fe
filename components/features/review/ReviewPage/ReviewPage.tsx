@@ -19,12 +19,13 @@ import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { LEVELS } from "@/const/levels.constant";
+import { RENCANA } from "@/const/rencana.config";
 import { GAPS } from "@/const/srs.constant";
 import { idOf } from "@/lib/content";
 import { resolveItemKey } from "@/lib/helpers/derived.helper";
 import { markLetters } from "@/lib/helpers/dictation.helper";
 import { tallyOf } from "@/lib/helpers/plan-check.helper";
-import { nextSrs, type SrsAnswer } from "@/lib/helpers/srs.helper";
+import { leftToday, nextSrs, type SrsAnswer } from "@/lib/helpers/srs.helper";
 import { today } from "@/lib/helpers/storage.helper";
 import { dayToDate } from "@/lib/helpers/streak.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
@@ -109,15 +110,25 @@ const ReviewPage = React.memo(() => {
   const [quizShown, setQuizShown] = useState(false);
   const quizOffered = !quizFirst && (quizShown || quizNow);
 
+  // The day stops at the limit; "Ulang … lagi" raises it for today only.
+  const [raised, setRaised] = useState({ day: 0, to: 0 });
+  const waiting = dueKeys.length + dueMistakes.length;
+  const left = leftToday(
+    waiting,
+    doneToday,
+    raised.day === T0 ? raised.to : undefined,
+  );
+
   // The first due card that still exists: a deleted Kataku/personal card
   // must not block the ones behind it.
   const rvKey = useMemo(
-    () => dueKeys.find((k) => resolveItemKey(allLevels, k)) ?? "",
-    [dueKeys, allLevels],
+    () =>
+      left > 0 ? (dueKeys.find((k) => resolveItemKey(allLevels, k)) ?? "") : "",
+    [left, dueKeys, allLevels],
   );
   // Word and mistake cards take turns (by how many were answered today);
   // when one kind runs out, the other continues.
-  const nextMistake = dueMistakes[0] ?? null;
+  const nextMistake = left > 0 ? (dueMistakes[0] ?? null) : null;
   const mistake =
     !cardsWait && nextMistake && (!rvKey || doneToday % 2 === 1)
       ? nextMistake
@@ -246,7 +257,6 @@ const ReviewPage = React.memo(() => {
     nextMistakeAfter && (!nextWord || (doneToday + 1) % 2 === 1)
       ? nextMistakeAfter.wrong
       : nextWord?.it[flip ? 3 : 1];
-  const left = dueKeys.length + dueMistakes.length;
   const sessionTotal = doneToday + left;
   const dueTomorrow = Object.keys(srs).filter(
     (k) => known[k] && srs[k].due === T0 + 1,
@@ -632,7 +642,7 @@ const ReviewPage = React.memo(() => {
         />
       )}
 
-      {(item || mistake) && !!upNext && (
+      {(item || mistake) && left > 1 && !!upNext && (
         <span className="text-[14px] font-medium text-ink-3">
           Berikutnya: {upNext}
         </span>
@@ -662,9 +672,11 @@ const ReviewPage = React.memo(() => {
               </span>
               <span className="text-[15px] leading-[22px] text-ink-2">
                 {doneToday} kartu diulang.{" "}
-                {dueTomorrow > 0
-                  ? `Besok ada ${dueTomorrow} kata.`
-                  : "Besok belum ada yang jatuh tempo."}
+                {waiting > 0
+                  ? `Masih ada ${waiting} kartu yang menunggu, dilanjutkan besok.`
+                  : dueTomorrow > 0
+                    ? `Besok ada ${Math.min(dueTomorrow, RENCANA.ulangKartu)} kata.`
+                    : "Besok belum ada yang jatuh tempo."}
               </span>
             </>
           ) : (
@@ -675,6 +687,15 @@ const ReviewPage = React.memo(() => {
             </span>
           )}
           {toVocab}
+          {waiting > 0 && (
+            <Button
+              onClick={() =>
+                setRaised({ day: T0, to: doneToday + RENCANA.ulangKartu })
+              }
+            >
+              Ulang {Math.min(waiting, RENCANA.ulangKartu)} lagi
+            </Button>
+          )}
         </Card>
       )}
 

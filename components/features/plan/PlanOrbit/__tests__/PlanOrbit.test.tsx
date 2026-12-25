@@ -23,7 +23,6 @@ const step = (
   tautan: `/${id}`,
   selesai: false,
   progres: null,
-  bolehLewati: false,
   ...extra,
 });
 
@@ -46,6 +45,7 @@ const Orbit = (p: {
   onOpen?: (l: StatusLangkah) => void;
   pakai?: React.ReactNode;
   h?: HasilHari;
+  onSkip?: (l: StatusLangkah) => void;
 }) => {
   const [cur, setCur] = useState<StatusLangkah["id"] | null>(null);
   return (
@@ -55,7 +55,7 @@ const Orbit = (p: {
       onPick={setCur}
       pakai={p.pakai}
       onOpen={p.onOpen ?? (() => {})}
-      onSkip={() => {}}
+      onSkip={p.onSkip ?? (() => {})}
     />
   );
 };
@@ -76,6 +76,23 @@ describe("PlanOrbit", () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Buka" }));
     expect(onOpen).toHaveBeenCalledWith(kata);
+  });
+
+  it("offers to skip a step only with the text the step gives", () => {
+    const { unmount } = render(<Orbit />);
+    expect(screen.queryByRole("button", { name: /lewati/ })).toBeNull();
+    unmount();
+
+    const onSkip = vi.fn();
+    const penuh = { ...kata, lewati: "Antrean Ulang masih panjang · lewati" };
+    render(
+      <Orbit
+        h={{ ...hari, langkah: [ulang, penuh, masuk], berikutnya: penuh }}
+        onSkip={onSkip}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: penuh.lewati }));
+    expect(onSkip).toHaveBeenCalledWith(penuh);
   });
 
   it("the arrows turn to another step; a done step says Selesai", () => {

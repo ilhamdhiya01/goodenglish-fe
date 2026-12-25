@@ -12,8 +12,11 @@ import type { JenisAktivitas } from "@/lib/rencana/rencana.contract";
 import type { MenuId } from "@/lib/types/session.types";
 
 export const RENCANA = {
-  /** Ulang: selesai setelah kartu sebanyak ini diulang hari itu. */
-  ulangKartu: 20,
+  /** Ulang: kartu per hari (kata dan kesalahan digabung). Halaman Ulang
+   * berhenti di angka ini. */
+  ulangKartu: 30,
+  /** Ulang: langkahnya (dan streak) selesai setelah kartu sebanyak ini. */
+  ulangSelesai: 20,
   /** Kata: kata minggu aktif yang ditandai hafal hari itu. */
   kataHarian: 6,
   /** Bacaan dihitung selesai dengan skor ≥ ini (dari 5). */
@@ -87,7 +90,9 @@ export type Bila =
   /** Semua kata minggu aktif sudah bertanda (dari laporan Kosakata). */
   | "minggu_habis"
   /** Main peran tidak bisa (menu mati atau kuota habis). */
-  | "tanpa_main_peran";
+  | "tanpa_main_peran"
+  /** Kartu Ulang hari ini lebih banyak dari batas harian (ulangKartu). */
+  | "antrean_penuh";
 
 /** Satu cara menyelesaikan langkah. Langkah selesai bila SALAH SATU terpenuhi. */
 export interface Syarat {
@@ -146,8 +151,9 @@ export interface DefLangkah extends Required<
   streak: Hari[];
   /** Tautan kedua (mis. Dikte saat bahan habis). */
   alternatif?: { judul: string; tautan: string };
-  /** Boleh dilewati (langkah_dilewati) bila syarat `bila` berlaku. */
-  lewati?: Bila;
+  /** Boleh dilewati (langkah_dilewati) bila salah satu `bila` berlaku; teks
+   * yang pertama berlaku jadi tombolnya. */
+  lewati?: { bila: Bila; teks: string }[];
   perHari?: Partial<Record<Hari, VarianLangkah>>;
   cadangan?: VarianLangkah["cadangan"];
   /** Syarat checkpoint yang ikut terpenuhi oleh langkah ini. */
@@ -175,14 +181,14 @@ export const LANGKAH: DefLangkah[] = [
   {
     id: "ulang",
     judul: "Ulang",
-    isi: "Kartu yang jatuh tempo hari ini (paling banyak 20).",
+    isi: "Kartu yang jatuh tempo hari ini, paling banyak 30. Cukup 20 untuk selesai.",
     tautan: "/review",
     menu: ["review"],
     hari: SEMUA_HARI,
     durasi: SEMUA_DURASI,
     streak: SEMUA_HARI,
     selesaiBila: [
-      { jenis: "kartu_diulang", ambang: RENCANA.ulangKartu },
+      { jenis: "kartu_diulang", ambang: RENCANA.ulangSelesai },
       {
         jenis: "ulang_habis",
         ambang: 1,
@@ -204,7 +210,16 @@ export const LANGKAH: DefLangkah[] = [
     hari: HARI_KERJA,
     durasi: SEMUA_DURASI,
     streak: SEN_KAM,
-    lewati: "minggu_habis",
+    lewati: [
+      {
+        bila: "minggu_habis",
+        teks: "Semua kata minggu ini sudah ditandai · lewati",
+      },
+      {
+        bila: "antrean_penuh",
+        teks: "Antrean Ulang masih panjang · lewati kata baru hari ini",
+      },
+    ],
     selesaiBila: [
       {
         jenis: "kata_ditandai",
@@ -212,19 +227,15 @@ export const LANGKAH: DefLangkah[] = [
         ambang: RENCANA.kataHarian,
         saring: ["minggu_aktif"],
       },
-      // Kata minggu ini sudah habis: kata minggu lain, atau lewati.
+      // Kata minggu ini sudah habis: kata minggu lain.
       {
         jenis: "kata_ditandai",
         cara: "bersih",
         ambang: 1,
         bila: "minggu_habis",
       },
-      {
-        jenis: "langkah_dilewati",
-        ambang: 1,
-        saring: ["langkah_ini"],
-        bila: "minggu_habis",
-      },
+      // Tanpa `bila`: yang sudah dilewati tetap selesai walau antrean menyusut.
+      { jenis: "langkah_dilewati", ambang: 1, saring: ["langkah_ini"] },
     ],
     perHari: {
       5: {

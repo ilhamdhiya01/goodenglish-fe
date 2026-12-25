@@ -39,6 +39,47 @@ describe("Modal", () => {
   });
 });
 
+describe("Modal over another Modal", () => {
+  it("only the one on top listens to Escape and Tab", () => {
+    const below = vi.fn();
+    const above = vi.fn();
+    const Both = ({ two, onBelow }: { two: boolean; onBelow: () => void }) => (
+      <>
+        <Modal label="Bawah" onClose={onBelow}>
+          <button type="button">Simpan</button>
+        </Modal>
+        {two && (
+          <Modal label="Atas" onClose={above}>
+            <button type="button">Batal</button>
+            <button type="button">Lanjut</button>
+          </Modal>
+        )}
+      </>
+    );
+    const { rerender } = render(<Both two onBelow={below} />);
+    // A new handler for the box below doesn't put it on top.
+    rerender(<Both two onBelow={() => below()} />);
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(above).toHaveBeenCalledTimes(1);
+    expect(below).not.toHaveBeenCalled();
+
+    screen.getByRole("button", { name: "Lanjut" }).focus();
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Batal" }),
+    );
+
+    // The top one gone: the keyboard is the lower one's again, with its
+    // latest handler.
+    const latest = vi.fn();
+    rerender(<Both two={false} onBelow={latest} />);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(latest).toHaveBeenCalledTimes(1);
+    expect(below).not.toHaveBeenCalled();
+  });
+});
+
 describe("Modal focus trap", () => {
   it("keeps Tab inside the dialog and moves focus back on close", () => {
     const outside = document.createElement("button");

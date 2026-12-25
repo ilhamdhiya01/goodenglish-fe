@@ -82,6 +82,7 @@ describe("kontrak catatan aktivitas", () => {
           latihan: latihanHarian("pre", MON + d),
           skenario: "standup",
           mainPeranTersedia: true,
+          antreanPenuh: false,
         });
         expect(r.selesai).toBe(0);
         expect(r.streak).toBe(false);
@@ -145,6 +146,7 @@ describe("kontrak catatan aktivitas", () => {
       latihan,
       skenario: "standup",
       mainPeranTersedia: false,
+      antreanPenuh: false,
     });
     const open = r.langkah.filter((l) => !l.selesai).map((l) => l.id);
     expect(open).toEqual(["masuk", "lancar"]);

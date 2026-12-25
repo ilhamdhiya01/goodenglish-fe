@@ -11,6 +11,7 @@ import {
   toggleVocabMode,
 } from "./support/app";
 import { expect, test } from "./support/fixtures";
+import { lapor, today } from "./support/mock-api";
 
 // Kosakata after the redesign: every mode and filter still works, and the
 // quick test runs in a dialog.
@@ -248,6 +249,57 @@ for (const word of ["family", "otherwise"]) {
     }
   });
 }
+
+// Six words of this week are marked today: the 7th asks first, once a day.
+test.describe("lebih dari 6 kata sehari", () => {
+  test.use({
+    mock: {
+      laporan: Array.from({ length: 6 }, (_, i) =>
+        lapor("kata_ditandai", today(), { kunci: `1:w:x${i}`, sisa: 20 }),
+      ),
+    },
+  });
+
+  test("kata ke-7 ditanya dulu, boleh lanjut, lalu tidak ditanya lagi", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/vocab");
+    // Today's reports have arrived.
+    await expect
+      .poll(() => JSON.stringify(api.lastPut("plan") ?? ""))
+      .toContain('"v2":true');
+    const card = await beCard(page);
+    const mark = card.getByRole("button", { name: "Tandai hafal" });
+    const box = card.getByLabel(/^Ketik kata Inggris/);
+    const ask = page.getByRole("alertdialog", {
+      name: "Sudah 6 kata hari ini. Mau tambah lagi?",
+    });
+
+    await mark.click();
+    await ask.getByRole("button", { name: "Cukup dulu" }).click();
+    await expect(ask).toBeHidden();
+    await expect(box).toHaveCount(0);
+
+    await mark.click();
+    await ask.getByRole("button", { name: "Lanjut" }).click();
+    await expect(box).toBeFocused();
+    await box.fill("be");
+    await box.press("Enter");
+    await expect(
+      card.getByRole("button", { name: "Hafal", exact: true }),
+    ).toBeVisible();
+    await expect
+      .poll(() => api.lastPut("plan"))
+      .toMatchObject({ tally: { lebih: true } });
+
+    // The 8th goes straight to typing the word.
+    const next = page.locator("article").nth(1);
+    await next.getByRole("button", { name: "Tandai hafal" }).click();
+    await expect(next.getByLabel(/^Ketik kata Inggris/)).toBeFocused();
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  });
+});
 
 test.describe("Dari bacaan: kata bersama dari admin", () => {
   test.use({

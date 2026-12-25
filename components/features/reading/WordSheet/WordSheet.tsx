@@ -9,6 +9,10 @@ import SpeakButton from "@/components/ui/speak-button";
 import { LEVELS } from "@/const/levels.constant";
 import type { LevelData } from "@/lib/helpers/level-data.helper";
 import { guessType } from "@/lib/helpers/level-data.helper";
+import {
+  confirmMoreWords,
+  wordsBeforeAsking,
+} from "@/lib/helpers/more-words.helper";
 import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import {
   findGlossary,
@@ -142,7 +146,10 @@ const WordSheet = ({
   const [saved, setSaved] = useState<SaveWordResult | null>(null);
   const phone = useMediaQuery("(width < 43.75rem)");
 
-  const save = () => {
+  const save = async () => {
+    // Above 6 words a day it asks first.
+    const n = wordsBeforeAsking(v?.lid ?? text.level, v?.w ?? text.week);
+    if (n && !(await confirmMoreWords(n))) return;
     const r = saveToReview(
       {
         en: headword,
@@ -273,7 +280,7 @@ const WordSheet = ({
             size={phone ? "lg" : "md"}
             className="self-start"
             disabled={!meaning}
-            onClick={save}
+            onClick={() => void save()}
           >
             Simpan ke Ulang
           </Button>
