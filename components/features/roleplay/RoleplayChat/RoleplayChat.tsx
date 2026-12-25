@@ -235,7 +235,7 @@ const RoleplayChat = ({
       title={listening ? "Berhenti merekam" : "Bicara"}
       data-state={micState}
       className={classNames(
-        "hit-44 inline-flex h-12 w-12 shrink-0 press cursor-pointer items-center justify-center rounded-full border-2 edge focus-ring disabled:cursor-not-allowed max-md:size-14 max-md:border-0",
+        "hit-44 inline-flex h-12 w-12 shrink-0 press cursor-pointer items-center justify-center rounded-full border-2 edge focus-ring disabled:cursor-not-allowed max-md:size-14 max-md:border-0 retro:border-transparent retro:shadow-none buku:border-transparent buku:shadow-none",
         micState === "recording"
           ? "animate-pulse border-bad-edge bg-bad text-on-accent [--edge:var(--color-bad-edge)]"
           : micState === "processing"
@@ -573,7 +573,7 @@ const RoleplayChat = ({
                 aria-label="Kirim"
                 disabled={sendDisabled}
                 onClick={() => void send()}
-                className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-surface text-accent focus-ring disabled:cursor-not-allowed disabled:text-ink-3 flat:border"
+                className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-surface text-accent focus-ring disabled:cursor-not-allowed disabled:text-ink-3 flat:border retro:border-transparent buku:border-transparent"
               >
                 <LuSend aria-hidden size={20} />
               </button>

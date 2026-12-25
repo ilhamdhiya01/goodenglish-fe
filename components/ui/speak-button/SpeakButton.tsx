@@ -52,8 +52,7 @@ interface SpeakButtonProps extends Omit<
 // area is at least 44px even when the visible circle is smaller.
 const BASE =
   "hit-44 focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,scale] active:scale-90";
-const IDLE =
-  "bg-speak text-on-speak hover:bg-speak-hover [border:var(--speak-border)_solid_var(--color-ink)]";
+const IDLE = "bg-speak text-on-speak hover:bg-speak-hover";
 const PLAYING = "bg-accent text-on-accent";
 const PREPARING = "animate-[speak-prep_1s_ease-in-out_infinite]";
 const DISABLED = "disabled:cursor-not-allowed disabled:opacity-40";
