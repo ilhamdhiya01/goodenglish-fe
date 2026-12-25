@@ -247,6 +247,14 @@ export const nilai = (k: Kesalahan, jawaban: string): Nilai => {
   return !p && jarak(polos(jawaban), polos(k.benar)) <= 1 ? "near" : "bad";
 };
 
+/** Kata yang diketik di kartu, dinilai seperti di Ulang (`judgeTyped`): spasi dan
+ * tanda hubung bebas, satu huruf meleset dihitung hampir. */
+export const nilaiKata = (kata: string, jawaban: string): Nilai => {
+  const rapat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const n = jarak(rapat(kata), rapat(jawaban));
+  return n === 0 ? "ok" : n === 1 ? "near" : "bad";
+};
+
 export interface Jejak {
   /** Hari ke-berapa, dihitung dari hari ini. */
   hari: number;

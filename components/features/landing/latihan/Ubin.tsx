@@ -2,6 +2,7 @@ import classNames from "classnames";
 import React, { useState } from "react";
 import { LuCheck } from "react-icons/lu";
 
+import Flag from "@/components/ui/flag";
 import PlayPulse from "@/components/ui/play-pulse/PlayPulse";
 
 import {
@@ -13,6 +14,8 @@ import {
   NAMA_ORANG,
   PASANGAN,
 } from "../data";
+import { AWALAN } from "../Malam";
+import { type Nilai, nilaiKata } from "../periksa";
 import { fokuskan } from "../sehari/Layar";
 import { ucap, useSedangBunyi } from "../suara";
 import TombolSuara, { IkonSuara } from "../TombolSuara";
@@ -91,17 +94,145 @@ const NILAI_KARTU = [
   { kelas: "g", nama: "Ingat", jeda: "7 hari" },
 ];
 
+const DIULANG: Record<Nilai, string> = {
+  ok: "Diulang 7 hari lagi.",
+  near: "Diulang 2 hari lagi.",
+  bad: "Diulang besok.",
+};
+
+interface KartuKetikProps {
+  k: (typeof KARTU)[number];
+  fokus?: (el: HTMLElement | null) => void;
+  lanjut: () => void;
+}
+
+/** Arah Indo → Inggris: kata Inggrisnya diketik, lalu dinilai. */
+const KartuKetik = ({ k, fokus, lanjut }: KartuKetikProps) => {
+  const [teks, setTeks] = useState("");
+  const [hasil, setHasil] = useState<Nilai | null>(null);
+  const ditulis = teks.trim();
+  if (hasil)
+    return (
+      <div key="balik" className="flip balik">
+        <div className="baris">
+          <span className="en" lang="en">
+            {k.kata}
+          </span>
+          <TombolSuara teks={k.kata} />
+        </div>
+        <span className="kecil" lang="en">
+          {k.contoh}
+        </span>
+        <p className={`hasil ${hasil}`} role="status">
+          {ditulis ? AWALAN[hasil] : "Belum tahu. "}
+          {ditulis && hasil !== "ok" && `Kamu menulis “${ditulis}”. `}
+          {DIULANG[hasil]}
+        </p>
+        <div className="kaki">
+          <button
+            ref={fokuskan}
+            className="btn app"
+            type="button"
+            onClick={lanjut}
+          >
+            Lanjut
+          </button>
+        </div>
+      </div>
+    );
+  return (
+    <div key="depan" className="flip">
+      <span className="en">{k.arti}</span>
+      <form
+        className="isian kaki"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ditulis) setHasil(nilaiKata(k.kata, ditulis));
+        }}
+      >
+        <label className="sr" htmlFor="kata-inggris">
+          Kata Inggris untuk “{k.arti}”
+        </label>
+        <input
+          ref={fokus}
+          id="kata-inggris"
+          lang="en"
+          placeholder="Inggrisnya"
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          maxLength={30}
+          value={teks}
+          onChange={(e) => setTeks(e.target.value)}
+        />
+        <button type="submit" className="btn app" disabled={!ditulis}>
+          Cek
+        </button>
+      </form>
+      <button
+        type="button"
+        className="tak-tahu"
+        onClick={() => {
+          setTeks("");
+          setHasil("bad");
+        }}
+      >
+        Nggak tahu
+      </button>
+    </div>
+  );
+};
+
 export const Kosakata = () => {
   const [ke, setKe] = useState(0);
   const [terbuka, setTerbuka] = useState(false);
   const [disentuh, setDisentuh] = useState(false);
+  const [keInggris, setKeInggris] = useState(false);
   const k = KARTU[ke % KARTU.length];
   const fokus = disentuh ? fokuskan : undefined;
   return (
     <article className="ubin u-kosa">
       <h3>Sekitar 6.500 kartu kosakata</h3>
-      <p className="u-k">Ingat dulu artinya, baru buka.</p>
-      {terbuka ? (
+      <div className="arah">
+        <p className="u-k">
+          {keInggris
+            ? "Lihat artinya, ketik Inggrisnya."
+            : "Ingat dulu artinya, baru buka."}
+        </p>
+        {/* Tombol yang sama dengan di Kosakata. */}
+        <div role="group" aria-label="Arah kartu">
+          {[false, true].map((f) => (
+            <button
+              key={String(f)}
+              type="button"
+              aria-pressed={keInggris === f}
+              aria-label={f ? "Indo → Inggris" : "Inggris → Indo"}
+              title={f ? "Indo → Inggris" : "Inggris → Indo"}
+              onClick={() => {
+                setKeInggris(f);
+                setTerbuka(false);
+                setDisentuh(false);
+              }}
+            >
+              <Flag code={f ? "id" : "gb"} />
+              <span aria-hidden>→</span>
+              <Flag code={f ? "gb" : "id"} />
+            </button>
+          ))}
+        </div>
+      </div>
+      {keInggris ? (
+        <KartuKetik
+          key={ke}
+          k={k}
+          fokus={fokus}
+          lanjut={() => {
+            setDisentuh(true);
+            setKe(ke + 1);
+          }}
+        />
+      ) : terbuka ? (
         <div key="balik" className="flip balik">
           <span className="kecil" lang="en">
             {k.kata}

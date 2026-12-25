@@ -24,7 +24,7 @@ const BINTANG = (() => {
   }));
 })();
 
-const AWALAN: Record<Nilai, string> = {
+export const AWALAN: Record<Nilai, string> = {
   ok: "Tepat. ",
   near: "Hampir. ",
   bad: "Belum tepat. ",

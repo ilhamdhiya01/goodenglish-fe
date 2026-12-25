@@ -123,6 +123,44 @@
   .u-kosa {
     background: var(--kuning);
   }
+  .arah {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .arah > div {
+    display: flex;
+    padding: 3px;
+    border-radius: 14px;
+    background: #ffe59b;
+  }
+  .arah button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 11px;
+    background: none;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .arah svg {
+    width: 24px;
+    height: 16px;
+    border-radius: 3px;
+  }
+  .arah [aria-pressed="true"] {
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(31 30 29 / 0.18);
+  }
+  .arah [aria-pressed="false"] svg {
+    opacity: 0.6;
+    filter: grayscale(0.4);
+  }
   .flip {
     margin-top: auto;
     background: #fff;
@@ -154,6 +192,31 @@
   }
   .flip .btn {
     width: 100%;
+  }
+  .flip .isian .btn {
+    width: auto;
+    padding-inline: 14px;
+  }
+  .flip .isian input {
+    padding-inline: 12px;
+  }
+  .flip .hasil {
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    font-weight: var(--tebal);
+  }
+  .tak-tahu {
+    align-self: flex-start;
+    min-height: 32px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .nilai {
     display: grid;
@@ -360,6 +423,13 @@
     }
     .u-tanya {
       grid-column: span 4;
+    }
+    .arah > div {
+      margin-block: -4px -2px;
+    }
+    .arah button {
+      min-height: 30px;
+      padding: 0 9px;
     }
     .flip {
       min-height: 186px;

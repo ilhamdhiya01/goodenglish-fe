@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import { nextSrs } from "@/lib/helpers/srs.helper";
+import { judgeTyped } from "@/lib/helpers/typed-answer.helper";
 
-import { CONTOH, GILIRAN, jadwal, nilai, periksa, tandai } from "../periksa";
+import { KARTU } from "../data";
+import {
+  CONTOH,
+  GILIRAN,
+  jadwal,
+  nilai,
+  nilaiKata,
+  periksa,
+  tandai,
+} from "../periksa";
 
 const [pesan, harga] = GILIRAN;
 
@@ -96,6 +106,29 @@ describe("nilai", () => {
   ])("%s: %s", (jawaban, hasil) => {
     expect(nilai(CONTOH, jawaban)).toBe(hasil);
   });
+});
+
+describe("nilaiKata", () => {
+  it.each(KARTU.map((k) => [k.kata, k.arti]))(
+    "menilai %s sama dengan Ulang di aplikasi",
+    (kata, arti) => {
+      for (const jawaban of [
+        kata,
+        ` ${kata.toUpperCase()}. `,
+        kata.replace(/ /g, ""),
+        kata.replace(/ /g, "-"),
+        kata.slice(1),
+        `${kata}s`,
+        kata.slice(2),
+        `to ${kata}`,
+        "go",
+        arti,
+      ])
+        expect(nilaiKata(kata, jawaban), jawaban).toBe(
+          judgeTyped(kata, jawaban, arti),
+        );
+    },
+  );
 });
 
 describe("jadwal", () => {

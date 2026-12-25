@@ -363,6 +363,32 @@ test("latihan: keenam contohnya bisa dicoba", async ({ page }) => {
   }
   await expect(kartu.locator(".en")).toHaveText("run out of");
 
+  // Arah sebaliknya: diketik dan dinilai, tanpa suara yang membocorkannya.
+  await kartu.getByRole("button", { name: "Indo → Inggris" }).click();
+  await expect(kartu).toContainText("ketik Inggrisnya");
+  for (const [arti, ketik, hasil, kata] of [
+    ["kehabisan", "run out off", "Hampir.", "run out of"],
+    ["andal", "Reliable", "Tepat.", "reliable"],
+    ["perjalanan pulang-pergi kerja", "", "Belum tahu.", "commute"],
+  ]) {
+    await expect(kartu.locator(".en")).toHaveText(arti);
+    await expect(kartu.getByRole("button", { name: /^Dengar/ })).toHaveCount(0);
+    if (ketik) {
+      await kartu.getByRole("textbox").fill(ketik);
+      await page.keyboard.press("Enter");
+    } else await kartu.getByRole("button", { name: "Nggak tahu" }).click();
+    await expect(kartu.getByRole("status")).toContainText(hasil);
+    await expect(kartu.locator(".en")).toHaveText(kata);
+    await expect(kartu.getByRole("button", { name: "Lanjut" })).toBeFocused();
+    await kartu.getByRole("button", { name: "Lanjut" }).click();
+    await expect(kartu.getByRole("textbox")).toBeFocused();
+  }
+  const arahAwal = kartu.getByRole("button", { name: "Inggris → Indo" });
+  await arahAwal.click();
+  await expect(arahAwal).toBeFocused();
+  await expect(arahAwal).toHaveAttribute("aria-pressed", "true");
+  await expect(kartu.locator(".en")).toHaveText("run out of");
+
   const grammar = ubin("topik grammar");
   await grammar.getByRole("button", { name: "a", exact: true }).click();
   await expect(grammar.getByRole("status")).toContainText("Jadi an, bukan a.");
@@ -622,6 +648,7 @@ test.describe("mutu halaman", () => {
     await page.getByRole("button", { name: "How much it is?" }).click();
     await page.locator(".apk .mul").click();
     await page.getByRole("button", { name: "tanpa artikel" }).click();
+    await page.getByRole("button", { name: "Indo → Inggris" }).click();
     await page.getByText("AI-nya bisa dipakai terus?").click();
     expect(await cek()).toEqual([]);
     await page
