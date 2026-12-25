@@ -70,6 +70,7 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 ## Masalah dan hambatan
 
+- **Build Docker mengunduh font dari Google.** Kalau satu unduhan putus, build berhenti dengan "Module not found" di `[next]/internal/font/google/…`; di `main` ini menggagalkan rilis landing page (25 Des). `Dockerfile` sekarang mencoba dua kali. Kalau masih gagal, jalankan ulang job-nya.
 - **Ulang:** konteks kata sudah ada di `lib/content/meaning-context.ts` (termasuk kata benda/kerja/sifat) dan jawaban setara di `lib/content/alternatives.ts`. Keduanya disusun untuk kartu bawaan; kata dari admin dan kata pribadi belum punya konteks.
 - **Simulasi, Listening ITP Set 3:** model AI besar menebak 43/50 dari pilihannya saja (model kecil 18/50), sebagian karena tahu topiknya. Belum diuji ke pelajar sungguhan.
 - **Simulasi, TOEIC:** ditebak dari pilihannya saja oleh model besar, Set 1/2/3: Part 3 26/28/21 dari 39, Part 7 31/28/37 dari 54 (model kecil mendekati asal pilih). Skornya memakai rentang buatan sendiri karena ETS tidak menerbitkan tabelnya.

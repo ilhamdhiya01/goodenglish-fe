@@ -39,8 +39,11 @@ ENV NODE_ENV=production
 RUN test -n "$NEXT_PUBLIC_API_URL" || \
   (echo "ERROR: build-arg NEXT_PUBLIC_API_URL is required (expected /api/v1)" && exit 1)
 
-# Requires outbound network: next/font/google fetches JetBrains Mono here.
-RUN pnpm build
+# Requires outbound network: next/font/google downloads the fonts here. Now and
+# then one download drops, and the build stops with "Module not found" in
+# [next]/internal/font/google/…, so it gets a second try. Real build errors
+# are caught earlier, by the CI job.
+RUN pnpm build || (echo "Build failed, trying once more" && sleep 10 && pnpm build)
 
 ###############################################################################
 # Stage 3: runner — minimal runtime, standalone server only
