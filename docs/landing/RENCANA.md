@@ -1,7 +1,9 @@
 # Rencana landing page
 
-Halaman `/` untuk yang belum masuk. Mock acuan: https://claude.ai/artifact/NQHJUXKyUCApN29vzxTK2X
-(privat, akun pemilik). Riset: https://claude.ai/artifact/FZQ9mLZUnNTv1uLmuhniQf.
+Halaman `/` untuk yang belum masuk. Bagian 1–5 adalah versi pertama, dengan mock
+https://claude.ai/artifact/NQHJUXKyUCApN29vzxTK2X (privat, akun pemilik). Riset:
+https://claude.ai/artifact/FZQ9mLZUnNTv1uLmuhniQf. **Yang berlaku sekarang versi kedua,
+di bagian 6**; kalau berbeda, bagian 6 yang dipakai.
 
 ## 1. Kesimpulan analisa (final, 2026-12-25)
 
@@ -99,3 +101,31 @@ Perlu dipastikan sebelum rilis:
   lama data yang dihapus masih ada di cadangan.
 - Pemakaian nama TOEFL, TOEIC, dan IELTS di halaman publik. Risikonya lebih besar
   daripada di dalam aplikasi (lihat `docs/simulasi-tes/RENCANA.md` bagian 8).
+
+## 6. Versi kedua (2026-12-26)
+
+Mock yang disetujui pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
+
+Yang berubah:
+
+- Kalimatnya santai dan sopan, dan bagian "Beda" pindah ke dekat harga.
+- **Harga:** Basic Rp35 ribu tanpa AI, Premium Rp55 ribu dengan AI (25 pertanyaan dan
+  2 sesi Main peran sehari). Sekali bayar. Harga normal Rp75 ribu dan Rp120 ribu.
+- Beli dan coba gratis lewat chat admin; admin mengecek pembayaran dan membuat token.
+  Dialog "salin pesan" dihapus, karena nomornya sudah ada.
+- Sehari bisa dilihat di komputer atau tablet. Simulasi memakai bar waktu. Ada foto dan
+  cerita pembuatnya.
+- Batas tinggi halaman jadi 10.800 px (1280×800) dan 12.450 px (390×844).
+
+Masih usulan, sudah tampil di halaman dan menunggu jawaban pemilik: coba gratis 3 hari
+dengan 5 pertanyaan dan 1 sesi sehari, progres disimpan 90 hari, harga peluncuran sampai
+31 Maret 2027, dan naik paket Rp20 ribu.
+
+Harus siap sebelum rilis, karena halaman ini sudah menjanjikannya:
+
+- Fitur AI tertutup untuk token Basic, di aplikasi dan BE.
+- Token Premium diisi jatah 25 dan 2 (bawaan BE 30 dan 3), token coba gratis 5 dan 1
+  dengan masa 3 hari.
+- Setelah coba gratis habis, pelajar mendapat penjelasan. Sekarang belum ada layarnya.
+- Saat membeli, admin mengubah token yang sama, supaya progresnya tetap ada.
+- Dialog privasi dibaca pemilik (lihat bagian 5).
