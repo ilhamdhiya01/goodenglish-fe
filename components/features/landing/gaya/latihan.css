@@ -1,15 +1,11 @@
 .landing {
   .latihan {
-    background: var(--malam);
-    color: #fff;
+    background: var(--pasir);
   }
   .latihan .kepala {
     display: grid;
     gap: 12px;
-    margin-bottom: 24px;
-  }
-  .latihan .lead {
-    color: #d5def8;
+    margin-bottom: 22px;
   }
   .mozaik {
     display: grid;
@@ -28,11 +24,11 @@
     border-radius: 24px;
     padding: 20px;
     color: var(--ink);
-    background: var(--paper);
+    background: #fff;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 404px;
+    min-height: 366px;
   }
   .ubin h3 {
     font-size: 24px;
@@ -53,9 +49,9 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1.5px solid #50619c;
-    background: none;
-    color: #fff;
+    border: 1.5px solid var(--control);
+    background: #fff;
+    color: var(--ink);
     display: grid;
     place-items: center;
     font-size: 20px;
@@ -152,6 +148,8 @@
     width: 24px;
     height: 16px;
     border-radius: 3px;
+    flex: none;
+    box-shadow: 0 0 0 1px rgb(0 0 0/0.12);
   }
   .arah [aria-pressed="true"] {
     background: #fff;
@@ -292,7 +290,7 @@
     min-height: 66px;
   }
   .u-simak {
-    background: #f7e8e0;
+    background: #fff;
   }
   .u-simak .orb {
     margin: auto;
@@ -375,9 +373,6 @@
     color: var(--ok);
   }
   @media (min-width: 900px) {
-    .latihan {
-      padding-top: 144px;
-    }
     .latihan .kepala {
       grid-template-columns: 1.1fr 1fr;
       gap: 48px;
@@ -403,11 +398,11 @@
     .u-baca {
       grid-column: span 7;
       grid-row: span 2;
-      padding: 32px;
+      padding: 28px 30px;
     }
     .u-baca .par {
       font-size: 23px;
-      line-height: 1.95;
+      line-height: 1.85;
     }
     .u-kosa {
       grid-column: span 5;
@@ -432,17 +427,20 @@
       padding: 0 9px;
     }
     .flip {
-      min-height: 186px;
-      padding: 16px;
+      min-height: 212px;
+      padding: 14px 16px;
     }
     .kenapa {
       min-height: 44px;
     }
-  }
-
-  @media (min-width: 900px) and (max-width: 1099px) {
-    .latihan {
-      padding-top: 200px;
+    .soal {
+      font-size: 25px;
+    }
+    .dua button {
+      min-height: 92px;
+    }
+    .u-simak .teks-s {
+      min-height: 44px;
     }
   }
 }

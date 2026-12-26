@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-26 · branch `main` (lokal, belum di-push) · commit `7c2de9d`
+**Terakhir diperbarui:** 2026-12-26 · branch `feat/landing-baru` (lokal, belum di-push, dari `main` `04540cf`) · commit `dc55da8`
 
 ## Ringkasan
 
@@ -19,7 +19,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Landing page** di `/` untuk yang belum masuk. Kodenya selesai; yang punya sesi tetap langsung ke `/plan`, dan `/app` mengarah ke `/plan`. **Belum boleh dirilis sebelum nomor WhatsApp admin diisi** (lihat "Perlu dari pemilik"). Branch lokal `feat/landing-page`. E2E landing dan spec yang terdampak (`access`, `brand`, `install`, `shell`, `admin`, `themes`, `a11y`) lulus semua di 390 dan 1280 px. Suaranya 88 rekaman dari model aplikasi (1,4 MB, `public/landing/suara/`), dimuat saat tombolnya ditekan. Cerita malamnya sudah diperlambat; di HP sisa ruang sampai batas tinggi halaman tinggal 21 px setelah data pemilik diisi. Belum diuji di Safari, iPhone, atau Android asli, terutama putar percakapannya, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`, `docs/landing/RENCANA.md`.
+- **Landing page versi kedua** di branch lokal `feat/landing-baru`: kalimat yang lebih santai, harga Basic dan Premium, tampilan tablet, bar waktu simulasi, dan profil pembuat. Belum di-push dan belum di-merge. Versi pertamanya sudah di `main` (PR #44). **Jangan dirilis sebelum daftar "Harus siap sebelum rilis" di `docs/landing/RENCANA.md` bagian 6 selesai**, karena halamannya sudah menjanjikan paket dan coba gratis yang belum ada di aplikasi. Di `dc55da8`: typecheck bersih, 1.909 unit test lulus, build berhasil, dan E2E seluruh aplikasi 767 lulus, 149 dilewati, tanpa yang gagal. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
@@ -61,8 +61,8 @@ Masukan pemilik setelah menguji, semuanya selesai (nomor 6 dan 7 sudah di-push):
 
 Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
-- **Nomor WhatsApp admin** (`WA_ADMIN` di `const/kontak.constant.ts`). Wajib sebelum landing page dirilis. Di Simulasi, selama belum ada, tombolnya disembunyikan.
-- **Data landing page** di file yang sama: biaya dan masa berlaku token, lama balasan, nama, cerita, dan foto pembuat, serta penanggung jawab privasi. Yang kosong tidak tampil. Isi dialog privasi (`/#privasi`) juga perlu dibaca dan disetujui, termasuk apakah key Gemini di produksi berbayar dan apakah ada cadangan database.
+- **Paket dan coba gratis di landing page.** Masih usulan, tetapi sudah tertulis di halaman: coba gratis 3 hari (5 pertanyaan dan 1 sesi sehari, progres disimpan 90 hari), harga peluncuran sampai 31 Maret 2027, dan naik paket Rp20 ribu. Nilainya di `const/kontak.constant.ts`. Harganya tidak berganti sendiri setelah tanggal itu.
+- **Data landing page** yang masih kosong, di file yang sama: lama balasan admin dan penanggung jawab privasi. Selama kosong tidak tampil. Isi dialog privasi (`/#privasi`) juga perlu dibaca dan disetujui, termasuk apakah key Gemini di produksi berbayar dan apakah ada cadangan database.
 - **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS dan iBT juga rekaman Speaking dan mengetik dengan papan ketik HP; di IELTS menyorot teks dengan jari.
 - **Model Gemini.** Di produksi sudah `gemini-3.5-flash-lite` menurut pemilik (2026-12-24). Admin lokal masih `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari.
 - **Band Writing dan Speaking (IELTS dan iBT).** Uji konsistensi dengan `gemini-3.5-flash-lite` belum lulus: Speaking di kedua tes dan IELTS Task 1 General bisa berselisih 1 poin untuk jawaban yang sama. Jadi yang tampil hanya catatan AI. Pilihan: biarkan begitu (dipakai sekarang), atau nilai tiap jawaban 3 kali dan ambil nilai tengahnya dengan kuota 3 kali lipat, lalu uji lagi.
@@ -78,7 +78,7 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 - **Simulasi, TOEIC:** ditebak dari pilihannya saja oleh model besar, Set 1/2/3: Part 3 26/28/21 dari 39, Part 7 31/28/37 dari 54 (model kecil mendekati asal pilih). Skornya memakai rentang buatan sendiri karena ETS tidak menerbitkan tabelnya.
 - **Simulasi, IELTS:** ditebak tanpa bacaan atau rekamannya oleh model besar, yang tertinggi Academic Reading Set 2 Part 1: 9 dari 13 (model kecil 1), lalu 7 dari 13–14 di beberapa part lain. Nginx VPS sudah diatur untuk rekaman Speaking IELTS dan iBT (rinciannya di `STATUS.md` BE).
 - **Simulasi, TOEFL iBT:** ditebak dari pilihannya saja oleh model besar, yang tertinggi Listening modul 1: 25, 23, dan 12 dari 32 di Set 1, 2, dan 3 (model kecil 5, 5, dan 3; asal pilih 8). Batas jalur modul 2 dan tabel band-nya pilihan sendiri, karena ETS tidak menerbitkannya. Suara contoh di uji penilai AI buatan TTS, bukan pelajar sungguhan.
-- **E2E tema Gelap versi HP gagal** (`e2e/dev-ui-phone.spec.ts`, "Gelap tetap bergaris tebal dengan tepi bawah"): tes meminta bayangan di tepi bawah tombol utama, tetapi tombolnya sekarang tanpa bayangan. Sudah gagal di `main` (`2e14f4b`) sebelum batas Ulang masuk. Perlu diputuskan: tesnya yang diperbarui, atau bayangannya dikembalikan.
+- **E2E tema Gelap versi HP gagal** (`e2e/dev-ui-phone.spec.ts`, "Gelap tetap bergaris tebal dengan tepi bawah"): tes meminta bayangan di tepi bawah tombol utama, tetapi tombolnya sekarang tanpa bayangan. Sudah gagal di `main` (`2e14f4b`) sebelum batas Ulang masuk. Perlu diputuskan: tesnya yang diperbarui, atau bayangannya dikembalikan. Di `dc55da8` tes ini lulus padahal kode tombolnya sama, jadi hasilnya tidak tetap; sebabnya belum dicari.
 - **E2E Pelafalan versi HP kadang gagal** (`e2e/content.spec.ts`, 1 dari 10 ulangan): server tiruan menjawab 503 untuk suara, lalu notifikasi "Suara gagal dimuat" menutupi tombol bagian sampai waktu tesnya habis. CI mengulang tes yang gagal satu kali. Kode Pelafalan tidak berubah di branch Simulasi.
 - **Checkpoint Menyimak tipis:** hanya dari dikte satu kalimat (minimal 80%).
 - **Editor Menyimak admin** belum bisa mengubah nama dan gender pembicara.

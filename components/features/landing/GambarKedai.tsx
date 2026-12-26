@@ -67,17 +67,17 @@ export const GambarKedai = () => (
   </svg>
 );
 
-/** Gelas kopi yang datang setelah pesanannya diterima. */
-export const Gelas = ({ no, saji }: { no: 1 | 2; saji: boolean }) => (
-  <svg
-    className={classNames("gelas", `g${no}`, saji && "saji")}
-    viewBox="0 0 66 84"
-    aria-hidden="true"
-  >
+export const GambarGelas = ({ className }: { className: string }) => (
+  <svg className={className} viewBox="0 0 66 84" aria-hidden="true">
     <path d="M4 18h58l-7 60q-1 6-7 6H18q-6 0-7-6z" fill="#fff" />
     <path d="M40 18h22l-7 60q-1 6-7 6h-8z" fill="#e6e0d0" />
     <path d="M8 40h50l-3 26H11z" fill="#b5532f" />
     <path d="M0 12q0-6 6-6h54q6 0 6 6v8H0z" fill="#121d45" />
     <path d="M40 6V-14l10-6" stroke="#ffc21a" strokeWidth="6" fill="none" />
   </svg>
+);
+
+/** Gelas kopi yang datang setelah pesanannya diterima. */
+export const Gelas = ({ no, saji }: { no: 1 | 2; saji: boolean }) => (
+  <GambarGelas className={classNames("gelas", `g${no}`, saji && "saji")} />
 );

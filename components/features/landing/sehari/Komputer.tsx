@@ -13,20 +13,23 @@ import {
 
 interface KomputerProps {
   hari: Hari;
+  perangkat: "komputer" | "tablet";
   tema: string;
   /** Langkah yang diklik; dibuka di HP. */
   buka: (i: number) => void;
   mulai: () => void;
 }
 
-/** Halaman Rencana di komputer: bingkainya foto aplikasi, bagian tengahnya hidup.
- * Yang bisa dipakai adalah HP-nya; di sini klik hanya jalan pintas untuk mouse. */
-const Komputer = ({ hari, tema, buka, mulai }: KomputerProps) => (
+/** Halaman Rencana di komputer atau tablet: bingkainya foto aplikasi, bagian
+ * tengahnya hidup. Yang bisa dipakai adalah HP-nya; di sini klik hanya jalan
+ * pintas untuk mouse. */
+const Komputer = ({ hari, perangkat, tema, buka, mulai }: KomputerProps) => (
   <div
     className="km alat"
     role="img"
-    aria-label={`Halaman Rencana di komputer, tema ${tema}, ${jumlahBeres(hari)} dari ${hari.langkah.length} langkah selesai`}
+    aria-label={`Halaman Rencana di ${perangkat}, tema ${tema}, ${jumlahBeres(hari)} dari ${hari.langkah.length} langkah selesai`}
   >
+    <i className="lt" />
     <div className="ren">
       <Sapaan id="km" />
       <p className="sub">

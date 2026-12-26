@@ -1,29 +1,45 @@
-/** Nomor WhatsApp admin dalam format internasional tanpa "+", misalnya
- * "62812…". Selama kosong, tombol "Hubungi admin" di Simulasi tidak tampil, dan
- * "Minta akses" di landing page membuka pesan yang disalin sendiri. */
-export const WA_ADMIN = "";
+/** Nomor WhatsApp admin dalam format internasional tanpa "+". Dipakai landing
+ * page dan tombol "Hubungi admin" di Simulasi. */
+export const WA_ADMIN = "6287729175496";
+
+/** Harga di landing page. `normal` adalah harga setelah `HARGA_SAMPAI`. */
+export const PAKET = {
+  basic: { nama: "Basic", harga: "Rp35 ribu", normal: "Rp75 ribu" },
+  premium: {
+    nama: "Premium",
+    harga: "Rp55 ribu",
+    normal: "Rp120 ribu",
+    total: "Rp55.000",
+  },
+};
+/** Harga peluncuran berlaku sampai tanggal ini. Tidak berganti sendiri: setelah
+ * lewat, ubah `harga` dan bagian yang menyebut harga peluncuran. */
+export const HARGA_SAMPAI = "31 Maret 2027";
+/** Tambahan dari Basic ke Premium. */
+export const NAIK_PAKET = "Rp20 ribu";
+/** Jatah AI Premium sehari. */
+export const JATAH = { tanya: 25, sesi: 2 };
+/** Coba gratis: lama, jatah AI sehari, dan lama progresnya disimpan (hari). */
+export const COBA = { hari: 3, tanya: 5, sesi: 1, simpan: 90 };
+
+export const PEMBUAT = {
+  nama: "Ilham Dhiya Ulhaq",
+  foto: "/landing/pembuat.webp",
+  linkedin: "https://www.linkedin.com/in/ilham-dhiya-ulhaq/",
+  cerita:
+    "Aku sendiri pernah kesulitan belajar bahasa dengan cara yang standar. Akhirnya aku riset cara lain, coba kembangkan, dan jadilah GoodEnglish.",
+};
 
 export interface DataPemilik {
-  wa: string;
-  /** Misalnya "Rp… per bulan". */
-  biaya: string;
-  /** Masa berlaku token, misalnya "6 bulan". */
-  masaBerlaku: string;
   /** Misalnya "biasanya di hari yang sama". */
   lamaBalasan: string;
-  /** `foto`: alamat di public/, misalnya "/landing/pembuat.webp". */
-  pembuat: { nama: string; cerita: string; foto: string };
   /** Penanggung jawab data pribadi dan cara menghubunginya. */
   privasi: string;
 }
 
-/** Isi landing page yang hanya diketahui pemilik. Yang kosong tidak
+/** Isi landing page yang belum diputuskan pemilik. Yang kosong tidak
  * ditampilkan. */
 export const DATA_PEMILIK: DataPemilik = {
-  wa: WA_ADMIN,
-  biaya: "",
-  masaBerlaku: "",
   lamaBalasan: "",
-  pembuat: { nama: "", cerita: "", foto: "" },
   privasi: "",
 };

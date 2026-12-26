@@ -1,38 +1,35 @@
-"use client";
-
 import React from "react";
 
-import { useLandingStore, usePesan } from "./useLandingStore";
+import { PAKET, WA_ADMIN } from "@/const/kontak.constant";
+
+// Nama di baris terakhir, supaya pembeli langsung mengetik di sana.
+const beli = ({ nama, harga }: { nama: string; harga: string }) =>
+  `Halo Admin, aku mau beli GoodEnglish ${nama} yang ${harga}.\n` +
+  "Sudah pernah coba gratis: ya / belum\nNamaku: ";
+
+/** Pesan yang sudah terisi waktu chat admin dibuka. */
+export const PESAN = {
+  basic: beli(PAKET.basic),
+  premium: beli(PAKET.premium),
+  coba: "Halo Admin, aku mau coba GoodEnglish gratis dulu.\nNamaku: ",
+  tanya: "Halo Admin, aku mau tanya soal GoodEnglish.\n",
+};
 
 interface TombolWaProps {
-  /** Nomor admin; kosong = pesannya dibuka untuk disalin. */
-  wa: string;
+  pesan: keyof typeof PESAN;
   className?: string;
   children: React.ReactNode;
 }
 
-const TombolWa = ({ wa, className = "btn cta", children }: TombolWaProps) => {
-  const pesan = usePesan();
-  if (wa)
-    return (
-      <a
-        className={className}
-        href={`https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {children}
-      </a>
-    );
-  return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => useLandingStore.setState({ waTerbuka: true })}
-    >
-      {children}
-    </button>
-  );
-};
+const TombolWa = ({ pesan, className, children }: TombolWaProps) => (
+  <a
+    className={className}
+    href={`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(PESAN[pesan])}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {children}
+  </a>
+);
 
 export default TombolWa;

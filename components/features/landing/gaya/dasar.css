@@ -103,7 +103,7 @@
   }
   section {
     position: relative;
-    padding-block: 42px;
+    padding-block: 38px;
   }
   h1,
   h2,
@@ -317,6 +317,25 @@
       display: none;
     }
   }
+  @media (max-width: 350px) {
+    .papan .wrap {
+      gap: 4px;
+    }
+    .logo img {
+      width: 30px;
+      height: 30px;
+    }
+    .logo svg {
+      width: 80px;
+      height: 17px;
+    }
+    .papan .masuk {
+      padding-inline: 4px;
+    }
+    .papan .btn {
+      padding-inline: 9px;
+    }
+  }
   @media (min-width: 1040px) {
     .papan nav {
       display: flex;
@@ -324,5 +343,22 @@
     .papan .masuk {
       margin-left: 0;
     }
+  }
+  /* Penanda fitur AI, yang hanya ada di Premium. */
+  .pkt {
+    display: inline-block;
+    border-radius: 8px;
+    background: var(--kuning);
+    color: var(--ink);
+    font: 700 13.5px/1.3 var(--font);
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .kepala .pkt {
+    vertical-align: 1px;
+    line-height: 1.2;
+  }
+  .ubin .pkt {
+    align-self: flex-start;
   }
 }

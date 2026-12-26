@@ -1,34 +1,32 @@
-import Link from "next/link";
 import React from "react";
 
 import Gegi from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
-import { ROUTES } from "@/routes";
+import { WA_ADMIN } from "@/const/kontak.constant";
 
 import { menu } from "./menu";
 import Tenda from "./Tenda";
-import TombolWa from "./TombolWa";
 
-interface PenutupProps {
-  wa: string;
-  simulasi: boolean;
-}
+/** "6287729175496" jadi "0877-2917-5496". */
+const NOMOR = `0${WA_ADMIN.slice(2)}`.replace(/(\d{4})(\d{4})/, "$1-$2-");
 
-const Penutup = ({ wa, simulasi }: PenutupProps) => (
+const Penutup = ({ simulasi }: { simulasi: boolean }) => (
   <footer className="tutup gelap" id="penutup">
     <Tenda id="bawah" turun={9} />
     <div className="wrap ajak">
       <div>
         <h2>Giliranmu ngomong.</h2>
         <p className="lead">
-          Tulis ke admin, terima tokenmu, lalu mulai dari satu kalimat. Salah
-          dulu tidak apa-apa.
+          Mulai dari satu kalimat dulu. Salah nggak apa-apa, namanya juga
+          latihan.
         </p>
         <div className="aksi">
-          <TombolWa wa={wa}>Minta akses lewat WhatsApp</TombolWa>
-          <Link className="btn garis" href={ROUTES.ACCESS} prefetch={false}>
-            Sudah punya akses? Masuk
-          </Link>
+          <a className="btn cta" href="#harga">
+            Lihat harga
+          </a>
+          <a className="btn garis" href="#coba">
+            Coba gratis dulu
+          </a>
         </div>
       </div>
       <Gegi mood="senang" size={300} />
@@ -46,7 +44,7 @@ const Penutup = ({ wa, simulasi }: PenutupProps) => (
           ))}
           <a href="#privasi">Privasi</a>
         </nav>
-        {wa && <span className="tanda">WhatsApp admin: +{wa}</span>}
+        <span className="tanda">WhatsApp admin: {NOMOR}</span>
         {simulasi && (
           <p>
             TOEFL, TOEIC, dan IELTS adalah merek milik pemiliknya masing-masing.

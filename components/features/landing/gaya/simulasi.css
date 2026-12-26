@@ -2,97 +2,151 @@
   .sim .kepala {
     display: grid;
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
   }
   .ljk {
     background: #fff;
-    border: 2px solid var(--terakota);
-    border-radius: 6px;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
     padding: 4px 16px;
   }
-  .ljk li {
+  .ljk > li {
     display: grid;
-    gap: 6px;
-    padding: 11px 0;
-    border-top: 1.5px solid #ecc9b9;
+    gap: 7px;
+    padding: 14px 0;
+    border-top: 1.5px solid var(--line);
   }
-  .ljk li:first-child {
+  .ljk > li:first-child {
     border: 0;
   }
   .ljk h3 {
     font-size: 22px;
   }
   .ljk h3 + p {
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.4;
     color: var(--ink-2);
   }
-  .bul {
+  .lama-t {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .lama-t b {
+    font-weight: 800;
+  }
+  .lama-t b::after {
+    content: ", ";
+  }
+  .ukur > div {
+    display: grid;
+    grid-template-columns: var(--k);
+    gap: 2px;
+    width: var(--p);
+  }
+  .ukur i {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    font: 700 14px/1 var(--font);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    background: var(--w);
+    color: var(--c);
+  }
+  .ukur i:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+  .ukur i:last-child {
+    border-radius: 0 6px 6px 0;
+  }
+  .ukur i u {
+    display: none;
+  }
+  .ukur ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 10px;
-  }
-  .bul div {
-    display: grid;
-    gap: 5px;
-  }
-  .bul small {
-    display: none;
+    gap: 2px 10px;
+    margin-top: 7px;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.4;
   }
-  .rinci {
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .bul span {
+  .ukur ul li {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    align-items: center;
+    gap: 5px;
   }
-  .bul i {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1.6px solid var(--terakota);
+  .ukur ul li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--w);
   }
-  .bul i.h {
-    background: var(--ink);
-    border-color: var(--ink);
+  .usai-t {
+    margin-top: 16px;
+    font-weight: 600;
+    max-width: 78ch;
   }
   .sim .kecil {
-    margin-top: 12px;
+    margin-top: 8px;
     color: var(--ink-2);
-    max-width: 92ch;
+    max-width: 96ch;
   }
   @media (min-width: 900px) {
     .sim .kepala {
       grid-template-columns: 1.1fr 1fr;
       gap: 48px;
       align-items: end;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
     .ljk {
-      padding: 4px 30px;
+      padding: 6px 30px;
     }
-    .ljk li {
-      grid-template-columns: 236px 1fr;
-      gap: 28px;
+  }
+  @media (min-width: 1100px) {
+    .ljk > li {
+      grid-template: "n w l"/210px 1fr 178px;
+      gap: 30px;
       align-items: center;
-      padding: 15px 0;
+      padding: 17px 0;
     }
-    .rinci {
-      display: none;
+    .ljk > li > :first-child {
+      grid-area: n;
     }
-    .bul {
-      gap: 12px 30px;
+    .lama-t {
+      grid-area: l;
     }
-    .bul small {
+    .lama-t b {
       display: block;
+      white-space: nowrap;
     }
-    .bul i {
-      width: 15px;
-      height: 15px;
+    .lama-t b::after {
+      content: "";
+    }
+    .ukur {
+      grid-area: w;
+    }
+    .ukur i {
+      height: 32px;
+    }
+    .ukur i u {
+      display: inline;
+      text-decoration: none;
+    }
+    .ukur ul {
+      display: grid;
+      grid-template-columns: var(--k);
+      gap: 2px;
+      width: var(--p);
+      margin-top: 5px;
+    }
+    .ukur ul li {
+      white-space: nowrap;
+    }
+    .ukur ul li::before {
+      display: none;
     }
   }
 }

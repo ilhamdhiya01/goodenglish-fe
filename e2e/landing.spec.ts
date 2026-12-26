@@ -51,7 +51,7 @@ test.describe("kedai dan malam", () => {
     await expect(kedai).toContainText("I want two lattes.");
 
     await kedai.getByRole("button", { name: "Lihat besok paginya" }).click();
-    const jawab = page.getByRole("textbox", { name: "Tulis versi yang benar" });
+    const jawab = page.getByRole("textbox", { name: "Tulis yang benar" });
     await expect(jawab).toBeFocused({ timeout: 10_000 });
     await expect(page.locator(".jam")).toContainText("Besok");
     await expect(page.locator(".slip")).toContainText("Kalimatmu di kedai");
@@ -60,31 +60,31 @@ test.describe("kedai dan malam", () => {
     for (const [teks, hasil] of [
       ["I want two latte", "Belum tepat."],
       ["I want two lates", "Hampir."],
-      ["i want two lattes", "Tepat."],
+      ["i want two lattes", "Benar!"],
     ]) {
       await jawab.fill(teks);
       await kartu.getByRole("button", { name: "Cek" }).click();
       await expect(kartu.getByRole("status")).toContainText(hasil);
       const lagi = kartu.getByRole("button", { name: "Coba lagi" });
       await expect(lagi).toBeFocused();
-      if (hasil !== "Tepat.") await lagi.click();
+      if (hasil !== "Benar!") await lagi.click();
     }
     await expect(page.locator(".jejak")).toContainText("Dikuasai");
   });
 
-  test("kalimat asing tidak dinilai, dan tanpa salah ada contohnya", async ({
+  test("kalimat asing diminta ditulis lagi, dan tanpa salah ada contohnya", async ({
     page,
   }) => {
     await buka(page);
     const kedai = page.getByRole("group", { name: /Coba pesan kopi/ });
     await kedai.getByRole("textbox").fill("Where is the toilet?");
     await kedai.getByRole("button", { name: "Kirim" }).click();
-    await expect(kedai.getByRole("alert")).toContainText("tidak dinilai");
+    await expect(kedai.getByRole("alert")).toContainText("belum paham");
     await expect(kedai.getByRole("textbox")).toBeFocused();
 
     await kedai.getByRole("button", { name: /Can I get two/ }).click();
     await kedai.getByRole("button", { name: "How much is it?" }).click();
-    await expect(kedai).toContainText("tidak ada yang perlu dibetulkan");
+    await expect(kedai).toContainText("sudah benar semua");
     await kedai.getByRole("button", { name: "Pesan lagi" }).click();
     await expect(kedai).toContainText("1 dari 2");
     await expect(page.locator(".gelas.saji")).toHaveCount(0);
@@ -194,7 +194,7 @@ test("sehari: delapan langkah dikerjakan di HP dan tercentang di komputer", asyn
       () => hp.getByRole("button", { name: "an", exact: true }).click(),
       "vokal",
     ],
-    ["Kalimatmu hari ini", () => lanjut.click(), "Discuss tidak butuh about"],
+    ["Kalimatmu hari ini", () => lanjut.click(), "Discuss nggak perlu about"],
     [
       "Dengar dulu, jangan dibaca",
       () => hp.getByRole("button", { name: "Bensin mereka habis" }).click(),
@@ -208,7 +208,7 @@ test("sehari: delapan langkah dikerjakan di HP dan tercentang di komputer", asyn
     [
       "Small talk sebelum meeting",
       () => hp.getByRole("button", { name: "I very good, thanks." }).click(),
-      "butuh am",
+      "perlu am",
     ],
   ];
   for (const [i, [judul, kerja, hasil]] of kerjakan.entries()) {
@@ -233,28 +233,70 @@ test("sehari: delapan langkah dikerjakan di HP dan tercentang di komputer", asyn
   }
 });
 
-test("sehari: tema mengganti HP dan komputer bersamaan", async ({ page }) => {
+test("sehari: tema mengganti HP, komputer, dan tablet bersamaan", async ({
+  page,
+}, info) => {
   await buka(page);
   const bagian = page.locator("#sehari");
-  const foto = () =>
-    bagian.evaluate((b) =>
-      [
-        getComputedStyle(b.querySelector(".awl")!, "::after"),
-        getComputedStyle(b.querySelector(".km")!),
-      ].map((g) => /rencana-(\w+)/.exec(g.backgroundImage)?.[1]),
+  // Foto tablet ada di lapisannya sendiri, di atas foto komputer.
+  const foto = (besar: string) =>
+    bagian.evaluate(
+      (b, alat) =>
+        [
+          getComputedStyle(b.querySelector(".awl")!, "::after"),
+          getComputedStyle(b.querySelector(alat)!),
+        ].map((g) => /rencana-([\w-]+)\.webp/.exec(g.backgroundImage)?.[1]),
+      besar === "tablet" ? ".km .lt" : ".km",
     );
-  for (const [nama, id] of [
-    ["Gelap", "gelap"],
-    ["Retro", "retro"],
-    ["Buku tulis", "buku"],
-    ["Terang", "terang"],
-  ]) {
-    await bagian.getByRole("radio", { name: nama }).click();
-    await expect(bagian).toHaveAttribute("data-tema", id);
-    expect(await foto()).toEqual([id, id]);
+  const gantiSemua = async (besar: string) => {
+    for (const [nama, id] of [
+      ["Gelap", "gelap"],
+      ["Retro", "retro"],
+      ["Buku tulis", "buku"],
+      ["Terang", "terang"],
+    ]) {
+      await bagian.getByRole("radio", { name: nama }).click();
+      await expect(bagian).toHaveAttribute("data-tema", id);
+      expect(await foto(besar)).toEqual([id, `${id}-${besar}`]);
+    }
+  };
+  await gantiSemua("desktop");
+  if (info.project.name === "desktop") {
+    await bagian.getByRole("radio", { name: "Tablet" }).click();
+    await gantiSemua("tablet");
   }
   await bagian.getByRole("radio", { name: "Terang" }).press("ArrowLeft");
   await expect(bagian).toHaveAttribute("data-tema", "buku");
+});
+
+test("sehari: alat besarnya komputer atau tablet, langkahnya tetap", async ({
+  page,
+}, info) => {
+  await buka(page);
+  const bagian = page.locator("#sehari");
+  const pilihan = bagian.getByRole("radiogroup", { name: /komputer atau/ });
+  const alat = bagian.locator(".km");
+  if (info.project.name === "mobile") {
+    await expect(pilihan).toBeHidden();
+    await expect(alat).toBeHidden();
+    return;
+  }
+  await bagian.getByRole("button", { name: "Mulai: Ulang" }).click();
+  await bagian.getByRole("textbox").fill("I want two lattes");
+  await page.keyboard.press("Enter");
+  await expect(alat).toHaveAccessibleName(/di komputer, .*, 1 dari 6/);
+
+  await pilihan.getByRole("radio", { name: "Komputer" }).press("ArrowRight");
+  await expect(pilihan.getByRole("radio", { name: "Tablet" })).toBeFocused();
+  await expect(alat).toHaveAccessibleName(/di tablet, .*, 1 dari 6/);
+  await expect(alat.locator(".beres")).toHaveCount(1);
+
+  // Di layar tablet tidak ada pilihannya: selalu tablet.
+  await pilihan.getByRole("radio", { name: "Komputer" }).click();
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await expect(pilihan).toBeHidden();
+  await expect(alat).toBeVisible();
+  await expect(alat).toHaveAccessibleName(/di tablet/);
 });
 
 test.describe("suara", () => {
@@ -286,7 +328,7 @@ test.describe("suara", () => {
     await page.getByRole("button", { name: "Dengarkan Gegi" }).click();
     await sapa;
 
-    const bola = page.getByRole("button", { name: "Dengarkan percakapan ini" });
+    const bola = page.getByRole("button", { name: "Putar obrolan ini" });
     const baris = [
       "hi-what-can-i-get-for-you--michael",
       "can-i-have-an-iced-latte-please",
@@ -368,7 +410,7 @@ test("latihan: keenam contohnya bisa dicoba", async ({ page }) => {
   await expect(kartu).toContainText("ketik Inggrisnya");
   for (const [arti, ketik, hasil, kata] of [
     ["kehabisan", "run out off", "Hampir.", "run out of"],
-    ["andal", "Reliable", "Tepat.", "reliable"],
+    ["andal", "Reliable", "Benar!", "reliable"],
     ["perjalanan pulang-pergi kerja", "", "Belum tahu.", "commute"],
   ]) {
     await expect(kartu.locator(".en")).toHaveText(arti);
@@ -389,24 +431,26 @@ test("latihan: keenam contohnya bisa dicoba", async ({ page }) => {
   await expect(arahAwal).toHaveAttribute("aria-pressed", "true");
   await expect(kartu.locator(".en")).toHaveText("run out of");
 
-  const grammar = ubin("topik grammar");
+  const grammar = ubin("soal grammar");
   await grammar.getByRole("button", { name: "a", exact: true }).click();
   await expect(grammar.getByRole("status")).toContainText("Jadi an, bukan a.");
   await grammar.getByRole("button", { name: "an", exact: true }).click();
-  await expect(grammar.getByRole("status")).toContainText("Tepat.");
+  await expect(grammar.getByRole("status")).toContainText("Benar.");
 
   const simak = ubin("Audio baru");
-  await expect(simak.getByRole("status")).toHaveText("Tekan bolanya");
+  await expect(simak.getByRole("status")).toHaveText(
+    "Tekan bolanya, terus dengarkan",
+  );
   await simak.getByRole("button", { name: "Putar contoh audio" }).click();
   await expect(simak.getByRole("status")).toContainText("The deadline", {
     timeout: 12_000,
   });
 
-  const lafal = ubin("Telingamu");
+  const lafal = ubin("Bisa bedakan bunyinya?");
   await lafal.getByRole("button", { name: "Putar satu kata" }).click();
   await expect(lafal.getByRole("status")).toHaveText("Yang mana?");
   await lafal.getByRole("button", { name: "bad", exact: true }).click();
-  await expect(lafal.getByRole("status")).toHaveText(/^(Tepat!|Bukan, tadi)/);
+  await expect(lafal.getByRole("status")).toHaveText(/^(Benar!|Bukan, tadi)/);
 });
 
 test("latihan: di HP digeser satu per satu, di komputer semuanya tampil", async ({
@@ -450,13 +494,19 @@ test("level: tangganya naik saat terlihat", async ({ page }) => {
 
 test("tanya jawab: hanya satu yang terbuka, dan Gegi ikut menjawab", async ({
   page,
-}) => {
+}, info) => {
   await buka(page);
   const bagian = page.locator("#tanya");
   const soal = bagian.locator("summary");
-  await expect(soal).toHaveCount(5);
+  await expect(soal).toHaveCount(8);
+  // Di komputer Gegi langsung menjawab yang pertama; di HP semuanya tertutup.
+  if (info.project.name === "desktop") {
+    await expect(soal.first().locator("xpath=..")).toHaveAttribute("open", "");
+    await soal.first().click();
+  }
+  await expect(bagian.locator("details[open]")).toHaveCount(0);
   await expect(bagian.locator("[data-gegi=berpikir]")).toBeVisible();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
     await soal.nth(i).click();
     await expect(bagian.locator("details[open]")).toHaveCount(1);
     await expect(soal.nth(i).locator("xpath=..")).toHaveAttribute("open", "");
@@ -468,7 +518,7 @@ test("tanya jawab: hanya satu yang terbuka, dan Gegi ikut menjawab", async ({
     expect(atas).toBeGreaterThanOrEqual(0);
   }
   await expect(bagian.locator("[data-gegi=senang]")).toBeVisible();
-  await soal.nth(4).press("Enter");
+  await soal.nth(7).press("Enter");
   await expect(bagian.locator("details[open]")).toHaveCount(0);
   await expect(bagian.locator("[data-gegi=berpikir]")).toBeVisible();
 });
@@ -495,56 +545,50 @@ test("dialog privasi terbuka dari tanya jawab, footer, dan alamatnya", async ({
   await expect(dialog).toBeVisible();
 });
 
-test("tanpa nomor admin, pesannya mengikuti pilihan dan bisa disalin", async ({
+test("harga: setiap tombol beli membuka WhatsApp admin dengan pesannya", async ({
   page,
-  context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await buka(page);
-  await page.getByRole("tab").nth(1).click();
-  await page
-    .locator("#sehari")
-    .getByRole("radio", { name: "15 menit" })
-    .click();
-  const tujuan = (await page.getByRole("tab").nth(1).textContent())!;
-  const pesan = [
-    "Halo Admin GoodEnglish, aku mau minta akses.",
-    `Tujuan belajarku: ${tujuan.toLowerCase()}.`,
-    "Waktu belajar: 15 menit sehari.",
-  ].join("\n");
-  await expect(page.locator(".wa .aku")).toHaveText(pesan);
-
-  await page
-    .locator(".wa")
-    .getByRole("button", { name: /Minta akses/ })
-    .click();
-  const dialog = page.getByRole("dialog", { name: "Pesan untuk admin" });
-  await expect(dialog).toContainText("15 menit sehari");
-  await dialog.getByRole("button", { name: "Salin pesan" }).click();
-  await expect(dialog.getByRole("button", { name: "Tersalin" })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(pesan);
-  await dialog.getByRole("button", { name: "Tutup" }).click();
-  await expect(dialog).toBeHidden();
+  for (const [nama, isi] of [
+    ["Beli Basic lewat WhatsApp", "GoodEnglish Basic yang Rp35 ribu."],
+    ["Beli Premium lewat WhatsApp", "GoodEnglish Premium yang Rp55 ribu."],
+    ["Coba gratis lewat WhatsApp", "aku mau coba GoodEnglish gratis dulu."],
+    ["Tanya admin di WhatsApp", "aku mau tanya soal GoodEnglish."],
+  ]) {
+    const tombol = page.getByRole("link", { name: nama });
+    await expect(tombol).toHaveAttribute("target", "_blank");
+    const url = new URL((await tombol.getAttribute("href"))!);
+    expect(url.origin + url.pathname).toBe("https://wa.me/6287729175496");
+    expect(url.searchParams.get("text")).toContain(isi);
+  }
+  // Tombol lain di halaman ini membawa ke harga atau coba gratis.
+  const awal = page.locator("#awal");
+  await awal.getByRole("link", { name: "Coba gratis dulu" }).click();
+  await expect(page.locator("#coba")).toBeInViewport();
+  await page.locator("#awal").scrollIntoViewIfNeeded();
+  await awal.getByRole("link", { name: "Lihat harga" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Cukup bayar sekali." }),
+  ).toBeInViewport();
   await expect(page.locator(".landing")).not.toContainText("belum diisi");
-  await expect(page.locator(".pembuat, .landing .tanda")).toHaveCount(0);
 });
 
 test.describe("keadaan lain, lewat /dev/landing", () => {
   test.use({ mock: {} });
 
-  test("data pemilik yang terisi tampil, dan tombolnya membuka WhatsApp", async ({
-    page,
-  }) => {
+  test("data pemilik yang terisi tampil", async ({ page }, info) => {
     await buka(page, "/dev/landing?data=contoh");
-    await expect(page.locator("#mulai")).toContainText("contoh biaya");
-    await expect(page.locator("#mulai")).toContainText("contoh lama balasan");
-    await expect(page.locator(".pembuat")).toContainText("Contoh Nama");
-    await page.getByText("Berapa biayanya?").click();
-    await expect(page.locator("#tanya")).toContainText("contoh masa berlaku");
-    const wa = page.locator(".wa").getByRole("link", { name: /Minta akses/ });
-    await expect(wa).toHaveAttribute(
-      "href",
-      /^https:\/\/wa\.me\/620000000000\?text=Halo%20Admin/,
+    if (info.project.name === "mobile")
+      await page.getByText("Contoh chat dengan admin").click();
+    await expect(page.locator(".wa .tanda")).toHaveText(
+      "Lama balasan: contoh lama balasan",
+    );
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Privasi" })
+      .click();
+    await expect(page.getByRole("dialog", { name: "Privasi" })).toContainText(
+      "Contoh penanggung jawab",
     );
   });
 
@@ -565,16 +609,23 @@ test("tombol bawah di HP hanya tampil di tengah halaman", async ({
   await buka(page);
   const tombol = page.locator(".bawah-hp");
   await expect(tombol).toBeHidden();
-  await page.locator("#sehari").scrollIntoViewIfNeeded();
+  await page.locator("#situasi").scrollIntoViewIfNeeded();
   if (info.project.name === "desktop") {
     await expect(tombol).toBeHidden();
     return;
   }
   await expect(tombol).toBeVisible();
-  await page.locator("#mulai").scrollIntoViewIfNeeded();
-  await expect(tombol).toBeHidden();
-  await page.locator("#penutup").scrollIntoViewIfNeeded();
-  await expect(tombol).toBeHidden();
+  for (const [id, tampil] of [
+    ["harga", false],
+    ["mulai", false],
+    ["penutup", false],
+    ["simulasi", true],
+  ] as const) {
+    await page
+      .locator(`#${id}`)
+      .evaluate((b) => b.scrollIntoView({ behavior: "instant" }));
+    await expect(tombol, id).toBeVisible({ visible: tampil });
+  }
 });
 
 test.describe("alamat", () => {
@@ -649,7 +700,7 @@ test.describe("mutu halaman", () => {
     await page.locator(".apk .mul").click();
     await page.getByRole("button", { name: "tanpa artikel" }).click();
     await page.getByRole("button", { name: "Indo → Inggris" }).click();
-    await page.getByText("AI-nya bisa dipakai terus?").click();
+    await page.getByText("AI-nya bisa dipakai sepuasnya?").click();
     expect(await cek()).toEqual([]);
     await page
       .getByRole("contentinfo")
@@ -701,15 +752,13 @@ test.describe("mutu halaman", () => {
     expect(api).toEqual([]);
   });
 
-  test("tidak lebih panjang dari landing page pertama", async ({
-    page,
-  }, info) => {
+  test("tidak diam-diam bertambah panjang", async ({ page }, info) => {
     await buka(page);
     const tinggi = await page.evaluate(
       () => document.documentElement.scrollHeight,
     );
     expect(tinggi).toBeLessThanOrEqual(
-      info.project.name === "desktop" ? 9507 : 10214,
+      info.project.name === "desktop" ? 10800 : 12450,
     );
   });
 

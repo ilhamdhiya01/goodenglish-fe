@@ -10,7 +10,10 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
-- Landing page di `/` untuk yang belum masuk: demo pesan kopi yang salahnya muncul lagi besok pagi, situasi per tujuan, contoh satu hari belajar di HP dan komputer, contoh latihan, level, simulasi tes, cara minta akses, tanya jawab, dan kebijakan privasi (`/#privasi`). Yang sudah masuk tetap langsung ke Rencana.
+- Landing page di `/` untuk yang belum masuk: demo pesan kopi yang salahnya muncul lagi besok pagi, situasi per tujuan, contoh satu hari belajar di HP dan komputer, contoh latihan, level, simulasi tes, cara beli, tanya jawab, dan kebijakan privasi (`/#privasi`). Yang sudah masuk tetap langsung ke Rencana.
+- Harga di landing page: Basic Rp35 ribu tanpa AI dan Premium Rp55 ribu dengan AI, sekali bayar. Tombol beli dan coba gratis membuka chat admin dengan pesan yang sudah terisi.
+- Contoh satu hari belajar di landing page juga bisa dilihat di tablet, dan keempat temanya memudar halus saat diganti.
+- Tombol "Hubungi admin" di Simulasi tes sekarang tampil, karena nomor WhatsApp admin sudah diisi.
 - `/app` sebagai pintu ke aplikasi; mengarah ke `/plan`. Alamat menu lain tidak berubah.
 - Pratinjau (judul, deskripsi, gambar) saat link goodenglish.my.id dibagikan.
 - Menu **Simulasi tes** dengan TOEFL ITP: soal, urutan, dan waktu seperti tes asli, bisa penuh (115 menit) atau per bagian. Ada perkiraan skor, target menurut tujuan, dan pembahasan tiap soal. Jawaban Structure yang salah masuk Buku kesalahanku. Hasilnya ikut tersinkron dan ikut diekspor (format v10). `[butuh BE]`
@@ -22,6 +25,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Kalimat landing page lebih santai, urutan bagiannya diganti, dan waktu tiap simulasi tes tampil sebagai bar.
 - Ulang dibatasi 30 kartu per hari, kata dan kesalahan digabung. Kata yang baru saja lupa muncul dulu, lalu yang paling lama terlambat; sisanya di hari berikutnya, dan "Ulang 30 lagi" menambah untuk hari itu. Angka di menu dan di Progres ikut batas ini. Langkah Ulang di Rencana tetap selesai di 20 kartu.
 - Menandai lebih dari 6 kata sehari (Kosakata dan Bacaan digabung) ditanya dulu, sekali sehari, dan tetap boleh lanjut. Kata yang masih dibutuhkan misi hari itu tidak ditanya.
 - Langkah Kata di Rencana bisa dilewati pada hari dengan lebih dari 30 kartu Ulang, tanpa memutus streak.

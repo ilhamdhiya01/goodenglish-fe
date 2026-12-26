@@ -7,7 +7,7 @@
   .pentas {
     position: relative;
     overflow: clip;
-    padding-block: 72px 56px;
+    padding-block: 48px 40px;
   }
   .langit,
   .atap {
@@ -307,6 +307,12 @@
     }
     .tahap-g p {
       font-size: 19px;
+    }
+    .pentas {
+      padding-block: 72px 56px;
+    }
+    &.gerak .pentas {
+      padding: 0;
     }
     &.gerak .isi-g {
       align-content: center;

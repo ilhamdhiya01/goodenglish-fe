@@ -53,9 +53,9 @@ describe("angka di landing page", () => {
     expect(Math.floor(SOAL_GRAMMAR / 10)).toBe(245);
   });
 
-  it("4.000-an latihan, dari grammar dan 12 simulasi", () => {
+  it("4.000-an soal, dari grammar dan 12 simulasi", () => {
     expect(judul).toEqual(
-      expect.arrayContaining(["4.000-an latihan", "12 simulasi tes"]),
+      expect.arrayContaining(["4.000-an soal", "12 simulasi tes"]),
     );
     expect(SET).toHaveLength(12);
     expect(Math.floor((SOAL_GRAMMAR + SOAL_SIMULASI) / 1000)).toBe(4);
@@ -100,13 +100,16 @@ describe("contoh dari aplikasi", () => {
     );
   });
 
-  it("lama tiap bagian simulasi", () => {
+  it("lama tiap bagian dan jumlah soal simulasi", () => {
     expect(SIMULASI).toHaveLength(4);
     for (const s of SIMULASI) {
       const asli = Object.values(INFO_TES).find((t) => t.nama === s.tes);
       expect(s.bagian.map((b) => b[1])).toEqual(
         asli?.bagian.map((b) => b.menit),
       );
+      // IELTS tidak dihitung per soal: Writing dan Speaking berupa tugas.
+      const soal = asli!.bagian.reduce((n, b) => n + b.soal, 0);
+      expect(s.soal).toBe(s.tes === "IELTS" ? "4 bagian" : `${soal} soal`);
       s.bagian.forEach(([nama], i) =>
         expect(asli?.bagian[i].nama).toContain(nama),
       );

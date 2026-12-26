@@ -4,59 +4,61 @@ import React, { useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
-import type { DataPemilik } from "@/const/kontak.constant";
+import { HARGA_SAMPAI, JATAH, PAKET } from "@/const/kontak.constant";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
-interface TanyaProps {
-  data: Pick<DataPemilik, "biaya" | "masaBerlaku">;
-  simulasi: boolean;
-}
+import TombolWa from "./TombolWa";
 
-const pertanyaan = ({
-  data: { biaya, masaBerlaku },
-  simulasi,
-}: TanyaProps): { tanya: string; jawab: React.ReactNode }[] => [
+const pertanyaan = (
+  simulasi: boolean,
+): { tanya: string; jawab: React.ReactNode }[] => [
   {
     tanya: "Aku benar-benar dari nol. Bisa?",
     jawab:
-      "Bisa. Minggu pertama isinya angka, jam, hari, dan memperkenalkan diri. Kalau ragu levelmu di mana, ikut tes penempatan dulu.",
+      "Bisa. Penjelasannya pakai bahasa Indonesia, dan minggu pertama isinya angka, jam, hari, dan cara memperkenalkan diri. Ternyata terlalu gampang? Ikut tes penempatan saja.",
   },
-  ...(biaya
-    ? [
-        {
-          tanya: "Berapa biayanya?",
-          jawab: `Biayanya ${biaya}.${masaBerlaku && ` Tokennya berlaku ${masaBerlaku}.`}`,
-        },
-      ]
-    : []),
   {
     tanya: "Malu kalau salah. Ada yang dengar?",
     jawab: (
       <>
-        Tidak ada. Lawan bicaramu AI, dan rekaman suaramu dihapus setelah diubah
-        jadi teks. Teksnya tersimpan di akunmu supaya bisa kamu baca lagi. Lagi
-        di tempat ramai? Ketik saja. <a href="#privasi">Baca soal privasi</a>
+        Nggak ada. Lawan ngobrolmu AI, dan rekaman suaramu dihapus begitu
+        selesai diubah jadi teks. Teksnya disimpan supaya bisa kamu baca lagi.
+        Lagi di tempat ramai? Ketik saja.{" "}
+        <a href="#privasi">Baca soal privasi</a>
       </>
     ),
   },
   {
-    tanya: "AI-nya bisa dipakai terus?",
-    jawab: `Ada jatah harian, biasanya 3 sesi Main peran dan 30 pertanyaan Tanya AI. ${
-      simulasi
-        ? "Catatan Writing dan Speaking di simulasi memakai jatah Tanya AI. "
-        : ""
-    }Kosakata, Ulang, dan latihan grammar tidak memakai jatah.`,
+    tanya: "Berapa lama sampai lancar?",
+    jawab:
+      "Tergantung kamu mulai dari mana dan seberapa sering latihan, jadi nggak bisa dijanjikan. Materinya sendiri 44 minggu kalau dari awal sekali. Tiap minggu ada cek kecil, jadi kemajuanmu kelihatan.",
   },
   {
-    tanya: "Bisa di HP dan laptop?",
+    tanya: "Kalau aku bolong beberapa hari?",
     jawab:
-      "Bisa, langsung di browser seperti Chrome atau Safari, tanpa dipasang. Perlu internet. Satu token biasanya untuk 2 perangkat, dan progresmu ikut di keduanya.",
+      "Nggak masalah, kamu lanjut dari minggu yang sama. Kartu Ulang yang menumpuk dibatasi 30 sehari, biar nggak kewalahan. Yang balik ke nol cuma hitungan hari beruntunmu.",
+  },
+  {
+    tanya: "Beneran cuma bayar sekali?",
+    jawab: `Iya. Nggak ada tagihan bulanan, dan tokennya nggak kedaluwarsa. Yang sekarang ini harga peluncuran, sampai ${HARGA_SAMPAI}. Setelah itu Basic jadi ${PAKET.basic.normal} dan Premium ${PAKET.premium.normal}. Yang sudah beli nggak perlu nambah.`,
+  },
+  {
+    tanya: "AI-nya bisa dipakai sepuasnya?",
+    jawab: `Nggak, ada jatahnya. Di Premium, sehari ${JATAH.sesi} sesi ngobrol dan ${JATAH.tanya} pertanyaan. Cek kalimat${
+      simulasi ? " dan catatan AI di simulasi tes" : ""
+    } ikut memakai jatah pertanyaan. Kalau habis, besok terisi lagi. Kosakata, Ulang, dan grammar nggak pakai jatah.`,
+  },
+  {
+    tanya: "Bisa di HP, tablet, dan laptop?",
+    jawab:
+      "Bisa, langsung dari browser seperti Chrome atau Safari, asal ada internet. Satu token biasanya buat 2 perangkat, dan progresmu ikut di keduanya. Nanti ganti HP? Minta admin mereset perangkatnya, progresmu aman.",
   },
   ...(simulasi
     ? [
         {
           tanya: "Skor simulasinya sama dengan skor asli?",
           jawab:
-            "Tidak bisa disamakan. Skornya perkiraan, untuk membantu kamu melihat posisi dan bagian yang perlu dilatih.",
+            "Belum tentu. Skor hanya perkiraan, gunanya buat lihat kira-kira posisimu di mana dan bagian mana yang masih perlu dilatih.",
         },
       ]
     : []),
@@ -64,8 +66,11 @@ const pertanyaan = ({
 
 /** Tanya jawab: hanya satu yang terbuka. Di komputer, Gegi yang menjawab di
  * samping daftarnya, jadi daftarnya tidak bergeser. */
-const Tanya = (props: TanyaProps) => {
-  const [buka, setBuka] = useState<number | null>(null);
+const Tanya = ({ simulasi }: { simulasi: boolean }) => {
+  const hp = useMediaQuery("(max-width: 899px)");
+  const [dipilih, setDipilih] = useState<number | null>();
+  // Di komputer, Gegi langsung menjawab yang pertama.
+  const buka = dipilih === undefined ? (hp ? null : 0) : dipilih;
   return (
     <section className="tj" id="tanya">
       <div className="wrap">
@@ -73,24 +78,26 @@ const Tanya = (props: TanyaProps) => {
         <div className="gegi-j">
           {buka === null && (
             <p className="sapa">
-              Mau tanya apa? Pilih pertanyaannya, nanti kujawab.
+              Mau tanya apa? Pilih pertanyaannya, nanti Gegi jawab.
             </p>
           )}
           <Gegi mood={buka === null ? "berpikir" : "senang"} size={300} />
           <span className="meja-j" />
         </div>
         <div id="tj">
-          {pertanyaan(props).map(({ tanya, jawab }, i) => (
+          {pertanyaan(simulasi).map(({ tanya, jawab }, i) => (
             <details
               key={tanya}
               open={i === buka}
               // Dibuka oleh "cari di halaman", bukan oleh klik.
-              onToggle={(e) => e.currentTarget.open && setBuka(i)}
+              onToggle={(e) =>
+                e.currentTarget.open && i !== buka && setDipilih(i)
+              }
             >
               <summary
                 onClick={(e) => {
                   e.preventDefault();
-                  setBuka(i === buka ? null : i);
+                  setDipilih(i === buka ? null : i);
                   // Jawaban di atasnya menutup: pertanyaannya jangan sampai
                   // naik ke balik menu.
                   const s = e.currentTarget;
@@ -106,6 +113,10 @@ const Tanya = (props: TanyaProps) => {
             </details>
           ))}
         </div>
+        <p className="lagi-t">
+          Masih ada yang mengganjal?{" "}
+          <TombolWa pesan="tanya">Tanya admin di WhatsApp</TombolWa>
+        </p>
       </div>
     </section>
   );

@@ -54,6 +54,7 @@ const Busur = ({ hari: { langkah, beres }, kini, pilih }: BusurProps) => {
           return (
             <li
               key={l.id}
+              data-langkah={l.id}
               className={classNames(selesai && "beres")}
               style={{ "--i": i } as React.CSSProperties}
             >

@@ -12,11 +12,10 @@ import { gerakanMinimal } from "./gerak";
 import { panah } from "./panah";
 import { suaraBaris } from "./rekaman";
 import { hentikanSuara, ucap, useSedangBunyi } from "./suara";
-import { useLandingStore } from "./useLandingStore";
 
 const SUARA = "situasi";
 
-/** Cuplikan percakapan satu situasi dan misinya. */
+/** Cuplikan percakapan satu situasi. */
 const Percakapan = ({ s, hp }: { s: IsiSituasi; hp: boolean }) => {
   const [dibaca, setDibaca] = useState(-1);
   const bunyi = useSedangBunyi(SUARA);
@@ -54,31 +53,19 @@ const Percakapan = ({ s, hp }: { s: IsiSituasi; hp: boolean }) => {
       <div className="putar">
         <PlayPulse
           playing={bunyi}
-          label="Dengarkan percakapan ini"
+          label="Putar obrolan ini"
           onClick={() => putar(0)}
-          size={hp ? 80 : 96}
+          size={hp ? 64 : 84}
         />
-        <span>Dengarkan percakapannya</span>
+        <span>Putar obrolannya</span>
       </div>
-      <details className="misi" open={!hp}>
-        <summary>
-          Misimu
-          <LuChevronDown className="i" />
-        </summary>
-        <ol>
-          {s.misi.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ol>
-      </details>
     </div>
   );
 };
 
-/** Tujuan belajar, situasinya, dan cuplikan percakapannya. Tujuannya juga ikut
- * ke pesan WhatsApp. */
+/** Tujuan belajar, situasinya, cuplikan percakapannya, dan misinya. */
 const Situasi = () => {
-  const tujuan = useLandingStore((s) => s.tujuan);
+  const [tujuan, setTujuan] = useState(0);
   const [ke, setKe] = useState(0);
   const hp = useMediaQuery("(max-width: 899px)");
   const daftar = useRef<HTMLDivElement>(null);
@@ -86,7 +73,7 @@ const Situasi = () => {
 
   const pilihTujuan = (i: number) => {
     hentikanSuara();
-    useLandingStore.setState({ tujuan: i });
+    setTujuan(i);
     setKe(0);
   };
   const pilihSituasi = (i: number, tombol: HTMLElement) => {
@@ -105,9 +92,9 @@ const Situasi = () => {
         <div className="kepala">
           <h2>Kamu mau ngomong Inggris di mana?</h2>
           <p className="lead">
-            Pilih tujuanmu dan intip percakapannya. Di aplikasi kamu yang
-            menjawab, pakai suara atau ketikan. Bingung? Minta contoh
-            jawabannya.
+            Pilih satu, lalu intip obrolannya. Di aplikasi, bagian yang biru
+            kamu yang jawab, boleh bicara boleh ketik. Kalau buntu, kamu bisa
+            minta contoh jawaban. <span className="pkt">Ada di Premium</span>
           </p>
         </div>
         <div className="meja-s">
@@ -151,6 +138,17 @@ const Situasi = () => {
             ))}
           </div>
           <Percakapan key={situasi[ke].judul} s={situasi[ke]} hp={hp} />
+          <details className="misi" open={!hp}>
+            <summary>
+              Misimu di sini
+              <LuChevronDown className="i" />
+            </summary>
+            <ol>
+              {situasi[ke].misi.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ol>
+          </details>
         </div>
       </div>
     </section>

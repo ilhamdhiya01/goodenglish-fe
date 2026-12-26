@@ -35,13 +35,13 @@ const Latihan = () => {
     });
 
   return (
-    <section className="latihan gelap" id="materi">
+    <section className="latihan" id="materi">
       <div className="wrap">
         <div className="kepala">
-          <h2>Semua latihannya di satu tempat.</h2>
+          <h2>Coba dulu latihannya.</h2>
           <p className="lead">
-            Coba langsung di sini. Yang salah dan yang baru kamu simpan
-            sama-sama masuk ke Ulang.
+            Ini boleh dicoba tanpa daftar. Di aplikasi, soal yang salah dan kata
+            yang kamu simpan nanti muncul lagi di Ulang.
           </p>
         </div>
         <div

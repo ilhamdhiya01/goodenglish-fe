@@ -1,9 +1,9 @@
 # Landing page
 
-Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan mengarahkan ke
-admin lewat WhatsApp. Yang punya sesi langsung ke `/plan`. Analisa isi dan
-keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun pemilik:
-https://claude.ai/artifact/NQHJUXKyUCApN29vzxTK2X.
+Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan harganya, lalu
+mengarahkan ke admin lewat WhatsApp. Yang punya sesi langsung ke `/plan`. Analisa
+isi dan keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun
+pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
 
 ## Lingkup
 
@@ -19,13 +19,17 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 
 ## Isi folder
 
-- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Beda`,
-  `Situasi`, `sehari/`, `latihan/`, `Level`, `Simulasi`, `Mulai`, `Tanya`,
-  `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan kedua dialog.
+- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Situasi`,
+  `sehari/`, `latihan/`, `Level`, `Simulasi`, `Beda`, `Harga`, `Mulai`, `Tanya`,
+  `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
+- `TombolWa.tsx`: tautan ke chat admin dan keempat pesannya (Basic, Premium, coba
+  gratis, tanya). Tombol lain di halaman ini menuju `#harga` atau `#coba`.
 - `data.ts`: semua isi contoh dan `SIMULASI_DI_LANDING`. `periksa.ts`: penilai
   kalimat di demo.
-- `useLandingStore.ts`: pilihan pengunjung yang dipakai lebih dari satu bagian
-  (tujuan, menit, kalimat yang salah). Tidak disimpan di browser.
+- `useLandingStore.ts`: kalimat pengunjung yang salah dan jawabannya, karena dipakai
+  `Kedai` dan `Malam`. Tidak disimpan di browser.
+- `sehari/gerak.ts`: gerakan yang tidak bisa dibuat dengan CSS: layar HP yang saling
+  mendorong, bola yang bergeser saat lama belajar diganti, dan tema yang memudar.
 - `gaya/`: satu file CSS per bagian, digabung di `landing.css`.
 
 ## Aturan dan keputusan
@@ -41,16 +45,19 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Angka dan klaim harus cocok dengan isi aplikasi.** `__tests__/fakta.test.ts`
   gagal kalau situasi, kosakata, topik grammar, minggu, langkah, atau waktu tesnya
   berubah. Ubah kalimat di halaman, bukan tesnya.
-- **Data pemilik** (nomor WhatsApp, biaya, masa berlaku, lama balasan, pembuat,
-  penanggung jawab privasi) hanya di `const/kontak.constant.ts`. Yang kosong
-  tidak tampil sama sekali. Nomor WhatsApp yang sama dipakai tombol "Hubungi admin"
-  di Simulasi. Selama nomornya kosong, "Minta akses" membuka pesan untuk disalin,
-  dan halamannya belum boleh dirilis.
+- **Harga, jatah AI, coba gratis, nomor admin, dan data pembuat** hanya di
+  `const/kontak.constant.ts`. Nomor yang sama dipakai tombol "Hubungi admin" di
+  Simulasi. `HARGA_SAMPAI` tidak mengganti harga sendiri: setelah tanggalnya lewat,
+  ubah `PAKET` dan kalimat yang menyebut harga peluncuran (`Harga.tsx`, `Tanya.tsx`).
+- **Yang belum diputuskan pemilik** (`DATA_PEMILIK`: lama balasan admin dan
+  penanggung jawab privasi) tidak tampil selama kosong.
+- **Jangan menulis** jaminan uang kembali, testimoni, jumlah pengguna, janji hasil,
+  atau hitung mundur. Gayanya santai dan sopan, memakai "kamu".
 - **Simulasi dimatikan** lewat `SIMULASI_DI_LANDING`. Foto komputer di `sehari/`
   tetap memuat menu "Simulasi tes", jadi perlu difoto ulang kalau dimatikan.
 - **Klaim:** "dirancang mengacu pada CEFR", bukan "sertifikat CEFR". Skor simulasi
-  selalu disebut perkiraan, tanpa logo tes. Jatah AI ditulis "biasanya", karena
-  bisa berbeda per token.
+  selalu disebut perkiraan, tanpa logo tes. Jatah AI di `JATAH` dan `COBA` harus sama
+  dengan yang diisi admin di token; bawaan BE masih 30 dan 3.
 - **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
   sesi Main peran, riwayat Tanya AI). Kalau aturan simpannya berubah, ubah
   `IsiPrivasi.tsx` juga.
@@ -64,19 +71,22 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   bergantung pada sesi.
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
-- Panjang halaman dibatasi 9.507 px (1280×800) dan 10.214 px (390×844), dijaga e2e.
-  Dengan data pemilik terisi (`?data=contoh`) sisanya tinggal 36 px dan 21 px.
+- Panjang halaman dibatasi 10.800 px (1280×800) dan 12.450 px (390×844), dijaga e2e.
+  Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga.
+- **Komputer atau tablet di Sehari:** satu tempat, dipilih dengan tombol. Di lebar
+  700–899 px selalu tablet, di HP hanya HP-nya. Foto tablet ada di lapisan `.lt` di
+  atas foto komputer. Foto layarnya: `public/landing/rencana-<tema>[-tablet|-desktop].webp`.
 - **Kartu kosakata dua arah** meniru Ulang: Inggris → Indo dibuka, Indo → Inggris
   diketik. Penilainya `nilaiKata`, bukan `judgeTyped`, karena yang itu ikut memuat
   155 KB jawaban alternatif. Tesnya menjaga hasil keduanya sama untuk isi `KARTU`.
 - **Tempo cerita malam** (`langit.ts`): jarak gulirnya dari tinggi `.ganti`, dan
-  gambarnya menyusul gulir dengan halus. Kalau masih terlalu cepat, tinggi `.ganti`
-  di HP hanya bisa ditambah dengan memendekkan bagian lain.
+  gambarnya menyusul gulir dengan halus. Dari "Lihat besok paginya" sampai pagi
+  sekitar 5 detik; lamanya sudah disetujui pemilik.
 
 ## Melihat keadaan lain
 
 `/dev/landing` (hanya `next dev` atau `NEXT_PUBLIC_DEV_UI=1`, perlu sesi):
-`?data=contoh` mengisi semua data pemilik, `?simulasi=mati` menyembunyikan
+`?data=contoh` mengisi `DATA_PEMILIK`, `?simulasi=mati` menyembunyikan
 simulasi.
 
 ## Tes

@@ -219,24 +219,24 @@ const Kata = ({ selesaikan }: LangkahProps) => {
               <small>{k.artiContoh}</small>
             </>
           ) : (
-            "Ucapkan artinya dan satu kalimat, lalu buka."
+            "Coba sebut artinya dulu, baru dibuka."
           )}
         </p>
       </div>
       <Hasil jenis={hasil}>
         {hasil === "bad" && (
           <>
-            <b>Tidak apa-apa.</b> Kata ini muncul lagi besok.
+            <b>Nggak apa-apa.</b> Kata ini muncul lagi besok.
           </>
         )}
         {hasil === "near" && (
           <>
-            <b>Dicatat.</b> Muncul lagi 2 hari lagi.
+            <b>Dicatat.</b> Muncul lagi dalam 2 hari.
           </>
         )}
         {hasil === "ok" && (
           <>
-            <b>Bagus.</b> Muncul lagi 7 hari lagi.
+            <b>Bagus.</b> Muncul lagi dalam 7 hari.
           </>
         )}
       </Hasil>
@@ -385,7 +385,8 @@ const Pakai = ({ selesaikan }: LangkahProps) => {
         <br />
         <b lang="en">Let&apos;s discuss it tomorrow.</b>
         <br />
-        Discuss tidak butuh about. Discuss sudah berarti “membahas tentang”.
+        Discuss nggak perlu about, karena discuss sudah berarti “membahas
+        tentang”.
         <small className="jarak">
           Contoh hasil cek. Di aplikasi, AI memeriksa kalimat buatanmu.
         </small>
@@ -509,11 +510,11 @@ const Peran = ({ selesaikan }: LangkahProps) => {
       <Hasil jenis={dipilih === null ? null : dipilih === 0 ? "ok" : "near"}>
         <b>Setelah ngobrol:</b>{" "}
         {dipilih === 0 ? (
-          "tidak ada yang perlu dibetulkan."
+          "nggak ada yang perlu dibetulkan."
         ) : (
           <>
-            <span lang="en">I&apos;m very good, thanks.</span> Good itu sifat,
-            jadi butuh am. Kalimat ini masuk ke Ulang.
+            <span lang="en">I&apos;m very good, thanks.</span> Good itu kata
+            sifat, jadi perlu am. Kalimat ini muncul lagi di Ulang.
           </>
         )}
       </Hasil>

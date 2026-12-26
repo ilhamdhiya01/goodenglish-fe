@@ -1,11 +1,9 @@
 "use client";
 
 import classNames from "classnames";
-import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 
 import Gegi, { type GegiMood } from "@/components/brand/Gegi";
-import { ROUTES } from "@/routes";
 
 import { type Fakta, fakta } from "./data";
 import { GambarKedai, Gelas } from "./GambarKedai";
@@ -14,7 +12,6 @@ import { keBesok } from "./langit";
 import { bersih, CONTOH, GILIRAN, PENUTUP, periksa } from "./periksa";
 import Tenda from "./Tenda";
 import TombolSuara from "./TombolSuara";
-import TombolWa from "./TombolWa";
 import { useLandingStore } from "./useLandingStore";
 
 const WAJAH: GegiMood[] = ["bicara", "senang", "bangga"];
@@ -88,8 +85,8 @@ const Struk = ({ ulangi }: { ulangi: () => void }) => {
       </p>
       {!salah.length && (
         <p>
-          Pesananmu jelas, tidak ada yang perlu dibetulkan. Supaya lanjutannya
-          tetap kelihatan, kita pinjam satu contoh.
+          Pesananmu sudah benar semua. Biar lanjutannya tetap kelihatan, kita
+          pinjam satu kalimat yang salah, ya.
         </p>
       )}
       <ul>
@@ -116,22 +113,19 @@ const DaftarFakta = ({ isi }: { isi: Fakta[] }) => (
     <ul className="wrap fakta">
       {isi.map((f) => (
         <li key={f.judul}>
-          <b>{f.judul}</b>
-          <span>{f.isi}</span>
+          <a href={`#${f.ke}`}>
+            <b>{f.judul}</b>
+            <span>{f.isi}</span>
+          </a>
         </li>
       ))}
     </ul>
   </div>
 );
 
-interface KedaiProps {
-  wa: string;
-  simulasi: boolean;
-}
-
 /** Pembuka: pesan kopi ke Gegi dalam bahasa Inggris. Naskahnya tetap
  * (periksa.ts); kesalahannya dibawa ke "besok pagi" di bagian berikutnya. */
-const Kedai = ({ wa, simulasi }: KedaiProps) => {
+const Kedai = ({ simulasi }: { simulasi: boolean }) => {
   /** Giliran yang sudah selesai. */
   const [ke, setKe] = useState(0);
   const [terakhir, setTerakhir] = useState("");
@@ -194,9 +188,8 @@ const Kedai = ({ wa, simulasi }: KedaiProps) => {
         <div className="kata">
           <h1>Latihan ngomong Inggris sebelum ngomong beneran.</h1>
           <p className="lead">
-            Aplikasi belajar bahasa Inggris untuk orang Indonesia dewasa.
-            Ngobrol dengan AI, lihat koreksinya, lalu ulangi yang salah sampai
-            kamu kuasai.
+            Aplikasi belajar bahasa Inggris untuk orang dewasa. Lawan ngobrolnya
+            AI, jadi salah sepuluh kali pun nggak ada yang menertawakan.
           </p>
         </div>
         <div className="bar">
@@ -258,9 +251,9 @@ const Kedai = ({ wa, simulasi }: KedaiProps) => {
                 />
                 {asing && (
                   <p className="asing" role="alert">
-                    Contoh ini belum mengenali kalimat itu, jadi tidak dinilai.
-                    Coba lebih singkat, atau pilih di atas. Di aplikasi, AI
-                    membalas kalimatmu sendiri.
+                    Contoh ini belum paham kalimat itu. Coba yang lebih pendek,
+                    atau pilih salah satu di atas. Di aplikasi, yang membalas
+                    AI.
                   </p>
                 )}
               </div>
@@ -270,10 +263,12 @@ const Kedai = ({ wa, simulasi }: KedaiProps) => {
           )}
         </div>
         <div className="aksi">
-          <TombolWa wa={wa}>Minta akses lewat WhatsApp</TombolWa>
-          <Link className="btn garis" href={ROUTES.ACCESS} prefetch={false}>
-            Sudah punya akses? Masuk
-          </Link>
+          <a className="btn cta" href="#harga">
+            Lihat harga
+          </a>
+          <a className="btn garis" href="#coba">
+            Coba gratis dulu
+          </a>
         </div>
         <p className="sr" role="status">
           {ke > 0 && `Gegi: ${kata}`}
