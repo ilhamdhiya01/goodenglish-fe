@@ -30,10 +30,11 @@ const Level = () => {
     <section className="naik" id="level">
       <div className="wrap">
         <div className="kepala">
-          <h2>44 minggu, dari kenalan sampai negosiasi.</h2>
+          <h2>Dari kenalan sampai nego gaji.</h2>
           <p className="lead">
-            Lima level yang dirancang mengacu pada CEFR. Belum tahu levelmu?
-            Mulai dari tes penempatan.
+            Materinya 44 minggu dalam lima level, dirancang mengacu pada CEFR,
+            ukuran kemampuan bahasa yang dipakai banyak negara. Nggak tahu mulai
+            dari mana? Ada tes penempatan.
           </p>
         </div>
         <ol ref={tangga} className={classNames("tangga", tiba && "tiba")}>
@@ -59,35 +60,20 @@ const Level = () => {
           ))}
         </ol>
         <div className="bukti">
-          <figure>
-            <div className="prog">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/landing/progres.webp"
-                alt="Halaman Progres: streak, menit belajar, kata hafal, dan kalender aktivitas 12 minggu"
-                width={640}
-                height={1385}
-                loading="lazy"
-              />
-            </div>
-            <figcaption>Halaman Progres, dengan data contoh.</figcaption>
-          </figure>
           <ul className="syarat">
             <li>
-              <b>Tiap minggu ada checkpoint</b>
-              <span>Kosakata, grammar, menyimak, dan satu tugas nyata.</span>
-            </li>
-            <li>
-              <b>Tiap level ada ujian akhir</b>
+              <b>Tiap minggu ada cek kecil</b>
               <span>
-                Lulus kalau totalnya minimal 75% dan tiap bagian minimal 60%.
+                Kosakata, grammar, menyimak, dan satu tugas. Di aplikasi namanya
+                checkpoint.
               </span>
             </li>
             <li>
-              <b>Lulus, sertifikatnya bisa diunduh</b>
+              <b>Di akhir level ada ujian dan sertifikat</b>
               <span>
-                Diterbitkan GoodEnglish sebagai tanda lulus level, bukan
-                sertifikat lembaga tes resmi.
+                Lulusnya kalau total nilaimu minimal 75% dan tiap bagian minimal
+                60%. Sertifikatnya tanda lulus dari GoodEnglish, bukan
+                sertifikat tes resmi.
               </span>
             </li>
           </ul>

@@ -25,7 +25,7 @@ const BINTANG = (() => {
 })();
 
 export const AWALAN: Record<Nilai, string> = {
-  ok: "Tepat. ",
+  ok: "Benar! ",
   near: "Hampir. ",
   bad: "Belum tepat. ",
 };
@@ -95,12 +95,12 @@ const KartuPagi = ({ k }: { k: Kesalahan }) => {
             }}
           >
             <label className="sr" htmlFor="betul">
-              Tulis versi yang benar
+              Tulis yang benar
             </label>
             <input
               id="betul"
               lang="en"
-              placeholder="Tulis versi yang benar"
+              placeholder="Tulis yang benar"
               autoComplete="off"
               autoCapitalize="sentences"
               spellCheck={false}
@@ -181,19 +181,19 @@ const Malam = () => {
         <div className="wrap isi-g">
           <div>
             <p className="jam">Hari ini, 20.10</p>
-            <h2>Salahmu hari ini, latihanmu besok.</h2>
+            <h2>Yang salah hari ini, besok ditanya lagi.</h2>
             <div className="tahap-g">
               <p>
-                Selama ngobrol kamu tidak dipotong. Kalimat yang masih salah
-                dicatat di ringkasan, lengkap dengan alasannya.
+                Waktu ngobrol, kamu dibiarkan bicara sampai selesai. Koreksinya
+                baru muncul di akhir, lengkap dengan alasannya.
               </p>
               <p>
-                Kamu tidur, kalimatnya disimpan di Buku kesalahanku. Tidak perlu
-                mencatat sendiri.
+                Malamnya kamu tidur saja. Kalimat tadi sudah tersimpan di Buku
+                kesalahanku, jadi nggak perlu dicatat sendiri.
               </p>
               <p>
-                Besoknya ia menunggu di Ulang. Betulkan sendiri, dan jaraknya
-                makin jauh sampai kamu kuasai.
+                Besoknya kalimat itu muncul di menu Ulang, dan kamu yang
+                membetulkan. Kalau benar, munculnya makin jarang.
               </p>
             </div>
           </div>
@@ -203,7 +203,7 @@ const Malam = () => {
                 <span>
                   {salah.length
                     ? "Kalimatmu di kedai tadi"
-                    : "Contoh kalimat di kedai"}
+                    : "Contoh dari kedai tadi"}
                 </span>
                 <span>{tanggal(hariIni, 0, true)}</span>
               </p>

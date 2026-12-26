@@ -145,6 +145,7 @@ export const OrbitHari = ({ hari, pilih }: OrbitHariProps) => {
             return (
               <li
                 key={l.id}
+                data-langkah={l.id}
                 className={classNames(
                   maju > -0.12 && "dpn",
                   i === depan && !usai && "akt",

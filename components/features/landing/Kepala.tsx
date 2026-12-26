@@ -5,14 +5,8 @@ import Logo from "@/components/brand/Logo";
 import { ROUTES } from "@/routes";
 
 import { menu } from "./menu";
-import TombolWa from "./TombolWa";
 
-interface KepalaProps {
-  wa: string;
-  simulasi: boolean;
-}
-
-const Kepala = ({ wa, simulasi }: KepalaProps) => (
+const Kepala = ({ simulasi }: { simulasi: boolean }) => (
   <header className="papan">
     <div className="wrap">
       <a className="logo" href="#awal" aria-label="GoodEnglish, ke atas">
@@ -26,9 +20,11 @@ const Kepala = ({ wa, simulasi }: KepalaProps) => (
         ))}
       </nav>
       <Link className="masuk" href={ROUTES.ACCESS} prefetch={false}>
-        <span className="pt">Punya akses? </span>Masuk
+        <span className="pt">Sudah punya akses? </span>Masuk
       </Link>
-      <TombolWa wa={wa}>Minta akses</TombolWa>
+      <a className="btn cta" href="#harga">
+        Lihat harga
+      </a>
     </div>
   </header>
 );

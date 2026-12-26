@@ -8,8 +8,8 @@ import type { DataPemilik } from "@/const/kontak.constant";
 import BawahHp from "./BawahHp";
 import Beda from "./Beda";
 import DialogPrivasi from "./DialogPrivasi";
-import DialogWa from "./DialogWa";
 import { GERAK_SCRIPT } from "./gerak";
+import Harga from "./Harga";
 import IsiPrivasi from "./IsiPrivasi";
 import Kedai from "./Kedai";
 import Kepala from "./Kepala";
@@ -41,22 +41,22 @@ const Landing = ({ data, simulasi }: LandingProps) => (
   // GERAK_SCRIPT menambah kelas sebelum React berjalan.
   <div className={`landing ${gabarito.variable}`} suppressHydrationWarning>
     <script dangerouslySetInnerHTML={{ __html: GERAK_SCRIPT }} />
-    <Kepala wa={data.wa} simulasi={simulasi} />
+    <Kepala simulasi={simulasi} />
     <main>
-      <Kedai wa={data.wa} simulasi={simulasi} />
+      <Kedai simulasi={simulasi} />
       <Malam />
-      <Beda />
       <Situasi />
-      <Sehari wa={data.wa} />
+      <Sehari />
       <Latihan />
       <Level />
       {simulasi && <Simulasi />}
-      <Mulai data={data} />
-      <Tanya data={data} simulasi={simulasi} />
+      <Beda />
+      <Harga simulasi={simulasi} />
+      <Mulai lamaBalasan={data.lamaBalasan} />
+      <Tanya simulasi={simulasi} />
     </main>
-    <Penutup wa={data.wa} simulasi={simulasi} />
-    <BawahHp wa={data.wa} />
-    {!data.wa && <DialogWa />}
+    <Penutup simulasi={simulasi} />
+    <BawahHp />
     <DialogPrivasi>
       <IsiPrivasi simulasi={simulasi} penanggung={data.privasi} />
     </DialogPrivasi>

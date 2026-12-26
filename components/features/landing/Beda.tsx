@@ -3,48 +3,55 @@ import React from "react";
 const BARIS = [
   {
     tanya: "Hari ini latihan apa?",
-    chatbot: "Kamu pikirkan sendiri.",
-    sini: "Sudah disiapkan. Kamu tinggal tekan Mulai.",
+    chatbot: "Kamu yang mikir.",
+    sini: "Sudah diurutkan, tinggal mulai.",
   },
   {
     tanya: "Kalimat yang salah ke mana?",
-    chatbot: "Dikoreksi, lalu tertimbun di riwayat chat.",
-    sini: "Disimpan, lalu muncul lagi sampai kamu kuasai.",
+    chatbot: "Dikoreksi, lalu tenggelam di riwayat chat.",
+    sini: "Disimpan, lalu ditanyakan lagi besok.",
   },
   {
     tanya: "Sudah maju atau belum?",
-    chatbot: "Kamu kira-kira sendiri.",
-    sini: "Ada checkpoint tiap minggu dan ujian di akhir level.",
+    chatbot: "Kira-kira sendiri.",
+    sini: "Dicek tiap minggu, dan ada ujian di akhir level.",
   },
 ];
 
-/** Dibandingkan dengan chatbot AI biasa. */
+/** Dibandingkan dengan chatbot biasa. Peran tabelnya ditulis lagi, karena di HP
+ * barisnya memakai grid dan browser melepas arti tabelnya. */
 const Beda = () => (
   <section className="beda" id="beda">
     <div className="wrap">
       <div className="kepala">
-        <h2>Kenapa tidak latihan di chatbot AI saja?</h2>
+        <h2>Kenapa nggak pakai chatbot gratis saja?</h2>
         <p className="lead">
-          Bisa, dan GoodEnglish juga memakai AI untuk ngobrol. Bedanya, di sini
-          latihanmu diurutkan dan salahmu diingat.
+          Boleh kok, buat ngobrol bebas itu sudah bagus. Bedanya, di sini
+          latihanmu disusun dan salahmu diingat.
         </p>
       </div>
-      <table>
-        <thead>
-          <tr>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             <td />
-            <th scope="col">Chatbot AI biasa</th>
-            <th scope="col" className="g">
+            <th scope="col" role="columnheader">
+              Chatbot biasa
+            </th>
+            <th scope="col" role="columnheader" className="g">
               GoodEnglish
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {BARIS.map((b) => (
-            <tr key={b.tanya}>
-              <th scope="row">{b.tanya}</th>
-              <td>{b.chatbot}</td>
-              <td className="g">{b.sini}</td>
+            <tr key={b.tanya} role="row">
+              <th scope="row" role="rowheader">
+                {b.tanya}
+              </th>
+              <td role="cell">{b.chatbot}</td>
+              <td role="cell" className="g">
+                {b.sini}
+              </td>
             </tr>
           ))}
         </tbody>

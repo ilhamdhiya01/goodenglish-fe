@@ -1,8 +1,11 @@
 .landing {
+  .beda {
+    padding-top: 0;
+  }
   .beda .kepala {
     display: grid;
-    gap: 14px;
-    margin-bottom: 34px;
+    gap: 12px;
+    margin-bottom: 20px;
   }
   .beda table {
     width: 100%;
@@ -21,40 +24,47 @@
     color: #fff;
   }
   @media (max-width: 699px) {
-    .beda .kepala {
-      margin-bottom: 22px;
-    }
-    .beda thead {
-      display: none;
-    }
+    .beda table,
+    .beda thead,
     .beda tbody,
-    .beda tr,
     .beda th,
     .beda td {
       display: block;
     }
     .beda tr {
-      padding-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      margin-top: 16px;
+    }
+    .beda thead td {
+      display: none;
+    }
+    .beda thead th {
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .beda thead .g {
+      background: none;
+      color: var(--biru-t);
+    }
+    .beda thead + tbody tr:first-child {
+      margin-top: 6px;
     }
     .beda tbody th {
-      font: 700 20px/1.2 var(--judul);
-      margin-bottom: 4px;
+      font: 700 19px/1.2 var(--judul);
+      grid-column: 1/-1;
     }
     .beda td {
       font-size: 15px;
-      line-height: 1.4;
-      color: var(--ink-2);
-    }
-    .beda td:not(.g)::before {
-      content: "Chatbot AI: ";
-      font-weight: 800;
+      line-height: 1.38;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--sunken);
     }
     .beda td.g {
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-top: 7px;
-      color: #fff;
       font-weight: 600;
+      background: var(--biru);
     }
   }
   @media (min-width: 700px) {
@@ -62,7 +72,7 @@
       grid-template-columns: 1.2fr 1fr;
       gap: 48px;
       align-items: end;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
     .beda th,
     .beda td {
@@ -74,7 +84,7 @@
     .beda tbody th {
       font: 700 21px/1.25 var(--judul);
       padding-left: 0;
-      width: 24%;
+      width: 28%;
     }
     .beda td {
       width: 36%;
@@ -91,12 +101,12 @@
     .beda thead .g {
       border-radius: 22px 22px 0 0;
       font: 800 24px var(--judul);
-      padding-top: 22px;
+      padding-top: 20px;
     }
     .beda tbody tr:last-child .g {
       border-radius: 0 0 22px 22px;
       border: 0;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
     }
     .beda tbody tr:last-child > * {
       border-bottom: 0;

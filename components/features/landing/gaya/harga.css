@@ -1,0 +1,443 @@
+.landing {
+  .harga {
+    background: var(--kuning);
+    padding-bottom: 0;
+  }
+  .rak {
+    display: grid;
+    gap: 26px;
+    position: relative;
+    z-index: 1;
+  }
+  .rak-k .sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    align-items: baseline;
+    margin-top: 12px;
+  }
+  .rak-k .lead {
+    max-width: none;
+  }
+  .ke-coba {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kb.ai {
+    color: #fff;
+  }
+  .kb h3 {
+    font-size: 24px;
+  }
+  .kb .slogan {
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .kb.ai .slogan {
+    color: #e9f0ff;
+  }
+  .kb .rp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .kb .rp b {
+    font: 800 40px/1 var(--judul);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .rp-s {
+    display: grid;
+    gap: 3px;
+    line-height: 1.15;
+  }
+  .rp-s s {
+    font: 700 18px/1.1 var(--judul);
+    color: var(--ink-2);
+    text-decoration: none;
+    position: relative;
+    justify-self: start;
+  }
+  .rp-s s::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) -4px auto;
+    height: 2px;
+    border-radius: 2px;
+    background: #d0342c;
+    transform: rotate(-9deg);
+  }
+  .kb.ai .rp-s s {
+    color: #e9f0ff;
+  }
+  .kb.ai .rp-s s::after {
+    background: var(--kuning);
+  }
+  .kb ul {
+    display: grid;
+    gap: 9px;
+  }
+  .kb li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 15.5px;
+    line-height: 1.35;
+  }
+  .kb.ai li {
+    color: #fff;
+  }
+  .kb li b {
+    font-weight: 800;
+  }
+  .kb li .i {
+    width: 20px;
+    height: 20px;
+    color: var(--ok);
+  }
+  .kb.ai li .i {
+    color: var(--kuning);
+  }
+  .pel {
+    margin-top: 9px;
+    font-size: 14.5px;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  .kb .tdk {
+    color: var(--ink-2);
+  }
+  .kb .tdk s {
+    text-decoration: line-through 1.5px rgb(181 83 47/0.5);
+  }
+  .kb .tdk .i {
+    color: var(--terakota);
+  }
+  .kb.ai .kecil {
+    color: #e9f0ff;
+  }
+  .kb .btn {
+    width: 100%;
+  }
+  .kb .btn.tepi {
+    border: 2px solid var(--ink);
+  }
+  .kb .btn.tepi:hover {
+    background: var(--sunken);
+  }
+  .kb .gegi {
+    position: absolute;
+    max-width: none;
+  }
+  .cup {
+    overflow: visible;
+  }
+  .hafal,
+  .ucap {
+    position: absolute;
+    font: 700 16px/1.25 var(--judul);
+    color: var(--ink);
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+  .hafal b {
+    display: block;
+    font: 800 23px/1.1 var(--judul);
+  }
+  .hafal {
+    font-weight: 600;
+    color: var(--ink-2);
+    transform: rotate(3deg);
+  }
+  .hafal b {
+    color: var(--ink);
+  }
+  .ucap.aku {
+    background: var(--kuning);
+  }
+  .meja-h {
+    background: var(--terakota-t);
+    border-top: 20px solid #d2744b;
+    color: #fff;
+    padding-block: 22px 24px;
+  }
+  .icip {
+    background: #fff0bf;
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+    align-items: center;
+  }
+  .icip :focus-visible {
+    outline-color: var(--ink);
+  }
+  .icip h3 {
+    font-size: 22px;
+  }
+  .icip p {
+    font-size: 15.5px;
+    line-height: 1.45;
+    grid-column: 1/-1;
+  }
+  .icip .cup {
+    width: 38px;
+    height: 36px;
+    grid-area: 1/2;
+  }
+  .icip .btn {
+    grid-column: 1/-1;
+    background: none;
+    border: 2px solid var(--ink);
+  }
+  .icip .btn:hover {
+    background: #ffe08a;
+  }
+  @media (max-width: 699px) {
+    .kb .btn,
+    .icip .btn {
+      padding-inline: 8px;
+    }
+  }
+  @media (min-width: 700px) {
+    .rak {
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 28px;
+    }
+    .rak-k {
+      grid-column: 1/-1;
+    }
+    .meja-h {
+      border-top-width: 30px;
+      padding-block: 26px 28px;
+    }
+    .icip {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 4px 22px;
+      padding: 20px 24px;
+    }
+    .icip .cup {
+      grid-area: 1/1/3/2;
+      width: 56px;
+      height: 53px;
+    }
+    .icip h3 {
+      grid-area: 1/2;
+    }
+    .icip p {
+      grid-area: 2/2;
+    }
+    .icip .btn {
+      grid-area: 1/3/3/4;
+    }
+  }
+  @media (min-width: 1040px) {
+    .harga {
+      padding-top: 52px;
+    }
+    .rak {
+      column-gap: 28px;
+    }
+    .kb h3 {
+      font-size: 26px;
+    }
+    .kb .rp b {
+      font-size: 46px;
+    }
+    .rp-s s {
+      font-size: 20px;
+    }
+  }
+  .kb {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #fff;
+    display: grid;
+    align-content: start;
+  }
+  .kb.ai {
+    background: var(--biru);
+  }
+  .kb .adegan {
+    position: relative;
+    height: 132px;
+    background: var(--biru-m);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .kb.ai .adegan {
+    background: #9dbdff;
+  }
+  .kb .adegan::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 20px;
+    background: var(--terakota-t);
+    border-top: 7px solid #d2744b;
+  }
+  .kb .gegi {
+    z-index: 1;
+    bottom: 9px;
+    left: 14px;
+    width: 112px;
+    height: 112px;
+  }
+  .kb.ai .gegi {
+    width: 98px;
+    height: 98px;
+  }
+  .kb .adegan .cup {
+    position: absolute;
+    z-index: 1;
+    right: 20px;
+    bottom: 14px;
+    width: 32px;
+    height: 41px;
+  }
+  .kb .hafal {
+    z-index: 1;
+    right: 62px;
+    bottom: 14px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+  .kb .hafal b {
+    font-size: 20px;
+  }
+  .kb .atap-k {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 32px;
+    z-index: 2;
+    filter: drop-shadow(0 5px 0 #7ea4f2);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 44' preserveAspectRatio='none'%3E%3Cpath fill='%232b62d9' d='M0 0h34v27a17 17 0 0 1-34 0z'/%3E%3Cpath fill='%23fdfcf9' d='M34 0h34v27a17 17 0 0 1-34 0z'/%3E%3C/svg%3E")
+      0 0 / calc(100% / 4.5) 100%;
+  }
+  .kb .ucap {
+    right: 16px;
+    top: 38px;
+    font-size: 14.5px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    white-space: nowrap;
+    border-bottom-left-radius: 4px;
+  }
+  .kb .ucap.aku {
+    top: 72px;
+    border-radius: 14px 14px 4px;
+  }
+  .kb-i {
+    display: grid;
+    gap: 12px;
+    padding: 16px 20px 18px;
+  }
+  .kb hr {
+    border: 0;
+    border-top: 1px solid #dcd8cc;
+    margin: 0;
+  }
+  .kb.ai hr {
+    border-color: #6f97ee;
+  }
+  @container (max-width: 345px) {
+    .kb .adegan .cup {
+      display: none;
+    }
+    .kb .hafal {
+      right: 14px;
+    }
+    .kb .ucap {
+      right: 12px;
+      padding-inline: 10px;
+      font-size: 14px;
+    }
+    .kb .gegi {
+      left: 8px;
+    }
+  }
+  @container (max-width: 315px) {
+    .kb.ai .gegi {
+      width: 104px;
+      height: 104px;
+      left: 4px;
+    }
+    .kb .ucap {
+      right: 8px;
+      padding-inline: 8px;
+    }
+  }
+  @media (min-width: 700px) and (max-width: 767px) {
+    .kb .btn {
+      font-size: 15px;
+      padding-inline: 4px;
+    }
+  }
+  @media (min-width: 700px) {
+    .kb {
+      margin-bottom: -14px;
+    }
+  }
+  @media (min-width: 1040px) {
+    .harga .wrap {
+      max-width: 980px;
+    }
+    .rak-k {
+      text-align: center;
+    }
+    .rak-k .sub {
+      justify-content: center;
+    }
+    .kb .atap-k {
+      height: 36px;
+      background-size: calc(100% / 7.5) 100%;
+    }
+    .kb .adegan {
+      height: 168px;
+    }
+    .kb .gegi,
+    .kb.ai .gegi {
+      left: 26px;
+      width: 142px;
+      height: 142px;
+    }
+    .kb .adegan .cup {
+      right: 32px;
+      width: 36px;
+      height: 46px;
+    }
+    .kb .hafal {
+      right: 84px;
+    }
+    .kb .hafal b {
+      font-size: 23px;
+    }
+    .kb .ucap {
+      font-size: 16px;
+      padding: 8px 14px;
+      right: 44px;
+      top: 50px;
+    }
+    .kb .ucap.aku {
+      right: 26px;
+      top: 96px;
+    }
+    .kb-i {
+      padding: 20px 28px 26px;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { LuCheck } from "react-icons/lu";
 
 import Flag from "@/components/ui/flag";
 import PlayPulse from "@/components/ui/play-pulse/PlayPulse";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
 import {
   ARTIKEL,
@@ -29,7 +30,7 @@ export const Baca = () => {
   return (
     <article className="ubin u-baca">
       <h3>Bacaan baru tiap hari</h3>
-      <p className="u-k">Ketuk kata mana saja untuk melihat artinya.</p>
+      <p className="u-k">Ketuk kata yang kamu nggak tahu artinya.</p>
       <p className="par" lang="en">
         {KALIMAT.map((kalimat, i) =>
           kalimat.map((k, j) => {
@@ -60,7 +61,7 @@ export const Baca = () => {
       <div className="kata-k" aria-live="polite" tabIndex={-1}>
         <div>
           <b lang="en">{kata.dasar}</b>
-          {kata.lafal && <span> /{kata.lafal}/</span>}
+          {kata.lafal && <span className="utuh"> /{kata.lafal}/</span>}
         </div>
         <TombolSuara teks={kata.dasar} />
         <span>{kata.arti}</span>
@@ -193,12 +194,12 @@ export const Kosakata = () => {
   const fokus = disentuh ? fokuskan : undefined;
   return (
     <article className="ubin u-kosa">
-      <h3>Sekitar 6.500 kartu kosakata</h3>
+      <h3>6.500-an kartu kosakata</h3>
       <div className="arah">
         <p className="u-k">
           {keInggris
             ? "Lihat artinya, ketik Inggrisnya."
-            : "Ingat dulu artinya, baru buka."}
+            : "Tebak dulu artinya, baru dibuka."}
         </p>
         {/* Tombol yang sama dengan di Kosakata. */}
         <div role="group" aria-label="Arah kartu">
@@ -290,7 +291,7 @@ export const Grammar = () => {
   const [dipilih, setDipilih] = useState<number | null>(null);
   return (
     <article className="ubin u-gram gelap">
-      <h3>21 topik grammar, sekitar 2.450 soal</h3>
+      <h3>2.450-an soal grammar</h3>
       <div className="isi-gram">
         <p className="soal" lang="en">
           My neighbor has ___ old car.
@@ -309,7 +310,7 @@ export const Grammar = () => {
         </div>
         <p className="kenapa" role="status">
           {dipilih === null
-            ? "Pilih satu. Alasannya langsung muncul, juga kalau salah."
+            ? "Pilih satu. Benar atau salah, alasannya tetap muncul."
             : ARTIKEL[dipilih].kenapa}
         </p>
       </div>
@@ -322,10 +323,11 @@ const SUARA_SIMAK = "simak";
 export const Simak = () => {
   const [didengar, setDidengar] = useState(false);
   const bunyi = useSedangBunyi(SUARA_SIMAK);
+  const lebar = useMediaQuery("(min-width: 900px)");
   return (
     <article className="ubin u-simak">
       <h3>Audio baru tiap hari</h3>
-      <p className="u-k">Dari paham isinya sampai menulis ulang kalimatnya.</p>
+      <p className="u-k">Dengar dulu, lalu tulis ulang kalimatnya.</p>
       <div className="orb">
         <PlayPulse
           playing={bunyi}
@@ -335,16 +337,16 @@ export const Simak = () => {
               selesai: () => setDidengar(true),
             })
           }
-          size={132}
+          size={lebar ? 112 : 132}
         />
       </div>
       <p className="teks-s" role="status">
         {bunyi ? (
-          "Dengarkan dulu…"
+          "Dengarkan dulu ya…"
         ) : didengar ? (
           <span lang="en">“{KALIMAT_AUDIO}”</span>
         ) : (
-          "Tekan bolanya"
+          "Tekan bolanya, terus dengarkan"
         )}
       </p>
     </article>
@@ -377,15 +379,15 @@ export const Lafal = () => {
 
   return (
     <article className="ubin u-lafal gelap">
-      <h3>Telingamu bisa bedakan?</h3>
+      <h3>Bisa bedakan bunyinya?</h3>
       <p className="u-j" role="status">
         {target !== null
           ? "Yang mana?"
           : !jawaban
             ? "Putar satu kata, lalu tebak yang mana."
             : jawaban.benar
-              ? "Tepat! Putar lagi untuk pasangan lain."
-              : `Bukan, tadi “${jawaban.target}”. Ketuk keduanya dan bandingkan.`}
+              ? "Benar! Putar lagi buat pasangan lain."
+              : `Bukan, tadi “${jawaban.target}”. Coba ketuk dua-duanya, bandingkan.`}
       </p>
       <div className="dua">
         {PASANGAN[ke].map((k) => (
@@ -412,7 +414,8 @@ export const Lafal = () => {
 
 export const TanyaAi = () => (
   <article className="ubin u-tanya">
-    <h3>Tanya AI, sekalian cek kalimatmu</h3>
+    <h3>Bingung? Tanya AI</h3>
+    <span className="pkt">Ada di Premium</span>
     <div className="tny">
       <p className="aku" lang="en">
         Let&apos;s discuss about it tomorrow.
@@ -420,12 +423,12 @@ export const TanyaAi = () => (
       <div className="ai">
         <b lang="en">Let&apos;s discuss it tomorrow.</b>
         <span className="kecil">
-          <i lang="en">Discuss</i> tidak butuh <i lang="en">about</i>.
+          <i lang="en">Discuss</i> nggak perlu <i lang="en">about</i>.
         </span>
       </div>
       <span className="cap">
         <LuCheck className="i" />
-        Masuk Buku kesalahanku
+        Tersimpan di Buku kesalahanku
       </span>
     </div>
   </article>

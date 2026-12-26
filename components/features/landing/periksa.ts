@@ -22,7 +22,7 @@ export const GILIRAN: Giliran[] = [
   {
     gegi: "Hi, what can I get for you?",
     arti: "Hai, mau pesan apa?",
-    tugas: "Giliranmu. Pesan dua latte.",
+    tugas: "Aku Gegi. Coba pesan dua latte ke aku, ya.",
     pilih: ["I want two latte.", "Can I get two lattes, please?"],
     pola: /^((hi|hello|hey) )?((i|we)('d| would) like( to (get|have|order|buy))? |(i|we) (want|need)( to (get|have|order|buy))? |(can|could|may) (i|we) (please )?(get|have|order) |(i|we)'ll (get|have|take) |(please )?give me |)(two|2) ((hot|iced|large|small|medium) )?(lattes|cups of latte)( please)?( thanks| thank you)?$/,
     aturan: [
@@ -39,17 +39,17 @@ export const GILIRAN: Giliran[] = [
       [
         /\b(two|2) (?:cup of latte|cups? latte)\b/i,
         "$1 cups of latte",
-        "Benda jamak pakai -s, lalu of: two cups of latte.",
+        "Gelasnya dua, jadi pakai -s, lalu of: two cups of latte.",
       ],
       [
         /\b(two|2) ((?:hot|iced|large|small|medium) )?latte\b/i,
         "$1 $2lattes",
-        "Benda jamak pakai -s: two lattes.",
+        "Latte-nya dua, jadi pakai -s: two lattes.",
       ],
       [
         /\bi(?:'m| am) want\b/i,
         "I want",
-        "Want sudah kata kerja, jadi tidak perlu am.",
+        "Want sudah kata kerja, jadi nggak perlu am.",
       ],
       [/^want\b/i, "I want", "Kalimatnya butuh subjek: I want …"],
       [
@@ -67,7 +67,7 @@ export const GILIRAN: Giliran[] = [
   {
     gegi: "Sure. Anything else?",
     arti: "Siap. Ada lagi?",
-    tugas: "Sekarang tanya total harganya.",
+    tugas: "Sekarang tanya totalnya.",
     pilih: ["How much it is?", "How much is it?"],
     pola: /^((ok|okay|no|nope|and|so|thanks|thank you|that's all) )*(how much( (is (it|that|everything|the total)( (in total|altogether|for (both|two)))?|are they|does it cost|do i owe you|for (both|two|everything)|in total))?|what('s| is) the (total|price))( please)?$/,
     aturan: [
@@ -79,7 +79,7 @@ export const GILIRAN: Giliran[] = [
       [
         /\bhow much (?:is )?(?:the )?price(?: is)?\b/i,
         "how much is it",
-        "How much sudah berarti “berapa harganya”, jadi price tidak perlu.",
+        "How much sudah berarti “berapa harganya”, jadi price nggak perlu.",
       ],
       [
         /\bhow much (it|that) is\b/i,
@@ -171,7 +171,7 @@ export interface Kesalahan {
 export const CONTOH: Kesalahan = {
   salah: "I want two latte.",
   benar: "I want two lattes.",
-  kenapa: "Benda jamak pakai -s: two lattes.",
+  kenapa: "Latte-nya dua, jadi pakai -s: two lattes.",
   giliran: 0,
 };
 

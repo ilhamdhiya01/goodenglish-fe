@@ -10,29 +10,46 @@ export const SIMULASI_DI_LANDING = true;
 export interface Fakta {
   judul: string;
   isi: string;
+  /** Bagian halaman yang menjelaskannya. */
+  ke: string;
 }
 
 /** Empat angka di bawah pembuka. Tanpa simulasi, dua yang terakhir diganti. */
 export const fakta = (simulasi: boolean): Fakta[] => [
-  { judul: "31 situasi", isi: "ngobrol dengan AI, pakai suara atau ketikan" },
+  {
+    judul: "31 situasi",
+    isi: "buat ngobrol dengan AI, bisa bicara atau ketik",
+    ke: "situasi",
+  },
   {
     judul: "6.500-an kosakata",
-    isi: "dari A1 sampai C1, dengan contoh dan suara",
+    isi: "dari pemula (A1) sampai mahir (C1), ada suaranya",
+    ke: "materi",
   },
   ...(simulasi
     ? [
         {
-          judul: "4.000-an latihan",
+          judul: "4.000-an soal",
           isi: "grammar dan tes, ada pembahasannya",
+          ke: "materi",
         },
-        { judul: "12 simulasi tes", isi: "latihan TOEFL, TOEIC, dan IELTS" },
+        {
+          judul: "12 simulasi tes",
+          isi: "TOEFL, TOEIC, dan IELTS",
+          ke: "simulasi",
+        },
       ]
     : [
         {
           judul: "2.450-an soal",
           isi: "latihan grammar, alasannya langsung muncul",
+          ke: "materi",
         },
-        { judul: "44 minggu", isi: "rencana belajar dari A1 sampai C1" },
+        {
+          judul: "44 minggu",
+          isi: "rencana belajar dari A1 sampai C1",
+          ke: "level",
+        },
       ]),
 ];
 
@@ -603,7 +620,7 @@ export const ARTIKEL = [
   },
   {
     teks: "an",
-    kenapa: "Tepat. Old diawali bunyi vokal, jadi an old car.",
+    kenapa: "Benar. Old diawali bunyi vokal, jadi an old car.",
     benar: true,
   },
   {
@@ -667,11 +684,15 @@ export const LEVEL = [
 export const SIMULASI: {
   tes: string;
   untuk: string;
+  lama: string;
+  soal: string;
   bagian: [string, number][];
 }[] = [
   {
     tes: "TOEFL ITP",
     untuk: "Kampus dan beasiswa dalam negeri",
+    lama: "1 jam 55 menit",
+    soal: "140 soal",
     bagian: [
       ["Listening", 35],
       ["Structure", 25],
@@ -681,6 +702,8 @@ export const SIMULASI: {
   {
     tes: "TOEIC",
     untuk: "Lamaran kerja dan karier",
+    lama: "2 jam",
+    soal: "200 soal",
     bagian: [
       ["Listening", 45],
       ["Reading", 75],
@@ -688,7 +711,9 @@ export const SIMULASI: {
   },
   {
     tes: "IELTS",
-    untuk: "Kuliah dan kerja, Academic dan General",
+    untuk: "Kuliah, kerja, pindah negara",
+    lama: "Sekitar 2 jam 45 menit",
+    soal: "4 bagian",
     bagian: [
       ["Listening", 32],
       ["Reading", 60],
@@ -699,6 +724,8 @@ export const SIMULASI: {
   {
     tes: "TOEFL iBT",
     untuk: "Kuliah luar negeri, format Januari 2026",
+    lama: "Sekitar 1 jam 30 menit",
+    soal: "120 soal",
     bagian: [
       ["Reading", 30],
       ["Listening", 29],
