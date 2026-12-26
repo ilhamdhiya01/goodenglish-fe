@@ -80,6 +80,10 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   `pratinjau.jpg` perlu nama baru.
 - Panjang halaman dibatasi 10.800 px (1280×800) dan 12.450 px (390×844), dijaga e2e.
   Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga.
+- **Teks di Linux sedikit lebih lebar daripada di Mac** (Windows dan Android belum
+  dicek). Baris yang pas-pasan bisa pecah dan menambah tinggi halaman: di CI pernah 10.823 px, padahal
+  di Mac 10.720. Beri sisa ruang di baris tombol dan menu. Untuk melihatnya, buka halaman
+  dari container `mcr.microsoft.com/playwright` dengan versi yang sama.
 - **Komputer atau tablet di Sehari:** satu tempat, dipilih dengan tombol. Di lebar
   700–899 px selalu tablet, di HP hanya HP-nya. Foto tablet ada di lapisan `.lt` di
   atas foto komputer. Foto layarnya: `public/landing/rencana-<tema>[-tablet|-desktop].webp`.

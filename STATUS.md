@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-26 · branch `feat/coba-gratis` (lokal, belum di-push, dari `feat/landing-baru`) · commit `528819f`
+**Terakhir diperbarui:** 2026-12-26 · branch `feat/coba-gratis` (dari `feat/landing-baru`)
 
 ## Ringkasan
 
@@ -19,7 +19,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Coba gratis lewat Google dan paket Basic/Premium** di branch lokal `feat/coba-gratis` (kedua repo), belum di-push dan belum di-merge. Jadi: tombol di landing page dan layar masuk, sambutan, sisa hari di Rencana, layar pilih paket setelah masanya habis, tombol "Aktifkan Basic/Premium" di admin, dan Simulasi tanpa penilaian AI untuk Basic. Di `528819f`: typecheck bersih, 1.926 unit test lulus, build berhasil, dan E2E seluruh aplikasi 805 lulus, 149 dilewati, tanpa yang gagal. Belum diuji: masuk dengan akun Google asli, HP asli, dan Safari. BE dirilis lebih dulu, baru FE. File: `docs/coba-gratis/RENCANA.md`, `areas/kerangka.md`.
+- **Coba gratis lewat Google dan paket Basic/Premium** di branch `feat/coba-gratis` (kedua repo), belum di-merge. Jadi: tombol di landing page dan layar masuk, sambutan, sisa hari di Rencana, layar pilih paket setelah masanya habis, tombol "Aktifkan Basic/Premium" di admin, dan Simulasi tanpa penilaian AI untuk Basic. Di `528819f`: typecheck bersih, 1.926 unit test lulus, build berhasil, dan E2E seluruh aplikasi 805 lulus, 149 dilewati, tanpa yang gagal. CI pertama gagal di batas tinggi landing page karena teks di Linux lebih lebar; sudah dirapikan dan tes landing dan coba gratis lulus di Linux (82/82). Belum diuji: masuk dengan akun Google asli, HP asli, dan Safari. BE dirilis lebih dulu, baru FE. File: `docs/coba-gratis/RENCANA.md`, `areas/kerangka.md`.
 - **Landing page versi kedua** di branch lokal `feat/landing-baru`: kalimat yang lebih santai, harga Basic dan Premium, tampilan tablet, bar waktu simulasi, dan profil pembuat. Belum di-push dan belum di-merge. Versi pertamanya sudah di `main` (PR #44). **Jangan dirilis tanpa `feat/coba-gratis`**, karena halamannya menjanjikan paket dan coba gratis yang ada di branch itu. Sisa daftarnya di `docs/landing/RENCANA.md` bagian 6. Di `dc55da8`: typecheck bersih, 1.909 unit test lulus, build berhasil, dan E2E seluruh aplikasi 767 lulus, 149 dilewati, tanpa yang gagal. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
