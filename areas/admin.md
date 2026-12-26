@@ -9,6 +9,7 @@ kata, pengaturan AI, Peta minggu.
 - `components/features/admin/`
 - `lib/hooks/admin/`
 - `lib/types/admin.types.ts`
+- `lib/helpers/paket.helper.ts`
 - `../goodenglish-be/src/modules/admin/`
 - `e2e/admin.spec.ts`
 
@@ -21,6 +22,11 @@ peta modulnya.
 
 - Endpoint admin dijaga `@AccessAuth({ admin: true })` di tingkat controller; token pelajar tidak boleh bisa membaca
   atau mengubah data pelajar lain.
+- Paket hanya isi menu dan jatah, tidak disimpan sebagai kolom. `isiPaket()` dipakai
+  "Aktifkan Basic/Premium" di daftar token dan "Isi sesuai paket" di formulir. Yang
+  pertama juga menghapus tanggal habis; selalu ke token yang sama, tidak membuat baru.
+- Token coba gratis ditandai dari `trial` di daftar token. Pencarian memakai nama dan
+  email Google.
 - Peta minggu hanya mengatur skenario; kolom topik grammar tidak dipakai lagi.
 
 ## Tes

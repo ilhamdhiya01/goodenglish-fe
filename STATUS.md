@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-26 · branch `feat/landing-baru` (lokal, belum di-push, dari `main` `04540cf`) · commit `dc55da8`
+**Terakhir diperbarui:** 2026-12-26 · branch `feat/coba-gratis` (lokal, belum di-push, dari `feat/landing-baru`) · commit `528819f`
 
 ## Ringkasan
 
@@ -19,7 +19,8 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Landing page versi kedua** di branch lokal `feat/landing-baru`: kalimat yang lebih santai, harga Basic dan Premium, tampilan tablet, bar waktu simulasi, dan profil pembuat. Belum di-push dan belum di-merge. Versi pertamanya sudah di `main` (PR #44). **Jangan dirilis sebelum daftar "Harus siap sebelum rilis" di `docs/landing/RENCANA.md` bagian 6 selesai**, karena halamannya sudah menjanjikan paket dan coba gratis yang belum ada di aplikasi. Di `dc55da8`: typecheck bersih, 1.909 unit test lulus, build berhasil, dan E2E seluruh aplikasi 767 lulus, 149 dilewati, tanpa yang gagal. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`.
+- **Coba gratis lewat Google dan paket Basic/Premium** di branch lokal `feat/coba-gratis` (kedua repo), belum di-push dan belum di-merge. Jadi: tombol di landing page dan layar masuk, sambutan, sisa hari di Rencana, layar pilih paket setelah masanya habis, tombol "Aktifkan Basic/Premium" di admin, dan Simulasi tanpa penilaian AI untuk Basic. Di `528819f`: typecheck bersih, 1.926 unit test lulus, build berhasil, dan E2E seluruh aplikasi 805 lulus, 149 dilewati, tanpa yang gagal. Belum diuji: masuk dengan akun Google asli, HP asli, dan Safari. BE dirilis lebih dulu, baru FE. File: `docs/coba-gratis/RENCANA.md`, `areas/kerangka.md`.
+- **Landing page versi kedua** di branch lokal `feat/landing-baru`: kalimat yang lebih santai, harga Basic dan Premium, tampilan tablet, bar waktu simulasi, dan profil pembuat. Belum di-push dan belum di-merge. Versi pertamanya sudah di `main` (PR #44). **Jangan dirilis tanpa `feat/coba-gratis`**, karena halamannya menjanjikan paket dan coba gratis yang ada di branch itu. Sisa daftarnya di `docs/landing/RENCANA.md` bagian 6. Di `dc55da8`: typecheck bersih, 1.909 unit test lulus, build berhasil, dan E2E seluruh aplikasi 767 lulus, 149 dilewati, tanpa yang gagal. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
@@ -61,7 +62,8 @@ Masukan pemilik setelah menguji, semuanya selesai (nomor 6 dan 7 sudah di-push):
 
 Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
-- **Paket dan coba gratis di landing page.** Masih usulan, tetapi sudah tertulis di halaman: coba gratis 3 hari (5 pertanyaan dan 1 sesi sehari, progres disimpan 90 hari), harga peluncuran sampai 31 Maret 2027, dan naik paket Rp20 ribu. Nilainya di `const/kontak.constant.ts`. Harganya tidak berganti sendiri setelah tanggal itu.
+- **Google Cloud Console:** status aplikasi harus "In production". Kalau masih "Testing", hanya akun penguji yang bisa memulai coba gratis.
+- **Angka paket dan coba gratis.** Masih usulan, tetapi sudah dipakai di halaman dan aplikasi: coba gratis 3 hari (5 pertanyaan dan 1 sesi sehari, 30 peserta baru sehari, progres disimpan paling sedikit 90 hari), harga peluncuran sampai 31 Maret 2027, dan naik paket Rp20 ribu. Nilainya di `const/kontak.constant.ts`; angka coba gratis juga di BE `src/common/coba.config.ts`. Harganya tidak berganti sendiri setelah tanggal itu.
 - **Data landing page** yang masih kosong, di file yang sama: lama balasan admin dan penanggung jawab privasi. Selama kosong tidak tampil. Isi dialog privasi (`/#privasi`) juga perlu dibaca dan disetujui, termasuk apakah key Gemini di produksi berbayar dan apakah ada cadangan database.
 - **Uji di HP Android dan iPhone asli:** belum dilakukan. Yang paling penting audio Listening di iPhone, termasuk melanjutkan setelah aplikasi tertutup. Di IELTS dan iBT juga rekaman Speaking dan mengetik dengan papan ketik HP; di IELTS menyorot teks dengan jari.
 - **Model Gemini.** Di produksi sudah `gemini-3.5-flash-lite` menurut pemilik (2026-12-24). Admin lokal masih `gemini-3.6-flash`, yang kuota gratisnya hanya 20 panggilan per hari.
@@ -85,10 +87,10 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 ## Ketergantungan FE-BE
 
-- Tidak ada endpoint yang ditunggu. Semua endpoint di `routes.ts` tersedia di BE.
+- `feat/coba-gratis` menunggu branch BE dengan nama yang sama (`GET /auth/trial`, `google/start?coba=1`, `trial` dan `googleOnly` di sesi). Endpoint lain di `routes.ts` sudah tersedia di BE.
 - Pengingat hanya muncul jika BE mengirim `pushKey`, yaitu saat `VAPID_*` terisi di server.
 - `grammarTopic` di peta minggu tidak lagi dipakai FE, tetapi masih ada di BE.
-- Harus sama di kedua repo: `const/tujuan.constant.ts`, `const/mistake-categories.constant.ts`, `const/rencana.config.ts`, id level, dan daftar `REDUCED` di `lib/helpers/audio-flow.helper.ts`.
+- Harus sama di kedua repo: `const/tujuan.constant.ts`, `const/mistake-categories.constant.ts`, `const/rencana.config.ts`, id level, daftar `REDUCED` di `lib/helpers/audio-flow.helper.ts`, dan angka coba gratis (`COBA` = BE `src/common/coba.config.ts`).
 
 ## Keputusan penting
 

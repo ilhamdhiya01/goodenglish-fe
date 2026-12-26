@@ -1,6 +1,6 @@
 # Rencana: coba gratis lewat Google
 
-Ditulis 2026-12-26 setelah membaca kode kedua repo. Branch `feat/coba-gratis` di BE (dari `main`) dan di FE (dari `feat/landing-baru`, karena harga dan bagian coba gratis baru ada di sana). Belum di-push atau di-merge.
+Ditulis 2026-12-26 setelah membaca kode kedua repo. Branch `feat/coba-gratis` di BE (dari `main`) dan di FE (dari `feat/landing-baru`, karena harga dan bagian coba gratis baru ada di sana). Belum di-push atau di-merge. Semua tugas di bawah sudah selesai.
 
 Mock yang diikuti: [simulasi coba gratis](https://claude.ai/artifact/FtxmC2xJ4XwwrifyAzg3zM), [tombol di landing page](https://claude.ai/artifact/ARyLLjZW8mq9tyQX43ebUY), dan [layar masa coba habis](https://claude.ai/artifact/EXKJ1M41HUbHKJH7ZFDFo8).
 
@@ -55,6 +55,7 @@ Tiap tugas selesai kalau tesnya lulus, lalu di-commit.
 - **Rencana selama coba memakai urutan sendiri** (isi Senin, Kamis, lalu Rabu), tidak mengikuti hari kalender. Hari kedua jadi berisi Main peran. Biayanya: yang beli lalu melihat Rencana akhir pekan akan merasa isinya lebih sedikit.
 - **Progres tidak dihapus otomatis setelah 90 hari.** Penghapusan data adalah pekerjaan yang berisiko dan belum dibutuhkan sebelum akhir Maret 2027. Admin bisa menghapusnya dari halaman token. Kalimat di aplikasi menyebut tanggal paling cepatnya.
 - **Paket tidak disimpan sebagai kolom.** Basic dan Premium hanya isi menu dan jatah, jadi tombol di admin cukup memakai endpoint ubah token yang sudah ada.
+- **Coba gratis lewat WhatsApp tetap token biasa** yang dibuat admin dengan tanggal habis. Setelah habis, orangnya melihat pesan token habis yang lama, bukan layar pilih paket.
 
 ## Sebelum rilis
 

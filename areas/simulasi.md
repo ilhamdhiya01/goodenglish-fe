@@ -148,6 +148,9 @@ Rencana dan keputusan lengkapnya di
   satu jatah AI per tugas. Tugas yang berjalan atau sudah dinilai tidak dikirim
   lagi. Speaking tanpa jawaban atau tanpa rekaman di perangkat ini tidak
   dikirim.
+- Tanpa menu AI (paket Basic) tidak ada yang dikirim, dan BE juga menolaknya.
+  Keadaannya `tanpa-ai`: `SimulasiPage` mengisi `ai` di `Simulasi` dari menu token,
+  lalu `usePenilaian`. Nilai yang sudah ada tetap tampil.
 - Nilainya di `nilaiAi` (dokumen `simulasi`), per id hasil dan per tugas,
   terpisah dari `hasil`. Kalau dua perangkat sama-sama menilai, yang lebih dulu
   dipakai.
@@ -168,7 +171,7 @@ Rencana dan keputusan lengkapnya di
 - `teruji` di props kosong = konstanta tiap tesnya (`BAND_AI_TERUJI` untuk
   IELTS, `BAND_AI_IBT_TERUJI` untuk iBT); hanya diisi di pintu coba dan test.
   Setelah penilainya teruji cukup mengubah konstanta tes itu.
-- Keadaan penilaian (dinilai, gagal, jatah habis, tidak dijawab, rekaman tidak
+- Keadaan penilaian (dinilai, gagal, jatah habis, tanpa AI, tidak dijawab, rekaman tidak
   ada) hanya ditulis di `KabarNilai.tsx`, dipakai hasil dan `CatatanAi.tsx`.
 - Pembahasan: `soalBahasIelts` (`bahas-ielts.ts`), `BahanIelts.tsx` (naskah atau
   teks dengan buktinya disorot), `JawabanIelts.tsx` (jawaban per bentuk soal).
