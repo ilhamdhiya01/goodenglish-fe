@@ -30,6 +30,13 @@ export const TanpaSkor = ({ judul, teks }: { judul: string; teks: string }) => (
   </>
 );
 
+/** Paket Basic: Writing dan Speaking di hasil ini tidak dinilai. */
+export const tanpaAi = (penilaian: TugasDinilai[]) =>
+  penilaian.some((t) => t.status?.jenis === "tanpa-ai");
+
+/** Catatan di bawah hasil Writing atau Speaking yang tidak dinilai. */
+export const TANPA_NILAI = "Simulasi untuk latihan, bukan penilaian resmi.";
+
 /** Kenapa skor total atau band satu bagian belum ada. */
 export const sebabTanpaSkor = (
   h: HasilSimulasi,
@@ -38,6 +45,10 @@ export const sebabTanpaSkor = (
 ): string => {
   const penuh = h.mode === "penuh";
   const ibt = h.tes === "ibt";
+  if (tanpaAi(penilaian))
+    return penuh
+      ? `Writing dan Speaking dinilai AI, dan itu hanya ada di Premium. Yang ada di sini skor ${ibt ? "Reading dan Listening" : "Listening dan Reading"}.`
+      : `Bagian ini dinilai AI, dan itu hanya ada di Premium.${ibt && h.mode === "writing" ? " Yang ada di sini jumlah benar Build a Sentence." : ""}`;
   if (!teruji)
     return penuh
       ? `Penilai AI untuk Writing dan Speaking masih diuji. Sekarang yang ada baru skor ${ibt ? "Reading dan Listening" : "Listening dan Reading"}.`

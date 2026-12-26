@@ -109,6 +109,9 @@ const PilihMode = ({
 const WAKTU_BERJALAN =
   "Waktu tetap berjalan walaupun kamu keluar atau aplikasinya tertutup";
 
+const ATURAN_TANPA_AI =
+  "Writing dan Speaking tetap bisa dikerjakan. Nilai dan catatan AI-nya ada di Premium.";
+
 interface PilihSetProps {
   tes: Tes;
   /** Id set, urut Set 1, 2, 3. */
@@ -117,6 +120,8 @@ interface PilihSetProps {
   nilaiAi: SemuaNilaiAi;
   /** Lihat BAND_AI_TERUJI dan BAND_AI_IBT_TERUJI. */
   teruji: boolean;
+  /** Writing dan Speaking dinilai AI; tidak di paket Basic. */
+  ai: boolean;
   tujuan: TujuanAktif;
   /** Set dan mode yang terpilih saat layar dibuka. */
   awal?: { set: string; mode: Mode };
@@ -133,6 +138,7 @@ const PilihSet = ({
   hasil,
   nilaiAi,
   teruji,
+  ai,
   tujuan,
   awal,
   onKembali,
@@ -149,7 +155,7 @@ const PilihSet = ({
     // Speaking dilanjutkan dari pertanyaan yang sedang dikerjakan (tanya.ts).
     `${WAKTU_BERJALAN}${adaSpeaking ? ", kecuali di Speaking" : ""}.`,
     ...INFO_TES[tes].aturan,
-    ...(adaSpeaking ? [aturanAi(teruji)] : []),
+    ...(adaSpeaking ? [ai ? aturanAi(teruji) : ATURAN_TANPA_AI] : []),
   ];
   const terakhir = (id: string, mode: Mode) =>
     hasilTerakhir(hasil, id, mode, versi);
@@ -170,7 +176,7 @@ const PilihSet = ({
   const no = set.indexOf(dipilih) + 1;
   const sudah = terakhir(dipilih, mode);
   const habis = set.every((id) => terakhir(id, "penuh"));
-  const tanpaSkor = !teruji && (bagian === "writing" || bagian === "speaking");
+  const dinilaiAi = bagian === "writing" || bagian === "speaking";
   const catatan = `Simulasi untuk latihan. Tidak dibuat atau disetujui oleh ${pemilik}.`;
   const yang = penuh ? `Set ${no}` : NAMA_BAGIAN[bagian].pendek;
 
@@ -341,9 +347,11 @@ const PilihSet = ({
             <p className="m-0 text-sm leading-[21px] text-ink-2">
               Waktunya sama dengan ujian penuh.{" "}
               {bagian !== "speaking" && `${WAKTU_BERJALAN}. `}
-              {tanpaSkor
-                ? "Hasilnya catatan AI, belum ada skornya."
-                : "Hasilnya hanya skor bagian ini, bukan skor total."}
+              {dinilaiAi && !ai
+                ? "Bagian ini dinilai AI, dan itu hanya ada di Premium. Kamu tetap bisa berlatih."
+                : dinilaiAi && !teruji
+                  ? "Hasilnya catatan AI, belum ada skornya."
+                  : "Hasilnya hanya skor bagian ini, bukan skor total."}
             </p>
           )}
           {penuh && !habis && (

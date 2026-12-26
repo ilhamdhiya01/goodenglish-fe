@@ -178,7 +178,7 @@ const simpan = (
       nilaiAi: dinilai ? Object.fromEntries(h.map((x) => [x.id, NILAI])) : {},
     }),
   );
-const buka = async (teruji = false) => {
+const buka = async (teruji = false, ai = true) => {
   render(
     <>
       <Simulasi
@@ -187,14 +187,15 @@ const buka = async (teruji = false) => {
         simpan={STORAGE_KEYS.simulasiContoh}
         penilai={penilai}
         teruji={teruji}
+        ai={ai}
       />
       <ConfirmDialog />
     </>,
   );
   await maju(0.1);
 };
-const bukaHasil = async (teruji = false, bagian?: RegExp) => {
-  await buka(teruji);
+const bukaHasil = async (teruji = false, bagian?: RegExp, ai = true) => {
+  await buka(teruji, ai);
   await klik(/^IELTS/);
   await klik(/^Set 2/);
   if (bagian) {
@@ -498,5 +499,47 @@ describe("review", () => {
     await ke("Reading, Part 1 · Soal 9");
     expect(screen.getByText("Paragraph B")).toBeTruthy();
     expect(teks()).toMatch(/Ini jawaban soal \d+/);
+  });
+});
+
+describe("without the AI menu (Basic)", () => {
+  it("sends nothing, and says where the AI score is", async () => {
+    simpan([hasil()], { dinilai: false });
+    await bukaHasil(true, undefined, false);
+    expect(penilai.writing).not.toHaveBeenCalled();
+    expect(penilai.speaking).not.toHaveBeenCalled();
+    expect(teks()).toContain(
+      "Writing dan Speaking dinilai AI, dan itu hanya ada di Premium. Yang ada di sini skor Listening dan Reading.",
+    );
+    expect(baris("Listening").textContent).toContain("6,5–7");
+    expect(baris("Writing").textContent).toContain(
+      "Nilai dan catatan AI ada di Premium.",
+    );
+    expect(screen.queryByRole("button", { name: /Coba lagi/ })).toBeNull();
+    // The learner's own text can still be read.
+    await klik(/^Lihat jawabanmu ?Writing$/);
+    expect(teks()).toContain("One text.");
+    expect(teks()).not.toContain("Dinilai AI memakai");
+  });
+
+  it("keeps notes made during the free trial", async () => {
+    simpan([hasil()]);
+    await bukaHasil(true, undefined, false);
+    expect(teks()).not.toContain("Premium");
+    expect(baris("Writing").textContent).toContain("Lihat catatan AI");
+  });
+
+  it("says so before the start", async () => {
+    simpan([]);
+    await buka(true, false);
+    await klik(/^IELTS/);
+    expect(teks()).toContain("Nilai dan catatan AI-nya ada di Premium.");
+    await klik(/^Per bagian/);
+    await klik(/^Speaking/);
+    expect(teks()).toContain(
+      "Bagian ini dinilai AI, dan itu hanya ada di Premium.",
+    );
+    await klik(/^Academic Reading/);
+    expect(teks()).toContain("Hasilnya hanya skor bagian ini");
   });
 });

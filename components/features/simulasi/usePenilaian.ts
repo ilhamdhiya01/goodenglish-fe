@@ -30,23 +30,25 @@ export type TugasDinilai<T extends SemuaTugasAi = SemuaTugasAi> = {
 /**
  * Penilaian AI satu hasil. Tugas yang belum dinilai langsung dikirim; yang
  * gagal menunggu `cobaLagi`, atau dikirim lagi saat aplikasi dibuka ulang.
+ * Tanpa `ai` tidak ada yang dikirim; nilai yang sudah ada tetap tampil.
  */
 export const usePenilaian = (
   owner: string,
   set: SetIelts | SetIbt | null,
   h: HasilSimulasi | null,
   penilai?: Penilai,
+  ai = true,
 ): TugasDinilai[] => {
   const nilaiAi = useHasilSimulasiStore((s) => h && s.nilaiAi[h.id]);
   const status = usePenilaianStore((s) => s.status);
   const siap = set && h && set.id === h.set;
 
   useEffect(() => {
-    if (!siap) return;
+    if (!siap || !ai) return;
     const { status: kini, nilai } = usePenilaianStore.getState();
     for (const t of tugasHasil(h))
       if (!kini[kunciTugas(h.id, t)]) void nilai(owner, set, h, t, penilai);
-  }, [siap, owner, set, h, penilai]);
+  }, [siap, ai, owner, set, h, penilai]);
 
   if (!h) return [];
   return tugasHasil(h).map(
@@ -54,7 +56,11 @@ export const usePenilaian = (
       ({
         tugas,
         nilai: nilaiAi?.[tugas],
-        status: status[kunciTugas(h.id, tugas)],
+        status: ai
+          ? status[kunciTugas(h.id, tugas)]
+          : nilaiAi?.[tugas]
+            ? undefined
+            : { jenis: "tanpa-ai" },
         cobaLagi: () => {
           if (siap)
             void usePenilaianStore

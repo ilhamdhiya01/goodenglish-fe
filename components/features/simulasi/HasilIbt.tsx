@@ -25,6 +25,8 @@ import {
   bisaDibuka,
   labelBuka,
   sebabTanpaSkor,
+  TANPA_NILAI,
+  tanpaAi,
   TanpaSkor,
   teksSaran,
 } from "./HasilAi";
@@ -190,10 +192,12 @@ const HasilIbt = ({
 
   const catatan = () => {
     const tabel = "Tabel skor iBT tidak diterbitkan, jadi";
+    if (penuh && tanpaAi(penilaian)) return `${tabel} rentangnya kasar.`;
     if (penuh)
       return `${tabel} Reading dan Listening memakai rentang kasar. ${teruji ? "Writing dan Speaking dinilai AI." : aturanAi(teruji)}`;
     const total = teruji ? "Band total hanya keluar di ujian penuh. " : "";
     if (nilai.bagian.length) return `${total}${tabel} rentangnya kasar.`;
+    if (tanpaAi(penilaian)) return TANPA_NILAI;
     return teruji
       ? `${total}Dinilai AI memakai rubrik resmi ETS, bukan skor resmi.`
       : "Catatan AI memakai rubrik resmi ETS, tetapi bukan penilaian resmi.";

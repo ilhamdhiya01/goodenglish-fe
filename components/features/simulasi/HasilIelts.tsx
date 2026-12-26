@@ -27,6 +27,8 @@ import {
   bisaDibuka,
   labelBuka,
   sebabTanpaSkor,
+  TANPA_NILAI,
+  tanpaAi,
   TanpaSkor,
   teksSaran,
 } from "./HasilAi";
@@ -252,12 +254,14 @@ const HasilIelts = ({
       "Rentangnya dihitung dari patokan resmi IELTS; band tes asli bisa berbeda.";
     if (penuh && tiapBagian)
       return `Tujuan: ${awalKecil(tujuan!.label)}, minimal ${desimal(target!)} di tiap bagian. Skor total tidak dipakai. ${bukanResmi}`;
+    if (penuh && tanpaAi(penilaian)) return patokan;
     if (penuh)
       return teruji
         ? `Writing dan Speaking dinilai AI memakai kriteria resmi IELTS. ${bukanResmi}`
         : `${patokan} Catatan AI memakai kriteria resmi IELTS.`;
     const total = teruji ? "Band total hanya keluar di ujian penuh. " : "";
     if (dibaca) return total + patokan;
+    if (tanpaAi(penilaian)) return TANPA_NILAI;
     return teruji
       ? `${total}Dinilai AI memakai kriteria resmi IELTS. ${bukanResmi}`
       : "Catatan AI memakai kriteria resmi IELTS, tetapi bukan penilaian resmi.";
