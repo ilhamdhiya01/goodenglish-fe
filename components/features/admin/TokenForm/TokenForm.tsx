@@ -15,7 +15,9 @@ import {
   MENU_OPTIONS,
   NON_TAB_MENUS,
 } from "@/const/access.constant";
+import { PAKET } from "@/const/kontak.constant";
 import { PILOT } from "@/const/pilot.constant";
+import { isiPaket } from "@/lib/helpers/paket.helper";
 import type { TokenFormValues } from "@/lib/types/admin.types";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 
@@ -233,6 +235,24 @@ const TokenForm = React.memo(
             </span>
           ) : (
             <>
+              <fieldset className="m-0 min-w-0 border-0 p-0">
+                <legend className={GROUP_LABEL}>Isi sesuai paket</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["basic", "premium"] as const).map((p) => (
+                    <Button
+                      key={p}
+                      variant="outline"
+                      onClick={() => setValues({ ...values, ...isiPaket(p) })}
+                    >
+                      {PAKET[p].nama}
+                    </Button>
+                  ))}
+                </div>
+                <p className={classNames(HINT, "m-0 mt-2")}>
+                  Mengisi menu, level, dan batas AI di bawah, dan mengosongkan
+                  tanggal kedaluwarsa.
+                </p>
+              </fieldset>
               <fieldset className="m-0 min-w-0 border-0 p-0">
                 <legend className={GROUP_LABEL}>Menu yang boleh dibuka</legend>
                 <div className="flex flex-wrap gap-2">

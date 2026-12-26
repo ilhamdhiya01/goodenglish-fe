@@ -153,3 +153,55 @@ test("form token: batas sesi main peran terpisah dari Tanya AI", async ({
   expect(body.menus).toContain("roleplay");
   await expect.poll(() => api.admin).toContain("PATCH /admin/tokens/t0");
 });
+
+test.describe("coba gratis", () => {
+  test.use({ mock: { session: adminSession, trialToken: true } });
+
+  test("cari, lalu aktifkan paket di token yang sama", async ({
+    page,
+    api,
+  }) => {
+    await openTokens(page);
+    await page.getByRole("searchbox", { name: "Cari token" }).fill("RANI@");
+    const baris = page.locator("tbody tr");
+    await expect(baris).toHaveCount(1);
+    await expect(baris).toContainText("Coba gratis");
+    // Berakhir 29 Desember pukul 00.00 WIB, jadi hari terakhirnya tanggal 28.
+    await expect(baris).toContainText("28 Desember 2026");
+
+    await rowAction(page, "Rani", "Aktifkan Basic");
+    await expect(page.getByRole("alertdialog")).toContainText(
+      "Aktifkan Basic untuk Rani Putri?",
+    );
+    await acceptConfirm(page, "Aktifkan Basic");
+    await expect.poll(() => api.admin).toContain("PATCH /admin/tokens/t-coba");
+    const isi = api.tokenPatch[0] as { menus: string[]; expiresAt: null };
+    expect(isi.expiresAt).toBeNull();
+    expect(isi.menus).toContain("scenario");
+    expect(isi.menus).not.toContain("ai");
+    expect(isi.menus).not.toContain("roleplay");
+    await expect(page.getByText("Basic aktif untuk Rani Putri")).toBeVisible();
+
+    await page.getByRole("searchbox", { name: "Cari token" }).fill("xyz");
+    await expect(page.getByText("Tidak ada token yang cocok.")).toBeVisible();
+  });
+
+  test("token baru diisi sesuai paket", async ({ page }) => {
+    await openTokens(page);
+    await page.getByRole("button", { name: "+ Buat token" }).click();
+    const dialog = page.getByRole("dialog", { name: "Token baru" });
+    await dialog.getByRole("button", { name: "Premium" }).click();
+    await expect(
+      dialog.getByRole("spinbutton", { name: "Batas Tanya AI per hari" }),
+    ).toHaveValue("25");
+    await expect(
+      dialog.getByRole("spinbutton", {
+        name: "Batas sesi main peran per hari",
+      }),
+    ).toHaveValue("2");
+    await dialog.getByRole("button", { name: "Basic" }).click();
+    await expect(
+      dialog.getByRole("spinbutton", { name: "Batas Tanya AI per hari" }),
+    ).toHaveCount(0);
+  });
+});

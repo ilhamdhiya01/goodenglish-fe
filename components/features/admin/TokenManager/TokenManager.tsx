@@ -5,10 +5,14 @@ import React, { useCallback, useState } from "react";
 
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
+import Input from "@/components/ui/input";
 import Modal from "@/components/ui/modal";
 import { LEVEL_OPTIONS, MENU_OPTIONS } from "@/const/access.constant";
+import { JATAH, PAKET } from "@/const/kontak.constant";
 import { PILOT } from "@/const/pilot.constant";
 import { formatDate, formatDateTime } from "@/lib/helpers/date.helper";
+import { isiPaket } from "@/lib/helpers/paket.helper";
+import { tanggalTerakhir } from "@/lib/helpers/trial.helper";
 import { useCreateToken } from "@/lib/hooks/admin/useCreateToken";
 import { useRegenerateToken } from "@/lib/hooks/admin/useRegenerateToken";
 import {
@@ -17,6 +21,7 @@ import {
 } from "@/lib/hooks/admin/useTokenAction";
 import { useTokenList } from "@/lib/hooks/admin/useTokenList";
 import { useUpdateToken } from "@/lib/hooks/admin/useUpdateToken";
+import { toast } from "@/lib/toast";
 import type { AccessTokenItem, TokenFormValues } from "@/lib/types/admin.types";
 import { confirmDialog, type ConfirmOptions } from "@/stores/useConfirmStore";
 
@@ -111,6 +116,11 @@ const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
   },
 };
 
+const ISI_PAKET: Record<keyof typeof PAKET, string> = {
+  basic: "Semua level dan menu, tanpa Tanya AI dan Main peran.",
+  premium: `Semua level dan menu, dengan ${JATAH.tanya} pertanyaan AI dan ${JATAH.sesi} sesi Main peran per hari.`,
+};
+
 const TokenManager = React.memo(() => {
   const { tokens, isLoading, isError } = useTokenList();
   const { handleCreate, isCreating } = useCreateToken();
@@ -127,6 +137,11 @@ const TokenManager = React.memo(() => {
   } | null>(null);
   const [summaryOf, setSummaryOf] = useState<AccessTokenItem | null>(null);
   const editing = tokens.find((t) => t.id === mode) ?? null;
+  const [cari, setCari] = useState("");
+  const kunci = cari.trim().toLowerCase();
+  const tampil = tokens.filter((t) =>
+    `${t.label} ${t.googleEmail ?? ""}`.toLowerCase().includes(kunci),
+  );
   // Stable so Modal's Escape listener isn't re-attached on every render.
   const closeForm = useCallback(() => setMode("none"), []);
   const closeSummary = useCallback(() => setSummaryOf(null), []);
@@ -188,6 +203,26 @@ const TokenManager = React.memo(() => {
     [handleRegenerate],
   );
 
+  // The buyer keeps the same token, so the progress stays.
+  const aktifkanPaket = useCallback(
+    async (t: AccessTokenItem, jenis: keyof typeof PAKET) => {
+      const { nama } = PAKET[jenis];
+      const ok = await confirmDialog({
+        title: `Aktifkan ${nama} untuk ${t.label}?`,
+        message: `${ISI_PAKET[jenis]} Tidak ada tanggal habis, dan progresnya tetap.`,
+        confirmLabel: `Aktifkan ${nama}`,
+      });
+      if (!ok) return;
+      try {
+        await handleUpdate({ id: t.id, values: isiPaket(jenis) });
+        toast.success(`${nama} aktif untuk ${t.label}`);
+      } catch {
+        // Error toast is shown by useUpdateToken.
+      }
+    },
+    [handleUpdate],
+  );
+
   return (
     <section className="flex flex-col gap-5">
       {created && (
@@ -199,13 +234,20 @@ const TokenManager = React.memo(() => {
         />
       )}
 
-      <Button
-        variant="green"
-        className="self-start"
-        onClick={() => setMode("create")}
-      >
-        + Buat token
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="green" onClick={() => setMode("create")}>
+          + Buat token
+        </Button>
+        <div className="w-full max-w-[340px]">
+          <Input
+            type="search"
+            aria-label="Cari token"
+            placeholder="Cari nama atau email Google"
+            value={cari}
+            onChange={(e) => setCari(e.target.value)}
+          />
+        </div>
+      </div>
 
       {mode === "create" && (
         <Modal label="Token baru" size="lg" onClose={closeForm}>
@@ -276,6 +318,10 @@ const TokenManager = React.memo(() => {
           <span className="p-2 text-sm font-semibold text-bad">
             Gagal memuat daftar token.
           </span>
+        ) : !tampil.length && kunci ? (
+          <span className="p-2 text-sm font-semibold text-ink-2">
+            Tidak ada token yang cocok.
+          </span>
         ) : (
           <table className="w-full border-collapse text-left text-sm max-lg:block">
             <thead className="max-lg:hidden">
@@ -291,7 +337,7 @@ const TokenManager = React.memo(() => {
               </tr>
             </thead>
             <tbody className="max-lg:flex max-lg:flex-col max-lg:gap-3">
-              {tokens.map((t) => {
+              {tampil.map((t) => {
                 const busy =
                   (isActing && actingOn?.id === t.id) ||
                   (isRegenerating && regeneratingId === t.id);
@@ -313,6 +359,11 @@ const TokenManager = React.memo(() => {
                           {t.role === "admin" && (
                             <span className="ml-1.5 rounded-sm bg-accent-tint px-1.5 py-px align-[1px] text-[12px] font-semibold text-accent-edge">
                               Admin
+                            </span>
+                          )}
+                          {t.trial && (
+                            <span className="ml-1.5 rounded-sm bg-warn-bg px-1.5 py-px align-[1px] text-[12px] font-semibold whitespace-nowrap text-warn">
+                              Coba gratis
                             </span>
                           )}
                         </span>
@@ -353,7 +404,13 @@ const TokenManager = React.memo(() => {
                     </td>
                     <td className={TD}>
                       <CellLabel>{HEADS[3]}</CellLabel>
-                      <span>{t.expiresAt ? formatDate(t.expiresAt) : "—"}</span>
+                      <span>
+                        {!t.expiresAt
+                          ? "—"
+                          : t.trial
+                            ? tanggalTerakhir(t.expiresAt)
+                            : formatDate(t.expiresAt)}
+                      </span>
                     </td>
                     <td className={classNames(TD, "text-ink-2")}>
                       <CellLabel>{HEADS[4]}</CellLabel>
@@ -385,6 +442,14 @@ const TokenManager = React.memo(() => {
                               },
                               { label: "Ubah", onSelect: () => setMode(t.id) },
                             ],
+                            ...(t.role === "learner" && t.status !== "revoked"
+                              ? [
+                                  (["basic", "premium"] as const).map((p) => ({
+                                    label: `Aktifkan ${PAKET[p].nama}`,
+                                    onSelect: () => void aktifkanPaket(t, p),
+                                  })),
+                                ]
+                              : []),
                             [
                               {
                                 label: "Reset perangkat",
