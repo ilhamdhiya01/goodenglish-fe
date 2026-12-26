@@ -26,6 +26,7 @@ const SimulasiPage = () => {
     <Simulasi
       daftar={DAFTAR}
       owner={session.tokenId ?? `label:${session.label}`}
+      ai={session.menus.includes("ai")}
     />
   );
 };

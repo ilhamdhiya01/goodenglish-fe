@@ -13,6 +13,7 @@ import LineTabs from "@/components/ui/line-tabs";
 import Menu from "@/components/ui/menu";
 import PageHead from "@/components/ui/page-head";
 import { type LangkahId, RENCANA } from "@/const/rencana.config";
+import { dayPart } from "@/lib/helpers/date.helper";
 import { dayToDate } from "@/lib/helpers/streak.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
@@ -29,11 +30,7 @@ import PakaiKalimat from "../PakaiKalimat";
 import PengingatNudge, { usePengingatNudge } from "../PengingatNudge";
 import PlanOrbit from "../PlanOrbit";
 import Sapaan, { HariBeres, useSapaan } from "../Sapaan";
-import SkyIcon, { type DayPart } from "../SkyIcon";
-
-/** pagi … malam for the hour of the day. */
-const dayPart = (h: number): DayPart =>
-  h < 11 ? "pagi" : h < 15 ? "siang" : h < 18 ? "sore" : "malam";
+import SkyIcon from "../SkyIcon";
 
 /** "Selamat pagi" … "Selamat malam" for the hour of the day. */
 export const greeting = (h: number) => `Selamat ${dayPart(h)}`;

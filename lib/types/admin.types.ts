@@ -28,6 +28,9 @@ export interface AccessTokenItem {
   createdAt: string;
   /** Google account linked for "Masuk dengan Google". Optional: older backends. */
   googleEmail?: string | null;
+  /** A free trial, running or over; false once a package is turned on.
+   * Optional: older backends. */
+  trial?: boolean;
 }
 
 export interface CreatedToken {

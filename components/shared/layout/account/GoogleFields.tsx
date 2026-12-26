@@ -66,9 +66,12 @@ export const GoogleDialog = ({ onClose }: { onClose: () => void }) => {
               Tertaut ke <strong className="text-ink">{email}</strong>. Di
               perangkat baru, cukup pilih &ldquo;Masuk dengan Google&rdquo;.
             </p>
-            <Button variant="danger" disabled={busy} onClick={unlink}>
-              Lepas tautan
-            </Button>
+            {/* A token born from a Google sign-in has no other way in. */}
+            {!session.googleOnly && (
+              <Button variant="danger" disabled={busy} onClick={unlink}>
+                Lepas tautan
+              </Button>
+            )}
           </>
         ) : (
           <>

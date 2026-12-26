@@ -44,7 +44,9 @@ export type StatusTugas =
   /** Speaking: tidak ada satu pun pertanyaan yang dijawab. */
   | { jenis: "kosong" }
   /** Speaking: dijawab, tetapi rekamannya tidak ada di perangkat ini. */
-  | { jenis: "tanpa-rekaman" };
+  | { jenis: "tanpa-rekaman" }
+  /** Token tanpa menu Tanya AI (paket Basic): tidak dikirim ke penilai. */
+  | { jenis: "tanpa-ai" };
 
 export interface Penilai {
   writing: (isi: MintaWriting) => Promise<ApiResponse<HasilPenilai>>;

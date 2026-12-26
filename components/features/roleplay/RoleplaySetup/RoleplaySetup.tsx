@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import Gegi from "@/components/brand/Gegi";
+import JatahHabis from "@/components/features/coba/JatahHabis";
 import ChoiceButton from "@/components/shared/patterns/choice-button";
 import MenuRow from "@/components/shared/patterns/menu-row";
 import SwitchRow from "@/components/shared/patterns/switch-row";
@@ -169,13 +170,15 @@ const RoleplaySetup = ({
             className="self-center text-[13px] font-semibold text-ink-2"
             aria-live="polite"
           >
-            {quotaOut
-              ? "Jatah sesi hari ini sudah habis. Coba lagi besok, ya."
-              : !usage
-                ? "Memeriksa jatah sesi…"
-                : usage.limit === null
-                  ? "Jatah sesi hari ini: tanpa batas."
-                  : `Sisa ${Math.max(0, usage.limit - usage.used)} dari ${usage.limit} sesi hari ini`}
+            {quotaOut ? (
+              <JatahHabis apa="sesi" />
+            ) : !usage ? (
+              "Memeriksa jatah sesi…"
+            ) : usage.limit === null ? (
+              "Jatah sesi hari ini: tanpa batas."
+            ) : (
+              `Sisa ${Math.max(0, usage.limit - usage.used)} dari ${usage.limit} sesi hari ini`
+            )}
           </span>
         </ActionBar>
         {settings && (
@@ -343,9 +346,7 @@ const RoleplaySetup = ({
           className="text-[14px] font-semibold text-ink-2"
           aria-live="polite"
         >
-          {quotaOut
-            ? "Jatah sesi hari ini sudah habis. Coba lagi besok, ya."
-            : quotaText(usage)}
+          {quotaOut ? <JatahHabis apa="sesi" /> : quotaText(usage)}
         </span>
       </div>
     </div>

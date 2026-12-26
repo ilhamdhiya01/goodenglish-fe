@@ -16,6 +16,8 @@ const teksKabar = (
   if (tidakDijawab(h, tugas) || status?.jenis === "kosong")
     return "Tidak dijawab, jadi tidak ada catatan AI.";
   if (nilai) return null;
+  if (status?.jenis === "tanpa-ai")
+    return "Nilai dan catatan AI ada di Premium.";
   if (status?.jenis === "tanpa-rekaman")
     return "Rekamanmu tidak ada di perangkat ini, jadi belum bisa dinilai. Buka hasil ini di perangkat yang kamu pakai saat ujian.";
   if (status?.jenis === "gagal")

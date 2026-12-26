@@ -198,13 +198,46 @@
     height: 36px;
     grid-area: 1/2;
   }
-  .icip .btn {
+  .icip .lewat {
     grid-column: 1/-1;
-    background: none;
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    font-size: 15px;
+  }
+  .icip .btn {
+    width: 100%;
+    gap: 10px;
     border: 2px solid var(--ink);
   }
   .icip .btn:hover {
-    background: #ffe08a;
+    background: #fffaf0;
+  }
+  .icip .lewat span a {
+    display: inline-block;
+    padding-block: 10px;
+    font-weight: 800;
+    text-underline-offset: 4px;
+  }
+  .icip .pindah {
+    margin-top: 6px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fff;
+    text-align: left;
+    button {
+      min-height: 44px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .icip .lewat span a {
+      display: block;
+      width: fit-content;
+      margin-inline: auto;
+    }
   }
   @media (max-width: 699px) {
     .kb .btn,
@@ -236,12 +269,15 @@
     }
     .icip h3 {
       grid-area: 1/2;
+      align-self: end;
     }
     .icip p {
       grid-area: 2/2;
+      align-self: start;
     }
-    .icip .btn {
+    .icip .lewat {
       grid-area: 1/3/3/4;
+      max-width: 300px;
     }
   }
   @media (min-width: 1040px) {

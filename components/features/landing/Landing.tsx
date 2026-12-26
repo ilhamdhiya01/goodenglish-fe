@@ -1,6 +1,5 @@
 import "./landing.css";
 
-import { Gabarito } from "next/font/google";
 import React from "react";
 
 import type { DataPemilik } from "@/const/kontak.constant";
@@ -8,6 +7,7 @@ import type { DataPemilik } from "@/const/kontak.constant";
 import BawahHp from "./BawahHp";
 import Beda from "./Beda";
 import DialogPrivasi from "./DialogPrivasi";
+import { gabarito } from "./font";
 import { GERAK_SCRIPT } from "./gerak";
 import Harga from "./Harga";
 import IsiPrivasi from "./IsiPrivasi";
@@ -22,14 +22,6 @@ import Sehari from "./sehari/Sehari";
 import Simulasi from "./Simulasi";
 import Situasi from "./Situasi";
 import Tanya from "./Tanya";
-
-// Judul landing page. Font lainnya dari app/layout.tsx.
-const gabarito = Gabarito({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-gabarito",
-  display: "swap",
-});
 
 interface LandingProps {
   data: DataPemilik;

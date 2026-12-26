@@ -111,7 +111,8 @@ Yang berubah:
 - Kalimatnya santai dan sopan, dan bagian "Beda" pindah ke dekat harga.
 - **Harga:** Basic Rp35 ribu tanpa AI, Premium Rp55 ribu dengan AI (25 pertanyaan dan
   2 sesi Main peran sehari). Sekali bayar. Harga normal Rp75 ribu dan Rp120 ribu.
-- Beli dan coba gratis lewat chat admin; admin mengecek pembayaran dan membuat token.
+- Beli lewat chat admin; admin mengecek pembayaran dan membuat token. Coba gratis lewat
+  akun Google (`docs/coba-gratis/RENCANA.md`), atau lewat chat bagi yang tidak punya.
   Dialog "salin pesan" dihapus, karena nomornya sudah ada.
 - Sehari bisa dilihat di komputer atau tablet. Simulasi memakai bar waktu. Ada foto dan
   cerita pembuatnya.
@@ -123,9 +124,11 @@ dengan 5 pertanyaan dan 1 sesi sehari, progres disimpan 90 hari, harga peluncura
 
 Harus siap sebelum rilis, karena halaman ini sudah menjanjikannya:
 
-- Fitur AI tertutup untuk token Basic, di aplikasi dan BE.
-- Token Premium diisi jatah 25 dan 2 (bawaan BE 30 dan 3), token coba gratis 5 dan 1
-  dengan masa 3 hari.
-- Setelah coba gratis habis, pelajar mendapat penjelasan. Sekarang belum ada layarnya.
-- Saat membeli, admin mengubah token yang sama, supaya progresnya tetap ada.
-- Dialog privasi dibaca pemilik (lihat bagian 5).
+- [x] Fitur AI tertutup untuk token Basic, di aplikasi dan BE.
+- [x] Jatah Premium 25 dan 2 diisi tombol "Aktifkan Premium" di admin; coba gratis 5 dan
+      1 selama 3 hari diisi BE.
+- [x] Setelah coba gratis habis, pelajar melihat layar pilih paket (`/coba`).
+- [x] Saat membeli, admin mengubah token yang sama, supaya progresnya tetap ada.
+- [ ] Dialog privasi dibaca pemilik (lihat bagian 5).
+
+Yang dicentang ada di branch `feat/coba-gratis` di kedua repo. BE dirilis lebih dulu.

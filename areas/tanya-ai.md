@@ -32,6 +32,8 @@ Bersama: pengaturan AI di admin (`components/features/admin/AiSettingsCard/`,
   riwayat dibaca (`withoutCheckBlock`).
 - Pulihkan percakapan terakhir tidak boleh menghapus chip kata yang baru
   dipilih, dan tidak menimpa chat yang sudah dimulai.
+- Jatah habis: `JatahHabis` (`components/features/coba/`), dipakai juga Main peran.
+  Token coba gratis juga melihat jatah Premium dan tautan ke `/coba`.
 - Jawaban AI tampil sebagai teks biasa tanpa Gegi di samping pesan.
 
 ## Tes

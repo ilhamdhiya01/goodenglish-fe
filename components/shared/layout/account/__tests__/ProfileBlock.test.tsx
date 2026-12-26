@@ -46,6 +46,20 @@ describe("ProfileBlock", () => {
     expect(screen.queryByText(/Token/)).toBeNull();
   });
 
+  it("free trial: its last day, not the midnight it ends at", () => {
+    // 00.00 WIB, two days from now.
+    const end = new Date((T + 2) * 86_400_000 - 7 * 3_600_000).toISOString();
+    session = {
+      label: "Rani",
+      expiresAt: end,
+      trial: { startedAt: end, ended: false, keptUntil: end },
+    };
+    render(<ProfileBlock variant="side" />);
+    const last = new Date((T + 1) * 86_400_000).getUTCDate();
+    expect(screen.getByText(new RegExp(`^Coba sampai ${last} `))).toBeTruthy();
+    expect(screen.queryByText(/Token/)).toBeNull();
+  });
+
   it("lit badge when today is done; hidden at streak 0", () => {
     const { unmount } = render(<ProfileBlock variant="side" />);
     expect(screen.queryByRole("img")).toBeNull();

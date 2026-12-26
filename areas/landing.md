@@ -1,8 +1,8 @@
 # Landing page
 
 Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan harganya, lalu
-mengarahkan ke admin lewat WhatsApp. Yang punya sesi langsung ke `/plan`. Analisa
-isi dan keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun
+mengarahkan ke admin lewat WhatsApp (beli) atau ke Google (coba gratis). Yang punya
+sesi langsung ke `/plan`. Analisa isi dan keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun
 pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
 
 ## Lingkup
@@ -22,8 +22,14 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Situasi`,
   `sehari/`, `latihan/`, `Level`, `Simulasi`, `Beda`, `Harga`, `Mulai`, `Tanya`,
   `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
-- `TombolWa.tsx`: tautan ke chat admin dan keempat pesannya (Basic, Premium, coba
-  gratis, tanya). Tombol lain di halaman ini menuju `#harga` atau `#coba`.
+- `TombolCoba.tsx`: "Coba gratis" ke `API_AUTH_GOOGLE_TRIAL`. Di browser dalam
+  Instagram, TikTok, dan sejenisnya, Google menolak masuk, jadi yang muncul petunjuk
+  membuka Chrome atau Safari. Yang tidak punya akun Google lewat WhatsApp.
+- `KartuPaket.tsx`, `font.ts`, dan `gaya/harga.css` dipakai juga oleh `/coba`
+  ([kerangka](kerangka.md)); ubah di sini, cek di dua tempat.
+- `TombolWa.tsx`: tautan ke chat admin dan pesannya (Basic, Premium, coba gratis,
+  tanya). `keWa()` membuat alamatnya. Tombol lain di halaman ini menuju `#harga` atau
+  `#coba`.
 - `data.ts`: semua isi contoh dan `SIMULASI_DI_LANDING`. `periksa.ts`: penilai
   kalimat di demo.
 - `useLandingStore.ts`: kalimat pengunjung yang salah dan jawabannya, karena dipakai
@@ -56,11 +62,12 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Simulasi dimatikan** lewat `SIMULASI_DI_LANDING`. Foto komputer di `sehari/`
   tetap memuat menu "Simulasi tes", jadi perlu difoto ulang kalau dimatikan.
 - **Klaim:** "dirancang mengacu pada CEFR", bukan "sertifikat CEFR". Skor simulasi
-  selalu disebut perkiraan, tanpa logo tes. Jatah AI di `JATAH` dan `COBA` harus sama
-  dengan yang diisi admin di token; bawaan BE masih 30 dan 3.
+  selalu disebut perkiraan, tanpa logo tes. `JATAH` dipakai tombol "Aktifkan" di admin;
+  `COBA` harus sama dengan BE `src/common/coba.config.ts`. Token yang dibuat tanpa
+  tombol paket masih memakai bawaan BE, 30 dan 3.
 - **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
-  sesi Main peran, riwayat Tanya AI). Kalau aturan simpannya berubah, ubah
-  `IsiPrivasi.tsx` juga.
+  sesi Main peran, riwayat Tanya AI, data dari akun Google). Kalau aturan
+  simpannya berubah, ubah `IsiPrivasi.tsx` juga.
 - **CSS ditulis di dalam `.landing { … }`** dengan warna tetap, jadi tidak masuk ke
   aplikasi dan tidak ikut tema tersimpan. Token yang dipakai Logo, Gegi, dan bola
   suara dikembalikan ke Terang di `gaya/dasar.css`.
@@ -73,6 +80,10 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   `pratinjau.jpg` perlu nama baru.
 - Panjang halaman dibatasi 10.800 px (1280×800) dan 12.450 px (390×844), dijaga e2e.
   Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga.
+- **Teks di Linux sedikit lebih lebar daripada di Mac** (Windows dan Android belum
+  dicek). Baris yang pas-pasan bisa pecah dan menambah tinggi halaman: di CI pernah 10.823 px, padahal
+  di Mac 10.720. Beri sisa ruang di baris tombol dan menu. Untuk melihatnya, buka halaman
+  dari container `mcr.microsoft.com/playwright` dengan versi yang sama.
 - **Komputer atau tablet di Sehari:** satu tempat, dipilih dengan tombol. Di lebar
   700–899 px selalu tablet, di HP hanya HP-nya. Foto tablet ada di lapisan `.lt` di
   atas foto komputer. Foto layarnya: `public/landing/rencana-<tema>[-tablet|-desktop].webp`.

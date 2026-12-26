@@ -180,6 +180,9 @@
       padding: 0;
       flex-wrap: wrap;
     }
+    .tuju button {
+      padding-inline: 14px;
+    }
     .daftar-s {
       flex-direction: column;
       overflow: visible;

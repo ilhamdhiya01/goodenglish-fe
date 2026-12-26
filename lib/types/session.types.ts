@@ -25,6 +25,21 @@ export type LevelId = "beginner" | "pre" | "inter" | "upper" | "adv";
 
 export type RoleId = "admin" | "learner";
 
+export interface TrialInfo {
+  startedAt: string;
+  /** Over: only /coba is left. */
+  ended: boolean;
+  /** Progress is kept at least until then. */
+  keptUntil: string;
+}
+
+/** GET /auth/trial: what was learned during the trial. */
+export interface TrialSummary {
+  words: number;
+  talks: number;
+  corrections: number;
+}
+
 // GET /auth/me and POST /auth/redeem
 export interface SessionData {
   /** Access token id: owner of progress saves left on this device.
@@ -43,6 +58,11 @@ export interface SessionData {
   googleEmail?: string | null;
   /** Its profile photo URL: the avatar; null/absent = the initial. */
   googlePicture?: string | null;
+  /** "Coba gratis"; null/absent = not on trial. */
+  trial?: TrialInfo | null;
+  /** Google is the only way in (a token made by "Coba gratis"), so it can't
+   * be unlinked here. */
+  googleOnly?: boolean;
   /** Key for "Pengingat belajar" push; ""/absent = the backend has it off. */
   pushKey?: string;
 }

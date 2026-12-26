@@ -242,12 +242,14 @@ const CatatanAi = ({
         <JudulLayar className="max-md:text-[22px]! max-md:leading-[30px]! md:leading-[30px]!">
           {judul}
         </JudulLayar>
-        <p className="m-0 text-ink-2">
-          {skor && `${skor} `}
-          {sumber}
-          {!teruji &&
-            " Angkanya belum ditampilkan karena penilainya masih diuji."}
-        </p>
+        {t.status?.jenis !== "tanpa-ai" && (
+          <p className="m-0 text-ink-2">
+            {skor && `${skor} `}
+            {sumber}
+            {!teruji &&
+              " Angkanya belum ditampilkan karena penilainya masih diuji."}
+          </p>
+        )}
       </div>
       {penilaian.length > 1 ? (
         <>

@@ -552,7 +552,7 @@ test("harga: setiap tombol beli membuka WhatsApp admin dengan pesannya", async (
   for (const [nama, isi] of [
     ["Beli Basic lewat WhatsApp", "GoodEnglish Basic yang Rp35 ribu."],
     ["Beli Premium lewat WhatsApp", "GoodEnglish Premium yang Rp55 ribu."],
-    ["Coba gratis lewat WhatsApp", "aku mau coba GoodEnglish gratis dulu."],
+    ["Minta lewat WhatsApp", "aku mau coba GoodEnglish gratis dulu."],
     ["Tanya admin di WhatsApp", "aku mau tanya soal GoodEnglish."],
   ]) {
     const tombol = page.getByRole("link", { name: nama });
@@ -561,6 +561,9 @@ test("harga: setiap tombol beli membuka WhatsApp admin dengan pesannya", async (
     expect(url.origin + url.pathname).toBe("https://wa.me/6287729175496");
     expect(url.searchParams.get("text")).toContain(isi);
   }
+  await expect(
+    page.getByRole("link", { name: "Coba gratis dengan akun Google" }),
+  ).toHaveAttribute("href", "/api/v1/auth/google/start?coba=1");
   // Tombol lain di halaman ini membawa ke harga atau coba gratis.
   const awal = page.locator("#awal");
   await awal.getByRole("link", { name: "Coba gratis dulu" }).click();

@@ -56,6 +56,9 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
   (`antreanPenuh` di `useRencana`, termasuk kartu yang sudah dijawab). Tanpa
   ini antrean pelajar yang rajin tidak pernah habis. Yang sudah dilewati
   tetap selesai sampai hari berganti dan dihitung untuk streak.
+- Token coba gratis tidak memakai hari kalender: `HARI_COBA` di
+  `const/rencana.config.ts` mengisi hari 1–3 dengan langkah Senin, Kamis, lalu
+  Rabu, supaya yang mulai di akhir pekan tidak melihat Rencana yang hampir kosong.
 - Kuis kesalahan 5 soal: di hari tanpa kartu jatuh tempo menggantikan Ulang
   (`pengganti: true`, mencentang Ulang). Dari langkah "Kata" hari Jumat
   (`/review?kuis=1`) kuis tampil duluan dan kartu jatuh tempo menyusul;

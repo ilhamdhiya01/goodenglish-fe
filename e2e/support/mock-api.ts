@@ -1,6 +1,10 @@
 import type { BrowserContext, Page, Route } from "@playwright/test";
 
-import type { MenuId, SessionData } from "@/lib/types/session.types";
+import type {
+  MenuId,
+  SessionData,
+  TrialSummary,
+} from "@/lib/types/session.types";
 
 // Browser-side stand-in for the backend: every request under /api/v1 is
 // answered here, and progress writes are recorded so tests can assert what
@@ -71,6 +75,28 @@ export const progressWithDue = () => ({
   known: Object.fromEntries(DUE_KEYS.map((k) => [k, 1])),
   srs: Object.fromEntries(DUE_KEYS.map((k) => [k, { st: 1, due: today() }])),
 });
+
+/** "Coba gratis" that ends in `sisa` days (1 = today is the last, 0 = over
+ * since midnight). It lasts three days (WIB). */
+export const trialSession = (sisa = 3): SessionData => {
+  // 00.00 WIB, `days` from today.
+  const midnight = (days: number) =>
+    new Date((today() + days) * 86_400_000 - 7 * 3_600_000).toISOString();
+  return {
+    ...fullSession,
+    label: "Rani Putri",
+    menus: [...ALL_MENUS, "roleplay", "listening", "reading", "progress"],
+    levels: ["beginner", "pre", "inter", "upper", "adv"],
+    expiresAt: midnight(sisa),
+    googleEmail: "rani@example.com",
+    googleOnly: true,
+    trial: {
+      startedAt: midnight(sisa - 3),
+      ended: sisa <= 0,
+      keptUntil: midnight(sisa + 90),
+    },
+  };
+};
 
 export const adminSession: SessionData = { ...fullSession, role: "admin" };
 
@@ -273,6 +299,27 @@ export const roleplaySession: SessionData = {
   menus: [...ALL_MENUS, "roleplay"],
 };
 
+/** Admin › Token akses: a free trial that is over. */
+const TRIAL_TOKEN = {
+  id: "t-coba",
+  label: "Rani Putri",
+  tokenPrefix: "ge_cb0",
+  role: "learner",
+  menus: [...ALL_MENUS, "roleplay"],
+  levels: ["beginner", "pre", "inter", "upper", "adv"],
+  maxDevices: 2,
+  aiDailyLimit: 5,
+  roleplayDailyLimit: 1,
+  activeDevices: 1,
+  status: "expired",
+  expiresAt: "2026-12-28T17:00:00.000Z",
+  revokedAt: null,
+  lastUsedAt: null,
+  createdAt: "2026-12-26T03:00:00.000Z",
+  googleEmail: "rani@example.com",
+  trial: true,
+};
+
 const ADMIN_TOKENS = (["active", "revoked", "expired"] as const).map(
   (status, i) => ({
     id: "t" + i,
@@ -320,6 +367,10 @@ export interface MockOptions {
   versionedProgress?: boolean;
   /** GET /auth/providers says "Masuk dengan Google" is on. */
   google?: boolean;
+  /** Admin › Token akses also lists a free trial. */
+  trialToken?: boolean;
+  /** GET /auth/trial: the receipt of a "Coba gratis". */
+  trial?: TrialSummary;
   /** Answer /auth/me with this status instead (e.g. 503 = server down). */
   sessionStatus?: number;
   /** Activity reports already on the server (Rencana). */
@@ -329,6 +380,8 @@ export interface MockOptions {
 }
 
 export interface MockApi {
+  /** The admin changed this token: later answers use this session. */
+  setSession: (session: SessionData) => void;
   /** Every accepted PUT /me/progress/:key body, in order. */
   puts: { key: string; data: unknown }[];
   /** Saves refused with 409 (versionedProgress). */
@@ -349,6 +402,8 @@ export interface MockApi {
   pengingat: unknown[];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
+  /** Body of every PATCH /admin/tokens/:id. */
+  tokenPatch: unknown[];
   /** Every "Main peran" call, "METHOD /roleplay/…" with its body. */
   roleplay: { path: string; body: unknown }[];
   /** Every admin Menyimak call, "METHOD /admin/listening/…" with its body. */
@@ -389,8 +444,9 @@ export const installMockApi = async (
   baseURL: string,
   opts: MockOptions = {},
 ): Promise<MockApi> => {
-  const session = opts.session === undefined ? fullSession : opts.session;
+  let session = opts.session === undefined ? fullSession : opts.session;
   const api: MockApi = {
+    setSession: (s) => (session = s),
     puts: [],
     conflicts: [],
     laporan: [],
@@ -399,6 +455,7 @@ export const installMockApi = async (
     server: {},
     chats: [],
     admin: [],
+    tokenPatch: [],
     google: [],
     pengingat: [],
     roleplay: [],
@@ -493,6 +550,11 @@ export const installMockApi = async (
       api.pengingat.push(method === "PUT" ? req.postDataJSON() : method);
       return json(route, null);
     }
+    // Like the backend: once a trial is over, nothing but these answers.
+    if (path === "/auth/trial")
+      return json(route, opts.trial ?? { words: 0, talks: 0, corrections: 0 });
+    if (session?.trial?.ended && !path.startsWith("/auth/"))
+      return json(route, { errors: [{ message: "token_expired" }] }, 401);
     if (path === "/auth/providers")
       return json(route, { google: opts.google ?? false });
     if (path === "/auth/redeem" && method === "POST") {
@@ -991,11 +1053,15 @@ export const installMockApi = async (
     }
 
     if (path === "/admin/tokens" && method === "GET") {
-      return json(route, ADMIN_TOKENS);
+      return json(
+        route,
+        opts.trialToken ? [TRIAL_TOKEN, ...ADMIN_TOKENS] : ADMIN_TOKENS,
+      );
     }
     // Token actions: record them and answer with a plausible item.
     if (path.startsWith("/admin/tokens") && method !== "GET") {
       api.admin.push(`${method} ${path}`);
+      if (method === "PATCH") api.tokenPatch.push(req.postDataJSON());
       const id = path.split("/")[3] ?? "t9";
       const item = { ...ADMIN_TOKENS[0], id, label: "Baru" };
       if (method === "DELETE" && path.split("/").length === 4)

@@ -5,7 +5,7 @@ import { PAKET, WA_ADMIN } from "@/const/kontak.constant";
 // Nama di baris terakhir, supaya pembeli langsung mengetik di sana.
 const beli = ({ nama, harga }: { nama: string; harga: string }) =>
   `Halo Admin, aku mau beli GoodEnglish ${nama} yang ${harga}.\n` +
-  "Sudah pernah coba gratis: ya / belum\nNamaku: ";
+  "Email waktu coba gratis (kalau pernah): \nNamaku: ";
 
 /** Pesan yang sudah terisi waktu chat admin dibuka. */
 export const PESAN = {
@@ -15,6 +15,13 @@ export const PESAN = {
   tanya: "Halo Admin, aku mau tanya soal GoodEnglish.\n",
 };
 
+/** Atribut tautan yang membuka chat admin dengan pesan ini. */
+export const keWa = (pesan: string) => ({
+  href: `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`,
+  target: "_blank",
+  rel: "noopener noreferrer",
+});
+
 interface TombolWaProps {
   pesan: keyof typeof PESAN;
   className?: string;
@@ -22,12 +29,7 @@ interface TombolWaProps {
 }
 
 const TombolWa = ({ pesan, className, children }: TombolWaProps) => (
-  <a
-    className={className}
-    href={`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(PESAN[pesan])}`}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a className={className} {...keWa(PESAN[pesan])}>
     {children}
   </a>
 );

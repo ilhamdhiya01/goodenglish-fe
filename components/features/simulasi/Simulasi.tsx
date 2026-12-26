@@ -105,6 +105,8 @@ interface SimulasiProps {
   owner: string;
   /** Tempat simpan hasil dan tujuan. */
   simpan?: string;
+  /** Writing dan Speaking dinilai AI; tidak di paket Basic. */
+  ai?: boolean;
   /** Hanya diganti di pintu coba dan test. */
   penilai?: Penilai;
   /** Kosong: tetapan tiap tesnya (BAND_AI_TERUJI, BAND_AI_IBT_TERUJI). */
@@ -116,6 +118,7 @@ const Simulasi = ({
   daftar,
   owner,
   simpan = STORAGE_KEYS.simulasi,
+  ai = true,
   penilai,
   teruji: paksaTeruji,
 }: SimulasiProps) => {
@@ -201,6 +204,7 @@ const Simulasi = ({
     isiSet && !("structure" in isiSet || "part1" in isiSet) ? isiSet : null,
     h ?? null,
     penilai,
+    ai,
   );
 
   useLatarMati(kotak, layar.nama === "ujian" && !!isi.isi);
@@ -286,6 +290,7 @@ const Simulasi = ({
           hasil={hasil}
           nilaiAi={nilaiAi}
           teruji={teruji}
+          ai={ai}
           tujuan={aktif}
           awal={layar.awal}
           onKembali={() => kembali(BERANDA)}
@@ -413,7 +418,7 @@ const Simulasi = ({
             }
           />
         );
-      const ai = {
+      const umumAi = {
         teruji,
         onNilai: (tugas: SemuaTugasAi) =>
           buka({ nama: "nilai", id: h.id, dari: layar.dari, tugas }),
@@ -422,7 +427,7 @@ const Simulasi = ({
         return (
           <HasilIbt
             {...umum}
-            {...ai}
+            {...umumAi}
             set={isiHasil}
             target={aktif?.target ?? null}
             penilaian={penilaian}
@@ -431,7 +436,7 @@ const Simulasi = ({
       return (
         <HasilIelts
           {...umum}
-          {...ai}
+          {...umumAi}
           set={isiHasil}
           // Targetnya untuk versi tujuan yang sedang dipakai saja.
           tujuan={aktif?.versi === h.versi ? aktif : null}

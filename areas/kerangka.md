@@ -12,10 +12,12 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `app/manifest.ts`
 - `app/globals.css`
 - `app/access/`
+- `app/coba/`
 - `app/dev/`
 - `app/(main)/layout.tsx`
 - `app/(main)/error.tsx`
 - `components/features/access/`
+- `components/features/coba/`
 - `components/features/onboarding/`
 - `components/ui/`
 - `components/providers/`
@@ -53,6 +55,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/helpers/progress-sync.helper.ts`
 - `lib/helpers/storage.helper.ts`
 - `lib/helpers/date.helper.ts`
+- `lib/helpers/trial.helper.ts`
 - `lib/helpers/scroll-lock.helper.ts`
 - `lib/helpers/speech.helper.ts`
 - `lib/helpers/web-vitals.helper.ts`
@@ -92,6 +95,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `../goodenglish-be/src/modules/pengingat/`
 - `e2e/shell.spec.ts`
 - `e2e/access.spec.ts`
+- `e2e/coba.spec.ts`
 - `e2e/themes.spec.ts`
 - `e2e/brand.spec.ts`
 - `e2e/sync.spec.ts`
@@ -154,6 +158,19 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
   melayang (<1100px) dan di ≥1440px, 340px di antaranya.
+- Coba gratis (`components/features/coba/`, aturan di `docs/coba-gratis/RENCANA.md`,
+  angka di `COBA` `const/kontak.constant.ts` = BE `src/common/coba.config.ts`):
+  - Token coba = `session.trial` terisi. Paket yang dibeli hanya menghapus tanggal
+    habis dan mengisi menu + jatah di token yang sama, jadi progresnya ikut.
+  - `/coba/mulai` sambutan, `/coba` pilih paket. Setelah masanya habis `AppShell`
+    mengarahkan semua halaman ke `/coba`, dan BE hanya menjawab `GET /auth/me`,
+    `GET /auth/trial`, dan `POST /auth/logout`.
+  - `BilahCoba` (sisa hari) hanya di Rencana. `JatahHabis` dipakai Tanya AI dan Main
+    peran; di hari terakhir tidak menyebut "besok".
+  - Tidak ada barrel di folder ini: `coba.css` dan gaya landing tidak boleh ikut
+    termuat di aplikasi. Suasana `/coba` mengikuti `dayPart()`.
+  - Token coba tidak pernah melihat tulisan tokennya, jadi "lepas tautan Google"
+    disembunyikan (`googleOnly`).
 - Kolom pencarian di bar atas `minmax(220px, min(560px, 36vw))`.
 - Jejak halaman di bar atas (`top-bar/JejakHalaman`): nama menunya, atau isi
   `useJejakStore` untuk menu yang punya layar di dalamnya. Kolom
@@ -196,7 +213,7 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   `lib/theme`, `lib/tts`, `lib/install`, `lib/sound`, `lib/guide`,
   `stores/__tests__/`, `lib/helpers/__tests__/` (progress-*, storage,
   scroll-lock, speech-fallback), BE `src/modules/{auth,progress}/*.spec.ts`.
-- E2E: `shell.spec.ts`, `access.spec.ts`, `tujuan.spec.ts`, `exams.spec.ts`
+- E2E: `shell.spec.ts`, `access.spec.ts`, `coba.spec.ts`, `tujuan.spec.ts`, `exams.spec.ts`
   (alur pembuka), `themes.spec.ts`, `sync.spec.ts`,
   `a11y.spec.ts`, lalu `e2e:visual` (baseline di-gitignore; cadangkan dulu).
 

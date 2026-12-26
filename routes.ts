@@ -2,6 +2,11 @@
 export const ROUTES = {
   ROOT: "/",
   ACCESS: "/access",
+  // "Coba gratis": pick a package, and the welcome page of a new trial.
+  COBA: "/coba",
+  COBA_MULAI: "/coba/mulai",
+  // The landing page's prices (only without a session).
+  HARGA: "/#harga",
   PLAN: "/plan",
   VOCAB: "/vocab",
   REVIEW: "/review",
@@ -37,8 +42,11 @@ export const API_AUTH_REDEEM = `${API_AUTH}/redeem`;
 export const API_AUTH_LOGOUT = `${API_AUTH}/logout`;
 export const API_AUTH_ME = `${API_AUTH}/me`;
 export const API_AUTH_PROVIDERS = `${API_AUTH}/providers`;
+export const API_AUTH_TRIAL = `${API_AUTH}/trial`;
 // Full-page navigations (not XHR): the backend redirects to Google and back.
 export const API_AUTH_GOOGLE_START = `${API_AUTH}/google/start`;
+// An account without a token starts a free trial.
+export const API_AUTH_GOOGLE_TRIAL = `${API_AUTH_GOOGLE_START}?coba=1`;
 export const API_AUTH_GOOGLE_LINK = `${API_AUTH}/google/link`;
 // DELETE: unlink the signed-in token's Google account.
 export const API_AUTH_GOOGLE = `${API_AUTH}/google`;

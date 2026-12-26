@@ -17,6 +17,7 @@ import {
 
 import Gegi from "@/components/brand/Gegi";
 import AiText from "@/components/features/ai/AiText";
+import JatahHabis from "@/components/features/coba/JatahHabis";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import IconButton from "@/components/ui/icon-button";
@@ -637,7 +638,7 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
               <Gegi mood="sedih" size={64} />
               <span>
                 <b className="font-extrabold">Kuota hari ini habis.</b>{" "}
-                {accessErrorText("ai_quota_exceeded")}
+                <JatahHabis apa="tanya" />
               </span>
             </div>
           )}
@@ -647,7 +648,7 @@ const AiChat = React.memo(({ docked = false }: { docked?: boolean }) => {
               <span className="flex flex-col gap-1">
                 <SectionLabel tone="red">Kuota hari ini habis</SectionLabel>
                 <span className="text-[14px] leading-[19px] text-ink">
-                  {accessErrorText("ai_quota_exceeded")}
+                  <JatahHabis apa="tanya" />
                 </span>
               </span>
             </Card>
