@@ -59,4 +59,5 @@ next-env.d.ts
 !docs/simulasi-tes/RENCANA.md
 !docs/simulasi-tes/alat/*.md
 !docs/landing/RENCANA.md
+!docs/coba-gratis/RENCANA.md
 !.claude/agents/*.md
