@@ -10,6 +10,8 @@ export const ACCESS_ERRORS: Record<string, string> = {
   token_expired: "Masa berlaku token ini sudah habis. Hubungi admin.",
   device_limit:
     "Token ini sudah dipakai di jumlah perangkat maksimal. Keluar dari perangkat lain, atau minta admin mereset perangkatnya.",
+  google_only:
+    "Akun Google ini satu-satunya jalan masukmu, jadi tidak bisa dilepas.",
   session_invalid: "Sesi sudah berakhir. Masukkan token lagi.",
   last_admin: "Harus tetap ada minimal satu token admin yang aktif.",
   menus_required: "Pilih minimal satu menu.",

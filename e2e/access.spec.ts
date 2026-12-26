@@ -79,19 +79,38 @@ test.describe("Google aktif", () => {
     await expect(page).toHaveURL(/\/auth\/google\/start\?cb=%2Freview$/);
   });
 
-  for (const [code, msg] of [
-    ["google_not_linked", /tautkan akun Google di menu akun/],
-    ["google_failed", /atau masuk dengan token/],
-    ["device_limit", /jumlah perangkat maksimal/],
+  for (const [code, msg, ok] of [
+    ["google_not_linked", /tautkan akun Google di menu akun/, "Masukkan token"],
+    ["google_failed", /atau masuk dengan token/, "Mengerti"],
+    ["device_limit", /jumlah perangkat maksimal/, "Mengerti"],
+    ["trial_full", /Dibuka lagi pukul 00.00 WIB/, "Mengerti"],
+    ["trial_used", /pilih paket untuk lanjut/, "Mengerti"],
   ] as const) {
     test(`kembali dari Google: ${code}`, async ({ page }) => {
       await page.goto(`/access?google=${code}`);
       const pop = page.getByRole("alertdialog");
       await expect(pop.getByText(msg)).toBeVisible();
-      await pop.getByRole("button", { name: "Mengerti" }).click();
+      await pop.getByRole("button", { name: ok }).click();
       await expect(page).not.toHaveURL(/google=/);
     });
   }
+
+  test("akun Google tanpa token bisa langsung coba gratis", async ({
+    page,
+  }) => {
+    await page.route("**/auth/google/start**", (r) =>
+      r.fulfill({ body: "google" }),
+    );
+    await page.goto("/access?google=google_not_linked");
+    await page.getByRole("link", { name: "Belum, mulai coba gratis" }).click();
+    await expect(page).toHaveURL(/\/auth\/google\/start\?coba=1$/);
+  });
+
+  test("coba gratis penuh: ke harga di landing page", async ({ page }) => {
+    await page.goto("/access?google=trial_full");
+    await page.getByRole("link", { name: "Langsung pilih paket" }).click();
+    await expect(page).toHaveURL(/\/#harga$/);
+  });
 
   test("dibatalkan: tanpa pop-up", async ({ page }) => {
     await page.goto("/access?google=google_cancelled");

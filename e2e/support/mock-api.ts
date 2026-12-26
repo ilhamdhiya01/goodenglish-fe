@@ -1,6 +1,10 @@
 import type { BrowserContext, Page, Route } from "@playwright/test";
 
-import type { MenuId, SessionData } from "@/lib/types/session.types";
+import type {
+  MenuId,
+  SessionData,
+  TrialSummary,
+} from "@/lib/types/session.types";
 
 // Browser-side stand-in for the backend: every request under /api/v1 is
 // answered here, and progress writes are recorded so tests can assert what
@@ -71,6 +75,28 @@ export const progressWithDue = () => ({
   known: Object.fromEntries(DUE_KEYS.map((k) => [k, 1])),
   srs: Object.fromEntries(DUE_KEYS.map((k) => [k, { st: 1, due: today() }])),
 });
+
+/** "Coba gratis" that ends in `sisa` days (1 = today is the last, 0 = over
+ * since midnight). It lasts three days (WIB). */
+export const trialSession = (sisa = 3): SessionData => {
+  // 00.00 WIB, `days` from today.
+  const midnight = (days: number) =>
+    new Date((today() + days) * 86_400_000 - 7 * 3_600_000).toISOString();
+  return {
+    ...fullSession,
+    label: "Rani Putri",
+    menus: [...ALL_MENUS, "roleplay", "listening", "reading", "progress"],
+    levels: ["beginner", "pre", "inter", "upper", "adv"],
+    expiresAt: midnight(sisa),
+    googleEmail: "rani@example.com",
+    googleOnly: true,
+    trial: {
+      startedAt: midnight(sisa - 3),
+      ended: sisa <= 0,
+      keptUntil: midnight(sisa + 90),
+    },
+  };
+};
 
 export const adminSession: SessionData = { ...fullSession, role: "admin" };
 
@@ -320,6 +346,8 @@ export interface MockOptions {
   versionedProgress?: boolean;
   /** GET /auth/providers says "Masuk dengan Google" is on. */
   google?: boolean;
+  /** GET /auth/trial: the receipt of a "Coba gratis". */
+  trial?: TrialSummary;
   /** Answer /auth/me with this status instead (e.g. 503 = server down). */
   sessionStatus?: number;
   /** Activity reports already on the server (Rencana). */
@@ -493,6 +521,11 @@ export const installMockApi = async (
       api.pengingat.push(method === "PUT" ? req.postDataJSON() : method);
       return json(route, null);
     }
+    // Like the backend: once a trial is over, nothing but these answers.
+    if (path === "/auth/trial")
+      return json(route, opts.trial ?? { words: 0, talks: 0, corrections: 0 });
+    if (session?.trial?.ended && !path.startsWith("/auth/"))
+      return json(route, { errors: [{ message: "token_expired" }] }, 401);
     if (path === "/auth/providers")
       return json(route, { google: opts.google ?? false });
     if (path === "/auth/redeem" && method === "POST") {
