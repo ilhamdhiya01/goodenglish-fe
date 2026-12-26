@@ -1,5 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { NAIK_PAKET, PAKET, WA_ADMIN } from "@/const/kontak.constant";
 
@@ -32,7 +32,24 @@ describe("harga", () => {
     expect(pesan("Beli Premium lewat WhatsApp")).toContain(
       "Premium yang Rp55 ribu",
     );
-    expect(pesan("Coba gratis lewat WhatsApp")).toContain("coba GoodEnglish");
+    expect(pesan("Minta lewat WhatsApp")).toContain("coba GoodEnglish");
+  });
+
+  it("coba gratis masuk lewat Google; di browser dalam aplikasi diminta pindah", () => {
+    render(<Harga simulasi />);
+    const coba = screen.getByRole("link", {
+      name: "Coba gratis dengan akun Google",
+    });
+    expect(coba.getAttribute("href")).toMatch(/\/auth\/google\/start\?coba=1$/);
+    const ua = vi
+      .spyOn(navigator, "userAgent", "get")
+      .mockReturnValue("Mozilla/5.0 (iPhone) Instagram 300.0");
+    // false: pindah halamannya dibatalkan.
+    expect(fireEvent.click(coba)).toBe(false);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Buka goodenglish.my.id di Chrome atau Safari, ya.",
+    );
+    ua.mockRestore();
   });
 
   it("kedua daftarnya sama, dan yang memakai AI dicoret di Basic", () => {

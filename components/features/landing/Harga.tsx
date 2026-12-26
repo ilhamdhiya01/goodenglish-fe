@@ -3,6 +3,7 @@ import React from "react";
 import { COBA } from "@/const/kontak.constant";
 
 import KartuPaket from "./KartuPaket";
+import TombolCoba from "./TombolCoba";
 import TombolWa from "./TombolWa";
 
 /** Dua paket sekali bayar, dan coba gratis di mejanya. */
@@ -60,9 +61,7 @@ const Harga = ({ simulasi }: { simulasi: boolean }) => (
           nggak ada tagihan. Kalau lanjut beli dalam {COBA.simpan} hari,
           progresmu masih ada.
         </p>
-        <TombolWa pesan="coba" className="btn">
-          Coba gratis lewat WhatsApp
-        </TombolWa>
+        <TombolCoba />
       </div>
     </div>
   </section>

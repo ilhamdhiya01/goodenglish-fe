@@ -5,7 +5,7 @@ import { PAKET, WA_ADMIN } from "@/const/kontak.constant";
 // Nama di baris terakhir, supaya pembeli langsung mengetik di sana.
 const beli = ({ nama, harga }: { nama: string; harga: string }) =>
   `Halo Admin, aku mau beli GoodEnglish ${nama} yang ${harga}.\n` +
-  "Sudah pernah coba gratis: ya / belum\nNamaku: ";
+  "Email waktu coba gratis (kalau pernah): \nNamaku: ";
 
 /** Pesan yang sudah terisi waktu chat admin dibuka. */
 export const PESAN = {

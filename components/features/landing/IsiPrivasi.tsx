@@ -1,5 +1,7 @@
 import React from "react";
 
+import { COBA } from "@/const/kontak.constant";
+
 interface IsiPrivasiProps {
   simulasi: boolean;
   /** Penanggung jawab dan kontaknya; kosong = tidak ditampilkan. */
@@ -25,8 +27,10 @@ const IsiPrivasi = ({ simulasi, penanggung }: IsiPrivasiProps) => (
         memakainya.
       </li>
       <li>
-        Kalau akun Google-mu ditautkan: ID akun, email, dan alamat foto
-        profilnya. Ini hanya dipakai untuk masuk, dan tautannya bisa kamu lepas.
+        Kalau kamu masuk atau coba gratis dengan Google: nama, email, ID akun,
+        dan alamat foto profilnya. Ini hanya dipakai untuk masuk, dan supaya
+        satu akun mencoba gratis sekali saja. Tautannya bisa kamu lepas, kecuali
+        kalau tokenmu dibuat dari akun Google itu.
       </li>
     </ul>
     <h3>Rekaman suara</h3>
@@ -59,7 +63,8 @@ const IsiPrivasi = ({ simulasi, penanggung }: IsiPrivasiProps) => (
     <p>
       Riwayat Tanya AI bisa kamu hapus sendiri. Kalau mau semuanya dihapus,
       minta admin menghapus tokenmu. Progres, obrolan, dan tautan Google ikut
-      terhapus. Selama tokennya belum dihapus, datanya tetap disimpan.
+      terhapus. Selama tokennya belum dihapus, datanya tetap disimpan. Setelah
+      coba gratis habis, datanya disimpan paling sedikit {COBA.simpan} hari.
     </p>
     {penanggung && (
       <>
