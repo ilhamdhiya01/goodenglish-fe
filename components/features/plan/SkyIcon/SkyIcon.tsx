@@ -1,6 +1,6 @@
 import React, { useId } from "react";
 
-export type DayPart = "pagi" | "siang" | "sore" | "malam";
+import type { DayPart } from "@/lib/helpers/date.helper";
 
 // The sky beside "Selamat …" on Rencana (desktop), drawn in the 3D app style: a lit
 // gradient ball, a shaded rim, a blurred white gloss, a soft drop shadow.

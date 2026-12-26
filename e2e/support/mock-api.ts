@@ -357,6 +357,8 @@ export interface MockOptions {
 }
 
 export interface MockApi {
+  /** The admin changed this token: later answers use this session. */
+  setSession: (session: SessionData) => void;
   /** Every accepted PUT /me/progress/:key body, in order. */
   puts: { key: string; data: unknown }[];
   /** Saves refused with 409 (versionedProgress). */
@@ -417,8 +419,9 @@ export const installMockApi = async (
   baseURL: string,
   opts: MockOptions = {},
 ): Promise<MockApi> => {
-  const session = opts.session === undefined ? fullSession : opts.session;
+  let session = opts.session === undefined ? fullSession : opts.session;
   const api: MockApi = {
+    setSession: (s) => (session = s),
     puts: [],
     conflicts: [],
     laporan: [],

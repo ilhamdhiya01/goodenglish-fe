@@ -12,7 +12,6 @@ import { ROUTES } from "@/routes";
 export const useSesiCoba = (): {
   session: SessionData | null;
   layar: React.ReactNode;
-  refetch: ReturnType<typeof useSession>["refetch"];
 } => {
   const router = useRouter();
   const { session, isError, isUnauthorized, isFetching, refetch } =
@@ -29,7 +28,6 @@ export const useSesiCoba = (): {
 
   return {
     session: session?.trial ? session : null,
-    refetch,
     layar:
       isError && !isUnauthorized ? (
         <ConnectionError

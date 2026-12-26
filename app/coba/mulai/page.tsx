@@ -1,5 +1,5 @@
-import { Coba } from "@/components/features/coba";
+import Sambutan from "@/components/features/coba/Sambutan";
 
-const MulaiPage = () => <Coba.Sambutan />;
+const MulaiPage = () => <Sambutan />;
 
 export default MulaiPage;
