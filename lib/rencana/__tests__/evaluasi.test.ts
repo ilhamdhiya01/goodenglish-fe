@@ -116,6 +116,17 @@ describe("durasi", () => {
     expect(ctx(MON, [], { durasi: 40 }).jumlah).toBe(8);
   });
 
+  it("free trial: another weekday's steps, also on a weekend", () => {
+    const r = ctx(SAT, [], { hari: 4 });
+    expect(r.akhirPekan).toBe(false);
+    expect(r.langkah.map((l) => l.id)).toEqual(
+      ctx(THU, []).langkah.map((l) => l.id),
+    );
+    expect(r.langkah.find((l) => l.id === "pakai")?.tautan).toContain(
+      "/scenario/roleplay/",
+    );
+  });
+
   it("weekend: only Ulang", () => {
     for (const T of [SAT, SUN]) {
       const r = ctx(T, [], { durasi: 40 });

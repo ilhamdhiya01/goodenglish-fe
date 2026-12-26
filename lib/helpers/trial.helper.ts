@@ -11,6 +11,7 @@ const format = (pilihan: Intl.DateTimeFormatOptions) =>
 const HARI = format({ weekday: "long", day: "numeric", month: "long" });
 const LENGKAP = format({ day: "numeric", month: "long", year: "numeric" });
 const TANGGAL = format({ day: "numeric", month: "long" });
+const PENDEK = format({ day: "numeric", month: "short" });
 
 /** Sedetik sebelum `iso`: masih di hari terakhirnya. */
 const sebelum = (iso: string) => Date.parse(iso) - 1000;
@@ -20,6 +21,9 @@ export const hariTerakhir = (iso: string) => HARI.format(sebelum(iso));
 
 /** "30 Maret 2027" */
 export const tanggalTerakhir = (iso: string) => LENGKAP.format(sebelum(iso));
+
+/** "30 Des" */
+export const tanggalPendek = (iso: string) => PENDEK.format(sebelum(iso));
 
 /** "28–30 Desember" */
 export const rentangCoba = (mulai: string, akhir: string) =>

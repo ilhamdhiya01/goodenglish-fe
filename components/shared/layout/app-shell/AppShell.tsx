@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import Gegi from "@/components/brand/Gegi";
 import AiChat from "@/components/features/ai/AiChat";
+import BilahCoba from "@/components/features/coba/BilahCoba";
 import { Tests } from "@/components/features/tests";
 import ActivityTracker from "@/components/providers/ActivityTracker";
 import GuideHost from "@/components/providers/GuideHost";
@@ -95,12 +96,13 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     refetch: refetchSession,
     isFetching: sessionFetching,
   } = useSession();
+  const trialEnded = !!session?.trial?.ended;
   const {
     progress,
     versions,
     isError: progressError,
     refetch: refetchProgress,
-  } = useProgress(!!session);
+  } = useProgress(!!session && !trialEnded);
   const [retryingProgress, setRetryingProgress] = useState(false);
   const setSession = useAccessStore((s) => s.setSession);
   const { actions, extras } = useAccountActions();
@@ -182,6 +184,24 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   useEffect(() => {
     if (isUnauthorized) router.replace(ROUTES.ACCESS);
   }, [isUnauthorized, router]);
+
+  // Free trial over: only the package screen is left. An app that stays open
+  // at that moment asks for the session again.
+  useEffect(() => {
+    if (trialEnded) router.replace(ROUTES.COBA);
+  }, [trialEnded, router]);
+  const trialEnd =
+    session?.trial && !trialEnded ? session.expiresAt : undefined;
+  useEffect(() => {
+    if (!trialEnd) return;
+    const ms = Date.parse(trialEnd) - Date.now() + 1000;
+    // setTimeout can't wait longer than 2^31 ms.
+    const t = setTimeout(
+      () => void refetchSession(),
+      Math.min(Math.max(ms, 1000), 2 ** 31 - 1),
+    );
+    return () => clearTimeout(t);
+  }, [trialEnd, refetchSession]);
 
   useEffect(() => {
     if (!session || !progress || ready || legacy) return;
@@ -273,10 +293,16 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     };
   }, [ready]);
 
-  // Back from linking a Google account: /plan?google=<result>.
+  // Back from linking a Google account: /plan?google=<result>; from the
+  // package screen once the admin turned the package on: /plan?paket=aktif.
   useEffect(() => {
     if (!ready) return;
     const url = new URL(window.location.href);
+    if (url.searchParams.has("paket")) {
+      toast.success("Paketmu sudah aktif. Selamat belajar lagi!");
+      url.searchParams.delete("paket");
+      window.history.replaceState(null, "", url);
+    }
     const result = url.searchParams.get("google");
     if (!result) return;
     if (result === "linked") toast.success("Akun Google tertaut");
@@ -400,6 +426,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
         <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
           <TopBar actions={actions} hasAi={hasAi} />
           <PageTabs className="max-md:hidden" />
+          {pathname === ROUTES.PLAN && <BilahCoba />}
           <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">
             {/* One h1 per page for screen readers; the visible titles are h2.
                 main is a size container: pages pick one or two columns from

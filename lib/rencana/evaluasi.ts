@@ -46,6 +46,8 @@ export interface KonteksHari extends KonteksMinggu {
   mainPeranTersedia: boolean;
   /** More Ulang cards today than the daily limit. */
   antreanPenuh: boolean;
+  /** The steps of this weekday instead of T's own (free trial). */
+  hari?: Hari;
 }
 
 export interface StatusLangkah {
@@ -183,7 +185,7 @@ export const langkahHariIni = (
 };
 
 export const evaluasiHari = (k: KonteksHari): HasilHari => {
-  const hari = hariDari(k.T);
+  const hari = k.hari ?? hariDari(k.T);
   const akhirPekan = hari === 0 || hari === 6;
   const hariIni = k.laporan.filter((l) => l.day === k.T);
   const dipakai = new Set<string>();

@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
-import { type Durasi, RENCANA } from "@/const/rencana.config";
+import { type Durasi, HARI_COBA, RENCANA } from "@/const/rencana.config";
 import { type Tujuan, TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { VOCAB_SCEN } from "@/lib/content";
 import { cocokTujuan, skenarioUntuk } from "@/lib/helpers/scenario.helper";
 import { streakOf } from "@/lib/helpers/streak.helper";
+import { hariCobaKe } from "@/lib/helpers/trial.helper";
 import { roleplayKeys } from "@/lib/hooks/roleplay/useRoleplayUsage";
 import { useDueMistakeCount, useShellData } from "@/lib/hooks/useShellData";
 import { useToday } from "@/lib/hooks/useToday";
@@ -68,6 +69,8 @@ export const useRencana = () => {
   const laporan = useLaporanStore((s) => s.items);
   const dimuat = useLaporanStore((s) => s.dimuat);
   const menus = useAccessStore((s) => s.session?.menus) ?? NO_MENUS;
+  const mulaiCoba = useAccessStore((s) => s.session?.trial?.startedAt);
+  const hariCoba = mulaiCoba ? HARI_COBA[hariCobaKe(mulaiCoba, T)] : undefined;
   const level = useLevelStore((s) => s.level) as LevelId;
   const minggu = useLevelStore((s) => s.week);
   const plan = usePlanStore((s) => s.plan);
@@ -126,6 +129,7 @@ export const useRencana = () => {
         durasi,
         mainPeranTersedia,
         antreanPenuh,
+        hari: hariCoba,
       }),
     // k's fields are listed one by one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -136,6 +140,7 @@ export const useRencana = () => {
       durasi,
       mainPeranTersedia,
       antreanPenuh,
+      hariCoba,
       k.level,
       k.minggu,
       k.latihan,

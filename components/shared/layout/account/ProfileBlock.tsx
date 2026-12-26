@@ -7,6 +7,7 @@ import Flame from "@/components/ui/flame";
 import { levelName, levelShort } from "@/const/levels.constant";
 import { formatDate } from "@/lib/helpers/date.helper";
 import { dayDone, streakOf } from "@/lib/helpers/streak.helper";
+import { tanggalPendek } from "@/lib/helpers/trial.helper";
 import { useSession } from "@/lib/hooks/auth/useSession";
 import { useToday } from "@/lib/hooks/useToday";
 import { useLevelStore } from "@/stores/useLevelStore";
@@ -126,7 +127,9 @@ const ProfileBlock = ({ variant }: { variant: "side" | "phone" }) => {
         </span>
         {expiring && (
           <span className="truncate text-[12px] text-ink-2">
-            Token habis {formatDate(session.expiresAt!)}
+            {session.trial
+              ? `Coba sampai ${tanggalPendek(session.expiresAt!)}`
+              : `Token habis ${formatDate(session.expiresAt!)}`}
           </span>
         )}
       </div>

@@ -52,6 +52,9 @@ export type Hari = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export const SEN_KAM: Hari[] = [1, 2, 3, 4];
 export const HARI_KERJA: Hari[] = [1, 2, 3, 4, 5];
 export const SEMUA_HARI: Hari[] = [0, 1, 2, 3, 4, 5, 6];
+/** Coba gratis: isi hari ke-1, 2, dan 3, kapan pun mulainya. Menurut kalender,
+ * yang mulai hari Sabtu hanya akan melihat Ulang. */
+export const HARI_COBA: Hari[] = [1, 4, 3];
 export const NAMA_HARI = [
   "Minggu",
   "Senin",
