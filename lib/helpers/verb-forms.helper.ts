@@ -14,6 +14,11 @@ export interface VerbForms {
   ing: string;
 }
 
+/** What to say aloud for a word: "read" (V2, V3) is spelled like V1, and the
+ * voice says that one unless asked for "red". */
+export const spokenForm = (en: string, pron?: string) =>
+  en === "read" && /\bred\b/.test(pron ?? "") ? "red" : en;
+
 /** Untuk dibacakan: buang catatan lafal "/red/" dan ambil varian pertama ("was / were" → "was"). */
 export const strip = (s: string) =>
   s.replace(/\s*\/[^/]*\/\s*/g, "").split(" / ")[0];

@@ -37,7 +37,7 @@ import {
   type TypedResult,
   viaAlternative,
 } from "@/lib/helpers/typed-answer.helper";
-import { formsOf } from "@/lib/helpers/verb-forms.helper";
+import { formsOf, spokenForm } from "@/lib/helpers/verb-forms.helper";
 import { aiWordOf } from "@/lib/hooks/ai/useAiChat";
 import { useExId } from "@/lib/hooks/useExId";
 import { useGradeOnLeave } from "@/lib/hooks/useGradeOnLeave";
@@ -334,7 +334,7 @@ const ReviewPage = React.memo(() => {
       <span className="font-display text-[34px] leading-10 [font-weight:var(--display-weight)] tracking-[-0.015em] wrap-anywhere text-ink max-md:text-4xl max-md:leading-[44px] flat:font-extrabold">
         {item.it[1]}
       </span>
-      <SpeakButton text={item.it[1]} />
+      <SpeakButton text={spokenForm(item.it[1], item.it[2])} />
       {!!item.it[2] && (
         <span className="text-[15px] font-medium text-ink-2 max-md:text-sm max-md:font-normal">
           /{item.it[2]}/

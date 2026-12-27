@@ -29,7 +29,12 @@ import {
 import { ensurePersonalNote } from "@/lib/helpers/personal-note.helper";
 import { itemKey, today } from "@/lib/helpers/storage.helper";
 import { findTarget } from "@/lib/helpers/target.helper";
-import { formsLine, formsOf, strip } from "@/lib/helpers/verb-forms.helper";
+import {
+  formsLine,
+  formsOf,
+  spokenForm,
+  strip,
+} from "@/lib/helpers/verb-forms.helper";
 import { aiWordOf } from "@/lib/hooks/ai/useAiChat";
 import { useExId } from "@/lib/hooks/useExId";
 import { useJumpToWord } from "@/lib/hooks/useJumpToWord";
@@ -107,7 +112,9 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
   const hasSyn = !!syn && syn !== "—";
   // What "Dengarkan bentuknya" reads: the word, then its V2 and V3.
   const formsSpoken =
-    !v || same ? en : [en, strip(v[0]), strip(v[1])].join(", ");
+    !v || same
+      ? spokenForm(en, pron)
+      : [en, ...[v[0], v[1]].map((f) => spokenForm(strip(f), f))].join(", ");
 
   const showOwn = open || !!own;
   const hasOwn = !!own;
@@ -310,6 +317,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
       {proving ? (
         <KnownProof
           en={en}
+          say={spokenForm(en, pron)}
           id={id}
           type={t}
           ex={ex}
@@ -366,7 +374,7 @@ const WordCard = React.memo(({ k, it, focused }: Props) => {
                 {/* Phones: a round speaker at the right end of the row. */}
                 <SpeakButton
                   phoneLg
-                  text={en}
+                  text={spokenForm(en, pron)}
                   className="max-md:order-last max-md:ml-auto md:size-[30px]!"
                 />
                 {!!pron && (

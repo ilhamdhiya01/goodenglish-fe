@@ -138,7 +138,9 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   saat offline). Tanpa audio dari server, `speech.helper` membaca dengan suara browser;
   pembicara pria memakai suara pria, atau nada lebih rendah bila browser tidak punya.
   Kecepatan di bawah `CLEAN_SPEED` (0,8) diminta 0,8 lalu di-`stretch` di HP. Tidak ada lagi
-  model di perangkat. Di e2e `/tts` selalu 503.
+  model di perangkat. Di e2e `/tts` selalu 503. Balasan AI di Main peran dibacakan per
+  kalimat (`speakReply`), karena belum pernah dibuat server. "read" bentuk lampau dikirim
+  sebagai "red" (`spokenForm`).
 - Mesin suaranya (Kokoro atau Supertonic) dipilih BE. Versinya datang lewat `ttsVersion` di
   data sesi, dikirim balik sebagai `v`, dan ikut di kunci simpanan (memori dan Cache Storage
   `tts-audio-v2`, maks 400 entri), jadi audio dua mesin tidak pernah tercampur. Bila header

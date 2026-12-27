@@ -18,9 +18,8 @@ const KELUAR = join(AKAR, "public/landing/suara");
 const TTS = "http://127.0.0.1:8201/speak";
 const LAJU = 0.95; // "Normal" di aplikasi
 
-// Supertonic membaca "live" sebagai /laɪv/. Pasangan leave butuh /lɪv/.
-// "Dimas" sendirian terdengar "Demis".
-const DIBACA = { live: "liv", Dimas: "Deemas" };
+// "Dimas" sendirian terdengar "Demis". ("live" sudah diurus containernya.)
+const DIBACA = { Dimas: "Deemas" };
 
 // Node tidak mengenal alamat "@/…" dan impor tanpa akhiran.
 registerHooks({

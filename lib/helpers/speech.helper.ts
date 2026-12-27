@@ -55,6 +55,7 @@ const browserSay = (
   id: object,
   speed = useTtsStore.getState().speed,
   voice?: string,
+  shown = text,
 ): Promise<boolean> =>
   new Promise((resolve) => {
     const synth = window.speechSynthesis;
@@ -75,7 +76,7 @@ const browserSay = (
       if (settled) return;
       settled = true;
       clearTimeout(guard);
-      if (now?.id === id && now.text === text) setNow(null);
+      if (now?.id === id && now.text === shown) setNow(null);
       resolve(ok);
     };
     // Some browsers never fire "end": don't wait forever.
@@ -84,11 +85,11 @@ const browserSay = (
       2000 + (text.split(/\s+/).length * 700) / u.rate,
     );
     u.onstart = () => {
-      if (now?.id === id) setNow({ id, text, phase: "playing" });
+      if (now?.id === id) setNow({ id, text: shown, phase: "playing" });
     };
     u.onend = () => finish(true);
     u.onerror = () => finish(false);
-    setNow({ id, text, phase: "preparing" });
+    setNow({ id, text: shown, phase: "preparing" });
     synth.speak(u);
   });
 
@@ -101,27 +102,30 @@ const say = async (
   id: object,
   speed?: number,
   voice?: string,
+  // What the speaker buttons know it by, when `text` is a part of it.
+  shown = text,
 ): Promise<boolean> => {
-  setNow({ id, text, phase: "preparing" });
+  setNow({ id, text: shown, phase: "preparing" });
   try {
     const finished = await playText(
       text,
       () => {
-        if (now?.id === id) setNow({ id, text, phase: "playing" });
+        if (now?.id === id) setNow({ id, text: shown, phase: "playing" });
       },
       speed,
       voice,
     );
     if (finished !== null) return finished;
     // Awaited, so `finally` doesn't clear what browserSay shows.
-    if (browserVoiceOk()) return await browserSay(text, id, speed, voice);
+    if (browserVoiceOk())
+      return await browserSay(text, id, speed, voice, shown);
     reportError();
     return false;
   } catch {
     reportError();
     return false;
   } finally {
-    if (now?.id === id && now.text === text) setNow(null);
+    if (now?.id === id && now.text === shown) setNow(null);
   }
 };
 
@@ -160,6 +164,40 @@ export const speakAll = async (texts: SpeakLine[]): Promise<boolean> => {
     if (!finished) return false;
   }
   return true;
+};
+
+const ABBREVIATION = /\b(Mr|Mrs|Ms|Dr|St|No|[A-Z])\.$/;
+/** The sentences of an AI reply; one too short to be worth a request of its
+ * own ("Sure!") stays with the next. */
+export const replyParts = (text: string): string[] => {
+  const parts: string[] = [];
+  for (const s of text
+    .trim()
+    .replace(/([.!?]["”’)]*)\s+(?=["“‘(]?[A-Z])/g, "$1\n")
+    .split("\n")) {
+    const last = parts.length - 1;
+    if (
+      last >= 0 &&
+      (parts[last].length < 25 || ABBREVIATION.test(parts[last]))
+    )
+      parts[last] += " " + s;
+    else parts.push(s);
+  }
+  return parts;
+};
+
+/** Read an AI reply. New to the server, so it is made sentence by sentence:
+ * the first is heard while the next is made, and none takes longer than the
+ * server is waited for. Shown as one text. */
+export const speakReply = async (text: string, opts?: SpeakOptions) => {
+  if (!text.trim()) return;
+  record(text);
+  const id = {};
+  const parts = replyParts(text);
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i + 1]) void generate(parts[i + 1], opts?.voice, opts?.speed);
+    if (!(await say(parts[i], id, opts?.speed, opts?.voice, text))) return;
+  }
 };
 
 export const stopSpeaking = () => {

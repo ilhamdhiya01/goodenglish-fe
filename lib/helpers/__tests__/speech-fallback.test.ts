@@ -10,7 +10,8 @@ vi.mock("@/lib/tts/audio", () => ({
   stopAudio: vi.fn(),
 }));
 
-const { speak } = await import("../speech.helper");
+const { replyParts, speak, speakingText, speakReply } =
+  await import("../speech.helper");
 const { useTtsStore } = await import("@/stores/useTtsStore");
 const { VOICE_M } = await import("@/lib/tts/voices");
 
@@ -103,5 +104,46 @@ describe("voice fallback", () => {
     speak("I work here.");
     await vi.waitFor(() => expect(playText).toHaveBeenCalledTimes(1));
     expect(spoken).toHaveLength(0);
+  });
+});
+
+describe("an AI reply", () => {
+  it("is cut into sentences, not at prices, names or a short start", () => {
+    expect(
+      replyParts(
+        "Sure! That's $3.50 for the large one. Mr. Clarke will bring it to your table. Anything else?",
+      ),
+    ).toEqual([
+      "Sure! That's $3.50 for the large one.",
+      "Mr. Clarke will bring it to your table.",
+      "Anything else?",
+    ]);
+    expect(replyParts("Hi.")).toEqual(["Hi."]);
+    expect(replyParts("so what do you think")).toEqual([
+      "so what do you think",
+    ]);
+  });
+
+  it("plays its sentences in order, shown as one text, until stopped", async () => {
+    const text =
+      "I understand how you feel about it. What would you like to do?";
+    const shown: (string | null)[] = [];
+    playText.mockImplementation(async (_t, onStart) => {
+      (onStart as () => void)();
+      shown.push(speakingText());
+      return true;
+    });
+    await speakReply(text, { speed: 0.6 });
+    expect(playText.mock.calls.map((c) => [c[0], c[2]])).toEqual([
+      ["I understand how you feel about it.", 0.6],
+      ["What would you like to do?", 0.6],
+    ]);
+    expect(shown).toEqual([text, text]);
+    expect(speakingText()).toBeNull();
+
+    playText.mockClear();
+    playText.mockResolvedValueOnce(false);
+    await speakReply(text);
+    expect(playText).toHaveBeenCalledTimes(1);
   });
 });
