@@ -526,10 +526,6 @@ export const installMockApi = async (
       api.server[k] = { data, version: clock };
   }
 
-  // The AI voice model (±90 MB from Hugging Face) is never downloaded in
-  // tests: speaking is checked through window.__spoken (spyOnSpeech).
-  await context.route("https://huggingface.co/**", (route) => route.abort());
-
   await context.route(`**${API}/**`, async (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname.slice(API.length);
@@ -1039,8 +1035,8 @@ export const installMockApi = async (
       }
     }
 
-    // No server voice in tests: speaker buttons fall back as before (the
-    // model is aborted above), and window.__spoken still records them.
+    // No server voice in tests: speaking is checked through window.__spoken
+    // (spyOnSpeech).
     if (path === "/tts")
       return json(route, { errors: [{ message: "tts_unavailable" }] }, 503);
 

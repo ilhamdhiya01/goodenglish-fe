@@ -1,7 +1,10 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-// Audio from the server first (GET /tts); the model only when it has none.
+import type { SessionData } from "@/lib/types/session.types";
+
+// Audio from the server (GET /tts), kept under the voice version it speaks with.
 vi.stubGlobal("caches", {
+  delete: async () => true,
   open: async () => ({
     match: async () => undefined,
     put: async () => {},
@@ -34,36 +37,35 @@ vi.stubGlobal(
     };
   },
 );
-// Counts model loads: the worker is only made when the model is needed.
-let workers = 0;
-vi.stubGlobal(
-  "Worker",
-  class {
-    constructor() {
-      workers++;
-    }
-    postMessage() {}
-  },
-);
-
 const fetchMock = vi.fn();
 vi.stubGlobal("fetch", fetchMock);
 
-const { generate } = await import("../kokoro");
+const { generate } = await import("../audio");
+const { useAccessStore } = await import("@/stores/useAccessStore");
 
-const ok = () => Promise.resolve(new Response(new ArrayBuffer(8)));
+// A server speaking with `v`; none = a backend from before versions.
+const speaks = (v?: string) => () =>
+  Promise.resolve(
+    new Response(
+      new ArrayBuffer(8),
+      v ? { headers: { "X-TTS-Version": v } } : {},
+    ),
+  );
+const ok = speaks();
+const session = (ttsVersion?: string) =>
+  useAccessStore.setState({ session: { ttsVersion } as SessionData });
 const urlOf = (i = 0) => new URL(fetchMock.mock.calls[i][0], "http://x");
 
 beforeEach(() => {
   fetchMock.mockReset();
-  workers = 0;
+  useAccessStore.setState({ session: null });
   Object.defineProperty(navigator, "onLine", {
     value: true,
     configurable: true,
   });
 });
 
-it("plays the server's audio without loading the model, with the session cookie", async () => {
+it("plays the server's audio, asked for with the session cookie", async () => {
   fetchMock.mockImplementation(ok);
   const buf = (await generate(
     "We want it.",
@@ -77,9 +79,9 @@ it("plays the server's audio without loading the model, with the session cookie"
     text: "We want it.",
     voice: "am_michael",
     speed: "0.95",
+    v: "kokoro",
   });
   expect(fetchMock.mock.calls[0][1]).toMatchObject({ credentials: "include" });
-  expect(workers).toBe(0);
   // Kept: the same line again asks nobody.
   await generate("We want it.", "am_michael", 0.95);
   expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -103,12 +105,11 @@ it("asks for a slow line at the clean pace and stretches it here", async () => {
   expect(buf.data.length / RATE).toBeCloseTo(0.8 / 0.6, 1);
 });
 
-it("gives null without the model when the server has no audio", async () => {
+it("gives null when the server has no audio", async () => {
   fetchMock.mockResolvedValue(new Response("{}", { status: 503 }));
-  expect(await generate("Not there.", "af_heart", 0.95, false)).toBeNull();
+  expect(await generate("Not there.", "af_heart", 0.95)).toBeNull();
   fetchMock.mockRejectedValue(new TypeError("fetch failed"));
-  expect(await generate("Not there.", "af_heart", 0.95, false)).toBeNull();
-  expect(workers).toBe(0);
+  expect(await generate("Not there.", "af_heart", 0.95)).toBeNull();
 });
 
 it("skips the server when offline", async () => {
@@ -116,6 +117,34 @@ it("skips the server when offline", async () => {
     value: false,
     configurable: true,
   });
-  expect(await generate("Offline.", "af_heart", 0.95, false)).toBeNull();
+  expect(await generate("Offline.", "af_heart", 0.95)).toBeNull();
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("never plays one voice from what was kept of another, tab still open", async () => {
+  const S = "supertonic3-r1";
+  const asked = () =>
+    urlOf(fetchMock.mock.calls.length - 1).searchParams.get("v");
+  session("kokoro");
+  fetchMock.mockImplementation(speaks("kokoro"));
+  const kokoro = await generate("Switch.", "af_heart", 0.95);
+
+  // The server changes its voice. What was kept still plays until a line
+  // brings the news, and that line isn't kept under the old version.
+  fetchMock.mockImplementation(speaks(S));
+  expect(await generate("Switch.", "af_heart", 0.95)).toBe(kokoro);
+  await generate("News.", "af_heart", 0.95);
+  expect(asked()).toBe("kokoro");
+  expect(useAccessStore.getState().session?.ttsVersion).toBe(S);
+  const supertonic = await generate("Switch.", "af_heart", 0.95);
+  expect(supertonic).not.toBe(kokoro);
+  expect(asked()).toBe(S);
+  await generate("News.", "af_heart", 0.95);
+  expect(asked()).toBe(S);
+
+  // And back, slow lines too.
+  fetchMock.mockImplementation(speaks("kokoro"));
+  await generate("Back.", "af_heart", 0.6);
+  expect(useAccessStore.getState().session?.ttsVersion).toBe("kokoro");
+  expect(await generate("Switch.", "af_heart", 0.95)).toBe(kokoro);
 });

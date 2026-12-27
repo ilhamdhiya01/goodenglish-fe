@@ -10,7 +10,6 @@ import { Tests } from "@/components/features/tests";
 import ActivityTracker from "@/components/providers/ActivityTracker";
 import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
-import TtsBootstrap from "@/components/providers/TtsBootstrap";
 import WebVitals from "@/components/providers/WebVitals";
 import ConnectionError from "@/components/shared/connection-error";
 import IosInstallSheet from "@/components/shared/install";
@@ -398,7 +397,6 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     // icon rail) | page. The page scrolls the document; the side columns
     // stick under the bar.
     <div data-app-shell className="min-h-dvh">
-      <TtsBootstrap />
       <WebVitals />
       <RencanaWriter />
       <ActivityTracker />

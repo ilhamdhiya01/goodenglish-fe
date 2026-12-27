@@ -133,19 +133,18 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   Web-vitals memakai `Math.random`, jadi kuis di tes visual (seedRandom) mendapat urutan
   acak yang bergeser bila jumlah pemanggilnya berubah.
 
-- Perangkat TTS dipilih satu tempat: `pickDevice()` di `lib/tts/kokoro.ts` (WebGPU + fp32
-  hanya bila ada adapter dan bukan HP lemah; selain itu WASM + q8). HP lemah
-  (`deviceMemory ≤ 4` atau `hardwareConcurrency ≤ 4`) tidak mengunduh model otomatis; contoh
-  di "Kecepatan suara" yang memulainya. Audio yang dibuat disimpan di Cache Storage
-  `tts-audio-v1` (maks 400 entri).
-- Suara diambil dari server dulu (`GET /tts`, BE modul `tts` + container Kokoro `tts/`):
-  dibuat sekali per teks+voice+kecepatan dan dipakai bersama. `generate()` di
-  `lib/tts/kokoro.ts`: cache → server (batas 6 detik, dilewati saat offline) → model di HP.
-  Kecepatan di bawah `CLEAN_SPEED` (0,8) diminta 0,8 lalu di-`stretch` di HP. Model belum
-  siap: suara server kalau ada, kalau tidak suara browser (tidak menunggu unduhan model).
-  Di e2e `/tts` selalu 503, jadi alurnya sama seperti tanpa server.
+- Suara dibuat server (`GET /tts`, BE modul `tts`): sekali per teks+voice+kecepatan, dipakai
+  bersama. `generate()` di `lib/tts/audio.ts`: simpanan → server (batas 6 detik, dilewati
+  saat offline). Tanpa audio dari server, `speech.helper` membaca dengan suara browser;
+  pembicara pria memakai suara pria, atau nada lebih rendah bila browser tidak punya.
+  Kecepatan di bawah `CLEAN_SPEED` (0,8) diminta 0,8 lalu di-`stretch` di HP. Tidak ada lagi
+  model di perangkat. Di e2e `/tts` selalu 503.
+- Mesin suaranya (Kokoro atau Supertonic) dipilih BE. Versinya datang lewat `ttsVersion` di
+  data sesi, dikirim balik sebagai `v`, dan ikut di kunci simpanan (memori dan Cache Storage
+  `tts-audio-v2`, maks 400 entri), jadi audio dua mesin tidak pernah tercampur. Bila header
+  `X-TTS-Version` berbeda, audionya diputar tanpa disimpan dan sesi pindah ke versi baru.
 - Dua voice saja, tanpa pilihan pelajar: semua dibaca `VOICE_F` (`af_heart`), pria di
-  dialog `VOICE_M` (`am_michael`), di `lib/tts/kokoro.types.ts`. Kecepatan global hanya
+  dialog `VOICE_M` (`am_michael`), di `lib/tts/voices.ts`. Kecepatan global hanya
   Normal (0,95) / Pelan (0,6); simpanan lama dipetakan oleh `speedFrom()` di
   `useTtsStore` (Agak pelan → Pelan, Cepat → Normal). Tujuannya: tiap teks paling banyak
   2 file di server, dipakai bersama semua pelajar.

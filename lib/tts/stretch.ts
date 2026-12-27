@@ -1,8 +1,8 @@
 // Slows speech down without lowering its pitch (WSOLA: overlapping 30 ms
 // frames taken from the input at a slower pace, each shifted a little to
 // line up with the previous one so they join without echo or clicks).
-// Kokoro itself mumbles a sound before the first word when asked for a very
-// slow pace ("It sounds nice…"), so slow lines are made at a clean pace and
+// A voice asked for a very slow pace adds sounds of its own (Kokoro did:
+// "It sounds nice…"), so slow lines are made at a clean pace and
 // stretched here.
 
 /** `x` made `factor` times longer (factor > 1), same pitch. */

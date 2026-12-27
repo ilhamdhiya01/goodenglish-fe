@@ -65,6 +65,9 @@ export interface SessionData {
   googleOnly?: boolean;
   /** Key for "Pengingat belajar" push; ""/absent = the backend has it off. */
   pushKey?: string;
+  /** The voice GET /tts speaks with now (lib/tts/audio). Optional: older
+   * backends. */
+  ttsVersion?: string;
 }
 
 export interface RedeemPayload {
