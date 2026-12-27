@@ -108,6 +108,8 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `e2e/screens.spec.ts`
 - `e2e/dev-ui.spec.ts`
 - `e2e/dev-ui-phone.spec.ts`
+- `e2e/gerakan.spec.ts`
+- `e2e/skeleton.spec.ts`
 - `e2e/global-setup.ts`
 - `e2e/a11y-baseline.json`
 
@@ -171,6 +173,27 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
     termuat di aplikasi. Suasana `/coba` mengikuti `dayPart()`.
   - Token coba tidak pernah melihat tulisan tokennya, jadi "lepas tautan Google"
     disembunyikan (`googleOnly`).
+- Sheet (`components/ui/sheet`) tanpa ✕ di HP: ditutup dengan ditarik turun (dari
+  gagang, judul, atau isi yang sudah di paling atas), mengetuk gagang, latar gelap,
+  atau Escape. Lewat 30% tinggi atau usapan cepat = tutup. Sheet berisi ketikan
+  memakai `unsaved`: `null` selama belum ada yang berubah, terisi = ditanya dulu.
+  Layar penuh (`PhoneScreen`, Tema, Akun Google, Pengingat) tetap punya tombolnya.
+- Tarik untuk memuat ulang (`layout/pull-refresh`, HP): hanya di Rencana, Kosakata,
+  Bacaan, Menyimak, dan Progres (`PAGES`), tidak di halaman mengerjakan. Progres
+  perangkat ini dikirim dulu, baru sesi (paket), progres, laporan, bacaan, dan audio
+  diambil lagi. Gagal = isinya tetap, dengan notifikasi. Bawaan browser dimatikan lewat
+  `overscroll-behavior` di `globals.css`, jadi `[data-app-shell]` harus tetap ada.
+- Skeleton (`components/ui/skeleton`: `Skeleton` + `Bone`): blok di tempat isi yang
+  sedang dimuat, tanpa Gegi dan tanpa teks yang terlihat. Satu gerakan (`.bone` di
+  `globals.css`), satu blok beraksen di tempat tombol utama, dan baru tampil setelah
+  200 ms. Dipakai untuk data yang diambil dari server saja; pindah menu yang isinya
+  sudah ada tidak memakainya.
+  - Saat aplikasi dibuka: `layout/app-skeleton` menggambar bingkai `AppShell` (juga dari
+    server, sebelum skrip jalan). Menunya dari sesi, kalau belum ada dari kunjungan
+    terakhir (`ge-menu-v1`, `useSavedMenus`; dihapus saat keluar).
+  - Bentuk tiap halaman ada di `*Skeleton.tsx` di folder menunya. **Mengubah susunan
+    halaman = ubah juga skeletonnya**; tempat tombol utamanya dijaga
+    `e2e/skeleton.spec.ts`.
 - Kolom pencarian di bar atas `minmax(220px, min(560px, 36vw))`.
 - Jejak halaman di bar atas (`top-bar/JejakHalaman`): nama menunya, atau isi
   `useJejakStore` untuk menu yang punya layar di dalamnya. Kolom
@@ -215,6 +238,7 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   scroll-lock, speech-fallback), BE `src/modules/{auth,progress}/*.spec.ts`.
 - E2E: `shell.spec.ts`, `access.spec.ts`, `coba.spec.ts`, `tujuan.spec.ts`, `exams.spec.ts`
   (alur pembuka), `themes.spec.ts`, `sync.spec.ts`,
+  `gerakan.spec.ts` (sheet dan tarik untuk memuat ulang, dengan sentuhan), `skeleton.spec.ts`,
   `a11y.spec.ts`, lalu `e2e:visual` (baseline di-gitignore; cadangkan dulu).
 
 ## Fokus audit

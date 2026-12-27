@@ -7,6 +7,7 @@ import React, { useSyncExternalStore } from "react";
 import Gegi from "@/components/brand/Gegi";
 import PageHead from "@/components/ui/page-head";
 import { PulseOrb } from "@/components/ui/play-pulse/PlayPulse";
+import Skeleton from "@/components/ui/skeleton";
 import { levelName } from "@/const/levels.constant";
 import { tujuanLabel } from "@/const/tujuan.constant";
 import {
@@ -26,6 +27,8 @@ import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { audioScores, useListeningStore } from "@/stores/useListeningStore";
 import { useTujuan } from "@/stores/usePlanStore";
+
+import { TodayAudioBones, WeekAudioBones } from "../ListeningSkeleton";
 
 const H2 = "m-0 text-base font-bold text-ink";
 
@@ -211,13 +214,9 @@ const ListeningHome = () => {
   const days = weekDays();
 
   const todayCard = isLoading ? (
-    <Center>
-      <span
-        aria-hidden
-        className="size-9 animate-spin rounded-full border-[3px] border-track border-t-accent"
-      />
-      Menyiapkan audio…
-    </Center>
+    <Skeleton label="Menyiapkan audio…">
+      <TodayAudioBones />
+    </Skeleton>
   ) : isError ? (
     <Center>
       <span>
@@ -294,7 +293,11 @@ const ListeningHome = () => {
   const doneDays = audioDays.filter((d) => doneOn(d).done > 0).length;
   const best = syarat?.nilai;
 
-  const weekCard = !isLoading && !isError && (
+  const weekCard = isLoading ? (
+    <Skeleton className="@max-[60rem]:order-2">
+      <WeekAudioBones />
+    </Skeleton>
+  ) : isError ? null : (
     <section className="flex flex-col gap-2 @max-[60rem]:order-2">
       <h2 className={H2}>Minggu ini</h2>
       <div className="flex flex-col gap-3 rounded-[12px] border border-line bg-surface p-3.5 lg:gap-3.5 lg:p-4">

@@ -10,6 +10,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- Tarik halaman ke bawah untuk memuat ulang di HP (Rencana, Kosakata, Bacaan, Menyimak, Progres). Paket yang baru diaktifkan admin langsung terlihat tanpa menutup aplikasi.
 - Landing page di `/` untuk yang belum masuk: demo pesan kopi yang salahnya muncul lagi besok pagi, situasi per tujuan, contoh satu hari belajar di HP dan komputer, contoh latihan, level, simulasi tes, cara beli, tanya jawab, dan kebijakan privasi (`/#privasi`). Yang sudah masuk tetap langsung ke Rencana.
 - Harga di landing page: Basic Rp35 ribu tanpa AI dan Premium Rp55 ribu dengan AI, sekali bayar. Tombol beli membuka chat admin dengan pesan yang sudah terisi.
 - **Coba gratis 3 hari dengan akun Google**, langsung dari landing page atau layar masuk, tanpa menunggu admin. Isinya seperti Premium dengan 5 pertanyaan AI dan 1 sesi Main peran sehari. Rencana menampilkan sisa harinya. Yang tidak punya akun Google bisa meminta lewat WhatsApp. `[butuh BE]`
@@ -28,6 +29,8 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Lembar bawah di HP tidak lagi memakai tombol ✕: cukup ditarik ke bawah, atau ketuk bagian gelapnya. Kalau ada ketikan yang belum disimpan, ditanya dulu.
+- Saat aplikasi, daftar Bacaan dan Menyimak, atau satu teks dan audio sedang dimuat, yang tampil adalah bentuk halamannya, bukan layar kosong dengan tulisan "Memuat…". Menunya langsung bisa dipakai.
 - Tanpa menu Tanya AI, jawaban Writing dan Speaking di **Simulasi tes** tidak lagi dinilai AI. Ini berlaku untuk paket Basic dan untuk token lama yang menu AI-nya dimatikan. `[butuh BE]`
 - Kalimat landing page lebih santai, urutan bagiannya diganti, dan waktu tiap simulasi tes tampil sebagai bar.
 - Ulang dibatasi 30 kartu per hari, kata dan kesalahan digabung. Kata yang baru saja lupa muncul dulu, lalu yang paling lama terlambat; sisanya di hari berikutnya, dan "Ulang 30 lagi" menambah untuk hari itu. Angka di menu dan di Progres ikut batas ini. Langkah Ulang di Rencana tetap selesai di 20 kartu.

@@ -4,7 +4,6 @@ import classNames from "classnames";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-import Gegi from "@/components/brand/Gegi";
 import AiChat from "@/components/features/ai/AiChat";
 import BilahCoba from "@/components/features/coba/BilahCoba";
 import { Tests } from "@/components/features/tests";
@@ -36,6 +35,7 @@ import {
   setTimeZone,
   today,
 } from "@/lib/helpers/storage.helper";
+import { saveMenus } from "@/lib/hooks/auth/useSavedMenus";
 import { useSession } from "@/lib/hooks/auth/useSession";
 import { useProgress } from "@/lib/hooks/progress/useProgress";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
@@ -60,11 +60,13 @@ import { useShellStore } from "@/stores/useShellStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 import { useAccountActions } from "../account/useAccountActions";
+import AppSkeleton from "../app-skeleton";
 import ImportPrompt from "../import-prompt";
 import BottomNav from "../nav/BottomNav";
 import IconRail from "../nav/IconRail";
 import Sidebar from "../nav/Sidebar";
 import PageTabs from "../page-tabs/PageTabs";
+import PullRefresh from "../pull-refresh";
 import RightPanel from "../right-panel/RightPanel";
 import ScrollTopButton from "../scroll-top-button";
 import TopBar from "../top-bar";
@@ -82,10 +84,10 @@ interface AppShellProps {
 
 // Page frame. ≥1100px: sidebar + top row (search, ⋯, Tanya AI); 700–1099px:
 // icon rail + the same top row; <700px: a sticky top bar and a bottom nav.
-// Then the "Hari ini" line and the route content. It renders nothing until
-// the device session and the token's progress are loaded, so every store
-// starts from server data and the server render never disagrees with the
-// client.
+// Then the "Hari ini" line and the route content. Until the device session
+// and the token's progress are loaded only a skeleton shows (AppSkeleton), so
+// every store starts from server data and the server render never disagrees
+// with the client.
 const AppShell = React.memo(({ children }: AppShellProps) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -213,6 +215,11 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     if (!ready || !session) return;
     void useSharedWordsStore.getState().refresh(session.levels);
   }, [ready, session]);
+
+  // Next time the menus show while the app is still loading (AppSkeleton).
+  useEffect(() => {
+    if (session) saveMenus(session.menus);
+  }, [session]);
 
   // "Pengingat belajar" on this device: the server learns of a new session
   // (a sign-in lasts 30 days) or a changed subscription.
@@ -382,12 +389,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const column = hasPanel && wide && rightOpen;
 
   if (!ready || !packs || !menuAllowed) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 text-[13px] font-semibold text-ink-2">
-        <Gegi mood="belajar" size={96} />
-        Memuat…
-      </div>
-    );
+    return <AppSkeleton menus={session?.menus} />;
   }
 
   return (
@@ -395,7 +397,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     // globals.css. ≥700px: the frame's bar across the top, then sidebar (or
     // icon rail) | page. The page scrolls the document; the side columns
     // stick under the bar.
-    <div className="min-h-dvh">
+    <div data-app-shell className="min-h-dvh">
       <TtsBootstrap />
       <WebVitals />
       <RencanaWriter />
@@ -425,6 +427,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
             doesn't stop halfway (wider, the grid row stretches it). */}
         <div className="flex min-w-0 flex-col notebook-page max-md:min-h-dvh">
           <TopBar actions={actions} hasAi={hasAi} />
+          {phone && <PullRefresh />}
           <PageTabs className="max-md:hidden" />
           {pathname === ROUTES.PLAN && <BilahCoba />}
           <main className="@container mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 pt-[18px] pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-20">

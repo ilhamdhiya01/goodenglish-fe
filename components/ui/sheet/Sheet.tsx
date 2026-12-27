@@ -1,95 +1,103 @@
 "use client";
 
 import classNames from "classnames";
-import React, { useRef } from "react";
+import React from "react";
 import { createPortal } from "react-dom";
-import { LuX } from "react-icons/lu";
 
-import IconButton from "../icon-button";
+import { confirmDialog, type ConfirmOptions } from "@/stores/useConfirmStore";
+
 import { useDialog } from "../modal/useDialog";
+import { useSheetDrag } from "./useSheetDrag";
 
 interface SheetProps {
   /** Accessible name; also shown as the sheet's title. */
   label: string;
   onClose: () => void;
-  /** Accessible name of the close button. */
+  /** Accessible name of the handle (a tap on it closes too). */
   closeLabel?: string;
   /** Extra classes for the title. */
   titleClassName?: string;
-  /** Extra classes for the handle and title row. */
-  headClassName?: string;
   /** Phones: no title row (the content heads itself, as Arti kata's word
-   * does); tap outside or Escape closes. */
+   * does). */
   untitled?: boolean;
+  /** A sheet to type in: null while nothing changed, else the question to ask
+   * before closing it. */
+  unsaved?: ConfirmOptions | null;
   children: React.ReactNode;
 }
 
 // Bottom sheet (phone menus: level, week, vocab modes). Same
 // behavior as Modal — Escape / tap outside closes, focus stays inside —
-// sliding up from the bottom edge, clear of the home bar. Phones also get a
-// close button beside the title.
+// sliding up from the bottom edge, clear of the home bar. No close button: it
+// is pulled down, or its handle tapped (useSheetDrag).
 const Sheet = ({
   label,
   onClose,
   closeLabel = "Tutup",
   titleClassName,
-  headClassName,
   untitled,
+  unsaved,
   children,
 }: SheetProps) => {
-  const boxRef = useRef<HTMLDivElement>(null);
-  useDialog(boxRef, onClose);
+  const close = (speed?: number) => {
+    if (!unsaved) return leave(speed);
+    settle();
+    void confirmDialog(unsaved).then((ok) => ok && leave());
+  };
+  const { boxRef, scrimRef, headRef, bodyRef, leave, settle, dragged } =
+    useSheetDrag({
+      typing: unsaved !== undefined,
+      onRelease: close,
+      onLeft: onClose,
+    });
+  useDialog(boxRef, close);
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex animate-[fade-in_200ms_var(--ease-lompat)] items-end justify-center bg-scrim"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <div className="fixed inset-0 z-50 flex items-end justify-center">
+      <div
+        ref={scrimRef}
+        aria-hidden
+        className="absolute inset-0 animate-[fade-in_200ms_var(--ease-lompat)] bg-scrim"
+        onMouseDown={() => close()}
+      />
       <div
         ref={boxRef}
         role="dialog"
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className="flex max-h-[85vh] w-full max-w-[520px] animate-[sheet-up_200ms_var(--ease-lompat)] flex-col rounded-t-xl border-2 border-b-0 border-line bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-overlay outline-none max-md:rounded-t-(--sheet-radius) max-md:pb-[max(28px,env(safe-area-inset-bottom))] flat:border-0"
+        // after: the paper under it, seen when it is pulled up a little.
+        className="relative flex max-h-[85vh] w-full max-w-[520px] animate-[sheet-up_200ms_var(--ease-lompat)] flex-col rounded-t-xl border-2 border-b-0 border-line bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-overlay outline-none after:absolute after:inset-x-0 after:top-full after:h-20 after:bg-surface max-md:rounded-t-(--sheet-radius) max-md:pb-[max(28px,env(safe-area-inset-bottom))] flat:border-0"
       >
         <div
+          ref={headRef}
           className={classNames(
-            "flex flex-col items-center gap-3 px-4 pt-2.5 pb-2 max-md:gap-[18px] max-md:px-5 max-md:pb-[18px]",
-            untitled && "max-md:pb-2.5",
-            headClassName,
+            "group/head flex cursor-grab touch-none flex-col items-center gap-3 px-4 pt-2.5 pb-2 select-none active:cursor-grabbing max-md:gap-1 max-md:px-5 max-md:pt-0 max-md:pb-3.5",
+            untitled && "max-md:pb-0.5",
           )}
         >
-          <span
-            aria-hidden
-            className="h-1.5 w-10 rounded-full bg-line max-md:h-1"
-          />
+          <button
+            type="button"
+            aria-label={closeLabel}
+            onClick={() => !dragged.current && close()}
+            className="flex cursor-[inherit] items-center justify-center rounded-md focus-ring max-md:h-7 max-md:w-22"
+          >
+            <span className="h-1.5 w-10 rounded-full bg-line transition-[width,opacity] duration-150 max-md:h-[5px] max-md:bg-ink-3 max-md:opacity-75 max-md:group-active/head:w-12 max-md:group-active/head:opacity-100" />
+          </button>
           <span
             className={classNames(
-              "flex w-full items-center justify-between gap-3",
+              "w-full text-base leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] max-md:font-extrabold",
               untitled && "max-md:hidden",
+              titleClassName,
             )}
           >
-            <span
-              className={classNames(
-                "text-base leading-[22px] font-semibold text-ink max-md:text-xl max-md:leading-[26px] max-md:font-extrabold",
-                titleClassName,
-              )}
-            >
-              {label}
-            </span>
-            <IconButton
-              aria-label={closeLabel}
-              onClick={onClose}
-              className="md:hidden"
-            >
-              <LuX aria-hidden size={20} />
-            </IconButton>
+            {label}
           </span>
         </div>
-        <div className="flex flex-col gap-1 overflow-y-auto px-4 max-md:px-5">
+        <div
+          ref={bodyRef}
+          className="flex flex-col gap-1 overflow-y-auto overscroll-contain px-4 max-md:px-5"
+        >
           {children}
         </div>
       </div>

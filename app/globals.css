@@ -252,6 +252,11 @@
     display: none;
   }
 }
+/* Aplikasi punya tarik untuk memuat ulang sendiri (PullRefresh); bawaan
+   browser memuat ulang seluruh halaman, juga di tengah ujian. */
+:root:has([data-app-shell]) {
+  overscroll-behavior-y: contain;
+}
 /* flat: = tema Terang (blok di atas) di semua lebar, dan Gelap di desktop,
    untuk komponen dasar: garis 1px dan tombol rata. :where() menjaga bobotnya
    setara satu kelas, jadi hover:/focus:/disabled: tetap menang. */
@@ -1186,6 +1191,26 @@ input::placeholder {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+/* Skeleton (components/ui/skeleton): blok di tempat isi yang sedang dimuat.
+   Satu gerakan saja: memudar pelan, berurutan dari atas ke bawah (--at =
+   urutan bagiannya). Aturan prefers-reduced-motion global menghentikannya. */
+@layer components {
+  .bone {
+    display: block;
+    flex: none;
+    border-radius: 6px;
+    background: var(--color-empty);
+    animation: bone 1.8s ease-in-out calc(var(--at, 0) * 130ms - 1.8s) infinite;
+  }
+  .skeleton-wait {
+    animation: fade-in 200ms ease-out 200ms both;
+  }
+}
+@keyframes bone {
+  50% {
+    opacity: 0.58;
   }
 }
 /* Kartu Ulang dibalik saat jawaban dibuka: hanya transform, satu kali. */
