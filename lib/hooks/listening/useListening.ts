@@ -26,14 +26,15 @@ export const listeningKeys = {
 /** This week's published items of a level (learners). */
 export const useListeningItems = (level: LevelId, enabled = true) => {
   const goal = useTujuan();
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isLoading, isLoadingError, refetch } = useQuery({
     queryKey: listeningKeys.items(level, goal),
     queryFn: () => getListeningItems(level, goal),
     select: (r) => r.data ?? [],
     enabled,
     staleTime: 5 * 60_000,
   });
-  return { items: data, isLoading, isError, refetch };
+  // Fetched again and failed: what is already shown stays.
+  return { items: data, isLoading, isError: isLoadingError, refetch };
 };
 
 /** Admin › Menyimak: list + edit / publish / delete. */

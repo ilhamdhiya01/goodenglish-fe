@@ -2,8 +2,10 @@ import type { Page } from "@playwright/test";
 
 import { openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
+import { readingSession, readingText } from "./support/mock-api";
 
-// Phone gestures: a bottom sheet is pulled down to close (it has no X).
+// Phone gestures: a bottom sheet is pulled down to close (it has no X), and a
+// page is pulled down from its top to refresh.
 
 test.use({ hasTouch: true });
 test.beforeEach(({}, info) => {
@@ -12,7 +14,7 @@ test.beforeEach(({}, info) => {
 
 /** One finger from (x, y), `dy` down, then lifted. `hold` keeps it still
  * before that, so it counts as a pull and not as a swipe. */
-export const pull = async (
+const pull = async (
   page: Page,
   [x, y]: [number, number],
   dy: number,
@@ -141,5 +143,102 @@ test.describe("sheet untuk mengetik", () => {
     await ask.getByRole("button", { name: "Buang" }).click();
     await expect(sheet).toHaveCount(0);
     await expect(card).toContainText("kuoka");
+  });
+});
+
+test.describe("tarik untuk memuat ulang", () => {
+  test.use({ mock: { session: readingSession, progress: { level: "pre" } } });
+
+  const ring = (page: Page) => page.locator("[data-pull-refresh]");
+  /** Counts the calls to an endpoint from now on. */
+  const count = (page: Page, path: string) => {
+    const seen = { n: 0 };
+    page.on("request", (r) => {
+      if (new URL(r.url()).pathname.endsWith(path)) seen.n++;
+    });
+    return seen;
+  };
+
+  test("Bacaan: teks baru muncul tanpa memuat ulang aplikasi", async ({
+    page,
+  }) => {
+    await openApp(page, "/reading");
+    await expect(page.getByText("A rainy morning")).toBeVisible();
+    await page.evaluate(() => ((window as { same?: true }).same = true));
+    await page.route("**/reading/texts*", (route) =>
+      route.fulfill({
+        json: {
+          data: [
+            readingText("rt1"),
+            readingText("rt9", { title: "Fresh one" }),
+          ],
+        },
+      }),
+    );
+
+    // A little: nothing happens.
+    const texts = count(page, "/reading/texts");
+    await pull(page, [195, 200], 40);
+    await expect(ring(page)).toHaveCSS("height", "0px");
+    expect(texts.n).toBe(0);
+
+    const lift = await pull(page, [195, 200], 200, { up: false });
+    await expect(ring(page)).toHaveAttribute("data-pull-refresh", "ready");
+    await lift();
+    await expect(ring(page)).toHaveAttribute("data-pull-refresh", "busy");
+    await expect(page.getByText("Fresh one")).toBeVisible();
+    await expect(ring(page)).toHaveAttribute("data-pull-refresh", "idle");
+    await expect(ring(page)).toHaveCSS("height", "0px");
+    expect(await page.evaluate(() => (window as { same?: true }).same)).toBe(
+      true,
+    );
+  });
+
+  test("paket yang baru diaktifkan admin langsung terlihat", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, "/plan");
+    const nav = page.getByRole("navigation", { name: "Menu utama" });
+    await expect(nav.getByRole("link", { name: "Bacaan" })).toBeVisible();
+    api.setSession({
+      ...readingSession,
+      menus: readingSession.menus.filter((m) => m !== "reading"),
+    });
+    await pull(page, [195, 120], 200);
+    await expect(nav.getByRole("link", { name: "Bacaan" })).toHaveCount(0);
+  });
+
+  test("gagal: isinya tetap ada dan ada pemberitahuan", async ({ page }) => {
+    await openApp(page, "/reading");
+    await expect(page.getByText("A rainy morning")).toBeVisible();
+    await page.route("**/auth/me", (route) => route.abort());
+    await pull(page, [195, 200], 200);
+    await expect(page.getByText(/Belum bisa memuat ulang/)).toBeVisible();
+    await expect(page.getByText("A rainy morning")).toBeVisible();
+    await expect(ring(page)).toHaveCSS("height", "0px");
+  });
+
+  test("mati di teks bacaan, di bawah sheet, dan di tengah halaman", async ({
+    page,
+  }) => {
+    const me = count(page, "/auth/me");
+    await openApp(page, "/reading/rt1");
+    await expect(page.getByText("A rainy morning")).toBeVisible();
+    await pull(page, [195, 300], 250);
+    await openApp(page, "/vocab");
+    const loaded = me.n;
+    await page.getByRole("button", { name: "Minggu", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "Pilih minggu" });
+    await expect(sheet).toBeVisible();
+    await page.waitForTimeout(300);
+    await pull(page, [195, 200], 320);
+    await expect(sheet).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await pull(page, [195, 300], 200);
+    await page.waitForTimeout(300);
+    expect(me.n).toBe(loaded);
+    // Loaded twice: once per page opened, never by a pull.
+    expect(loaded).toBe(2);
   });
 });

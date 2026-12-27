@@ -252,6 +252,11 @@
     display: none;
   }
 }
+/* Aplikasi punya tarik untuk memuat ulang sendiri (PullRefresh); bawaan
+   browser memuat ulang seluruh halaman, juga di tengah ujian. */
+:root:has([data-app-shell]) {
+  overscroll-behavior-y: contain;
+}
 /* flat: = tema Terang (blok di atas) di semua lebar, dan Gelap di desktop,
    untuk komponen dasar: garis 1px dan tombol rata. :where() menjaga bobotnya
    setara satu kelas, jadi hover:/focus:/disabled: tetap menang. */

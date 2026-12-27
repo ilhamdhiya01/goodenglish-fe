@@ -42,14 +42,15 @@ export const readingKeys = {
 /** Published texts of a level (learners). */
 export const useReadingTexts = (level: LevelId, enabled = true) => {
   const goal = useTujuan();
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isLoading, isLoadingError, refetch } = useQuery({
     queryKey: readingKeys.texts(level, goal),
     queryFn: () => getReadingTexts(level, goal),
     select: (r) => r.data ?? [],
     enabled,
     staleTime: 5 * 60_000,
   });
-  return { texts: data, isLoading, isError, refetch };
+  // Fetched again and failed: what is already shown stays.
+  return { texts: data, isLoading, isError: isLoadingError, refetch };
 };
 
 const lookupErrorText = (code: string) =>
