@@ -72,6 +72,20 @@ test.describe("masa coba habis", () => {
     mock: { session: trialSession(0), progress: AKTIF, trial: HASIL },
   });
 
+  test("halaman lain tidak sempat dikirim", async ({ page, context }) => {
+    for (const path of ["/", "/progress", "/plan", "/admin/tokens"]) {
+      const res = await page.request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(307);
+      expect(res.headers().location).toMatch(/\/coba$/);
+    }
+    // Yang masuk sebelum ada cookie `akses`: dialihkan setelah sesinya dimuat.
+    await context.clearCookies({ name: "akses" });
+    await page.goto("/progress");
+    await expect(page).toHaveURL(/\/coba$/);
+    const res = await page.request.get("/progress", { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+  });
+
   test("semua menu berakhir di layar pilih paket", async ({ page }) => {
     await page.goto("/vocab");
     await expect(page).toHaveURL(/\/coba$/);

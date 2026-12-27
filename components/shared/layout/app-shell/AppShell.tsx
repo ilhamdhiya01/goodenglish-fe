@@ -354,6 +354,9 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     );
   }
 
+  // On the way to /coba or /access: nothing of the app on screen.
+  if (trialEnded || isUnauthorized) return null;
+
   if (progressError) {
     return (
       <ConnectionError
