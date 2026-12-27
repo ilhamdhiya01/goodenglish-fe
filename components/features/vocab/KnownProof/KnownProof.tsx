@@ -104,6 +104,8 @@ const MIC_HELP = {
 
 interface Props {
   en: string;
+  /** How `en` is said aloud, when not as it is written (spokenForm). */
+  say?: string;
   /** Indonesian meaning: the prompt. */
   id: string;
   type: string;
@@ -250,7 +252,7 @@ const TypeProof = ({
   switchLink,
   ...props
 }: Props & { switchLink?: React.ReactNode }) => {
-  const { en, id, onDone, onCancel } = props;
+  const { en, say = en, id, onDone, onCancel } = props;
   const phrase = /\s/.test(en.trim());
   const first = en.trim()[0] ?? "";
   const hasDigits = /\d/.test(en);
@@ -269,7 +271,7 @@ const TypeProof = ({
     const r = judgeTyped(en, typed, id);
     setResult(r);
     if (r === "bad") return;
-    speak(en);
+    speak(say);
     // Longer when there is a spelling to read.
     const note =
       r === "near" ||

@@ -16,7 +16,7 @@ import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { untukTujuan } from "@/const/tujuan.constant";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useAdminListening } from "@/lib/hooks/listening/useListening";
-import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
+import { VOICE_F, VOICE_M } from "@/lib/tts/voices";
 import type {
   ListeningItem,
   ListeningLine,

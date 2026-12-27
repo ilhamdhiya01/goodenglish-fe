@@ -12,7 +12,7 @@ import Input from "@/components/ui/input";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { speak, speakAll } from "@/lib/helpers/speech.helper";
-import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
+import { VOICE_F, VOICE_M } from "@/lib/tts/voices";
 import type { TestAnswer, TestQuestion } from "@/lib/types/exam.types";
 
 import type { Gens } from "./useTestContent";

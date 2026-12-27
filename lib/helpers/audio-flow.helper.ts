@@ -1,5 +1,5 @@
 import { wibDay } from "@/lib/helpers/reading.helper";
-import { VOICE_F, VOICE_M } from "@/lib/tts/kokoro.types";
+import { VOICE_F, VOICE_M } from "@/lib/tts/voices";
 import type { ListeningItem, ListeningLine } from "@/lib/types/listening.types";
 
 // "Menyimak": one audio worked in steps (mock "Menyimak satu audio"): the

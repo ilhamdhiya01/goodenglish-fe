@@ -15,7 +15,7 @@ import Sheet from "@/components/ui/sheet";
 import { speak } from "@/lib/helpers/speech.helper";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useInsecurePage } from "@/lib/hooks/useVoiceRecorder";
-import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
+import { SPEEDS } from "@/lib/tts/voices";
 import type { RoleplayMode, RoleplayUsage } from "@/lib/types/roleplay.types";
 import type { Scenario } from "@/lib/types/scenario.types";
 import { useTtsStore } from "@/stores/useTtsStore";
@@ -153,7 +153,7 @@ const RoleplaySetup = ({
         )}
         <MenuRow
           title="Pengaturan"
-          sub={`${mode === "penuh" ? "Penuh · 12 giliran" : "Pendek · 6 giliran"} · teks AI ${showText ? "tampil" : "disembunyikan"} · ${KOKORO_SPEEDS.find(([v]) => v === speed)?.[1] ?? ""}`}
+          sub={`${mode === "penuh" ? "Penuh · 12 giliran" : "Pendek · 6 giliran"} · teks AI ${showText ? "tampil" : "disembunyikan"} · ${SPEEDS.find(([v]) => v === speed)?.[1] ?? ""}`}
           onClick={() => setSettings(true)}
         />
         {offline}
@@ -211,7 +211,7 @@ const RoleplaySetup = ({
                   Kecepatan suara AI (sama dengan Kecepatan suara)
                 </SectionLabel>
                 <div className="grid grid-cols-2 gap-2">
-                  {KOKORO_SPEEDS.map(([v, label]) => (
+                  {SPEEDS.map(([v, label]) => (
                     <ChoiceButton
                       key={v}
                       on={speed === v}
@@ -316,7 +316,7 @@ const RoleplaySetup = ({
             Kecepatan suara AI (sama dengan Kecepatan suara)
           </legend>
           <div className="flex flex-wrap gap-2">
-            {KOKORO_SPEEDS.map(([v, label]) => (
+            {SPEEDS.map(([v, label]) => (
               <Pill
                 key={v}
                 size="sm"

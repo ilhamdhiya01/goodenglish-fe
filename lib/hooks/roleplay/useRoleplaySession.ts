@@ -3,7 +3,7 @@ import type { AxiosError } from "axios";
 import { useCallback, useRef, useState } from "react";
 
 import { accessErrorText } from "@/const/access.constant";
-import { speak, stopSpeaking } from "@/lib/helpers/speech.helper";
+import { speakReply, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { laporAktivitas } from "@/lib/rencana/lapor";
 import type { ErrorResponse } from "@/lib/types/api.types";
 import type { MistakeInput } from "@/lib/types/mistake.types";
@@ -172,7 +172,9 @@ export const useRoleplaySession = ({
 
   const say = useCallback(
     (text: string, slower = false) =>
-      speak(text, { speed: slower ? Math.max(0.5, speed * 0.75) : speed }),
+      void speakReply(text, {
+        speed: slower ? Math.max(0.5, speed * 0.75) : speed,
+      }),
     [speed],
   );
 

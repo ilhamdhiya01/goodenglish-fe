@@ -2,13 +2,11 @@ import { create } from "zustand";
 
 import { useLevelStore } from "@/stores/useLevelStore";
 
-// The speaking speed of the Kokoro voice (lib/tts) and its loading state.
+// The speaking speed of the app's voice (lib/tts).
 // The speed is per device, so it lives in localStorage only. Until the
 // learner picks one, it follows the level: Pelan at A1 (beginner), whose
 // CEFR listening descriptor asks for very slow, carefully articulated
 // speech; Normal from A2 up.
-
-export type KokoroStatus = "idle" | "loading" | "ready" | "error";
 
 const KEY = "vocab-tts-v1";
 export const DEFAULT_SPEED = 0.95;
@@ -45,15 +43,10 @@ export const levelSpeed = (level: string): number =>
 const saved = readSaved();
 
 interface TtsState {
-  /** Kokoro speed: 1 is its natural pace, lower is slower. */
+  /** 1 is the voice's natural pace, lower is slower. */
   speed: number;
   /** The learner picked the speed (else it follows the level). */
   chosen: boolean;
-  status: KokoroStatus;
-  /** Model download progress, 0–100, while loading. */
-  progress: number;
-  device: "webgpu" | "wasm" | null;
-  error: string;
   setSpeed: (s: number) => void;
 }
 
@@ -63,10 +56,6 @@ export const useTtsStore = create<TtsState>((set) => ({
       ? speedFrom(saved.speed)
       : levelSpeed(useLevelStore.getState().level),
   chosen: saved.speed !== undefined,
-  status: "idle",
-  progress: 0,
-  device: null,
-  error: "",
   setSpeed: (speed) => {
     set({ speed, chosen: true });
     save({ speed });

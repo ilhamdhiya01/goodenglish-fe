@@ -1,18 +1,14 @@
 import { toast } from "@/lib/toast";
-import {
-  generate,
-  kokoroSay,
-  releaseAudio,
-  stopKokoro,
-} from "@/lib/tts/kokoro";
+import { generate, playText, releaseAudio, stopAudio } from "@/lib/tts/audio";
+import { VOICE_M } from "@/lib/tts/voices";
 import { useTtsStore } from "@/stores/useTtsStore";
 
-// Reads English aloud with Kokoro (an AI voice made by the server, or on the
-// device when the server can't, see lib/tts). Every speaker button in the
+// Reads English aloud with the server's AI voice (see lib/tts), or with the
+// browser's own when the server has no audio. Every speaker button in the
 // app goes through speak()/speakAll().
 
 // What is being read right now, so speaker buttons can show it: "preparing"
-// while the model loads or the audio is being made, then "playing".
+// while the audio is being made, then "playing".
 type Phase = "preparing" | "playing";
 let now: { id: object; text: string; phase: Phase } | null = null;
 const listeners = new Set<() => void>();
@@ -42,38 +38,45 @@ const reportError = () => {
   });
 };
 
-// Pilot urutan 7: until the AI voice model is ready (not downloaded yet, still
-// downloading, or failed), the browser's own voice reads instead, so a
-// speaker button is never silent. Not in automated test browsers, which
-// have no audio and check window.__spoken instead.
+// Without audio from the server (offline, busy) the browser's own voice
+// reads, so a speaker button is never silent. Not in automated test
+// browsers, which have no audio and check window.__spoken instead.
 const browserVoiceOk = () =>
   typeof window !== "undefined" &&
   "speechSynthesis" in window &&
   typeof SpeechSynthesisUtterance !== "undefined" &&
   !(typeof navigator !== "undefined" && navigator.webdriver);
 
-export const usesBrowserVoice = () =>
-  browserVoiceOk() && useTtsStore.getState().status !== "ready";
+// Men among the voices browsers come with, by name: nothing else tells.
+const MAN = /\b(male|aaron|alex|daniel|david|fred|guy|mark)\b/i;
 
 const browserSay = (
   text: string,
   id: object,
-  speed?: number,
+  speed = useTtsStore.getState().speed,
+  voice?: string,
+  shown = text,
 ): Promise<boolean> =>
   new Promise((resolve) => {
     const synth = window.speechSynthesis;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
-    u.rate = Math.max(0.5, Math.min(1.5, speed ?? 0.95));
-    const voice = synth.getVoices().find((v) => v.lang.startsWith("en"));
-    if (voice) u.voice = voice;
+    u.rate = Math.max(0.5, Math.min(1.5, speed));
+    // The two speakers of a dialogue must sound different: a man's voice, or
+    // the same voice lower when the browser has none.
+    const english = synth.getVoices().filter((v) => v.lang.startsWith("en"));
+    const man = english.find((v) => MAN.test(v.name));
+    const woman = english.find((v) => !MAN.test(v.name)) ?? man;
+    const chosen = voice === VOICE_M ? (man ?? woman) : woman;
+    if (chosen) u.voice = chosen;
+    if (voice === VOICE_M && (!man || man === woman)) u.pitch = 0.7;
     let settled = false;
     const finish = (ok: boolean) => {
       if (settled) return;
       settled = true;
       clearTimeout(guard);
-      if (now?.id === id && now.text === text) setNow(null);
+      if (now?.id === id && now.text === shown) setNow(null);
       resolve(ok);
     };
     // Some browsers never fire "end": don't wait forever.
@@ -82,11 +85,11 @@ const browserSay = (
       2000 + (text.split(/\s+/).length * 700) / u.rate,
     );
     u.onstart = () => {
-      if (now?.id === id) setNow({ id, text, phase: "playing" });
+      if (now?.id === id) setNow({ id, text: shown, phase: "playing" });
     };
     u.onend = () => finish(true);
     u.onerror = () => finish(false);
-    setNow({ id, text, phase: "preparing" });
+    setNow({ id, text: shown, phase: "preparing" });
     synth.speak(u);
   });
 
@@ -99,29 +102,30 @@ const say = async (
   id: object,
   speed?: number,
   voice?: string,
+  // What the speaker buttons know it by, when `text` is a part of it.
+  shown = text,
 ): Promise<boolean> => {
-  // Model not ready: the server's audio if it has it, else the browser's
-  // voice (never wait for the model download).
-  const browser = usesBrowserVoice();
-  setNow({ id, text, phase: "preparing" });
+  setNow({ id, text: shown, phase: "preparing" });
   try {
-    const finished = await kokoroSay(
+    const finished = await playText(
       text,
       () => {
-        if (now?.id === id) setNow({ id, text, phase: "playing" });
+        if (now?.id === id) setNow({ id, text: shown, phase: "playing" });
       },
       speed,
       voice,
-      !browser,
     );
+    if (finished !== null) return finished;
     // Awaited, so `finally` doesn't clear what browserSay shows.
-    if (finished === null) return await browserSay(text, id, speed);
-    return finished;
+    if (browserVoiceOk())
+      return await browserSay(text, id, speed, voice, shown);
+    reportError();
+    return false;
   } catch {
     reportError();
     return false;
   } finally {
-    if (now?.id === id && now.text === text) setNow(null);
+    if (now?.id === id && now.text === shown) setNow(null);
   }
 };
 
@@ -154,11 +158,7 @@ export const speakAll = async (texts: SpeakLine[]): Promise<boolean> => {
     // Make the next line while this one plays, so there is no gap. Same
     // voice and speed as it will be played with, or the cache misses.
     const next = lines[i + 1];
-    if (next)
-      (usesBrowserVoice()
-        ? generate(next.text, next.voice, next.speed, false)
-        : generate(next.text, next.voice, next.speed)
-      ).catch(() => {});
+    if (next) void generate(next.text, next.voice, next.speed);
     const l = lines[i];
     const finished = await say(l.text, id, l.speed, l.voice);
     if (!finished) return false;
@@ -166,8 +166,42 @@ export const speakAll = async (texts: SpeakLine[]): Promise<boolean> => {
   return true;
 };
 
+const ABBREVIATION = /\b(Mr|Mrs|Ms|Dr|St|No|[A-Z])\.$/;
+/** The sentences of an AI reply; one too short to be worth a request of its
+ * own ("Sure!") stays with the next. */
+export const replyParts = (text: string): string[] => {
+  const parts: string[] = [];
+  for (const s of text
+    .trim()
+    .replace(/([.!?]["”’)]*)\s+(?=["“‘(]?[A-Z])/g, "$1\n")
+    .split("\n")) {
+    const last = parts.length - 1;
+    if (
+      last >= 0 &&
+      (parts[last].length < 25 || ABBREVIATION.test(parts[last]))
+    )
+      parts[last] += " " + s;
+    else parts.push(s);
+  }
+  return parts;
+};
+
+/** Read an AI reply. New to the server, so it is made sentence by sentence:
+ * the first is heard while the next is made, and none takes longer than the
+ * server is waited for. Shown as one text. */
+export const speakReply = async (text: string, opts?: SpeakOptions) => {
+  if (!text.trim()) return;
+  record(text);
+  const id = {};
+  const parts = replyParts(text);
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i + 1]) void generate(parts[i + 1], opts?.voice, opts?.speed);
+    if (!(await say(parts[i], id, opts?.speed, opts?.voice, text))) return;
+  }
+};
+
 export const stopSpeaking = () => {
-  stopKokoro();
+  stopAudio();
   if (browserVoiceOk()) window.speechSynthesis.cancel();
   setNow(null);
 };

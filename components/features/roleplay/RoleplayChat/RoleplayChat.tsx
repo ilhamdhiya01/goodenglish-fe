@@ -24,7 +24,7 @@ import SectionLabel from "@/components/ui/section-label";
 import Sheet from "@/components/ui/sheet";
 import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
-import { releaseSpeech } from "@/lib/helpers/speech.helper";
+import { releaseSpeech, speakReply } from "@/lib/helpers/speech.helper";
 import {
   type RoleplayError,
   type useRoleplaySession,
@@ -432,7 +432,13 @@ const RoleplayChat = ({
                       {l.text}
                     </span>
                   )}
-                  {ai && <SpeakButton phoneLg text={l.text} />}
+                  {ai && (
+                    <SpeakButton
+                      phoneLg
+                      text={l.text}
+                      onClick={() => void speakReply(l.text)}
+                    />
+                  )}
                 </div>
               </li>
             );

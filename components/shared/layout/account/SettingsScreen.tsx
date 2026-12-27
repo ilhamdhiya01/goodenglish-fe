@@ -10,7 +10,7 @@ import { tujuanLabel } from "@/const/tujuan.constant";
 import { usePengingat } from "@/lib/hooks/usePengingat";
 import { jamLabel } from "@/lib/pengingat/pengingat";
 import { THEME_OPTIONS } from "@/lib/theme/theme";
-import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
+import { SPEEDS } from "@/lib/tts/voices";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useTujuan } from "@/stores/usePlanStore";
 import { useThemeStore } from "@/stores/useThemeStore";
@@ -43,7 +43,7 @@ const SUB: Record<string, string> = {
 
 const useVoiceSummary = () => {
   const speed = useTtsStore((s) => s.speed);
-  return KOKORO_SPEEDS.find(([v]) => v === speed)?.[1] ?? "";
+  return SPEEDS.find(([v]) => v === speed)?.[1] ?? "";
 };
 
 type SubView = "tujuan" | "pengingat" | "theme" | "voice";

@@ -13,7 +13,7 @@ Bunyi mirip (`?bagian=bunyi`).
 
 Bersama: Bunyi mirip memakai `MinimalPairsTab` dan datanya dari
 [menyimak](menyimak.md) (`components/features/listening/MinimalPairsTab/`,
-`minimal-pairs.helper.ts`). Suara (TTS Kokoro, `speech.helper.ts`, `useSpeaking`) di
+`minimal-pairs.helper.ts`). Suara (TTS server, `speech.helper.ts`, `useSpeaking`) di
 [kerangka](kerangka.md).
 
 ## Aturan dan keputusan

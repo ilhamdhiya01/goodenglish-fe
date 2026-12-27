@@ -1,11 +1,12 @@
-// Membuat suara landing page dengan model aplikasi (Kokoro).
+// Membuat suara landing page dengan model aplikasi (Supertonic).
 //
 //   node --experimental-strip-types docs/landing/buat-suara.mjs           buat yang belum ada
 //   node --experimental-strip-types docs/landing/buat-suara.mjs --semua   buat ulang semuanya
 //
 // Dijalankan dari root goodenglish-fe, Node 22.15 ke atas. Perlu container lokal
-// `goodenglish-be-tts-1` (port 8200). File yang tidak dipakai lagi hanya
-// disebut, tidak dihapus.
+// `goodenglish-be-tts-supertonic-1` (port 8201). File yang tidak dipakai lagi
+// hanya disebut, tidak dihapus. Hasilnya berbeda tiap kali dibuat, jadi dengarkan
+// lagi yang baru, terutama kata pendek.
 
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -14,11 +15,11 @@ import { pathToFileURL } from "node:url";
 
 const AKAR = process.cwd();
 const KELUAR = join(AKAR, "public/landing/suara");
-const TTS = "http://127.0.0.1:8200/speak";
+const TTS = "http://127.0.0.1:8201/speak";
 const LAJU = 0.95; // "Normal" di aplikasi
 
-// Kokoro membaca "live" sebagai /laɪv/. Pasangan leave butuh /lɪv/.
-const DIBACA = { live: "liv" };
+// "Dimas" sendirian terdengar "Demis". ("live" sudah diurus containernya.)
+const DIBACA = { Dimas: "Deemas" };
 
 // Node tidak mengenal alamat "@/…" dan impor tanpa akhiran.
 registerHooks({

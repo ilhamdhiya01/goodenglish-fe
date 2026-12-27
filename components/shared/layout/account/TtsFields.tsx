@@ -7,24 +7,18 @@ import Pill from "@/components/ui/pill";
 import PlayPulse from "@/components/ui/play-pulse";
 import { speak } from "@/lib/helpers/speech.helper";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
-import { loadKokoro } from "@/lib/tts/kokoro";
-import { KOKORO_SPEEDS } from "@/lib/tts/kokoro.types";
+import { SPEEDS } from "@/lib/tts/voices";
 import { useTtsStore } from "@/stores/useTtsStore";
 
 const SAMPLE = "Hello! I usually take the bus to the office.";
 
-// A weak phone doesn't download the model by itself (TtsBootstrap): playing
-// the sample here starts it, while the browser voice reads the sample.
-const playSample = () => {
-  void loadKokoro().catch(() => {});
-  speak(SAMPLE);
-};
+const playSample = () => speak(SAMPLE);
 
 // Phone Suara screen: the sample, playing visibly.
 const VoicePhone = () => {
   const speed = useTtsStore((s) => s.speed);
   const playing = useSpeaking(SAMPLE);
-  const pace = KOKORO_SPEEDS.find(([v]) => v === speed)?.[1];
+  const pace = SPEEDS.find(([v]) => v === speed)?.[1];
 
   return (
     <div className="flex flex-col gap-4 md:hidden">
@@ -77,7 +71,7 @@ export const VoiceFields = () => {
           aria-labelledby="tts-speed"
           className="flex flex-wrap gap-2 max-md:grid max-md:grid-cols-2"
         >
-          {KOKORO_SPEEDS.map(([v, label]) => (
+          {SPEEDS.map(([v, label]) => (
             <Pill
               key={v}
               size="sm"
@@ -98,6 +92,10 @@ export const VoiceFields = () => {
 
       <span className="text-[14px] leading-[19px] text-ink-2 max-md:hidden">
         Memilih kecepatan akan memutar contoh.
+      </span>
+      {/* Required by the voice model's license (BE tts-supertonic/README.md). */}
+      <span className="text-[13px] leading-[18px] text-ink-2">
+        Suara di aplikasi ini dibuat oleh AI.
       </span>
     </>
   );
