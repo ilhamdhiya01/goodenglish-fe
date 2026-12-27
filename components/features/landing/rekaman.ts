@@ -8,8 +8,8 @@ import {
 } from "./data";
 import { CONTOH, GILIRAN, PENUTUP, polos } from "./periksa";
 
-// Kalimat landing page yang suaranya sudah dibuat dengan Kokoro (suara
-// aplikasi sebelum Supertonic) dan disimpan di public/landing/suara, karena /tts butuh sesi.
+// Kalimat landing page yang suaranya sudah dibuat dengan model aplikasi
+// (Supertonic) dan disimpan di public/landing/suara, karena /tts butuh sesi.
 // Setelah kalimatnya berubah: node --experimental-strip-types docs/landing/buat-suara.mjs
 
 /** Kedua suara aplikasi (lib/tts/voices.ts), dan satu suara pria lagi

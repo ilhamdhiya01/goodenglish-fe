@@ -41,13 +41,13 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 ## Aturan dan keputusan
 
 - **Demo memakai naskah tetap.** Tidak ada panggilan ke AI atau backend.
-- **Suaranya rekaman** dari Kokoro (suara aplikasi sebelum Supertonic), karena `/tts`
+- **Suaranya rekaman** dari model yang sama dengan aplikasi (Supertonic), karena `/tts`
   butuh sesi. Daftarnya di `rekaman.ts`, filenya di `public/landing/suara/`, dan baru
   dimuat saat tombolnya ditekan. Suara browser hanya cadangan: untuk kalimat yang
   diketik sendiri dan rekaman yang gagal dimuat. Setelah mengubah kalimat di
   `data.ts` atau `periksa.ts`, buat filenya dengan
   `node --experimental-strip-types docs/landing/buat-suara.mjs` (butuh container TTS
-  di port 8200). `__tests__/rekaman.test.ts` gagal kalau ada yang kurang atau lebih.
+  di port 8201; hasilnya berbeda tiap kali dibuat, jadi dengarkan lagi). `__tests__/rekaman.test.ts` gagal kalau ada yang kurang atau lebih.
 - **Angka dan klaim harus cocok dengan isi aplikasi.** `__tests__/fakta.test.ts`
   gagal kalau situasi, kosakata, topik grammar, minggu, langkah, atau waktu tesnya
   berubah. Ubah kalimat di halaman, bukan tesnya.

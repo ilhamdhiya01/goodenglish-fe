@@ -30,6 +30,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 ### Diubah
 
 - Aplikasi tidak lagi mengunduh model suara (90–325 MB) dan kartu "Mengunduh suara AI" hilang. Model yang sudah terunduh dihapus dari browser saat suara pertama kali diputar. Suara dibuat server; saat offline atau server sibuk, yang membaca adalah suara browser, dengan suara berbeda untuk dua pembicara di dialog.
+- Suara di landing page memakai suara baru yang sama dengan aplikasi (Supertonic).
 - Simpanan audio di browser mengikuti versi suara dari server, jadi suara lama tidak terputar lagi setelah mesin suaranya diganti. `[butuh BE]`
 - Lembar bawah di HP tidak lagi memakai tombol ✕: cukup ditarik ke bawah, atau ketuk bagian gelapnya. Kalau ada ketikan yang belum disimpan, ditanya dulu.
 - Saat aplikasi, daftar Bacaan dan Menyimak, atau satu teks dan audio sedang dimuat, yang tampil adalah bentuk halamannya, bukan layar kosong dengan tulisan "Memuat…". Menunya langsung bisa dipakai.
