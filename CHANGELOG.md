@@ -42,6 +42,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- Halaman yang tidak boleh dibuka tidak lagi berkedip sebelum pindah: setelah masa coba habis semua halaman langsung ke `/coba`, menu di luar paket atau `/admin` langsung ke halaman pertama yang boleh, dan Main peran tanpa menunya ke Skenario. Diperiksa di `proxy.ts`, sebelum halamannya dikirim, dengan satu aturan di `lib/akses.ts`. `[butuh BE]`
 - Escape dan Tab hanya berlaku untuk kotak paling atas. Dulu, pertanyaan yang muncul di atas lembar ikut menutup lembarnya.
 - Langkah Kata hari Jumat (kuis) tidak lagi menampilkan "lewati" yang tidak berfungsi.
 - Di tema Gelap, layar di belakang dialog menggelap, tidak lagi memutih.

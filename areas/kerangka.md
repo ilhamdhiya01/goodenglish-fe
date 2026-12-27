@@ -29,6 +29,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `components/shared/connection-error/`
 - `components/dev/`
 - `components/brand/`
+- `lib/akses.ts`
 - `lib/axios.ts`
 - `lib/theme/`
 - `lib/tts/`
@@ -95,6 +96,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `../goodenglish-be/src/modules/pengingat/`
 - `e2e/shell.spec.ts`
 - `e2e/access.spec.ts`
+- `e2e/akses.spec.ts`
 - `e2e/coba.spec.ts`
 - `e2e/themes.spec.ts`
 - `e2e/brand.spec.ts`
@@ -160,12 +162,19 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
   melayang (<1100px) dan di ≥1440px, 340px di antaranya.
+- **Aturan halaman yang boleh dibuka hanya di `alihkan` (`lib/akses.ts`)**; jangan menulis
+  pengalihan karena role, menu, atau coba gratis di halaman. `proxy.ts` memakainya sebelum
+  halaman dikirim, dari cookie `akses` (role, menu, akhir masa coba) yang dipasang BE saat
+  masuk dan diperbarui tiap `GET /auth/me`. `useJagaHalaman` memakainya dari sesi, untuk
+  yang berubah selagi aplikasi terbuka. Jangan memanggil BE dari proxy: ia jalan di tiap
+  halaman dan prefetch. Cookie ini bukan pengaman; BE tetap memeriksa tiap permintaan.
+  Menu baru yang punya halaman = tambah juga di `MENU_BERHALAMAN` (dijaga tes).
 - Coba gratis (`components/features/coba/`, aturan di `docs/coba-gratis/RENCANA.md`,
   angka di `COBA` `const/kontak.constant.ts` = BE `src/common/coba.config.ts`):
   - Token coba = `session.trial` terisi. Paket yang dibeli hanya menghapus tanggal
     habis dan mengisi menu + jatah di token yang sama, jadi progresnya ikut.
-  - `/coba/mulai` sambutan, `/coba` pilih paket. Setelah masanya habis `AppShell`
-    mengarahkan semua halaman ke `/coba`, dan BE hanya menjawab `GET /auth/me`,
+  - `/coba/mulai` sambutan, `/coba` pilih paket. Setelah masanya habis
+    semua halaman dialihkan ke `/coba`, dan BE hanya menjawab `GET /auth/me`,
     `GET /auth/trial`, dan `POST /auth/logout`.
   - `BilahCoba` (sisa hari) hanya di Rencana. `JatahHabis` dipakai Tanya AI dan Main
     peran; di hari terakhir tidak menyebut "besok".

@@ -7,12 +7,11 @@ export const roleplayKeys = {
 };
 
 /** Sessions used today and the daily limit (null = unlimited). */
-export const useRoleplayUsage = (enabled: boolean) => {
+export const useRoleplayUsage = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: roleplayKeys.usage,
     queryFn: getRoleplayUsage,
     select: (r) => r.data,
-    enabled,
   });
   return { usage: data, isLoading, isError };
 };
