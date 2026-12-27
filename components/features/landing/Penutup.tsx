@@ -45,6 +45,8 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
           <a href="#privasi">Privasi</a>
         </nav>
         <span className="tanda">WhatsApp admin: {NOMOR}</span>
+        {/* Wajib menurut lisensi model suaranya (BE tts-supertonic/README.md). */}
+        <p>Suara di halaman ini dibuat oleh AI.</p>
         {simulasi && (
           <p>
             TOEFL, TOEIC, dan IELTS adalah merek milik pemiliknya masing-masing.

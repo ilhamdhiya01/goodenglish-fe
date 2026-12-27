@@ -93,6 +93,10 @@ export const VoiceFields = () => {
       <span className="text-[14px] leading-[19px] text-ink-2 max-md:hidden">
         Memilih kecepatan akan memutar contoh.
       </span>
+      {/* Required by the voice model's license (BE tts-supertonic/README.md). */}
+      <span className="text-[13px] leading-[18px] text-ink-2">
+        Suara di aplikasi ini dibuat oleh AI.
+      </span>
     </>
   );
 };
