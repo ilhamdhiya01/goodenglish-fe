@@ -1,14 +1,16 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-26 · branch `feat/coba-gratis` (dari `feat/landing-baru`)
+**Terakhir diperbarui:** 2026-12-27 · branch `main` (`feat/gerakan-dan-skeleton` sudah digabung)
 
 ## Ringkasan
 
-Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page (PR #44) dan tema Gelap (PR #43) juga sudah di `main`. Di `7c2de9d` typecheck bersih, 1.907 unit test lulus, dan build berhasil. E2E seluruh aplikasi di commit yang sama: 764 lulus, 125 dilewati, 1 gagal (tema Gelap di HP, lihat "Masalah dan hambatan").
+Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR #42, 24 Des). Landing page versi kedua dan coba gratis juga sudah di `main` (PR #47, 26 Des). Di `7c2de9d` typecheck bersih, 1.907 unit test lulus, dan build berhasil. E2E seluruh aplikasi di commit yang sama: 764 lulus, 125 dilewati, 1 gagal (tema Gelap di HP, lihat "Masalah dan hambatan").
 
 ## Selesai (terbaru)
 
-- Batas 30 kartu Ulang per hari, pertanyaan di atas 6 kata baru sehari, dan langkah Kata yang bisa dilewati saat antrean penuh. Sudah di-merge ke `main` lokal, belum di-push (26 Des).
+- **Gerakan HP dan skeleton**: lembar bawah yang ditarik turun (tanpa ✕), tarik untuk memuat ulang, dan bentuk halaman saat memuat di HP, tablet, dan desktop. Digabung ke `main` 27 Des. 1.936 unit test lulus. E2E seluruh aplikasi: 817 lulus, 157 dilewati, 8 gagal; satu karena tesnya tidak menunggu lembar Filter selesai menutup (sudah diperbaiki), tujuh karena komputer kelebihan beban. Kedelapannya lulus 3 kali berturut-turut saat diulang sendiri. **Belum diuji di iPhone atau Android asli**; yang paling perlu dicoba tarikannya di Safari iPhone. Aturan dan file: `areas/kerangka.md`.
+- Coba gratis lewat Google, paket Basic dan Premium, dan landing page versi kedua. Sudah di `main` (PR #47, BE PR #28, 26 Des), dan pemilik sudah mencoba coba gratisnya di produksi (27 Des).
+- Batas 30 kartu Ulang per hari, pertanyaan di atas 6 kata baru sehari, dan langkah Kata yang bisa dilewati saat antrean penuh. Sudah di `main` (26 Des).
 - Tema Gelap baru (versi malam dari Terang) dan ikon tanpa bingkai di semua tema, sudah masuk `main` (PR #43, 25 Des).
 - Pengingat belajar dan orbit yang bisa digeser (23 Des).
 - Jawaban setara diterima di soal ketik (22 Des).
@@ -19,8 +21,6 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Coba gratis lewat Google dan paket Basic/Premium** di branch `feat/coba-gratis` (kedua repo), belum di-merge. Jadi: tombol di landing page dan layar masuk, sambutan, sisa hari di Rencana, layar pilih paket setelah masanya habis, tombol "Aktifkan Basic/Premium" di admin, dan Simulasi tanpa penilaian AI untuk Basic. Di `528819f`: typecheck bersih, 1.926 unit test lulus, build berhasil, dan E2E seluruh aplikasi 805 lulus, 149 dilewati, tanpa yang gagal. CI pertama gagal di batas tinggi landing page karena teks di Linux lebih lebar; sudah dirapikan dan tes landing dan coba gratis lulus di Linux (82/82). Belum diuji: masuk dengan akun Google asli, HP asli, dan Safari. BE dirilis lebih dulu, baru FE. File: `docs/coba-gratis/RENCANA.md`, `areas/kerangka.md`.
-- **Landing page versi kedua** di branch lokal `feat/landing-baru`: kalimat yang lebih santai, harga Basic dan Premium, tampilan tablet, bar waktu simulasi, dan profil pembuat. Belum di-push dan belum di-merge. Versi pertamanya sudah di `main` (PR #44). **Jangan dirilis tanpa `feat/coba-gratis`**, karena halamannya menjanjikan paket dan coba gratis yang ada di branch itu. Sisa daftarnya di `docs/landing/RENCANA.md` bagian 6. Di `dc55da8`: typecheck bersih, 1.909 unit test lulus, build berhasil, dan E2E seluruh aplikasi 767 lulus, 149 dilewati, tanpa yang gagal. Belum diuji di Safari, iPhone, atau Android asli, dan pratinjau link belum dicoba di WhatsApp. File: `areas/landing.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
@@ -87,7 +87,7 @@ Simulasi tes tetap jalan tanpa ini; pilihan amannya dipakai dulu.
 
 ## Ketergantungan FE-BE
 
-- `feat/coba-gratis` menunggu branch BE dengan nama yang sama (`GET /auth/trial`, `google/start?coba=1`, `trial` dan `googleOnly` di sesi). Endpoint lain di `routes.ts` sudah tersedia di BE.
+- Tidak ada yang menunggu; semua endpoint di `routes.ts` sudah tersedia di BE.
 - Pengingat hanya muncul jika BE mengirim `pushKey`, yaitu saat `VAPID_*` terisi di server.
 - `grammarTopic` di peta minggu tidak lagi dipakai FE, tetapi masih ada di BE.
 - Harus sama di kedua repo: `const/tujuan.constant.ts`, `const/mistake-categories.constant.ts`, `const/rencana.config.ts`, id level, daftar `REDUCED` di `lib/helpers/audio-flow.helper.ts`, dan angka coba gratis (`COBA` = BE `src/common/coba.config.ts`).
