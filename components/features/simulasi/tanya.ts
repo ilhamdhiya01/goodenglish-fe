@@ -12,15 +12,16 @@ import { confirmDialog, type ConfirmOptions } from "@/stores/useConfirmStore";
 
 import { TOMBOL } from "./LayarUjian";
 
-/** confirmDialog dengan ukuran dan warna mock Simulasi. Dialog di layar lain
+/** Ukuran dan warna mock Simulasi untuk confirmDialog. Dialog di layar lain
  * tidak ikut berubah. */
-export const tanya = (opsi: ConfirmOptions) =>
-  confirmDialog({
-    cta: true,
-    ...opsi,
-    boxClassName: "flat:border! flat:shadow-none!",
-    buttonClassName: TOMBOL,
-  });
+export const gayaTanya = (opsi: ConfirmOptions): ConfirmOptions => ({
+  cta: true,
+  ...opsi,
+  boxClassName: "flat:border! flat:shadow-none!",
+  buttonClassName: TOMBOL,
+});
+
+export const tanya = (opsi: ConfirmOptions) => confirmDialog(gayaTanya(opsi));
 
 /** Menutup bagian sebelum waktunya habis. `cta`: warna tombolnya di desktop,
  * terakota di mock ITP dan hitam di mock TOEIC. */

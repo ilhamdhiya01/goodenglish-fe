@@ -8,6 +8,7 @@ import { PANJANG_CATATAN } from "@/lib/simulasi/sorotan";
 
 import { usePapanKetik } from "./hooks";
 import { TOMBOL } from "./LayarUjian";
+import { gayaTanya } from "./tanya";
 
 interface CatatanIeltsProps {
   /** Teks yang diberi catatan. */
@@ -38,7 +39,22 @@ const CatatanIelts = ({
   useEffect(() => kolom.current?.focus(), []);
 
   return (
-    <Sheet label="Note" closeLabel="Close" onClose={tutup}>
+    <Sheet
+      label="Note"
+      closeLabel="Close"
+      onClose={tutup}
+      unsaved={
+        isi === awal
+          ? null
+          : gayaTanya({
+              title: "Buang catatan?",
+              message: "Yang baru kamu ketik belum disimpan.",
+              confirmLabel: "Buang",
+              cancelLabel: "Lanjut menulis",
+              tone: "danger",
+            })
+      }
+    >
       <form
         lang="en"
         onSubmit={(e) => {

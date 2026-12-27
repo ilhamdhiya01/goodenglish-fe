@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 import Button from "@/components/ui/button";
 import FieldLabel from "@/components/ui/field-label";
@@ -36,6 +36,7 @@ const WordForm = React.memo(
     const formErr = useVocabUiStore((s) => s.formErr);
     const phone = useMediaQuery("(width < 43.75rem)");
     const ui = useVocabUiStore.getState;
+    const [first] = useState(form);
 
     const setF = (patch: Partial<FormState>, clearErr = false) => {
       ui().setForm({ ...form, ...patch });
@@ -207,7 +208,21 @@ const WordForm = React.memo(
 
     if (phone)
       return (
-        <Sheet label={title} onClose={() => ui().closeForm()}>
+        <Sheet
+          label={title}
+          onClose={() => ui().closeForm()}
+          unsaved={
+            JSON.stringify(form) === JSON.stringify(first)
+              ? null
+              : {
+                  title: "Buang perubahan?",
+                  message: "Yang baru kamu ketik belum disimpan.",
+                  confirmLabel: "Buang",
+                  cancelLabel: "Lanjut mengubah",
+                  tone: "danger",
+                }
+          }
+        >
           <div className="flex flex-col gap-3 pb-1">{body}</div>
         </Sheet>
       );

@@ -105,7 +105,6 @@ export const LembarNomor = ({
     <Sheet
       label={judul}
       titleClassName="max-md:text-[19px]!"
-      headClassName="max-md:gap-1.5! max-md:pb-0! max-md:[&>span:last-child]:w-[calc(100%+10px)] max-md:[&>span:last-child]:self-start"
       closeLabel="Close"
       onClose={onTutup}
     >
