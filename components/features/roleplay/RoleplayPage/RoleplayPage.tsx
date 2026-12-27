@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
-import Gegi from "@/components/brand/Gegi";
 import ActionBar from "@/components/ui/action-bar";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -23,7 +22,6 @@ import type { RoleplayMode } from "@/lib/types/roleplay.types";
 import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
-import { useAccessStore } from "@/stores/useAccessStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useTtsStore } from "@/stores/useTtsStore";
@@ -49,14 +47,12 @@ const BackLink = () => (
 // conversation, then the summary (which is also saved to the history).
 const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
   const router = useRouter();
-  const session = useAccessStore((s) => s.session);
-  const allowed = !!session?.menus.includes("roleplay");
   const level = useLevelStore((s) => s.level) as LevelId;
   const week = useLevelStore((s) => s.week);
   const speed = useTtsStore((s) => s.speed);
   const online = useOnline();
   const canRecord = useRecorderSupported();
-  const { usage } = useRoleplayUsage(allowed);
+  const { usage } = useRoleplayUsage();
   const [showText, setShowText] = useState(level === "beginner");
   // Rencana links here with ?mode=pendek (short practice) or ?mode=penuh.
   const modeAsked = useSearchParams().get("mode");
@@ -114,21 +110,6 @@ const RoleplayPage = ({ scenarioId }: { scenarioId: string }) => {
         <BackLink />
         <PageHeading>Skenario tidak ditemukan</PageHeading>
         <Lead>Pilih skenario lain dari daftar Skenario.</Lead>
-      </section>
-    );
-  }
-
-  if (!allowed) {
-    return (
-      <section className="flex flex-col gap-4">
-        <BackLink />
-        <Card tone="dashed" className="flex-row items-center gap-3">
-          <Gegi mood="sedih" />
-          <span className="text-sm leading-5 font-semibold text-ink-2">
-            Token ini belum bisa memakai Main peran. Hubungi admin untuk
-            membukanya.
-          </span>
-        </Card>
       </section>
     );
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
+import React from "react";
 import { LuCheck } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
@@ -26,13 +26,8 @@ const DAPAT = [
 const Sambutan = () => {
   const router = useRouter();
   const { session, layar } = useSesiCoba();
-  const selesai = !!session?.trial?.ended;
 
-  useEffect(() => {
-    if (selesai) router.replace(ROUTES.COBA);
-  }, [selesai, router]);
-
-  if (!session || selesai) return layar;
+  if (!session) return layar;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col justify-center gap-7 px-6 py-10">
       <div className="flex flex-col items-center gap-3 text-center">

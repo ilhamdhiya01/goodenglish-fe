@@ -516,8 +516,25 @@ export const installMockApi = async (
     },
   ];
 
+  // Like the backend: `akses` (lib/akses.ts) comes with the session, and again
+  // with every /auth/me.
+  const setAkses = (s: SessionData) =>
+    context.addCookies([
+      {
+        name: "akses",
+        value: encodeURIComponent(
+          JSON.stringify({
+            role: s.role,
+            menus: s.menus,
+            trialEnd: s.trial ? s.expiresAt : null,
+          }),
+        ),
+        url: baseURL,
+      },
+    ]);
   if (session) {
     await context.addCookies([{ name: "session", value: "e2e", url: baseURL }]);
+    await setAkses(session);
   }
 
   let clock = 1000;
@@ -538,6 +555,7 @@ export const installMockApi = async (
           { errors: [{ message: "unavailable" }] },
           opts.sessionStatus,
         );
+      if (session) await setAkses(session);
       return session
         ? json(route, session)
         : json(route, { errors: [{ message: "session_invalid" }] }, 401);
@@ -571,6 +589,7 @@ export const installMockApi = async (
       await context.addCookies([
         { name: "session", value: "e2e", url: baseURL },
       ]);
+      await setAkses(fullSession);
       return json(route, fullSession);
     }
     if (path === "/auth/logout") return json(route, null);

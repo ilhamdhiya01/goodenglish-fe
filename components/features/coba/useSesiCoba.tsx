@@ -1,33 +1,21 @@
-import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
+import React from "react";
 
 import Gegi from "@/components/brand/Gegi";
 import ConnectionError from "@/components/shared/connection-error";
-import { useSession } from "@/lib/hooks/auth/useSession";
+import { useJagaHalaman } from "@/lib/hooks/auth/useJagaHalaman";
 import type { SessionData } from "@/lib/types/session.types";
-import { ROUTES } from "@/routes";
 
-/** Sesi untuk halaman /coba. Yang belum masuk dibawa ke /access, dan yang tidak
- * sedang coba gratis ke Rencana. `layar` tampil selama `session` kosong. */
+/** Sesi untuk halaman /coba. `layar` tampil selama `session` kosong: belum
+ * dimuat, atau sedang dialihkan. */
 export const useSesiCoba = (): {
   session: SessionData | null;
   layar: React.ReactNode;
 } => {
-  const router = useRouter();
-  const { session, isError, isUnauthorized, isFetching, refetch } =
-    useSession();
-  const tujuan = isUnauthorized
-    ? ROUTES.ACCESS
-    : session && !session.trial
-      ? ROUTES.PLAN
-      : null;
-
-  useEffect(() => {
-    if (tujuan) router.replace(tujuan);
-  }, [tujuan, router]);
+  const { session, isError, isUnauthorized, isFetching, refetch, dialihkan } =
+    useJagaHalaman();
 
   return {
-    session: session?.trial ? session : null,
+    session: session && !dialihkan ? session : null,
     layar:
       isError && !isUnauthorized ? (
         <ConnectionError
