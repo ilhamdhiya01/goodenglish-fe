@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { alihkan, bacaAkses } from "./lib/akses";
+import { aksesDariCookie, alihkan } from "./lib/akses";
 import { publicRoutes, ROUTES } from "./routes";
 
 // First gate, before any page is sent: no `session` cookie → token screen, and
-// the `akses` cookie (lib/akses.ts) sends an ended free trial to /coba and
-// closes menus and /admin this token may not open. No request to the backend
-// here: this runs for every page and prefetch. The backend decides again on
-// every API call, and AppShell covers what a cookie can't know (token
-// revoked, devices reset, a trial ending while the app is open).
+// the `akses` cookie decides the rest (role, menus, free trial) by the rules in
+// lib/akses.ts, the only place for them. No request to the backend here: this
+// runs for every page and prefetch. The backend decides again on every API
+// call, and useJagaHalaman applies the same rules to what changes while the
+// app is open.
 export const proxy = async (request: NextRequest) => {
   const { nextUrl, url } = request;
   const path = nextUrl.pathname;
@@ -16,9 +16,9 @@ export const proxy = async (request: NextRequest) => {
   const isPublic = publicRoutes.some((route) => path === route);
 
   const akses = hasSession
-    ? bacaAkses(request.cookies.get("akses")?.value)
+    ? aksesDariCookie(request.cookies.get("akses")?.value, Date.now())
     : null;
-  const tujuan = akses && alihkan(akses, path, Date.now());
+  const tujuan = akses && alihkan(akses, path);
   if (tujuan) return NextResponse.redirect(new URL(tujuan, url));
 
   // "/" is the landing page; whoever has a session goes straight to the app.

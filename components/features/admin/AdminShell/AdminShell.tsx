@@ -2,8 +2,8 @@
 
 import classNames from "classnames";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import React, { useState } from "react";
 import { LuArrowLeft, LuLogOut, LuPalette } from "react-icons/lu";
 
 import Logo from "@/components/brand/Logo";
@@ -12,8 +12,8 @@ import { ThemeDialog } from "@/components/shared/layout/account/ThemeFields";
 import ListItem from "@/components/shared/patterns/list-item";
 import SectionLabel from "@/components/ui/section-label";
 import TextButton from "@/components/ui/text-button";
+import { useJagaHalaman } from "@/lib/hooks/auth/useJagaHalaman";
 import { useLogout } from "@/lib/hooks/auth/useLogout";
-import { useSession } from "@/lib/hooks/auth/useSession";
 import { ROUTES } from "@/routes";
 
 // [path, menu label, page heading]
@@ -50,26 +50,19 @@ interface AdminShellProps {
   children: React.ReactNode;
 }
 
-// Frame for /admin/*: only ADMIN tokens get past it (the backend enforces the
-// same on every /admin endpoint).
+// Frame for /admin/*. Only ADMIN tokens reach it (proxy.ts, lib/akses.ts), and
+// the backend enforces the same on every /admin endpoint.
 // ≥700px: a menu card on the left that stays in view while the page scrolls
 // (same rows as the Skenario list); <700px: the brand row, then the menus as
 // a sticky row of tabs that scrolls sideways.
 const AdminShell = React.memo(({ children }: AdminShellProps) => {
-  const router = useRouter();
   const pathname = usePathname();
-  const { session, isError, isUnauthorized, refetch, isFetching } =
-    useSession();
+  const { session, isError, isUnauthorized, refetch, isFetching, dialihkan } =
+    useJagaHalaman();
   const current =
     SECTIONS.find(([path]) => pathname.startsWith(path)) ?? SECTIONS[0];
   const { handleLogout, isLoggingOut } = useLogout();
-  const isAdmin = session?.role === "admin";
   const [themeOpen, setThemeOpen] = useState(false);
-
-  useEffect(() => {
-    if (isUnauthorized) router.replace(ROUTES.ACCESS);
-    else if (session && !isAdmin) router.replace(ROUTES.ROOT);
-  }, [isUnauthorized, session, isAdmin, router]);
 
   // Offline / server down: stay signed in and offer a retry.
   if (isError && !isUnauthorized) {
@@ -78,7 +71,7 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
     );
   }
 
-  if (!isAdmin) {
+  if (!session || dialihkan) {
     return (
       <div className="flex min-h-screen items-center justify-center text-[13px] font-semibold text-ink-2">
         Memuat…

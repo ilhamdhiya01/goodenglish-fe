@@ -35,8 +35,8 @@ import {
   setTimeZone,
   today,
 } from "@/lib/helpers/storage.helper";
+import { useJagaHalaman } from "@/lib/hooks/auth/useJagaHalaman";
 import { saveMenus } from "@/lib/hooks/auth/useSavedMenus";
-import { useSession } from "@/lib/hooks/auth/useSession";
 import { useProgress } from "@/lib/hooks/progress/useProgress";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { sinkronPengingat } from "@/lib/pengingat/pengingat";
@@ -48,7 +48,7 @@ import {
 } from "@/lib/rencana/laporan-sync";
 import { toast } from "@/lib/toast";
 import type { ProgressKey, ProgressMap } from "@/lib/types/progress-sync.types";
-import type { LevelId, MenuId } from "@/lib/types/session.types";
+import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { useAccessStore } from "@/stores/useAccessStore";
 import { useAiChatStore } from "@/stores/useAiChatStore";
@@ -75,9 +75,6 @@ import DesktopBar from "../top-bar/DesktopBar";
 // This browser already answered the "import old progress?" question.
 const IMPORT_DECIDED_KEY = "vocab-import-decided-v1";
 
-export const menuOfPath = (pathname: string) =>
-  pathname.split("/")[1] as MenuId;
-
 interface AppShellProps {
   children: React.ReactNode;
 }
@@ -97,7 +94,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     isUnauthorized,
     refetch: refetchSession,
     isFetching: sessionFetching,
-  } = useSession();
+    dialihkan,
+  } = useJagaHalaman();
   const trialEnded = !!session?.trial?.ended;
   const {
     progress,
@@ -181,17 +179,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     [session, setSession, versions],
   );
 
-  // No (valid) session → token screen. Other errors (offline, server down)
-  // show "Tidak bisa terhubung" below instead of signing the learner out.
-  useEffect(() => {
-    if (isUnauthorized) router.replace(ROUTES.ACCESS);
-  }, [isUnauthorized, router]);
-
-  // Free trial over: only the package screen is left. An app that stays open
-  // at that moment asks for the session again.
-  useEffect(() => {
-    if (trialEnded) router.replace(ROUTES.COBA);
-  }, [trialEnded, router]);
+  // An app that stays open when its free trial ends asks for the session
+  // again (useJagaHalaman then leaves for /coba).
   const trialEnd =
     session?.trial && !trialEnded ? session.expiresAt : undefined;
   useEffect(() => {
@@ -239,17 +228,6 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   useEffect(() => {
     if (aiOpen && !phone) useShellStore.getState().showTab("ai");
   }, [aiOpen, phone]);
-
-  // Routes this token may not open bounce to its first allowed menu; the
-  // admin dashboard lives outside this shell.
-  useEffect(() => {
-    if (!ready || !session) return;
-    const menu = menuOfPath(pathname);
-    // Only a menu with a page to land on: not "ai" (the floating chat),
-    // "roleplay" (inside Skenario), or a menu this version doesn't show yet.
-    const home = session.menus.find((m) => NAV.some((n) => n.id === m));
-    if (!session.menus.includes(menu) && home) router.replace("/" + home);
-  }, [ready, session, pathname, router]);
 
   // Old hash links (goodenglish.my.id/#/vocab) from the SPA keep working.
   useEffect(() => {
@@ -354,8 +332,8 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     );
   }
 
-  // On the way to /coba or /access: nothing of the app on screen.
-  if (trialEnded || isUnauthorized) return null;
+  // On the way to a page this token may open: nothing of this one on screen.
+  if (dialihkan) return null;
 
   if (progressError) {
     return (
@@ -381,9 +359,6 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
     );
   }
 
-  // Never render a menu this token may not open, not even for the one frame
-  // before the redirect effect above runs.
-  const menuAllowed = !!session?.menus.includes(menuOfPath(pathname));
   const hasAi = !!session?.menus.includes("ai");
   // The right panel: "Hari ini" reads Rencana, plus Tanya AI. A token with
   // neither has no panel (and no toggle for it).
@@ -391,7 +366,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
   const hasPanel = hasPlan || hasAi;
   const column = hasPanel && wide && rightOpen;
 
-  if (!ready || !packs || !menuAllowed) {
+  if (!ready || !packs) {
     return <AppSkeleton menus={session?.menus} />;
   }
 
