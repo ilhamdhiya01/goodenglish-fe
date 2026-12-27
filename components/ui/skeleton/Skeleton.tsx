@@ -38,7 +38,6 @@ const Skeleton = ({ label, className, children }: SkeletonProps) => {
   }, [follows]);
   return (
     <div
-      aria-busy
       data-skeleton
       className={classNames(!follows && "skeleton-wait", className)}
     >
