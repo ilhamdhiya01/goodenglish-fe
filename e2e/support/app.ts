@@ -158,7 +158,10 @@ export const mistakeFilters = async (
         ? scope.getByRole("button", { name: label }).click()
         : scope.getByLabel("Status").selectOption({ label }),
   });
-  if (phone) await page.keyboard.press("Escape");
+  if (!phone) return;
+  await page.keyboard.press("Escape");
+  // It slides out first; its buttons share names with the page's.
+  await expect(page.getByRole("dialog", { name: "Filter" })).toHaveCount(0);
 };
 
 /** A Pelafalan part: its pill wider; on a phone the title opens a sheet of

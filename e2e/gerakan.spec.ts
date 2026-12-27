@@ -43,15 +43,11 @@ const weeks = async (page: Page) => {
   const open = page.getByRole("button", { name: "Minggu", exact: true });
   await open.click();
   const sheet = page.getByRole("dialog", { name: "Pilih minggu" });
-  // Sliding in is over once it stands still.
+  // Wait for it to have slid in.
+  await sheet.evaluate((el) =>
+    Promise.all(el.getAnimations().map((a) => a.finished)),
+  );
   const top = async () => Math.round((await sheet.boundingBox())!.y);
-  await expect
-    .poll(async () => {
-      const a = await top();
-      await page.waitForTimeout(60);
-      return a === (await top());
-    })
-    .toBe(true);
   return { sheet, open, top };
 };
 
