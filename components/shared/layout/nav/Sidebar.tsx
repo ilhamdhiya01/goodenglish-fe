@@ -5,34 +5,51 @@ import Link from "next/link";
 import React from "react";
 
 import SectionLabel from "@/components/ui/section-label";
+import { Bone } from "@/components/ui/skeleton";
 
 import ProfileBlock from "../account/ProfileBlock";
 import { NavBadge } from "./NavParts";
-import { byGroup, useNavItems } from "./useNavItems";
+import { byGroup, type NavEntry, useNavItems } from "./useNavItems";
 
 // ≥1100px, sidebar open: under the frame's bar, the menus with icon + label
 // in their groups (a label heads Latihan / Rujukan, a line sets off
 // Progres) and the due badge on "Ulang". The logo and level picker live in
 // the bar (DesktopBar). The profile block heads the column.
-const Sidebar = React.memo(({ className }: { className?: string }) => {
-  const { items } = useNavItems();
-  return (
-    <aside
-      aria-label="Navigasi"
-      className={classNames(
-        "sticky top-(--frame-top) z-20 h-[calc(100dvh-var(--frame-top))] flex-col border-r border-line bg-chrome px-2.5 py-3.5",
-        className,
-      )}
+export const SidebarView = ({
+  items,
+  profile,
+  className,
+}: {
+  /** null: not known yet (the app is loading). */
+  items: NavEntry[] | null;
+  profile: React.ReactNode;
+  className?: string;
+}) => (
+  <aside
+    aria-label="Navigasi"
+    className={classNames(
+      "sticky top-(--frame-top) z-20 h-[calc(100dvh-var(--frame-top))] flex-col border-r border-line bg-chrome px-2.5 py-3.5",
+      className,
+    )}
+  >
+    <div className="mb-2.5">{profile}</div>
+    <nav
+      data-guide="menu-utama"
+      aria-label="Menu utama"
+      className="-mx-1 flex min-h-0 flex-col gap-3 overflow-y-auto px-1 py-0.5"
     >
-      <div className="mb-2.5">
-        <ProfileBlock variant="side" />
-      </div>
-      <nav
-        data-guide="menu-utama"
-        aria-label="Menu utama"
-        className="-mx-1 flex min-h-0 flex-col gap-3 overflow-y-auto px-1 py-0.5"
-      >
-        {byGroup(items).map(({ group, label: heading, items: list }, gi) => (
+      {!items &&
+        Array.from({ length: 8 }, (_, i) => (
+          <span
+            key={i}
+            className="skeleton-wait flex min-h-6 items-center gap-2.5 px-2.5"
+          >
+            <Bone className="size-[17px]" />
+            <Bone className="h-2.5 w-24" />
+          </span>
+        ))}
+      {byGroup(items ?? []).map(
+        ({ group, label: heading, items: list }, gi) => (
           <div
             key={group}
             className={classNames(
@@ -71,9 +88,20 @@ const Sidebar = React.memo(({ className }: { className?: string }) => {
               </Link>
             ))}
           </div>
-        ))}
-      </nav>
-    </aside>
+        ),
+      )}
+    </nav>
+  </aside>
+);
+
+const Sidebar = React.memo(({ className }: { className?: string }) => {
+  const { items } = useNavItems();
+  return (
+    <SidebarView
+      items={items}
+      profile={<ProfileBlock variant="side" />}
+      className={className}
+    />
   );
 });
 

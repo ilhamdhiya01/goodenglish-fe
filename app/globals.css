@@ -1193,6 +1193,26 @@ input::placeholder {
     opacity: 0;
   }
 }
+/* Skeleton (components/ui/skeleton): blok di tempat isi yang sedang dimuat.
+   Satu gerakan saja: memudar pelan, berurutan dari atas ke bawah (--at =
+   urutan bagiannya). Aturan prefers-reduced-motion global menghentikannya. */
+@layer components {
+  .bone {
+    display: block;
+    flex: none;
+    border-radius: 6px;
+    background: var(--color-empty);
+    animation: bone 1.8s ease-in-out calc(var(--at, 0) * 130ms - 1.8s) infinite;
+  }
+  .skeleton-wait {
+    animation: fade-in 200ms ease-out 200ms both;
+  }
+}
+@keyframes bone {
+  50% {
+    opacity: 0.58;
+  }
+}
 /* Kartu Ulang dibalik saat jawaban dibuka: hanya transform, satu kali. */
 @keyframes card-flip {
   from {

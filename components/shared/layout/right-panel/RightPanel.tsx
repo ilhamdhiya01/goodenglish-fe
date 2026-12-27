@@ -8,12 +8,15 @@ import AiChat from "@/components/features/ai/AiChat";
 import { useAiChatStore } from "@/stores/useAiChatStore";
 import { type RightTab, useShellStore } from "@/stores/useShellStore";
 
+import TodayBones from "./TodayBones";
 import TodayPane from "./TodayPane";
 
 interface RightPanelProps {
   /** The token has Rencana ("Hari ini") / Tanya AI. */
   hasPlan: boolean;
   hasAi: boolean;
+  /** The app is loading: the tabs, and blocks for what they hold. */
+  loading?: boolean;
   className?: string;
 }
 
@@ -22,14 +25,14 @@ interface RightPanelProps {
 // open (useAiChatStore.open) is the same as its tab showing, so a word
 // card's "Tanya AI" lands here too (AppShell switches the tab).
 const RightPanel = React.memo(
-  ({ hasPlan, hasAi, className }: RightPanelProps) => {
+  ({ hasPlan, hasAi, loading, className }: RightPanelProps) => {
     const picked = useShellStore((s) => s.rightTab);
     const tab: RightTab = !hasPlan ? "ai" : !hasAi ? "today" : picked;
     // Showing the chat (also when the panel comes back on it) is Tanya AI
     // being open: the guide's AI tour and Ulang's muted keys go by that.
     useEffect(() => {
-      if (tab === "ai") useAiChatStore.getState().setOpen(true);
-    }, [tab]);
+      if (tab === "ai" && !loading) useAiChatStore.getState().setOpen(true);
+    }, [tab, loading]);
 
     const pick = (t: RightTab) => {
       useAiChatStore.getState().setOpen(t === "ai");
@@ -101,7 +104,13 @@ const RightPanel = React.memo(
             tab === "today" ? "overflow-y-auto" : "flex flex-col",
           )}
         >
-          {tab === "today" ? <TodayPane /> : <AiChat docked />}
+          {loading ? (
+            <TodayBones />
+          ) : tab === "today" ? (
+            <TodayPane />
+          ) : (
+            <AiChat docked />
+          )}
         </div>
       </aside>
     );

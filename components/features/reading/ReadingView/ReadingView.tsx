@@ -13,6 +13,7 @@ import Card from "@/components/ui/card";
 import FocusHeader from "@/components/ui/focus-header";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
+import Skeleton from "@/components/ui/skeleton";
 import { LEVELS } from "@/const/levels.constant";
 import { PILOT } from "@/const/pilot.constant";
 import {
@@ -40,6 +41,7 @@ import { ROUTES } from "@/routes";
 import { useReadingStore } from "@/stores/useReadingStore";
 
 import ReadingQuiz from "../ReadingQuiz";
+import { TextSkeleton } from "../ReadingSkeleton";
 import WordSheet, { type TappedWord } from "../WordSheet";
 
 const WORD_BTN =
@@ -588,12 +590,9 @@ const ReadingView = ({ id }: { id: string }) => {
 
   if (isLoading) {
     return (
-      <Card tone="dashed" className="items-center py-8 text-center">
-        <Gegi mood="belajar" size={96} />
-        <span className="text-[15px] font-semibold text-ink-2">
-          Memuat bacaan…
-        </span>
-      </Card>
+      <Skeleton label="Memuat bacaan…">
+        <TextSkeleton />
+      </Skeleton>
     );
   }
   if (isError) {

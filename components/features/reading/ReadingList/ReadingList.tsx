@@ -10,6 +10,7 @@ import Card from "@/components/ui/card";
 import PageHead from "@/components/ui/page-head";
 import PageHeading from "@/components/ui/page-heading";
 import SectionLabel from "@/components/ui/section-label";
+import Skeleton from "@/components/ui/skeleton";
 import { LEVELS } from "@/const/levels.constant";
 import { dailyLabel, readingMinutes } from "@/lib/helpers/reading.helper";
 import { useReadingTexts } from "@/lib/hooks/reading/useReading";
@@ -19,6 +20,8 @@ import type { ReadingText } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
 import { useReadingStore } from "@/stores/useReadingStore";
+
+import { ReadingListBones } from "../ReadingSkeleton";
 
 // Wider (three-column layout): one row per text, no box: a ball, the title
 // with its kind / length / reading time, and the status on the right.
@@ -138,11 +141,9 @@ const ReadingList = () => {
   );
   const phone = useMediaQuery("(width < 43.75rem)");
   const status = isLoading ? (
-    <Card tone="dashed" className="py-8 text-center">
-      <span className="text-[15px] font-semibold text-ink-2">
-        Memuat bacaan…
-      </span>
-    </Card>
+    <Skeleton label="Memuat bacaan…" className="flex flex-col gap-3.5">
+      <ReadingListBones />
+    </Skeleton>
   ) : isError ? (
     <Card tone="redBg" className="items-start">
       <span className="text-[15px] font-semibold text-ink">
