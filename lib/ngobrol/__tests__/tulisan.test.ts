@@ -1,0 +1,111 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { buatTulisan } from "../tulisan";
+
+/** `ms` milidetik rekaman. */
+const rekam = (ms: number) => new Int16Array(ms * 16);
+/** Lama isi WAV, milidetik. */
+const lama = (b: Blob) => (b.size - 44) / 32;
+const beres = () => new Promise((r) => setTimeout(r));
+
+type Jawab = (r: { text: string; final: boolean } | Error) => void;
+let jawab: Jawab[];
+const onTeks = vi.fn();
+const tulis = vi.fn(
+  (...[]: [Blob, boolean]) =>
+    new Promise<{ text: string; final: boolean }>((ya, tidak) =>
+      jawab.push((r) => (r instanceof Error ? tidak(r) : ya(r))),
+    ),
+);
+const buat = () => {
+  const t = buatTulisan(tulis, onTeks);
+  for (let i = 0; i < 100; i++) t.suara(rekam(20)); // 2 detik sebelum bicara
+  t.mulai("a", 500);
+  t.suara(rekam(1000));
+  return t;
+};
+
+beforeEach(() => {
+  jawab = [];
+  vi.clearAllMocks();
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+});
+
+describe("buatTulisan", () => {
+  it("jeda: teks sementara, dengan awal ucapannya; selesai: yang teliti", async () => {
+    const t = buat();
+    t.jeda();
+    expect(tulis.mock.lastCall?.[1]).toBe(true);
+    expect(lama(tulis.mock.lastCall![0])).toBe(1500);
+    jawab[0]({ text: "I want by", final: false });
+    await beres();
+    t.suara(rekam(500));
+    t.selesai();
+    expect(tulis.mock.lastCall?.[1]).toBe(false);
+    expect(lama(tulis.mock.lastCall![0])).toBe(2000);
+    jawab[1]({ text: "I want buy", final: true });
+    await beres();
+    expect(onTeks.mock.calls).toEqual([
+      ["a", "I want by"],
+      ["a", "I want buy"],
+    ]);
+  });
+
+  it("tidak pernah mengirim dua sekaligus; yang menunggu dikirim setelahnya", async () => {
+    const t = buat();
+    t.jeda();
+    t.suara(rekam(500));
+    t.jeda();
+    t.jeda();
+    expect(tulis).toHaveBeenCalledOnce();
+    jawab[0]({ text: "satu", final: false });
+    await beres();
+    expect(tulis).toHaveBeenCalledTimes(2);
+    t.selesai(); // draf kedua masih ditulis
+    expect(tulis).toHaveBeenCalledTimes(2);
+    jawab[1]({ text: "dua", final: false });
+    await beres();
+    expect(tulis).toHaveBeenCalledTimes(3);
+    expect(tulis.mock.lastCall?.[1]).toBe(false);
+  });
+
+  it("tanpa mesin cepat, yang sudah teliti tidak ditulis dua kali", async () => {
+    const t = buat();
+    t.jeda();
+    jawab[0]({ text: "teliti", final: true });
+    await beres();
+    t.selesai();
+    expect(tulis).toHaveBeenCalledOnce();
+
+    const u = buat();
+    u.jeda();
+    u.selesai();
+    jawab[1]({ text: "teliti", final: true });
+    await beres();
+    expect(tulis).toHaveBeenCalledTimes(2);
+  });
+
+  it("gagal: teks sementaranya tetap, dan giliran berikutnya jalan", async () => {
+    const t = buat();
+    t.jeda();
+    jawab[0]({ text: "satu", final: false });
+    await beres();
+    t.selesai();
+    jawab[1](new Error("stt_busy"));
+    await beres();
+    expect(onTeks.mock.calls).toEqual([["a", "satu"]]);
+    expect(tulis).toHaveBeenCalledTimes(2);
+    t.mulai("b", 500);
+    t.jeda();
+    jawab[2]({ text: "dua", final: false });
+    await beres();
+    expect(onTeks).toHaveBeenLastCalledWith("b", "dua");
+  });
+
+  it("rekaman dibatasi di bawah 60 detik", () => {
+    const t = buat();
+    for (let i = 0; i < 70; i++) t.suara(rekam(1000));
+    t.selesai();
+    expect(lama(tulis.mock.lastCall![0])).toBeLessThan(60_500);
+  });
+});

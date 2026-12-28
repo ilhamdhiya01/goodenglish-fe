@@ -1,15 +1,21 @@
 import type { LevelId } from "@/lib/types/session.types";
-import { akhiriNgobrol, mulaiNgobrol } from "@/services/ngobrol.service";
+import {
+  akhiriNgobrol,
+  mulaiNgobrol,
+  tulisNgobrol,
+} from "@/services/ngobrol.service";
 
 import type { Keadaan, TopikId, Tunggu, Ucapan } from "./ngobrol.types";
 import {
   bukaSuara,
   GagalMik,
   type JenisMik,
+  keBase64,
   pcmKirim,
   type Suara,
 } from "./suara";
 import { buatTelinga } from "./telinga";
+import { buatTulisan } from "./tulisan";
 
 // Satu obrolan: buka mikrofon, minta izin ke server, lalu sambung langsung ke
 // Gemini Live. Tanpa React, supaya bisa dites dengan sambungan palsu.
@@ -26,6 +32,10 @@ const PIKIR_MS = 8_000;
 /** Waktu habis: AI boleh menyelesaikan kalimatnya selama ini. Izin dari server
  * berlaku 15 detik lebih lama dari waktunya. */
 const TAMBAHAN_MS = 10_000;
+/** Awal ucapan yang ikut ditulis: sebelum terdeteksi di sini, dan sebelum Google
+ * memberi tahu bahwa AI disela. */
+const AWAL_MS = 500;
+const AWAL_SELA_MS = 1500;
 
 /** Yang dipakai dari pesan Google. */
 interface PesanGoogle {
@@ -84,6 +94,7 @@ export const mulaiObrolan = (
   let sisa = 0;
   let ucapan: Ucapan[] = [];
   let gelembungBaru = true;
+  let ucapanAi = "";
   /** AI selesai mengirim gilirannya; suaranya mungkin masih diputar. */
   let terkirim = false;
   /** Disela lewat bola: sisa giliran AI ini dibuang. */
@@ -92,6 +103,15 @@ export const mulaiObrolan = (
   let giliran = 0;
   let pikirSejak = 0;
   const telinga = buatTelinga(tunggu * 1000);
+  const kabarUcapan = () => kabar.ucapan(ucapan.filter((u) => u.teks));
+  const tulisan = buatTulisan(
+    async (audio, draf) => (await tulisNgobrol(id!, audio, draf)).data,
+    (idUcapan, teks) => {
+      if (tutup) return;
+      ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
+      kabarUcapan();
+    },
+  );
 
   const ke = (baru: Keadaan) => {
     if (baru === k) return;
@@ -142,21 +162,34 @@ export const mulaiObrolan = (
     ke("siap");
   };
 
+  // Tempat teksnya disiapkan sekarang, supaya tetap di atas jawaban AI
+  // walaupun teksnya baru datang setelah itu.
+  const akuMulai = (ms: number) => {
+    if (akuBicara) return;
+    akuBicara = true;
+    const idUcapan = String(ucapan.length);
+    ucapan = [...ucapan, { id: idUcapan, dari: "aku", teks: "" }];
+    tulisan.mulai(idUcapan, ms);
+  };
+
   const padaMik = (x: Float32Array, laju: number) => {
     // Sebelum AI menyapa tidak dikirim: suara di sekitar bisa membatalkan
     // sapaannya.
     if (tutup || mulai === null) return;
+    const pcm = pcmKirim(x, laju);
+    tulisan.suara(pcm);
     kirim({
       realtimeInput: {
-        audio: { data: pcmKirim(x, laju), mimeType: "audio/pcm;rate=16000" },
+        audio: { data: keBase64(pcm), mimeType: "audio/pcm;rate=16000" },
       },
     });
     if (k === "ai") return;
     const t = telinga.dengar(rms(x), (x.length / laju) * 1000);
     if (t === "mulai") {
-      akuBicara = true;
+      akuMulai(AWAL_MS);
       ke("aku");
-    } else if (t === "selesai") ke("pikir");
+    } else if (t === "jeda") tulisan.jeda();
+    else if (t === "selesai") ke("pikir");
     else if (k === "pikir" && performance.now() - pikirSejak > PIKIR_MS)
       ke("siap");
   };
@@ -180,18 +213,23 @@ export const mulaiObrolan = (
       suara?.hentikan();
       gelembungBaru = true;
       buang = false;
-      akuBicara = true;
-      if (k === "ai") ke("aku");
+      if (k === "ai") {
+        akuMulai(AWAL_SELA_MS);
+        telinga.mulai();
+        ke("aku");
+      }
     }
     const teks = c.outputTranscription?.text;
     if (teks && !buang) {
-      ucapan = gelembungBaru
-        ? [...ucapan, { id: String(ucapan.length), dari: "ai", teks }]
-        : ucapan.map((u, i) =>
-            i === ucapan.length - 1 ? { ...u, teks: u.teks + teks } : u,
-          );
+      if (gelembungBaru) {
+        ucapanAi = String(ucapan.length);
+        ucapan = [...ucapan, { id: ucapanAi, dari: "ai", teks }];
+      } else
+        ucapan = ucapan.map((u) =>
+          u.id === ucapanAi ? { ...u, teks: u.teks + teks } : u,
+        );
       gelembungBaru = false;
-      kabar.ucapan(ucapan);
+      kabarUcapan();
     }
     for (const p of c.modelTurn?.parts ?? []) {
       if (!p.inlineData?.data || buang) continue;
@@ -200,8 +238,11 @@ export const mulaiObrolan = (
         clearTimeout(batas);
         jam = setInterval(detak, 250);
       }
-      if (akuBicara) giliran++;
-      akuBicara = false;
+      if (akuBicara) {
+        giliran++;
+        akuBicara = false;
+        tulisan.selesai();
+      }
       terkirim = false;
       suara?.putar(p.inlineData.data);
       ke("ai");
@@ -265,6 +306,7 @@ export const mulaiObrolan = (
         ke("siap");
       } else if (k === "aku") {
         kirim({ realtimeInput: { audioStreamEnd: true } });
+        tulisan.jeda();
         telinga.ulang();
         ke("pikir");
       }

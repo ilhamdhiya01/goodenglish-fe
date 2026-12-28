@@ -113,8 +113,7 @@ const NgobrolPage = () => {
   };
 
   // shortcut: Jeda (F3), Bantu aku, Ulangi, dan Arti (F5) belum ada, jadi
-  // tombolnya tidak tampil. Teks ucapan pelajar menyusul di F4: tulisan dari
-  // Google sering beda dengan yang diucapkan.
+  // tombolnya tidak tampil.
   if (obrolan)
     return (
       <LayarObrolan

@@ -11,6 +11,7 @@ import type { LevelId } from "@/lib/types/session.types";
 import {
   API_NGOBROL_END,
   API_NGOBROL_SESSIONS,
+  API_NGOBROL_TRANSCRIBE,
   API_NGOBROL_USAGE,
 } from "@/routes";
 
@@ -27,6 +28,23 @@ export const mulaiNgobrol = async (body: {
   wait: Tunggu;
 }): Promise<ApiResponse<IzinNgobrol>> =>
   (await axiosInstance.post(API_NGOBROL_SESSIONS, body)).data;
+
+/** Yang diucapkan pelajar, apa adanya. `draf`: ia mungkin belum selesai. */
+export const tulisNgobrol = async (
+  id: string,
+  audio: Blob,
+  draf: boolean,
+): Promise<ApiResponse<{ text: string; final: boolean }>> => {
+  const form = new FormData();
+  if (draf) form.append("draft", "1");
+  form.append("audio", audio, "ucapan.wav");
+  return (
+    await axiosInstance.post(API_NGOBROL_TRANSCRIBE(id), form, {
+      headers: { "Content-Type": "multipart/form-data" },
+      timeout: 30_000,
+    })
+  ).data;
+};
 
 // keepalive: tetap terkirim walaupun halamannya sedang ditutup.
 export const akhiriNgobrol = async (

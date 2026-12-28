@@ -1,7 +1,7 @@
 // Mikrofon dan pengeras suara untuk Ngobrol Live. Google menerima PCM 16 bit
 // 16 kHz dan mengirim PCM 16 bit 24 kHz, keduanya base64.
 
-const LAJU_KIRIM = 16_000;
+export const LAJU_KIRIM = 16_000;
 const LAJU_TERIMA = 24_000;
 /** Jarak ke potongan pertama, supaya sambungannya tidak putus-putus. */
 const ANCANG = 0.05;
@@ -14,26 +14,50 @@ export class GagalMik extends Error {
   }
 }
 
-const keBase64 = (u: Uint8Array) => {
+export const keBase64 = (x: Int16Array) => {
+  const u = new Uint8Array(x.buffer);
   let s = "";
   for (let i = 0; i < u.length; i += 32_768)
     s += String.fromCharCode(...u.subarray(i, i + 32_768));
   return btoa(s);
 };
 
-/** Suara mikrofon → PCM 16 kHz base64. */
+/** Suara mikrofon → PCM 16 bit 16 kHz. */
 export const pcmKirim = (x: Float32Array, laju: number) => {
   const r = laju / LAJU_KIRIM;
   const n = Math.floor(x.length / r);
-  const v = new DataView(new ArrayBuffer(n * 2));
+  const pcm = new Int16Array(n);
   for (let i = 0; i < n; i++) {
     const a = Math.floor(i * r);
     const b = Math.max(a + 1, Math.floor((i + 1) * r));
     let s = 0;
     for (let j = a; j < b; j++) s += x[j];
-    v.setInt16(i * 2, Math.max(-1, Math.min(1, s / (b - a))) * 32_767, true);
+    pcm[i] = Math.max(-1, Math.min(1, s / (b - a))) * 32_767;
   }
-  return keBase64(new Uint8Array(v.buffer));
+  return pcm;
+};
+
+/** Potongan PCM 16 kHz → satu file WAV. */
+export const wav = (potongan: Int16Array[]) => {
+  const n = potongan.reduce((a, p) => a + p.length, 0) * 2;
+  const v = new DataView(new ArrayBuffer(44));
+  const tulis = (i: number, s: string) =>
+    [...s].forEach((c, j) => v.setUint8(i + j, c.charCodeAt(0)));
+  tulis(0, "RIFF");
+  v.setUint32(4, 36 + n, true);
+  tulis(8, "WAVEfmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM
+  v.setUint16(22, 1, true); // mono
+  v.setUint32(24, LAJU_KIRIM, true);
+  v.setUint32(28, LAJU_KIRIM * 2, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  tulis(36, "data");
+  v.setUint32(40, n, true);
+  return new Blob([v, ...(potongan as Int16Array<ArrayBuffer>[])], {
+    type: "audio/wav",
+  });
 };
 
 /** PCM base64 dari Google → contoh suara -1..1. */

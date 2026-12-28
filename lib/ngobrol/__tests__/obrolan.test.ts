@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { akhiriNgobrol, mulaiNgobrol } from "@/services/ngobrol.service";
+import {
+  akhiriNgobrol,
+  mulaiNgobrol,
+  tulisNgobrol,
+} from "@/services/ngobrol.service";
 
 import type { Ucapan } from "../ngobrol.types";
 import { mulaiObrolan } from "../obrolan";
@@ -9,6 +13,7 @@ import { bukaSuara, GagalMik } from "../suara";
 vi.mock("@/services/ngobrol.service", () => ({
   mulaiNgobrol: vi.fn(),
   akhiriNgobrol: vi.fn(),
+  tulisNgobrol: vi.fn(),
 }));
 vi.mock("../suara", async (asli) => ({
   ...(await asli<typeof import("../suara")>()),
@@ -103,6 +108,10 @@ beforeEach(() => {
       remainingSec: 300,
     },
   } as Awaited<ReturnType<typeof mulaiNgobrol>>);
+  vi.mocked(tulisNgobrol).mockImplementation(async (_id, _audio, draf) => ({
+    data: { text: draf ? "I am find" : "I am fine", final: !draf },
+    message: "",
+  }));
   vi.mocked(akhiriNgobrol).mockResolvedValue({
     data: { usedSec: 42, remainingSec: 258 },
   } as Awaited<ReturnType<typeof akhiriNgobrol>>);
@@ -134,12 +143,15 @@ describe("mulaiObrolan", () => {
     });
     bicara(1100, 0);
     expect(kini()).toBe("pikir");
+    await beres();
+    const teks = () => kabar.ucapan.mock.lastCall?.[0].map((u) => u.teks);
+    expect(teks()).toEqual(["Hi! How are you?", "I am find"]);
     ws.terima(suaraAi("Great!"));
     expect(kini()).toBe("ai");
-    expect(kabar.ucapan.mock.lastCall?.[0].map((u) => u.teks)).toEqual([
-      "Hi! How are you?",
-      "Great!",
-    ]);
+    await beres();
+    expect(teks()).toEqual(["Hi! How are you?", "I am fine", "Great!"]);
+    ws.terima(suaraAi(" Why?"));
+    expect(teks()?.at(-1)).toBe("Great! Why?");
   });
 
   it("suara mikrofon tidak dikirim sebelum AI menyapa", async () => {
@@ -167,6 +179,39 @@ describe("mulaiObrolan", () => {
     ws.terima(suaraAi("Next?"));
     expect(kini()).toBe("ai");
     expect(kabar.ucapan.mock.lastCall?.[0].at(-1)?.teks).toBe("Next?");
+  });
+
+  it("ucapan yang menyela ditulis di antara dua ucapan AI", async () => {
+    const { ws } = await tersambung();
+    bicara(300);
+    ws.terima({ serverContent: { interrupted: true } });
+    bicara(100);
+    bicara(500, 0);
+    await beres();
+    expect(tulisNgobrol).toHaveBeenCalledOnce();
+    ws.terima(suaraAi("Sure."));
+    await beres();
+    expect(
+      kabar.ucapan.mock.lastCall?.[0].map((u) => [u.dari, u.teks]),
+    ).toEqual([
+      ["ai", "Hi! "],
+      ["aku", "I am fine"],
+      ["ai", "Sure."],
+    ]);
+  });
+
+  it("bunyi yang bukan ucapan tidak meninggalkan gelembung kosong", async () => {
+    vi.mocked(tulisNgobrol).mockResolvedValue({
+      data: { text: "", final: true },
+      message: "",
+    });
+    const { ws } = await tersambung();
+    ws.terima({ serverContent: { turnComplete: true } });
+    diam();
+    bicara(200);
+    bicara(500, 0);
+    await beres();
+    expect(kabar.ucapan.mock.lastCall?.[0]).toHaveLength(1);
   });
 
   it("bola saat bicara: selesai; tidak dijawab: kembali ke giliranmu", async () => {

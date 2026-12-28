@@ -85,6 +85,8 @@ export const API_ROLEPLAY_FINISH = (id: string) =>
 // "Ngobrol Live" (live voice chat with the AI)
 export const API_NGOBROL_USAGE = `${API_BASE_URL}/ngobrol/usage`;
 export const API_NGOBROL_SESSIONS = `${API_BASE_URL}/ngobrol/sessions`;
+export const API_NGOBROL_TRANSCRIBE = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/transcribe`;
 export const API_NGOBROL_END = (id: string) =>
   `${API_NGOBROL_SESSIONS}/${id}/end`;
 
