@@ -9,6 +9,7 @@ import {
   mulaiObrolan,
 } from "@/lib/ngobrol/obrolan";
 import { berhenti } from "@/lib/ngobrol/tampilan";
+import { useNgobrolStore } from "@/stores/useNgobrolStore";
 
 import { TOUCH_QUERY, useMediaQuery } from "../useMediaQuery";
 import { ngobrolKeys } from "./useJatahNgobrol";
@@ -21,6 +22,8 @@ interface Obrolan extends Mau {
   ucapan: Ucapan[];
   /** Setelah dijeda: berapa kali lagi bisa dilanjutkan. */
   sisaLanjut: number | null;
+  /** Sudah diakhiri, tinggal menunggu server. */
+  menutup: Pick<HasilObrolan, "detik" | "giliran"> | null;
 }
 
 /** Obrolan yang sedang berjalan; `null` = tidak ada. Berakhir sendiri kalau
@@ -41,10 +44,15 @@ export const useObrolan = ({
   const [obrolan, setObrolan] = useState<Obrolan | null>(null);
   const ada = obrolan !== null;
   const sentuh = useMediaQuery(TOUCH_QUERY);
-  const jalan = obrolan !== null && !berhenti(obrolan.keadaan);
+  const jalan =
+    obrolan !== null && !obrolan.menutup && !berhenti(obrolan.keadaan);
 
   const segarkanJatah = () =>
-    qc.invalidateQueries({ queryKey: ngobrolKeys.jatah });
+    Promise.all(
+      [ngobrolKeys.jatah, ngobrolKeys.riwayat].map((queryKey) =>
+        qc.invalidateQueries({ queryKey }),
+      ),
+    );
   const tutup = () => {
     kendali.current = null;
     setObrolan(null);
@@ -61,11 +69,13 @@ export const useObrolan = ({
       sisaDetik: maxSec,
       ucapan: [],
       sisaLanjut: null,
+      menutup: null,
     });
     kendali.current = mulaiObrolan(mau, {
       keadaan: (keadaan) => ubah({ keadaan }),
       sisa: (sisaDetik) => ubah({ sisaDetik }),
       ucapan: (ucapan) => ubah({ ucapan }),
+      menutup: (menutup) => ubah({ menutup }),
       selesai: (h) => {
         tutup();
         onSelesai(h);
@@ -89,7 +99,11 @@ export const useObrolan = ({
   useEffect(() => {
     if (!ada) return;
     const tanya = (e: BeforeUnloadEvent) => e.preventDefault();
-    const pergi = () => kendali.current?.akhiri();
+    // Teks terakhirnya tidak sempat ditunggu.
+    const pergi = () => {
+      kendali.current?.akhiri();
+      void kendali.current?.batal();
+    };
     window.addEventListener("beforeunload", tanya);
     window.addEventListener("pagehide", pergi);
     return () => {
@@ -97,6 +111,11 @@ export const useObrolan = ({
       window.removeEventListener("pagehide", pergi);
     };
   }, [ada]);
+  useEffect(() => {
+    if (!jalan) return;
+    useNgobrolStore.setState({ berjalan: true });
+    return () => useNgobrolStore.setState({ berjalan: false });
+  }, [jalan]);
   // HP mengunci layarnya sendiri kalau lama tidak disentuh, dan mikrofonnya
   // ikut mati. Kuncinya lepas tiap kali halamannya tidak terlihat.
   useEffect(() => {

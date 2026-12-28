@@ -1,3 +1,5 @@
+import type { LevelId } from "@/lib/types/session.types";
+
 export type TopikId =
   "rutinitas" | "kenalan" | "makanan" | "akhir-pekan" | "pekerjaan" | "bebas";
 
@@ -74,6 +76,7 @@ export interface Catatan {
 export interface Obrolan {
   id: string;
   topik: TopikId;
+  level: LevelId;
   /** Waktu mulai, ISO. */
   mulai: string;
   detik: number;
@@ -104,6 +107,49 @@ export interface BantuanNgobrol {
   meaning: string;
   question: Kalimat;
   starts: Kalimat[];
+}
+
+/** Satu baris obrolan, seperti disimpan server. */
+export interface BarisNgobrol {
+  role: "ai" | "user";
+  text: string;
+}
+
+export interface KoreksiNgobrol {
+  id: number;
+  original: string;
+  corrected: string;
+  explanation: string;
+  /** Kategori dan aturan untuk Buku kesalahanku. */
+  category: string;
+  rule?: string;
+  times: number;
+}
+
+/** POST /ngobrol/sessions/:id/notes. */
+export interface CatatanNgobrol {
+  /** `null` = AI-nya gagal, boleh dicoba lagi. */
+  notes: {
+    summary: string;
+    corrections: KoreksiNgobrol[];
+    natural: { original: string; natural: string; explanation: string } | null;
+  } | null;
+  transcript: BarisNgobrol[];
+  /** Koreksi yang ditandai "Aku tidak bilang begitu". */
+  removed: number[];
+}
+
+/** GET /ngobrol/sessions: satu obrolan yang sudah selesai. */
+export interface RiwayatNgobrol {
+  id: string;
+  topic: TopikId;
+  level: LevelId;
+  startedAt: string;
+  usedSec: number;
+  turns: number;
+  corrections: number | null;
+  /** Koreksinya belum masuk Buku kesalahanku. */
+  fresh: boolean;
 }
 
 /** Waktu satu obrolan menurut server, detik. */

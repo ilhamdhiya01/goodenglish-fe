@@ -1,3 +1,4 @@
+import { DETIK_TERHITUNG } from "@/const/ngobrol.constant";
 import type { LevelId } from "@/lib/types/session.types";
 import {
   akhiriNgobrol,
@@ -10,6 +11,7 @@ import {
 
 import type {
   Bantuan,
+  BarisNgobrol,
   IzinNgobrol,
   Keadaan,
   TopikId,
@@ -95,6 +97,12 @@ const MACET = 215_000;
  * memberi tahu bahwa AI disela. */
 const AWAL_MS = 500;
 const AWAL_SELA_MS = 1500;
+/** Selesai: teks ucapan yang masih ditulis ditunggu paling lama selama ini,
+ * supaya catatannya tidak mengoreksi teks sementara. */
+const TUNTAS_MS = 4_000;
+/** Batas yang diterima server. */
+const MAKS_BARIS = 200;
+const MAKS_HURUF = 1000;
 
 /** Yang dipakai dari pesan Google. */
 interface PesanGoogle {
@@ -109,9 +117,12 @@ interface PesanGoogle {
 }
 
 export interface HasilObrolan {
+  id: string;
   detik: number;
-  /** Berapa kali pelajar bicara. */
+  /** Berapa kali pelajar bicara, dari yang ada teksnya. */
   giliran: number;
+  /** Teksnya, untuk dikirim lagi kalau tadi tidak sampai ke server. */
+  isi: BarisNgobrol[];
   /** `jeda` = dijeda lebih lama dari yang boleh. */
   sebab: "akhiri" | "waktu" | "putus" | "jeda";
 }
@@ -123,6 +134,9 @@ interface Kabar {
   keadaan: (k: Keadaan) => void;
   ucapan: (u: Ucapan[]) => void;
   sisa: (detik: number) => void;
+  /** Sudah diakhiri, tinggal menunggu teks terakhir dan server. Lamanya masih
+   * perkiraan. */
+  menutup: (h: Pick<HasilObrolan, "detik" | "giliran">) => void;
   selesai: (h: HasilObrolan) => void;
   gagal: (g: GagalMulai) => void;
   /** Mau dilanjutkan, tapi mikrofonnya tidak bisa dibuka. Tetap dijeda. */
@@ -142,7 +156,8 @@ export interface KendaliObrolan {
   /** Dijeda: lanjut. Terputus: coba sekarang. */
   lanjut: () => void;
   akhiri: () => void;
-  /** Tutup tanpa hasil; beres setelah server tahu. */
+  /** Tutup sekarang juga, tanpa menunggu teks terakhir; beres setelah server
+   * tahu. */
   batal: () => Promise<void>;
 }
 
@@ -185,7 +200,6 @@ export const mulaiObrolan = (
   /** Disela lewat bola: sisa giliran AI ini dibuang. */
   let buang = false;
   let akuBicara = false;
-  let giliran = 0;
   /** Kapan keadaan ini mulai. */
   let sejak = 0;
   /** Sejak kapan pelajar ditunggu. */
@@ -206,14 +220,14 @@ export const mulaiObrolan = (
   let ulang: ReturnType<typeof setTimeout> | undefined;
   let sebabBerhenti = TERPUTUS;
   let dijeda: Promise<unknown> | undefined;
+  let ditutup: ReturnType<typeof akhiriNgobrol> | undefined;
   const telinga = buatTelinga(tunggu * 1000);
   const kabarUcapan = () => kabar.ucapan(ucapan.filter((u) => u.teks));
   const tulisan = buatTulisan(
     async (audio, draf) => (await tulisNgobrol(id!, audio, draf)).data,
     (idUcapan, teks) => {
-      if (tutup) return;
       ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
-      kabarUcapan();
+      if (!tutup) kabarUcapan();
     },
   );
 
@@ -253,22 +267,42 @@ export const mulaiObrolan = (
     suara?.hentikan();
     suara?.tutup();
   };
+  const giliran = () =>
+    ucapan.filter((u) => u.dari === "aku" && u.teks.trim()).length;
+  const baris = (): BarisNgobrol[] =>
+    ucapan
+      .filter((u) => u.teks.trim())
+      .slice(-MAKS_BARIS)
+      .map((u) => ({
+        role: u.dari === "ai" ? "ai" : "user",
+        text: u.teks.trim().slice(0, MAKS_HURUF),
+      }));
+  /** Satu kali saja, siapa pun yang lebih dulu. */
+  const tutupDiServer = (id: string) =>
+    (ditutup ??= akhiriNgobrol(id, baris()));
   const akhiri = async (sebab: HasilObrolan["sebab"]) => {
     if (tutup) return;
     bereskan();
+    akuSelesai();
+    if (!id) return kabar.gagal({ kode: "" });
+    const kira = total - sisa;
+    if (kira >= DETIK_TERHITUNG) {
+      kabar.menutup({ detik: kira, giliran: giliran() });
+      await Promise.race([
+        tulisan.tuntas(),
+        new Promise((r) => setTimeout(r, TUNTAS_MS)),
+      ]);
+    }
     // Jatah dihitung dengan jam server; jam di sini hanya kalau tidak terjawab.
-    const detik = id
-      ? await akhiriNgobrol(id).then(
-          (r) => r.data.usedSec,
-          () => total - sisa,
-        )
-      : 0;
-    kabar.selesai({ detik, giliran, sebab });
+    const detik = await tutupDiServer(id).then(
+      (r) => r.data.usedSec,
+      () => kira,
+    );
+    kabar.selesai({ id, detik, giliran: giliran(), isi: baris(), sebab });
   };
   const batal = async () => {
-    if (tutup) return;
-    bereskan();
-    if (id) await akhiriNgobrol(id).catch(() => {});
+    if (!tutup) bereskan();
+    if (id) await tutupDiServer(id).catch(() => {});
   };
   const gagal = async (g: GagalMulai) => {
     if (tutup) return;
@@ -303,7 +337,6 @@ export const mulaiObrolan = (
   };
   const akuSelesai = () => {
     if (!akuBicara) return;
-    giliran++;
     akuBicara = false;
     tulisan.selesai();
   };
@@ -508,7 +541,7 @@ export const mulaiObrolan = (
     suara = null;
     sebabBerhenti = sebab;
     // Gagal terkirim: waktunya dikembalikan server saat dilanjutkan.
-    dijeda = jedaNgobrol(id!).then(
+    dijeda = jedaNgobrol(id!, baris()).then(
       (r) => kabar.sisaLanjut(r.data.resumesLeft),
       () => {},
     );
@@ -543,7 +576,7 @@ export const mulaiObrolan = (
         level,
         wait: tunggu,
       });
-      if (tutup) return void akhiriNgobrol(data.id).catch(() => {});
+      if (tutup) return void akhiriNgobrol(data.id, []).catch(() => {});
       id = data.id;
       total = data.remainingSec;
       buka(data, SAPA);

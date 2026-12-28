@@ -746,6 +746,8 @@ export const installMockApi = async (
     }
 
     // "Main peran": 2 learner turns finish the mission (order: 3 steps).
+    if (path === "/ngobrol/sessions" && method === "GET")
+      return json(route, []);
     if (path === "/ngobrol/usage") {
       return json(
         route,

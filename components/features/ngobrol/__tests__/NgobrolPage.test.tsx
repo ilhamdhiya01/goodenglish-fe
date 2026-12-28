@@ -10,15 +10,35 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
-import { mulaiObrolan } from "@/lib/ngobrol/obrolan";
-import { getJatahNgobrol } from "@/services/ngobrol.service";
+import type {
+  CatatanNgobrol,
+  KoreksiNgobrol,
+  RiwayatNgobrol,
+} from "@/lib/ngobrol/ngobrol.types";
+import { type HasilObrolan, mulaiObrolan } from "@/lib/ngobrol/obrolan";
+import {
+  akhiriNgobrol,
+  ambilKoreksiNgobrol,
+  catatanNgobrol,
+  getJatahNgobrol,
+  getRiwayatNgobrol,
+  hapusKoreksiNgobrol,
+} from "@/services/ngobrol.service";
 import { useConfirmStore } from "@/stores/useConfirmStore";
+import { useMistakeStore } from "@/stores/useMistakeStore";
 import { useNgobrolStore } from "@/stores/useNgobrolStore";
 
 import NgobrolPage from "../NgobrolPage";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock("@/services/ngobrol.service", () => ({ getJatahNgobrol: vi.fn() }));
+vi.mock("@/services/ngobrol.service", () => ({
+  getJatahNgobrol: vi.fn(),
+  getRiwayatNgobrol: vi.fn(),
+  akhiriNgobrol: vi.fn(),
+  catatanNgobrol: vi.fn(),
+  hapusKoreksiNgobrol: vi.fn(),
+  ambilKoreksiNgobrol: vi.fn(),
+}));
 vi.mock("@/lib/ngobrol/obrolan", () => ({ mulaiObrolan: vi.fn() }));
 
 const buka = (used: number, limit: number | null) => {
@@ -60,6 +80,48 @@ const ditanya = async () => {
 };
 const tekan = async (name: string | RegExp) =>
   fireEvent.click((await screen.findAllByRole("button", { name }))[0]);
+const hasil = (x: object = {}): HasilObrolan => ({
+  id: "s1",
+  detik: 65,
+  giliran: 4,
+  isi: [{ role: "user", text: "I am wake up at six." }],
+  sebab: "akhiri",
+  ...x,
+});
+const KOREKSI: KoreksiNgobrol = {
+  id: 0,
+  original: "I am wake up at six.",
+  corrected: "I wake up at six.",
+  explanation: "Tidak perlu “am”.",
+  category: "am-is-are",
+  times: 2,
+};
+const jawabCatatan = (notes: CatatanNgobrol["notes"], removed: number[] = []) =>
+  vi.mocked(catatanNgobrol).mockResolvedValue({
+    message: "",
+    data: { notes, removed, transcript: hasil().isi },
+  } as Awaited<ReturnType<typeof catatanNgobrol>>);
+const jawabRiwayat = (...x: Partial<RiwayatNgobrol>[]) =>
+  vi.mocked(getRiwayatNgobrol).mockResolvedValue({
+    data: x.map((r) => ({
+      id: "s1",
+      topic: "makanan",
+      level: "pre",
+      startedAt: new Date().toISOString(),
+      usedSec: 65,
+      turns: 4,
+      corrections: 1,
+      fresh: false,
+      ...r,
+    })),
+  } as Awaited<ReturnType<typeof getRiwayatNgobrol>>);
+const NOTES = {
+  summary: "Kamu menceritakan pagimu.",
+  corrections: [KOREKSI],
+  natural: null,
+};
+const buku = () =>
+  useMistakeStore.getState().items.map((m) => [m.source, m.wrong, m.count]);
 /** Yang diterima mesin obrolannya saat terakhir dimulai. */
 const mesin = () => vi.mocked(mulaiObrolan).mock.lastCall!;
 
@@ -67,10 +129,17 @@ beforeEach(() => {
   vi.mocked(mulaiObrolan).mockReturnValue(kendali);
   kendali.batal.mockResolvedValue(undefined);
   kendali.bantuan.mockResolvedValue(BANTUAN);
+  jawabRiwayat();
+  jawabCatatan(NOTES);
+  vi.mocked(ambilKoreksiNgobrol).mockResolvedValue({
+    message: "",
+    data: [KOREKSI],
+  } as Awaited<ReturnType<typeof ambilKoreksiNgobrol>>);
 });
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  useMistakeStore.getState().hydrate();
   vi.clearAllMocks();
 });
 
@@ -111,18 +180,65 @@ describe("NgobrolPage", () => {
     localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
     buka(0, 3);
     await tekan("Mulai ngobrol");
-    await act(async () =>
-      mesin()[1].selesai({ detik: 12, giliran: 1, sebab: "akhiri" }),
-    );
+    await act(async () => mesin()[1].selesai(hasil({ detik: 12, giliran: 1 })));
     await screen.findByText(/Jatahmu tidak berkurang/);
     expect(getJatahNgobrol).toHaveBeenCalledTimes(2);
+    expect(catatanNgobrol).not.toHaveBeenCalled();
     await tekan("Ngobrol lagi");
-    await tekan("Mulai ngobrol");
-    await act(async () =>
-      mesin()[1].selesai({ detik: 65, giliran: 4, sebab: "akhiri" }),
-    );
-    expect(screen.queryByText(/masih singkat/)).toBeNull();
     await screen.findAllByRole("button", { name: "Mulai ngobrol" });
+  });
+
+  it("selesai: catatannya disusun, tampil, dan koreksinya masuk Buku kesalahanku", async () => {
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    act(() => mesin()[1].menutup({ detik: 62, giliran: 4 }));
+    screen.getByText(/Catatanmu sedang disusun/);
+    jawabRiwayat({ fresh: true });
+    await act(async () => mesin()[1].selesai(hasil()));
+    await screen.findByText(NOTES.summary);
+    screen.getByText("I wake up at six.");
+    screen.getByText(/Ini muncul 2 kali/);
+    // Dikirim lagi, untuk berjaga kalau tadi internetnya mati.
+    expect(akhiriNgobrol).toHaveBeenCalledExactlyOnceWith("s1", hasil().isi);
+    await vi.waitFor(() =>
+      expect(buku()).toEqual([["Ngobrol Live", KOREKSI.original, 1]]),
+    );
+    await tekan("Aku tidak bilang begitu");
+    await vi.waitFor(() => expect(buku()).toEqual([]));
+    expect(hapusKoreksiNgobrol).toHaveBeenLastCalledWith("s1", [0]);
+    await tekan("Urungkan");
+    await vi.waitFor(() => expect(buku()).toHaveLength(1));
+    expect(hapusKoreksiNgobrol).toHaveBeenLastCalledWith("s1", []);
+  });
+
+  it("“Aku tidak bilang begitu” gagal tersimpan: koreksinya kembali", async () => {
+    vi.mocked(hapusKoreksiNgobrol).mockRejectedValueOnce(new Error("x"));
+    jawabRiwayat({});
+    buka(0, 3);
+    fireEvent.click(await screen.findByRole("button", { name: /^Riwayat/ }));
+    fireEvent.click(screen.getByRole("button", { name: /1 koreksi/ }));
+    await tekan("Aku tidak bilang begitu");
+    await screen.findByRole("button", { name: "Aku tidak bilang begitu" });
+  });
+
+  it("catatannya gagal: transkripnya tetap ada, bisa dicoba lagi", async () => {
+    jawabCatatan(null);
+    jawabRiwayat({ corrections: null });
+    buka(0, 3);
+    fireEvent.click(await screen.findByRole("button", { name: /^Riwayat/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Belum ada catatan/ }));
+    await screen.findByText("Catatannya belum jadi");
+    screen.getByRole("button", { name: "Lihat transkrip (1 baris)" });
+    expect(akhiriNgobrol).not.toHaveBeenCalled();
+    jawabCatatan(NOTES);
+    await tekan("Coba lagi");
+    await screen.findByText(NOTES.summary);
+    // Kembalinya ke riwayat, lalu ke halaman depan.
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /Riwayat ngobrol|Kembali/ })[0],
+    );
+    await screen.findByRole("button", { name: /Belum ada catatan/ });
   });
 
   it("gagal mulai: layar penyebabnya, lalu bisa dicoba lagi", async () => {

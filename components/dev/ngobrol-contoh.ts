@@ -128,6 +128,7 @@ export const riwayatContoh = (): Obrolan[] =>
   ).map(([topik, hari, detik, giliran, koreksi]) => ({
     id: topik,
     topik,
+    level: "pre",
     mulai: new Date(Date.now() - hari * HARI_MS).toISOString(),
     detik,
     giliran,

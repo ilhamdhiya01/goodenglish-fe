@@ -14,13 +14,14 @@ import {
   flushProgressOnHide,
 } from "@/lib/helpers/progress-sync.helper";
 import { useActivityStore } from "@/stores/useActivityStore";
+import { useNgobrolStore } from "@/stores/useNgobrolStore";
 import { useTestRunStore } from "@/stores/useTestRunStore";
 
 const SAVE_EVERY_MS = 60_000;
 
 // Counts active learning time per menu for "Progres": every 5 s, only while
 // the tab is visible and there was a tap, key, scroll or touch in the last
-// minute. Kept in memory and saved once a minute and when the tab is hidden
+// minute, or while a Ngobrol Live talk is going on. Kept in memory and saved once a minute and when the tab is hidden
 // (one write, not one per tick). Renders nothing.
 const ActivityTracker = () => {
   const pathname = usePathname();
@@ -42,6 +43,8 @@ const ActivityTracker = () => {
     };
     const tick = setInterval(() => {
       if (
+        // A voice talk needs no taps, and goes on behind another tab.
+        useNgobrolStore.getState().berjalan ||
         tickCounts({
           now: Date.now(),
           lastInteraction: last,

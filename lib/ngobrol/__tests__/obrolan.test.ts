@@ -65,6 +65,7 @@ const kabar = {
   keadaan: vi.fn(),
   ucapan: vi.fn<(u: Ucapan[]) => void>(),
   sisa: vi.fn(),
+  menutup: vi.fn(),
   selesai: vi.fn(),
   gagal: vi.fn(),
   gagalMik: vi.fn(),
@@ -281,12 +282,67 @@ describe("mulaiObrolan", () => {
     await beres();
     expect(alat.tutup).toHaveBeenCalledOnce();
     expect(ws.ditutup).toBe(true);
-    expect(akhiriNgobrol).toHaveBeenCalledExactlyOnceWith("s1");
-    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith({
-      detik: 42,
-      giliran: 1,
-      sebab: "akhiri",
-    });
+    expect(akhiriNgobrol).toHaveBeenCalledExactlyOnceWith(
+      "s1",
+      expect.any(Array),
+    );
+    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        detik: 42,
+        giliran: 1,
+        sebab: "akhiri",
+      }),
+    );
+  });
+
+  it("selesai: teks terakhir ditunggu dulu, supaya catatannya dari yang teliti", async () => {
+    const { o, ws } = await tersambung();
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(29_000);
+    ws.terima(suaraAi("What do you eat?"));
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(5_000); // cukup lama untuk dicatat
+    bicara(600);
+    let tulis!: (teks: string) => void;
+    vi.mocked(tulisNgobrol).mockImplementation(
+      () =>
+        new Promise((r) => {
+          tulis = (text) => r({ data: { text, final: true }, message: "" });
+        }),
+    );
+    o.akhiri();
+    await beres();
+    expect(kabar.menutup).toHaveBeenCalledOnce();
+    expect(akhiriNgobrol).not.toHaveBeenCalled();
+    tulis("I eat rice.");
+    await beres();
+    const isi = [
+      { role: "ai", text: "Hi!" },
+      { role: "ai", text: "What do you eat?" },
+      { role: "user", text: "I eat rice." },
+    ];
+    expect(akhiriNgobrol).toHaveBeenCalledExactlyOnceWith("s1", isi);
+    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ giliran: 1, isi }),
+    );
+  });
+
+  it("halaman ditutup saat menunggu: dikirim saat itu juga, satu kali", async () => {
+    const { o, ws } = await tersambung();
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(29_000);
+    ws.terima(suaraAi("And you?"));
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(5_000);
+    bicara(600);
+    vi.mocked(tulisNgobrol).mockReturnValue(new Promise(() => {}));
+    o.akhiri();
+    await beres();
+    expect(akhiriNgobrol).not.toHaveBeenCalled();
+    void o.batal();
+    expect(akhiriNgobrol).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(4_000);
+    expect(akhiriNgobrol).toHaveBeenCalledOnce();
   });
 
   it("waktu baru jalan setelah AI menyapa, dan habis dengan sendirinya", async () => {
@@ -315,7 +371,10 @@ describe("mulaiObrolan", () => {
     expect(kini()).toBe("jeda");
     expect(ws.ditutup).toBe(true);
     expect(alat.tutup).toHaveBeenCalledOnce();
-    expect(jedaNgobrol).toHaveBeenCalledExactlyOnceWith("s1");
+    expect(jedaNgobrol).toHaveBeenCalledExactlyOnceWith(
+      "s1",
+      expect.any(Array),
+    );
     const sisa = kabar.sisa.mock.lastCall;
     await vi.advanceTimersByTimeAsync(300_000);
     expect(kabar.sisa.mock.lastCall).toEqual(sisa);
@@ -386,11 +445,13 @@ describe("mulaiObrolan", () => {
     expect(kabar.selesai).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(20_000);
     // Server juga tidak terjawab: lamanya dari jam di sini.
-    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith({
-      detik: 20,
-      giliran: 0,
-      sebab: "putus",
-    });
+    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        detik: 20,
+        giliran: 0,
+        sebab: "putus",
+      }),
+    );
   });
 
   it("sambungan baru yang gagal dicoba lagi, satu sambungan saja", async () => {
@@ -577,7 +638,7 @@ describe("mulaiObrolan", () => {
     mulai();
     await vi.advanceTimersByTimeAsync(15_100);
     expect(kabar.gagal).toHaveBeenLastCalledWith({ kode: "" });
-    expect(akhiriNgobrol).toHaveBeenCalledWith("s1");
+    expect(akhiriNgobrol).toHaveBeenCalledWith("s1", []);
   });
 
   it("dibatalkan sebelum izinnya datang: mikrofon dan sesinya tetap ditutup", async () => {
@@ -591,7 +652,7 @@ describe("mulaiObrolan", () => {
     expect(alat.tutup).toHaveBeenCalledOnce();
     beri({ data: { id: "s9" } });
     await beres();
-    expect(akhiriNgobrol).toHaveBeenCalledWith("s9");
+    expect(akhiriNgobrol).toHaveBeenCalledWith("s9", []);
     expect(kabar.selesai).not.toHaveBeenCalled();
     expect(kabar.gagal).not.toHaveBeenCalled();
   });

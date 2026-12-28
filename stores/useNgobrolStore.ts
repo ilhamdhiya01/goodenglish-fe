@@ -25,10 +25,14 @@ const baca = (): Pengaturan => {
 interface NgobrolState {
   pengaturan: Pengaturan;
   ubah: (p: Pengaturan) => void;
+  /** Sedang ngobrol, tidak dijeda: dihitung sebagai waktu belajar walaupun
+   * layarnya tidak disentuh. */
+  berjalan: boolean;
 }
 
 export const useNgobrolStore = create<NgobrolState>((set) => ({
   pengaturan: typeof window === "undefined" ? BAWAAN : baca(),
+  berjalan: false,
   ubah: (pengaturan) => {
     set({ pengaturan });
     try {

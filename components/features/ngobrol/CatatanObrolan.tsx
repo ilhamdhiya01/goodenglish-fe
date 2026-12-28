@@ -106,6 +106,8 @@ const KartuKoreksi = ({
 };
 
 interface CatatanObrolanProps {
+  /** Dibuka dari Riwayat ngobrol, jadi kembalinya ke sana. */
+  dariRiwayat?: boolean;
   topik: TopikId;
   detik: number;
   giliran: number;
@@ -124,6 +126,7 @@ interface CatatanObrolanProps {
 
 // Setelah ngobrol: catatannya, atau kenapa belum ada.
 const CatatanObrolan = ({
+  dariRiwayat,
   topik,
   detik,
   giliran,
@@ -141,7 +144,11 @@ const CatatanObrolan = ({
   const hp = useHp();
   const [buka, setBuka] = useState(false);
   const layar = (isi: React.ReactNode) => (
-    <Layar judul="Catatan obrolan" ke="Ngobrol Live" onKembali={onSelesai}>
+    <Layar
+      judul="Catatan obrolan"
+      ke={dariRiwayat ? "Riwayat ngobrol" : "Ngobrol Live"}
+      onKembali={onSelesai}
+    >
       {isi}
     </Layar>
   );

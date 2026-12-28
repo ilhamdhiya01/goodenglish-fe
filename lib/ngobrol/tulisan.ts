@@ -39,6 +39,7 @@ export const buatTulisan = (
 ) => {
   let ekor: Int16Array[] = [];
   let g: Giliran | null = null;
+  let semua: Promise<unknown> = Promise.resolve();
 
   const kirim = async (x: Giliran, draf: boolean) => {
     if (x.jalan) {
@@ -58,8 +59,11 @@ export const buatTulisan = (
     // Yang teliti sudah dicoba: selesai, berhasil atau tidak.
     if (!draf) return;
     if (x.tutup) {
-      if (x.lagi || !x.beres) void kirim(x, false);
-    } else if (x.lagi) void kirim(x, true);
+      if (x.lagi || !x.beres) await kirim(x, false);
+    } else if (x.lagi) await kirim(x, true);
+  };
+  const antre = (x: Giliran, draf: boolean) => {
+    semua = Promise.all([semua, kirim(x, draf)]);
   };
 
   return {
@@ -89,7 +93,7 @@ export const buatTulisan = (
     },
     /** Jeda pendek: teks sementara. */
     jeda: () => {
-      if (g) void kirim(g, true);
+      if (g) antre(g, true);
     },
     /** AI mulai menjawab. */
     selesai: () => {
@@ -97,7 +101,9 @@ export const buatTulisan = (
       const x = g;
       g = null;
       x.tutup = true;
-      if (!x.jalan && !x.beres) void kirim(x, false);
+      if (!x.jalan && !x.beres) antre(x, false);
     },
+    /** Selesai setelah semua yang dikirim sudah ditulis. */
+    tuntas: () => semua,
   };
 };

@@ -4,6 +4,8 @@ import { getJatahNgobrol } from "@/services/ngobrol.service";
 
 export const ngobrolKeys = {
   jatah: ["ngobrol-jatah"] as const,
+  riwayat: ["ngobrol-riwayat"] as const,
+  catatan: (id?: string) => ["ngobrol-catatan", id] as const,
 };
 
 export const useJatahNgobrol = () => {

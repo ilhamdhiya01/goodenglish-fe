@@ -15,12 +15,13 @@ import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { stopSpeaking } from "@/lib/helpers/speech.helper";
 import { loadStr, saveStr } from "@/lib/helpers/storage.helper";
 import { useBantuanNgobrol } from "@/lib/hooks/ngobrol/useBantuanNgobrol";
+import { useCatatanNgobrol } from "@/lib/hooks/ngobrol/useCatatanNgobrol";
 import { useJatahNgobrol } from "@/lib/hooks/ngobrol/useJatahNgobrol";
 import { useObrolan } from "@/lib/hooks/ngobrol/useObrolan";
+import { useRiwayatNgobrol } from "@/lib/hooks/ngobrol/useRiwayatNgobrol";
 import { useToday } from "@/lib/hooks/useToday";
-import type { TopikId } from "@/lib/ngobrol/ngobrol.types";
-import type { HasilObrolan } from "@/lib/ngobrol/obrolan";
-import { berhenti, teksLama } from "@/lib/ngobrol/tampilan";
+import type { BarisNgobrol, TopikId } from "@/lib/ngobrol/ngobrol.types";
+import { berhenti } from "@/lib/ngobrol/tampilan";
 import { toast } from "@/lib/toast";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
@@ -38,6 +39,21 @@ import JatahHabis from "./JatahHabis";
 import LayarObrolan from "./LayarObrolan";
 import LembarAtur from "./LembarAtur";
 import { useHp } from "./Potongan";
+import Riwayat from "./Riwayat";
+
+/** Obrolan yang catatannya dibuka. */
+interface Dibuka {
+  id: string;
+  topik: TopikId;
+  level: LevelId;
+  detik: number;
+  giliran: number;
+  /** Baru saja selesai: teksnya. Kosong = dari riwayat. */
+  isi?: BarisNgobrol[];
+}
+/** Sama dengan syarat server untuk membuat catatan. */
+const singkat = (o: Pick<Dibuka, "detik" | "giliran">) =>
+  o.detik < DETIK_TERHITUNG || !o.giliran;
 
 const NgobrolPage = () => {
   const router = useRouter();
@@ -52,7 +68,10 @@ const NgobrolPage = () => {
   const [cara, setCara] = useState(false);
   const [teks, setTeks] = useState(true);
   const [halangan, setHalangan] = useState<JenisHalangan | null>(null);
-  const [singkat, setSingkat] = useState<HasilObrolan | null>(null);
+  const [dibuka, setDibuka] = useState<Dibuka | null>(null);
+  const [bukaRiwayat, setBukaRiwayat] = useState(false);
+  const riwayat = useRiwayatNgobrol();
+  const catatan = useCatatanNgobrol(dibuka && !singkat(dibuka) ? dibuka : null);
   const topik = dipilih ?? hariIni;
 
   /** Ucapan AI yang artinya dibuka. */
@@ -62,24 +81,11 @@ const NgobrolPage = () => {
     useObrolan({
       maxSec: jatah?.maxSec ?? MENIT_NGOBROL * 60,
       onSelesai: (h) => {
-        if (h.detik < DETIK_TERHITUNG || !h.giliran) return setSingkat(h);
-        // shortcut: catatannya belum ada, jadi hanya lama obrolannya; diganti
-        // CatatanObrolan di F6.
-        const lama = `Kamu ngobrol ${teksLama(h.detik)}.`;
+        setDibuka({ ...h, topik, level });
         if (h.sebab === "putus")
-          toast.error(
-            `Obrolannya tidak bisa disambung lagi, jadi selesai. ${lama}`,
-          );
+          toast.error("Obrolannya tidak bisa disambung lagi, jadi selesai.");
         else if (h.sebab === "jeda")
-          toast.error(
-            `Jedanya lebih dari 10 menit, jadi obrolannya selesai. ${lama}`,
-          );
-        else
-          toast.success(
-            h.sebab === "waktu"
-              ? `Waktunya habis. ${lama}`
-              : `Selesai. ${lama}`,
-          );
+          toast.error("Jedanya lebih dari 10 menit, jadi obrolannya selesai.");
       },
       onGagal: (g) => {
         if ("jenis" in g) return setHalangan(g.jenis);
@@ -132,13 +138,19 @@ const NgobrolPage = () => {
   };
   // Dijeda selama ditanya, supaya waktunya tidak terpakai.
   const tanyaAkhiri = async () => {
-    const jalan = obrolan && !berhenti(obrolan.keadaan);
+    if (!obrolan) return;
+    const jalan = !berhenti(obrolan.keadaan);
     if (jalan) jeda();
+    const adaCatatan = !singkat({
+      detik: (jatah?.maxSec ?? MENIT_NGOBROL * 60) - obrolan.sisaDetik,
+      giliran: obrolan.ucapan.filter((u) => u.dari === "aku").length,
+    });
     if (
       await confirmDialog({
         title: "Akhiri obrolan?",
-        message:
-          "Obrolannya sedang dijeda. Kalau diakhiri, tidak bisa dilanjutkan lagi.",
+        message: adaCatatan
+          ? "Obrolannya sedang dijeda. Catatannya tetap dibuat, tapi obrolan ini tidak bisa dilanjutkan lagi."
+          : "Obrolannya sedang dijeda. Kalau diakhiri, tidak bisa dilanjutkan lagi.",
         confirmLabel: "Akhiri",
         cancelLabel: "Lanjut ngobrol",
         tone: "danger",
@@ -148,6 +160,32 @@ const NgobrolPage = () => {
     else if (jalan) lanjut();
   };
 
+  const keDepan = () => {
+    setDibuka(null);
+    setBukaRiwayat(false);
+  };
+  const selesai =
+    dibuka ?? (obrolan?.menutup && { ...obrolan, ...obrolan.menutup });
+  if (selesai)
+    return (
+      <CatatanObrolan
+        dariRiwayat={bukaRiwayat}
+        topik={selesai.topik}
+        detik={selesai.detik}
+        giliran={selesai.giliran}
+        sisa={sisa}
+        status={
+          !dibuka ? "menyusun" : singkat(dibuka) ? "singkat" : catatan.status
+        }
+        catatan={catatan.catatan}
+        transkrip={catatan.transkrip}
+        dihapus={catatan.dihapus}
+        onHapus={catatan.hapus}
+        onCoba={catatan.coba}
+        onLagi={keDepan}
+        onSelesai={() => setDibuka(null)}
+      />
+    );
   if (obrolan) {
     const { keadaan, sisaLanjut } = obrolan;
     const bantuanAi = bantuanUntuk(aiTerakhir?.id);
@@ -215,30 +253,22 @@ const NgobrolPage = () => {
         onKembali={() => setHalangan(null)}
       />
     );
-  if (singkat)
+  if (bukaRiwayat)
     return (
-      <CatatanObrolan
-        topik={topik}
-        detik={singkat.detik}
-        giliran={singkat.giliran}
-        sisa={sisa}
-        status="singkat"
-        transkrip={[]}
-        dihapus={[]}
-        onHapus={() => {}}
-        onCoba={() => {}}
-        onLagi={() => setSingkat(null)}
-        onSelesai={() => setSingkat(null)}
+      <Riwayat
+        obrolan={riwayat}
+        onBuka={(id) => setDibuka(riwayat.find((o) => o.id === id) ?? null)}
+        onKembali={() => setBukaRiwayat(false)}
       />
     );
   if (sisa === 0)
     return (
       <JatahHabis
         tanpaJatah={jatah?.limit === 0}
-        terakhir={null}
+        terakhir={riwayat[0] ?? null}
         onMainPeran={mainPeran}
         onPelafalan={ke("pronunciation", ROUTES.PRONUNCIATION)}
-        onRiwayat={() => {}}
+        onRiwayat={() => setBukaRiwayat(true)}
         onKembali={pulang}
       />
     );
@@ -253,10 +283,10 @@ const NgobrolPage = () => {
         hariIni={hariIni}
         sisa={sisa}
         pengaturan={pengaturan}
-        terakhir={null}
+        terakhir={riwayat[0] ?? null}
         onTopik={setDipilih}
         onAtur={() => setAtur(true)}
-        onRiwayat={() => {}}
+        onRiwayat={() => setBukaRiwayat(true)}
         onMulai={() =>
           loadStr(STORAGE_KEYS.ngobrolCara) ? ngobrol() : setCara(true)
         }

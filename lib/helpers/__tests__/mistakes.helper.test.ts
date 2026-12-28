@@ -13,6 +13,7 @@ import {
   normalizeMistakes,
   normSentence,
   setStatusIn,
+  takeBackIn,
 } from "../mistakes.helper";
 import { nextSrs } from "../srs.helper";
 
@@ -187,6 +188,16 @@ describe("addTo", () => {
     expect(d.items).toHaveLength(MISTAKES_MAX);
     expect(d.items.some((m) => m.id === archived)).toBe(false);
     expect(d.items.some((m) => m.id === old.id)).toBe(true);
+  });
+});
+
+describe("takeBackIn", () => {
+  it("counts one time back, and drops the record after the last", () => {
+    const m = input();
+    const back = takeBackIn(add(add(EMPTY_MISTAKES)), m);
+    expect(back.items.map((x) => x.count)).toEqual([1]);
+    expect(takeBackIn(back, m).items).toEqual([]);
+    expect(takeBackIn(back, { wrong: "x", correct: "y" })).toEqual(back);
   });
 });
 
