@@ -3,14 +3,19 @@
 Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 5 menit, lalu dapat catatan koreksi. Mock: [canvas](https://claude.ai/artifact/9b1Pk1nQhkmkzbBy2sQrs4).
 
-**Baru tampilannya.** Semua layar sudah ada dengan isi contoh di
-`/dev/ngobrol`; menunya, mikrofon, dan sambungan ke AI belum dipasang.
+**Belum bisa dipakai ngobrol.** Menunya (`/ngobrol`), jatah, dan pengaturan
+sudah jalan; mikrofon dan sambungan ke AI belum dipasang, jadi "Mulai ngobrol"
+masih mati. Semua layarnya ada dengan isi contoh di `/dev/ngobrol`.
 
 ## Lingkup
 
 - `lib/ngobrol/`: tipe data, dan teks tiap keadaan obrolan (`tampilan.ts`)
 - `const/ngobrol.constant.ts`: topik dan kalimat "Coba pakai"
-- `components/features/ngobrol/`: `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
+- `app/(main)/ngobrol/`: menunya di aplikasi
+- `services/ngobrol.service.ts`: panggilan ke BE
+- `lib/hooks/ngobrol/`: jatah minggu ini
+- `stores/useNgobrolStore.ts`: pengaturan, diingat per perangkat
+- `components/features/ngobrol/`: akarnya `NgobrolPage.tsx`; `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
   `Riwayat.tsx`, `JatahHabis.tsx`, `CaraNgobrol.tsx` (sebelum izin mikrofon),
   `Halangan.tsx` (mikrofon, browser, atau sambungan bermasalah),
   `LayarObrolan.tsx`, `BantuAku.tsx`, `CatatanObrolan.tsx`; bagian bersamanya
@@ -24,8 +29,10 @@ Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 
 ## Aturan dan keputusan
 
-- Komponennya hanya menerima data dan memanggil balik; tidak ada yang
-  mengambil data sendiri.
+- **Belum dibuka untuk pelajar** (`BELUM_DIBUKA` di `access.constant.ts`): admin
+  selalu punya menunya; token baru, paket, dan coba gratis tidak. Pelajar baru
+  mendapatnya kalau admin mencentangnya di form token.
+- Selain `NgobrolPage`, komponennya hanya menerima data dan memanggil balik.
 - Bola suara (`PlayPulse`) selalu di atas teks obrolan, juga di desktop.
 - Sudut di HP kecil seperti Simulasi (`data-ngobrol` di `globals.css`).
 - Jatah dihitung per obrolan, bukan per menit. Obrolan di bawah 30 detik tidak
@@ -39,3 +46,5 @@ Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 ## Tes
 
 - `components/features/ngobrol/__tests__/`, `lib/ngobrol/__tests__/`
+- E2E: `admin.spec.ts` (batas di form token), `akses.spec.ts`, dan layar
+  `ngobrol` di `a11y.spec.ts` dan `visual.spec.ts`
