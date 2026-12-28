@@ -4,8 +4,8 @@ Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 5 menit, lalu dapat catatan koreksi. Mock: [canvas](https://claude.ai/artifact/9b1Pk1nQhkmkzbBy2sQrs4).
 
 **Sudah bisa ngobrol di laptop** lewat `/ngobrol`: suara dua arah, menyela, waktu,
-dan akhiri, dengan teks kedua pihak. Yang belum ada tidak tampil: jeda dan
-menyambung lagi, Bantu aku, Ulangi, Arti (pilihan "dan artinya" di Pengaturan belum
+jeda, menyambung lagi, dan akhiri, dengan teks kedua pihak. Yang belum ada tidak
+tampil: Bantu aku dan keadaan lama diam, Ulangi, Arti (pilihan "dan artinya" di Pengaturan belum
 berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
 `/dev/ngobrol`.
 
@@ -24,7 +24,7 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
   `Halangan.tsx` (mikrofon, browser, atau sambungan bermasalah),
   `LayarObrolan.tsx`, `BantuAku.tsx`, `CatatanObrolan.tsx`; bagian bersamanya
   di `Potongan.tsx`
-- `app/dev/ngobrol/`: ke-32 layar dengan isi contoh, hanya di development.
+- `app/dev/ngobrol/`: ke-33 layar dengan isi contoh, hanya di development.
   `/dev/ngobrol` menampilkan daftarnya, `?layar=<nama>` membuka satu layar
 - `components/dev/NgobrolContoh.tsx`: layar contohnya
 - `components/dev/ngobrol-contoh.ts`: isi contohnya
@@ -44,6 +44,18 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
   Inggris. Aturannya di BE (`ngobrol.prompt.ts`), jadi balasan AI di layar bisa berisi dua bahasa.
 - Mikrofon earphone Bluetooth membuat AI salah dengar, jadi di laptop dipakai
   mikrofon bawaannya (`suara.ts`).
+- Dijeda atau putus menutup sambungannya. Lanjut membuka sesi baru dan mengirim
+  isi obrolannya sebagai teks, lalu AI bicara lebih dulu. Ingatan bawaan Google
+  tidak dipakai: ia menolak selama sambungan lama belum dianggap mati, dan itu
+  yang terjadi saat jaringan hilang.
+- Putus dicoba lagi selama 1 menit, lalu obrolannya selesai. Server mengembalikan
+  waktu yang hilang, paling banyak 1 menit per obrolan (`LOST_MAX_SEC` di BE).
+- Satu obrolan bisa disambung lagi paling banyak 5 kali (`MAX_CONNECTS` di BE),
+  termasuk setelah Jeda dan setelah batal mengakhiri.
+- Dijeda sendiri setelah 30 detik diam, dan di HP saat pindah aplikasi atau layarnya
+  dikunci. Akhiri juga menjeda dulu selama ditanya.
+- Sisa 45 detik: AI diminta mengajukan satu pertanyaan terakhir lalu pamit. Waktu
+  habis saat pelajar masih bicara tidak langsung memotong (paling lama 20 detik).
 - Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
 - **Belum dibuka untuk pelajar** (`BELUM_DIBUKA` di `access.constant.ts`): admin
   selalu punya menunya; token baru, paket, dan coba gratis tidak. Pelajar baru
