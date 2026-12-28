@@ -432,14 +432,37 @@ describe("mulaiObrolan", () => {
     expect(kini()).toBe("ramai");
   });
 
+  it("tiap 45 detik AI diingatkan isi obrolannya, hanya saat pelajar bicara", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(300);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(isyarat(ws)).toHaveLength(1);
+    bicara(1100, 0);
+    await beres();
+    ws.terima(suaraAi("Great!"));
+    await vi.advanceTimersByTimeAsync(40_000);
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(isyarat(ws)).toHaveLength(1);
+    bicara(300);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(isyarat(ws)).toHaveLength(2);
+    expect(isyarat(ws)[1]).toContain(
+      "do not answer it. The talk so far:\nYou: Hi!\nLearner: I am fine\nYou: Great!\nKeep",
+    );
+  });
+
   it("menjelang habis: AI bertanya sekali lagi, lalu pamit dan selesai", async () => {
     const { ws } = await tersambung();
     await vi.advanceTimersByTimeAsync(256_000);
     expect(isyarat(ws)).toHaveLength(1); // AI masih bicara
     giliranku(ws);
     await vi.advanceTimersByTimeAsync(300);
-    expect(isyarat(ws).at(-1)).toMatch(/one last short question/);
+    expect(isyarat(ws)).toHaveLength(1); // saat sunyi AI bisa ikut menjawab
     bicara(300);
+    await vi.advanceTimersByTimeAsync(300);
+    expect(isyarat(ws).at(-1)).toMatch(/one last short question/);
     ws.terima(suaraAi("Last question: tea or coffee?"));
     expect(kini()).toBe("akhir");
     ws.terima(suaraAi(" Tell me!"));

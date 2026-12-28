@@ -33,20 +33,29 @@ const ALAMAT =
   "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=";
 const SAPA =
   "[The learner is ready. Greet them in one short sentence and ask your first question.]";
+const isiObrolan = (ucapan: Ucapan[]) =>
+  ucapan
+    .filter((u) => u.teks)
+    .map((u) => `${u.dari === "ai" ? "You" : "Learner"}: ${u.teks.trim()}`)
+    .join("\n");
+/** Google membuang suara yang lama supaya hemat (`contextWindowCompression` di
+ * BE), sekitar tiap satu menit. Teksnya jauh lebih kecil, jadi dikirim ulang
+ * supaya AI tetap ingat dari awal. */
+const INGAT = (ucapan: Ucapan[]) =>
+  `[Note from the app, do not answer it. The talk so far:
+${isiObrolan(ucapan)}
+Keep this in mind and go on as before.]`;
+const INGAT_MS = 45_000;
 /** Dikirim di awal sambungan berikutnya. Sesinya baru, jadi yang sudah
  * diucapkan ikut dikirim. Ingatan bawaan Google tidak dipakai: ia menolak
  * selama sambungan lama belum dianggap mati, misalnya saat Wi-Fi hilang. */
 const KEMBALI = (sebab: string, ucapan: Ucapan[]) =>
   `[${sebab} The talk so far:
-${ucapan
-  .filter((u) => u.teks)
-  .map((u) => `${u.dari === "ai" ? "You" : "Learner"}: ${u.teks.trim()}`)
-  .join("\n")}
+${isiObrolan(ucapan)}
 Go on from there, do not start over. Say in a few words that you go on. If the learner spoke last, reply to that; if not, ask your last question again.]`;
 const DIJEDA = "The learner paused the talk and is back.";
 const TERPUTUS = "The connection dropped for a moment and is back.";
-/** AI menutup obrolannya sendiri. Kedua isyarat ini tidak dijawab; AI
- * memakainya di balasan berikutnya. */
+/** AI menutup obrolannya sendiri, mulai dari balasan berikutnya. */
 const TERAKHIR =
   "[About 45 seconds are left. In your next reply, ask one last short question and say it is the last one. After the learner answers it, react in one short sentence and say goodbye, with no question.]";
 const TERAKHIR_DETIK = 45;
@@ -62,7 +71,7 @@ const PIKIR_MS = 8_000;
 /** Waktu habis: yang sedang bicara boleh selesai selama ini. Izin dari server
  * berlaku 30 detik lebih lama dari waktunya. */
 const TAMBAHAN_MS = 20_000;
-/** Waktu habis saat pelajar memikirkan jawaban terakhirnya. */
+/** Waktu habis saat pelajar memikirkan jawabannya. */
 const JAWAB_MS = 8_000;
 /** Pelajar diam selama ini di gilirannya: dijeda. */
 const DIAM_MS = 30_000;
@@ -150,6 +159,7 @@ export const mulaiObrolan = (
   /** Kapan waktunya habis; `null` = waktunya berhenti, AI belum bicara. */
   let tenggat: number | null = null;
   let menyapa = false;
+  let ingatSejak = 0;
   let total = 0;
   let sisa = 0;
   let ucapan: Ucapan[] = [];
@@ -300,19 +310,22 @@ export const mulaiObrolan = (
     const lewat = kini - tenggat;
     const baru = Math.max(0, Math.ceil(-lewat / 1000));
     if (baru !== sisa) kabar.sisa((sisa = baru));
-    // Saat AI bicara tidak dikirim, supaya ucapannya tidak terpotong.
-    if (!aiBicara()) {
+    // Isyarat hanya dikirim saat pelajar bicara: saat AI bicara ucapannya
+    // terpotong, dan saat sunyi AI kadang langsung menjawabnya.
+    if (k === "aku" || k === "ramai") {
       if (penutup < 2 && sisa <= PAMIT_DETIK) {
         isyarat(PAMIT);
         penutup = 2;
       } else if (!penutup && sisa <= TERAKHIR_DETIK) {
         isyarat(TERAKHIR);
         penutup = 1;
+      } else if (kini - ingatSejak > INGAT_MS) {
+        isyarat(INGAT(ucapan));
+        ingatSejak = kini;
       }
     }
     const diam = k === "siap" || k === "bisu";
-    if (lewat > (diam ? (penutup === 2 ? JAWAB_MS : 0) : TAMBAHAN_MS))
-      return void akhiri("waktu");
+    if (lewat > (diam ? JAWAB_MS : TAMBAHAN_MS)) return void akhiri("waktu");
     if (diam && kini - sejak > DIAM_MS) return jeda("jeda-otomatis");
     if (k === "siap" && kini - Math.max(bunyi, sejak) > BISU_MS) ke("bisu");
     if (k === "aku" && kini - napas > RAMAI_MS) ke("ramai");
@@ -351,7 +364,8 @@ export const mulaiObrolan = (
         menyapa = true;
         cobaSejak = null;
         percobaan = 0;
-        tenggat = performance.now() + sisa * 1000;
+        ingatSejak = performance.now();
+        tenggat = ingatSejak + sisa * 1000;
         clearTimeout(batas);
         jam = setInterval(detak, 250);
       }
