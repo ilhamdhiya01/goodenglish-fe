@@ -16,6 +16,7 @@ export interface Pengaturan {
 export type Keadaan =
   | "sambung"
   | "ai"
+  | "ulang"
   | "siap"
   | "aku"
   | "ramai"
@@ -33,6 +34,8 @@ export interface Ucapan {
   id: string;
   dari: "ai" | "aku";
   teks: string;
+  /** Ucapan AI: tidak akan bertambah lagi. */
+  lengkap?: boolean;
   arti?: string;
 }
 
@@ -44,6 +47,8 @@ export interface Kalimat {
 
 /** Isi "Bantu aku": pertanyaan AI terakhir dan cara memulai jawabannya. */
 export interface Bantuan {
+  /** Arti seluruh ucapannya. */
+  arti: string;
   tanya: Kalimat;
   mulai: Kalimat[];
 }
@@ -92,6 +97,13 @@ export interface IzinNgobrol {
   token: string;
   model: string;
   remainingSec: number;
+}
+
+/** Bantuan untuk satu ucapan AI: POST /ngobrol/sessions/:id/help. */
+export interface BantuanNgobrol {
+  meaning: string;
+  question: Kalimat;
+  starts: Kalimat[];
 }
 
 /** Waktu satu obrolan menurut server, detik. */

@@ -14,6 +14,7 @@ import {
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { stopSpeaking } from "@/lib/helpers/speech.helper";
 import { loadStr, saveStr } from "@/lib/helpers/storage.helper";
+import { useBantuanNgobrol } from "@/lib/hooks/ngobrol/useBantuanNgobrol";
 import { useJatahNgobrol } from "@/lib/hooks/ngobrol/useJatahNgobrol";
 import { useObrolan } from "@/lib/hooks/ngobrol/useObrolan";
 import { useToday } from "@/lib/hooks/useToday";
@@ -28,6 +29,7 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useNgobrolStore } from "@/stores/useNgobrolStore";
 
+import BantuAku from "./BantuAku";
 import CaraNgobrol from "./CaraNgobrol";
 import CatatanObrolan from "./CatatanObrolan";
 import Depan from "./Depan";
@@ -53,40 +55,57 @@ const NgobrolPage = () => {
   const [singkat, setSingkat] = useState<HasilObrolan | null>(null);
   const topik = dipilih ?? hariIni;
 
-  const { obrolan, mulai, batal, bola, jeda, lanjut, akhiri } = useObrolan({
-    maxSec: jatah?.maxSec ?? MENIT_NGOBROL * 60,
-    onSelesai: (h) => {
-      if (h.detik < DETIK_TERHITUNG || !h.giliran) return setSingkat(h);
-      // shortcut: catatannya belum ada, jadi hanya lama obrolannya; diganti
-      // CatatanObrolan di F6.
-      const lama = `Kamu ngobrol ${teksLama(h.detik)}.`;
-      if (h.sebab === "putus")
+  /** Ucapan AI yang artinya dibuka. */
+  const [artiDibuka, setArtiDibuka] = useState<string>();
+  const [bantu, setBantu] = useState(false);
+  const { obrolan, mulai, batal, bola, jeda, lanjut, akhiri, ulangi, bantuan } =
+    useObrolan({
+      maxSec: jatah?.maxSec ?? MENIT_NGOBROL * 60,
+      onSelesai: (h) => {
+        if (h.detik < DETIK_TERHITUNG || !h.giliran) return setSingkat(h);
+        // shortcut: catatannya belum ada, jadi hanya lama obrolannya; diganti
+        // CatatanObrolan di F6.
+        const lama = `Kamu ngobrol ${teksLama(h.detik)}.`;
+        if (h.sebab === "putus")
+          toast.error(
+            `Obrolannya tidak bisa disambung lagi, jadi selesai. ${lama}`,
+          );
+        else if (h.sebab === "jeda")
+          toast.error(
+            `Jedanya lebih dari 10 menit, jadi obrolannya selesai. ${lama}`,
+          );
+        else
+          toast.success(
+            h.sebab === "waktu"
+              ? `Waktunya habis. ${lama}`
+              : `Selesai. ${lama}`,
+          );
+      },
+      onGagal: (g) => {
+        if ("jenis" in g) return setHalangan(g.jenis);
+        if (g.kode === "ai_unavailable" || g.kode === "ai_failed")
+          toast.error(
+            "Ngobrol Live sedang tidak bisa dipakai. Coba lagi nanti, ya. Jatahmu tidak berkurang.",
+          );
+        else if (g.kode in ACCESS_ERRORS) toast.error(ACCESS_ERRORS[g.kode]);
+        else setHalangan("gagal");
+      },
+      onGagalMik: () =>
         toast.error(
-          `Obrolannya tidak bisa disambung lagi, jadi selesai. ${lama}`,
-        );
-      else if (h.sebab === "jeda")
-        toast.error(
-          `Jedanya lebih dari 10 menit, jadi obrolannya selesai. ${lama}`,
-        );
-      else
-        toast.success(
-          h.sebab === "waktu" ? `Waktunya habis. ${lama}` : `Selesai. ${lama}`,
-        );
-    },
-    onGagal: (g) => {
-      if ("jenis" in g) return setHalangan(g.jenis);
-      if (g.kode === "ai_unavailable" || g.kode === "ai_failed")
-        toast.error(
-          "Ngobrol Live sedang tidak bisa dipakai. Coba lagi nanti, ya. Jatahmu tidak berkurang.",
-        );
-      else if (g.kode in ACCESS_ERRORS) toast.error(ACCESS_ERRORS[g.kode]);
-      else setHalangan("gagal");
-    },
-    onGagalMik: () =>
-      toast.error(
-        "Mikrofonnya tidak bisa dibuka. Cek mikrofonmu, lalu coba lagi.",
-      ),
-  });
+          "Mikrofonnya tidak bisa dibuka. Cek mikrofonmu, lalu coba lagi.",
+        ),
+    });
+
+  const artiSelalu = pengaturan.teks === "arti";
+  const aiTerakhir = obrolan?.ucapan.findLast((u) => u.dari === "ai");
+  const bantuanUntuk = useBantuanNgobrol(
+    obrolan?.ucapan ?? [],
+    (u) =>
+      artiSelalu ||
+      u.id === artiDibuka ||
+      (u.id === aiTerakhir?.id && (bantu || obrolan?.keadaan === "lama")),
+    bantuan,
+  );
 
   if (isLoading) return <PageSkeleton />;
 
@@ -107,6 +126,8 @@ const NgobrolPage = () => {
     setCara(false);
     setHalangan(null);
     setTeks(pengaturan.teks !== "sembunyi");
+    setArtiDibuka(undefined);
+    setBantu(false);
     mulai({ topik, level, tunggu: pengaturan.tunggu });
   };
   // Dijeda selama ditanya, supaya waktunya tidak terpakai.
@@ -127,24 +148,62 @@ const NgobrolPage = () => {
     else if (jalan) lanjut();
   };
 
-  // shortcut: Bantu aku, Ulangi, dan Arti (F5) belum ada, jadi
-  // tombolnya tidak tampil.
-  if (obrolan)
+  if (obrolan) {
+    const { keadaan, sisaLanjut } = obrolan;
+    const bantuanAi = bantuanUntuk(aiTerakhir?.id);
     return (
-      <LayarObrolan
-        topik={namaTopik(obrolan.topik)}
-        keadaan={obrolan.keadaan}
-        sisaDetik={obrolan.sisaDetik}
-        ucapan={obrolan.ucapan}
-        teks={teks}
-        onBola={bola}
-        onTeks={() => setTeks(!teks)}
-        onJeda={jeda}
-        onAkhiri={tanyaAkhiri}
-        onLanjut={lanjut}
-        onBatal={batal}
-      />
+      <>
+        <LayarObrolan
+          topik={namaTopik(obrolan.topik)}
+          keadaan={keadaan}
+          petunjuk={
+            keadaan === "jeda" && sisaLanjut === 1
+              ? "Ini jeda terakhir. Setelah lanjut, obrolannya tidak bisa dijeda lagi."
+              : undefined
+          }
+          sisaDetik={obrolan.sisaDetik}
+          ucapan={obrolan.ucapan.map((u) => {
+            const b = bantuanUntuk(u.id);
+            return {
+              ...u,
+              arti: b?.isError ? "Artinya belum bisa dimuat." : b?.data?.arti,
+            };
+          })}
+          teks={teks}
+          artiSelalu={artiSelalu}
+          awalan={bantuanAi?.data?.mulai.map((m) => m.en)}
+          onBola={bola}
+          onTeks={() => setTeks(!teks)}
+          onBantu={
+            aiTerakhir &&
+            (() => {
+              jeda(true);
+              setBantu(true);
+            })
+          }
+          onUlangi={ulangi}
+          onArti={() => setArtiDibuka(aiTerakhir?.id)}
+          onJeda={() => jeda()}
+          onAkhiri={tanyaAkhiri}
+          onLanjut={lanjut}
+          onBatal={batal}
+        />
+        {bantu && aiTerakhir && (
+          <BantuAku
+            ucapan={aiTerakhir.teks}
+            bantuan={bantuanAi?.data}
+            gagal={bantuanAi?.isError}
+            onCoba={() => void bantuanAi?.refetch()}
+            onLanjut={() => {
+              stopSpeaking();
+              setBantu(false);
+              lanjut();
+            }}
+          />
+        )}
+      </>
     );
+  }
   if (halangan)
     return (
       <Halangan

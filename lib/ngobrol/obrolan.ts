@@ -1,6 +1,7 @@
 import type { LevelId } from "@/lib/types/session.types";
 import {
   akhiriNgobrol,
+  bantuNgobrol,
   jedaNgobrol,
   lanjutNgobrol,
   mulaiNgobrol,
@@ -8,6 +9,7 @@ import {
 } from "@/services/ngobrol.service";
 
 import type {
+  Bantuan,
   IzinNgobrol,
   Keadaan,
   TopikId,
@@ -52,8 +54,10 @@ const INGAT_MS = 45_000;
 const KEMBALI = (sebab: string, ucapan: Ucapan[]) =>
   `[${sebab} The talk so far:
 ${isiObrolan(ucapan)}
-Go on from there, do not start over. Say in a few words that you go on. If the learner spoke last, reply to that; if not, ask your last question again.]`;
+Go on from there, do not start over. Say in a few words that you go on. ${sebab === DIBANTU ? "Then ask your last question again." : "If the learner spoke last, reply to that; if not, ask your last question again."}]`;
 const DIJEDA = "The learner paused the talk and is back.";
+const DIBANTU =
+  "The learner stopped to get help with your last question and is back.";
 const TERPUTUS = "The connection dropped for a moment and is back.";
 /** AI menutup obrolannya sendiri, mulai dari balasan berikutnya. */
 const TERAKHIR =
@@ -75,6 +79,8 @@ const TAMBAHAN_MS = 20_000;
 const JAWAB_MS = 8_000;
 /** Pelajar diam selama ini di gilirannya: dijeda. */
 const DIAM_MS = 30_000;
+/** Diam selama ini: tawarkan bantuan. */
+const LAMA_MS = 10_000;
 /** Mikrofonnya benar-benar kosong selama ini: mati atau lepas. Ruangan yang
  * sepi masih ada bunyinya. */
 const BISU_MS = 8_000;
@@ -96,6 +102,7 @@ interface PesanGoogle {
   serverContent?: {
     interrupted?: boolean;
     turnComplete?: boolean;
+    generationComplete?: boolean;
     outputTranscription?: { text?: string };
     modelTurn?: { parts?: { inlineData?: { data?: string } }[] };
   };
@@ -120,12 +127,18 @@ interface Kabar {
   gagal: (g: GagalMulai) => void;
   /** Mau dilanjutkan, tapi mikrofonnya tidak bisa dibuka. Tetap dijeda. */
   gagalMik: () => void;
+  /** Dijeda: berapa kali lagi obrolannya bisa dilanjutkan. */
+  sisaLanjut: (kali: number) => void;
 }
 
 export interface KendaliObrolan {
   /** Bola ditekan: sela AI, selesai bicara, atau lanjut setelah dijeda. */
   bola: () => void;
-  jeda: () => void;
+  /** `bantu`: untuk membuka Bantu aku, jadi AI mengulang pertanyaannya. */
+  jeda: (bantu?: boolean) => void;
+  /** Putar lagi ucapan AI terakhir. */
+  ulangi: () => void;
+  bantuan: (teks: string) => Promise<Bantuan>;
   /** Dijeda: lanjut. Terputus: coba sekarang. */
   lanjut: () => void;
   akhiri: () => void;
@@ -165,6 +178,8 @@ export const mulaiObrolan = (
   let ucapan: Ucapan[] = [];
   let gelembungBaru = true;
   let ucapanAi = "";
+  /** Suara giliran AI yang terakhir, untuk Ulangi. */
+  let rekaman: string[] = [];
   /** AI selesai mengirim gilirannya; suaranya mungkin masih diputar. */
   let terkirim = false;
   /** Disela lewat bola: sisa giliran AI ini dibuang. */
@@ -173,6 +188,8 @@ export const mulaiObrolan = (
   let giliran = 0;
   /** Kapan keadaan ini mulai. */
   let sejak = 0;
+  /** Sejak kapan pelajar ditunggu. */
+  let diamSejak = 0;
   /** Terakhir kali mikrofonnya tidak kosong, dan pelajar berhenti sebentar. */
   let bunyi = 0;
   let napas = 0;
@@ -205,10 +222,15 @@ export const mulaiObrolan = (
     k = baru;
     sejak = performance.now();
     selesaiBicara = false;
-    if (k === "siap") telinga.ulang();
+    if (k === "siap") {
+      telinga.ulang();
+      diamSejak = sejak;
+    }
     kabar.keadaan(k);
   };
   const aiBicara = () => k === "ai" || k === "akhir";
+  /** Giliran pelajar, dan ia belum bicara. */
+  const ditunggu = () => k === "siap" || k === "lama" || k === "bisu";
   const kirim = (isi: object) => ws?.send(JSON.stringify(isi));
   const isyarat = (text: string) => kirim({ realtimeInput: { text } });
 
@@ -254,8 +276,16 @@ export const mulaiObrolan = (
     kabar.gagal(g);
   };
 
+  const aiLengkap = () => {
+    ucapan = ucapan.map((u) =>
+      u.id === ucapanAi ? { ...u, lengkap: true } : u,
+    );
+    kabarUcapan();
+  };
   const giliranSelesai = () => {
-    if (!aiBicara() || !terkirim || suara?.berbunyi()) return;
+    if (suara?.berbunyi()) return;
+    if (k === "ulang") return ke("siap");
+    if (!aiBicara() || !terkirim) return;
     if (penutup === 3) return void akhiri("waktu");
     gelembungBaru = true;
     ke("siap");
@@ -283,7 +313,8 @@ export const mulaiObrolan = (
     if (keras) bunyi = performance.now();
     // Sebelum AI bicara tidak dikirim: suara di sekitar bisa membatalkan
     // sapaannya.
-    if (tutup || tenggat === null || selesaiBicara) return;
+    // Saat ucapan AI diputar ulang juga tidak: suaranya bisa ikut terekam.
+    if (tutup || tenggat === null || selesaiBicara || k === "ulang") return;
     const pcm = pcmKirim(x, laju);
     tulisan.suara(pcm);
     kirim({
@@ -324,10 +355,11 @@ export const mulaiObrolan = (
         ingatSejak = kini;
       }
     }
-    const diam = k === "siap" || k === "bisu";
-    if (lewat > (diam ? JAWAB_MS : TAMBAHAN_MS)) return void akhiri("waktu");
-    if (diam && kini - sejak > DIAM_MS) return jeda("jeda-otomatis");
-    if (k === "siap" && kini - Math.max(bunyi, sejak) > BISU_MS) ke("bisu");
+    if (lewat > (ditunggu() ? JAWAB_MS : TAMBAHAN_MS))
+      return void akhiri("waktu");
+    if (ditunggu() && kini - diamSejak > DIAM_MS) return jeda("jeda-otomatis");
+    if (ditunggu() && kini - Math.max(bunyi, diamSejak) > BISU_MS) ke("bisu");
+    if (k === "siap" && kini - sejak > LAMA_MS) ke("lama");
     if (k === "aku" && kini - napas > RAMAI_MS) ke("ramai");
     if (k === "pikir" && kini - sejak > PIKIR_MS) ke("siap");
   };
@@ -338,6 +370,7 @@ export const mulaiObrolan = (
     if (!c) return;
     if (c.interrupted) {
       suara?.hentikan();
+      aiLengkap();
       gelembungBaru = true;
       buang = false;
       if (aiBicara()) {
@@ -359,7 +392,10 @@ export const mulaiObrolan = (
       kabarUcapan();
     }
     for (const p of c.modelTurn?.parts ?? []) {
-      if (!p.inlineData?.data || buang) continue;
+      if (!p.inlineData?.data) continue;
+      if (!aiBicara() && !buang) rekaman = [];
+      rekaman.push(p.inlineData.data);
+      if (buang) continue;
       if (tenggat === null) {
         menyapa = true;
         cobaSejak = null;
@@ -376,6 +412,7 @@ export const mulaiObrolan = (
       suara?.putar(p.inlineData.data);
       ke(penutup === 2 ? "akhir" : "ai");
     }
+    if (c.generationComplete || c.turnComplete) aiLengkap();
     if (c.turnComplete) {
       terkirim = true;
       buang = false;
@@ -412,6 +449,7 @@ export const mulaiObrolan = (
     lepasSambungan();
     suara?.hentikan();
     akuSelesai();
+    aiLengkap();
     berhentiSejak = performance.now();
   };
 
@@ -463,14 +501,17 @@ export const mulaiObrolan = (
     if (!mencoba) cobaLagi();
   };
 
-  const jeda = (jenis: "jeda" | "jeda-otomatis") => {
+  const jeda = (jenis: "jeda" | "jeda-otomatis", sebab = DIJEDA) => {
     if (tutup || !menyapa || berhenti(k)) return;
     hentikan();
     suara?.tutup();
     suara = null;
-    sebabBerhenti = DIJEDA;
+    sebabBerhenti = sebab;
     // Gagal terkirim: waktunya dikembalikan server saat dilanjutkan.
-    dijeda = jedaNgobrol(id!).catch(() => {});
+    dijeda = jedaNgobrol(id!).then(
+      (r) => kabar.sisaLanjut(r.data.resumesLeft),
+      () => {},
+    );
     ke(jenis);
   };
   const lanjut = async () => {
@@ -521,6 +562,9 @@ export const mulaiObrolan = (
         suara?.hentikan();
         gelembungBaru = true;
         ke("siap");
+      } else if (k === "ulang") {
+        suara?.hentikan();
+        ke("siap");
       } else if (k === "aku" || k === "ramai") {
         kirim({ realtimeInput: { audioStreamEnd: true } });
         tulisan.jeda();
@@ -529,7 +573,18 @@ export const mulaiObrolan = (
         selesaiBicara = true;
       } else if (k === "jeda" || k === "jeda-otomatis") void lanjut();
     },
-    jeda: () => jeda("jeda"),
+    jeda: (bantu) => jeda("jeda", bantu ? DIBANTU : DIJEDA),
+    ulangi: () => {
+      if (!rekaman.length || !(aiBicara() || ditunggu() || k === "ulang"))
+        return;
+      suara?.hentikan();
+      if (!aiBicara()) ke("ulang");
+      for (const x of rekaman) suara?.putar(x);
+    },
+    bantuan: async (teks) => {
+      const { data } = await bantuNgobrol(id!, teks);
+      return { arti: data.meaning, tanya: data.question, mulai: data.starts };
+    },
     lanjut: () => void lanjut(),
     akhiri: () => void akhiri("akhiri"),
     batal,

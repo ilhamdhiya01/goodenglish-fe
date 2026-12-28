@@ -1,5 +1,6 @@
 import axiosInstance from "@/lib/axios";
 import type {
+  BantuanNgobrol,
   IzinNgobrol,
   JatahNgobrol,
   TopikId,
@@ -10,6 +11,7 @@ import type { ApiResponse } from "@/lib/types/api.types";
 import type { LevelId } from "@/lib/types/session.types";
 import {
   API_NGOBROL_END,
+  API_NGOBROL_HELP,
   API_NGOBROL_PAUSE,
   API_NGOBROL_RESUME,
   API_NGOBROL_SESSIONS,
@@ -48,8 +50,23 @@ export const tulisNgobrol = async (
   ).data;
 };
 
+/** Arti ucapan AI dan cara memulai jawabannya. */
+export const bantuNgobrol = async (
+  id: string,
+  text: string,
+): Promise<ApiResponse<BantuanNgobrol>> =>
+  (
+    await axiosInstance.post(
+      API_NGOBROL_HELP(id),
+      { text },
+      { timeout: 12_000 },
+    )
+  ).data;
+
 // keepalive: tetap terkirim walaupun halamannya sedang ditutup.
-const berhenti = async (url: string): Promise<ApiResponse<WaktuNgobrol>> =>
+const berhenti = async <T = WaktuNgobrol>(
+  url: string,
+): Promise<ApiResponse<T>> =>
   (
     await axiosInstance.post(url, undefined, {
       adapter: "fetch",
@@ -57,7 +74,9 @@ const berhenti = async (url: string): Promise<ApiResponse<WaktuNgobrol>> =>
       timeout: 5_000,
     })
   ).data;
-export const jedaNgobrol = (id: string) => berhenti(API_NGOBROL_PAUSE(id));
+/** `resumesLeft`: berapa kali lagi obrolannya bisa dilanjutkan. */
+export const jedaNgobrol = (id: string) =>
+  berhenti<WaktuNgobrol & { resumesLeft: number }>(API_NGOBROL_PAUSE(id));
 export const akhiriNgobrol = (id: string) => berhenti(API_NGOBROL_END(id));
 
 /** `lostSec`: detik sejak sambungannya putus; server mengembalikannya, paling

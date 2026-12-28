@@ -13,6 +13,7 @@ import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { mulaiObrolan } from "@/lib/ngobrol/obrolan";
 import { getJatahNgobrol } from "@/services/ngobrol.service";
 import { useConfirmStore } from "@/stores/useConfirmStore";
+import { useNgobrolStore } from "@/stores/useNgobrolStore";
 
 import NgobrolPage from "../NgobrolPage";
 
@@ -34,9 +35,28 @@ const buka = (used: number, limit: number | null) => {
 const kendali = {
   bola: vi.fn(),
   jeda: vi.fn(),
+  ulangi: vi.fn(),
+  bantuan: vi.fn(),
   lanjut: vi.fn(),
   akhiri: vi.fn(),
   batal: vi.fn(),
+};
+const BANTUAN = {
+  arti: "Pagi sekali! Kamu sarapan apa?",
+  tanya: { en: "What do you eat?", id: "Kamu makan apa?" },
+  mulai: [{ en: "I usually have …", id: "Saya biasanya makan …" }],
+};
+/** Obrolan berjalan, AI baru selesai bertanya. */
+const ditanya = async () => {
+  localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+  buka(0, 3);
+  await tekan("Mulai ngobrol");
+  act(() => {
+    mesin()[1].keadaan("siap");
+    mesin()[1].ucapan([
+      { id: "0", dari: "ai", teks: "Early! What do you eat?", lengkap: true },
+    ]);
+  });
 };
 const tekan = async (name: string | RegExp) =>
   fireEvent.click((await screen.findAllByRole("button", { name }))[0]);
@@ -46,6 +66,7 @@ const mesin = () => vi.mocked(mulaiObrolan).mock.lastCall!;
 beforeEach(() => {
   vi.mocked(mulaiObrolan).mockReturnValue(kendali);
   kendali.batal.mockResolvedValue(undefined);
+  kendali.bantuan.mockResolvedValue(BANTUAN);
 });
 afterEach(() => {
   cleanup();
@@ -139,6 +160,74 @@ describe("NgobrolPage", () => {
     await tekan("Akhiri");
     await jawab(true);
     expect(kendali.akhiri).toHaveBeenCalledOnce();
+  });
+
+  it("Arti: diambil saat diminta, satu kali saja", async () => {
+    await ditanya();
+    expect(kendali.bantuan).not.toHaveBeenCalled();
+    await tekan("Arti");
+    await screen.findByText(BANTUAN.arti);
+    await tekan("Tutup arti");
+    expect(screen.queryByText(BANTUAN.arti)).toBeNull();
+    await tekan("Arti");
+    await screen.findByText(BANTUAN.arti);
+    expect(kendali.bantuan).toHaveBeenCalledExactlyOnceWith(
+      "Early! What do you eat?",
+    );
+    await tekan("Ulangi");
+    expect(kendali.ulangi).toHaveBeenCalledOnce();
+  });
+
+  it("pengaturan “dan artinya”: arti tampil tanpa diminta", async () => {
+    useNgobrolStore.getState().ubah({ tunggu: 2, teks: "arti" });
+    await ditanya();
+    await screen.findByText(BANTUAN.arti);
+    useNgobrolStore.getState().ubah({ tunggu: 2, teks: "inggris" });
+  });
+
+  it("lama diam: awalan jawabannya muncul", async () => {
+    await ditanya();
+    act(() => mesin()[1].keadaan("lama"));
+    await screen.findByText("I usually have …");
+  });
+
+  it("Bantu aku: dijeda, isinya untuk pertanyaan terakhir, lalu lanjut", async () => {
+    await ditanya();
+    await tekan("Bantu aku");
+    expect(kendali.jeda).toHaveBeenCalledExactlyOnceWith(true);
+    act(() => mesin()[1].keadaan("jeda"));
+    await screen.findByText("Saya biasanya makan …");
+    screen.getByText("Kamu makan apa?");
+    // Yang di lembarnya, bukan di layar obrolan di belakangnya.
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Lanjut ngobrol" }).at(-1)!,
+    );
+    expect(kendali.lanjut).toHaveBeenCalledOnce();
+    expect(screen.queryByText("Kamu makan apa?")).toBeNull();
+  });
+
+  it("Bantu aku gagal dimuat: pertanyaannya tetap terbaca, bisa dicoba lagi", async () => {
+    kendali.bantuan.mockRejectedValue(new Error("ai_failed"));
+    await ditanya();
+    await tekan("Bantu aku");
+    await screen.findByText("Bantuannya belum bisa dimuat.", undefined, {
+      timeout: 3_000,
+    });
+    expect(screen.getAllByText("Early! What do you eat?")).toHaveLength(2);
+    kendali.bantuan.mockResolvedValue(BANTUAN);
+    await tekan("Coba lagi");
+    await screen.findByText("Saya biasanya makan …");
+  });
+
+  it("jeda terakhir diberi tahu", async () => {
+    await ditanya();
+    act(() => {
+      mesin()[1].keadaan("jeda");
+      mesin()[1].sisaLanjut(2);
+    });
+    expect(screen.queryByText(/Ini jeda terakhir/)).toBeNull();
+    act(() => mesin()[1].sisaLanjut(1));
+    screen.getByText(/Ini jeda terakhir/);
   });
 
   it("layar tetap menyala selama ngobrol; di HP dijeda saat halamannya ditinggal", async () => {

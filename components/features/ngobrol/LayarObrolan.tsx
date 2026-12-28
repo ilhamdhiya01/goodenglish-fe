@@ -50,6 +50,7 @@ const STATUS: Record<
   sambung: { ikon: LuRefreshCw, warna: "tenang" },
   ai: { ikon: LuVolume2, warna: "ai" },
   akhir: { ikon: LuVolume2, warna: "ai" },
+  ulang: { ikon: LuVolume2, warna: "ai" },
   siap: { ikon: LuMic, warna: "aku" },
   lama: { ikon: LuMic, warna: "aku" },
   aku: { ikon: Gelombang, warna: "aku" },
@@ -157,9 +158,9 @@ const Gelembung = ({
         )}
       >
         <span lang="en">{ucapan.teks}</span>
-        {arti && ucapan.arti && (
+        {arti && ai && (
           <span className="mt-1.5 block border-t border-accent-line pt-1.5 text-sm leading-5 font-medium text-ink-2">
-            {ucapan.arti}
+            {ucapan.arti ?? "Menerjemahkan …"}
           </span>
         )}
       </p>
@@ -171,6 +172,8 @@ const Gelembung = ({
 interface LayarObrolanProps {
   topik: string;
   keadaan: Keadaan;
+  /** Pengganti kalimat di bawah status. */
+  petunjuk?: string;
   sisaDetik: number;
   ucapan: Ucapan[];
   /** Teks obrolannya tampil. */
@@ -200,6 +203,7 @@ interface LayarObrolanProps {
 const LayarObrolan = ({
   topik,
   keadaan,
+  petunjuk: petunjukLain,
   sisaDetik,
   ucapan,
   teks,
@@ -218,7 +222,8 @@ const LayarObrolan = ({
   const sentuh = useSentuh();
   const pendek = useMediaQuery("(height <= 42.5rem)");
   const [artiBuka, setArtiBuka] = useState<string | null>(null);
-  const { status, petunjuk, bola, ketuk } = KEADAAN[keadaan];
+  const { status, bola, ketuk, ...tampilan } = KEADAAN[keadaan];
+  const petunjuk = petunjukLain ?? tampilan.petunjuk;
   const { ikon: Ikon, warna } = STATUS[keadaan];
   const sambung = keadaan === "sambung";
   const henti = berhenti(keadaan);
@@ -229,7 +234,7 @@ const LayarObrolan = ({
   // Teks terbaru selalu utuh; yang lama naik dan memudar di atas.
   const kotak = useRef<HTMLDivElement>(null);
   const [penuh, setPenuh] = useState(false);
-  const isiAkhir = `${terakhir?.id}${terakhir?.teks}${artiBuka}${awalan.length}`;
+  const isiAkhir = `${terakhir?.id}${terakhir?.teks}${terakhir?.arti}${artiBuka}${keadaan === "lama" && awalan.length}`;
   useEffect(() => {
     const el = kotak.current;
     if (!el) return;

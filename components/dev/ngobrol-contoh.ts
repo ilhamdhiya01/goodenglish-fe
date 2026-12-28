@@ -70,6 +70,7 @@ export const TEKS = {
 export const AWALAN = ["I usually have …", "I don’t have breakfast, but …"];
 
 export const BANTUAN: Bantuan = {
+  arti: SARAPAN.arti!,
   tanya: {
     en: "What do you usually have for breakfast?",
     id: "Kamu biasanya sarapan apa?",

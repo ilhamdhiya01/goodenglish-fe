@@ -27,6 +27,15 @@ export const KEADAAN: Record<Keadaan, TampilanKeadaan> = {
     bola: "bicara",
     ketuk: "Sela AI",
   },
+  ulang: {
+    status: "Diulangi",
+    petunjuk: {
+      sentuh: "Mau langsung menjawab? Ketuk bolanya dulu.",
+      tombol: "Mau langsung menjawab? Tekan Spasi dulu.",
+    },
+    bola: "bicara",
+    ketuk: "Berhenti dan jawab",
+  },
   siap: {
     status: "Giliranmu",
     petunjuk: "Bicara saja, AI mendengarkan.",

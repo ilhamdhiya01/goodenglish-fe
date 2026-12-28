@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   akhiriNgobrol,
+  bantuNgobrol,
   jedaNgobrol,
   lanjutNgobrol,
   mulaiNgobrol,
@@ -15,6 +16,7 @@ import { bukaSuara, GagalMik } from "../suara";
 vi.mock("@/services/ngobrol.service", () => ({
   mulaiNgobrol: vi.fn(),
   akhiriNgobrol: vi.fn(),
+  bantuNgobrol: vi.fn(),
   jedaNgobrol: vi.fn(),
   lanjutNgobrol: vi.fn(),
   tulisNgobrol: vi.fn(),
@@ -66,6 +68,7 @@ const kabar = {
   selesai: vi.fn(),
   gagal: vi.fn(),
   gagalMik: vi.fn(),
+  sisaLanjut: vi.fn(),
 };
 let jalan: KendaliObrolan[] = [];
 const mulai = () => {
@@ -126,9 +129,9 @@ const tersambungLagi = async () => {
 beforeEach(() => {
   WsPalsu.jumlah = 0;
   izinLagi(200);
-  vi.mocked(jedaNgobrol).mockResolvedValue(
-    {} as Awaited<ReturnType<typeof jedaNgobrol>>,
-  );
+  vi.mocked(jedaNgobrol).mockResolvedValue({
+    data: { usedSec: 10, remainingSec: 290, resumesLeft: 1 },
+  } as Awaited<ReturnType<typeof jedaNgobrol>>);
   vi.useFakeTimers();
   vi.stubGlobal("WebSocket", WsPalsu);
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -405,14 +408,14 @@ describe("mulaiObrolan", () => {
     expect(kini()).toBe("ai");
   });
 
-  it("lama diam: dijeda sendiri", async () => {
+  it("lama diam: ditawari bantuan, lalu dijeda sendiri", async () => {
     const { ws } = await tersambung();
     giliranku(ws);
     for (let i = 0; i < 29; i++) {
       bicara(20, 0.001);
       await vi.advanceTimersByTimeAsync(1_000);
+      expect(kini()).toBe(i < 10 ? "siap" : "lama");
     }
-    expect(kini()).toBe("siap");
     await vi.advanceTimersByTimeAsync(1_500);
     expect(kini()).toBe("jeda-otomatis");
     expect(jedaNgobrol).toHaveBeenCalledOnce();
@@ -430,6 +433,66 @@ describe("mulaiObrolan", () => {
     expect(kini()).toBe("aku");
     await vi.advanceTimersByTimeAsync(15_300);
     expect(kini()).toBe("ramai");
+  });
+
+  it("Ulangi: suara yang sama diputar lagi, mikrofonnya tidak dikirim", async () => {
+    const { o, ws } = await tersambung();
+    ws.terima(suaraAi("How are you?"));
+    alat.putar.mockClear();
+    o.ulangi(); // masih bicara: dari awal
+    expect(alat.putar).toHaveBeenCalledTimes(2);
+    expect(kini()).toBe("ai");
+    giliranku(ws);
+
+    o.ulangi();
+    expect(alat.putar).toHaveBeenCalledTimes(4);
+    expect(kini()).toBe("ulang");
+    const n = ws.dikirim.length;
+    bicara(300);
+    expect(ws.dikirim).toHaveLength(n);
+    diam();
+    expect(kini()).toBe("siap");
+    o.ulangi();
+    o.bola();
+    expect(kini()).toBe("siap");
+
+    bicara(300);
+    ws.terima(suaraAi("Great!"));
+    giliranku(ws);
+    alat.putar.mockClear();
+    o.ulangi(); // hanya giliran yang terakhir
+    expect(alat.putar).toHaveBeenCalledOnce();
+  });
+
+  it("Bantu aku: ucapan AI yang sudah lengkap, lalu AI mengulang pertanyaannya", async () => {
+    const { o, ws } = await tersambung();
+    const lengkap = () => kabar.ucapan.mock.lastCall?.[0][0].lengkap;
+    expect(lengkap()).toBeFalsy();
+    ws.terima({ serverContent: { generationComplete: true } });
+    expect(lengkap()).toBe(true);
+    vi.mocked(bantuNgobrol).mockResolvedValue({
+      data: {
+        meaning: "Hai!",
+        question: { en: "Hi!", id: "Hai!" },
+        starts: [{ en: "I …", id: "Saya …" }],
+      },
+      message: "",
+    });
+    await expect(o.bantuan("Hi!")).resolves.toEqual({
+      arti: "Hai!",
+      tanya: { en: "Hi!", id: "Hai!" },
+      mulai: [{ en: "I …", id: "Saya …" }],
+    });
+    expect(bantuNgobrol).toHaveBeenCalledWith("s1", "Hi!");
+    giliranku(ws);
+    bicara(300);
+    o.jeda(true);
+    await beres();
+    expect(kabar.sisaLanjut).toHaveBeenCalledWith(1);
+    o.lanjut();
+    const awal = isyarat(await tersambungLagi())[0];
+    expect(awal).toContain("to get help");
+    expect(awal).toMatch(/Then ask your last question again\.\]$/);
   });
 
   it("tiap 45 detik AI diingatkan isi obrolannya, hanya saat pelajar bicara", async () => {

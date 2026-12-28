@@ -51,6 +51,7 @@ const LAYAR = {
   gagal: "Gagal tersambung",
   sambung: "Menyambungkan",
   ai: "AI bicara",
+  ulang: "Ucapan AI diputar ulang",
   siap: "Giliranmu",
   aku: "Kamu bicara",
   pikir: "AI berpikir",
@@ -85,6 +86,7 @@ const OBROLAN: Partial<
 > = {
   sambung: { k: "sambung", teks: [], sisa: 300 },
   ai: { k: "ai", teks: TEKS.ai, lanjut: "siap" },
+  ulang: { k: "ulang", teks: TEKS.ai, lanjut: "siap" },
   siap: { k: "siap", teks: TEKS.ai },
   aku: { k: "aku", teks: TEKS.aku, lanjut: "pikir" },
   pikir: { k: "pikir", teks: TEKS.pikir },
@@ -170,9 +172,9 @@ const Isi = ({ layar }: { layar: NamaLayar }) => {
         />
         {layar === "bantu" && (
           <BantuAku
+            ucapan={BANTUAN.tanya.en}
             bantuan={BANTUAN}
-            onUlangi={() => {}}
-            onPelan={() => {}}
+            onCoba={() => {}}
             onLanjut={() => ke("lama")}
           />
         )}

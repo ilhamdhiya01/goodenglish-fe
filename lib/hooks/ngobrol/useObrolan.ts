@@ -19,6 +19,8 @@ interface Obrolan extends Mau {
   keadaan: Keadaan;
   sisaDetik: number;
   ucapan: Ucapan[];
+  /** Setelah dijeda: berapa kali lagi bisa dilanjutkan. */
+  sisaLanjut: number | null;
 }
 
 /** Obrolan yang sedang berjalan; `null` = tidak ada. Berakhir sendiri kalau
@@ -53,7 +55,13 @@ export const useObrolan = ({
     if (kendali.current) return;
     const ubah = (x: Partial<Obrolan>) =>
       setObrolan((o) => o && { ...o, ...x });
-    setObrolan({ ...mau, keadaan: "sambung", sisaDetik: maxSec, ucapan: [] });
+    setObrolan({
+      ...mau,
+      keadaan: "sambung",
+      sisaDetik: maxSec,
+      ucapan: [],
+      sisaLanjut: null,
+    });
     kendali.current = mulaiObrolan(mau, {
       keadaan: (keadaan) => ubah({ keadaan }),
       sisa: (sisaDetik) => ubah({ sisaDetik }),
@@ -67,6 +75,7 @@ export const useObrolan = ({
         onGagal(g);
       },
       gagalMik: onGagalMik,
+      sisaLanjut: (sisaLanjut) => ubah({ sisaLanjut }),
     });
   };
   const batal = async () => {
@@ -134,7 +143,12 @@ export const useObrolan = ({
     mulai,
     batal,
     bola: () => kendali.current?.bola(),
-    jeda: () => kendali.current?.jeda(),
+    jeda: (bantu?: boolean) => kendali.current?.jeda(bantu),
+    ulangi: () => kendali.current?.ulangi(),
+    bantuan: async (teks: string) => {
+      if (!kendali.current) throw new Error("ngobrol_ended");
+      return kendali.current.bantuan(teks);
+    },
     lanjut: () => kendali.current?.lanjut(),
     akhiri: () => kendali.current?.akhiri(),
   };
