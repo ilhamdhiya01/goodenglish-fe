@@ -3,17 +3,21 @@
 Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 5 menit, lalu dapat catatan koreksi. Mock: [canvas](https://claude.ai/artifact/9b1Pk1nQhkmkzbBy2sQrs4).
 
-**Belum bisa dipakai ngobrol.** Menunya (`/ngobrol`), jatah, dan pengaturan
-sudah jalan; mikrofon dan sambungan ke AI belum dipasang, jadi "Mulai ngobrol"
-masih mati. Semua layarnya ada dengan isi contoh di `/dev/ngobrol`.
+**Sudah bisa ngobrol di laptop** lewat `/ngobrol`: suara dua arah, menyela, waktu,
+dan akhiri. Yang belum ada tidak tampil: jeda dan menyambung lagi, teks ucapan
+pelajar, Bantu aku, Ulangi, Arti (pilihan "dan artinya" di Pengaturan belum
+berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
+`/dev/ngobrol`.
 
 ## Lingkup
 
-- `lib/ngobrol/`: tipe data, dan teks tiap keadaan obrolan (`tampilan.ts`)
+- `lib/ngobrol/`: mesin obrolannya (`obrolan.ts`: izin, sambungan ke Google,
+  giliran, waktu), mikrofon dan pengeras suara (`suara.ts`), kapan pelajar mulai
+  dan selesai bicara (`telinga.ts`), teks tiap keadaan (`tampilan.ts`), tipe data
 - `const/ngobrol.constant.ts`: topik dan kalimat "Coba pakai"
 - `app/(main)/ngobrol/`: menunya di aplikasi
 - `services/ngobrol.service.ts`: panggilan ke BE
-- `lib/hooks/ngobrol/`: jatah minggu ini
+- `lib/hooks/ngobrol/`: jatah minggu ini, dan obrolan yang sedang berjalan
 - `stores/useNgobrolStore.ts`: pengaturan, diingat per perangkat
 - `components/features/ngobrol/`: akarnya `NgobrolPage.tsx`; `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
   `Riwayat.tsx`, `JatahHabis.tsx`, `CaraNgobrol.tsx` (sebelum izin mikrofon),
@@ -29,6 +33,13 @@ masih mati. Semua layarnya ada dengan isi contoh di `/dev/ngobrol`.
 
 ## Aturan dan keputusan
 
+- Yang memutuskan kapan AI menjawab atau berhenti disela adalah Google;
+  `telinga.ts` hanya untuk status di layar.
+- Tulisan ucapan pelajar dari Google sengaja tidak ditampilkan: sering beda
+  dengan yang diucapkan. Gantinya Whisper milik sendiri.
+- Mikrofon earphone Bluetooth membuat AI salah dengar, jadi di laptop dipakai
+  mikrofon bawaannya (`suara.ts`).
+- Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
 - **Belum dibuka untuk pelajar** (`BELUM_DIBUKA` di `access.constant.ts`): admin
   selalu punya menunya; token baru, paket, dan coba gratis tidak. Pelajar baru
   mendapatnya kalau admin mencentangnya di form token.
