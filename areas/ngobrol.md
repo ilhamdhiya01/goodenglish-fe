@@ -4,9 +4,8 @@ Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 5 menit, lalu dapat catatan koreksi. Mock: [canvas](https://claude.ai/artifact/9b1Pk1nQhkmkzbBy2sQrs4).
 
 **Sudah bisa ngobrol di laptop** lewat `/ngobrol`: suara dua arah, menyela, waktu,
-jeda, menyambung lagi, dan akhiri, dengan teks kedua pihak. Yang belum ada tidak
-tampil: Bantu aku dan keadaan lama diam, Ulangi, Arti (pilihan "dan artinya" di Pengaturan belum
-berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
+jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, dan Bantu aku. Yang belum
+ada tidak tampil: catatan dan riwayat. Semua layarnya ada dengan isi contoh di
 `/dev/ngobrol`.
 
 ## Lingkup
@@ -17,14 +16,15 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
 - `const/ngobrol.constant.ts`: topik dan kalimat "Coba pakai"
 - `app/(main)/ngobrol/`: menunya di aplikasi
 - `services/ngobrol.service.ts`: panggilan ke BE
-- `lib/hooks/ngobrol/`: jatah minggu ini, dan obrolan yang sedang berjalan
+- `lib/hooks/ngobrol/`: jatah minggu ini, obrolan yang sedang berjalan, dan arti
+  serta awalan jawaban (`useBantuanNgobrol.ts`)
 - `stores/useNgobrolStore.ts`: pengaturan, diingat per perangkat
 - `components/features/ngobrol/`: akarnya `NgobrolPage.tsx`; `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
   `Riwayat.tsx`, `JatahHabis.tsx`, `CaraNgobrol.tsx` (sebelum izin mikrofon),
   `Halangan.tsx` (mikrofon, browser, atau sambungan bermasalah),
   `LayarObrolan.tsx`, `BantuAku.tsx`, `CatatanObrolan.tsx`; bagian bersamanya
   di `Potongan.tsx`
-- `app/dev/ngobrol/`: ke-33 layar dengan isi contoh, hanya di development.
+- `app/dev/ngobrol/`: ke-34 layar dengan isi contoh, hanya di development.
   `/dev/ngobrol` menampilkan daftarnya, `?layar=<nama>` membuka satu layar
 - `components/dev/NgobrolContoh.tsx`: layar contohnya
 - `components/dev/ngobrol-contoh.ts`: isi contohnya
@@ -50,8 +50,15 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
   yang terjadi saat jaringan hilang.
 - Putus dicoba lagi selama 1 menit, lalu obrolannya selesai. Server mengembalikan
   waktu yang hilang, paling banyak 1 menit per obrolan (`LOST_MAX_SEC` di BE).
-- Satu obrolan bisa disambung lagi paling banyak 5 kali (`MAX_CONNECTS` di BE),
-  termasuk setelah Jeda dan setelah batal mengakhiri.
+- Satu obrolan bisa disambung lagi 5 kali ditambah 1 tiap 15 detik obrolan
+  (`resumesLeft` di BE), termasuk setelah Jeda, Bantu aku, dan batal mengakhiri.
+  Jeda terakhir diberi tahu di layar.
+- Bantu aku menjeda obrolan. Setelah lanjut, AI mengulang pertanyaan terakhirnya.
+- Arti dan awalan jawaban dibuat model kecil di BE (`HELP_MODEL`), tidak memakai
+  jatah Tanya AI. Dibuat hanya saat dibutuhkan, sekali per kalimat AI.
+- Ulangi memutar rekaman suara AI yang tadi, tanpa bertanya lagi ke Google. Di
+  Bantu aku, Ulangi dan Lebih pelan memakai suara aplikasi, jadi suaranya berbeda.
+- Awalan jawaban muncul setelah 10 detik diam (`LAMA_MS`).
 - Dijeda sendiri setelah 30 detik diam, dan di HP saat pindah aplikasi atau layarnya
   dikunci. Akhiri juga menjeda dulu selama ditanya.
 - Sisa 45 detik: AI diminta mengajukan satu pertanyaan terakhir lalu pamit. Waktu
