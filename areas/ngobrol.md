@@ -4,8 +4,7 @@ Obrolan suara langsung dengan AI: pilih topik, bicara bergantian paling lama
 5 menit, lalu dapat catatan koreksi. Mock: [canvas](https://claude.ai/artifact/9b1Pk1nQhkmkzbBy2sQrs4).
 
 **Sudah bisa ngobrol di laptop** lewat `/ngobrol`: suara dua arah, menyela, waktu,
-jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, dan Bantu aku. Yang belum
-ada tidak tampil: catatan dan riwayat. Semua layarnya ada dengan isi contoh di
+jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
 `/dev/ngobrol`.
 
 ## Lingkup
@@ -17,7 +16,8 @@ ada tidak tampil: catatan dan riwayat. Semua layarnya ada dengan isi contoh di
 - `app/(main)/ngobrol/`: menunya di aplikasi
 - `services/ngobrol.service.ts`: panggilan ke BE
 - `lib/hooks/ngobrol/`: jatah minggu ini, obrolan yang sedang berjalan, dan arti
-  serta awalan jawaban (`useBantuanNgobrol.ts`)
+  serta awalan jawaban (`useBantuanNgobrol.ts`), catatan (`useCatatanNgobrol.ts`),
+  dan riwayat (`useRiwayatNgobrol.ts`)
 - `stores/useNgobrolStore.ts`: pengaturan, diingat per perangkat
 - `components/features/ngobrol/`: akarnya `NgobrolPage.tsx`; `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
   `Riwayat.tsx`, `JatahHabis.tsx`, `CaraNgobrol.tsx` (sebelum izin mikrofon),
@@ -59,6 +59,19 @@ ada tidak tampil: catatan dan riwayat. Semua layarnya ada dengan isi contoh di
 - Ulangi memutar rekaman suara AI yang tadi, tanpa bertanya lagi ke Google. Di
   Bantu aku, Ulangi dan Lebih pelan memakai suara aplikasi, jadi suaranya berbeda.
 - Awalan jawaban muncul setelah 10 detik diam (`LAMA_MS`).
+- Server menyimpan teks obrolannya, bukan suaranya. Browser mengirimnya saat jeda
+  dan saat selesai, lalu server menyusun catatannya sendiri. Jadi catatannya
+  tetap jadi walaupun halamannya ditutup.
+- Sebelum dikirim, teks ucapan terakhir ditunggu paling lama 4 detik (`TUNTAS_MS`),
+  supaya yang dikoreksi bukan teks sementara. Halaman yang ditutup tidak menunggu.
+- Koreksi masuk Buku kesalahanku saat riwayat diambil (`useRiwayatNgobrol.ts`),
+  satu kali per obrolan; server yang mencatat sudah atau belum. "Aku tidak
+  bilang begitu" disimpan di server dan mengurangi catatannya di buku itu.
+- Kesalahan yang melanggar aturan yang sama digabung jadi satu ("Ini muncul 2
+  kali"). Kutipan yang tidak ada di teks pelajar dibuang.
+- Catatan hanya ada untuk obrolan 30 detik atau lebih yang ada jawabannya.
+- Waktu belajar dihitung selama ngobrol walaupun layarnya tidak disentuh
+  (`berjalan` di `useNgobrolStore`, dibaca `ActivityTracker`).
 - Dijeda sendiri setelah 30 detik diam, dan di HP saat pindah aplikasi atau layarnya
   dikunci. Akhiri juga menjeda dulu selama ditanya.
 - Sisa 45 detik: AI diminta mengajukan satu pertanyaan terakhir lalu pamit. Waktu
