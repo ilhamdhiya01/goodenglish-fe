@@ -84,6 +84,9 @@ export const API_ROLEPLAY_FINISH = (id: string) =>
 
 // "Ngobrol Live" (live voice chat with the AI)
 export const API_NGOBROL_USAGE = `${API_BASE_URL}/ngobrol/usage`;
+export const API_NGOBROL_SESSIONS = `${API_BASE_URL}/ngobrol/sessions`;
+export const API_NGOBROL_END = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/end`;
 
 // "Menyimak": published Dengar & jawab items (learners) and the admin bank
 export const API_LISTENING_ITEMS = `${API_BASE_URL}/listening/items`;

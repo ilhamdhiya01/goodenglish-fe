@@ -84,3 +84,17 @@ export interface JatahNgobrol {
   /** Batas satu obrolan, detik. */
   maxSec: number;
 }
+
+/** POST /ngobrol/sessions: izin sekali pakai untuk menyambung ke Google. */
+export interface IzinNgobrol {
+  id: string;
+  token: string;
+  model: string;
+  remainingSec: number;
+}
+
+/** Waktu satu obrolan menurut server, detik. */
+export interface WaktuNgobrol {
+  usedSec: number;
+  remainingSec: number;
+}
