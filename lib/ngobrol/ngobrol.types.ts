@@ -1,0 +1,77 @@
+export type TopikId =
+  "rutinitas" | "kenalan" | "makanan" | "akhir-pekan" | "pekerjaan" | "bebas";
+
+/** Detik diam sebelum AI menjawab. */
+export type Tunggu = 1 | 2 | 3;
+
+/** Teks ucapan AI: Inggris saja, dengan artinya, atau disembunyikan. */
+export type ModeTeks = "inggris" | "arti" | "sembunyi";
+
+export interface Pengaturan {
+  tunggu: Tunggu;
+  teks: ModeTeks;
+}
+
+/** Yang sedang terjadi di layar obrolan. */
+export type Keadaan =
+  | "sambung"
+  | "ai"
+  | "siap"
+  | "aku"
+  | "ramai"
+  | "pikir"
+  | "lama"
+  | "bisu"
+  | "akhir"
+  | "jeda"
+  | "jeda-otomatis"
+  | "putus";
+
+/** Satu ucapan di teks obrolan. */
+export interface Ucapan {
+  id: string;
+  dari: "ai" | "aku";
+  teks: string;
+  arti?: string;
+}
+
+/** Kalimat Inggris dan artinya. */
+export interface Kalimat {
+  en: string;
+  id: string;
+}
+
+/** Isi "Bantu aku": pertanyaan AI terakhir dan cara memulai jawabannya. */
+export interface Bantuan {
+  tanya: Kalimat;
+  mulai: Kalimat[];
+}
+
+export interface Koreksi {
+  id: string;
+  salah: string;
+  benar: string;
+  alasan: string;
+  /** Berapa kali muncul di obrolan ini. */
+  kali: number;
+}
+
+export interface Catatan {
+  /** Satu kalimat: apa yang sudah bisa. */
+  ringkas: string;
+  /** Yang pertama dilatih lebih dulu. */
+  koreksi: Koreksi[];
+  natural: { dari: string; jadi: string; alasan: string } | null;
+}
+
+/** Satu obrolan yang sudah selesai. */
+export interface Obrolan {
+  id: string;
+  topik: TopikId;
+  /** Waktu mulai, ISO. */
+  mulai: string;
+  detik: number;
+  giliran: number;
+  /** Jumlah koreksi; `null` = catatannya belum jadi. */
+  koreksi: number | null;
+}

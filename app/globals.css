@@ -223,13 +223,14 @@
     --radius-xl: 10px;
   }
 }
-/* Simulasi di HP memakai sudut kecil yang sama dengan desktop (keputusan
-   pemilik), termasuk dialog dan lembarnya. Layar HP lain tetap. */
+/* Simulasi dan Ngobrol Live di HP memakai sudut kecil yang sama dengan
+   desktop (keputusan pemilik), termasuk dialog dan lembarnya. Layar HP lain
+   tetap. */
 @media (width < 43.75rem) {
-  :root:has([data-simulasi]) {
+  :root:has([data-simulasi], [data-ngobrol]) {
     --sheet-radius: 10px;
   }
-  :root:not([data-theme]):has([data-simulasi]) {
+  :root:not([data-theme]):has([data-simulasi], [data-ngobrol]) {
     --radius-sm: 5px;
     --radius-md: 6px;
     --radius-lg: 6px;
