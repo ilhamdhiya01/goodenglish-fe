@@ -8,7 +8,9 @@ import {
   type KendaliObrolan,
   mulaiObrolan,
 } from "@/lib/ngobrol/obrolan";
+import { berhenti } from "@/lib/ngobrol/tampilan";
 
+import { TOUCH_QUERY, useMediaQuery } from "../useMediaQuery";
 import { ngobrolKeys } from "./useJatahNgobrol";
 
 type Mau = Parameters<typeof mulaiObrolan>[0];
@@ -25,15 +27,19 @@ export const useObrolan = ({
   maxSec,
   onSelesai,
   onGagal,
+  onGagalMik,
 }: {
   maxSec: number;
   onSelesai: (h: HasilObrolan) => void;
   onGagal: (g: GagalMulai) => void;
+  onGagalMik: () => void;
 }) => {
   const qc = useQueryClient();
   const kendali = useRef<KendaliObrolan | null>(null);
   const [obrolan, setObrolan] = useState<Obrolan | null>(null);
   const ada = obrolan !== null;
+  const sentuh = useMediaQuery(TOUCH_QUERY);
+  const jalan = obrolan !== null && !berhenti(obrolan.keadaan);
 
   const segarkanJatah = () =>
     qc.invalidateQueries({ queryKey: ngobrolKeys.jatah });
@@ -60,6 +66,7 @@ export const useObrolan = ({
         tutup();
         onGagal(g);
       },
+      gagalMik: onGagalMik,
     });
   };
   const batal = async () => {
@@ -81,6 +88,36 @@ export const useObrolan = ({
       window.removeEventListener("pagehide", pergi);
     };
   }, [ada]);
+  // HP mengunci layarnya sendiri kalau lama tidak disentuh, dan mikrofonnya
+  // ikut mati. Kuncinya lepas tiap kali halamannya tidak terlihat.
+  useEffect(() => {
+    if (!jalan) return;
+    let kunci: WakeLockSentinel | undefined;
+    let lepas = false;
+    const terjaga = async () => {
+      if (document.hidden) return;
+      const baru = await navigator.wakeLock
+        ?.request("screen")
+        .catch(() => undefined); // baterai lemah
+      if (lepas) void baru?.release();
+      else kunci = baru;
+    };
+    void terjaga();
+    document.addEventListener("visibilitychange", terjaga);
+    return () => {
+      lepas = true;
+      document.removeEventListener("visibilitychange", terjaga);
+      void kunci?.release();
+    };
+  }, [jalan]);
+  // Pindah aplikasi atau mengunci HP mematikan mikrofonnya. Di laptop pindah
+  // tab tidak, jadi obrolannya jalan terus.
+  useEffect(() => {
+    if (!jalan || !sentuh) return;
+    const sembunyi = () => document.hidden && kendali.current?.jeda();
+    document.addEventListener("visibilitychange", sembunyi);
+    return () => document.removeEventListener("visibilitychange", sembunyi);
+  }, [jalan, sentuh]);
   useEffect(
     () => () => {
       const k = kendali.current;
@@ -97,6 +134,8 @@ export const useObrolan = ({
     mulai,
     batal,
     bola: () => kendali.current?.bola(),
+    jeda: () => kendali.current?.jeda(),
+    lanjut: () => kendali.current?.lanjut(),
     akhiri: () => kendali.current?.akhiri(),
   };
 };

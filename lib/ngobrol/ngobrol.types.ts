@@ -25,6 +25,7 @@ export type Keadaan =
   | "akhir"
   | "jeda"
   | "jeda-otomatis"
+  | "lanjut"
   | "putus";
 
 /** Satu ucapan di teks obrolan. */
@@ -85,7 +86,7 @@ export interface JatahNgobrol {
   maxSec: number;
 }
 
-/** POST /ngobrol/sessions: izin sekali pakai untuk menyambung ke Google. */
+/** POST /ngobrol/sessions dan /resume: izin sekali pakai untuk menyambung ke Google. */
 export interface IzinNgobrol {
   id: string;
   token: string;

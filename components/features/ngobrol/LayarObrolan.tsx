@@ -56,6 +56,7 @@ const STATUS: Record<
   ramai: { ikon: Gelombang, warna: "aku" },
   pikir: { ikon: LuHourglass, warna: "tenang" },
   bisu: { ikon: LuMicOff, warna: "awas" },
+  lanjut: { ikon: LuRefreshCw, warna: "tenang" },
   putus: { ikon: LuWifiOff, warna: "awas" },
   jeda: { ikon: LuMicOff, warna: "tenang" },
   "jeda-otomatis": { ikon: LuMicOff, warna: "tenang" },
@@ -407,6 +408,7 @@ const LayarObrolan = ({
           <div className="flex min-h-[69px] items-center gap-2.5 max-md:grid max-md:grid-cols-[2fr_3fr] md:min-h-0 md:justify-between">
             <Button
               variant="dark"
+              disabled={keadaan === "lanjut"}
               onClick={onLanjut}
               className={classNames(TOMBOL, "max-md:order-last")}
             >

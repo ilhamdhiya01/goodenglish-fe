@@ -89,6 +89,11 @@ export const KEADAAN: Record<Keadaan, TampilanKeadaan> = {
     bola: "diam",
     ketuk: "Lanjut ngobrol",
   },
+  lanjut: {
+    status: "Menyambungkan",
+    petunjuk: "Waktu jalan lagi setelah AI bicara.",
+    bola: "tunggu",
+  },
   putus: {
     status: "Sambungan putus",
     petunjuk: "Sedang dicoba lagi. Waktu berhenti dan obrolanmu aman.",
@@ -98,7 +103,7 @@ export const KEADAAN: Record<Keadaan, TampilanKeadaan> = {
 
 /** Obrolannya berhenti: tombolnya hanya lanjut dan akhiri. */
 export const berhenti = (k: Keadaan) =>
-  k === "jeda" || k === "jeda-otomatis" || k === "putus";
+  k === "jeda" || k === "jeda-otomatis" || k === "lanjut" || k === "putus";
 
 /** "4 menit"; di menit terakhir "0:45". */
 export const teksSisa = (detik: number) =>

@@ -19,7 +19,7 @@ import { useObrolan } from "@/lib/hooks/ngobrol/useObrolan";
 import { useToday } from "@/lib/hooks/useToday";
 import type { TopikId } from "@/lib/ngobrol/ngobrol.types";
 import type { HasilObrolan } from "@/lib/ngobrol/obrolan";
-import { teksLama } from "@/lib/ngobrol/tampilan";
+import { berhenti, teksLama } from "@/lib/ngobrol/tampilan";
 import { toast } from "@/lib/toast";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 import { ROUTES } from "@/routes";
@@ -53,7 +53,7 @@ const NgobrolPage = () => {
   const [singkat, setSingkat] = useState<HasilObrolan | null>(null);
   const topik = dipilih ?? hariIni;
 
-  const { obrolan, mulai, batal, bola, akhiri } = useObrolan({
+  const { obrolan, mulai, batal, bola, jeda, lanjut, akhiri } = useObrolan({
     maxSec: jatah?.maxSec ?? MENIT_NGOBROL * 60,
     onSelesai: (h) => {
       if (h.detik < DETIK_TERHITUNG || !h.giliran) return setSingkat(h);
@@ -61,7 +61,13 @@ const NgobrolPage = () => {
       // CatatanObrolan di F6.
       const lama = `Kamu ngobrol ${teksLama(h.detik)}.`;
       if (h.sebab === "putus")
-        toast.error(`Sambungannya putus, jadi obrolannya selesai. ${lama}`);
+        toast.error(
+          `Obrolannya tidak bisa disambung lagi, jadi selesai. ${lama}`,
+        );
+      else if (h.sebab === "jeda")
+        toast.error(
+          `Jedanya lebih dari 10 menit, jadi obrolannya selesai. ${lama}`,
+        );
       else
         toast.success(
           h.sebab === "waktu" ? `Waktunya habis. ${lama}` : `Selesai. ${lama}`,
@@ -76,6 +82,10 @@ const NgobrolPage = () => {
       else if (g.kode in ACCESS_ERRORS) toast.error(ACCESS_ERRORS[g.kode]);
       else setHalangan("gagal");
     },
+    onGagalMik: () =>
+      toast.error(
+        "Mikrofonnya tidak bisa dibuka. Cek mikrofonmu, lalu coba lagi.",
+      ),
   });
 
   if (isLoading) return <PageSkeleton />;
@@ -99,20 +109,25 @@ const NgobrolPage = () => {
     setTeks(pengaturan.teks !== "sembunyi");
     mulai({ topik, level, tunggu: pengaturan.tunggu });
   };
+  // Dijeda selama ditanya, supaya waktunya tidak terpakai.
   const tanyaAkhiri = async () => {
+    const jalan = obrolan && !berhenti(obrolan.keadaan);
+    if (jalan) jeda();
     if (
       await confirmDialog({
         title: "Akhiri obrolan?",
-        message: "Obrolan ini tidak bisa dilanjutkan lagi.",
+        message:
+          "Obrolannya sedang dijeda. Kalau diakhiri, tidak bisa dilanjutkan lagi.",
         confirmLabel: "Akhiri",
         cancelLabel: "Lanjut ngobrol",
         tone: "danger",
       })
     )
       akhiri();
+    else if (jalan) lanjut();
   };
 
-  // shortcut: Jeda (F3), Bantu aku, Ulangi, dan Arti (F5) belum ada, jadi
+  // shortcut: Bantu aku, Ulangi, dan Arti (F5) belum ada, jadi
   // tombolnya tidak tampil.
   if (obrolan)
     return (
@@ -124,7 +139,9 @@ const NgobrolPage = () => {
         teks={teks}
         onBola={bola}
         onTeks={() => setTeks(!teks)}
+        onJeda={jeda}
         onAkhiri={tanyaAkhiri}
+        onLanjut={lanjut}
         onBatal={batal}
       />
     );

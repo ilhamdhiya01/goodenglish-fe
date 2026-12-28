@@ -87,6 +87,12 @@ describe("LayarObrolan", () => {
       expect(tombol(x)).toBeNull();
   });
 
+  it("sedang menyambung lagi: Lanjut tidak bisa ditekan dua kali", () => {
+    buka("lanjut");
+    expect(tombol("Lanjut ngobrol")).toHaveProperty("disabled", true);
+    expect(tombol("Akhiri")).toHaveProperty("disabled", false);
+  });
+
   it("Spasi sama dengan bola, kecuali saat fokus di tombol", () => {
     const fn = buka("ai");
     fireEvent.keyDown(tombol("Tutup teks")!, { code: "Space" });

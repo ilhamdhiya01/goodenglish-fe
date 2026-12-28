@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
 import { mulaiObrolan } from "@/lib/ngobrol/obrolan";
 import { getJatahNgobrol } from "@/services/ngobrol.service";
+import { useConfirmStore } from "@/stores/useConfirmStore";
 
 import NgobrolPage from "../NgobrolPage";
 
@@ -30,7 +31,13 @@ const buka = (used: number, limit: number | null) => {
   );
 };
 
-const kendali = { bola: vi.fn(), akhiri: vi.fn(), batal: vi.fn() };
+const kendali = {
+  bola: vi.fn(),
+  jeda: vi.fn(),
+  lanjut: vi.fn(),
+  akhiri: vi.fn(),
+  batal: vi.fn(),
+};
 const tekan = async (name: string | RegExp) =>
   fireEvent.click((await screen.findAllByRole("button", { name }))[0]);
 /** Yang diterima mesin obrolannya saat terakhir dimulai. */
@@ -111,6 +118,50 @@ describe("NgobrolPage", () => {
     await screen.findByText("Belum bisa tersambung");
     await tekan("Coba lagi");
     expect(mulaiObrolan).toHaveBeenCalledTimes(3);
+  });
+
+  it("Akhiri menjeda dulu; batal = lanjut, kecuali memang sedang dijeda", async () => {
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    const jawab = (ok: boolean) =>
+      act(async () => useConfirmStore.getState().settle(ok));
+    act(() => mesin()[1].keadaan("siap"));
+    await tekan("Akhiri");
+    expect(kendali.jeda).toHaveBeenCalledOnce();
+    await jawab(false);
+    expect(kendali.lanjut).toHaveBeenCalledOnce();
+    act(() => mesin()[1].keadaan("jeda"));
+    await tekan("Akhiri");
+    await jawab(false);
+    expect(kendali.jeda).toHaveBeenCalledOnce();
+    expect(kendali.lanjut).toHaveBeenCalledOnce();
+    await tekan("Akhiri");
+    await jawab(true);
+    expect(kendali.akhiri).toHaveBeenCalledOnce();
+  });
+
+  it("layar tetap menyala selama ngobrol; di HP dijeda saat halamannya ditinggal", async () => {
+    const release = vi.fn();
+    const request = vi.fn(async () => ({ release }));
+    vi.stubGlobal("navigator", { ...navigator, wakeLock: { request } });
+    vi.stubGlobal("matchMedia", (q: string) => ({
+      matches: q === "(pointer: coarse)",
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    await act(async () => mesin()[1].keadaan("siap"));
+    expect(request).toHaveBeenCalledOnce();
+    const sembunyi = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+    sembunyi.mockRestore();
+    expect(kendali.jeda).toHaveBeenCalledOnce();
+    await act(async () => mesin()[1].keadaan("jeda"));
+    expect(release).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
   });
 
   it("meninggalkan halaman menutup obrolannya", async () => {

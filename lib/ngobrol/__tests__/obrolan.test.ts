@@ -2,17 +2,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   akhiriNgobrol,
+  jedaNgobrol,
+  lanjutNgobrol,
   mulaiNgobrol,
   tulisNgobrol,
 } from "@/services/ngobrol.service";
 
 import type { Ucapan } from "../ngobrol.types";
-import { mulaiObrolan } from "../obrolan";
+import { type KendaliObrolan, mulaiObrolan } from "../obrolan";
 import { bukaSuara, GagalMik } from "../suara";
 
 vi.mock("@/services/ngobrol.service", () => ({
   mulaiNgobrol: vi.fn(),
   akhiriNgobrol: vi.fn(),
+  jedaNgobrol: vi.fn(),
+  lanjutNgobrol: vi.fn(),
   tulisNgobrol: vi.fn(),
 }));
 vi.mock("../suara", async (asli) => ({
@@ -22,6 +26,7 @@ vi.mock("../suara", async (asli) => ({
 
 class WsPalsu {
   static akhir: WsPalsu;
+  static jumlah = 0;
   onopen?: () => void;
   onmessage?: (e: { data: ArrayBuffer }) => void;
   onclose?: (e: { code: number; reason: string }) => void;
@@ -29,6 +34,7 @@ class WsPalsu {
   ditutup = false;
   constructor(public url: string) {
     WsPalsu.akhir = this;
+    WsPalsu.jumlah++;
   }
   send(x: string) {
     this.dikirim.push(JSON.parse(x));
@@ -59,9 +65,14 @@ const kabar = {
   sisa: vi.fn(),
   selesai: vi.fn(),
   gagal: vi.fn(),
+  gagalMik: vi.fn(),
 };
-const mulai = () =>
-  mulaiObrolan({ topik: "makanan", level: "pre", tunggu: 1 }, kabar);
+let jalan: KendaliObrolan[] = [];
+const mulai = () => {
+  const o = mulaiObrolan({ topik: "makanan", level: "pre", tunggu: 1 }, kabar);
+  jalan.push(o);
+  return o;
+};
 const beres = () => vi.advanceTimersByTimeAsync(0);
 const suaraAi = (text?: string) => ({
   serverContent: {
@@ -91,7 +102,33 @@ const tersambung = async () => {
   return { o, ws };
 };
 
+/** AI selesai bicara dan suaranya habis diputar: giliran pelajar. */
+const giliranku = (ws: WsPalsu) => {
+  ws.terima({ serverContent: { turnComplete: true } });
+  diam();
+};
+const isyarat = (ws: WsPalsu) =>
+  ws.dikirim.map((x) => x.realtimeInput?.text).filter(Boolean) as string[];
+const izinLagi = (remainingSec: number) =>
+  vi.mocked(lanjutNgobrol).mockResolvedValue({
+    data: { id: "s1", token: "auth/y", model: "gemini-4-live", remainingSec },
+  } as Awaited<ReturnType<typeof lanjutNgobrol>>);
+/** Sambungan baru sampai AI bicara lagi. */
+const tersambungLagi = async () => {
+  await beres();
+  const ws = WsPalsu.akhir;
+  ws.onopen?.();
+  ws.terima({ setupComplete: {} });
+  ws.terima(suaraAi("Let's go on."));
+  return ws;
+};
+
 beforeEach(() => {
+  WsPalsu.jumlah = 0;
+  izinLagi(200);
+  vi.mocked(jedaNgobrol).mockResolvedValue(
+    {} as Awaited<ReturnType<typeof jedaNgobrol>>,
+  );
   vi.useFakeTimers();
   vi.stubGlobal("WebSocket", WsPalsu);
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -116,7 +153,9 @@ beforeEach(() => {
     data: { usedSec: 42, remainingSec: 258 },
   } as Awaited<ReturnType<typeof akhiriNgobrol>>);
 });
-afterEach(() => {
+afterEach(async () => {
+  await Promise.all(jalan.map((o) => o.batal()));
+  jalan = [];
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
@@ -224,8 +263,9 @@ describe("mulaiObrolan", () => {
       realtimeInput: { audioStreamEnd: true },
     });
     expect(kini()).toBe("pikir");
-    await vi.advanceTimersByTimeAsync(8_100);
-    bicara(20, 0);
+    bicara(200); // suara sekitar setelah bola ditekan
+    expect(kini()).toBe("pikir");
+    await vi.advanceTimersByTimeAsync(8_300);
     expect(kini()).toBe("siap");
   });
 
@@ -256,22 +296,179 @@ describe("mulaiObrolan", () => {
     expect(kabar.sisa).toHaveBeenLastCalledWith(240);
     await vi.advanceTimersByTimeAsync(241_000);
     expect(kabar.selesai).not.toHaveBeenCalled(); // AI masih bicara
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(20_000);
     expect(kabar.selesai.mock.lastCall?.[0].sebab).toBe("waktu");
     void o;
   });
 
-  it("putus di tengah: selesai; server tidak terjawab: jam di sini", async () => {
+  it("dijeda: mikrofon mati dan waktu berhenti; lanjut dengan isi obrolannya", async () => {
+    const { o, ws } = await tersambung();
+    ws.terima(suaraAi("How are you?"));
+    giliranku(ws);
+    bicara(300);
+    bicara(500, 0);
+    await vi.advanceTimersByTimeAsync(10_000);
+    o.jeda();
+    expect(kini()).toBe("jeda");
+    expect(ws.ditutup).toBe(true);
+    expect(alat.tutup).toHaveBeenCalledOnce();
+    expect(jedaNgobrol).toHaveBeenCalledExactlyOnceWith("s1");
+    const sisa = kabar.sisa.mock.lastCall;
+    await vi.advanceTimersByTimeAsync(300_000);
+    expect(kabar.sisa.mock.lastCall).toEqual(sisa);
+    expect(kabar.selesai).not.toHaveBeenCalled();
+
+    o.bola();
+    o.lanjut();
+    expect(kini()).toBe("lanjut");
+    const baru = await tersambungLagi();
+    expect(baru.url).toContain("auth%2Fy");
+    expect(lanjutNgobrol).toHaveBeenCalledExactlyOnceWith("s1", {
+      wait: 1,
+      lostSec: 300,
+    });
+    expect(isyarat(baru)[0]).toContain(
+      "paused the talk and is back. The talk so far:\nYou: Hi! How are you?\nLearner: I am fine\nGo on",
+    );
+    expect(kini()).toBe("ai");
+    expect(kabar.ucapan.mock.lastCall?.[0]).toHaveLength(3);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(kabar.sisa).toHaveBeenLastCalledWith(190);
+  });
+
+  it("dijeda terlalu lama: selesai; mikrofon hilang: tetap dijeda", async () => {
+    const { o } = await tersambung();
+    o.jeda();
+    vi.mocked(bukaSuara).mockRejectedValueOnce(new GagalMik("tanpa-mik"));
+    o.lanjut();
+    await beres();
+    expect(kini()).toBe("jeda");
+    expect(kabar.gagalMik).toHaveBeenCalledOnce();
+    expect(lanjutNgobrol).not.toHaveBeenCalled();
+    vi.mocked(lanjutNgobrol).mockRejectedValue(
+      new Error("ngobrol_pause_expired"),
+    );
+    o.lanjut();
+    await beres();
+    expect(kabar.selesai.mock.lastCall?.[0].sebab).toBe("jeda");
+  });
+
+  it("putus: langsung disambung lagi, waktunya berhenti", async () => {
     const { ws } = await tersambung();
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(5_000);
+    ws.onclose?.({ code: 1006, reason: "" });
+    expect(kini()).toBe("putus");
+    expect(alat.tutup).not.toHaveBeenCalled(); // mikrofonnya tetap terbuka
+    const baru = await tersambungLagi();
+    expect(isyarat(baru)[0]).toContain("connection dropped");
+    expect(kini()).toBe("ai");
+    expect(jedaNgobrol).not.toHaveBeenCalled();
+  });
+
+  it("jaringan hilang: dicoba terus, dan saat ditekan; menyerah setelah satu menit", async () => {
+    const { o } = await tersambung();
+    vi.mocked(lanjutNgobrol).mockRejectedValue(new Error("Network Error"));
     vi.mocked(akhiriNgobrol).mockRejectedValue(new Error("Network Error"));
     await vi.advanceTimersByTimeAsync(20_000);
-    ws.onclose?.({ code: 1006, reason: "" });
+    window.dispatchEvent(new Event("offline"));
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(kini()).toBe("putus");
+    const kali = vi.mocked(lanjutNgobrol).mock.calls.length;
+    expect(kali).toBeGreaterThan(1);
+    o.lanjut();
     await beres();
-    expect(kabar.selesai).toHaveBeenCalledWith({
+    expect(lanjutNgobrol).toHaveBeenCalledTimes(kali + 1);
+    await vi.advanceTimersByTimeAsync(50_000);
+    expect(kabar.selesai).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(20_000);
+    // Server juga tidak terjawab: lamanya dari jam di sini.
+    expect(kabar.selesai).toHaveBeenCalledExactlyOnceWith({
       detik: 20,
       giliran: 0,
       sebab: "putus",
     });
+  });
+
+  it("sambungan baru yang gagal dicoba lagi, satu sambungan saja", async () => {
+    const { o, ws } = await tersambung();
+    ws.onclose?.({ code: 1006, reason: "" });
+    await beres();
+    expect(WsPalsu.jumlah).toBe(2);
+    o.lanjut();
+    await beres();
+    expect(WsPalsu.jumlah).toBe(2);
+    WsPalsu.akhir.onclose?.({ code: 1011, reason: "" });
+    await vi.advanceTimersByTimeAsync(2_100);
+    expect(WsPalsu.jumlah).toBe(3);
+    await tersambungLagi();
+    expect(kini()).toBe("ai");
+  });
+
+  it("lama diam: dijeda sendiri", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    for (let i = 0; i < 29; i++) {
+      bicara(20, 0.001);
+      await vi.advanceTimersByTimeAsync(1_000);
+    }
+    expect(kini()).toBe("siap");
+    await vi.advanceTimersByTimeAsync(1_500);
+    expect(kini()).toBe("jeda-otomatis");
+    expect(jedaNgobrol).toHaveBeenCalledOnce();
+  });
+
+  it("mikrofon mati, dan tempat ramai", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(20, 0);
+    await vi.advanceTimersByTimeAsync(8_300);
+    expect(kini()).toBe("bisu");
+    bicara(20, 0.001);
+    expect(kini()).toBe("siap");
+    bicara(200);
+    expect(kini()).toBe("aku");
+    await vi.advanceTimersByTimeAsync(15_300);
+    expect(kini()).toBe("ramai");
+  });
+
+  it("menjelang habis: AI bertanya sekali lagi, lalu pamit dan selesai", async () => {
+    const { ws } = await tersambung();
+    await vi.advanceTimersByTimeAsync(256_000);
+    expect(isyarat(ws)).toHaveLength(1); // AI masih bicara
+    giliranku(ws);
+    await vi.advanceTimersByTimeAsync(300);
+    expect(isyarat(ws).at(-1)).toMatch(/one last short question/);
+    bicara(300);
+    ws.terima(suaraAi("Last question: tea or coffee?"));
+    expect(kini()).toBe("akhir");
+    ws.terima(suaraAi(" Tell me!"));
+    expect(kini()).toBe("akhir");
+    giliranku(ws);
+    expect(kini()).toBe("siap");
+    bicara(300);
+    ws.terima(suaraAi("Nice. Goodbye!"));
+    expect(kini()).toBe("ai");
+    giliranku(ws);
+    await beres();
+    expect(kabar.selesai.mock.lastCall?.[0]).toMatchObject({
+      giliran: 2,
+      sebab: "waktu",
+    });
+    expect(isyarat(ws)).toHaveLength(2);
+  });
+
+  it("waktu habis saat bicara tidak memotong: AI menjawab dan pamit", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(300);
+    await vi.advanceTimersByTimeAsync(305_000);
+    expect(isyarat(ws).at(-1)).toMatch(/^\[Time is up/);
+    expect(kabar.selesai).not.toHaveBeenCalled();
+    ws.terima(suaraAi("Great. Bye!"));
+    giliranku(ws);
+    await beres();
+    expect(kabar.selesai.mock.lastCall?.[0].sebab).toBe("waktu");
   });
 
   it("gagal mulai: mikrofon, jatah, dan sambungan yang tidak kunjung jadi", async () => {

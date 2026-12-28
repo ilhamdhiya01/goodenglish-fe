@@ -87,6 +87,10 @@ export const API_NGOBROL_USAGE = `${API_BASE_URL}/ngobrol/usage`;
 export const API_NGOBROL_SESSIONS = `${API_BASE_URL}/ngobrol/sessions`;
 export const API_NGOBROL_TRANSCRIBE = (id: string) =>
   `${API_NGOBROL_SESSIONS}/${id}/transcribe`;
+export const API_NGOBROL_PAUSE = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/pause`;
+export const API_NGOBROL_RESUME = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/resume`;
 export const API_NGOBROL_END = (id: string) =>
   `${API_NGOBROL_SESSIONS}/${id}/end`;
 

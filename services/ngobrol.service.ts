@@ -10,6 +10,8 @@ import type { ApiResponse } from "@/lib/types/api.types";
 import type { LevelId } from "@/lib/types/session.types";
 import {
   API_NGOBROL_END,
+  API_NGOBROL_PAUSE,
+  API_NGOBROL_RESUME,
   API_NGOBROL_SESSIONS,
   API_NGOBROL_TRANSCRIBE,
   API_NGOBROL_USAGE,
@@ -47,13 +49,22 @@ export const tulisNgobrol = async (
 };
 
 // keepalive: tetap terkirim walaupun halamannya sedang ditutup.
-export const akhiriNgobrol = async (
-  id: string,
-): Promise<ApiResponse<WaktuNgobrol>> =>
+const berhenti = async (url: string): Promise<ApiResponse<WaktuNgobrol>> =>
   (
-    await axiosInstance.post(API_NGOBROL_END(id), undefined, {
+    await axiosInstance.post(url, undefined, {
       adapter: "fetch",
       fetchOptions: { keepalive: true },
       timeout: 5_000,
     })
   ).data;
+export const jedaNgobrol = (id: string) => berhenti(API_NGOBROL_PAUSE(id));
+export const akhiriNgobrol = (id: string) => berhenti(API_NGOBROL_END(id));
+
+/** `lostSec`: detik sejak sambungannya putus; server mengembalikannya, paling
+ * banyak satu menit per obrolan. */
+export const lanjutNgobrol = async (
+  id: string,
+  body: { wait: Tunggu; lostSec: number },
+): Promise<ApiResponse<IzinNgobrol>> =>
+  (await axiosInstance.post(API_NGOBROL_RESUME(id), body, { timeout: 15_000 }))
+    .data;
