@@ -40,6 +40,8 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
   teks cepat, lalu teks teliti setelah AI mulai menjawab. Salah grammar tidak
   dibetulkan, dan kalimat Indonesia ditulis Indonesia.
 - Dalam satu kalimat campuran, kata Indonesianya bisa salah tulis.
+- Pelajar bicara bahasa Indonesia: AI membantu dalam bahasa Indonesia, lalu bertanya lagi dalam bahasa
+  Inggris. Aturannya di BE (`ngobrol.prompt.ts`), jadi balasan AI di layar bisa berisi dua bahasa.
 - Mikrofon earphone Bluetooth membuat AI salah dengar, jadi di laptop dipakai
   mikrofon bawaannya (`suara.ts`).
 - Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
