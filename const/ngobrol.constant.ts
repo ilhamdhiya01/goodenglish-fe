@@ -73,3 +73,7 @@ export const TOPIK: Topik[] = [
 
 export const namaTopik = (id: TopikId) =>
   TOPIK.find((t) => t.id === id)?.nama ?? "";
+
+/** Berganti tiap hari belajar; "Bebas" hanya kalau dipilih sendiri. */
+export const topikHariIni = (hari: number): TopikId =>
+  TOPIK[hari % (TOPIK.length - 1)].id;

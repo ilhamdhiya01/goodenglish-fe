@@ -7,6 +7,8 @@ import { ringkasObrolan } from "./Depan";
 import { Baris, DaftarBaris, JudulBagian, Kabar, Layar } from "./Potongan";
 
 interface JatahHabisProps {
+  /** Batasnya 0 dari admin: tidak ada jatah baru di hari Senin. */
+  tanpaJatah?: boolean;
   terakhir: Obrolan | null;
   /** Kosong kalau token ini tidak punya menunya. */
   onMainPeran?: () => void;
@@ -16,6 +18,7 @@ interface JatahHabisProps {
 }
 
 const JatahHabis = ({
+  tanpaJatah,
   terakhir,
   onMainPeran,
   onPelafalan,
@@ -25,8 +28,16 @@ const JatahHabis = ({
   <Layar judul="Ngobrol Live" onKembali={onKembali}>
     <Kabar
       mood="bicara"
-      judul="Jatah minggu ini sudah habis"
-      teks="Jatah baru mulai Senin. Riwayat ngobrolmu tetap bisa dibuka kapan saja."
+      judul={
+        tanpaJatah
+          ? "Kamu belum punya jatah ngobrol"
+          : "Jatah minggu ini sudah habis"
+      }
+      teks={
+        tanpaJatah
+          ? "Hubungi admin untuk mendapat jatah."
+          : "Jatah baru mulai Senin. Riwayat ngobrolmu tetap bisa dibuka kapan saja."
+      }
     />
     {(onMainPeran || onPelafalan) && (
       <section className="flex flex-col gap-1 md:gap-2.5">

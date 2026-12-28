@@ -75,3 +75,12 @@ export interface Obrolan {
   /** Jumlah koreksi; `null` = catatannya belum jadi. */
   koreksi: number | null;
 }
+
+/** GET /ngobrol/usage: obrolan minggu ini. */
+export interface JatahNgobrol {
+  used: number;
+  /** `null` = tanpa batas. */
+  limit: number | null;
+  /** Batas satu obrolan, detik. */
+  maxSec: number;
+}

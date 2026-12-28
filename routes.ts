@@ -21,6 +21,7 @@ export const ROUTES = {
   READING: "/reading",
   PROGRESS: "/progress",
   SIMULASI: "/simulasi",
+  NGOBROL: "/ngobrol",
   ADMIN_LEARNERS: "/admin/learners",
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",
@@ -80,6 +81,9 @@ export const API_ROLEPLAY_TRANSCRIBE = (id: string) =>
   `${API_ROLEPLAY_SESSIONS}/${id}/transcribe`;
 export const API_ROLEPLAY_FINISH = (id: string) =>
   `${API_ROLEPLAY_SESSIONS}/${id}/finish`;
+
+// "Ngobrol Live" (live voice chat with the AI)
+export const API_NGOBROL_USAGE = `${API_BASE_URL}/ngobrol/usage`;
 
 // "Menyimak": published Dengar & jawab items (learners) and the admin bank
 export const API_LISTENING_ITEMS = `${API_BASE_URL}/listening/items`;
