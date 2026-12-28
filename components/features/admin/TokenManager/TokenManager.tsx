@@ -87,6 +87,14 @@ const roleplayLabel = (t: AccessTokenItem) =>
       ? "Main peran: tanpa batas"
       : `Main peran: ${t.roleplayDailyLimit} sesi/hari`;
 
+const ngobrolLabel = (t: AccessTokenItem) =>
+  t.ngobrolWeeklyLimit === undefined ||
+  (t.role !== "admin" && !t.menus.includes("ngobrol"))
+    ? null
+    : t.ngobrolWeeklyLimit === null
+      ? "Ngobrol Live: tanpa batas"
+      : `Ngobrol Live: ${t.ngobrolWeeklyLimit} obrolan/minggu`;
+
 const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
   revoke: {
     title: "Nonaktifkan token ini?",
@@ -281,6 +289,10 @@ const TokenManager = React.memo(() => {
               expiresAt: editing.expiresAt,
               aiDailyLimit: editing.aiDailyLimit,
               roleplayDailyLimit: editing.roleplayDailyLimit,
+              ngobrolWeeklyLimit:
+                editing.ngobrolWeeklyLimit === undefined
+                  ? 3
+                  : editing.ngobrolWeeklyLimit,
               requireExam: !!editing.requireExam,
               timeZone: editing.timeZone ?? PILOT.defaultTimeZone,
             }}
@@ -392,6 +404,11 @@ const TokenManager = React.memo(() => {
                         {roleplayLabel(t) && (
                           <div className="text-[13px] font-semibold text-accent-edge">
                             {roleplayLabel(t)}
+                          </div>
+                        )}
+                        {ngobrolLabel(t) && (
+                          <div className="text-[13px] font-semibold text-accent-edge">
+                            {ngobrolLabel(t)}
                           </div>
                         )}
                       </div>

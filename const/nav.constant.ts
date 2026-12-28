@@ -12,6 +12,7 @@ import {
   LuMessageSquare,
   LuRotateCcw,
   LuTriangleAlert,
+  LuVolume2,
 } from "react-icons/lu";
 
 import { SIMULASI_TAMPIL } from "@/lib/simulasi/daftar-set";
@@ -83,6 +84,13 @@ const SEMUA: NavItem[] = [
     group: "latihan",
   },
   {
+    id: "ngobrol",
+    path: "/ngobrol",
+    label: "Ngobrol Live",
+    icon: LuAudioLines,
+    group: "latihan",
+  },
+  {
     id: "scenario",
     path: "/scenario",
     label: "Skenario",
@@ -100,7 +108,7 @@ const SEMUA: NavItem[] = [
     id: "pronunciation",
     path: "/pronunciation",
     label: "Pelafalan",
-    icon: LuAudioLines,
+    icon: LuVolume2,
     group: "rujukan",
   },
   {

@@ -20,6 +20,7 @@ test.describe("pelajar tanpa Progres dan Main peran", () => {
   const TUTUP = [
     ["/admin/tokens", "/plan"],
     ["/progress", "/plan"],
+    ["/ngobrol", "/plan"],
     ["/coba", "/plan"],
     ["/coba/mulai", "/plan"],
     ["/scenario/roleplay/cafe", "/scenario"],

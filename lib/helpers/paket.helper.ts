@@ -1,4 +1,5 @@
 import {
+  BELUM_DIBUKA,
   LEVEL_OPTIONS,
   MENU_OPTIONS,
   NON_TAB_MENUS,
@@ -11,7 +12,9 @@ import type { TokenFormValues } from "@/lib/types/admin.types";
 export const isiPaket = (jenis: keyof typeof PAKET) =>
   ({
     menus: MENU_OPTIONS.map((m) => m.id).filter(
-      (id) => jenis === "premium" || !NON_TAB_MENUS.includes(id),
+      (id) =>
+        !BELUM_DIBUKA.includes(id) &&
+        (jenis === "premium" || !NON_TAB_MENUS.includes(id)),
     ),
     levels: LEVEL_OPTIONS.map((l) => l.id),
     expiresAt: null,

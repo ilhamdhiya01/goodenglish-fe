@@ -20,6 +20,7 @@ export const MENU_BERHALAMAN: readonly MenuId[] = [
   "reading",
   "listening",
   "grammar",
+  "ngobrol",
   "scenario",
   "simulasi",
   "pronunciation",

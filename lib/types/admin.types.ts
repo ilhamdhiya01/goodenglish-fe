@@ -16,6 +16,8 @@ export interface AccessTokenItem {
   aiDailyLimit: number | null;
   // Main peran sessions per day; null = unlimited.
   roleplayDailyLimit: number | null;
+  // Ngobrol Live talks per week; null = unlimited. Optional: older backends.
+  ngobrolWeeklyLimit?: number | null;
   // Next level only after passing the exam. Optional: older backends.
   requireExam?: boolean;
   /** Learning-day time zone. Optional: older backends. */
@@ -48,6 +50,7 @@ export interface TokenFormValues {
   // null = unlimited.
   aiDailyLimit: number | null;
   roleplayDailyLimit: number | null;
+  ngobrolWeeklyLimit: number | null;
   requireExam: boolean;
   /** IANA time zone of the learner's day (Ulang, streak, log). */
   timeZone: string;

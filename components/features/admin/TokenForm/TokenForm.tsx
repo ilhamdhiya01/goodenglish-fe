@@ -11,6 +11,7 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import {
+  BELUM_DIBUKA,
   LEVEL_OPTIONS,
   MENU_OPTIONS,
   NON_TAB_MENUS,
@@ -26,13 +27,14 @@ const DEFAULT_VALUES: TokenFormValues = {
   role: "learner",
   // Tanya AI and Main peran cost per use, so they're opt-in per learner.
   menus: MENU_OPTIONS.map((m) => m.id).filter(
-    (id) => !NON_TAB_MENUS.includes(id),
+    (id) => ![...NON_TAB_MENUS, ...BELUM_DIBUKA].includes(id),
   ),
   levels: ["beginner"],
   maxDevices: 2,
   expiresAt: null,
   aiDailyLimit: 30,
   roleplayDailyLimit: 3,
+  ngobrolWeeklyLimit: 3,
   requireExam: false,
   timeZone: PILOT.defaultTimeZone,
 };
@@ -46,12 +48,13 @@ const TIME_ZONES: [string, string][] = [
 
 const AI_LIMIT_MAX = 10000;
 const ROLEPLAY_LIMIT_MAX = 100;
+const NGOBROL_LIMIT_MAX = 100;
 
 // Label above a row of choices, same look as FieldLabel.
 const GROUP_LABEL = "mb-2 p-0 text-[13px] font-semibold text-ink-2";
 const HINT = "text-[13px] leading-[18px] font-medium text-ink-2";
 
-// A per-day limit: a number, or "Tanpa batas" (null). Unticking it brings
+// A limit: a number, or "Tanpa batas" (null). Unticking it brings
 // back the last number typed.
 const LimitField = ({
   legend,
@@ -135,6 +138,7 @@ const TokenForm = React.memo(
     const isAdmin = values.role === "admin";
     const hasAi = isAdmin || values.menus.includes("ai");
     const hasRoleplay = isAdmin || values.menus.includes("roleplay");
+    const hasNgobrol = isAdmin || values.menus.includes("ngobrol");
     // "Tanya AI" (floating chat) and "Main peran" (inside Skenario) are not
     // pages: a learner needs a tab too.
     const canSubmit =
@@ -325,6 +329,17 @@ const TokenForm = React.memo(
               max={ROLEPLAY_LIMIT_MAX}
               fallback={3}
               onChange={(v) => setValues({ ...values, roleplayDailyLimit: v })}
+            />
+          )}
+
+          {hasNgobrol && (
+            <LimitField
+              legend="Batas Ngobrol Live per minggu"
+              hint="Jumlah obrolan, masing-masing maksimal 5 menit. 0 = tidak bisa ngobrol. Dihitung ulang tiap Senin."
+              value={values.ngobrolWeeklyLimit}
+              max={NGOBROL_LIMIT_MAX}
+              fallback={3}
+              onChange={(v) => setValues({ ...values, ngobrolWeeklyLimit: v })}
             />
           )}
 

@@ -19,7 +19,9 @@ export type MenuId =
   // "Progres": the learner's progress charts (a tab).
   | "progress"
   // "Simulasi tes": full practice exams (a tab).
-  | "simulasi";
+  | "simulasi"
+  // "Ngobrol Live": live voice chat with the AI (a tab).
+  | "ngobrol";
 
 export type LevelId = "beginner" | "pre" | "inter" | "upper" | "adv";
 

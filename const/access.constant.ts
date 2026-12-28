@@ -74,6 +74,8 @@ export const ACCESS_ERRORS: Record<string, string> = {
   lookup_bad_word: "Kata ini tidak bisa dicari.",
   level_not_allowed: "Level ini tidak dibuka untuk token ini.",
   review_not_allowed: "Token ini belum bisa membuka Ulang. Hubungi admin.",
+  ngobrol_not_allowed:
+    "Token ini belum bisa membuka Ngobrol Live. Hubungi admin.",
   simulasi_not_allowed:
     "Token ini belum bisa membuka Simulasi tes. Hubungi admin.",
   simulasi_length_required: "Rekamannya gagal terkirim. Coba lagi.",
@@ -130,6 +132,7 @@ const SEMUA_MENU: { id: MenuId; label: string }[] = [
   { id: "ai", label: "Tanya AI" },
   { id: "roleplay", label: "Main peran" },
   { id: "simulasi", label: "Simulasi tes" },
+  { id: "ngobrol", label: "Ngobrol Live" },
 ];
 
 export const MENU_OPTIONS = SEMUA_MENU.filter(
@@ -138,6 +141,10 @@ export const MENU_OPTIONS = SEMUA_MENU.filter(
 
 // Menus that are not pages: a learner token needs at least one other one.
 export const NON_TAB_MENUS: MenuId[] = ["ai", "roleplay"];
+
+/** Belum dibuka untuk pelajar: tidak ikut token baru atau paket mana pun,
+ * hanya kalau admin mencentangnya. Admin selalu punya. */
+export const BELUM_DIBUKA: MenuId[] = ["ngobrol"];
 
 export const LEVEL_OPTIONS: { id: LevelId; label: string }[] = LEVELS.map(
   ([id, label]) => ({ id: id as LevelId, label }),
