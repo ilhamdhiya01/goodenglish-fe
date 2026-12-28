@@ -56,6 +56,11 @@ berpengaruh), catatan, dan riwayat. Semua layarnya ada dengan isi contoh di
   dikunci. Akhiri juga menjeda dulu selama ditanya.
 - Sisa 45 detik: AI diminta mengajukan satu pertanyaan terakhir lalu pamit. Waktu
   habis saat pelajar masih bicara tidak langsung memotong (paling lama 20 detik).
+- Google membuang suara lama supaya hemat (`contextWindowCompression` di BE), jadi
+  AI lupa awal obrolan setelah sekitar 3 menit. Tiap 45 detik teks obrolannya
+  dikirim ulang sebagai pengingat.
+- Semua isyarat untuk AI (pengingat, pertanyaan terakhir, pamit) hanya dikirim saat
+  pelajar sedang bicara. Saat sunyi AI kadang langsung menjawabnya.
 - Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
 - **Belum dibuka untuk pelajar** (`BELUM_DIBUKA` di `access.constant.ts`): admin
   selalu punya menunya; token baru, paket, dan coba gratis tidak. Pelajar baru
