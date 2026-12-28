@@ -1,15 +1,23 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import React from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { mulaiObrolan } from "@/lib/ngobrol/obrolan";
 import { getJatahNgobrol } from "@/services/ngobrol.service";
 
 import NgobrolPage from "../NgobrolPage";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/services/ngobrol.service", () => ({ getJatahNgobrol: vi.fn() }));
+vi.mock("@/lib/ngobrol/obrolan", () => ({ mulaiObrolan: vi.fn() }));
 
 const buka = (used: number, limit: number | null) => {
   vi.mocked(getJatahNgobrol).mockResolvedValue({
@@ -22,9 +30,20 @@ const buka = (used: number, limit: number | null) => {
   );
 };
 
+const kendali = { bola: vi.fn(), akhiri: vi.fn(), batal: vi.fn() };
+const tekan = async (name: string | RegExp) =>
+  fireEvent.click((await screen.findAllByRole("button", { name }))[0]);
+/** Yang diterima mesin obrolannya saat terakhir dimulai. */
+const mesin = () => vi.mocked(mulaiObrolan).mock.lastCall!;
+
+beforeEach(() => {
+  vi.mocked(mulaiObrolan).mockReturnValue(kendali);
+  kendali.batal.mockResolvedValue(undefined);
+});
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.clearAllMocks();
 });
 
 describe("NgobrolPage", () => {
@@ -46,6 +65,60 @@ describe("NgobrolPage", () => {
     cleanup();
     buka(0, 0);
     await screen.findByText("Kamu belum punya jatah ngobrol");
+  });
+
+  it("cara ngobrol hanya pertama kali; berikutnya langsung mulai", async () => {
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    expect(mulaiObrolan).not.toHaveBeenCalled();
+    await tekan("Izinkan mikrofon");
+    expect(mesin()[0]).toMatchObject({ tunggu: 2 });
+    await tekan("Batal");
+    expect(kendali.batal).toHaveBeenCalledOnce();
+    await tekan("Mulai ngobrol");
+    expect(mulaiObrolan).toHaveBeenCalledTimes(2);
+  });
+
+  it("selesai: obrolan singkat bilang jatahnya tidak berkurang, lalu jatahnya diambil lagi", async () => {
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    await act(async () =>
+      mesin()[1].selesai({ detik: 12, giliran: 1, sebab: "akhiri" }),
+    );
+    await screen.findByText(/Jatahmu tidak berkurang/);
+    expect(getJatahNgobrol).toHaveBeenCalledTimes(2);
+    await tekan("Ngobrol lagi");
+    await tekan("Mulai ngobrol");
+    await act(async () =>
+      mesin()[1].selesai({ detik: 65, giliran: 4, sebab: "akhiri" }),
+    );
+    expect(screen.queryByText(/masih singkat/)).toBeNull();
+    await screen.findAllByRole("button", { name: "Mulai ngobrol" });
+  });
+
+  it("gagal mulai: layar penyebabnya, lalu bisa dicoba lagi", async () => {
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    await act(async () => mesin()[1].gagal({ jenis: "ditolak" }));
+    await screen.findByText("Mikrofon belum diizinkan");
+    cleanup();
+
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    await act(async () => mesin()[1].gagal({ kode: "Network Error" }));
+    await screen.findByText("Belum bisa tersambung");
+    await tekan("Coba lagi");
+    expect(mulaiObrolan).toHaveBeenCalledTimes(3);
+  });
+
+  it("meninggalkan halaman menutup obrolannya", async () => {
+    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    buka(0, 3);
+    await tekan("Mulai ngobrol");
+    cleanup();
+    expect(kendali.batal).toHaveBeenCalledOnce();
   });
 
   it("pengaturan disimpan di perangkat", async () => {

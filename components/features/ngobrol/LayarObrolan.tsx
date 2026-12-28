@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import {
   LuBookOpenText,
@@ -98,7 +98,12 @@ const Kontrol = ({
 }) => (
   <button
     type="button"
-    onClick={onClick}
+    // Setelah diklik mouse fokusnya dilepas, supaya Spasi tetap untuk bola.
+    onClick={(e) => {
+      if ((e.nativeEvent as PointerEvent).pointerType === "mouse")
+        e.currentTarget.blur();
+      onClick();
+    }}
     className={classNames(
       "group flex cursor-pointer items-center rounded-md focus-ring max-md:flex-col max-md:gap-1 max-md:text-[13px] max-md:leading-[18px] max-md:font-bold md:min-h-11 md:gap-2 md:border md:px-3.5 md:text-sm md:font-semibold",
       merah
@@ -174,15 +179,16 @@ interface LayarObrolanProps {
   /** Awalan kalimat saat pelajar lama diam. */
   awalan?: string[];
   onBola: () => void;
-  onBantu: () => void;
+  /** Kontrol yang belum ada gunanya tidak tampil. */
+  onBantu?: () => void;
   onTeks: () => void;
-  onJeda: () => void;
+  onJeda?: () => void;
   onAkhiri: () => void;
   /** Dijeda: lanjut. Putus: coba sekarang. */
-  onLanjut: () => void;
+  onLanjut?: () => void;
   /** Selama menyambungkan. */
   onBatal: () => void;
-  onUlangi: () => void;
+  onUlangi?: () => void;
   /** Arti ucapan AI terakhir dibuka. */
   onArti?: () => void;
 }
@@ -229,6 +235,18 @@ const LayarObrolan = ({
     el.scrollTop = el.scrollHeight;
     setPenuh(el.scrollTop > 0);
   }, [isiAkhir, tampil, artiSelalu, pendek]);
+
+  const spasi = useEffectEvent((e: KeyboardEvent) => {
+    const el = e.target as HTMLElement;
+    if (e.code !== "Space" || !ketuk) return;
+    if (el.closest("button, a, input, textarea, [aria-modal]")) return;
+    e.preventDefault();
+    if (!e.repeat) onBola();
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", spasi);
+    return () => window.removeEventListener("keydown", spasi);
+  }, []);
 
   return (
     <div
@@ -331,10 +349,12 @@ const LayarObrolan = ({
                   <Gelembung key={u.id} ucapan={u} lama={!kini} arti={buka}>
                     {aksi && (
                       <div className="flex gap-1 pl-1.5">
-                        <TombolTeks ikon={LuVolume2} onClick={onUlangi}>
-                          Ulangi
-                        </TombolTeks>
-                        {!artiSelalu && (
+                        {onUlangi && (
+                          <TombolTeks ikon={LuVolume2} onClick={onUlangi}>
+                            Ulangi
+                          </TombolTeks>
+                        )}
+                        {!artiSelalu && (u.arti || onArti) && (
                           <TombolTeks
                             ikon={LuBookOpenText}
                             aria-expanded={buka}
@@ -404,16 +424,20 @@ const LayarObrolan = ({
             </Button>
           </div>
         ) : (
-          <div className="flex items-center gap-2 max-md:grid max-md:grid-cols-4">
-            <Kontrol ikon={LuLightbulb} onClick={onBantu}>
-              Bantu aku
-            </Kontrol>
+          <div className="flex items-center gap-2 max-md:grid max-md:auto-cols-fr max-md:grid-flow-col">
+            {onBantu && (
+              <Kontrol ikon={LuLightbulb} onClick={onBantu}>
+                Bantu aku
+              </Kontrol>
+            )}
             <Kontrol ikon={LuCaptions} onClick={onTeks}>
               {teks ? "Tutup teks" : "Lihat teks"}
             </Kontrol>
-            <Kontrol ikon={LuPause} onClick={onJeda}>
-              Jeda
-            </Kontrol>
+            {onJeda && (
+              <Kontrol ikon={LuPause} onClick={onJeda}>
+                Jeda
+              </Kontrol>
+            )}
             <Kontrol ikon={LuPhoneOff} merah onClick={onAkhiri}>
               Akhiri
             </Kontrol>

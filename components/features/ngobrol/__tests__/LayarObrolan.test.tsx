@@ -87,6 +87,31 @@ describe("LayarObrolan", () => {
       expect(tombol(x)).toBeNull();
   });
 
+  it("Spasi sama dengan bola, kecuali saat fokus di tombol", () => {
+    const fn = buka("ai");
+    fireEvent.keyDown(tombol("Tutup teks")!, { code: "Space" });
+    expect(fn.onBola).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { code: "Space" });
+    fireEvent.keyDown(document.body, { code: "Space", repeat: true });
+    expect(fn.onBola).toHaveBeenCalledOnce();
+    cleanup();
+    const siap = buka("siap");
+    fireEvent.keyDown(document.body, { code: "Space" });
+    expect(siap.onBola).not.toHaveBeenCalled();
+  });
+
+  it("kontrol tanpa kegunaan tidak tampil", () => {
+    buka("ai", {
+      ucapan: [{ id: "1", dari: "ai", teks: "Hi!" }],
+      onBantu: undefined,
+      onJeda: undefined,
+      onUlangi: undefined,
+    });
+    for (const x of ["Bantu aku", "Jeda", "Ulangi", "Arti"])
+      expect(tombol(x)).toBeNull();
+    expect(tombol("Akhiri")).not.toBeNull();
+  });
+
   it("awalan kalimat hanya saat lama diam", () => {
     buka("siap");
     expect(screen.queryByText("I usually …")).toBeNull();

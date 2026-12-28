@@ -76,6 +76,8 @@ export const ACCESS_ERRORS: Record<string, string> = {
   review_not_allowed: "Token ini belum bisa membuka Ulang. Hubungi admin.",
   ngobrol_not_allowed:
     "Token ini belum bisa membuka Ngobrol Live. Hubungi admin.",
+  ngobrol_quota_exceeded:
+    "Jatah ngobrol minggu ini sudah habis. Jatah baru mulai Senin.",
   simulasi_not_allowed:
     "Token ini belum bisa membuka Simulasi tes. Hubungi admin.",
   simulasi_length_required: "Rekamannya gagal terkirim. Coba lagi.",
