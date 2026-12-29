@@ -683,6 +683,17 @@ test.describe("alamat", () => {
     await expect(robots).toHaveAttribute("content", /noindex/);
   });
 
+  test("www dialihkan permanen ke domain utama", async ({ page }) => {
+    const res = await page.request.get("/access?callbackUrl=%2Fplan", {
+      headers: { host: "www.goodenglish.my.id" },
+      maxRedirects: 0,
+    });
+    expect(res.status()).toBe(308);
+    expect(res.headers().location).toBe(
+      "https://goodenglish.my.id/access?callbackUrl=%2Fplan",
+    );
+  });
+
   test("pratinjau link: gambarnya terbuka tanpa sesi", async ({ page }) => {
     await page.goto("/");
     const isi = (nama: string) =>
