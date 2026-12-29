@@ -71,7 +71,7 @@ export const SKILLS: {
     id: "speaking",
     label: "Bicara",
     noun: "bicara",
-    menus: ["roleplay", "pronunciation"],
+    menus: ["roleplay", "pronunciation", "ngobrol"],
     href: "/pronunciation",
   },
 ];

@@ -11,6 +11,7 @@ vi.mock("@/lib/helpers/progress-sync.helper", () => ({
 }));
 
 const { useActivityStore } = await import("@/stores/useActivityStore");
+const { useNgobrolStore } = await import("@/stores/useNgobrolStore");
 const { default: ActivityTracker } = await import("../ActivityTracker");
 
 let visibility: DocumentVisibilityState = "visible";
@@ -66,6 +67,17 @@ describe("ActivityTracker", () => {
     });
     // Ticks at 5..60 s count (12 × 5 s), later ones don't.
     expect(seconds()).toBe(60);
+  });
+
+  it("counts a Ngobrol Live talk without any tap, until it stops", () => {
+    render(<ActivityTracker />);
+    act(() => {
+      useNgobrolStore.setState({ berjalan: true });
+      vi.advanceTimersByTime(3 * 60_000);
+      useNgobrolStore.setState({ berjalan: false });
+      vi.advanceTimersByTime(3 * 60_000);
+    });
+    expect(seconds()).toBe(180);
   });
 
   it("doesn't count a hidden tab, and saves when it's hidden", () => {

@@ -10,8 +10,8 @@ interface ModalProps {
   /** Accessible name of the dialog. */
   label: string;
   onClose: () => void;
-  /** md 640, wide 760 (three option cards), lg 920. */
-  size?: "md" | "wide" | "lg";
+  /** sm 480, md 640, wide 760 (three option cards), lg 920. */
+  size?: "sm" | "md" | "wide" | "lg";
   /** The dialog box itself, usually a <Card>. */
   children: React.ReactNode;
 }
@@ -45,7 +45,9 @@ const Modal = ({ label, onClose, size = "md", children }: ModalProps) => {
             ? "md:max-w-[920px]"
             : size === "wide"
               ? "md:max-w-[760px]"
-              : "md:max-w-[640px]",
+              : size === "sm"
+                ? "md:max-w-[480px]"
+                : "md:max-w-[640px]",
         )}
       >
         {children}

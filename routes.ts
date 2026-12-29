@@ -21,6 +21,7 @@ export const ROUTES = {
   READING: "/reading",
   PROGRESS: "/progress",
   SIMULASI: "/simulasi",
+  NGOBROL: "/ngobrol",
   ADMIN_LEARNERS: "/admin/learners",
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",
@@ -80,6 +81,26 @@ export const API_ROLEPLAY_TRANSCRIBE = (id: string) =>
   `${API_ROLEPLAY_SESSIONS}/${id}/transcribe`;
 export const API_ROLEPLAY_FINISH = (id: string) =>
   `${API_ROLEPLAY_SESSIONS}/${id}/finish`;
+
+// "Ngobrol Live" (live voice chat with the AI)
+export const API_NGOBROL_USAGE = `${API_BASE_URL}/ngobrol/usage`;
+export const API_NGOBROL_SESSIONS = `${API_BASE_URL}/ngobrol/sessions`;
+export const API_NGOBROL_NOTES = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/notes`;
+export const API_NGOBROL_REMOVED = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/removed`;
+export const API_NGOBROL_MISTAKES = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/mistakes`;
+export const API_NGOBROL_HELP = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/help`;
+export const API_NGOBROL_TRANSCRIBE = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/transcribe`;
+export const API_NGOBROL_PAUSE = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/pause`;
+export const API_NGOBROL_RESUME = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/resume`;
+export const API_NGOBROL_END = (id: string) =>
+  `${API_NGOBROL_SESSIONS}/${id}/end`;
 
 // "Menyimak": published Dengar & jawab items (learners) and the admin bank
 export const API_LISTENING_ITEMS = `${API_BASE_URL}/listening/items`;

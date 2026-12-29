@@ -29,6 +29,7 @@ kenapa kartu ini ...`. Claude membaca peta itu dulu dan bekerja di dalam
 | [kesalahan](kesalahan.md) | Kesalahan umum, Buku kesalahanku, kartu kesalahan di Ulang    |
 | [ujian](ujian.md)         | Tes penempatan, ujian akhir level, sertifikat                 |
 | [simulasi](simulasi.md)   | Simulasi TOEFL ITP, TOEIC, IELTS, TOEFL iBT                   |
+| [ngobrol](ngobrol.md)     | Ngobrol Live: obrolan suara langsung dengan AI                |
 | [progres](progres.md)     | Halaman Progres dan laporannya                                |
 | [admin](admin.md)         | Panel admin: token, pelajar, konten, AI, peta minggu          |
 | [landing](landing.md)     | Halaman `/` untuk yang belum masuk, dan data kontak admin     |

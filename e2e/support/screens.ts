@@ -9,7 +9,12 @@ import {
   startQuickTest,
   toggleVocabMode,
 } from "./app";
-import { adminSession, type MockOptions, progressWithDue } from "./mock-api";
+import {
+  adminSession,
+  type MockOptions,
+  ngobrolSession,
+  progressWithDue,
+} from "./mock-api";
 
 // Every screen the redesign touches, in the state worth comparing. Used for
 // the before/after screenshots and the axe baseline.
@@ -160,6 +165,7 @@ export const SCREENS: Screen[] = [
     },
   },
   { name: "simulasi", path: "/simulasi" },
+  { name: "ngobrol", path: "/ngobrol", mock: { session: ngobrolSession } },
   {
     name: "admin-tokens",
     path: "/admin/tokens",

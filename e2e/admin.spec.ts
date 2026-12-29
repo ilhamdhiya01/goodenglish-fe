@@ -154,6 +154,32 @@ test("form token: batas sesi main peran terpisah dari Tanya AI", async ({
   await expect.poll(() => api.admin).toContain("PATCH /admin/tokens/t0");
 });
 
+test("form token: Ngobrol Live hanya kalau dicentang, dengan batas per minggu", async ({
+  page,
+}) => {
+  await openTokens(page);
+  await rowAction(page, "Budi", "Ubah");
+  const dialog = page.getByRole("dialog");
+  const menu = dialog.getByRole("button", { name: "Ngobrol Live" });
+  const batas = dialog.getByRole("spinbutton", {
+    name: "Batas Ngobrol Live per minggu",
+  });
+  // Paket tidak membukanya.
+  await dialog.getByRole("button", { name: "Premium" }).click();
+  await expect(menu).toHaveAttribute("aria-pressed", "false");
+  await expect(batas).toHaveCount(0);
+  await menu.click();
+  await expect(batas).toHaveValue("3");
+  await batas.fill("2");
+  const patch = page.waitForRequest(
+    (r) => r.method() === "PATCH" && r.url().includes("/admin/tokens/t0"),
+  );
+  await dialog.getByRole("button", { name: "Simpan" }).click();
+  const body = (await patch).postDataJSON() as Record<string, unknown>;
+  expect(body.ngobrolWeeklyLimit).toBe(2);
+  expect(body.menus).toContain("ngobrol");
+});
+
 test.describe("coba gratis", () => {
   test.use({ mock: { session: adminSession, trialToken: true } });
 

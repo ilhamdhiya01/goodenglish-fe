@@ -6,6 +6,7 @@ import {
   gradeIn,
   normalizeMistakes,
   setStatusIn,
+  takeBackIn,
 } from "@/lib/helpers/mistakes.helper";
 import type { SrsAnswer } from "@/lib/helpers/srs.helper";
 import { load, save, STORAGE_KEYS, today } from "@/lib/helpers/storage.helper";
@@ -39,6 +40,8 @@ interface MistakeState extends MistakeData {
   /** Save a mistake; "repeat" when the same pattern was there already. */
   add: (m: MistakeInput) => "new" | "repeat" | null;
   addMany: (list: MistakeInput[]) => void;
+  /** The learner never said it: undo one `add`. */
+  takeBack: (m: Pick<MistakeInput, "wrong" | "correct">) => void;
   /** Answer its card in Ulang (also counts in "selesai hari ini"). */
   grade: (id: string, how: SrsAnswer, typed?: string) => void;
   setStatus: (id: string, status: MistakeStatus) => void;
@@ -75,6 +78,7 @@ export const useMistakeStore = create<MistakeState>((set, get) => {
       return result;
     },
     addMany: (list) => list.forEach((m) => get().add(m)),
+    takeBack: (m) => commit(takeBackIn(pick(get()), m)),
     grade: (id, how, typed) => {
       commit(
         gradeIn(pick(get()), id, how, today(), new Date().toISOString(), typed),

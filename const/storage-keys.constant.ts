@@ -34,6 +34,10 @@ export const STORAGE_KEYS = {
   simulasiUjian: (owner: string) => "ge-simulasi-ujian-v1:" + owner,
   // Simulasi: hasil dan tujuan per tes.
   simulasi: "ge-simulasi-v1",
+  // Ngobrol Live: pengaturan. Hanya di perangkat.
+  ngobrol: "ge-ngobrol-v1",
+  // Ngobrol Live: cara ngobrolnya sudah dibaca, tidak ditampilkan lagi.
+  ngobrolCara: "ge-ngobrol-cara-v1",
   // Yang sama untuk set contoh di /dev/simulasi: hanya di perangkat.
   simulasiContoh: "ge-simulasi-v1:dev",
 } as const;

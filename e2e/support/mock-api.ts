@@ -299,6 +299,12 @@ export const roleplaySession: SessionData = {
   menus: [...ALL_MENUS, "roleplay"],
 };
 
+/** Ngobrol Live isn't open to learners yet: only when the admin ticks it. */
+export const ngobrolSession: SessionData = {
+  ...fullSession,
+  menus: [...ALL_MENUS, "ngobrol"],
+};
+
 /** Admin › Token akses: a free trial that is over. */
 const TRIAL_TOKEN = {
   id: "t-coba",
@@ -349,6 +355,7 @@ export interface MockOptions {
   /** Sent after the reply as `event: check` (a checked sentence). */
   aiCheck?: Record<string, unknown>;
   roleplayUsage?: { used: number; limit: number | null };
+  ngobrolUsage?: { used: number; limit: number | null; maxSec: number };
   /** What the STT "hears" from a recording ("" = 422 stt_no_speech). */
   roleplayTranscript?: string;
   /** How many "Main peran" turns fail (502) before they work. */
@@ -739,6 +746,14 @@ export const installMockApi = async (
     }
 
     // "Main peran": 2 learner turns finish the mission (order: 3 steps).
+    if (path === "/ngobrol/sessions" && method === "GET")
+      return json(route, []);
+    if (path === "/ngobrol/usage") {
+      return json(
+        route,
+        opts.ngobrolUsage ?? { used: 0, limit: 3, maxSec: 300 },
+      );
+    }
     if (path === "/roleplay/usage") {
       return json(route, opts.roleplayUsage ?? { used: 0, limit: 3 });
     }

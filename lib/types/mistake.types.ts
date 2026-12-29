@@ -8,6 +8,7 @@ export type MistakeSource =
   | "Kalimatku"
   | "Tanya AI"
   | "Main peran"
+  | "Ngobrol Live"
   | "Dikte"
   | "Ujian"
   | "Simulasi";
@@ -18,6 +19,7 @@ export const MISTAKE_SOURCES: MistakeSource[] = [
   "Kalimatku",
   "Tanya AI",
   "Main peran",
+  "Ngobrol Live",
   "Dikte",
   "Ujian",
   "Simulasi",

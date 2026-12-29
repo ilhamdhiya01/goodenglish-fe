@@ -169,6 +169,22 @@ export const addTo = (
   return { data: { ...data, items }, result: "repeat" };
 };
 
+/** One time it happened turns out not to be a mistake (mis-heard): count it
+ * back, and drop the record when that was the only time. */
+export const takeBackIn = (
+  d: MistakeData,
+  m: Pick<MistakeInput, "wrong" | "correct">,
+): MistakeData => {
+  const key = patternKey(m.wrong, m.correct);
+  return {
+    ...d,
+    items: d.items.flatMap((x) => {
+      if (x.key !== key) return [x];
+      return x.count > 1 ? [{ ...x, count: x.count - 1 }] : [];
+    }),
+  };
+};
+
 /** Over the limit: drop mastered/archived ones first, oldest first. */
 const cap = (items: MistakeRecord[]): MistakeRecord[] => {
   if (items.length <= MISTAKES_MAX) return items;

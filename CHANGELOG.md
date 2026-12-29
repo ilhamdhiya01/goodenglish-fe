@@ -10,6 +10,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- Admin: menu **Ngobrol Live** (obrolan suara langsung dengan AI, paling lama 5 menit, dengan catatan koreksi, riwayat, dan transkrip setelahnya; koreksinya masuk Buku kesalahanku) dan batas obrolan per minggu di form token. Pelajar belum mendapatnya kecuali dicentang. `[butuh BE]`
 - Tarik halaman ke bawah untuk memuat ulang di HP (Rencana, Kosakata, Bacaan, Menyimak, Progres). Paket yang baru diaktifkan admin langsung terlihat tanpa menutup aplikasi.
 - Landing page di `/` untuk yang belum masuk: demo pesan kopi yang salahnya muncul lagi besok pagi, situasi per tujuan, contoh satu hari belajar di HP dan komputer, contoh latihan, level, simulasi tes, cara beli, tanya jawab, dan kebijakan privasi (`/#privasi`). Yang sudah masuk tetap langsung ke Rencana.
 - Harga di landing page: Basic Rp35 ribu tanpa AI dan Premium Rp55 ribu dengan AI, sekali bayar. Tombol beli membuka chat admin dengan pesan yang sudah terisi.
