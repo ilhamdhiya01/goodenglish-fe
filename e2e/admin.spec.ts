@@ -164,12 +164,15 @@ test("form token: Ngobrol Live hanya kalau dicentang, dengan batas per minggu", 
   const batas = dialog.getByRole("spinbutton", {
     name: "Batas Ngobrol Live per minggu",
   });
-  // Paket tidak membukanya.
-  await dialog.getByRole("button", { name: "Premium" }).click();
+  // Paket tidak membukanya, dan tidak menghapusnya kalau sudah dibuka.
+  const premium = dialog.getByRole("button", { name: "Premium" });
+  await premium.click();
   await expect(menu).toHaveAttribute("aria-pressed", "false");
   await expect(batas).toHaveCount(0);
   await menu.click();
   await expect(batas).toHaveValue("3");
+  await premium.click();
+  await expect(menu).toHaveAttribute("aria-pressed", "true");
   await batas.fill("2");
   const patch = page.waitForRequest(
     (r) => r.method() === "PATCH" && r.url().includes("/admin/tokens/t0"),
@@ -216,7 +219,10 @@ test.describe("coba gratis", () => {
     await openTokens(page);
     await page.getByRole("button", { name: "+ Buat token" }).click();
     const dialog = page.getByRole("dialog", { name: "Token baru" });
-    await dialog.getByRole("button", { name: "Premium" }).click();
+    const premium = dialog.getByRole("button", { name: "Premium" });
+    await expect(premium).toHaveAttribute("aria-pressed", "false");
+    await premium.click();
+    await expect(premium).toHaveAttribute("aria-pressed", "true");
     await expect(
       dialog.getByRole("spinbutton", { name: "Batas Tanya AI per hari" }),
     ).toHaveValue("25");

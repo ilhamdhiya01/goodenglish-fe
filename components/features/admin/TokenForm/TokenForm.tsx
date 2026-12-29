@@ -18,7 +18,7 @@ import {
 } from "@/const/access.constant";
 import { PAKET } from "@/const/kontak.constant";
 import { PILOT } from "@/const/pilot.constant";
-import { isiPaket } from "@/lib/helpers/paket.helper";
+import { cocokPaket, isiPaket } from "@/lib/helpers/paket.helper";
 import type { TokenFormValues } from "@/lib/types/admin.types";
 import type { LevelId, MenuId } from "@/lib/types/session.types";
 
@@ -242,21 +242,32 @@ const TokenForm = React.memo(
               <fieldset className="m-0 min-w-0 border-0 p-0">
                 <legend className={GROUP_LABEL}>Isi sesuai paket</legend>
                 <div className="flex flex-wrap gap-2">
-                  {(["basic", "premium"] as const).map((p) => (
-                    <Button
-                      key={p}
-                      variant="outline"
-                      onClick={() =>
-                        setValues({ ...values, ...isiPaket(p, values.menus) })
-                      }
-                    >
-                      {PAKET[p].nama}
-                    </Button>
-                  ))}
+                  {(["basic", "premium"] as const).map((p) => {
+                    const on = cocokPaket(p, values);
+                    return (
+                      <Button
+                        key={p}
+                        variant="outline"
+                        aria-pressed={on}
+                        className={
+                          on
+                            ? "border-pill-on-line! bg-pill-on! text-on-pill-on!"
+                            : undefined
+                        }
+                        onClick={() =>
+                          setValues({ ...values, ...isiPaket(p, values.menus) })
+                        }
+                      >
+                        {on && <span aria-hidden>✓</span>}
+                        {PAKET[p].nama}
+                      </Button>
+                    );
+                  })}
                 </div>
                 <p className={classNames(HINT, "m-0 mt-2")}>
                   Mengisi menu, level, dan batas AI di bawah, dan mengosongkan
-                  tanggal kedaluwarsa.
+                  tanggal kedaluwarsa. Baru berlaku setelah tombol “
+                  {submitLabel}” ditekan.
                 </p>
               </fieldset>
               <fieldset className="m-0 min-w-0 border-0 p-0">

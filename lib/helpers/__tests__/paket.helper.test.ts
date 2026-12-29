@@ -5,8 +5,9 @@ import {
   LEVEL_OPTIONS,
   MENU_OPTIONS,
 } from "@/const/access.constant";
+import type { TokenFormValues } from "@/lib/types/admin.types";
 
-import { isiPaket } from "../paket.helper";
+import { cocokPaket, isiPaket } from "../paket.helper";
 
 describe("isiPaket", () => {
   it("Premium: semua menu yang sudah dibuka, 25 pertanyaan dan 2 sesi, tanpa tanggal habis", () => {
@@ -38,5 +39,34 @@ describe("isiPaket", () => {
         isiPaket(jenis, ["plan", "ai", "ngobrol"]).menus.toSorted(),
       ).toEqual([...isiPaket(jenis).menus, "ngobrol"].toSorted());
     expect(isiPaket("premium", ["plan"]).menus).not.toContain("ngobrol");
+  });
+
+  it("cocokPaket: menandai paket yang isinya sama dengan formnya", () => {
+    const form = {
+      label: "",
+      role: "learner" as const,
+      menus: [],
+      levels: [],
+      maxDevices: 2,
+      expiresAt: "2027-01-01T00:00:00.000Z",
+      aiDailyLimit: 30,
+      roleplayDailyLimit: 3,
+      ngobrolWeeklyLimit: 3,
+      requireExam: false,
+      timeZone: "Asia/Jakarta",
+    };
+    const cocok = (v: TokenFormValues) =>
+      (["basic", "premium"] as const).filter((p) => cocokPaket(p, v));
+    expect(cocok(form)).toEqual([]);
+    const basic = { ...form, ...isiPaket("basic") };
+    const premium = { ...form, ...isiPaket("premium") };
+    expect(cocok(basic)).toEqual(["basic"]);
+    expect(cocok(premium)).toEqual(["premium"]);
+    // Ngobrol Live di luar paket, jadi tidak mengubah tandanya.
+    expect(cocok({ ...premium, menus: ["ngobrol", ...premium.menus] })).toEqual(
+      ["premium"],
+    );
+    expect(cocok({ ...premium, aiDailyLimit: 10 })).toEqual([]);
+    expect(cocok({ ...basic, expiresAt: form.expiresAt })).toEqual([]);
   });
 });

@@ -28,3 +28,16 @@ export const isiPaket = (
       roleplayDailyLimit: JATAH.sesi,
     }),
   }) satisfies Partial<TokenFormValues>;
+
+const sama = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((x) => b.includes(x));
+
+/** The form now holds exactly what this package fills in. */
+export const cocokPaket = (jenis: keyof typeof PAKET, v: TokenFormValues) => {
+  const { menus, levels, ...lain } = isiPaket(jenis, v.menus);
+  return (
+    sama(menus, v.menus) &&
+    sama(levels, v.levels) &&
+    Object.entries(lain).every(([k, x]) => v[k as keyof typeof lain] === x)
+  );
+};
