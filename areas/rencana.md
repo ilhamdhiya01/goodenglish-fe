@@ -68,7 +68,8 @@ Bersama: admin Peta minggu (`components/features/admin/PetaMingguManager/`,
   `plan.days`, setelah laporan dimuat. Prioritas: balik (≥7 hari tanpa
   langkah, lembar ke Ulang biasa) > streak ≥2 putus dalam 7 hari > tonggak
   7/30/100 > hari selesai > sore ≥17.00 (zona token) tanpa langkah. Paling
-  banyak satu per hari; × menutup sampai besok (localStorage, per perangkat).
+  banyak satu per hari; × menutup sampai besok di semua perangkat
+  (`sapaan` di dokumen `guide` milik token).
   Tiap balon punya satu ikon sewarna (`Ikon`).
   Gegi di inti orbit memakai mood sapaan; saat Pakai kalimat dicek: berpikir.
 - Orbit (`OrbitRing`) bisa digeser ke samping dengan jari atau mouse: 40px

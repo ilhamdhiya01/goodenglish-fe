@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setProgressSnapshot } from "@/lib/helpers/storage.helper";
 import type { RecordedClip } from "@/lib/hooks/useVoiceRecorder";
 
 // The microphone and Whisper are faked: the test hands the recorder's clip
@@ -43,6 +44,10 @@ vi.mock("@/lib/helpers/speech.helper", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   speak: vi.fn(),
   releaseSpeech: vi.fn(),
+}));
+
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
 }));
 
 const { default: KnownProof, heardRight } = await import("../KnownProof");
@@ -111,6 +116,7 @@ describe("KnownProof › say with the microphone", () => {
     h.start.mockClear();
     h.transcribe.mockReset();
     localStorage.clear();
+    setProgressSnapshot({});
     useAccessStore.setState({
       session: { menus: ["vocab", "review"] },
     } as never);
@@ -162,7 +168,7 @@ describe("KnownProof › say with the microphone", () => {
   });
 
   it("marks a wrong typed answer and shows the expression", () => {
-    localStorage.setItem("ge-proof-input", "type");
+    setProgressSnapshot({ pengaturan: { jawab: "type" } });
     const { onDone } = setup();
     typeAnswer("thank you");
     expect(screen.getByRole("status").textContent).toMatch(

@@ -8,6 +8,7 @@ import {
   normalizeMistakes,
 } from "@/lib/helpers/mistakes.helper";
 import { gabungSimulasi } from "@/lib/simulasi/data";
+import type { CatatanBagian, Ujian } from "@/lib/simulasi/ujian";
 import type { ActivityData, ActivityDay } from "@/lib/types/activity.types";
 import type { MistakeRecord } from "@/lib/types/mistake.types";
 import type {
@@ -183,6 +184,61 @@ const mergePlan = (base: unknown, mine: unknown, theirs: unknown): PlanData => {
   return out;
 };
 
+/** How far a section got: closed, then iBT's module or Writing task. */
+const langkahBagian = (c: CatatanBagian) =>
+  (c.ditutup === null ? 0 : 1e6) +
+  (c.modul?.dua ? 1e4 : c.modul?.tutup1 != null ? 1e3 : 0) +
+  Object.keys(c.modul?.next ?? {}).length +
+  (c.tulis?.no ?? 0);
+
+const mergeBagian = (
+  m: CatatanBagian,
+  t: CatatanBagian,
+  b: CatatanBagian | undefined,
+): CatatanBagian => {
+  // The clock and what is locked come from the device that got further.
+  const maju = langkahBagian(t) > langkahBagian(m) ? t : m;
+  const ditandai = scalar(b?.ditandai, m.ditandai, t.ditandai);
+  const coretan = scalar(b?.coretan, m.coretan, t.coretan);
+  return {
+    ...maju,
+    terlihat: Math.max(m.terlihat, t.terlihat),
+    jawaban: merge3Map(b?.jawaban, m.jawaban, t.jawaban),
+    ...(ditandai && { ditandai }),
+    ...(coretan !== undefined && { coretan }),
+    ...((m.sorotan || t.sorotan) && {
+      sorotan: merge3Map(b?.sorotan, m.sorotan, t.sorotan),
+    }),
+  };
+};
+
+/**
+ * The practice test being taken. The one started last replaces an older one;
+ * finished or thrown away on one device (`dihapus`) is gone on every device;
+ * the same one is merged per answer. Only the shape is known here: the test
+ * engine is too heavy to load on every page.
+ */
+const mergeUjian = (base: unknown, mine: unknown, theirs: unknown) => {
+  type Dok = Partial<Ujian> & { dihapus?: true };
+  const b = obj<unknown>(base) as Dok | undefined;
+  const m = (obj<unknown>(mine) ?? {}) as Dok;
+  const t = (obj<unknown>(theirs) ?? {}) as Dok;
+  const beda = (m.dibuat ?? 0) - (t.dibuat ?? 0);
+  if (beda) return beda > 0 ? m : t;
+  if (m.dihapus || t.dihapus) return m.dihapus ? m : t;
+  return {
+    ...t,
+    ...m,
+    diubah: Math.max(m.diubah ?? 0, t.diubah ?? 0),
+    bagian: merge3Map<CatatanBagian>(
+      b?.dibuat === m.dibuat ? b?.bagian : undefined,
+      m.bagian,
+      t.bagian,
+      mergeBagian,
+    ),
+  };
+};
+
 const mergeMistakes = (
   base: unknown,
   mine: unknown,
@@ -275,6 +331,7 @@ export const mergeProgressDoc = (
     case "own":
     case "weeks":
     case "guide":
+    case "pengaturan":
       return merge3Map(obj(base), obj(mine), obj(theirs));
     case "srs":
       // Answered on both devices: the later schedule.
@@ -357,6 +414,8 @@ export const mergeProgressDoc = (
     case "simulasi":
       // Results are only ever added; per test the goal changed last.
       return gabungSimulasi(mine, theirs);
+    case "simulasi_ujian":
+      return mergeUjian(base, mine, theirs);
     case "activity":
       return mergeActivityDoc(base, mine, theirs, T);
     default:

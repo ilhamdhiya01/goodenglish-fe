@@ -100,10 +100,24 @@ export const mulaiPerBagian = async (
   await tombol(page, new RegExp(`^(Mulai|Ulangi) ${nama}$`)).click();
 };
 
+/** Pindah ke halaman tanpa aplikasi, supaya ujian di browser bisa diubah.
+ * Salinan ujian yang belum terkirim dibuang: isinya masih yang lama, dan akan
+ * mengembalikan yang diubah. */
+export const keluarAplikasi = async (page: Page) => {
+  await page.goto("/dev/ui");
+  await page.evaluate(() => {
+    const k = "ge-progress-outbox-v1";
+    const antre = JSON.parse(localStorage.getItem(k) ?? "null");
+    if (!antre) return;
+    delete antre.items.simulasi_ujian;
+    localStorage.setItem(k, JSON.stringify(antre));
+  });
+};
+
 /** Ubah penyimpanan dari halaman lain di asal yang sama, saat menu Simulasi
  * tidak berjalan: ujian dimundurkan `ms`, seperti selama itu ditinggal. */
 export const mundurkan = async (page: Page, ms: number, kunci: string) => {
-  await page.goto("/dev/ui");
+  await keluarAplikasi(page);
   await page.evaluate(
     ([k, n]) => {
       const u = JSON.parse(localStorage.getItem(k as string)!);

@@ -78,6 +78,7 @@ describe("storage.helper", () => {
   it("a learner with only guide tours seen is still brand new", () => {
     expect(hasLearnerProgress({})).toBe(false);
     expect(hasLearnerProgress({ guide: { awal: 1 } })).toBe(false);
+    expect(hasLearnerProgress({ pengaturan: { suara: 0.6 } })).toBe(false);
     expect(hasLearnerProgress({ guide: { awal: 1 }, level: "pre" })).toBe(true);
   });
 

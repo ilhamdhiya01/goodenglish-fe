@@ -107,6 +107,11 @@ export interface CatatanBagian {
 export const TANPA_BATAS = 8.64e15;
 
 export interface Ujian {
+  /** Kapan dibuat: mengenali ujian yang sama di dua perangkat. Kosong di ujian
+   * dari versi lama. */
+  dibuat?: number;
+  /** Terakhir berubah, selain `terlihat`. */
+  diubah?: number;
   set: string;
   mode: Mode;
   /** Selalu ada di IELTS. */
@@ -594,7 +599,11 @@ export const bacaUjian = (x: unknown): Ujian | null => {
   if (!mode) return null;
   const versi = adalahVersi(x.versi) ? x.versi : undefined;
   if (tes === "ielts" && !versi) return null;
-  const ujian = buatUjian(x.set as string, mode, versi);
+  const ujian: Ujian = {
+    ...buatUjian(x.set as string, mode, versi),
+    ...(angka(x.dibuat) && { dibuat: x.dibuat }),
+    ...(angka(x.diubah) && { diubah: x.diubah }),
+  };
   let boleh = true;
   for (const b of urutan(ujian)) {
     if (x.bagian[b] === undefined) {

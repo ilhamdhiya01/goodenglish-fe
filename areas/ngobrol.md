@@ -18,7 +18,7 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - `lib/hooks/ngobrol/`: jatah minggu ini, obrolan yang sedang berjalan, dan arti
   serta awalan jawaban (`useBantuanNgobrol.ts`), catatan (`useCatatanNgobrol.ts`),
   dan riwayat (`useRiwayatNgobrol.ts`)
-- `stores/useNgobrolStore.ts`: pengaturan, diingat per perangkat
+- `stores/useNgobrolStore.ts`: pengaturan, ikut token (progres `pengaturan`)
 - `components/features/ngobrol/`: akarnya `NgobrolPage.tsx`; `Depan.tsx` (pilih topik), `LembarAtur.tsx`,
   `Riwayat.tsx`, `JatahHabis.tsx`, `CaraNgobrol.tsx` (sebelum izin mikrofon),
   `Halangan.tsx` (mikrofon, browser, atau sambungan bermasalah),

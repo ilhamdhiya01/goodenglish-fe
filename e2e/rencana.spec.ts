@@ -565,10 +565,11 @@ test.describe("Gegi menyapa", () => {
           weeks: { pre: "1" },
           plan: { days: daysOf(10) },
         },
+        versionedProgress: true,
       },
     });
 
-    test("lembar ke Ulang, sekali sehari", async ({ page }) => {
+    test("lembar ke Ulang, sekali sehari", async ({ page, api }) => {
       await at(page, WEDNESDAY);
       const sheet = page.getByRole("dialog", { name: "Lama nggak ketemu!" });
       await expect(
@@ -577,11 +578,37 @@ test.describe("Gegi menyapa", () => {
       await expect(sheet.locator('img[data-gegi="sedih"]')).toBeVisible();
       await sheet.getByRole("button", { name: "Mulai Ulang" }).click();
       await expect(page).toHaveURL(/\/review$/);
+      // Saved in the token, not in this browser.
+      await expect
+        .poll(() => api.lastPut("guide"))
+        .toMatchObject({ sapaan: WED });
       await page.goto("/plan");
       await expect(orbit(page)).toBeVisible();
       await expect(
         page.getByRole("dialog", { name: "Lama nggak ketemu!" }),
       ).toHaveCount(0);
+    });
+
+    test.describe("sudah ditutup di perangkat lain", () => {
+      test.use({
+        mock: {
+          session: semua,
+          progress: {
+            level: "pre",
+            weeks: { pre: "1" },
+            plan: { days: daysOf(10) },
+            guide: { sapaan: WED },
+          },
+        },
+      });
+
+      test("tidak muncul lagi hari itu", async ({ page }) => {
+        await at(page, WEDNESDAY);
+        await expect(orbit(page)).toBeVisible();
+        await expect(
+          page.getByRole("dialog", { name: "Lama nggak ketemu!" }),
+        ).toHaveCount(0);
+      });
     });
   });
 
@@ -615,6 +642,7 @@ test.describe("Gegi menyapa", () => {
           weeks: { pre: "1" },
           plan: { days: daysOf(1, 2) },
         },
+        versionedProgress: true,
       },
     });
 

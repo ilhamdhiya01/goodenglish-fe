@@ -120,6 +120,70 @@ test("ujian tidak punya alamat: reload ke daftar tes, kembali bertanya dulu", as
   await di(page, "/simulasi");
 });
 
+test.describe("ujian berjalan ikut akunnya", () => {
+  // Server tiruan yang mengingat isinya. Perangkat lain = browser yang kosong.
+  test.use({
+    mock: {
+      versionedProgress: true,
+      progress: {
+        level: "pre",
+        simulasi: {
+          hasil: [],
+          tujuan: { itp: { id: "bumn", isi: null, diubah: 1 } },
+        },
+      },
+    },
+  });
+  const terkirim = (api: { server: Record<string, { data: unknown }> }) =>
+    api.server.simulasi_ujian?.data as
+      | { dibuat: number; bagian: { structure?: { jawaban: object } } }
+      | undefined;
+
+  test("dilanjutkan di perangkat lain, dengan jawaban dan waktunya", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, ITP);
+    await mulaiPerBagian(page, 1, "Structure");
+    const soal = (no: number) =>
+      page.getByRole("group", { name: `Question ${no}`, exact: true });
+    await soal(1).getByRole("button").nth(1).click();
+    await expect
+      .poll(() => terkirim(api)?.bagian.structure?.jawaban)
+      .toEqual({ 1: 1 });
+    const sebelum = await sisa(page);
+
+    await page.evaluate(() => localStorage.clear());
+    await openApp(page, "/simulasi");
+    await expect(banner(page)).toContainText("Structure masih berjalan");
+    await banner(page).getByRole("button", { name: "Lanjutkan" }).click();
+    expect(await sisa(page)).toBeLessThanOrEqual(sebelum);
+    // Dibuka di soal pertama yang belum dijawab.
+    await expect(soal(2)).toBeVisible();
+  });
+
+  test("selesai di perangkat lain: layar ujian di sini ikut tertutup", async ({
+    page,
+    api,
+  }) => {
+    await openApp(page, ITP);
+    await mulaiPerBagian(page, 1, "Structure");
+    await expect.poll(() => terkirim(api)?.bagian.structure).toBeTruthy();
+    await expect(page.getByRole("timer", { name: "Time left" })).toBeVisible();
+    const { dibuat } = terkirim(api)!;
+    api.server.simulasi_ujian = {
+      data: { dibuat, dihapus: true },
+      version: 9_000,
+    };
+    // Tabnya dibuka lagi: AppShell mengambil progres terbaru.
+    await page.evaluate(() =>
+      document.dispatchEvent(new Event("visibilitychange")),
+    );
+    await expect(tombol(page, /^TOEFL ITP/)).toBeVisible();
+    await expect(banner(page)).toHaveCount(0);
+  });
+});
+
 test("menu lain lalu kembali membuka layar terakhir", async ({
   page,
 }, info) => {

@@ -24,6 +24,13 @@ import Simulasi from "../Simulasi";
 // Yang khusus TOEIC di luar ujian; yang sama dengan ITP ada di
 // Simulasi.test.tsx.
 
+// Tanpa server: tidak ada yang dikirim atau ditunggu.
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
+  flushProgress: async () => {},
+  refreshProgress: async () => {},
+}));
+
 const T = 1_800_000_000_000;
 const KEDUANYA = {
   itp: SET_CONTOH_ITP,

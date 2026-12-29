@@ -1,44 +1,38 @@
 import { create } from "zustand";
 
-import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { aturPengaturan, pengaturan } from "@/lib/helpers/pengaturan.helper";
 import type { Pengaturan } from "@/lib/ngobrol/ngobrol.types";
 
-// Pengaturan Ngobrol Live, diingat per perangkat: cocoknya tergantung tempat
-// dan alat yang dipakai.
+// Pengaturan Ngobrol Live, ikut token.
 
 const BAWAAN: Pengaturan = { tunggu: 2, teks: "inggris" };
 
 const baca = (): Pengaturan => {
-  try {
-    const v = JSON.parse(localStorage.getItem(STORAGE_KEYS.ngobrol) || "{}");
-    return {
-      tunggu: [1, 2, 3].includes(v.tunggu) ? v.tunggu : BAWAAN.tunggu,
-      teks: ["inggris", "arti", "sembunyi"].includes(v.teks)
-        ? v.teks
+  const { tunggu, teks } = pengaturan().ngobrol ?? {};
+  return {
+    tunggu: tunggu && [1, 2, 3].includes(tunggu) ? tunggu : BAWAAN.tunggu,
+    teks:
+      teks && ["inggris", "arti", "sembunyi"].includes(teks)
+        ? teks
         : BAWAAN.teks,
-    };
-  } catch {
-    return BAWAAN;
-  }
+  };
 };
 
 interface NgobrolState {
   pengaturan: Pengaturan;
   ubah: (p: Pengaturan) => void;
+  hydrate: () => void;
   /** Sedang ngobrol, tidak dijeda: dihitung sebagai waktu belajar walaupun
    * layarnya tidak disentuh. */
   berjalan: boolean;
 }
 
 export const useNgobrolStore = create<NgobrolState>((set) => ({
-  pengaturan: typeof window === "undefined" ? BAWAAN : baca(),
+  pengaturan: baca(),
   berjalan: false,
   ubah: (pengaturan) => {
     set({ pengaturan });
-    try {
-      localStorage.setItem(STORAGE_KEYS.ngobrol, JSON.stringify(pengaturan));
-    } catch {
-      /* private mode */
-    }
+    aturPengaturan({ ngobrol: pengaturan });
   },
+  hydrate: () => set({ pengaturan: baca() }),
 }));

@@ -13,6 +13,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { accessErrorText } from "@/const/access.constant";
 import { checkDictation } from "@/lib/helpers/dictation.helper";
+import { aturPengaturan, pengaturan } from "@/lib/helpers/pengaturan.helper";
 import { releaseSpeech, speak } from "@/lib/helpers/speech.helper";
 import {
   casualOnly,
@@ -391,22 +392,9 @@ const TypeProof = ({
 // learner picks "Ketik saja" once and it sticks; without a usable microphone
 // (no permission, plain http, no Ulang menu for the STT endpoint) it is the
 // only way.
-const INPUT_KEY = "ge-proof-input";
 type SayInput = "voice" | "type";
-const savedInput = (): SayInput => {
-  try {
-    return localStorage.getItem(INPUT_KEY) === "type" ? "type" : "voice";
-  } catch {
-    return "voice";
-  }
-};
-const saveInput = (v: SayInput) => {
-  try {
-    localStorage.setItem(INPUT_KEY, v);
-  } catch {
-    /* private mode — just not remembered */
-  }
-};
+const savedInput = (): SayInput =>
+  pengaturan().jawab === "type" ? "type" : "voice";
 
 const SayProof = (props: Props) => {
   const { en, onDone, onCancel } = props;
@@ -488,7 +476,7 @@ const SayProof = (props: Props) => {
 
   const switchTo = (v: SayInput) => {
     if (recording) stop();
-    saveInput(v);
+    aturPengaturan({ jawab: v });
     setInput(v);
     setHeard(null);
     setSttError(null);

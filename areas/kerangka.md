@@ -50,6 +50,7 @@ sinkron progres, komponen UI bersama, dan fondasi BE (auth, progress, common).
 - `lib/hooks/useShellData.ts`
 - `lib/hooks/useSpeaking.ts`
 - `lib/hooks/useUnlockedLevels.ts`
+- `lib/helpers/pengaturan.helper.ts`: pengaturan yang ikut token (suara, mikrofon, jawab dengan suara atau ketik, Ngobrol Live)
 - `lib/helpers/progress-export.helper.ts`
 - `lib/helpers/progress-hydrate.helper.ts`
 - `lib/helpers/progress-merge.helper.ts`

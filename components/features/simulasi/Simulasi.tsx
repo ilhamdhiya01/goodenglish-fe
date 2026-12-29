@@ -4,6 +4,11 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import {
+  flushProgress,
+  refreshProgress,
+} from "@/lib/helpers/progress-sync.helper";
+import { subscribeSnapshot } from "@/lib/helpers/storage.helper";
 import { soalBahasIbt } from "@/lib/simulasi/bahas-ibt";
 import { soalBahasIelts } from "@/lib/simulasi/bahas-ielts";
 import { soalBahas } from "@/lib/simulasi/bahas-itp";
@@ -60,6 +65,14 @@ import UjianToeic from "./UjianToeic";
 import { BERANDA, layarTes, useLayar } from "./useLayar";
 import { type TugasDinilai, usePenilaian } from "./usePenilaian";
 
+/** Perubahan yang belum terkirim, lalu yang dari perangkat lain. Internet yang
+ * lambat atau putus tidak menahan hasilnya. */
+const ambilTerbaru = () =>
+  Promise.race([
+    flushProgress().then(refreshProgress),
+    new Promise((lanjut) => setTimeout(lanjut, 3000)),
+  ]);
+
 /** Memulai ujian baru membuang yang belum selesai, jadi ditanya dulu. */
 const bolehGanti = (lama: Ujian, set: string): Promise<boolean> => {
   const k = keadaan(lama, Date.now());
@@ -101,7 +114,7 @@ interface SimulasiProps {
   /** Set yang bisa dikerjakan per tes, urut Set 1, 2, 3. Tes yang kosong tidak
    * tampil. */
   daftar: Record<Tes, SetTerdaftar<SetTes>[]>;
-  /** Pemilik ujian yang berjalan di perangkat ini. */
+  /** Pemilik ujian yang berjalan. */
   owner: string;
   /** Tempat simpan hasil dan tujuan. */
   simpan?: string;
@@ -124,18 +137,26 @@ const Simulasi = ({
 }: SimulasiProps) => {
   const ujian = useUjianTersimpan();
   const { hasil, tujuan, nilaiAi, kunci } = useHasilSimulasiStore();
-  const { layar, buka, kembali, keluar, pulihkan } = useLayar();
+  const { layar, buka, kembali, keluar, pulihkan, tutupUjian } = useLayar();
+  /** Set contoh hanya di perangkat. */
+  const sinkron = simpan === STORAGE_KEYS.simulasi;
 
   /** Mencatat ujian yang sudah selesai. Aman dipanggil berkali-kali. */
   const simpanSelesai = useCallback(async (): Promise<string | null> => {
     const u = useSimulasiStore.getState().ujian;
     const s = cariSet(daftar, u?.set);
     if (!u || !s || !sudahSelesai(u)) return null;
+    // Bisa ada jawaban dari perangkat lain, atau sudah dicatat di sana.
+    if (sinkron) await ambilTerbaru();
     const { set: isiSet } = await s.muat();
-    const h = hasilDari(isiSet, u)!;
+    const terbaru = useSimulasiStore.getState().ujian;
+    const h = hasilDari(
+      isiSet,
+      terbaru && terbaru.dibuat === u.dibuat ? terbaru : u,
+    )!;
     const { hasil, catat } = useHasilSimulasiStore.getState();
     // Set contoh tidak ikut masuk ke Buku kesalahanku.
-    if (simpan === STORAGE_KEYS.simulasi && !hasil.some((x) => x.id === h.id))
+    if (sinkron && !hasil.some((x) => x.id === h.id))
       useMistakeStore
         .getState()
         .addMany(
@@ -147,7 +168,7 @@ const Simulasi = ({
     if (kini && hasilDari(isiSet, kini)?.id === h.id)
       useSimulasiStore.getState().hapus();
     return h.id;
-  }, [daftar, simpan]);
+  }, [daftar, sinkron]);
 
   const onSelesai = useCallback(() => {
     simpanSelesai().then(
@@ -167,12 +188,23 @@ const Simulasi = ({
   }, [onSelesai]);
 
   useEffect(() => {
-    useSimulasiStore.getState().hydrate(owner);
+    useSimulasiStore.getState().hydrate(owner, sinkron);
     useHasilSimulasiStore.getState().hydrate(simpan);
     pulihkan();
     // Waktunya habis selama aplikasi ditutup.
     onSelesai();
-  }, [owner, simpan, pulihkan, onSelesai]);
+  }, [owner, simpan, sinkron, pulihkan, onSelesai]);
+  useEffect(
+    () => subscribeSnapshot(() => useSimulasiStore.getState().samakan()),
+    [],
+  );
+  const hilang = layar.nama === "ujian" && !ujian;
+  useEffect(() => {
+    if (!hilang) return;
+    // Ditunggu sebentar: ujian yang selesai di sini langsung membuka hasilnya.
+    const id = setTimeout(tutupUjian);
+    return () => clearTimeout(id);
+  }, [hilang, tutupUjian]);
 
   const kotak = useRef<HTMLDivElement>(null);
   const pertama = useRef(true);
@@ -251,7 +283,7 @@ const Simulasi = ({
 
   const mulai = async (id: string, mode: Mode) => {
     // Ujian lama bisa sudah habis waktunya: hasilnya dicatat dulu.
-    useSimulasiStore.getState().hydrate(owner);
+    useSimulasiStore.getState().hydrate(owner, sinkron);
     await simpanSelesai().catch(() => null);
     const lama = useSimulasiStore.getState().ujian;
     if (lama && sudahDimulai(lama)) {
@@ -471,6 +503,12 @@ const Simulasi = ({
       className="flex flex-col text-[15px] leading-[22px] font-medium text-ink outline-none"
     >
       {isiLayar()}
+      {/* Layar ujiannya sudah tertutup, hasilnya masih dicatat. */}
+      {layar.nama === "ujian" && ujian && sudahSelesai(ujian) && (
+        <p role="status" className="m-0 py-12 text-center text-ink-2">
+          Menyimpan hasil…
+        </p>
+      )}
     </div>
   );
 };

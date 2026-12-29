@@ -46,8 +46,15 @@ Rencana dan keputusan lengkapnya di
   `-toeic`, `-ielts`, atau `-ibt`.
 - Mesin ujian (`ujian.ts`, `jadwal*.ts`, `nilai*.ts`) hanya fungsi murni;
   waktu sekarang selalu diberikan sebagai argumen (milidetik).
-- Ujian yang berjalan disimpan di perangkat, satu per token, dan tidak
-  disinkronkan. Yang disimpan waktu selesainya, bukan sisa detik.
+- Ujian yang berjalan ikut token (progress key `simulasi_ujian`), satu per
+  token, jadi bisa dilanjutkan di perangkat lain; waktunya tetap berjalan.
+  Salinannya di perangkat menjaga jawaban saat internet putus. Yang disimpan
+  waktu selesainya, bukan sisa detik. `terlihat` tidak dikirim tiap detik.
+- Dua perangkat sekaligus (`mergeUjian` di `progress-merge.helper.ts`): ujian
+  yang dibuat terakhir (`dibuat`) menang; ujian yang sama digabung per soal;
+  yang selesai atau dibuang meninggalkan `{ dibuat, dihapus }`, supaya tidak
+  muncul lagi dari perangkat lain. Sebelum hasil dicatat, jawaban terbaru
+  diambil dulu (paling lama 3 detik). Rekaman Speaking tidak ikut pindah.
 - Lama audio ada di peta terpisah (`LamaAudio`), bukan di file soal. Tiap set
   harus lulus `periksaAudioItp` setelah audionya dibuat.
 - Set baru didaftarkan di `SET_ITP` (`daftar-set.ts`); ujian dari set yang tidak

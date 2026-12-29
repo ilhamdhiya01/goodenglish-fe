@@ -21,6 +21,12 @@ import Simulasi from "../Simulasi";
 
 const kontak = vi.hoisted(() => ({ WA_ADMIN: "" }));
 vi.mock("@/const/kontak.constant", () => kontak);
+// Tanpa server: tidak ada yang dikirim atau ditunggu.
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
+  flushProgress: async () => {},
+  refreshProgress: async () => {},
+}));
 
 const T = 1_800_000_000_000;
 const hasil = () => useHasilSimulasiStore.getState().hasil;

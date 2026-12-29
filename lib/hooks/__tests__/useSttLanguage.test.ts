@@ -1,36 +1,33 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { STT_LANGUAGE_KEY, useSttLanguage } from "../useSttLanguage";
+import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { load, setProgressSnapshot } from "@/lib/helpers/storage.helper";
+
+import { useSttLanguage } from "../useSttLanguage";
+
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
+}));
 
 afterEach(() => {
   localStorage.clear();
-  vi.restoreAllMocks();
+  setProgressSnapshot({});
 });
 
 describe("useSttLanguage", () => {
-  it("defaults to EN and remembers the choice", () => {
+  it("defaults to EN and remembers the choice with the token", () => {
     const { result } = renderHook(() => useSttLanguage());
     expect(result.current[0]).toBe("en");
     act(() => result.current[1]("id"));
     expect(result.current[0]).toBe("id");
-    expect(localStorage.getItem(STT_LANGUAGE_KEY)).toBe("id");
+    expect(load(STORAGE_KEYS.pengaturan, {})).toMatchObject({ mikrofon: "id" });
     const again = renderHook(() => useSttLanguage());
     expect(again.result.current[0]).toBe("id");
   });
 
-  it("ignores junk and survives a storage that throws", () => {
-    localStorage.setItem(STT_LANGUAGE_KEY, "fr");
+  it("ignores junk", () => {
+    setProgressSnapshot({ pengaturan: { mikrofon: "fr" } });
     expect(renderHook(() => useSttLanguage()).result.current[0]).toBe("en");
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    const { result } = renderHook(() => useSttLanguage());
-    expect(result.current[0]).toBe("en");
-    act(() => result.current[1]("id"));
-    expect(result.current[0]).toBe("id");
   });
 });

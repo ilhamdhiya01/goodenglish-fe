@@ -5,7 +5,7 @@ vi.mock("@/lib/helpers/progress-sync.helper", () => ({
 }));
 
 const { GUIDE_TOURS } = await import("@/const/guide.constant");
-const { markSeen, pickTour, seenTours, tourById, visibleSteps } =
+const { markSapaan, markSeen, pickTour, seenTours, tourById, visibleSteps } =
   await import("../guide");
 const { setProgressSnapshot } = await import("@/lib/helpers/storage.helper");
 
@@ -62,7 +62,8 @@ describe("markSeen", () => {
   it("keeps the tours already seen in the token's guide doc", () => {
     markSeen(tourById("awal"));
     markSeen(tourById("vocab"));
-    expect(seenTours()).toEqual({ awal: 1, vocab: 2 });
+    markSapaan(20816);
+    expect(seenTours()).toEqual({ awal: 1, vocab: 2, sapaan: 20816 });
   });
 });
 

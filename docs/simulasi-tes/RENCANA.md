@@ -246,7 +246,7 @@ Jumlah set: **3 per tes sejak pertama rilis** (keputusan pemilik).
   - Batas: kalau total melewati ±100 MB, catat ukurannya di `STATUS.md` dan jangan menyentuh VPS; pemindahannya diputuskan pemilik. Dengan 3 set per tes, batas ini kemungkinan tercapai di Tahap 4.
 - **Mesin baru di `components/features/simulasi/`.** Mesin `components/features/tests/` tidak dipakai ulang: tidak punya timer, bacaan, maupun lanjut setelah reload, dan mengubahnya berisiko merusak ujian level.
 - **Timer:** menyimpan waktu selesai, bukan sisa detik, jadi tetap benar setelah reload atau layar mati. Layar dijaga menyala dengan Wake Lock bila didukung.
-- **Ujian yang sedang berjalan** disimpan di perangkat saja. Yang disinkronkan hanya hasil. Biaya: tidak bisa pindah perangkat di tengah ujian.
+- **Ujian yang sedang berjalan** ikut token sejak 29 Des 2026 (progress key `simulasi_ujian`, permintaan pemilik), jadi bisa dilanjutkan di perangkat lain. Biaya: rekaman Speaking tetap di perangkat yang merekamnya.
 - **Data baru:** progress key `simulasi` (hasil dan tujuan per tes) dan menu `simulasi`. Tidak menumpang di `exam`, karena versi lama aplikasi akan membuang data yang tidak dikenalnya.
 - **Salah grammar** (ITP Structure, TOEIC Part 5) masuk Buku kesalahanku dengan sumber "Simulasi". Soal Listening/Reading tidak, karena tidak bisa diulang tanpa teksnya.
 - **Penilaian AI (mulai Tahap 3b):** satu endpoint BE, pola sama dengan `check-sentences.service.ts`: cek menu → kuota → Gemini → validasi → kuota kembali bila gagal. Hanya Gemini. Suara dikirim langsung ke Gemini, bukan lewat `stt`, supaya VPS tidak terbebani dan kelancaran bisa dinilai.

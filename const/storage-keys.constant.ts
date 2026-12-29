@@ -30,14 +30,15 @@ export const STORAGE_KEYS = {
   activity: "vocab-activity-v1",
   // Panduan (guide tours): { [tour id]: version seen }.
   guide: "ge-guide-v1",
-  // Simulasi: ujian yang sedang berjalan, satu per token. Hanya di perangkat.
+  // Simulasi: salinan ujian yang sedang berjalan di perangkat ini, satu per
+  // token. Yang diikuti semua perangkat: simulasiBerjalan.
   simulasiUjian: (owner: string) => "ge-simulasi-ujian-v1:" + owner,
   // Simulasi: hasil dan tujuan per tes.
   simulasi: "ge-simulasi-v1",
-  // Ngobrol Live: pengaturan. Hanya di perangkat.
-  ngobrol: "ge-ngobrol-v1",
-  // Ngobrol Live: cara ngobrolnya sudah dibaca, tidak ditampilkan lagi.
-  ngobrolCara: "ge-ngobrol-cara-v1",
+  // Simulasi: ujian yang sedang berjalan, di token.
+  simulasiBerjalan: "ge-simulasi-berjalan-v1",
+  // Pengaturan yang ikut token (lib/helpers/pengaturan.helper.ts).
+  pengaturan: "ge-pengaturan-v1",
   // Yang sama untuk set contoh di /dev/simulasi: hanya di perangkat.
   simulasiContoh: "ge-simulasi-v1:dev",
 } as const;

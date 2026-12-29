@@ -22,11 +22,13 @@ import { useHasilSimulasiStore } from "@/stores/useHasilSimulasiStore";
 import { useLevelStore } from "@/stores/useLevelStore";
 import { useListeningStore } from "@/stores/useListeningStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
+import { useNgobrolStore } from "@/stores/useNgobrolStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
 import { useProgressStore } from "@/stores/useProgressStore";
 import { useReadingStore } from "@/stores/useReadingStore";
 import { useRoleplayStore } from "@/stores/useRoleplayStore";
+import { useTtsStore } from "@/stores/useTtsStore";
 import { useVocabUiStore } from "@/stores/useVocabUiStore";
 
 let applied = false;
@@ -53,6 +55,13 @@ const HYDRATE: Record<ProgressKey, (() => void) | null> = {
   activity: () => useActivityStore.getState().hydrate(),
   guide: null,
   simulasi: () => useHasilSimulasiStore.getState().hydrate(),
+  // Menu Simulasi listens for it itself: the test engine is too heavy here.
+  simulasi_ujian: null,
+  // The other settings are read when the page that uses them opens.
+  pengaturan: () => {
+    useTtsStore.getState().hydrate();
+    useNgobrolStore.getState().hydrate();
+  },
 };
 
 configureProgressSync({
@@ -90,6 +99,7 @@ export const applyProgress = (map: ProgressMap) => {
   useReadingStore.getState().hydrate();
   useExamStore.getState().hydrate();
   useHasilSimulasiStore.getState().hydrate();
+  HYDRATE.pengaturan!();
   // Last: its first fill reads the other docs.
   useActivityStore.getState().hydrate();
   return true;

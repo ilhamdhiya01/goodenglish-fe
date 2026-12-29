@@ -19,7 +19,9 @@ export type ProgressKey =
   | "exam"
   | "activity"
   | "guide"
-  | "simulasi";
+  | "simulasi"
+  | "simulasi_ujian"
+  | "pengaturan";
 
 export type ProgressMap = Partial<Record<ProgressKey, unknown>>;
 

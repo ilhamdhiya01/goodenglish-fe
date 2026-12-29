@@ -66,6 +66,18 @@ describe("addCount", () => {
 });
 
 describe("mergeProgressDoc", () => {
+  it("pengaturan: different settings changed on two devices are both kept", () => {
+    expect(
+      mergeProgressDoc(
+        "pengaturan",
+        { suara: 0.95 },
+        { suara: 0.6 },
+        { suara: 0.95, mikrofon: "id" },
+        T,
+      ),
+    ).toEqual({ suara: 0.6, mikrofon: "id" });
+  });
+
   it("guide: tours seen on two devices are all kept", () => {
     expect(
       mergeProgressDoc(

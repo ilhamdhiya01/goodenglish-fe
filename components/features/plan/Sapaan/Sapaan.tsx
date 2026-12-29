@@ -2,29 +2,27 @@
 
 import classNames from "classnames";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useSyncExternalStore } from "react";
 import type { IconType } from "react-icons";
 import { LuCheck, LuFlame, LuSprout, LuTrophy, LuX } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
 import Button from "@/components/ui/button";
 import Sheet from "@/components/ui/sheet";
+import { markSapaan, seenTours } from "@/lib/guide/guide";
 import { type Sapaan as SapaanData, sapaan } from "@/lib/helpers/sapaan.helper";
 import { leftToday } from "@/lib/helpers/srs.helper";
-import { currentTimeZone } from "@/lib/helpers/storage.helper";
+import {
+  currentTimeZone,
+  subscribeSnapshot,
+} from "@/lib/helpers/storage.helper";
 import { useShellData } from "@/lib/hooks/useShellData";
 import { ROUTES } from "@/routes";
 import { usePlanStore } from "@/stores/usePlanStore";
 
-// The day Gegi's word was closed: nothing more until tomorrow (this device).
-const KEY = "ge-sapaan-tutup";
-const closedOn = () => {
-  try {
-    return Number(localStorage.getItem(KEY)) || null;
-  } catch {
-    return null;
-  }
-};
+// The day Gegi's word was closed: nothing more until tomorrow. Kept with the
+// token's seen tours, so it holds on every device.
+const closedOn = () => seenTours().sapaan ?? null;
 const jamSekarang = () =>
   Number(
     new Intl.DateTimeFormat("en-GB", {
@@ -50,7 +48,7 @@ export const useSapaan = ({
   berikutnya: string | null;
 }) => {
   const days = usePlanStore((s) => s.plan.days);
-  const [tutup, setTutup] = useState(closedOn);
+  const tutup = useSyncExternalStore(subscribeSnapshot, closedOn, () => null);
   const s =
     dimuat && tutup !== T
       ? sapaan({
@@ -62,14 +60,7 @@ export const useSapaan = ({
           berikutnya,
         })
       : null;
-  const close = () => {
-    try {
-      localStorage.setItem(KEY, String(T));
-    } catch {
-      /* private mode: closed for this visit only */
-    }
-    setTutup(T);
-  };
+  const close = () => markSapaan(T);
   /** Closed today: nothing else speaks in its place. */
   return { sapa: s, close, ditutup: tutup === T };
 };

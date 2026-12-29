@@ -45,6 +45,9 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - Tema **Gelap** jadi versi malam dari Terang: latar hangat dan satu aksen terakota. Hijau dan merah sekarang hanya berarti benar dan salah. Di komputer, huruf dan garisnya sama dengan Terang.
 - Tombol yang hanya berisi ikon tampil tanpa bingkai di semua tema, termasuk Retro dan Buku tulis.
 - `docs/CONTEXT-CLAUDE.md` hanya berisi kebiasaan kerja, keputusan desain, dan jebakan teknis; progres pindah ke `STATUS.md`.
+- Ujian **Simulasi tes** yang sedang berjalan mengikuti akun: bisa dilihat dan dilanjutkan di HP atau komputer lain, dengan jawaban dan sisa waktu yang sama. Rekaman Speaking tetap hanya di perangkat yang merekamnya. `[butuh BE]`
+- Sapaan Gegi di Rencana yang sudah ditutup tidak muncul lagi hari itu di semua perangkat, bukan hanya di perangkat yang menutupnya.
+- Kecepatan suara, bahasa mikrofon Main peran, pilihan "Ketik saja", dan pengaturan Ngobrol Live mengikuti akun di semua perangkat. Tema dan panel yang dibuka tetap per perangkat. `[butuh BE]`
 
 ### Diperbaiki
 

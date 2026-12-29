@@ -139,6 +139,11 @@ export const useLayar = () => {
     kembali(BERANDA);
   }, [kembali]);
 
+  /** Ujiannya selesai atau dibuang di perangkat lain. */
+  const tutupUjian = useCallback(() => {
+    if (kini.current.nama === "ujian" && !ujianAda()) kembali(BERANDA);
+  }, [kembali]);
+
   /** Saat menu dibuka: layar terakhir kalau kembali dari menu lain atau setelah
    * reload di halaman satu tes, selain itu layar milik alamatnya. */
   const pulihkan = useCallback(() => {
@@ -188,5 +193,5 @@ export const useLayar = () => {
     };
   }, [keluar, tampil]);
 
-  return { layar, buka, kembali, keluar, pulihkan };
+  return { layar, buka, kembali, keluar, pulihkan, tutupUjian };
 };

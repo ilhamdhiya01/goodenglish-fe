@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-29 · branch `feat/ngobrol-live` (dari `main`, belum digabung)
+**Terakhir diperbarui:** 2026-12-29 · branch `feat/tanda-di-token` (dari `main` `27dd99e`, belum di-commit)
 
 ## Ringkasan
 
@@ -22,7 +22,8 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Ngobrol Live** (branch `feat/ngobrol-live` di kedua repo, belum digabung ke `main`; cara melanjutkannya di bawah): obrolan suara langsung dengan AI. Jadi: server di BE, tampilan 34 layar (disetujui pemilik 28 Des, `/dev/ngobrol`), menu `/ngobrol` dengan jatah dari server, dan batas per minggu di form token. Menunya hanya untuk admin; pelajar belum mendapatnya kecuali dicentang. Sudah bisa ngobrol di laptop: suara dua arah, menyela, waktu, akhiri, jeda (juga otomatis setelah 30 detik diam), menyambung lagi saat putus, AI yang menutup sendiri menjelang waktu habis, Arti, Ulangi, Bantu aku (waktu berhenti, lalu AI mengulang pertanyaannya), awalan jawaban setelah 10 detik diam, dan teks ucapan pelajar (muncul 1,3–1,7 detik setelah berhenti bicara, diukur di Mac); dicoba di Chromium dengan server lokal dan Gemini asli, mikrofonnya dari file suara (28 Des). Setelah selesai ada catatan koreksi, riwayat, dan transkrip; koreksinya masuk Buku kesalahanku, dan lamanya terhitung di Progres. Kurang: mesin teks cepat di VPS, E2E obrolannya, uji di HP asli, dan halaman privasi (`IsiPrivasi.tsx`) yang menyebut teks obrolan ini sebelum dibuka ke pelajar. Terakhir diperiksa 28 Des: 2.019 unit test lulus, E2E yang terdampak 42 lulus. **BE dirilis lebih dulu.** File: `areas/ngobrol.md`.
+- **Data yang ikut token, bukan perangkat** (branch `feat/tanda-di-token`, BE `feat/simulasi-ujian-di-token`): ujian Simulasi yang berjalan (`simulasi_ujian`) tanda sapaan Gegi yang ditutup (`sapaan` di dokumen `guide`), dan pengaturan (`pengaturan`: kecepatan suara, bahasa mikrofon, "Ketik saja", pengaturan dan cara ngobrol Ngobrol Live). Nilai lama di browser dipakai sampai token punya sendiri. Dicoba dengan dua browser ke server lokal: ujian muncul di browser kedua, dan jawaban dari keduanya tergabung. **BE harus digabung lebih dulu** (ada 2 migrasi). Sengaja tetap di perangkat: tema dan panel, antrean yang belum terkirim, tawaran pasang aplikasi dan pengingat, dan rekaman Speaking.
+- **Ngobrol Live** (sudah di `main` dan tayang untuk admin sejak 29 Des, PR #50, BE PR #31; sisanya di bawah): obrolan suara langsung dengan AI. Jadi: server di BE, tampilan 34 layar (disetujui pemilik 28 Des, `/dev/ngobrol`), menu `/ngobrol` dengan jatah dari server, dan batas per minggu di form token. Menunya hanya untuk admin; pelajar belum mendapatnya kecuali dicentang. Sudah bisa ngobrol di laptop: suara dua arah, menyela, waktu, akhiri, jeda (juga otomatis setelah 30 detik diam), menyambung lagi saat putus, AI yang menutup sendiri menjelang waktu habis, Arti, Ulangi, Bantu aku (waktu berhenti, lalu AI mengulang pertanyaannya), awalan jawaban setelah 10 detik diam, dan teks ucapan pelajar (muncul 1,3–1,7 detik setelah berhenti bicara, diukur di Mac); dicoba di Chromium dengan server lokal dan Gemini asli, mikrofonnya dari file suara (28 Des). Setelah selesai ada catatan koreksi, riwayat, dan transkrip; koreksinya masuk Buku kesalahanku, dan lamanya terhitung di Progres. Kurang: mesin teks cepat di VPS, E2E obrolannya, uji di HP asli, dan halaman privasi (`IsiPrivasi.tsx`) yang menyebut teks obrolan ini sebelum dibuka ke pelajar. Terakhir diperiksa 28 Des: 2.019 unit test lulus, E2E yang terdampak 42 lulus. **BE dirilis lebih dulu.** File: `areas/ngobrol.md`.
 - **Kokoro diganti Supertonic** (sudah di `main`, PR #48, dan tayang bersama suara server Supertonic sejak 27 Des). Jadi di FE: model di perangkat dibuang, simpanan audio per versi suara, dan suara browser sebagai cadangan. Ke-88 rekaman landing page juga sudah dibuat ulang; frasa dan kalimatnya dibuat sekali lagi (27 Des) karena terlalu cepat dan melewati titik koma (menunggu didengar pemilik). Ganti mesin Kokoro → Supertonic → Kokoro sudah dicoba di Chromium dengan `/tts` BE asli. Tulisan "Suara di aplikasi ini dibuat oleh AI." ada di Kecepatan suara, dan versi landing-nya di bagian bawah halaman (wajib menurut lisensi modelnya, jangan dihapus). Kurang: uji di HP asli. File: `lib/tts/`, `areas/kerangka.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
@@ -38,7 +39,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ### Melanjutkan Ngobrol Live di perangkat lain
 
-Tahap S1 sampai S7 dan F1 sampai F6 selesai. **F7 sedang berjalan: nomor 1 sampai 3 selesai, berikutnya nomor 4.**
+Tahap S1 sampai S7 dan F1 sampai F6 selesai. **F7 sedang berjalan: nomor 1 sampai 4 selesai, berikutnya nomor 5.**
 
 1. Di kedua repo: `git fetch`, `git switch feat/ngobrol-live`, lalu `pnpm install`. Branch BE harus ikut di-push, karena FE ini tidak jalan dengan BE di `main`.
 2. BE: `npx prisma migrate deploy` lalu `npx prisma generate`. Ada empat migrasi baru di branch ini, semuanya `ngobrol`.
@@ -52,8 +53,8 @@ Isi F7, berurutan:
 1. Selesai (29 Des): E2E obrolannya dengan WebSocket dan mikrofon tiruan, `e2e/ngobrol.spec.ts`: mulai, bicara, jeda, putus, akhiri, catatan, riwayat, Buku kesalahanku, dan halaman yang ditinggal. Lulus di HP dan desktop, 3 kali berturut-turut.
 2. Selesai (29 Des): nginx dan aplikasi tidak mengirim `Permissions-Policy` maupun CSP, jadi mikrofon, sambungan ke Google, dan worklet tidak diblokir. Tidak ada yang perlu diubah. Kalau nanti CSP dipasang, izinkan `wss://generativelanguage.googleapis.com` dan worklet dari `blob:`.
 3. Selesai (29 Des, di container sementara yang sudah dihapus; 13 rekaman suara komputer). Waktu menulis satu ucapan, nilai tengah: mesin cepat (`base`) 1,4 detik, mesin lama (`small`) 3,3 detik. Saat keduanya sibuk terus: 2,1 dan 5,9 detik. Memori mesin cepat paling tinggi 591 MB. Belum termasuk jeda 0,4 detik dan waktu kirim. Disetujui pemilik dan sudah ada di `docker-compose.yml` produksi (`stt-fast`).
-4. **Berikutnya.** Rilis untuk admin saja. Salin `docker-compose.yml` BE ke VPS (cadangkan yang lama, jangan dinyalakan dulu), gabungkan BE ke `main`, tunggu sehat, baru gabungkan FE. Minta izin pemilik, karena `main` langsung ke produksi.
-5. Pemilik mencoba di iPhone dan Android asli (mikrofon HP butuh https). Belum pernah diuji: suara orang asli, HP, tanpa earphone, dan Wi-Fi yang benar-benar mati.
+4. Selesai (29 Des): rilis untuk admin saja. BE dan FE tayang dan sehat, kedua mesin teks menjawab dari server.
+5. **Berikutnya.** Pemilik mencoba di iPhone dan Android asli (mikrofon HP butuh https). Belum pernah diuji: suara orang asli, HP, tanpa earphone, dan Wi-Fi yang benar-benar mati.
 6. Sebelum dibuka ke pelajar: halaman privasi dan tombol hapus riwayat (belum diputuskan).
 
 ### Melanjutkan Simulasi di perangkat lain

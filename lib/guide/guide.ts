@@ -11,13 +11,18 @@ import { load, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
 // "seen" map is the `guide` progress doc ({ [tour id]: version }), so it
 // follows the token to every device.
 
-type Seen = Partial<Record<GuideId, number>>;
+// `sapaan`: the day (today()) Gegi's greeting on Rencana was last closed.
+type Seen = Partial<Record<GuideId | "sapaan", number>>;
 
 export const seenTours = (): Seen => load<Seen>(STORAGE_KEYS.guide, {});
 
 /** Finished or skipped: either way it doesn't come back (until a new version). */
 export const markSeen = (tour: GuideTour) =>
   save(STORAGE_KEYS.guide, { ...seenTours(), [tour.id]: tour.version });
+
+/** Gegi's greeting closed: nothing more until tomorrow. */
+export const markSapaan = (day: number) =>
+  save(STORAGE_KEYS.guide, { ...seenTours(), sapaan: day });
 
 const unseen = (tour: GuideTour, seen: Seen) =>
   (seen[tour.id] ?? 0) < tour.version;

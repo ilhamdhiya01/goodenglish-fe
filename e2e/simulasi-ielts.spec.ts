@@ -6,6 +6,7 @@ import {
   audioBerjalan,
   banner,
   judul,
+  keluarAplikasi,
   mundurkan,
   pilih,
   rekamAudio,
@@ -1208,6 +1209,7 @@ for (const no of [1, 2, 3]) {
         .getByRole("button", { name: /^Keluar/ })
         .click();
       // Ujian Writing dibuang, supaya versi berikutnya bisa dimulai.
+      await keluarAplikasi(page);
       await page.evaluate(() => {
         for (const k of Object.keys(localStorage))
           if (k.startsWith("ge-simulasi-ujian-v1:")) localStorage.removeItem(k);

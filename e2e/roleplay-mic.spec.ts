@@ -44,10 +44,6 @@ const record = async (page: Page, ms = 1200) => {
   await stop.click();
 };
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.removeItem("ge-stt-lang-v1"));
-});
-
 test("rekam (EN), teks masuk ke kotak, bisa diedit, baru dikirim", async ({
   page,
   api,
@@ -101,9 +97,26 @@ test("pilihan ID dikirim ke server dan diingat", async ({ page, api }) => {
   await expect(answerBox(page)).toHaveValue("Saya mau dua kopi");
   const call = api.roleplay.find((c) => c.path.endsWith("/transcribe"));
   expect((call!.body as { language: string }).language).toBe("id");
-  expect(
-    await page.evaluate(() => localStorage.getItem("ge-stt-lang-v1")),
-  ).toBe("id");
+  // Saved with the token, not in this browser.
+  await expect
+    .poll(() => api.puts.find((p) => p.key === "pengaturan")?.data)
+    .toEqual({ mikrofon: "id" });
+});
+
+test.describe("bahasa Indonesia sudah dipilih di perangkat lain", () => {
+  test.use({
+    mock: {
+      session: roleplaySession,
+      progress: { level: "beginner", pengaturan: { mikrofon: "id" } },
+    },
+  });
+
+  test("langsung ID di sini", async ({ page }) => {
+    await start(page);
+    await expect(
+      page.getByRole("button", { name: "Bahasa jawaban: bahasa Indonesia" }),
+    ).toHaveText(/ID/);
+  });
 });
 
 test.describe("tidak ada suara", () => {

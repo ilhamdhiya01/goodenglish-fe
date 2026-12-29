@@ -9,7 +9,8 @@ import {
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import { aturPengaturan, pengaturan } from "@/lib/helpers/pengaturan.helper";
+import { setProgressSnapshot } from "@/lib/helpers/storage.helper";
 import type {
   CatatanNgobrol,
   KoreksiNgobrol,
@@ -38,6 +39,9 @@ vi.mock("@/services/ngobrol.service", () => ({
   catatanNgobrol: vi.fn(),
   hapusKoreksiNgobrol: vi.fn(),
   ambilKoreksiNgobrol: vi.fn(),
+}));
+vi.mock("@/lib/helpers/progress-sync.helper", () => ({
+  queueProgress: vi.fn(),
 }));
 vi.mock("@/lib/ngobrol/obrolan", () => ({ mulaiObrolan: vi.fn() }));
 
@@ -68,7 +72,7 @@ const BANTUAN = {
 };
 /** Obrolan berjalan, AI baru selesai bertanya. */
 const ditanya = async () => {
-  localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+  aturPengaturan({ ngobrolCara: true });
   buka(0, 3);
   await tekan("Mulai ngobrol");
   act(() => {
@@ -126,6 +130,7 @@ const buku = () =>
 const mesin = () => vi.mocked(mulaiObrolan).mock.lastCall!;
 
 beforeEach(() => {
+  setProgressSnapshot({});
   vi.mocked(mulaiObrolan).mockReturnValue(kendali);
   kendali.batal.mockResolvedValue(undefined);
   kendali.bantuan.mockResolvedValue(BANTUAN);
@@ -177,7 +182,7 @@ describe("NgobrolPage", () => {
   });
 
   it("selesai: obrolan singkat bilang jatahnya tidak berkurang, lalu jatahnya diambil lagi", async () => {
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     await act(async () => mesin()[1].selesai(hasil({ detik: 12, giliran: 1 })));
@@ -189,7 +194,7 @@ describe("NgobrolPage", () => {
   });
 
   it("selesai: catatannya disusun, tampil, dan koreksinya masuk Buku kesalahanku", async () => {
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     act(() => mesin()[1].menutup({ detik: 62, giliran: 4 }));
@@ -242,7 +247,7 @@ describe("NgobrolPage", () => {
   });
 
   it("gagal mulai: layar penyebabnya, lalu bisa dicoba lagi", async () => {
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     await act(async () => mesin()[1].gagal({ jenis: "ditolak" }));
@@ -258,7 +263,7 @@ describe("NgobrolPage", () => {
   });
 
   it("Akhiri menjeda dulu; batal = lanjut, kecuali memang sedang dijeda", async () => {
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     const jawab = (ok: boolean) =>
@@ -355,7 +360,7 @@ describe("NgobrolPage", () => {
       addEventListener: () => {},
       removeEventListener: () => {},
     }));
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     await act(async () => mesin()[1].keadaan("siap"));
@@ -370,20 +375,18 @@ describe("NgobrolPage", () => {
   });
 
   it("meninggalkan halaman menutup obrolannya", async () => {
-    localStorage.setItem(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     buka(0, 3);
     await tekan("Mulai ngobrol");
     cleanup();
     expect(kendali.batal).toHaveBeenCalledOnce();
   });
 
-  it("pengaturan disimpan di perangkat", async () => {
+  it("pengaturan disimpan di token", async () => {
     buka(0, 3);
     fireEvent.click(await screen.findByRole("button", { name: /^Pengaturan/ }));
     fireEvent.click(screen.getByRole("button", { name: "3 detik" }));
-    expect(
-      JSON.parse(localStorage.getItem(STORAGE_KEYS.ngobrol) ?? "{}"),
-    ).toEqual({ tunggu: 3, teks: "inggris" });
+    expect(pengaturan().ngobrol).toEqual({ tunggu: 3, teks: "inggris" });
     expect(screen.queryByText(/AI menunggu 3 detik/)).not.toBeNull();
   });
 });

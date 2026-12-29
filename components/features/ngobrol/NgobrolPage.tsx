@@ -11,9 +11,11 @@ import {
   namaTopik,
   topikHariIni,
 } from "@/const/ngobrol.constant";
-import { STORAGE_KEYS } from "@/const/storage-keys.constant";
+import {
+  aturPengaturan,
+  pengaturan as bacaPengaturan,
+} from "@/lib/helpers/pengaturan.helper";
 import { stopSpeaking } from "@/lib/helpers/speech.helper";
-import { loadStr, saveStr } from "@/lib/helpers/storage.helper";
 import { useBantuanNgobrol } from "@/lib/hooks/ngobrol/useBantuanNgobrol";
 import { useCatatanNgobrol } from "@/lib/hooks/ngobrol/useCatatanNgobrol";
 import { useJatahNgobrol } from "@/lib/hooks/ngobrol/useJatahNgobrol";
@@ -127,7 +129,7 @@ const NgobrolPage = () => {
   const mainPeran = ke("roleplay", ROUTES.SCENARIO);
 
   const ngobrol = () => {
-    saveStr(STORAGE_KEYS.ngobrolCara, "1");
+    aturPengaturan({ ngobrolCara: true });
     stopSpeaking();
     setCara(false);
     setHalangan(null);
@@ -288,7 +290,7 @@ const NgobrolPage = () => {
         onAtur={() => setAtur(true)}
         onRiwayat={() => setBukaRiwayat(true)}
         onMulai={() =>
-          loadStr(STORAGE_KEYS.ngobrolCara) ? ngobrol() : setCara(true)
+          bacaPengaturan().ngobrolCara ? ngobrol() : setCara(true)
         }
         onKembali={pulang}
       />

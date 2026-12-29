@@ -12,6 +12,7 @@ import {
   audioBerjalan,
   banner,
   judul,
+  keluarAplikasi,
   mulaiPerBagian,
   pilih,
   rekamAudio,
@@ -100,7 +101,7 @@ const lanjutkan = async (page: Page) => {
 /** Ujian yang berjalan dimundurkan `ms`, seperti selama itu ditinggal. Beda
  * dengan `mundurkan` di support: jam modul dan jam tugas Writing ikut. */
 const majukan = async (page: Page, ms: number) => {
-  await page.goto("/dev/ui");
+  await keluarAplikasi(page);
   await page.evaluate(
     ([k, n]) => {
       const u = JSON.parse(localStorage.getItem(k as string)!);
@@ -1259,7 +1260,7 @@ const mulaiAsli = async (page: Page, no: number, bagian: Bagian) => {
 
 /** Ujian asli yang berjalan dimundurkan 40 menit; `jawaban` ditambahkan. */
 const lewatiModul = async (page: Page, jawaban: Record<number, number>) => {
-  await page.goto("/dev/ui");
+  await keluarAplikasi(page);
   await page.evaluate(
     ([tambah, ms]) => {
       const k = Object.keys(localStorage).find((x) =>
@@ -1384,7 +1385,7 @@ for (const [i, set] of SET_RILIS.entries()) {
     await dialog(page)
       .getByRole("button", { name: /^Keluar/ })
       .click();
-    await page.goto("/dev/ui");
+    await keluarAplikasi(page);
     await page.evaluate(() => {
       for (const k of Object.keys(localStorage))
         if (k.startsWith("ge-simulasi-ujian-v1:")) localStorage.removeItem(k);

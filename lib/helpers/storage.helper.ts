@@ -34,6 +34,8 @@ const DOC_KEYS: Record<string, ProgressKey> = {
   [STORAGE_KEYS.activity]: "activity",
   [STORAGE_KEYS.guide]: "guide",
   [STORAGE_KEYS.simulasi]: "simulasi",
+  [STORAGE_KEYS.simulasiBerjalan]: "simulasi_ujian",
+  [STORAGE_KEYS.pengaturan]: "pengaturan",
 };
 
 let snapshot: ProgressMap = {};
@@ -176,10 +178,10 @@ export const readLegacyProgress = (): ProgressMap => {
   return out;
 };
 
-// Any progress besides the guide tours seen: a learner with only `guide`
-// is still brand new (welcome screen, placement test, import offer).
+// Any progress besides the guide tours seen and the settings: a learner with
+// only those is still brand new (welcome screen, placement test, import offer).
 export const hasLearnerProgress = (map: ProgressMap) =>
-  Object.keys(map).some((k) => k !== "guide");
+  Object.keys(map).some((k) => k !== "guide" && k !== "pengaturan");
 
 // Only real learning data counts as "has something worth importing".
 export const hasLegacyProgress = (map: ProgressMap) =>
@@ -195,7 +197,7 @@ export const hasLegacyProgress = (map: ProgressMap) =>
 // first-run flow. shortcut: the level fix in AppShell (token without the
 // current level) also writes `level`, so a reload mid-flow skips it there;
 // track a real "flow done" flag if that matters.
-const AUTO_DOCS = new Set(["guide", "plan", "activity"]);
+const AUTO_DOCS = new Set(["guide", "plan", "activity", "pengaturan"]);
 export const hasStarted = (map: ProgressMap) =>
   Object.keys(map).some((k) => !AUTO_DOCS.has(k));
 
