@@ -16,6 +16,11 @@ export const installWay = ({
 }): InstallWay | null =>
   installed ? null : canInstall ? "prompt" : ios ? "ios" : null;
 
+// Inline in <head> (app/layout.tsx): Chrome offers its install once per page
+// load, often before React runs or on a page without the menu (/, /access),
+// so it is kept on window for useInstallPrompt.
+export const INSTALL_SCRIPT = `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.geInstall=e;dispatchEvent(new Event("ge-install"))});addEventListener("appinstalled",function(){window.geInstall=null;dispatchEvent(new Event("ge-install"))})`;
+
 /** iPadOS calls itself a Mac; its touch screen gives it away. */
 export const isIpad = (ua: string, platform: string, touchPoints: number) =>
   /iPad/.test(ua) || (platform === "MacIntel" && touchPoints > 1);

@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { GUIDE_TOURS } from "@/const/guide.constant";
 
-import { openApp, openSettings } from "./support/app";
+import { clickAccountAction, openApp, openSettings } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { today } from "./support/mock-api";
 
@@ -123,7 +123,57 @@ test.describe("iPhone", () => {
   });
 });
 
+/** What Chrome fires when the app can be installed. */
+const tawarkan = (page: Page) =>
+  page.evaluate(() => {
+    const e = new Event("beforeinstallprompt") as Event & {
+      prompt: () => Promise<void>;
+      userChoice: Promise<{ outcome: string }>;
+    };
+    e.prompt = async () => {
+      (window as unknown as { prompted: boolean }).prompted = true;
+    };
+    e.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(e);
+  });
+const dipasang = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { prompted?: boolean }).prompted,
+      ),
+    )
+    .toBe(true);
 test.describe("Chrome", () => {
+  test("tawaran yang datang sebelum aplikasinya siap tetap dipakai", async ({
+    page,
+  }) => {
+    // Fires while the page is still loading, before any component listens.
+    await page.addInitScript(() =>
+      document.addEventListener("DOMContentLoaded", () => {
+        const e = new Event("beforeinstallprompt");
+        Object.assign(e, {
+          prompt: async () => Object.assign(window, { prompted: true }),
+          userChoice: Promise.resolve({ outcome: "accepted" }),
+        });
+        window.dispatchEvent(e);
+      }),
+    );
+    await openApp(page, "/plan");
+    await clickAccountAction(page, "Pasang aplikasi");
+    await dipasang(page);
+  });
+
+  test("tanpa tawaran dari browser: menunya tetap ada, berisi langkahnya", async ({
+    page,
+  }) => {
+    await openApp(page, "/plan");
+    await clickAccountAction(page, "Pasang aplikasi");
+    await expect(
+      page.getByRole("dialog", { name: /^Pasang di (Android|komputer)$/ }),
+    ).toContainText("Buka GoodEnglish di Chrome");
+  });
+
   test("tanpa tawaran pasang dari browser: tidak ada ajakan", async ({
     page,
   }) => {
@@ -138,18 +188,7 @@ test.describe("Chrome", () => {
   }) => {
     await firstDay(page, 1);
     await openApp(page, "/plan");
-    // What Chrome fires when the app can be installed.
-    await page.evaluate(() => {
-      const e = new Event("beforeinstallprompt") as Event & {
-        prompt: () => Promise<void>;
-        userChoice: Promise<{ outcome: string }>;
-      };
-      e.prompt = async () => {
-        (window as unknown as { prompted: boolean }).prompted = true;
-      };
-      e.userChoice = Promise.resolve({ outcome: "accepted" });
-      window.dispatchEvent(e);
-    });
+    await tawarkan(page);
     await expect(card(page)).toContainText(
       isPhone(page)
         ? "Pasang GoodEnglish di HP-mu"
@@ -158,12 +197,6 @@ test.describe("Chrome", () => {
     await card(page)
       .getByRole("button", { name: "Pasang", exact: true })
       .click();
-    await expect
-      .poll(() =>
-        page.evaluate(
-          () => (window as unknown as { prompted?: boolean }).prompted,
-        ),
-      )
-      .toBe(true);
+    await dipasang(page);
   });
 });

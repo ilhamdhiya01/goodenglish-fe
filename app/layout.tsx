@@ -16,6 +16,7 @@ import { Toaster } from "react-hot-toast";
 import QueryProvider from "@/components/providers/QueryProvider";
 import ServiceWorkerRegister from "@/components/providers/ServiceWorkerRegister";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
+import { INSTALL_SCRIPT } from "@/lib/install/install";
 import { THEME_SCRIPT } from "@/lib/theme/theme";
 
 export const metadata: Metadata = {
@@ -125,6 +126,7 @@ const RootLayout = ({
   >
     <head>
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
     </head>
     <body>
       <QueryProvider>{children}</QueryProvider>

@@ -1,1 +1,1 @@
-export { default } from "./IosInstallSheet";
+export { default } from "./InstallSheet";

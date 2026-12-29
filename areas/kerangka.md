@@ -237,6 +237,11 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   karena sesi login hanya 30 hari. Logout / reset perangkat menghentikannya; sesi yang
   hanya kedaluwarsa tidak. Izin diminta dari ketukan pelajar saja (Pengaturan, atau
   balon Gegi di Rencana sejak kunjungan pertama). iPhone: hanya setelah dipasang.
+- Pasang aplikasi: Chrome menawarkannya sekali tiap halaman dimuat, jadi disimpan
+  skrip di `<head>` (`INSTALL_SCRIPT`), bukan di komponen. Menunya ada selama
+  belum dipasang; tanpa tawaran browser yang dibuka langkah-langkahnya
+  (`InstallSheet`). Balon Rencana dan panduan awal hanya ikut kalau memang bisa
+  dipasang, karena browser tidak memberi tahu kalau aplikasinya sudah terpasang.
 - Tujuan belajar disimpan di `plan.tujuan` (dokumen plan, tanpa migrasi);
   daftar id di `const/tujuan.constant.ts` dan BE `src/common/tujuan.ts`
   harus sama. Diganti lewat Pengaturan › Tujuan belajar dan langsung berlaku.

@@ -58,8 +58,8 @@ export const useAccountActions = () => {
   const router = useRouter();
   const isAdmin = useAccessStore((s) => s.session?.role === "admin");
   const { handleLogout, isLoggingOut } = useLogout();
-  // The browser's install, or the iPhone / iPad steps.
-  const { way: installWay, offer: install } = useInstallOffer();
+  // The browser's install, or the steps to do it by hand.
+  const { installed, offer: install } = useInstallOffer();
   const fileId = useId();
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
@@ -71,7 +71,7 @@ export const useAccountActions = () => {
 
   const actions = (
     [
-      !!installWay && {
+      !installed && {
         id: "install",
         label: "Pasang aplikasi",
         icon: LuSmartphone,

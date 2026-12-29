@@ -12,7 +12,7 @@ import GuideHost from "@/components/providers/GuideHost";
 import RencanaWriter from "@/components/providers/RencanaWriter";
 import WebVitals from "@/components/providers/WebVitals";
 import ConnectionError from "@/components/shared/connection-error";
-import IosInstallSheet from "@/components/shared/install";
+import InstallSheet from "@/components/shared/install";
 import { isActivePath, NAV } from "@/const/nav.constant";
 import { TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import { loadExId, loadGoalPacks, loadLevelNotes } from "@/lib/content";
@@ -437,7 +437,7 @@ const AppShell = React.memo(({ children }: AppShellProps) => {
       <ScrollTopButton panel={column} />
       {extras}
       <Tests.TestHost />
-      <IosInstallSheet />
+      <InstallSheet />
       {/* Phones: Tanya AI as a full-screen dialog (wider: the panel's tab). */}
       {hasAi && phone && <AiChat />}
     </div>
