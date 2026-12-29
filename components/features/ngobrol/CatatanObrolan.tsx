@@ -376,7 +376,7 @@ const CatatanObrolan = ({
         <>
           {utama && perlu > 0 && (
             <p className="m-0">
-              <b>{perlu} kalimat perlu dibetulkan</b>
+              <b>{perlu} bagian perlu dibetulkan</b>
               {perlu > 1 && ", dari yang paling penting"}.
             </p>
           )}

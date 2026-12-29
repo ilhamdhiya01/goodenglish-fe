@@ -202,7 +202,7 @@ describe("NgobrolPage", () => {
     jawabRiwayat({ fresh: true });
     await act(async () => mesin()[1].selesai(hasil()));
     await screen.findByText(NOTES.summary);
-    screen.getByText("1 kalimat perlu dibetulkan");
+    screen.getByText("1 bagian perlu dibetulkan");
     screen.getByText(/Ini muncul 2 kali/);
     // Dikirim lagi, untuk berjaga kalau tadi internetnya mati.
     expect(akhiriNgobrol).toHaveBeenCalledExactlyOnceWith("s1", hasil().isi);

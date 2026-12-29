@@ -80,10 +80,10 @@ describe("CatatanObrolan", () => {
   it("menyebut levelnya dan berapa kalimat yang perlu dibetulkan", () => {
     buka({});
     screen.getByText("Level A2");
-    screen.getByText("2 kalimat perlu dibetulkan");
+    screen.getByText("2 bagian perlu dibetulkan");
     cleanup();
     buka({ dihapus: ["b"] });
-    screen.getByText("1 kalimat perlu dibetulkan");
+    screen.getByText("1 bagian perlu dibetulkan");
     cleanup();
     buka({ dihapus: ["a", "b"] });
     expect(screen.queryByText(/perlu dibetulkan/)).toBeNull();
