@@ -99,7 +99,7 @@ const AWAL_MS = 500;
 const AWAL_SELA_MS = 1500;
 /** Selesai: teks ucapan yang masih ditulis ditunggu paling lama selama ini,
  * supaya catatannya tidak mengoreksi teks sementara. */
-const TUNTAS_MS = 4_000;
+const TUNTAS_MS = 8_000;
 /** Batas yang diterima server. */
 const MAKS_BARIS = 200;
 const MAKS_HURUF = 1000;
@@ -364,7 +364,8 @@ export const mulaiObrolan = (
     } else if (t === "jeda") {
       napas = performance.now();
       tulisan.jeda();
-    } else if (t === "selesai") ke("pikir");
+    } else if (t === "lanjut") tulisan.lanjut();
+    else if (t === "selesai") ke("pikir");
   };
 
   const detak = () => {

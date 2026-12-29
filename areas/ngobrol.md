@@ -36,17 +36,20 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Yang memutuskan kapan AI menjawab atau berhenti disela adalah Google;
   `telinga.ts` hanya untuk status di layar.
 - Tulisan ucapan pelajar dari Google sengaja tidak ditampilkan: sering beda
-  dengan yang diucapkan. Gantinya Whisper milik sendiri: di tiap jeda 0,4 detik
-  teks cepat, lalu teks teliti setelah AI mulai menjawab. Salah grammar tidak
-  dibetulkan, dan kalimat Indonesia ditulis Indonesia.
+  dengan yang diucapkan. Gantinya rekamannya dikirim di tiap jeda 0,8 detik ke
+  model kecil Gemini (`HELP_MODEL` di BE), yang jauh lebih paham logat Indonesia
+  daripada Whisper milik sendiri. Whisper hanya cadangan kalau Gemini gagal.
+  Salah grammar tidak dibetulkan, dan kalimat Indonesia ditulis Indonesia.
+- Pertanyaan AI tidak ikut dikirim saat menulis ucapan: dengan itu Gemini
+  mengarang jawaban dari rekaman yang kosong.
 - Dalam satu kalimat campuran, kata Indonesianya bisa salah tulis.
 - Pelajar bicara bahasa Indonesia: AI membantu dalam bahasa Indonesia, lalu bertanya lagi dalam bahasa
   Inggris. Aturannya di BE (`ngobrol.prompt.ts`), jadi balasan AI di layar bisa berisi dua bahasa.
 - Mikrofon earphone Bluetooth membuat AI salah dengar, jadi di laptop dipakai
   mikrofon bawaannya (`suara.ts`). Safari tidak menandai mikrofon Bluetooth,
   jadi di sana mikrofon laptop selalu didahulukan, juga dari mikrofon USB.
-- Ucapan yang tidak jelas tidak ditulis sama sekali (`SURE_MIN` di BE
-  `stt/core.py`): Whisper suka mengarang kalimat dari suara yang rusak.
+- Ucapan yang tidak jelas tidak ditulis sama sekali. Untuk Whisper batasnya
+  `SURE_MIN` di BE `stt/core.py`: ia suka mengarang kalimat dari suara yang rusak.
 - Dijeda atau putus menutup sambungannya. Lanjut membuka sesi baru dan mengirim
   isi obrolannya sebagai teks, lalu AI bicara lebih dulu. Ingatan bawaan Google
   tidak dipakai: ia menolak selama sambungan lama belum dianggap mati, dan itu

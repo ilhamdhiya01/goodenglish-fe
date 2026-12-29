@@ -229,7 +229,7 @@ describe("mulaiObrolan", () => {
     bicara(300);
     ws.terima({ serverContent: { interrupted: true } });
     bicara(100);
-    bicara(500, 0);
+    bicara(900, 0);
     await beres();
     expect(tulisNgobrol).toHaveBeenCalledOnce();
     ws.terima(suaraAi("Sure."));
@@ -341,7 +341,7 @@ describe("mulaiObrolan", () => {
     expect(akhiriNgobrol).not.toHaveBeenCalled();
     void o.batal();
     expect(akhiriNgobrol).toHaveBeenCalledOnce();
-    await vi.advanceTimersByTimeAsync(4_000);
+    await vi.advanceTimersByTimeAsync(8_000);
     expect(akhiriNgobrol).toHaveBeenCalledOnce();
   });
 

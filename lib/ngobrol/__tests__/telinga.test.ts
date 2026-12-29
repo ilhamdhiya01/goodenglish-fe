@@ -18,7 +18,7 @@ describe("buatTelinga", () => {
     expect(beri(t, 0.002, 1000)).toEqual([]);
     expect(beri(t, 0.1, 1500)).toEqual(["mulai"]);
     expect(beri(t, 0.002, 1900)).toEqual(["jeda"]);
-    expect(beri(t, 0.1, 500)).toEqual([]); // jeda di tengah kalimat
+    expect(beri(t, 0.1, 500)).toEqual(["lanjut"]); // jeda di tengah kalimat
     expect(beri(t, 0.002, 2100)).toEqual(["jeda", "selesai"]);
     expect(beri(t, 0.1, 200)).toEqual(["mulai"]); // lanjut bicara
   });

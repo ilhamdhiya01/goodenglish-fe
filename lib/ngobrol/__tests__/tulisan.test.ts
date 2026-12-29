@@ -85,6 +85,25 @@ describe("buatTulisan", () => {
     expect(tulis).toHaveBeenCalledTimes(2);
   });
 
+  it("bicara lagi setelah yang teliti: ditulis ulang sampai lengkap", async () => {
+    const t = buat();
+    t.jeda();
+    jawab[0]({ text: "Thank you.", final: true });
+    await beres();
+    t.lanjut();
+    t.suara(rekam(500));
+    t.selesai(); // AI menjawab sebelum jeda berikutnya
+    expect(lama(tulis.mock.lastCall![0])).toBe(2000);
+
+    const u = buat();
+    u.jeda();
+    u.lanjut(); // selagi masih ditulis
+    u.selesai();
+    jawab[2]({ text: "Thank you.", final: true });
+    await beres();
+    expect(tulis).toHaveBeenCalledTimes(4);
+  });
+
   it("gagal: teks sementaranya tetap, dan giliran berikutnya jalan", async () => {
     const t = buat();
     t.jeda();

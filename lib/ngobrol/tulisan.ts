@@ -1,8 +1,9 @@
 import { LAJU_KIRIM, wav } from "./suara";
 
-// Teks ucapan pelajar, ditulis Whisper milik sendiri dari rekaman gilirannya.
-// Tiap jeda pendek dikirim sebagai draf supaya teksnya cepat muncul; setelah
-// gilirannya selesai dikirim sekali lagi untuk ditulis dengan teliti.
+// Teks ucapan pelajar, ditulis Gemini dari rekaman gilirannya, atau Whisper
+// milik sendiri kalau Gemini gagal. Dikirim di tiap jeda supaya teksnya cepat
+// muncul; setelah gilirannya selesai dikirim sekali lagi, kalau ada tambahan
+// atau yang tadi baru teks cepat dari Whisper.
 
 /** Ucapan sebelum "mulai" terdeteksi ikut disimpan, paling lama sekian. */
 const EKOR_MS = 1500;
@@ -27,6 +28,8 @@ interface Giliran {
   jalan: boolean;
   /** Ada jeda baru selama itu. */
   lagi: boolean;
+  /** Bicara lagi sejak rekamannya dikirim. */
+  tambah: boolean;
   /** Semua yang diucapkan sudah ditulis dengan teliti. */
   beres: boolean;
   /** Gilirannya selesai. */
@@ -47,10 +50,10 @@ export const buatTulisan = (
       return;
     }
     x.jalan = true;
-    x.lagi = x.beres = false;
+    x.lagi = x.tambah = x.beres = false;
     try {
       const r = await tulis(wav(x.pcm), draf);
-      x.beres = r.final;
+      x.beres = r.final && !x.tambah;
       onTeks(x.id, r.text);
     } catch (e) {
       console.warn("[ngobrol] teks", e instanceof Error ? e.message : e);
@@ -89,11 +92,26 @@ export const buatTulisan = (
         n += p.length;
       }
       ekor = [];
-      g = { id, pcm, n, jalan: false, lagi: false, beres: false, tutup: false };
+      g = {
+        id,
+        pcm,
+        n,
+        jalan: false,
+        lagi: false,
+        tambah: false,
+        beres: false,
+        tutup: false,
+      };
     },
     /** Jeda pendek: teks sementara. */
     jeda: () => {
       if (g) antre(g, true);
+    },
+    /** Bicara lagi setelah jeda: yang sudah ditulis belum lengkap. */
+    lanjut: () => {
+      if (!g) return;
+      g.tambah = true;
+      g.beres = false;
     },
     /** AI mulai menjawab. */
     selesai: () => {
