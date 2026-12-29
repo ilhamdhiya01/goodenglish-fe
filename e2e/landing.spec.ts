@@ -649,6 +649,32 @@ test.describe("alamat", () => {
     await expect(page).toHaveURL(/\/access$/);
   });
 
+  test("mesin pencari: robots.txt dan sitemap.xml terbuka tanpa sesi", async ({
+    page,
+  }) => {
+    const buka = async (alamat: string, tipe: string) => {
+      const res = await page.request.get(alamat, { maxRedirects: 0 });
+      expect(res.status(), alamat).toBe(200);
+      expect(res.headers()["content-type"], alamat).toContain(tipe);
+      return res.text();
+    };
+    const robots = await buka("/robots.txt", "text/plain");
+    expect(robots).toContain("Sitemap: https://goodenglish.my.id/sitemap.xml");
+    // Diblokir berarti noindex di /access tidak pernah terbaca.
+    expect(robots).not.toMatch(/Disallow: \/(access|\s|$)/);
+    const sitemap = await buka("/sitemap.xml", "application/xml");
+    expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual([
+      "<loc>https://goodenglish.my.id</loc>",
+    ]);
+
+    // Yang lain tetap tertutup, termasuk alamat yang tidak ada.
+    for (const alamat of ["/plan", "/admin/tokens", "/coba", "/tidak-ada"]) {
+      const res = await page.request.get(alamat, { maxRedirects: 0 });
+      expect(res.status(), alamat).toBe(307);
+      expect(res.headers().location, alamat).toContain("/access?callbackUrl=");
+    }
+  });
+
   test("pratinjau link: gambarnya terbuka tanpa sesi", async ({ page }) => {
     await page.goto("/");
     const isi = (nama: string) =>

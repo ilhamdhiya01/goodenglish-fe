@@ -39,8 +39,9 @@ export const config = {
   // Gegi in /brand) must load before there is a session too: the browser
   // fetches them on the token screen, and a redirect to /access would make
   // the app uninstallable. The landing page's images (/landing) are for
-  // visitors without a session, and for link previews.
+  // visitors without a session, and for link previews. robots.txt and
+  // sitemap.xml are for search engines.
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icon1.png|icon2.png|apple-icon.png|manifest.webmanifest|sw.js|brand/|landing/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|icon1.png|icon2.png|apple-icon.png|manifest.webmanifest|robots.txt|sitemap.xml|sw.js|brand/|landing/).*)",
   ],
 };
