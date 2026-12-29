@@ -103,26 +103,43 @@ describe("buatLangsung", () => {
     expect(kosong).toHaveBeenCalled();
   });
 
-  it("tiap giliran sambungan sendiri; yang telat tetap masuk gilirannya", () => {
+  it("tiap giliran sambungan sendiri, dibuka setelah yang lama ditutup", async () => {
     const l = buat();
     siap();
     const satu = WsPalsu.akhir;
     const a = l.mulai("a", []);
     sementara("Say more");
+    const beres = a.selesai();
     expect(WsPalsu.jumlah).toBe(1);
-    void a.selesai();
+    pasti("Say more.", satu);
+    await beres;
+    expect(satu.close).toHaveBeenCalled();
     expect(WsPalsu.jumlah).toBe(2); // selagi AI menjawab
-    siap();
-    const b = l.mulai("b", []);
+    l.mulai("b", []);
     expect(WsPalsu.jumlah).toBe(2);
+  });
+
+  it("bicara lagi sebelum yang lama ditutup: yang telat tetap masuk gilirannya", async () => {
+    const l = buat();
+    siap();
+    const satu = WsPalsu.akhir;
+    const a = l.mulai("a", []);
+    sementara("Say more");
+    const beresA = a.selesai();
+    const b = l.mulai("b", []);
+    siap();
     sementara("Makanan");
     onTeks.mockClear();
     pasti("Say more slowly.", satu);
     expect(onTeks.mock.calls).toEqual([["a", "Say more slowly."]]);
     expect(b.teks()).toBe("Makanan");
-    void b.selesai();
-    l.tutup();
+    await beresA;
+    expect(WsPalsu.jumlah).toBe(2); // b masih memakai satu
+    const beresB = b.selesai();
+    await vi.advanceTimersByTimeAsync(1500);
+    await beresB;
     expect(WsPalsu.jumlah).toBe(3);
+    l.tutup();
     expect(WsPalsu.akhir.close).toHaveBeenCalled();
   });
 

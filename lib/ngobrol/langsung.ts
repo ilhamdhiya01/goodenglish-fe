@@ -110,17 +110,22 @@ export const buatLangsung = (
 ): Langsung => {
   const buka = () => sambung(izin, onTeks);
   let berikut: ReturnType<typeof buka> | null = buka();
+  /** Giliran yang sambungannya masih terbuka. */
+  let terbuka = 0;
   return {
     mulai: (id, awal) => {
       // Yang lama menganggur bisa sudah diputus Google.
       const s = berikut && !berikut.mati() ? berikut : buka();
       berikut = null;
+      terbuka++;
       const g = s.mulai(id, awal);
       return {
         ...g,
-        selesai: () => {
-          berikut ??= buka();
-          return g.selesai();
+        // Yang lama ditutup dulu: jatah gratis Google sekitar 6 sambungan
+        // bersamaan untuk semua orang (diuji Des 2026).
+        selesai: async () => {
+          await g.selesai();
+          if (!--terbuka) berikut ??= buka();
         },
       };
     },

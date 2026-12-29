@@ -54,7 +54,9 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
   pelajar yang dikirim, supaya suara AI tidak ikut tertulis. Tulisan dari model
   yang diajak ngobrol tidak dipakai: datangnya baru saat AI menjawab.
 - Tiap giliran memakai sambungan tulis baru, dibuka selagi AI menjawab. Di
-  sambungan yang sama, ucapan dari giliran sebelumnya bisa tertulis lagi.
+  sambungan yang sama, ucapan dari giliran sebelumnya bisa tertulis lagi. Yang
+  lama ditutup dulu, karena jatah gratis Google sekitar 6 sambungan bersamaan
+  untuk semua pengguna (diuji Des 2026).
 - Tiap giliran didahului 1 detik sunyi. Tanpa itu kata pertamanya bisa hilang.
 - Lanjut setelah jeda menunggu teks ucapan terakhir dulu (paling lama 3 detik), dan
   AI diberi tahu apakah kalimatnya terpotong atau pelajar belum dijawab. Di BE
@@ -72,6 +74,10 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
   seringnya, sedangkan jatah model rekamannya terbatas.
   Tanpa teks langsung, rekamannya juga dikirim di tiap jeda 0,8 detik. Whisper
   hanya cadangan terakhir.
+- Salah dengar di suara yang berisik belum bisa diperbaiki. Dicoba dengan 12
+  kalimat dibuat berisik dan teredam (kata salah dari 141): model sekarang 16,
+  diberi daftar kata 17, ditulis ulang model lain dengan pertanyaan AI sebagai
+  petunjuk 24, dan yang ini mengarang kalimat yang masuk akal.
 - Salah grammar tidak dibetulkan, dan kalimat Indonesia ditulis Indonesia.
 - Dalam satu kalimat campuran, kata Indonesianya bisa salah tulis.
 - Pelajar bicara bahasa Indonesia: AI membantu dalam bahasa Indonesia, lalu bertanya lagi dalam bahasa
