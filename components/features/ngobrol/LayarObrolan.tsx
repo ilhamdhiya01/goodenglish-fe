@@ -340,7 +340,9 @@ const LayarObrolan = ({
           tabIndex={0}
           onScroll={(e) => setPenuh(e.currentTarget.scrollTop > 0)}
           className={classNames(
-            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-2.5 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] md:px-8",
+            // `relative`: tanpa ini label sr-only di tiap balon ikut
+            // memanjangkan halaman, dan seluruh layarnya bisa tergulung.
+            "relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-2.5 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] md:px-8",
             penuh &&
               "[mask-image:linear-gradient(to_bottom,transparent_0,#000_26px)]",
           )}
