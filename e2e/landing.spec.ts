@@ -675,6 +675,14 @@ test.describe("alamat", () => {
     }
   });
 
+  test("mesin pencari: hanya / yang boleh diindeks", async ({ page }) => {
+    const robots = page.locator('meta[name="robots"]');
+    await page.goto("/");
+    await expect(robots).toHaveCount(0);
+    await page.goto("/access");
+    await expect(robots).toHaveAttribute("content", /noindex/);
+  });
+
   test("pratinjau link: gambarnya terbuka tanpa sesi", async ({ page }) => {
     await page.goto("/");
     const isi = (nama: string) =>
