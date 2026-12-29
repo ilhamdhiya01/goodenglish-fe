@@ -11,6 +11,7 @@ pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
 - `const/kontak.constant.ts`
 - `app/page.tsx`
 - `app/app/page.tsx`
+- `app/robots.ts`, `app/sitemap.ts`, `const/situs.constant.ts`
 - `app/dev/landing/`
 - `e2e/landing.spec.ts`
 
@@ -30,6 +31,7 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - `TombolWa.tsx`: tautan ke chat admin dan pesannya (Basic, Premium, coba gratis,
   tanya). `keWa()` membuat alamatnya. Tombol lain di halaman ini menuju `#harga` atau
   `#coba`.
+- `dataTerstruktur.ts`: JSON-LD untuk mesin pencari, dipasang di `app/page.tsx`.
 - `data.ts`: semua isi contoh dan `SIMULASI_DI_LANDING`. `periksa.ts`: penilai
   kalimat di demo.
 - `useLandingStore.ts`: kalimat pengunjung yang salah dan jawabannya, karena dipakai
@@ -76,6 +78,15 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   tetap terbaca.
 - `/` diberi `Cache-Control: private, no-cache` (`next.config.ts`), karena isinya
   bergantung pada sesi.
+- **Mesin pencari:** hanya `/` yang boleh diindeks dan ada di sitemap. Halaman tertutup
+  dan alamat yang tidak ada berakhir di `/access`, yang `noindex`. Jangan blokir
+  `/access` di `robots.txt`, karena Google harus bisa membaca `noindex`-nya. Halaman
+  publik baru perlu didaftarkan di `publicRoutes` dan `app/sitemap.ts`.
+- **www dialihkan permanen (308)** ke domain utama lewat `next.config.ts`. `/_next` dan
+  `/api/v1` tidak ikut dialihkan, jadi halaman www yang sedang terbuka tetap jalan.
+- **JSON-LD hanya memuat yang terlihat di halaman**, dijaga e2e. Harganya dari `PAKET`
+  dalam bentuk "Rp35 ribu"; bentuk lain menggagalkan unit test-nya.
+- **Gegi jauh di bawah layar pertama memakai `lazy`**, supaya tidak diunduh di awal.
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
 - Panjang halaman dibatasi 10.800 px (1280×800) dan 12.450 px (390×844), dijaga e2e.

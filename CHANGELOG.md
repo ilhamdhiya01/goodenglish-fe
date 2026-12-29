@@ -27,6 +27,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - TOEFL iBT format Januari 2026 di menu **Simulasi tes**: 3 set, sekitar 90 menit. Modul 2 Reading dan Listening menjadi lebih mudah atau lebih sulit menurut hasil modul 1. Ada Build a Sentence, menulis email, diskusi kelas, dan 11 rekaman Speaking. Reading dan Listening mendapat perkiraan band; Writing dan Speaking mendapat catatan AI, belum ada band-nya. Ujian penuh memakai 3 jatah Tanya AI. `[butuh BE]`
 - Tiap tes di **Simulasi tes** punya alamat sendiri (`/simulasi/toefl-itp`, `/simulasi/toeic`, `/simulasi/ielts`, `/simulasi/toefl-ibt`), jadi bisa dibagikan atau disimpan. Memuat ulang halaman set, hasil, atau pembahasan tetap di halaman itu.
 - Dokumentasi `CHANGELOG.md` dan `STATUS.md`, beserta aturan pembaruannya di `CLAUDE.md`. Keduanya dikecualikan dari aturan `*.md` di `.gitignore`.
+- `robots.txt`, `sitemap.xml`, dan data terstruktur (JSON-LD) di landing page untuk mesin pencari. Layar masuk (`/access`) tidak lagi muncul di Google.
 
 ### Diubah
 
@@ -49,6 +50,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - Ujian **Simulasi tes** yang sedang berjalan mengikuti akun: bisa dilihat dan dilanjutkan di HP atau komputer lain, dengan jawaban dan sisa waktu yang sama. Rekaman Speaking tetap hanya di perangkat yang merekamnya. `[butuh BE]`
 - Sapaan Gegi di Rencana yang sudah ditutup tidak muncul lagi hari itu di semua perangkat, bukan hanya di perangkat yang menutupnya.
 - Kecepatan suara, bahasa mikrofon Main peran, pilihan "Ketik saja", dan pengaturan Ngobrol Live mengikuti akun di semua perangkat. Tema dan panel yang dibuka tetap per perangkat. `[butuh BE]`
+- `www.goodenglish.my.id` dialihkan ke `goodenglish.my.id`. Yang memakai aplikasi lewat www perlu masuk sekali lagi.
 
 ### Diperbaiki
 
