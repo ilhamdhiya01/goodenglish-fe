@@ -99,5 +99,8 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 ## Tes
 
 - `components/features/ngobrol/__tests__/`, `lib/ngobrol/__tests__/`
-- E2E: `admin.spec.ts` (batas di form token), `akses.spec.ts`, dan layar
+- E2E: `ngobrol.spec.ts` (satu obrolan dari mulai sampai Buku kesalahanku,
+  sambungan putus, halaman ditinggal). Google dan mikrofonnya tiruan:
+  `e2e/support/google-palsu.ts`
+- E2E lain: `admin.spec.ts` (batas di form token), `akses.spec.ts`, dan layar
   `ngobrol` di `a11y.spec.ts` dan `visual.spec.ts`

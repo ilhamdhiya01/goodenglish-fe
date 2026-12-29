@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-28 · branch `feat/ngobrol-live` (dari `main`, belum digabung)
+**Terakhir diperbarui:** 2026-12-29 · branch `feat/ngobrol-live` (dari `main`, belum digabung)
 
 ## Ringkasan
 
@@ -38,7 +38,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ### Melanjutkan Ngobrol Live di perangkat lain
 
-Tahap S1 sampai S7 dan F1 sampai F6 selesai. **Berikutnya F7.**
+Tahap S1 sampai S7 dan F1 sampai F6 selesai. **F7 sedang berjalan: nomor 1 dan 2 selesai, berikutnya nomor 3.**
 
 1. Di kedua repo: `git fetch`, `git switch feat/ngobrol-live`, lalu `pnpm install`. Branch BE harus ikut di-push, karena FE ini tidak jalan dengan BE di `main`.
 2. BE: `npx prisma migrate deploy` lalu `npx prisma generate`. Ada empat migrasi baru di branch ini, semuanya `ngobrol`.
@@ -49,8 +49,8 @@ Tahap S1 sampai S7 dan F1 sampai F6 selesai. **Berikutnya F7.**
 
 Isi F7, berurutan:
 
-1. E2E obrolannya dengan WebSocket dan mikrofon tiruan: mulai, bicara, jeda, putus, akhiri, catatan, riwayat.
-2. Cek header nginx di VPS (hanya membaca): `Permissions-Policy` harus mengizinkan mikrofon, dan CSP harus mengizinkan `wss://generativelanguage.googleapis.com` serta worklet dari `blob:`.
+1. Selesai (29 Des): E2E obrolannya dengan WebSocket dan mikrofon tiruan, `e2e/ngobrol.spec.ts`: mulai, bicara, jeda, putus, akhiri, catatan, riwayat, Buku kesalahanku, dan halaman yang ditinggal. Lulus di HP dan desktop, 3 kali berturut-turut.
+2. Selesai (29 Des): nginx dan aplikasi tidak mengirim `Permissions-Policy` maupun CSP, jadi mikrofon, sambungan ke Google, dan worklet tidak diblokir. Tidak ada yang perlu diubah. Kalau nanti CSP dipasang, izinkan `wss://generativelanguage.googleapis.com` dan worklet dari `blob:`.
 3. Ukur mesin teks cepat di VPS sebelum dipasang. Minta izin pemilik dulu.
 4. Rilis untuk admin saja: BE dan image `stt` lebih dulu, baru FE. Minta izin pemilik, karena `main` langsung ke produksi.
 5. Pemilik mencoba di iPhone dan Android asli (mikrofon HP butuh https). Belum pernah diuji: suara orang asli, HP, tanpa earphone, dan Wi-Fi yang benar-benar mati.
