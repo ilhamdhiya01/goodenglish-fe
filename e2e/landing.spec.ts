@@ -694,6 +694,34 @@ test.describe("alamat", () => {
     );
   });
 
+  test("data terstruktur: isinya terlihat di halaman", async ({ page }) => {
+    await page.goto("/");
+    const { "@graph": isi } = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent())!,
+    );
+    const [organisasi, , aplikasi] = isi;
+    const badan = page.locator(".landing");
+    await expect(badan).toContainText(aplikasi.description);
+    await expect(badan).toContainText(organisasi.founder.name);
+    await expect(
+      badan.locator(`a[href="${organisasi.founder.sameAs}"]`),
+    ).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toContainText(
+      organisasi.contactPoint.telephone
+        .replace("+62", "0")
+        .replace(/(\d{4})(\d{4})/, "$1-$2-"),
+    );
+    for (const { name, price } of aplikasi.offers) {
+      const kartu = page.getByRole("article").filter({
+        has: page.getByRole("heading", { name, exact: true }),
+      });
+      await expect(kartu.locator(".rp b")).toHaveText(`Rp${price / 1000} ribu`);
+    }
+    const logo = new URL(organisasi.logo).pathname;
+    const res = await page.request.get(logo, { maxRedirects: 0 });
+    expect(res.headers()["content-type"]).toBe("image/png");
+  });
+
   test("pratinjau link: gambarnya terbuka tanpa sesi", async ({ page }) => {
     await page.goto("/");
     const isi = (nama: string) =>
