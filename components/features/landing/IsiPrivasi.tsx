@@ -3,6 +3,8 @@ import React from "react";
 import { COBA } from "@/const/kontak.constant";
 
 interface IsiPrivasiProps {
+  /** Tingkat judul bagiannya: h3 di dialog, h2 di `/privasi`. */
+  judul?: "h2" | "h3";
   simulasi: boolean;
   /** Penanggung jawab dan kontaknya; kosong = tidak ditampilkan. */
   penanggung: string;
@@ -10,9 +12,13 @@ interface IsiPrivasiProps {
 
 /** Diambil dari cara kerja backend. Kalau yang disimpan atau dikirim ke pihak
  * lain berubah, tulisan ini ikut diperbarui. */
-const IsiPrivasi = ({ simulasi, penanggung }: IsiPrivasiProps) => (
+const IsiPrivasi = ({
+  judul: J = "h3",
+  simulasi,
+  penanggung,
+}: IsiPrivasiProps) => (
   <>
-    <h3>Yang disimpan</h3>
+    <J>Yang disimpan</J>
     <ul>
       <li>
         Progres belajarmu: level, tujuan, jadwal Ulang, hasil latihan dan ujian,
@@ -33,33 +39,33 @@ const IsiPrivasi = ({ simulasi, penanggung }: IsiPrivasiProps) => (
         kalau tokenmu dibuat dari akun Google itu.
       </li>
     </ul>
-    <h3>Rekaman suara</h3>
+    <J>Rekaman suara</J>
     <p>
       Suaramu dikirim ke server GoodEnglish untuk diubah jadi teks, lalu
       rekamannya langsung dihapus.
       {simulasi &&
         " Khusus Speaking di simulasi tes, rekamannya dikirim ke AI Google untuk dinilai, dan tidak disimpan GoodEnglish."}
     </p>
-    <h3>AI</h3>
+    <J>AI</J>
     <p>
       Obrolan Main peran, pertanyaan ke Tanya AI, dan kalimat yang kamu minta
       dicek diproses oleh Google Gemini, mengikuti ketentuan Google. Jadi,
       jangan tulis kata sandi atau hal rahasia di sana.
     </p>
-    <h3>Yang bisa melihat</h3>
+    <J>Yang bisa melihat</J>
     <p>
       Admin bisa melihat ringkasan progresmu, misalnya menit belajar, kata
       hafal, dan jenis kesalahan. Isi obrolanmu tidak ditampilkan ke admin, tapi
       pengelola server secara teknis bisa membuka data yang tersimpan. Datamu
       tidak dijual dan tidak dipakai untuk iklan.
     </p>
-    <h3>Di browsermu</h3>
+    <J>Di browsermu</J>
     <p>
       Ada satu cookie supaya kamu tidak perlu masuk berulang kali, ditambah
       salinan progres dan pengaturanmu. Kecepatan halaman juga diukur, tanpa
       identitasmu, dan catatannya dihapus setelah 30 hari.
     </p>
-    <h3>Menghapus datamu</h3>
+    <J>Menghapus datamu</J>
     <p>
       Riwayat Tanya AI bisa kamu hapus sendiri. Kalau mau semuanya dihapus,
       minta admin menghapus tokenmu. Progres, obrolan, dan tautan Google ikut
@@ -68,7 +74,7 @@ const IsiPrivasi = ({ simulasi, penanggung }: IsiPrivasiProps) => (
     </p>
     {penanggung && (
       <>
-        <h3>Penanggung jawab</h3>
+        <J>Penanggung jawab</J>
         <p>{penanggung}</p>
       </>
     )}

@@ -27,7 +27,8 @@ describe("alihkan", () => {
     const habis: Akses = { ...biasa, coba: "habis" };
     for (const p of ["/", "/progress", "/plan", "/admin", "/coba/mulai"])
       expect(alihkan(habis, p)).toBe("/coba");
-    for (const p of ["/coba", "/access"]) expect(alihkan(habis, p)).toBeNull();
+    for (const p of ["/coba", "/access", "/privasi"])
+      expect(alihkan(habis, p)).toBeNull();
   });
 
   it("/coba hanya untuk token coba gratis", () => {

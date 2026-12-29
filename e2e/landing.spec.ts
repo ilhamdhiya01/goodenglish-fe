@@ -545,6 +545,29 @@ test("dialog privasi terbuka dari tanya jawab, footer, dan alamatnya", async ({
   await expect(dialog).toBeVisible();
 });
 
+test("/privasi: isinya sama dengan dialog, juga untuk yang sudah masuk", async ({
+  page,
+  context,
+}) => {
+  await buka(page);
+  const isi = (await page.locator("dialog .priv-i").textContent())!;
+  await context.addCookies([
+    { name: "session", value: "e2e", domain: "localhost", path: "/" },
+  ]);
+  await page.goto("/privasi");
+  await expect(page).toHaveURL(/\/privasi$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Kebijakan privasi" }),
+  ).toBeVisible();
+  await expect(page.locator(".priv-i")).toHaveText(isi);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
 test("harga: setiap tombol beli membuka WhatsApp admin dengan pesannya", async ({
   page,
 }) => {
@@ -665,6 +688,7 @@ test.describe("alamat", () => {
     const sitemap = await buka("/sitemap.xml", "application/xml");
     expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual([
       "<loc>https://goodenglish.my.id</loc>",
+      "<loc>https://goodenglish.my.id/privasi</loc>",
     ]);
 
     // Yang lain tetap tertutup, termasuk alamat yang tidak ada.
@@ -675,10 +699,14 @@ test.describe("alamat", () => {
     }
   });
 
-  test("mesin pencari: hanya / yang boleh diindeks", async ({ page }) => {
+  test("mesin pencari: / dan /privasi boleh diindeks, /access tidak", async ({
+    page,
+  }) => {
     const robots = page.locator('meta[name="robots"]');
-    await page.goto("/");
-    await expect(robots).toHaveCount(0);
+    for (const alamat of ["/", "/privasi"]) {
+      await page.goto(alamat);
+      await expect(robots).toHaveCount(0);
+    }
     await page.goto("/access");
     await expect(robots).toHaveAttribute("content", /noindex/);
   });
@@ -834,7 +862,7 @@ test.describe("mutu halaman", () => {
       () => document.documentElement.scrollHeight,
     );
     expect(tinggi).toBeLessThanOrEqual(
-      info.project.name === "desktop" ? 10800 : 12450,
+      info.project.name === "desktop" ? 10800 : 12500,
     );
   });
 

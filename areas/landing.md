@@ -9,7 +9,7 @@ pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
 
 - `components/features/landing/`
 - `const/kontak.constant.ts`
-- `app/page.tsx`
+- `app/page.tsx`, `app/privasi/page.tsx`
 - `app/app/page.tsx`
 - `app/robots.ts`, `app/sitemap.ts`, `const/situs.constant.ts`
 - `app/dev/landing/`
@@ -67,6 +67,9 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   selalu disebut perkiraan, tanpa logo tes. `JATAH` dipakai tombol "Aktifkan" di admin;
   `COBA` harus sama dengan BE `src/common/coba.config.ts`. Token yang dibuat tanpa
   tombol paket masih memakai bawaan BE, 30 dan 3.
+- **`/privasi` dan dialog privasi memakai `IsiPrivasi.tsx` yang sama.** Tautan di landing
+  page menuju `/privasi`, tapi klik biasa membuka dialognya. Alamat itu dipasang di layar
+  izin login Google, jadi harus terbuka untuk siapa saja, termasuk yang masa cobanya habis.
 - **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
   sesi Main peran, riwayat Tanya AI, data dari akun Google). Kalau aturan
   simpannya berubah, ubah `IsiPrivasi.tsx` juga.
@@ -78,7 +81,7 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   tetap terbaca.
 - `/` diberi `Cache-Control: private, no-cache` (`next.config.ts`), karena isinya
   bergantung pada sesi.
-- **Mesin pencari:** hanya `/` yang boleh diindeks dan ada di sitemap. Halaman tertutup
+- **Mesin pencari:** hanya `/` dan `/privasi` yang boleh diindeks dan ada di sitemap. Halaman tertutup
   dan alamat yang tidak ada berakhir di `/access`, yang `noindex`. Jangan blokir
   `/access` di `robots.txt`, karena Google harus bisa membaca `noindex`-nya. Halaman
   publik baru perlu didaftarkan di `publicRoutes` dan `app/sitemap.ts`.
@@ -89,8 +92,9 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Gegi jauh di bawah layar pertama memakai `lazy`**, supaya tidak diunduh di awal.
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
-- Panjang halaman dibatasi 10.800 px (1280×800) dan 12.450 px (390×844), dijaga e2e.
-  Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga.
+- Panjang halaman dibatasi 10.800 px (1280×800) dan 12.500 px (390×844), dijaga e2e.
+  Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga, dan yang HP 50 px lagi
+  karena judul utama memuat "bahasa Inggris" (satu baris lebih panjang).
 - **Teks di Linux sedikit lebih lebar daripada di Mac** (Windows dan Android belum
   dicek). Baris yang pas-pasan bisa pecah dan menambah tinggi halaman: di CI pernah 10.823 px, padahal
   di Mac 10.720. Beri sisa ruang di baris tombol dan menu. Untuk melihatnya, buka halaman

@@ -5,6 +5,7 @@ export const ROUTES = {
   // "Coba gratis": pick a package, and the welcome page of a new trial.
   COBA: "/coba",
   COBA_MULAI: "/coba/mulai",
+  PRIVASI: "/privasi",
   // The landing page's prices (only without a session).
   HARGA: "/#harga",
   PLAN: "/plan",
@@ -175,4 +176,8 @@ export const API_ADMIN_TOKEN_SUMMARY = (id: string) =>
 
 // Consumed by proxy.ts. Everything is private (needs a `session` cookie)
 // unless listed here, so a forgotten page fails safe.
-export const publicRoutes = [ROUTES.ROOT, ROUTES.ACCESS] as const;
+export const publicRoutes = [
+  ROUTES.ROOT,
+  ROUTES.ACCESS,
+  ROUTES.PRIVASI,
+] as const;

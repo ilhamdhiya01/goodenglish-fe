@@ -28,6 +28,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - Tiap tes di **Simulasi tes** punya alamat sendiri (`/simulasi/toefl-itp`, `/simulasi/toeic`, `/simulasi/ielts`, `/simulasi/toefl-ibt`), jadi bisa dibagikan atau disimpan. Memuat ulang halaman set, hasil, atau pembahasan tetap di halaman itu.
 - Dokumentasi `CHANGELOG.md` dan `STATUS.md`, beserta aturan pembaruannya di `CLAUDE.md`. Keduanya dikecualikan dari aturan `*.md` di `.gitignore`.
 - `robots.txt`, `sitemap.xml`, dan data terstruktur (JSON-LD) di landing page untuk mesin pencari. Layar masuk (`/access`) tidak lagi muncul di Google.
+- Kebijakan privasi punya alamat sendiri, `/privasi`, yang terbuka tanpa masuk. Di landing page tetap tampil sebagai dialog.
 
 ### Diubah
 

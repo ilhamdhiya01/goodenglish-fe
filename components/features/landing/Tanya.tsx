@@ -6,6 +6,7 @@ import { LuChevronDown } from "react-icons/lu";
 import Gegi from "@/components/brand/Gegi";
 import { HARGA_SAMPAI, JATAH, PAKET } from "@/const/kontak.constant";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { ROUTES } from "@/routes";
 
 import TombolWa from "./TombolWa";
 
@@ -24,7 +25,7 @@ const pertanyaan = (
         Nggak ada. Lawan ngobrolmu AI, dan rekaman suaramu dihapus begitu
         selesai diubah jadi teks. Teksnya disimpan supaya bisa kamu baca lagi.
         Lagi di tempat ramai? Ketik saja.{" "}
-        <a href="#privasi">Baca soal privasi</a>
+        <a href={ROUTES.PRIVASI}>Baca soal privasi</a>
       </>
     ),
   },

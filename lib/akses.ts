@@ -59,7 +59,7 @@ export const aksesDariSesi = (s: SessionData): Akses => ({
 export const alihkan = (akses: Akses, path: string): string | null => {
   const [, menu, sub] = path.split("/");
   const punya = (m: string) => akses.menus.includes(m as MenuId);
-  if (path === ROUTES.ACCESS) return null;
+  if (path === ROUTES.ACCESS || path === ROUTES.PRIVASI) return null;
   if (akses.coba === "habis") return path === ROUTES.COBA ? null : ROUTES.COBA;
 
   const awal = akses.menus.find((m) => MENU_BERHALAMAN.includes(m));

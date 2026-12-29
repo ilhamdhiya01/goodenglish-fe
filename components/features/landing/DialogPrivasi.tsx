@@ -2,10 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 
+import { ROUTES } from "@/routes";
+
 const HASH = "#privasi";
 
-/** Dialog dengan alamat sendiri (`/#privasi`), supaya bisa ditautkan dari luar
- * tanpa membuka alamat baru di proxy.ts. */
+/** Isi `/privasi` tanpa meninggalkan halaman. Tautannya tetap ke `/privasi`,
+ * untuk mesin pencari dan tab baru; `/#privasi` untuk tautan lama. */
 const DialogPrivasi = ({ children }: { children: React.ReactNode }) => {
   const ref = useRef<HTMLDialogElement>(null);
   const isi = useRef<HTMLDivElement>(null);
@@ -18,7 +20,8 @@ const DialogPrivasi = ({ children }: { children: React.ReactNode }) => {
     };
     // Tanpa menambah riwayat: tombol kembali tidak perlu ditekan dua kali.
     const klik = (e: MouseEvent) => {
-      if (!(e.target as Element).closest(`a[href="${HASH}"]`)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (!(e.target as Element).closest(`a[href="${ROUTES.PRIVASI}"]`)) return;
       e.preventDefault();
       window.history.replaceState(null, "", HASH);
       buka();

@@ -3,6 +3,7 @@ import React from "react";
 import Gegi from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
 import { WA_ADMIN } from "@/const/kontak.constant";
+import { ROUTES } from "@/routes";
 
 import { menu } from "./menu";
 import Tenda from "./Tenda";
@@ -42,7 +43,7 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
               {nama}
             </a>
           ))}
-          <a href="#privasi">Privasi</a>
+          <a href={ROUTES.PRIVASI}>Privasi</a>
         </nav>
         <span className="tanda">WhatsApp admin: {NOMOR}</span>
         {/* Wajib menurut lisensi model suaranya (BE tts-supertonic/README.md). */}
