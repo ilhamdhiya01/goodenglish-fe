@@ -60,7 +60,7 @@ const alat = {
   tutup: vi.fn(),
 };
 let bunyi = false;
-let mik: (x: Float32Array, laju: number) => void;
+let mik: (x: Float32Array, laju: number, putar: number) => void;
 let habisDiputar: () => void;
 
 const kabar = {
@@ -90,10 +90,11 @@ const diam = () => {
   bunyi = false;
   habisDiputar();
 };
-/** Pelajar bersuara (atau diam) selama `ms`. */
-const bicara = (ms: number, keras = 0.2) => {
+/** Pelajar bersuara (atau diam) selama `ms`. `putar`: suara AI dari pengeras
+ * suara. */
+const bicara = (ms: number, keras = 0.2, putar = 0) => {
   for (let i = 0; i < ms / 20; i++)
-    mik(new Float32Array(320).fill(keras), 16_000);
+    mik(new Float32Array(320).fill(keras), 16_000, putar);
 };
 const kini = () => kabar.keadaan.mock.lastCall?.[0];
 
@@ -291,8 +292,8 @@ describe("mulaiObrolan", () => {
     const { ws } = await tersambung();
     const lama = () =>
       (vi.mocked(tulisNgobrol).mock.lastCall![1].size - 44) / 32;
-    bicara(1000, 0);
-    bicara(100);
+    bicara(2000, 0.001, 0.1);
+    bicara(200);
     await vi.advanceTimersByTimeAsync(2400);
     bicara(2400);
     ws.terima({ serverContent: { interrupted: true } });
@@ -300,6 +301,67 @@ describe("mulaiObrolan", () => {
     await beres();
     expect(lama()).toBeGreaterThanOrEqual(2900); // sejak mulai bicara, dan 0,5 detik sebelumnya
     expect(lama()).toBeLessThan(3100);
+  });
+
+  /** Suara asli (bukan sunyi) yang dikirim ke Google, dalam milidetik. */
+  const didengar = (ws: WsPalsu) =>
+    ws.dikirim.filter((x) => {
+      const a = x.realtimeInput?.audio as { data: string } | undefined;
+      return a && /[^A=]/.test(a.data);
+    }).length * 20;
+
+  it("suara AI dari pengeras suara tidak dikira ucapan pelajar", async () => {
+    const { ws } = await tersambung();
+    bicara(3000, 0.05, 0.1);
+    expect(didengar(ws)).toBe(0);
+    expect(kini()).toBe("ai");
+    giliranku(ws);
+    bicara(200, 0.05); // gemanya sampai sedikit setelah AI selesai
+    bicara(300, 0.001);
+    expect(kini()).toBe("siap");
+    expect(didengar(ws)).toBe(0);
+    bicara(300);
+    expect(kini()).toBe("aku");
+    expect(didengar(ws)).toBeGreaterThanOrEqual(300);
+  });
+
+  it("menyela lewat pengeras suara tetap terdengar, dari awal katanya", async () => {
+    const { ws } = await tersambung();
+    bicara(4000, 0.01, 0.1);
+    expect(didengar(ws)).toBe(0);
+    bicara(400, 0.15, 0.1);
+    expect(didengar(ws)).toBeGreaterThanOrEqual(700);
+  });
+
+  it("suara pelan di sekitar tidak menahan giliran AI", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(500);
+    bicara(700, 0.007);
+    const n = didengar(ws);
+    bicara(2000, 0.007);
+    expect(didengar(ws)).toBeLessThanOrEqual(n + 100);
+  });
+
+  it("tidak dijawab walaupun ada ucapannya: disambung lagi, tidak berputar-putar", async () => {
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(500);
+    bicara(1100, 0);
+    await beres();
+    expect(kini()).toBe("pikir");
+    // Bunyi di sekitar tiap 3 detik mengulang "berpikir".
+    for (let i = 0; i < 4 && kini() !== "putus"; i++) {
+      await vi.advanceTimersByTimeAsync(2_500);
+      if (kini() === "putus") break;
+      bicara(100);
+      bicara(1100, 0);
+      await vi.advanceTimersByTimeAsync(500);
+    }
+    expect(kini()).toBe("putus");
+    expect(isyarat(await tersambungLagi())[0]).toMatch(
+      /Learner: I am fine\n.*The learner spoke last and you have not answered yet/,
+    );
   });
 
   it("bunyi yang bukan ucapan tidak meninggalkan gelembung kosong", async () => {
@@ -316,7 +378,11 @@ describe("mulaiObrolan", () => {
     expect(kabar.ucapan.mock.lastCall?.[0]).toHaveLength(1);
   });
 
-  it("bola saat bicara: selesai; tidak dijawab: kembali ke giliranmu", async () => {
+  it("bola saat bicara: selesai; bukan ucapan: kembali ke giliranmu", async () => {
+    vi.mocked(tulisNgobrol).mockResolvedValue({
+      data: { text: "", final: true, sure: true },
+      message: "",
+    });
     const { o, ws } = await tersambung();
     ws.terima({ serverContent: { turnComplete: true } });
     diam();
@@ -456,6 +522,37 @@ describe("mulaiObrolan", () => {
     expect(kabar.ucapan.mock.lastCall?.[0]).toHaveLength(3);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(kabar.sisa).toHaveBeenLastCalledWith(190);
+  });
+
+  it("dijeda saat AI bicara: AI diminta mengulang kalimatnya yang terpotong", async () => {
+    const { o, ws } = await tersambung();
+    ws.terima(suaraAi("I'm Gemini, an AI"));
+    o.jeda();
+    o.lanjut();
+    expect(isyarat(await tersambungLagi())[0]).toMatch(
+      /no new topic\. Your last line was cut off/,
+    );
+  });
+
+  it("dijeda tepat setelah bicara: teks ucapan terakhir ditunggu dulu", async () => {
+    const { o, ws } = await tersambung();
+    giliranku(ws);
+    bicara(500);
+    let tulis: (text: string) => void = () => {};
+    vi.mocked(tulisNgobrol).mockReturnValueOnce(
+      new Promise((r) => {
+        tulis = (text) =>
+          r({ data: { text, final: true, sure: true }, message: "" });
+      }),
+    );
+    o.jeda();
+    o.lanjut();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(WsPalsu.akhir).toBe(ws);
+    tulis("What is your name?");
+    expect(isyarat(await tersambungLagi())[0]).toMatch(
+      /Learner: What is your name\?\n.*answer that now/,
+    );
   });
 
   it("dijeda terlalu lama: selesai; mikrofon hilang: tetap dijeda", async () => {
@@ -613,7 +710,7 @@ describe("mulaiObrolan", () => {
     o.lanjut();
     const awal = isyarat(await tersambungLagi())[0];
     expect(awal).toContain("to get help");
-    expect(awal).toMatch(/Then ask your last question again\.\]$/);
+    expect(awal).toMatch(/then ask your last question again\.\]$/);
   });
 
   it("tiap 45 detik AI diingatkan isi obrolannya, hanya saat pelajar bicara", async () => {

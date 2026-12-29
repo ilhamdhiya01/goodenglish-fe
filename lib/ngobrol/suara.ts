@@ -70,21 +70,23 @@ export const pcmTerima = (data: string) => {
   );
 };
 
-// Mengirim suara mikrofon tiap 20 milidetik.
+// Mengirim suara mikrofon tiap 20 milidetik, dan sekeras apa yang sedang diputar
+// (masukan kedua).
 const PEREKAM = `registerProcessor("mik", class extends AudioWorkletProcessor {
-  constructor() { super(); this.b = []; this.n = 0; }
-  process([masuk]) {
+  constructor() { super(); this.b = []; this.n = 0; this.p = 0; }
+  process([masuk, putar]) {
     const c = masuk[0];
     if (!c) return true;
     this.b.push(c.slice());
     this.n += c.length;
+    for (const s of putar[0] ?? []) this.p += s * s;
     if (this.n >= sampleRate / 50) {
       const x = new Float32Array(this.n);
       let o = 0;
       for (const p of this.b) { x.set(p, o); o += p.length; }
-      this.port.postMessage(x, [x.buffer]);
+      this.port.postMessage({ x, putar: Math.sqrt(this.p / this.n) }, [x.buffer]);
       this.b = [];
-      this.n = 0;
+      this.n = this.p = 0;
     }
     return true;
   }
@@ -134,7 +136,8 @@ export interface Suara {
 
 /** Buka mikrofon (browser menanyakan izinnya). Gagal → `GagalMik`. */
 export const bukaSuara = async (
-  onMik: (x: Float32Array, laju: number) => void,
+  /** `putar`: kerasnya (RMS) yang sedang diputar. */
+  onMik: (x: Float32Array, laju: number, putar: number) => void,
   /** Semua yang diputar sudah habis. */
   onHabis: () => void,
 ): Promise<Suara> => {
@@ -173,9 +176,13 @@ export const bukaSuara = async (
     tutup();
     throw new GagalMik("browser");
   }
-  const rekam = new AudioWorkletNode(ctx, "mik");
-  rekam.port.onmessage = (e: MessageEvent<Float32Array>) =>
-    onMik(e.data, ctx.sampleRate);
+  const rekam = new AudioWorkletNode(ctx, "mik", { numberOfInputs: 2 });
+  rekam.port.onmessage = (
+    e: MessageEvent<{ x: Float32Array; putar: number }>,
+  ) => onMik(e.data.x, ctx.sampleRate, e.data.putar);
+  const keluar = ctx.createGain();
+  keluar.connect(ctx.destination);
+  keluar.connect(rekam, 0, 1);
   ctx.createMediaStreamSource(mik).connect(rekam);
 
   const main = new Set<AudioBufferSourceNode>();
@@ -188,7 +195,7 @@ export const bukaSuara = async (
       buf.copyToChannel(x, 0);
       const n = ctx.createBufferSource();
       n.buffer = buf;
-      n.connect(ctx.destination);
+      n.connect(keluar);
       const kapan = Math.max(ctx.currentTime + ANCANG, jadwal);
       n.start(kapan);
       jadwal = kapan + buf.duration;

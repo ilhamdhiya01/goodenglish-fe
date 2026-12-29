@@ -9,6 +9,7 @@ import {
   tulisNgobrol,
 } from "@/services/ngobrol.service";
 
+import { buatGema } from "./gema";
 import { type PesanGoogle, sambungGoogle } from "./google";
 import { buatLangsung } from "./langsung";
 import type {
@@ -53,10 +54,18 @@ const INGAT_MS = 45_000;
 /** Dikirim di awal sambungan berikutnya. Sesinya baru, jadi yang sudah
  * diucapkan ikut dikirim. Ingatan bawaan Google tidak dipakai: ia menolak
  * selama sambungan lama belum dianggap mati, misalnya saat Wi-Fi hilang. */
-const KEMBALI = (sebab: string, ucapan: Ucapan[]) =>
+const KEMBALI = (sebab: string, ucapan: Ucapan[], terpotong: boolean) =>
   `[${sebab} The talk so far:
 ${isiObrolan(ucapan)}
-Go on from there, do not start over. Say in a few words that you go on. ${sebab === DIBANTU ? "Then ask your last question again." : "If the learner spoke last, reply to that; if not, ask your last question again."}]`;
+Go on from exactly there, about the same thing: no greeting, no new topic. ${
+    sebab === DIBANTU
+      ? "Say in a few words that you go on, then ask your last question again."
+      : ucapan.findLast((u) => u.teks)?.dari === "aku"
+        ? "The learner spoke last and you have not answered yet: answer that now."
+        : terpotong
+          ? "Your last line was cut off in the middle: say it again in full, and finish it."
+          : "Say in a few words what you were talking about, then ask your last question again."
+  }]`;
 const DIJEDA = "The learner paused the talk and is back.";
 const DIBANTU =
   "The learner stopped to get help with your last question and is back.";
@@ -74,6 +83,10 @@ const PAMIT_DETIK = 15;
 const SAMBUNG_MS = 15_000;
 /** Suara yang ternyata bukan ucapan tidak dijawab AI: kembali ke giliranmu. */
 const PIKIR_MS = 8_000;
+/** Ada ucapannya, teksnya sudah tidak berubah selama ini, dan AI belum
+ * menjawab (biasanya di bawah 2 detik): sambungannya mati, jadi disambung lagi.
+ * Dihitung dari teksnya, karena bunyi di sekitar bisa mengulang "berpikir". */
+const MACET_MS = 6_000;
 /** Waktu habis: yang sedang bicara boleh selesai selama ini. Izin dari server
  * berlaku 30 detik lebih lama dari waktunya. */
 const TAMBAHAN_MS = 20_000;
@@ -92,13 +105,12 @@ const RAMAI_MS = 15_000;
  * server. */
 const PUTUS_MS = 60_000;
 /** Suara yang belum terkirim sebanyak ini (sekitar 5 detik): sambungannya mati. */
-const MACET = 215_000;
-/** Awal ucapan yang ikut ditulis: sebelum terdeteksi di sini, dan sebelum Google
- * memberi tahu bahwa AI disela. */
+const MACET_BYTE = 215_000;
+/** Awal ucapan yang ikut dikirim dan ditulis: sebelum terdeteksi di sini. */
 const AWAL_MS = 500;
-const AWAL_SELA_MS = 1500;
-/** Pelajar diam selama ini saat AI bicara: tadi bukan menyela. */
-const SELA_DIAM_MS = 1000;
+/** Dilanjutkan: teks ucapan terakhir ditunggu paling lama selama ini, supaya AI
+ * tahu apa yang tadi diucapkan. */
+const TERAKHIR_MS = 3_000;
 /** Selesai: teks ucapan yang masih ditulis ditunggu paling lama selama ini,
  * supaya catatannya tidak mengoreksi teks sementara. */
 const TUNTAS_MS = 8_000;
@@ -197,6 +209,8 @@ export const mulaiObrolan = (
   /** Terakhir kali mikrofonnya tidak kosong, dan pelajar berhenti sebentar. */
   let bunyi = 0;
   let napas = 0;
+  /** Terakhir kali teks ucapannya berubah. */
+  let teksSejak = 0;
   /** Bola ditekan saat bicara: suara setelah itu bukan ucapannya. */
   let selesaiBicara = false;
   /** Menutup obrolan: 1 = AI diminta, 2 = tinggal jawaban terakhir, 3 = AI
@@ -211,13 +225,22 @@ export const mulaiObrolan = (
   let sebabBerhenti = TERPUTUS;
   let dijeda: Promise<unknown> | undefined;
   let ditutup: ReturnType<typeof akhiriNgobrol> | undefined;
+  /** Ucapan AI yang terakhir belum selesai diucapkan. */
+  let terpotong = false;
   const telinga = buatTelinga(tunggu * 1000);
-  /** Selagi AI bicara: sejak kapan pelajar ikut bicara. Kabar dari Google bahwa
-   * AI disela bisa terlambat di jaringan HP. */
-  const telingaSela = buatTelinga(SELA_DIAM_MS);
+  const gema = buatGema();
+  /** Selagi AI bicara: sejak kapan pelajar ikut bicara. Kabar dari
+   * Google bahwa AI disela bisa terlambat di jaringan HP. */
   let selaSejak: number | null = null;
+  /** Google mendengar suara yang asli hanya selagi pelajar bicara, selain itu
+   * sunyi: gema dan suara di sekitar membuatnya salah mengira. */
+  let terbuka = false;
+  /** Yang belum dikirim, paling lama `AWAL_MS`. */
+  let awalan: Int16Array[] = [];
   const kabarUcapan = () => kabar.ucapan(ucapan.filter((u) => u.teks));
   const teksAku = (idUcapan: string, teks: string) => {
+    if (ucapan.find((u) => u.id === idUcapan)?.teks !== teks)
+      teksSejak = performance.now();
     ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
     if (!tutup) kabarUcapan();
   };
@@ -231,11 +254,10 @@ export const mulaiObrolan = (
     k = baru;
     sejak = performance.now();
     selesaiBicara = false;
-    if (k === "siap") {
+    if (k === "siap") diamSejak = sejak;
+    if (k === "siap" || aiBicara()) {
       telinga.ulang();
-      diamSejak = sejak;
-    } else if (aiBicara()) {
-      telingaSela.ulang();
+      terbuka = false;
       selaSejak = null;
     }
     kabar.keadaan(k);
@@ -341,29 +363,44 @@ export const mulaiObrolan = (
     tulisan.selesai();
   };
 
-  const padaMik = (x: Float32Array, laju: number) => {
-    const keras = rms(x);
-    if (keras) bunyi = performance.now();
-    // Sebelum AI bicara tidak dikirim: suara di sekitar bisa membatalkan
-    // sapaannya.
-    // Saat ucapan AI diputar ulang juga tidak: suaranya bisa ikut terekam.
-    if (tutup || tenggat === null || selesaiBicara || k === "ulang") return;
-    const pcm = pcmKirim(x, laju);
+  /** Yang ditulis sama dengan yang didengar AI. */
+  const kirimSuara = (pcm: Int16Array) => {
     tulisan.suara(pcm);
     kirim({
       realtimeInput: {
         audio: { data: keBase64(pcm), mimeType: "audio/pcm;rate=16000" },
       },
     });
+  };
+  const padaMik = (x: Float32Array, laju: number, putar: number) => {
+    const keras = rms(x);
     const ms = (x.length / laju) * 1000;
+    const batasGema = gema.ambang(keras, putar, ms, {
+      aiBicara: aiBicara(),
+      belajar: !terbuka,
+    });
+    if (keras) bunyi = performance.now();
+    // Sebelum AI bicara tidak dikirim: suara di sekitar bisa membatalkan
+    // sapaannya.
+    // Saat ucapan AI diputar ulang juga tidak: suaranya bisa ikut terekam.
+    if (tutup || tenggat === null || selesaiBicara || k === "ulang") return;
+    const pcm = pcmKirim(x, laju);
+    const t = telinga.dengar(keras, ms, batasGema);
+    if (t === "mulai" || t === "lanjut") terbuka = true;
+    else if (t) terbuka = false;
+    awalan.push(pcm);
+    if (terbuka) {
+      awalan.forEach(kirimSuara);
+      awalan = [];
+    } else {
+      kirimSuara(new Int16Array(pcm.length));
+      if (awalan.length * ms > AWAL_MS) awalan.shift();
+    }
     if (aiBicara()) {
-      const t = telingaSela.dengar(keras, ms);
       if (t === "mulai") selaSejak = performance.now();
-      else if (t === "selesai") selaSejak = null;
       return;
     }
     if (k === "bisu" && keras) ke("siap");
-    const t = telinga.dengar(keras, ms);
     if (t === "mulai") {
       akuMulai(AWAL_MS);
       ke("aku");
@@ -377,7 +414,7 @@ export const mulaiObrolan = (
   const detak = () => {
     if (tenggat === null) return;
     const kini = performance.now();
-    if ((ws?.bufferedAmount ?? 0) > MACET) return putus();
+    if ((ws?.bufferedAmount ?? 0) > MACET_BYTE) return putus();
     const lewat = kini - tenggat;
     const baru = Math.max(0, Math.ceil(-lewat / 1000));
     if (baru !== sisa) kabar.sisa((sisa = baru));
@@ -401,7 +438,12 @@ export const mulaiObrolan = (
     if (ditunggu() && kini - Math.max(bunyi, diamSejak) > BISU_MS) ke("bisu");
     if (k === "siap" && kini - sejak > LAMA_MS) ke("lama");
     if (k === "aku" && kini - napas > RAMAI_MS) ke("ramai");
-    if (k === "pikir" && kini - sejak > PIKIR_MS) ke("siap");
+    if (k === "pikir") {
+      const akhir = ucapan.at(-1);
+      if (akhir?.dari !== "aku" || !akhir.teks) {
+        if (kini - sejak > PIKIR_MS) ke("siap");
+      } else if (kini - teksSejak > MACET_MS) putus();
+    }
   };
 
   const terima = (m: PesanGoogle, awal: string) => {
@@ -414,10 +456,10 @@ export const mulaiObrolan = (
       gelembungBaru = true;
       buang = false;
       if (aiBicara()) {
-        const lalu =
-          selaSejak === null ? 0 : performance.now() - selaSejak + AWAL_MS;
-        akuMulai(Math.max(AWAL_SELA_MS, lalu), true);
+        const kini = performance.now();
+        akuMulai(AWAL_MS + kini - (selaSejak ?? kini), true);
         telinga.mulai();
+        terbuka = true;
         ke("aku");
       }
     }
@@ -481,6 +523,7 @@ export const mulaiObrolan = (
 
   /** Hentikan sambungan dan suaranya; obrolannya masih bisa dilanjutkan. */
   const hentikan = () => {
+    terpotong = aiBicara() && (!terkirim || !!suara?.berbunyi());
     lepasSambungan();
     suara?.hentikan();
     akuSelesai();
@@ -496,13 +539,18 @@ export const mulaiObrolan = (
     clearTimeout(ulang);
     try {
       await dijeda;
+      const teksTerakhir = Promise.race([
+        tulisan.tuntas(),
+        new Promise((r) => setTimeout(r, TERAKHIR_MS)),
+      ]);
       const { data } = await lanjutNgobrol(id!, {
         wait: tunggu,
         lostSec: Math.round((performance.now() - berhentiSejak) / 1000),
       });
+      await teksTerakhir;
       mencoba = false;
       if (tutup) return;
-      buka(data, KEMBALI(sebabBerhenti, ucapan));
+      buka(data, KEMBALI(sebabBerhenti, ucapan, terpotong));
     } catch (e) {
       mencoba = false;
       if (tutup) return;

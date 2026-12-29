@@ -11,7 +11,7 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 
 - `lib/ngobrol/`: mesin obrolannya (`obrolan.ts`: izin, giliran, waktu),
   sambungan ke Google (`google.ts`), mikrofon dan pengeras suara (`suara.ts`), kapan pelajar mulai
-  dan selesai bicara (`telinga.ts`), teks ucapan pelajar selagi bicara (`langsung.ts`) dan dari
+  dan selesai bicara (`telinga.ts`), gema suara AI (`gema.ts`), teks ucapan pelajar selagi bicara (`langsung.ts`) dan dari
   rekamannya (`tulisan.ts`), teks tiap keadaan (`tampilan.ts`), tipe data
 - `const/ngobrol.constant.ts`: topik dan kalimat "Coba pakai"
 - `app/(main)/ngobrol/`: menunya di aplikasi
@@ -34,8 +34,14 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 
 ## Aturan dan keputusan
 
-- Yang memutuskan kapan AI menjawab atau berhenti disela adalah Google;
-  `telinga.ts` hanya untuk status di layar.
+- Yang memutuskan kapan AI menjawab atau berhenti disela adalah Google, tetapi ia
+  hanya menerima suara selagi `telinga.ts` mendengar pelajar bicara (ditambah 0,5
+  detik sebelumnya); selain itu sunyi. Tanpa ini suara AI dari speaker HP dan
+  orang di sekitar dikira ucapan pelajar. Yang ditulis sama dengan yang dikirim.
+- `gema.ts` belajar sekeras apa suara AI di mikrofon. Menyela harus dua kali
+  lebih keras dari itu; kalau gemanya besar, menyela dengan mengetuk bola.
+- Ada ucapannya tetapi AI tidak menjawab 6 detik: sambungannya dianggap mati dan
+  disambung lagi (`MACET_MS`).
 - Teks ucapan pelajar datang dari sambungan kedua ke Google, ke model khusus
   menulis (`WORDS_MODEL` di BE), dan muncul selagi ia bicara. Hanya giliran
   pelajar yang dikirim, supaya suara AI tidak ikut tertulis. Tulisan dari model
@@ -43,6 +49,9 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Tiap giliran memakai sambungan tulis baru, dibuka selagi AI menjawab. Di
   sambungan yang sama, ucapan dari giliran sebelumnya bisa tertulis lagi.
 - Tiap giliran didahului 1 detik sunyi. Tanpa itu kata pertamanya bisa hilang.
+- Lanjut setelah jeda menunggu teks ucapan terakhir dulu (paling lama 3 detik), dan
+  AI diberi tahu apakah kalimatnya terpotong atau pelajar belum dijawab. Di BE
+  instruksinya tidak lagi menyuruh mulai dari topiknya.
 - Kabar bahwa AI disela bisa terlambat di jaringan HP, jadi selagi AI bicara
   dicatat kapan pelajar mulai ikut bicara, dan ucapannya diambil dari situ
   (paling lama 4 detik ke belakang).

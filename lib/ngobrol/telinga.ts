@@ -1,33 +1,50 @@
-// Kapan pelajar mulai dan selesai bicara, dari kerasnya suara. Hanya untuk
-// status di layar: yang memutuskan kapan AI menjawab adalah Google.
+// Kapan pelajar mulai dan selesai bicara, dari kerasnya suara. Dipakai untuk
+// status di layar, dan untuk memilih suara yang dikirim ke Google (`obrolan.ts`).
+// Yang memutuskan kapan AI menjawab tetap Google.
 
 /** Suara sependek ini belum dianggap bicara (klik, batuk). */
 const MULAI_MS = 60;
+/** Selagi AI terdengar harus lebih lama: menyela, bukan sisa gemanya. */
+const SELA_MS = 160;
 /** Diam selama ini: waktunya menulis teksnya. Lebih pendek berarti lebih banyak
  * permintaan ke Gemini, yang jatahnya per menit. */
 const JEDA_MS = 800;
 const KERAS_MIN = 0.008;
 /** Bicara = sekian kali lebih keras dari suara latar. */
 const KALI = 3;
+/** Orang lain di dekat HP: jauh lebih pelan dari pelajar, jadi bukan ucapannya.
+ * Dibanding suara pelajar yang paling keras akhir-akhir ini. */
+const DEKAT = 0.2;
+/** Patokannya turun setengah tiap sekitar 20 detik, supaya yang tadinya keras
+ * lalu pelan tetap terdengar. */
+const LUPA = 0.9993;
 
 export const buatTelinga = (tungguMs: number) => {
   let latar = 0.004;
+  let pelajar = 0;
   let suara = 0;
   let diam = 0;
   let bicara = false;
   let jeda = true;
   return {
-    /** Satu potongan suara: kerasnya (RMS) dan panjangnya. */
+    /** Satu potongan suara: kerasnya (RMS), panjangnya, dan batas dari gema
+     * suara AI (`gema.ts`). */
     dengar: (
       keras: number,
       ms: number,
+      gema = 0,
     ): "mulai" | "jeda" | "lanjut" | "selesai" | null => {
       // Suara latar cepat turun dan pelan naik, supaya ucapan tidak dihitung.
-      const ikut = keras < latar ? 0.1 : 0.002;
-      latar += (keras - latar) * ikut;
-      suara = keras > Math.max(KERAS_MIN, latar * KALI) ? suara + ms : 0;
-      diam = suara >= MULAI_MS ? 0 : diam + ms;
-      if (suara >= MULAI_MS) {
+      // Gema bukan suara latar.
+      if (keras < latar) latar += (keras - latar) * 0.1;
+      else if (!gema) latar += (keras - latar) * 0.002;
+      const batas = Math.max(KERAS_MIN, latar * KALI, pelajar * DEKAT, gema);
+      suara = keras > batas ? suara + ms : 0;
+      if (!gema) pelajar *= LUPA;
+      const cukup = suara >= (gema && !bicara ? SELA_MS : MULAI_MS);
+      diam = cukup ? 0 : diam + ms;
+      if (cukup && !gema) pelajar = Math.max(pelajar, keras);
+      if (cukup) {
         const lanjut = jeda;
         jeda = false;
         if (bicara) return lanjut ? "lanjut" : null;
