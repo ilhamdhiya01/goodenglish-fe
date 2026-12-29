@@ -52,9 +52,11 @@ const Level = () => {
               <b>{l.nama}</b>
               <span>{l.minggu} minggu</span>
               <em>{l.contoh}</em>
-              {i === 0 && <Gegi mood="senang" size={300} className="dasar" />}
+              {i === 0 && (
+                <Gegi mood="senang" size={300} lazy className="dasar" />
+              )}
               {i === LEVEL.length - 1 && (
-                <Gegi mood="berhasil" size={300} className="puncak" />
+                <Gegi mood="berhasil" size={300} lazy className="puncak" />
               )}
             </li>
           ))}

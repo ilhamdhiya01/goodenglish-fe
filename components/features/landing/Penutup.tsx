@@ -29,7 +29,7 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
           </a>
         </div>
       </div>
-      <Gegi mood="senang" size={300} />
+      <Gegi mood="senang" size={300} lazy />
     </div>
     <div className="kaki-h">
       <div className="wrap">

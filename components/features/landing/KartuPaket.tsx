@@ -43,7 +43,7 @@ const isiPaket = (simulasi: boolean): Isi[] => [
 const GAMBAR = {
   basic: (
     <>
-      <Gegi mood="belajar" size={300} className="gegi" />
+      <Gegi mood="belajar" size={300} lazy className="gegi" />
       <p className="hafal">
         <b>borrow</b>meminjam
       </p>
@@ -53,7 +53,7 @@ const GAMBAR = {
   premium: (
     <>
       <i className="atap-k" />
-      <Gegi mood="bicara" size={300} className="gegi napas" />
+      <Gegi mood="bicara" size={300} lazy className="gegi napas" />
       <p className="ucap">What can I get for you?</p>
       <p className="ucap aku">Two lattes, please.</p>
     </>
