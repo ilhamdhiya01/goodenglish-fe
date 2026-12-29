@@ -222,7 +222,7 @@ const TokenManager = React.memo(() => {
       });
       if (!ok) return;
       try {
-        await handleUpdate({ id: t.id, values: isiPaket(jenis) });
+        await handleUpdate({ id: t.id, values: isiPaket(jenis, t.menus) });
         toast.success(`${nama} aktif untuk ${t.label}`);
       } catch {
         // Error toast is shown by useUpdateToken.

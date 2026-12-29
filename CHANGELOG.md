@@ -54,6 +54,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 - Admin, Ngobrol Live: AI menunggu 3 detik lebih lama kalau kamu berhenti di tengah kalimat, jadi tidak lagi memotong saat kamu mencari kata.
 - Admin, catatan Ngobrol Live: koreksi berisi bagian kalimat yang salah saja, dan lebih jarang menyalahkan kalimat yang sudah benar. `[butuh BE]`
+- Admin: izin Ngobrol Live yang sudah diberikan ke pelajar tidak hilang lagi saat paketnya diganti ke Basic atau Premium.
 - Admin, Ngobrol Live: lancar tanpa earphone. Suara AI dari speaker dan orang di sekitar tidak lagi dikira ucapan pelajar, jaringan yang mati lebih cepat disambung lagi, dan setelah jeda AI melanjutkan yang terakhir dibahas. `[butuh BE]`
 - Admin, Ngobrol Live: ucapan dari giliran sebelumnya tidak tertulis lagi, dan awal kalimat yang menyela AI tidak hilang di jaringan yang lambat. `[butuh BE]`
 - Ngobrol Live di Safari pada laptop tidak lagi merekam lewat earphone Bluetooth, yang membuat AI dan teksnya salah dengar. Sekarang memakai mikrofon laptop, sama seperti di Chrome.

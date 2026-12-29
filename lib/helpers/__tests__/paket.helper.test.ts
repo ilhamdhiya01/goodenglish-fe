@@ -31,4 +31,12 @@ describe("isiPaket", () => {
     expect(b.expiresAt).toBeNull();
     expect(b).not.toHaveProperty("aiDailyLimit");
   });
+
+  it("ganti paket: izin Ngobrol Live dari admin tetap, tanpa menambah menu lain", () => {
+    for (const jenis of ["basic", "premium"] as const)
+      expect(
+        isiPaket(jenis, ["plan", "ai", "ngobrol"]).menus.toSorted(),
+      ).toEqual([...isiPaket(jenis).menus, "ngobrol"].toSorted());
+    expect(isiPaket("premium", ["plan"]).menus).not.toContain("ngobrol");
+  });
 });

@@ -246,7 +246,9 @@ const TokenForm = React.memo(
                     <Button
                       key={p}
                       variant="outline"
-                      onClick={() => setValues({ ...values, ...isiPaket(p) })}
+                      onClick={() =>
+                        setValues({ ...values, ...isiPaket(p, values.menus) })
+                      }
                     >
                       {PAKET[p].nama}
                     </Button>
