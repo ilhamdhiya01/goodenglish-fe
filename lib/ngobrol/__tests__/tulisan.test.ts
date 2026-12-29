@@ -127,4 +127,76 @@ describe("buatTulisan", () => {
     t.selesai();
     expect(lama(tulis.mock.lastCall![0])).toBeLessThan(60_500);
   });
+
+  describe("dengan teks langsung", () => {
+    let teks: string;
+    let utuh: boolean;
+    const g = {
+      suara: vi.fn(),
+      teks: () => teks,
+      utuh: () => utuh,
+      selesai: async () => {},
+    };
+    const l = { mulai: vi.fn(() => g), tutup: vi.fn() };
+    const buatLangsung = () => {
+      const t = buatTulisan(tulis, onTeks);
+      t.pakai(l);
+      t.mulai("a", 500);
+      t.suara(rekam(1000));
+      return t;
+    };
+    beforeEach(() => {
+      teks = "I like rice.";
+      utuh = true;
+    });
+
+    it("diucapkan tanpa jeda: rekamannya tidak dikirim", async () => {
+      const t = buatLangsung();
+      expect(g.suara).toHaveBeenCalledOnce();
+      t.jeda();
+      t.selesai();
+      t.pakai(null);
+      await t.tuntas();
+      await beres();
+      expect(tulis).not.toHaveBeenCalled();
+      expect(l.tutup).toHaveBeenCalledOnce();
+    });
+
+    it("tidak ada yang keluar: ditulis dari rekamannya", async () => {
+      teks = "";
+      utuh = false;
+      const t = buatLangsung();
+      t.jeda();
+      expect(tulis).toHaveBeenCalledOnce();
+      jawab[0]({ text: "I like rice.", final: true });
+      await beres();
+      t.selesai();
+      await t.tuntas();
+      expect(tulis).toHaveBeenCalledOnce();
+      expect(onTeks).toHaveBeenLastCalledWith("a", "I like rice.");
+    });
+
+    it("terpotong jeda: dirapikan, kecuali hasilnya jauh lebih pendek", async () => {
+      teks = "computer say more slowly please";
+      utuh = false;
+      let t = buatLangsung();
+      t.jeda();
+      expect(tulis).not.toHaveBeenCalled();
+      t.selesai();
+      await beres();
+      jawab[0]({ text: "Could you say more slowly, please?", final: true });
+      await t.tuntas();
+      expect(onTeks.mock.calls).toEqual([
+        ["a", "Could you say more slowly, please?"],
+      ]);
+
+      teks = "I like fried chicken and rice. Yes, I cook every morning.";
+      t = buatLangsung();
+      t.selesai();
+      await beres();
+      jawab[1]({ text: "I like fried chicken and rice.", final: true });
+      await t.tuntas();
+      expect(onTeks).toHaveBeenCalledOnce();
+    });
+  });
 });

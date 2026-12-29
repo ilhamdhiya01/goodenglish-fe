@@ -17,10 +17,15 @@ export interface GooglePalsu {
   putus: () => Promise<void>;
 }
 
-/** `sapaan`: yang diucapkan AI tiap kali tersambung, berurutan. */
+/** Izin untuk sambungan yang menulis ucapan pelajar. */
+export const IZIN_TULIS = { token: "auth-tulis", model: "tulis" };
+
+/** `sapaan`: yang diucapkan AI tiap kali tersambung, berurutan. `ucapan`: yang
+ * tertulis selagi pelajar bicara. */
 export const pasangGoogle = async (
   page: Page,
   sapaan: string[],
+  ucapan: string,
 ): Promise<GooglePalsu> => {
   const isyarat: string[] = [];
   let ws: WebSocketRoute | undefined;
@@ -37,6 +42,22 @@ export const pasangGoogle = async (
     kirim({ serverContent: { turnComplete: true } });
   };
   await page.routeWebSocket(/BidiGenerateContent/, (baru) => {
+    if (baru.url().includes(IZIN_TULIS.token)) {
+      let bicara = false;
+      return baru.onMessage((m) => {
+        const x = JSON.parse(m.toString());
+        if (x.setup) return baru.send(JSON.stringify({ setupComplete: {} }));
+        if (x.realtimeInput?.audioStreamEnd) bicara = false;
+        else if (!bicara) {
+          bicara = true;
+          baru.send(
+            JSON.stringify({
+              serverContent: { inputTranscription: { text: ucapan } },
+            }),
+          );
+        }
+      });
+    }
     ws = baru;
     const sapa = sapaan[n++];
     baru.onMessage((m) => {

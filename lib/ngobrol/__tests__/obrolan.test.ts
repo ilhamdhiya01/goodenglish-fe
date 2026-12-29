@@ -29,6 +29,7 @@ vi.mock("../suara", async (asli) => ({
 class WsPalsu {
   static akhir: WsPalsu;
   static jumlah = 0;
+  static semua: WsPalsu[] = [];
   onopen?: () => void;
   onmessage?: (e: { data: ArrayBuffer }) => void;
   onclose?: (e: { code: number; reason: string }) => void;
@@ -37,6 +38,7 @@ class WsPalsu {
   constructor(public url: string) {
     WsPalsu.akhir = this;
     WsPalsu.jumlah++;
+    WsPalsu.semua.push(this);
   }
   send(x: string) {
     this.dikirim.push(JSON.parse(x));
@@ -195,6 +197,48 @@ describe("mulaiObrolan", () => {
     expect(teks()).toEqual(["Hi! How are you?", "I am fine", "Great!"]);
     ws.terima(suaraAi(" Why?"));
     expect(teks()?.at(-1)).toBe("Great! Why?");
+  });
+
+  it("teks pelajar muncul selagi ia bicara, dan sambungannya ikut ditutup", async () => {
+    vi.mocked(mulaiNgobrol).mockResolvedValue({
+      data: {
+        id: "s1",
+        token: "auth/x",
+        model: "gemini-4-live",
+        words: { token: "auth/w", model: "tulis" },
+        remainingSec: 300,
+      },
+    } as Awaited<ReturnType<typeof mulaiNgobrol>>);
+    const semula = WsPalsu.semua.length;
+    const { o, ws: akhir } = await tersambung();
+    const tulis = WsPalsu.semua[semula];
+    expect(tulis.url).toContain("auth%2Fw");
+    tulis.terima({ setupComplete: {} });
+    giliranku(akhir);
+    expect(tulis.dikirim).toHaveLength(0); // suara AI tidak ikut ditulis
+    bicara(500);
+    expect(tulis.dikirim.length).toBeGreaterThan(20);
+    tulis.terima({
+      serverContent: { interimInputTranscription: { text: " I am" } },
+    });
+    expect(kini()).toBe("aku");
+    expect(kabar.ucapan.mock.lastCall?.[0].at(-1)).toMatchObject({
+      dari: "aku",
+      teks: "I am",
+    });
+    tulis.terima({
+      serverContent: { inputTranscription: { text: " I am fine." } },
+    });
+    bicara(1100, 0);
+    akhir.terima(suaraAi("Great!"));
+    o.jeda();
+    await beres();
+    expect(tulisNgobrol).not.toHaveBeenCalled();
+    expect(tulis.ditutup).toBe(true);
+    expect(jedaNgobrol).toHaveBeenCalledWith(
+      "s1",
+      expect.arrayContaining([{ role: "user", text: "I am fine." }]),
+    );
   });
 
   it("suara mikrofon tidak dikirim sebelum AI menyapa", async () => {

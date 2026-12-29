@@ -9,6 +9,8 @@ import {
   tulisNgobrol,
 } from "@/services/ngobrol.service";
 
+import { type PesanGoogle, sambungGoogle } from "./google";
+import { buatLangsung } from "./langsung";
 import type {
   Bantuan,
   BarisNgobrol,
@@ -33,8 +35,6 @@ import { buatTulisan } from "./tulisan";
 // Satu obrolan: buka mikrofon, minta izin ke server, lalu sambung langsung ke
 // Gemini Live. Tanpa React, supaya bisa dites dengan sambungan palsu.
 
-const ALAMAT =
-  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=";
 const SAPA =
   "[The learner is ready. Greet them in one short sentence and ask your first question.]";
 const isiObrolan = (ucapan: Ucapan[]) =>
@@ -103,18 +103,6 @@ const TUNTAS_MS = 8_000;
 /** Batas yang diterima server. */
 const MAKS_BARIS = 200;
 const MAKS_HURUF = 1000;
-
-/** Yang dipakai dari pesan Google. */
-interface PesanGoogle {
-  setupComplete?: object;
-  serverContent?: {
-    interrupted?: boolean;
-    turnComplete?: boolean;
-    generationComplete?: boolean;
-    outputTranscription?: { text?: string };
-    modelTurn?: { parts?: { inlineData?: { data?: string } }[] };
-  };
-}
 
 export interface HasilObrolan {
   id: string;
@@ -223,12 +211,13 @@ export const mulaiObrolan = (
   let ditutup: ReturnType<typeof akhiriNgobrol> | undefined;
   const telinga = buatTelinga(tunggu * 1000);
   const kabarUcapan = () => kabar.ucapan(ucapan.filter((u) => u.teks));
+  const teksAku = (idUcapan: string, teks: string) => {
+    ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
+    if (!tutup) kabarUcapan();
+  };
   const tulisan = buatTulisan(
     async (audio, draf) => (await tulisNgobrol(id!, audio, draf)).data,
-    (idUcapan, teks) => {
-      ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
-      if (!tutup) kabarUcapan();
-    },
+    teksAku,
   );
 
   const ke = (baru: Keadaan) => {
@@ -284,6 +273,7 @@ export const mulaiObrolan = (
     if (tutup) return;
     bereskan();
     akuSelesai();
+    tulisan.pakai(null);
     if (!id) return kabar.gagal({ kode: "" });
     const kira = total - sisa;
     if (kira >= DETIK_TERHITUNG) {
@@ -302,6 +292,7 @@ export const mulaiObrolan = (
   };
   const batal = async () => {
     if (!tutup) bereskan();
+    tulisan.pakai(null);
     if (id) await tutupDiServer(id).catch(() => {});
   };
   const gagal = async (g: GagalMulai) => {
@@ -460,22 +451,15 @@ export const mulaiObrolan = (
     gelembungBaru = true;
     terkirim = buang = false;
     penutup = 0;
-    ws = new WebSocket(ALAMAT + encodeURIComponent(izin.token));
-    ws.binaryType = "arraybuffer";
-    ws.onopen = () => kirim({ setup: { model: `models/${izin.model}` } });
-    ws.onmessage = (e: MessageEvent<string | ArrayBuffer>) =>
-      terima(
-        JSON.parse(
-          typeof e.data === "string"
-            ? e.data
-            : new TextDecoder().decode(e.data),
-        ),
-        awal,
-      );
-    ws.onclose = (e) => {
-      console.warn("[ngobrol]", e.code, e.reason);
-      putus();
-    };
+    tulisan.pakai(izin.words && buatLangsung(izin.words, teksAku));
+    ws = sambungGoogle(
+      izin,
+      (m) => terima(m, awal),
+      (e) => {
+        console.warn("[ngobrol]", e.code, e.reason);
+        putus();
+      },
+    );
   };
 
   /** Hentikan sambungan dan suaranya; obrolannya masih bisa dilanjutkan. */
@@ -483,6 +467,7 @@ export const mulaiObrolan = (
     lepasSambungan();
     suara?.hentikan();
     akuSelesai();
+    tulisan.pakai(null);
     aiLengkap();
     berhentiSejak = performance.now();
   };

@@ -99,6 +99,8 @@ export interface IzinNgobrol {
   id: string;
   token: string;
   model: string;
+  /** Untuk sambungan kedua, yang menulis ucapan pelajar selagi ia bicara. */
+  words: { token: string; model: string } | null;
   remainingSec: number;
 }
 

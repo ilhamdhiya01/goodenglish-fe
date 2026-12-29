@@ -1,17 +1,25 @@
+import type { GiliranLangsung, Langsung } from "./langsung";
 import { LAJU_KIRIM, wav } from "./suara";
 
-// Teks ucapan pelajar, ditulis Gemini dari rekaman gilirannya, atau Whisper
-// milik sendiri kalau Gemini gagal. Dikirim di tiap jeda supaya teksnya cepat
-// muncul; setelah gilirannya selesai dikirim sekali lagi, kalau ada tambahan
-// atau yang tadi baru teks cepat dari Whisper.
+// Teks ucapan pelajar. Biasanya muncul selagi ia bicara (`langsung.ts`). Yang
+// terpotong jeda ditulis per potongan, tanpa tahu kalimat lengkapnya, jadi
+// setelah gilirannya selesai dirapikan server dari rekaman utuhnya. Kalau tidak
+// ada teks langsung, rekamannya dikirim di tiap jeda, dan setelah gilirannya
+// selesai sekali lagi kalau ada tambahan atau yang tadi baru teks cepat dari
+// Whisper.
 
 /** Ucapan sebelum "mulai" terdeteksi ikut disimpan, paling lama sekian. */
 const EKOR_MS = 1500;
 /** Server menerima paling lama 60 detik.
- * shortcut: sisa ucapan yang lebih panjang tidak tertulis; potong jadi beberapa
- * rekaman kalau ada pelajar yang bicara selama itu tanpa berhenti. */
+ * shortcut: tanpa teks langsung, sisa ucapan yang lebih panjang tidak tertulis;
+ * potong jadi beberapa rekaman kalau ada yang bicara selama itu tanpa berhenti. */
 const MAKS_MS = 59_000;
 
+/** Tulisan dari rekaman kadang kehilangan kalimat yang lebih pelan: yang jauh
+ * lebih pendek dari teks langsungnya tidak dipakai. */
+const LENGKAP = 0.75;
+
+const kata = (teks: string) => teks.split(/\s+/).filter(Boolean).length;
 const panjang = (ms: number) => (ms * LAJU_KIRIM) / 1000;
 
 /** `final` = sudah ditulis dengan teliti, tidak perlu dikirim lagi. */
@@ -24,6 +32,7 @@ interface Giliran {
   id: string;
   pcm: Int16Array[];
   n: number;
+  langsung?: GiliranLangsung | null;
   /** Sedang ditulis server. */
   jalan: boolean;
   /** Ada jeda baru selama itu. */
@@ -43,6 +52,7 @@ export const buatTulisan = (
   let ekor: Int16Array[] = [];
   let g: Giliran | null = null;
   let semua: Promise<unknown> = Promise.resolve();
+  let langsung: Langsung | null = null;
 
   const kirim = async (x: Giliran, draf: boolean) => {
     if (x.jalan) {
@@ -54,25 +64,40 @@ export const buatTulisan = (
     try {
       const r = await tulis(wav(x.pcm), draf);
       x.beres = r.final && !x.tambah;
-      onTeks(x.id, r.text);
+      const ada = x.langsung?.teks();
+      if (!ada || (!draf && kata(r.text) >= kata(ada) * LENGKAP))
+        onTeks(x.id, r.text);
     } catch (e) {
       console.warn("[ngobrol] teks", e instanceof Error ? e.message : e);
     }
     x.jalan = false;
     // Yang teliti sudah dicoba: selesai, berhasil atau tidak.
-    if (!draf) return;
+    if (!draf || x.langsung?.utuh()) return;
     if (x.tutup) {
       if (x.lagi || !x.beres) await kirim(x, false);
     } else if (x.lagi) await kirim(x, true);
   };
-  const antre = (x: Giliran, draf: boolean) => {
-    semua = Promise.all([semua, kirim(x, draf)]);
+  const antre = (p: Promise<unknown>) => {
+    semua = Promise.all([semua, p]);
+  };
+  const tutup = async (x: Giliran) => {
+    if (x.langsung) await x.langsung.selesai();
+    x.tutup = true;
+    if (!x.jalan && !x.beres && !x.langsung?.utuh()) await kirim(x, false);
   };
 
   return {
+    /** Sambungan teks langsung yang baru, atau `null`. Yang lama ditutup setelah
+     * teks terakhirnya datang. */
+    pakai: (baru: Langsung | null) => {
+      const lama = langsung;
+      langsung = baru;
+      if (lama) void semua.then(lama.tutup);
+    },
     /** Tiap potongan suara mikrofon. */
     suara: (pcm: Int16Array) => {
       if (g) {
+        g.langsung?.suara(pcm);
         if (g.n >= panjang(MAKS_MS)) return;
         g.pcm.push(pcm);
         g.n += pcm.length;
@@ -101,11 +126,12 @@ export const buatTulisan = (
         tambah: false,
         beres: false,
         tutup: false,
+        langsung: langsung?.mulai(id, pcm),
       };
     },
     /** Jeda pendek: teks sementara. */
     jeda: () => {
-      if (g) antre(g, true);
+      if (g && !g.langsung?.teks()) antre(kirim(g, true));
     },
     /** Bicara lagi setelah jeda: yang sudah ditulis belum lengkap. */
     lanjut: () => {
@@ -118,8 +144,7 @@ export const buatTulisan = (
       if (!g) return;
       const x = g;
       g = null;
-      x.tutup = true;
-      if (!x.jalan && !x.beres) antre(x, false);
+      antre(tutup(x));
     },
     /** Selesai setelah semua yang dikirim sudah ditulis. */
     tuntas: () => semua,

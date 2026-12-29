@@ -9,9 +9,10 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 
 ## Lingkup
 
-- `lib/ngobrol/`: mesin obrolannya (`obrolan.ts`: izin, sambungan ke Google,
-  giliran, waktu), mikrofon dan pengeras suara (`suara.ts`), kapan pelajar mulai
-  dan selesai bicara (`telinga.ts`), teks ucapan pelajar (`tulisan.ts`), teks tiap keadaan (`tampilan.ts`), tipe data
+- `lib/ngobrol/`: mesin obrolannya (`obrolan.ts`: izin, giliran, waktu),
+  sambungan ke Google (`google.ts`), mikrofon dan pengeras suara (`suara.ts`), kapan pelajar mulai
+  dan selesai bicara (`telinga.ts`), teks ucapan pelajar selagi bicara (`langsung.ts`) dan dari
+  rekamannya (`tulisan.ts`), teks tiap keadaan (`tampilan.ts`), tipe data
 - `const/ngobrol.constant.ts`: topik dan kalimat "Coba pakai"
 - `app/(main)/ngobrol/`: menunya di aplikasi
 - `services/ngobrol.service.ts`: panggilan ke BE
@@ -35,13 +36,20 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 
 - Yang memutuskan kapan AI menjawab atau berhenti disela adalah Google;
   `telinga.ts` hanya untuk status di layar.
-- Tulisan ucapan pelajar dari Google sengaja tidak ditampilkan: sering beda
-  dengan yang diucapkan. Gantinya rekamannya dikirim di tiap jeda 0,8 detik ke
-  model kecil Gemini (`HELP_MODEL` di BE), yang jauh lebih paham logat Indonesia
-  daripada Whisper milik sendiri. Whisper hanya cadangan kalau Gemini gagal.
-  Salah grammar tidak dibetulkan, dan kalimat Indonesia ditulis Indonesia.
-- Pertanyaan AI tidak ikut dikirim saat menulis ucapan: dengan itu Gemini
-  mengarang jawaban dari rekaman yang kosong.
+- Teks ucapan pelajar datang dari sambungan kedua ke Google, ke model khusus
+  menulis (`WORDS_MODEL` di BE), dan muncul selagi ia bicara. Hanya giliran
+  pelajar yang dikirim, supaya suara AI tidak ikut tertulis. Tulisan dari model
+  yang diajak ngobrol tidak dipakai: datangnya baru saat AI menjawab.
+- Tiap giliran didahului 1 detik sunyi. Tanpa itu kata pertamanya bisa hilang dan
+  sisa giliran sebelumnya ikut tertulis.
+- Yang menentukan potongannya Google, bukan aplikasi: kalau satu giliran dipaksa
+  jadi satu potongan, akhirnya hilang dan muncul di giliran berikutnya.
+- Giliran yang terpotong jeda ditulis per potongan, jadi awalnya bisa salah.
+  Setelah selesai dirapikan dari rekaman utuhnya (`HEAR_MODEL` di BE). Hasil yang
+  jauh lebih pendek tidak dipakai: kalimat yang pelan bisa hilang dari sana.
+  Tanpa teks langsung, rekamannya juga dikirim di tiap jeda 0,8 detik. Whisper
+  hanya cadangan terakhir.
+- Salah grammar tidak dibetulkan, dan kalimat Indonesia ditulis Indonesia.
 - Dalam satu kalimat campuran, kata Indonesianya bisa salah tulis.
 - Pelajar bicara bahasa Indonesia: AI membantu dalam bahasa Indonesia, lalu bertanya lagi dalam bahasa
   Inggris. Aturannya di BE (`ngobrol.prompt.ts`), jadi balasan AI di layar bisa berisi dua bahasa.
@@ -68,7 +76,7 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Server menyimpan teks obrolannya, bukan suaranya. Browser mengirimnya saat jeda
   dan saat selesai, lalu server menyusun catatannya sendiri. Jadi catatannya
   tetap jadi walaupun halamannya ditutup.
-- Sebelum dikirim, teks ucapan terakhir ditunggu paling lama 4 detik (`TUNTAS_MS`),
+- Sebelum dikirim, teks ucapan terakhir ditunggu paling lama 8 detik (`TUNTAS_MS`),
   supaya yang dikoreksi bukan teks sementara. Halaman yang ditutup tidak menunggu.
 - Koreksi masuk Buku kesalahanku saat riwayat diambil (`useRiwayatNgobrol.ts`),
   satu kali per obrolan; server yang mencatat sudah atau belum. "Aku tidak

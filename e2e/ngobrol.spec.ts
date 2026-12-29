@@ -2,7 +2,12 @@ import type { Page } from "@playwright/test";
 
 import { openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { bersuara, pasangGoogle, pasangMik } from "./support/google-palsu";
+import {
+  bersuara,
+  IZIN_TULIS,
+  pasangGoogle,
+  pasangMik,
+} from "./support/google-palsu";
 import { API, ngobrolSession } from "./support/mock-api";
 
 // Ngobrol Live dari awal sampai catatannya, dengan Google, server, dan
@@ -37,7 +42,7 @@ const NOTES = {
 type Baris = { role: string; text: string };
 
 /** Server tiruan. `usedSec` 65: cukup lama untuk dicatat. */
-const pasangServer = async (page: Page) => {
+const pasangServer = async (page: Page, words: typeof IZIN_TULIS | null) => {
   const s = {
     dipanggil: [] as string[],
     transkrip: [] as Baris[],
@@ -56,6 +61,7 @@ const pasangServer = async (page: Page) => {
       id: "s1",
       token: "auth/x",
       model: "gemini-4-live",
+      words,
       remainingSec: 300,
     };
     if (req.method() === "GET")
@@ -104,10 +110,14 @@ const tekan = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).last().click();
 
 /** Sampai AI menyapa dan giliran pelajar. */
-const mulai = async (page: Page, sapaan: string[]) => {
+const mulai = async (
+  page: Page,
+  sapaan: string[],
+  words: typeof IZIN_TULIS | null = IZIN_TULIS,
+) => {
   await pasangMik(page);
-  const google = await pasangGoogle(page, sapaan);
-  const server = await pasangServer(page);
+  const google = await pasangGoogle(page, sapaan, UCAPAN);
+  const server = await pasangServer(page, words);
   await openApp(page, "/ngobrol");
   await page.getByRole("button", { name: "Mulai ngobrol" }).last().click();
   await tekan(page, "Izinkan mikrofon");
@@ -128,6 +138,8 @@ test("ngobrol, dijeda, dilanjutkan, diakhiri, lalu catatan dan riwayatnya", asyn
   google.bicara("You wake up at six! That is early.");
   await expect(page.getByText("That is early.")).toBeVisible();
   await status(page, "Giliranmu");
+
+  expect(server.dipanggil).not.toContain("/transcribe");
 
   await tekan(page, "Jeda");
   await status(page, "Dijeda");
@@ -179,11 +191,12 @@ test("sambungan putus: menyambung sendiri, obrolannya tidak hilang", async ({
   expect(google.isyarat.at(-1)).toContain("The connection dropped");
 });
 
-test("halaman ditinggal di tengah obrolan: teksnya tetap sampai ke server", async ({
+test("tanpa teks langsung, lalu halaman ditinggal: teksnya tetap sampai ke server", async ({
   page,
 }) => {
-  const { server } = await mulai(page, [SAPA]);
+  const { server } = await mulai(page, [SAPA], null);
   await jawab(page);
+  expect(server.dipanggil).toContain("/transcribe");
   // Halamannya tidak benar-benar ditutup: page.route tidak melihat permintaan
   // `keepalive` dari halaman yang sudah pergi.
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
