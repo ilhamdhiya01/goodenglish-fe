@@ -40,6 +40,13 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
   orang di sekitar dikira ucapan pelajar. Yang ditulis sama dengan yang dikirim.
 - `gema.ts` belajar sekeras apa suara AI di mikrofon. Menyela harus dua kali
   lebih keras dari itu; kalau gemanya besar, menyela dengan mengetuk bola.
+- Berhenti di tengah kalimat (`mikir.ts` melihat teksnya: belum ada titik, atau
+  berakhir dengan "because", "let me think", dan sejenisnya): AI menunggu 3 detik
+  lebih lama (`MIKIR_MS`). Selama itu Google tidak dikirimi apa-apa, karena ia
+  menghitung diam dari suara yang diterimanya. Saat pelajar lanjut, hanya 0,12
+  detik sebelumnya yang ikut dikirim (`AWAL_LANJUT_MS`); dengan 0,5 detik AI
+  menyahut tepat saat pelajar lanjut kalau pilihan tunggunya 1 detik. Tanpa teks
+  langsung (jatah Google habis), lamanya kembali seperti biasa.
 - Ada ucapannya tetapi AI tidak menjawab 6 detik: sambungannya dianggap mati dan
   disambung lagi (`MACET_MS`).
 - Teks ucapan pelajar datang dari sambungan kedua ke Google, ke model khusus
@@ -98,8 +105,10 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
   satu kali per obrolan; server yang mencatat sudah atau belum. "Aku tidak
   bilang begitu" disimpan di server dan mengurangi catatannya di buku itu.
 - Koreksi tidak dibatasi jumlahnya. AI menilai tiap kalimat pelajar, lalu server
-  menampilkan yang salah, dari yang paling penting (`importance`). Hanya kalimat
-  yang sama persis yang digabung ("Ini muncul 2 kali"). Tidak ditampilkan: gaya
+  menampilkan yang salah, dari yang paling penting (`importance`). Yang tampil
+  bagian yang salah saja, bukan seluruh kalimatnya; bagian yang pendek diberi
+  kata di sekitarnya oleh server (`around`), supaya masih jelas di Ulang. Hanya
+  bagian yang sama persis yang digabung ("Ini muncul 2 kali"). Tidak ditampilkan: gaya
   santai, kata yang terulang, dan yang mungkin salah dengar. Kutipan yang tidak
   ada di teks pelajar dibuang.
 - Kata yang salah dan yang dibetulkan ditandai di aplikasi dengan membandingkan

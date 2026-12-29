@@ -74,8 +74,8 @@ const kabar = {
   sisaLanjut: vi.fn(),
 };
 let jalan: KendaliObrolan[] = [];
-const mulai = () => {
-  const o = mulaiObrolan({ topik: "makanan", level: "pre", tunggu: 1 }, kabar);
+const mulai = (tunggu: 1 | 3 = 1) => {
+  const o = mulaiObrolan({ topik: "makanan", level: "pre", tunggu }, kabar);
   jalan.push(o);
   return o;
 };
@@ -99,8 +99,8 @@ const bicara = (ms: number, keras = 0.2, putar = 0) => {
 const kini = () => kabar.keadaan.mock.lastCall?.[0];
 
 /** Sampai AI menyapa. */
-const tersambung = async () => {
-  const o = mulai();
+const tersambung = async (tunggu?: 1 | 3) => {
+  const o = mulai(tunggu);
   await beres();
   const ws = WsPalsu.akhir;
   ws.onopen?.();
@@ -344,6 +344,10 @@ describe("mulaiObrolan", () => {
   });
 
   it("tidak dijawab walaupun ada ucapannya: disambung lagi, tidak berputar-putar", async () => {
+    vi.mocked(tulisNgobrol).mockResolvedValue({
+      data: { text: "I am fine.", final: true, sure: true },
+      message: "",
+    });
     const { ws } = await tersambung();
     giliranku(ws);
     bicara(500);
@@ -360,8 +364,52 @@ describe("mulaiObrolan", () => {
     }
     expect(kini()).toBe("putus");
     expect(isyarat(await tersambungLagi())[0]).toMatch(
-      /Learner: I am fine\n.*The learner spoke last and you have not answered yet/,
+      /Learner: I am fine\.\n.*The learner spoke last and you have not answered yet/,
     );
+  });
+
+  it("berhenti di tengah kalimat: AI menunggu lebih lama, tapi tidak selamanya", async () => {
+    vi.mocked(tulisNgobrol).mockResolvedValue({
+      data: { text: "I like it because", final: true, sure: true },
+      message: "",
+    });
+    const { ws } = await tersambung();
+    giliranku(ws);
+    bicara(500);
+    bicara(900, 0);
+    await beres();
+    const n = ws.dikirim.length;
+    bicara(2000, 0);
+    expect(ws.dikirim).toHaveLength(n); // Google belum menghitung diamnya
+    expect(kini()).toBe("aku");
+    bicara(200); // lanjut bicara: terkirim dari awal katanya
+    expect(ws.dikirim.length).toBeGreaterThan(n + 10);
+    // Sunyi sebelumnya tidak ikut: Google mengira gilirannya selesai.
+    expect(ws.dikirim.length).toBeLessThan(n + 16);
+    bicara(900, 0);
+    await beres();
+    await vi.advanceTimersByTimeAsync(3_000);
+    bicara(300, 0);
+    expect(kini()).toBe("pikir");
+  });
+
+  it("kalimat yang tidak dilanjutkan, tunggu 3 detik: tidak dianggap macet", async () => {
+    vi.mocked(tulisNgobrol).mockResolvedValue({
+      data: { text: "I like it because", final: true, sure: true },
+      message: "",
+    });
+    const { ws } = await tersambung(3);
+    giliranku(ws);
+    bicara(500);
+    bicara(900, 0);
+    await beres();
+    await vi.advanceTimersByTimeAsync(2_900);
+    bicara(20, 0);
+    await vi.advanceTimersByTimeAsync(200);
+    bicara(2_400, 0);
+    expect(kini()).toBe("pikir");
+    await vi.advanceTimersByTimeAsync(3_300);
+    expect(kini()).toBe("pikir");
   });
 
   it("bunyi yang bukan ucapan tidak meninggalkan gelembung kosong", async () => {

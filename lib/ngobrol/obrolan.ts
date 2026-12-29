@@ -12,6 +12,7 @@ import {
 import { buatGema } from "./gema";
 import { type PesanGoogle, sambungGoogle } from "./google";
 import { buatLangsung } from "./langsung";
+import { masihMikir } from "./mikir";
 import type {
   Bantuan,
   BarisNgobrol,
@@ -106,8 +107,14 @@ const RAMAI_MS = 15_000;
 const PUTUS_MS = 60_000;
 /** Suara yang belum terkirim sebanyak ini (sekitar 5 detik): sambungannya mati. */
 const MACET_BYTE = 215_000;
+/** Berhenti di tengah kalimat: AI menunggu selama ini lebih lama. */
+const MIKIR_MS = 3_000;
 /** Awal ucapan yang ikut dikirim dan ditulis: sebelum terdeteksi di sini. */
 const AWAL_MS = 500;
+/** Lanjut setelah mikir: yang dikirim ke Google hanya sependek ini. Isinya
+ * hampir semua sunyi, dan bersama diam yang sudah terkirim bisa genap 1 detik,
+ * jadi AI menyahut tepat saat pelajar lanjut (diuji Des 2026). */
+const AWAL_LANJUT_MS = 120;
 /** Dilanjutkan: teks ucapan terakhir ditunggu paling lama selama ini, supaya AI
  * tahu apa yang tadi diucapkan. */
 const TERAKHIR_MS = 3_000;
@@ -209,7 +216,7 @@ export const mulaiObrolan = (
   /** Terakhir kali mikrofonnya tidak kosong, dan pelajar berhenti sebentar. */
   let bunyi = 0;
   let napas = 0;
-  /** Terakhir kali teks ucapannya berubah. */
+  /** Terakhir kali teks ucapannya berubah, atau pelajar masih mikir. */
   let teksSejak = 0;
   /** Bola ditekan saat bicara: suara setelah itu bukan ucapannya. */
   let selesaiBicara = false;
@@ -363,9 +370,18 @@ export const mulaiObrolan = (
     tulisan.selesai();
   };
 
-  /** Yang ditulis sama dengan yang didengar AI. */
-  const kirimSuara = (pcm: Int16Array) => {
+  /** Pelajar berhenti di tengah kalimat. */
+  const mikir = () =>
+    k === "aku" &&
+    performance.now() - napas < MIKIR_MS &&
+    masihMikir(ucapan.findLast((u) => u.dari === "aku")?.teks ?? "");
+
+  /** Yang ditulis sama dengan yang didengar AI, kecuali sunyi selagi pelajar
+   * mikir: Google menghitung lamanya diam dari suara yang diterimanya, jadi
+   * selama itu tidak dikirimi apa-apa. */
+  const kirimSuara = (pcm: Int16Array, tahan = false) => {
     tulisan.suara(pcm);
+    if (tahan) return;
     kirim({
       realtimeInput: {
         audio: { data: keBase64(pcm), mimeType: "audio/pcm;rate=16000" },
@@ -385,15 +401,18 @@ export const mulaiObrolan = (
     // Saat ucapan AI diputar ulang juga tidak: suaranya bisa ikut terekam.
     if (tutup || tenggat === null || selesaiBicara || k === "ulang") return;
     const pcm = pcmKirim(x, laju);
-    const t = telinga.dengar(keras, ms, batasGema);
+    const tahan = !terbuka && mikir();
+    if (tahan) teksSejak = performance.now();
+    const t = telinga.dengar(keras, ms, batasGema, tahan);
     if (t === "mulai" || t === "lanjut") terbuka = true;
     else if (t) terbuka = false;
     awalan.push(pcm);
     if (terbuka) {
-      awalan.forEach(kirimSuara);
+      const lewati = tahan ? awalan.length - AWAL_LANJUT_MS / ms : 0;
+      awalan.forEach((p, i) => kirimSuara(p, i < lewati));
       awalan = [];
     } else {
-      kirimSuara(new Int16Array(pcm.length));
+      kirimSuara(new Int16Array(pcm.length), tahan);
       if (awalan.length * ms > AWAL_MS) awalan.shift();
     }
     if (aiBicara()) {

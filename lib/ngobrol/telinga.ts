@@ -28,11 +28,13 @@ export const buatTelinga = (tungguMs: number) => {
   let jeda = true;
   return {
     /** Satu potongan suara: kerasnya (RMS), panjangnya, dan batas dari gema
-     * suara AI (`gema.ts`). */
+     * suara AI (`gema.ts`). `tahan`: sedang mikir (`mikir.ts`), diamnya belum
+     * dihitung. */
     dengar: (
       keras: number,
       ms: number,
       gema = 0,
+      tahan = false,
     ): "mulai" | "jeda" | "lanjut" | "selesai" | null => {
       // Suara latar cepat turun dan pelan naik, supaya ucapan tidak dihitung.
       // Gema bukan suara latar.
@@ -42,7 +44,8 @@ export const buatTelinga = (tungguMs: number) => {
       suara = keras > batas ? suara + ms : 0;
       if (!gema) pelajar *= LUPA;
       const cukup = suara >= (gema && !bicara ? SELA_MS : MULAI_MS);
-      diam = cukup ? 0 : diam + ms;
+      if (cukup) diam = 0;
+      else if (!tahan) diam += ms;
       if (cukup && !gema) pelajar = Math.max(pelajar, keras);
       if (cukup) {
         const lanjut = jeda;

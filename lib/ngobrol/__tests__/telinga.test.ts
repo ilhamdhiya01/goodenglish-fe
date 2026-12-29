@@ -8,10 +8,11 @@ const beri = (
   keras: number,
   ms: number,
   gema = 0,
+  tahan = false,
 ) => {
   const tanda = [];
   for (let i = 0; i < ms / 20; i++) {
-    const x = t.dengar(keras, 20, gema);
+    const x = t.dengar(keras, 20, gema, tahan);
     if (x) tanda.push(x);
   }
   return tanda;
@@ -46,6 +47,14 @@ describe("buatTelinga", () => {
     const t = buatTelinga(2000);
     expect(beri(t, 0.05, 5000, 0.1)).toEqual([]);
     expect(beri(t, 0.04, 100)).toEqual(["mulai"]);
+  });
+
+  it("ditahan: diamnya belum dihitung", () => {
+    const t = buatTelinga(2000);
+    beri(t, 0.1, 500);
+    expect(beri(t, 0.002, 1000)).toEqual(["jeda"]);
+    expect(beri(t, 0.002, 3000, 0, true)).toEqual([]);
+    expect(beri(t, 0.002, 1100)).toEqual(["selesai"]);
   });
 
   it("ulang: giliran lama tidak ikut terbawa", () => {
