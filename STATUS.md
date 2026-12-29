@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-27 · branch `feat/tts-supertonic` (lokal, belum di-push, dari `main`)
+**Terakhir diperbarui:** 2026-12-27 · branch `docs/suara-di-vps` (lokal, hanya catatan, dari `main` `3a55bef`)
 
 ## Ringkasan
 
@@ -22,7 +22,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Kokoro diganti Supertonic** (branch lokal `feat/tts-supertonic` di kedua repo, belum di-push). Jadi di FE: model di perangkat dibuang, simpanan audio per versi suara, dan suara browser sebagai cadangan. Ke-88 rekaman landing page juga sudah dibuat ulang; frasa dan kalimatnya dibuat sekali lagi (27 Des) karena terlalu cepat dan melewati titik koma (menunggu didengar pemilik). Ganti mesin Kokoro → Supertonic → Kokoro sudah dicoba di Chromium dengan `/tts` BE asli. Tulisan "Suara di aplikasi ini dibuat oleh AI." ada di Kecepatan suara, dan versi landing-nya di bagian bawah halaman (wajib menurut lisensi modelnya, jangan dihapus). Kurang: uji di HP asli dan rilis. **BE dirilis lebih dulu.** File: `lib/tts/`, `areas/kerangka.md`.
+- **Kokoro diganti Supertonic** (sudah di `main`, PR #48, dan tayang bersama suara server Supertonic sejak 27 Des). Jadi di FE: model di perangkat dibuang, simpanan audio per versi suara, dan suara browser sebagai cadangan. Ke-88 rekaman landing page juga sudah dibuat ulang; frasa dan kalimatnya dibuat sekali lagi (27 Des) karena terlalu cepat dan melewati titik koma (menunggu didengar pemilik). Ganti mesin Kokoro → Supertonic → Kokoro sudah dicoba di Chromium dengan `/tts` BE asli. Tulisan "Suara di aplikasi ini dibuat oleh AI." ada di Kecepatan suara, dan versi landing-nya di bagian bawah halaman (wajib menurut lisensi modelnya, jangan dihapus). Kurang: uji di HP asli. File: `lib/tts/`, `areas/kerangka.md`.
 - **Pengingat belajar.** Jadi: pengaturan jam, tawaran di Rencana, terima notifikasi. Kurang: uji di HP Android/iPhone asli (perlu dikonfirmasi). File: `lib/pengingat/`, `public/sw.js`, `components/features/plan/`.
 - **Overhaul per menu.** Rencana sudah baru untuk semua level, dan Menyimak sudah dirombak. Berikutnya **Ulang**. File: peta `areas/kosakata.md` dan `areas/kesalahan.md`.
 - **Penyesuaian CEFR.** Kit kalibrasi ujian sudah ada, tetapi panel guru dan data pelajar belum. Label frasa Intermediate dan Upper belum dibuat. File: `docs/cefr-audit/`.
