@@ -186,7 +186,7 @@ const Kedai = ({ simulasi }: { simulasi: boolean }) => {
       <Tenda id="atas" turun={11} />
       <div className="wrap lantai">
         <div className="kata">
-          <h1>Latihan ngomong Inggris sebelum ngomong beneran.</h1>
+          <h1>Latihan ngomong bahasa Inggris sebelum ngomong beneran.</h1>
           <p className="lead">
             Aplikasi belajar bahasa Inggris untuk orang dewasa. Lawan ngobrolnya
             AI, jadi salah sepuluh kali pun nggak ada yang menertawakan.
