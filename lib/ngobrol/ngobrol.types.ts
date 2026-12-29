@@ -60,6 +60,8 @@ export interface Koreksi {
   salah: string;
   benar: string;
   alasan: string;
+  /** Artinya berubah, atau pendengar harus menebak. */
+  fatal?: boolean;
   /** Berapa kali muncul di obrolan ini. */
   kali: number;
 }
@@ -125,6 +127,8 @@ export interface KoreksiNgobrol {
   /** Kategori dan aturan untuk Buku kesalahanku. */
   category: string;
   rule?: string;
+  /** Kosong di catatan yang dibuat sebelum 29 Des 2026. */
+  importance?: "meaning" | "wrong" | "small";
   times: number;
 }
 

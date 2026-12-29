@@ -173,6 +173,7 @@ const NgobrolPage = () => {
       <CatatanObrolan
         dariRiwayat={bukaRiwayat}
         topik={selesai.topik}
+        level={dibuka?.level ?? level}
         detik={selesai.detik}
         giliran={selesai.giliran}
         sisa={sisa}

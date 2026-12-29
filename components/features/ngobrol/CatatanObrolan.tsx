@@ -7,7 +7,9 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import { Bone } from "@/components/ui/skeleton";
 import SpeakButton from "@/components/ui/speak-button";
+import { levelShort } from "@/const/levels.constant";
 import { DETIK_TERHITUNG, namaTopik } from "@/const/ngobrol.constant";
+import { bedaKalimat, type Potongan } from "@/lib/ngobrol/beda";
 import type {
   Catatan,
   Koreksi,
@@ -15,6 +17,7 @@ import type {
   Ucapan,
 } from "@/lib/ngobrol/ngobrol.types";
 import { teksJatah, teksLama } from "@/lib/ngobrol/tampilan";
+import type { LevelId } from "@/lib/types/session.types";
 
 import {
   DUA_TOMBOL,
@@ -40,6 +43,30 @@ const Dengar = ({ teks, polos }: { teks: string; polos?: boolean }) => (
   />
 );
 
+/** Satu kalimat, dengan bagian yang salah atau yang dibetulkan ditandai. */
+const Kalimat = ({ isi, salah }: { isi: Potongan[]; salah?: boolean }) =>
+  isi.map((p, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && " "}
+      {!p.beda ? (
+        p.teks
+      ) : !salah ? (
+        <ins className="rounded-xs bg-ok-bg px-0.5 text-ok decoration-2 underline-offset-[3px]">
+          {p.teks}
+        </ins>
+      ) : p.teks ? (
+        <del className="rounded-xs bg-bad-bg px-0.5 font-bold text-bad decoration-2">
+          {p.teks}
+        </del>
+      ) : (
+        <span className="font-bold text-bad">
+          <span aria-hidden>___</span>
+          <span className="sr-only">(kurang kata)</span>
+        </span>
+      )}
+    </React.Fragment>
+  ));
+
 const KartuKoreksi = ({
   koreksi: k,
   utama,
@@ -64,11 +91,19 @@ const KartuKoreksi = ({
         </button>
       </p>
     );
+  const beda = bedaKalimat(k.salah, k.benar);
   return (
     <div className="flex flex-col gap-1">
-      <p lang="en" className="m-0 text-bad line-through">
-        <span className="sr-only">Salah: </span>
-        {k.salah}
+      {k.fatal && (
+        <p className="m-0 self-start rounded-sm bg-bad-bg px-[9px] py-0.5 text-[13px] leading-5 font-bold text-bad">
+          Bisa bikin salah paham
+        </p>
+      )}
+      <p lang="en" className="m-0">
+        <span lang="id" className="sr-only">
+          Kamu bilang:{" "}
+        </span>
+        <Kalimat isi={beda.salah} salah />
       </p>
       <div className="flex items-center gap-3">
         <p
@@ -81,7 +116,10 @@ const KartuKoreksi = ({
               : "text-[16.5px] leading-[22px] md:text-[15.5px]",
           )}
         >
-          {k.benar}
+          <span lang="id" className="sr-only">
+            Yang benar:{" "}
+          </span>
+          <Kalimat isi={beda.benar} />
         </p>
         <Dengar teks={k.benar} polos={utama} />
       </div>
@@ -109,6 +147,7 @@ interface CatatanObrolanProps {
   /** Dibuka dari Riwayat ngobrol, jadi kembalinya ke sana. */
   dariRiwayat?: boolean;
   topik: TopikId;
+  level: LevelId;
   detik: number;
   giliran: number;
   /** Sisa obrolan minggu ini; `null` = tanpa batas. */
@@ -128,6 +167,7 @@ interface CatatanObrolanProps {
 const CatatanObrolan = ({
   dariRiwayat,
   topik,
+  level,
   detik,
   giliran,
   sisa,
@@ -185,7 +225,12 @@ const CatatanObrolan = ({
 
   const label = (
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-      {[namaTopik(topik), `${giliran} giliran bicara`, teksJatah(sisa)]
+      {[
+        namaTopik(topik),
+        `Level ${levelShort(level)}`,
+        `${giliran} giliran bicara`,
+        teksJatah(sisa),
+      ]
         .filter(Boolean)
         .map((t) => (
           <li
@@ -263,6 +308,7 @@ const CatatanObrolan = ({
 
   const menyusun = status === "menyusun" || !catatan;
   const [utama, ...lain] = catatan?.koreksi ?? [];
+  const perlu = 1 + lain.length - dihapus.length;
   const kartu = (k: Koreksi, u?: boolean) => (
     <KartuKoreksi
       koreksi={k}
@@ -328,6 +374,12 @@ const CatatanObrolan = ({
         </>
       ) : (
         <>
+          {utama && perlu > 0 && (
+            <p className="m-0">
+              <b>{perlu} kalimat perlu dibetulkan</b>
+              {perlu > 1 && ", dari yang paling penting"}.
+            </p>
+          )}
           {utama ? (
             <Card
               tone="ink"

@@ -195,6 +195,7 @@ const Isi = ({ layar }: { layar: NamaLayar }) => {
     return (
       <CatatanObrolan
         topik={topik}
+        level="pre"
         detik={layar === "singkat" ? 20 : 260}
         giliran={9}
         sisa={2}

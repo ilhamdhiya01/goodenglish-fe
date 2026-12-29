@@ -30,6 +30,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Admin, catatan Ngobrol Live: semua kalimat yang salah sekarang tampil (dulu paling banyak 5), dari yang paling penting. Kata yang salah, yang kurang, dan yang dibetulkan ditandai di kalimatnya, dan level obrolannya ditulis. `[butuh BE]`
 - Aplikasi tidak lagi mengunduh model suara (90–325 MB) dan kartu "Mengunduh suara AI" hilang. Model yang sudah terunduh dihapus dari browser saat suara pertama kali diputar. Suara dibuat server; saat offline atau server sibuk, yang membaca adalah suara browser, dengan suara berbeda untuk dua pembicara di dialog.
 - Balasan AI di Main peran dibacakan per kalimat, jadi suaranya keluar lebih cepat.
 - Suara di landing page memakai suara baru yang sama dengan aplikasi (Supertonic).

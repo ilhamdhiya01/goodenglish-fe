@@ -26,6 +26,7 @@ const catatanDari = (n: NonNullable<CatatanNgobrol["notes"]>): Catatan => ({
     salah: k.original,
     benar: k.corrected,
     alasan: k.explanation,
+    fatal: k.importance === "meaning",
     kali: k.times,
   })),
   natural: n.natural && {

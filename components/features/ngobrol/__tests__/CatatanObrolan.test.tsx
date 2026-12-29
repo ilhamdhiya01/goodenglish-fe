@@ -32,6 +32,7 @@ const buka = (props: Partial<React.ComponentProps<typeof CatatanObrolan>>) => {
   render(
     <CatatanObrolan
       topik="rutinitas"
+      level="pre"
       detik={260}
       giliran={9}
       sisa={2}
@@ -59,9 +60,33 @@ describe("CatatanObrolan", () => {
     expect(onHapus).toHaveBeenCalledWith("b", true);
     cleanup();
     const urung = buka({ dihapus: ["b"] });
-    expect(screen.queryByText("to the office")).toBeNull();
+    expect(screen.queryByText("Pakai the.")).toBeNull();
     fireEvent.click(screen.getByText("Urungkan"));
     expect(urung).toHaveBeenCalledWith("b", false);
+  });
+
+  it("menandai kata yang salah, yang kurang, dan yang dibetulkan", () => {
+    const [a, b] = CATATAN.koreksi;
+    buka({ catatan: { ...CATATAN, koreksi: [{ ...a, fatal: true }, b] } });
+    const isi = (tag: string) =>
+      [...document.querySelectorAll(tag)].map((x) => x.textContent);
+    expect(isi("del")).toEqual(["am"]);
+    expect(isi("ins")).toEqual(["the"]);
+    screen.getByText("(kurang kata)");
+    // Hanya yang fatal yang diberi tanda.
+    screen.getByText("Bisa bikin salah paham");
+  });
+
+  it("menyebut levelnya dan berapa kalimat yang perlu dibetulkan", () => {
+    buka({});
+    screen.getByText("Level A2");
+    screen.getByText("2 kalimat perlu dibetulkan");
+    cleanup();
+    buka({ dihapus: ["b"] });
+    screen.getByText("1 kalimat perlu dibetulkan");
+    cleanup();
+    buka({ dihapus: ["a", "b"] });
+    expect(screen.queryByText(/perlu dibetulkan/)).toBeNull();
   });
 
   it("tanpa koreksi dikatakan jelas", () => {

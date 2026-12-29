@@ -86,18 +86,19 @@ export const CATATAN: Catatan = {
     "Kamu sudah bisa menceritakan pagimu, dari bangun sampai berangkat kerja.",
   koreksi: [
     {
+      id: "b",
+      salah: "I prepare my son go to school.",
+      benar: "I get my son ready for school.",
+      alasan: "Untuk menyiapkan orang, pakai “get … ready”.",
+      fatal: true,
+      kali: 1,
+    },
+    {
       id: "a",
       salah: "I am usually wake up at six.",
       benar: "I usually wake up at six.",
       alasan: "“Wake up” sudah kata kerja, jadi tidak perlu “am”.",
       kali: 2,
-    },
-    {
-      id: "b",
-      salah: "I prepare my son go to school.",
-      benar: "I get my son ready for school.",
-      alasan: "Untuk menyiapkan orang, pakai “get … ready”.",
-      kali: 1,
     },
     {
       id: "c",

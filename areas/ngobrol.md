@@ -97,8 +97,13 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Koreksi masuk Buku kesalahanku saat riwayat diambil (`useRiwayatNgobrol.ts`),
   satu kali per obrolan; server yang mencatat sudah atau belum. "Aku tidak
   bilang begitu" disimpan di server dan mengurangi catatannya di buku itu.
-- Kesalahan yang melanggar aturan yang sama digabung jadi satu ("Ini muncul 2
-  kali"). Kutipan yang tidak ada di teks pelajar dibuang.
+- Koreksi tidak dibatasi jumlahnya. AI menilai tiap kalimat pelajar, lalu server
+  menampilkan yang salah, dari yang paling penting (`importance`). Hanya kalimat
+  yang sama persis yang digabung ("Ini muncul 2 kali"). Tidak ditampilkan: gaya
+  santai, kata yang terulang, dan yang mungkin salah dengar. Kutipan yang tidak
+  ada di teks pelajar dibuang.
+- Kata yang salah dan yang dibetulkan ditandai di aplikasi dengan membandingkan
+  kedua kalimatnya (`lib/ngobrol/beda.ts`), jadi catatan lama juga bertanda.
 - Catatan hanya ada untuk obrolan 30 detik atau lebih yang ada jawabannya.
 - Waktu belajar dihitung selama ngobrol walaupun layarnya tidak disentuh
   (`berjalan` di `useNgobrolStore`, dibaca `ActivityTracker`).
