@@ -51,8 +51,8 @@ Isi F7, berurutan:
 
 1. Selesai (29 Des): E2E obrolannya dengan WebSocket dan mikrofon tiruan, `e2e/ngobrol.spec.ts`: mulai, bicara, jeda, putus, akhiri, catatan, riwayat, Buku kesalahanku, dan halaman yang ditinggal. Lulus di HP dan desktop, 3 kali berturut-turut.
 2. Selesai (29 Des): nginx dan aplikasi tidak mengirim `Permissions-Policy` maupun CSP, jadi mikrofon, sambungan ke Google, dan worklet tidak diblokir. Tidak ada yang perlu diubah. Kalau nanti CSP dipasang, izinkan `wss://generativelanguage.googleapis.com` dan worklet dari `blob:`.
-3. Selesai (29 Des, di container sementara yang sudah dihapus; 13 rekaman suara komputer). Waktu menulis satu ucapan, nilai tengah: mesin cepat (`base`) 1,4 detik, mesin lama (`small`) 3,3 detik. Saat keduanya sibuk terus: 2,1 dan 5,9 detik. Memori mesin cepat paling tinggi 591 MB. Belum termasuk jeda 0,4 detik dan waktu kirim. Mesin cepat belum ada di `docker-compose.yml` produksi; memasangnya bagian dari nomor 4, menunggu keputusan pemilik.
-4. Rilis untuk admin saja: BE dan image `stt` lebih dulu, baru FE. Minta izin pemilik, karena `main` langsung ke produksi.
+3. Selesai (29 Des, di container sementara yang sudah dihapus; 13 rekaman suara komputer). Waktu menulis satu ucapan, nilai tengah: mesin cepat (`base`) 1,4 detik, mesin lama (`small`) 3,3 detik. Saat keduanya sibuk terus: 2,1 dan 5,9 detik. Memori mesin cepat paling tinggi 591 MB. Belum termasuk jeda 0,4 detik dan waktu kirim. Disetujui pemilik dan sudah ada di `docker-compose.yml` produksi (`stt-fast`).
+4. **Berikutnya.** Rilis untuk admin saja. Salin `docker-compose.yml` BE ke VPS (cadangkan yang lama, jangan dinyalakan dulu), gabungkan BE ke `main`, tunggu sehat, baru gabungkan FE. Minta izin pemilik, karena `main` langsung ke produksi.
 5. Pemilik mencoba di iPhone dan Android asli (mikrofon HP butuh https). Belum pernah diuji: suara orang asli, HP, tanpa earphone, dan Wi-Fi yang benar-benar mati.
 6. Sebelum dibuka ke pelajar: halaman privasi dan tombol hapus riwayat (belum diputuskan).
 
