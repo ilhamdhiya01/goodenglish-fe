@@ -152,7 +152,7 @@ beforeEach(() => {
     },
   } as Awaited<ReturnType<typeof mulaiNgobrol>>);
   vi.mocked(tulisNgobrol).mockImplementation(async (_id, _audio, draf) => ({
-    data: { text: draf ? "I am find" : "I am fine", final: !draf },
+    data: { text: draf ? "I am find" : "I am fine", final: !draf, sure: true },
     message: "",
   }));
   vi.mocked(akhiriNgobrol).mockResolvedValue({
@@ -232,7 +232,7 @@ describe("mulaiObrolan", () => {
     bicara(1100, 0);
     akhir.terima(suaraAi("Great!"));
     o.jeda();
-    await beres();
+    await vi.advanceTimersByTimeAsync(500); // mungkin masih ada potongan lagi
     expect(tulisNgobrol).not.toHaveBeenCalled();
     expect(tulis.ditutup).toBe(true);
     expect(jedaNgobrol).toHaveBeenCalledWith(
@@ -287,9 +287,24 @@ describe("mulaiObrolan", () => {
     ]);
   });
 
+  it("kabar disela terlambat: ucapannya tetap ditulis dari awal", async () => {
+    const { ws } = await tersambung();
+    const lama = () =>
+      (vi.mocked(tulisNgobrol).mock.lastCall![1].size - 44) / 32;
+    bicara(1000, 0);
+    bicara(100);
+    await vi.advanceTimersByTimeAsync(2400);
+    bicara(2400);
+    ws.terima({ serverContent: { interrupted: true } });
+    ws.terima(suaraAi("Sure."));
+    await beres();
+    expect(lama()).toBeGreaterThanOrEqual(2900); // sejak mulai bicara, dan 0,5 detik sebelumnya
+    expect(lama()).toBeLessThan(3100);
+  });
+
   it("bunyi yang bukan ucapan tidak meninggalkan gelembung kosong", async () => {
     vi.mocked(tulisNgobrol).mockResolvedValue({
-      data: { text: "", final: true },
+      data: { text: "", final: true, sure: true },
       message: "",
     });
     const { ws } = await tersambung();
@@ -351,7 +366,8 @@ describe("mulaiObrolan", () => {
     vi.mocked(tulisNgobrol).mockImplementation(
       () =>
         new Promise((r) => {
-          tulis = (text) => r({ data: { text, final: true }, message: "" });
+          tulis = (text) =>
+            r({ data: { text, final: true, sure: true }, message: "" });
         }),
     );
     o.akhiri();

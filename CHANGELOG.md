@@ -51,6 +51,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- Admin, Ngobrol Live: ucapan dari giliran sebelumnya tidak tertulis lagi, dan awal kalimat yang menyela AI tidak hilang di jaringan yang lambat. `[butuh BE]`
 - Ngobrol Live di Safari pada laptop tidak lagi merekam lewat earphone Bluetooth, yang membuat AI dan teksnya salah dengar. Sekarang memakai mikrofon laptop, sama seperti di Chrome.
 - Teks ucapan di Ngobrol Live muncul kata demi kata selagi kamu bicara, dan jauh lebih sesuai dengan yang diucapkan. Kalimat yang dilanjutkan setelah jeda tidak lagi hilang bagian akhirnya. `[butuh BE]`
 - **Pasang aplikasi** sekarang selalu ada di menu akun selama aplikasinya belum dipasang. Dulu menunya hilang kalau Chrome menawarkannya sebelum aplikasi selesai dimuat, dan di browser yang tidak bisa memasang sendiri. Di sana sekarang tampil langkah-langkahnya, untuk Android dan komputer juga.

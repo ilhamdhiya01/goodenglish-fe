@@ -97,6 +97,8 @@ const MACET = 215_000;
  * memberi tahu bahwa AI disela. */
 const AWAL_MS = 500;
 const AWAL_SELA_MS = 1500;
+/** Pelajar diam selama ini saat AI bicara: tadi bukan menyela. */
+const SELA_DIAM_MS = 1000;
 /** Selesai: teks ucapan yang masih ditulis ditunggu paling lama selama ini,
  * supaya catatannya tidak mengoreksi teks sementara. */
 const TUNTAS_MS = 8_000;
@@ -210,6 +212,10 @@ export const mulaiObrolan = (
   let dijeda: Promise<unknown> | undefined;
   let ditutup: ReturnType<typeof akhiriNgobrol> | undefined;
   const telinga = buatTelinga(tunggu * 1000);
+  /** Selagi AI bicara: sejak kapan pelajar ikut bicara. Kabar dari Google bahwa
+   * AI disela bisa terlambat di jaringan HP. */
+  const telingaSela = buatTelinga(SELA_DIAM_MS);
+  let selaSejak: number | null = null;
   const kabarUcapan = () => kabar.ucapan(ucapan.filter((u) => u.teks));
   const teksAku = (idUcapan: string, teks: string) => {
     ucapan = ucapan.map((u) => (u.id === idUcapan ? { ...u, teks } : u));
@@ -228,6 +234,9 @@ export const mulaiObrolan = (
     if (k === "siap") {
       telinga.ulang();
       diamSejak = sejak;
+    } else if (aiBicara()) {
+      telingaSela.ulang();
+      selaSejak = null;
     }
     kabar.keadaan(k);
   };
@@ -318,13 +327,13 @@ export const mulaiObrolan = (
 
   // Tempat teksnya disiapkan sekarang, supaya tetap di atas jawaban AI
   // walaupun teksnya baru datang setelah itu.
-  const akuMulai = (ms: number) => {
+  const akuMulai = (ms: number, sela = false) => {
     napas = performance.now();
     if (akuBicara) return;
     akuBicara = true;
     const idUcapan = String(ucapan.length);
     ucapan = [...ucapan, { id: idUcapan, dari: "aku", teks: "" }];
-    tulisan.mulai(idUcapan, ms);
+    tulisan.mulai(idUcapan, ms, sela);
   };
   const akuSelesai = () => {
     if (!akuBicara) return;
@@ -346,9 +355,15 @@ export const mulaiObrolan = (
         audio: { data: keBase64(pcm), mimeType: "audio/pcm;rate=16000" },
       },
     });
-    if (aiBicara()) return;
+    const ms = (x.length / laju) * 1000;
+    if (aiBicara()) {
+      const t = telingaSela.dengar(keras, ms);
+      if (t === "mulai") selaSejak = performance.now();
+      else if (t === "selesai") selaSejak = null;
+      return;
+    }
     if (k === "bisu" && keras) ke("siap");
-    const t = telinga.dengar(keras, (x.length / laju) * 1000);
+    const t = telinga.dengar(keras, ms);
     if (t === "mulai") {
       akuMulai(AWAL_MS);
       ke("aku");
@@ -399,7 +414,9 @@ export const mulaiObrolan = (
       gelembungBaru = true;
       buang = false;
       if (aiBicara()) {
-        akuMulai(AWAL_SELA_MS);
+        const lalu =
+          selaSejak === null ? 0 : performance.now() - selaSejak + AWAL_MS;
+        akuMulai(Math.max(AWAL_SELA_MS, lalu), true);
         telinga.mulai();
         ke("aku");
       }
@@ -451,7 +468,7 @@ export const mulaiObrolan = (
     gelembungBaru = true;
     terkirim = buang = false;
     penutup = 0;
-    tulisan.pakai(izin.words && buatLangsung(izin.words, teksAku));
+    tulisan.pakai(izin.words && buatLangsung(izin.words, tulisan.langsung));
     ws = sambungGoogle(
       izin,
       (m) => terima(m, awal),

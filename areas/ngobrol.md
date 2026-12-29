@@ -40,13 +40,20 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
   menulis (`WORDS_MODEL` di BE), dan muncul selagi ia bicara. Hanya giliran
   pelajar yang dikirim, supaya suara AI tidak ikut tertulis. Tulisan dari model
   yang diajak ngobrol tidak dipakai: datangnya baru saat AI menjawab.
-- Tiap giliran didahului 1 detik sunyi. Tanpa itu kata pertamanya bisa hilang dan
-  sisa giliran sebelumnya ikut tertulis.
+- Tiap giliran memakai sambungan tulis baru, dibuka selagi AI menjawab. Di
+  sambungan yang sama, ucapan dari giliran sebelumnya bisa tertulis lagi.
+- Tiap giliran didahului 1 detik sunyi. Tanpa itu kata pertamanya bisa hilang.
+- Kabar bahwa AI disela bisa terlambat di jaringan HP, jadi selagi AI bicara
+  dicatat kapan pelajar mulai ikut bicara, dan ucapannya diambil dari situ
+  (paling lama 4 detik ke belakang).
 - Yang menentukan potongannya Google, bukan aplikasi: kalau satu giliran dipaksa
   jadi satu potongan, akhirnya hilang dan muncul di giliran berikutnya.
 - Giliran yang terpotong jeda ditulis per potongan, jadi awalnya bisa salah.
-  Setelah selesai dirapikan dari rekaman utuhnya (`HEAR_MODEL` di BE). Hasil yang
-  jauh lebih pendek tidak dipakai: kalimat yang pelan bisa hilang dari sana.
+  Itu dan yang menyela AI dirapikan dari rekaman utuhnya setelah selesai
+  (`HEAR_MODEL` di BE). Hasil yang jauh lebih pendek tidak dipakai (kalimat yang
+  pelan bisa hilang dari sana), begitu juga tulisan Whisper (`sure` di BE).
+- Giliran yang diucapkan tanpa jeda tidak dirapikan: diuji, salahnya sama
+  seringnya, sedangkan jatah model rekamannya terbatas.
   Tanpa teks langsung, rekamannya juga dikirim di tiap jeda 0,8 detik. Whisper
   hanya cadangan terakhir.
 - Salah grammar tidak dibetulkan, dan kalimat Indonesia ditulis Indonesia.

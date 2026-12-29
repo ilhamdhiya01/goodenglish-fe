@@ -8,13 +8,16 @@ const rekam = (ms: number) => new Int16Array(ms * 16);
 const lama = (b: Blob) => (b.size - 44) / 32;
 const beres = () => new Promise((r) => setTimeout(r));
 
-type Jawab = (r: { text: string; final: boolean } | Error) => void;
+type Hasil = { text: string; final: boolean; sure?: boolean };
+type Jawab = (r: Hasil | Error) => void;
 let jawab: Jawab[];
 const onTeks = vi.fn();
 const tulis = vi.fn(
   (...[]: [Blob, boolean]) =>
-    new Promise<{ text: string; final: boolean }>((ya, tidak) =>
-      jawab.push((r) => (r instanceof Error ? tidak(r) : ya(r))),
+    new Promise<Required<Hasil>>((ya, tidak) =>
+      jawab.push((r) =>
+        r instanceof Error ? tidak(r) : ya({ sure: true, ...r }),
+      ),
     ),
 );
 const buat = () => {
@@ -121,6 +124,15 @@ describe("buatTulisan", () => {
     expect(onTeks).toHaveBeenLastCalledWith("b", "dua");
   });
 
+  it("AI menjawab di tengah kata: awal katanya ikut giliran berikutnya", () => {
+    const t = buat();
+    t.selesai();
+    t.suara(rekam(200));
+    t.mulai("b", 700);
+    t.selesai();
+    expect(lama(tulis.mock.lastCall![0])).toBe(700 + 500); // potongan 1 detik ikut utuh
+  });
+
   it("rekaman dibatasi di bawah 60 detik", () => {
     const t = buat();
     for (let i = 0; i < 70; i++) t.suara(rekam(1000));
@@ -197,6 +209,45 @@ describe("buatTulisan", () => {
       jawab[1]({ text: "I like fried chicken and rice.", final: true });
       await t.tuntas();
       expect(onTeks).toHaveBeenCalledOnce();
+    });
+
+    it("teks langsung yang terlambat tidak menimpa yang sudah rapi", async () => {
+      teks = "";
+      utuh = false;
+      const t = buatLangsung();
+      t.jeda();
+      jawab[0]({ text: "I like rice.", final: true });
+      await beres();
+      t.langsung("a", "I like");
+      expect(onTeks.mock.calls).toEqual([["a", "I like rice."]]);
+      t.lanjut(); // bicara lagi: yang tadi belum lengkap
+      t.langsung("a", "I like rice. Yes");
+      expect(onTeks).toHaveBeenLastCalledWith("a", "I like rice. Yes");
+    });
+
+    it("tulisan Whisper tidak menggantikan teks langsung", async () => {
+      utuh = false;
+      const t = buatLangsung();
+      t.selesai();
+      await beres();
+      jawab[0]({ text: "I like right now.", final: true, sure: false });
+      await t.tuntas();
+      expect(onTeks).not.toHaveBeenCalled();
+    });
+
+    it("menyela AI: selalu dirapikan, dari sebelum kabarnya datang", async () => {
+      teks = "up at";
+      const t = buatTulisan(tulis, onTeks);
+      t.pakai(l);
+      for (let i = 0; i < 300; i++) t.suara(rekam(20)); // 6 detik
+      t.mulai("a", 3000, true);
+      t.suara(rekam(500));
+      t.selesai();
+      await beres();
+      expect(lama(tulis.mock.lastCall![0])).toBe(3500);
+      jawab[0]({ text: "I wake up at seven o'clock.", final: true });
+      await t.tuntas();
+      expect(onTeks.mock.calls).toEqual([["a", "I wake up at seven o'clock."]]);
     });
   });
 });

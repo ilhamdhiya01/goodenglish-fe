@@ -45,7 +45,7 @@ export const tulisNgobrol = async (
   id: string,
   audio: Blob,
   draf: boolean,
-): Promise<ApiResponse<{ text: string; final: boolean }>> => {
+): Promise<ApiResponse<{ text: string; final: boolean; sure: boolean }>> => {
   const form = new FormData();
   if (draf) form.append("draft", "1");
   form.append("audio", audio, "ucapan.wav");

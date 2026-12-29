@@ -2,14 +2,14 @@ import type { GiliranLangsung, Langsung } from "./langsung";
 import { LAJU_KIRIM, wav } from "./suara";
 
 // Teks ucapan pelajar. Biasanya muncul selagi ia bicara (`langsung.ts`). Yang
-// terpotong jeda ditulis per potongan, tanpa tahu kalimat lengkapnya, jadi
-// setelah gilirannya selesai dirapikan server dari rekaman utuhnya. Kalau tidak
-// ada teks langsung, rekamannya dikirim di tiap jeda, dan setelah gilirannya
-// selesai sekali lagi kalau ada tambahan atau yang tadi baru teks cepat dari
-// Whisper.
+// terpotong jeda ditulis per potongan, tanpa tahu kalimat lengkapnya, dan yang
+// menyela AI bisa kehilangan awalnya, jadi setelah gilirannya selesai keduanya
+// dirapikan server dari rekaman utuhnya. Kalau tidak ada teks langsung,
+// rekamannya dikirim di tiap jeda, dan setelah gilirannya selesai sekali lagi
+// kalau ada tambahan atau yang tadi baru teks cepat dari Whisper.
 
 /** Ucapan sebelum "mulai" terdeteksi ikut disimpan, paling lama sekian. */
-const EKOR_MS = 1500;
+const EKOR_MS = 4000;
 /** Server menerima paling lama 60 detik.
  * shortcut: tanpa teks langsung, sisa ucapan yang lebih panjang tidak tertulis;
  * potong jadi beberapa rekaman kalau ada yang bicara selama itu tanpa berhenti. */
@@ -20,19 +20,23 @@ const MAKS_MS = 59_000;
 const LENGKAP = 0.75;
 
 const kata = (teks: string) => teks.split(/\s+/).filter(Boolean).length;
+const utuh = (x: Giliran) => !x.sela && !!x.langsung?.utuh();
 const panjang = (ms: number) => (ms * LAJU_KIRIM) / 1000;
 
-/** `final` = sudah ditulis dengan teliti, tidak perlu dikirim lagi. */
+/** `final` = sudah ditulis dengan teliti, tidak perlu dikirim lagi. `sure` =
+ * ditulis Gemini; tulisan Whisper tidak menggantikan teks langsung. */
 type Tulis = (
   audio: Blob,
   draf: boolean,
-) => Promise<{ text: string; final: boolean }>;
+) => Promise<{ text: string; final: boolean; sure: boolean }>;
 
 interface Giliran {
   id: string;
   pcm: Int16Array[];
   n: number;
-  langsung?: GiliranLangsung | null;
+  langsung?: GiliranLangsung;
+  /** Menyela AI. */
+  sela: boolean;
   /** Sedang ditulis server. */
   jalan: boolean;
   /** Ada jeda baru selama itu. */
@@ -54,6 +58,9 @@ export const buatTulisan = (
   let semua: Promise<unknown> = Promise.resolve();
   let langsung: Langsung | null = null;
 
+  /** Giliran yang sudah ditulis lengkap dari rekamannya: teks langsung yang
+   * datang terlambat tidak menimpanya. */
+  const rapi = new Set<string>();
   const kirim = async (x: Giliran, draf: boolean) => {
     if (x.jalan) {
       x.lagi = true;
@@ -65,14 +72,16 @@ export const buatTulisan = (
       const r = await tulis(wav(x.pcm), draf);
       x.beres = r.final && !x.tambah;
       const ada = x.langsung?.teks();
-      if (!ada || (!draf && kata(r.text) >= kata(ada) * LENGKAP))
+      if (!ada || (!draf && r.sure && kata(r.text) >= kata(ada) * LENGKAP)) {
+        if (x.beres && r.sure && r.text) rapi.add(x.id);
         onTeks(x.id, r.text);
+      }
     } catch (e) {
       console.warn("[ngobrol] teks", e instanceof Error ? e.message : e);
     }
     x.jalan = false;
     // Yang teliti sudah dicoba: selesai, berhasil atau tidak.
-    if (!draf || x.langsung?.utuh()) return;
+    if (!draf || utuh(x)) return;
     if (x.tutup) {
       if (x.lagi || !x.beres) await kirim(x, false);
     } else if (x.lagi) await kirim(x, true);
@@ -83,7 +92,7 @@ export const buatTulisan = (
   const tutup = async (x: Giliran) => {
     if (x.langsung) await x.langsung.selesai();
     x.tutup = true;
-    if (!x.jalan && !x.beres && !x.langsung?.utuh()) await kirim(x, false);
+    if (!x.jalan && !x.beres && !utuh(x)) await kirim(x, false);
   };
 
   return {
@@ -93,6 +102,10 @@ export const buatTulisan = (
       const lama = langsung;
       langsung = baru;
       if (lama) void semua.then(lama.tutup);
+    },
+    /** Teks dari sambungan langsung. */
+    langsung: (id: string, teks: string) => {
+      if (!rapi.has(id)) onTeks(id, teks);
     },
     /** Tiap potongan suara mikrofon. */
     suara: (pcm: Int16Array) => {
@@ -108,7 +121,7 @@ export const buatTulisan = (
       while (n - ekor[0].length >= panjang(EKOR_MS)) n -= ekor.shift()!.length;
     },
     /** Giliran baru, mulai `ms` milidetik yang lalu. */
-    mulai: (id: string, ms: number) => {
+    mulai: (id: string, ms: number, sela = false) => {
       const pcm: Int16Array[] = [];
       let n = 0;
       while (ekor.length && n < panjang(ms)) {
@@ -126,6 +139,7 @@ export const buatTulisan = (
         tambah: false,
         beres: false,
         tutup: false,
+        sela,
         langsung: langsung?.mulai(id, pcm),
       };
     },
@@ -138,12 +152,16 @@ export const buatTulisan = (
       if (!g) return;
       g.tambah = true;
       g.beres = false;
+      rapi.delete(g.id);
     },
     /** AI mulai menjawab. */
     selesai: () => {
       if (!g) return;
       const x = g;
       g = null;
+      // AI bisa mulai menjawab saat ia baru lanjut bicara: awal katanya ada di
+      // sini, sisanya di giliran berikutnya.
+      ekor = [...x.pcm];
       antre(tutup(x));
     },
     /** Selesai setelah semua yang dikirim sudah ditulis. */

@@ -84,7 +84,7 @@ const pasangServer = async (page: Page, words: typeof IZIN_TULIS | null) => {
     s.dipanggil.push(aksi.replace("/s1", "") || "mulai");
     if (!aksi || aksi.endsWith("/resume")) return jawab(izin);
     if (aksi.endsWith("/transcribe"))
-      return jawab({ text: UCAPAN, final: true });
+      return jawab({ text: UCAPAN, final: true, sure: true });
     if (aksi.endsWith("/pause") || aksi.endsWith("/end")) {
       s.transkrip = req.postDataJSON().transcript;
       s.selesai ||= aksi.endsWith("/end");

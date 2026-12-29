@@ -1,123 +1,129 @@
 import { sambungGoogle } from "./google";
 import { keBase64, LAJU_KIRIM } from "./suara";
 
-// Teks ucapan pelajar yang muncul selagi ia bicara, dari model tulis Google
-// lewat sambungan kedua. Hanya giliran pelajar yang dikirim ke sini, supaya
-// suara AI dari pengeras suara tidak ikut tertulis.
+// Teks ucapan pelajar yang muncul selagi ia bicara, dari model tulis Google.
+// Tiap giliran memakai sambungan baru: di sambungan yang sama, ucapan dari
+// giliran sebelumnya bisa tertulis lagi (HP, Des 2026). Sambungan berikutnya
+// dibuka selagi AI menjawab, supaya sudah siap saat pelajar bicara.
 
 /** Setelah gilirannya selesai, teks pastinya ditunggu paling lama sekian. */
 const TUNGGU_MS = 1_500;
-/** Satu detik sunyi sebelum tiap giliran. Tanpa ini kata pertamanya bisa hilang,
- * dan sisa giliran sebelumnya ikut tertulis (diuji Des 2026). */
+/** Sudah ada yang pasti: ditunggu sebentar, mungkin masih ada potongan lagi. */
+const SUSULAN_MS = 500;
+/** Satu detik sunyi sebelum ucapannya. Tanpa ini kata pertamanya bisa hilang
+ * (diuji Des 2026). */
 const SUNYI = new Int16Array(LAJU_KIRIM);
-
-const kunci = (kata: string) =>
-  kata.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
-/** Akhir giliran sebelumnya kadang tertulis lagi di awal giliran ini: dibuang.
- * Kalau memang hanya itu yang diucapkan, tampil setelah teksnya pasti. */
-const tanpaSisa = (teks: string, sebelumnya: string, pasti: boolean) => {
-  const a = sebelumnya.split(" ").map(kunci);
-  const b = teks.split(" ");
-  for (let n = Math.min(a.length, b.length - (pasti ? 1 : 0)); n > 0; n--)
-    if (a.slice(-n).join(" ") === b.slice(0, n).map(kunci).join(" "))
-      return b.slice(n).join(" ");
-  return teks;
-};
-
-interface Giliran {
-  id: string;
-  /** Teks giliran sebelumnya. */
-  sebelumnya: string;
-  pasti: string;
-  sementara: string;
-  /** Berapa potongan yang sudah pasti. */
-  potong: number;
-  dapat?: () => void;
-}
-const mentah = (x: Giliran) => `${x.pasti} ${x.sementara}`.trim();
-const isi = (x: Giliran) => tanpaSisa(mentah(x), x.sebelumnya, !!x.pasti);
 
 export interface GiliranLangsung {
   suara: (pcm: Int16Array) => void;
   /** Teksnya sampai sekarang; kosong kalau tidak ada, atau sambungannya mati. */
   teks: () => string;
-  /** Teksnya sudah pasti: diucapkan tanpa jeda dan tidak ada yang dibuang. */
+  /** Teksnya sudah pasti, dan diucapkan tanpa jeda. */
   utuh: () => boolean;
   selesai: () => Promise<void>;
 }
 
 export interface Langsung {
-  /** `null` = belum atau tidak lagi tersambung. */
-  mulai: (id: string, awal: Int16Array[]) => GiliranLangsung | null;
+  mulai: (id: string, awal: Int16Array[]) => GiliranLangsung;
   tutup: () => void;
 }
 
-export const buatLangsung = (
-  izin: { token: string; model: string },
-  onTeks: (id: string, teks: string) => void,
-): Langsung => {
-  let siap = false;
-  let g: Giliran | null = null;
+type Izin = { token: string; model: string };
+
+const sambung = (izin: Izin, onTeks: (id: string, teks: string) => void) => {
+  let id = "";
+  let pasti = "";
+  let sementara = "";
+  let potong = 0;
+  let dapat: (() => void) | undefined;
+  let mati = false;
+  /** Yang diucapkan sebelum tersambung. */
+  let antre: object[] | null = [];
+  const isi = () => `${pasti} ${sementara}`.trim();
 
   const ws = sambungGoogle(
     izin,
     (m) => {
-      if (m.setupComplete) siap = true;
-      const pasti = m.serverContent?.inputTranscription?.text;
-      const sementara = m.serverContent?.interimInputTranscription?.text;
-      if (!g || (pasti ?? sementara) === undefined) return;
-      const lama = isi(g);
-      if (pasti === undefined) g.sementara = sementara!.trim();
-      else {
-        g.pasti = `${g.pasti} ${pasti.trim()}`.trim();
-        g.sementara = "";
-        if (pasti.trim()) g.potong++;
+      if (m.setupComplete) {
+        const lama = antre ?? [];
+        antre = null;
+        lama.forEach(kirim);
       }
-      if (isi(g) !== lama) onTeks(g.id, isi(g));
-      if (pasti !== undefined) g.dapat?.();
+      const baru = m.serverContent?.inputTranscription?.text;
+      const kira = m.serverContent?.interimInputTranscription?.text;
+      if ((baru ?? kira) === undefined) return;
+      const lama = isi();
+      if (baru === undefined) sementara = kira!.trim();
+      else {
+        pasti = `${pasti} ${baru.trim()}`.trim();
+        sementara = "";
+        if (baru.trim()) potong++;
+      }
+      if (isi() !== lama) onTeks(id, isi());
+      if (baru !== undefined) dapat?.();
     },
     (e) => {
       console.warn("[ngobrol] teks langsung", e.code, e.reason);
-      siap = false;
-      g?.dapat?.();
+      mati = true;
+      dapat?.();
     },
   );
-  const kirim = (realtimeInput: object) =>
-    siap && ws.send(JSON.stringify({ realtimeInput }));
+  const kirim = (realtimeInput: object) => {
+    if (mati) return;
+    if (antre) antre.push(realtimeInput);
+    else ws.send(JSON.stringify({ realtimeInput }));
+  };
   const suara = (pcm: Int16Array) =>
     kirim({ audio: { data: keBase64(pcm), mimeType: "audio/pcm;rate=16000" } });
+  const tutup = () => {
+    ws.onclose = ws.onmessage = null;
+    ws.close();
+  };
 
   return {
-    mulai: (id, awal) => {
-      if (!siap) return null;
-      const x: Giliran = {
-        id,
-        sebelumnya: g ? isi(g) || g.sebelumnya : "",
-        pasti: "",
-        sementara: "",
-        potong: 0,
-      };
-      g = x;
+    mati: () => mati,
+    tutup,
+    mulai: (idUcapan: string, awal: Int16Array[]): GiliranLangsung => {
+      id = idUcapan;
       [SUNYI, ...awal].forEach(suara);
       return {
         suara,
-        teks: () => (siap ? isi(x) : ""),
-        utuh: () =>
-          siap && x.potong === 1 && !x.sementara && isi(x) === mentah(x),
+        teks: () => (mati ? "" : isi()),
+        utuh: () => !mati && potong === 1 && !sementara,
         selesai: async () => {
           kirim({ audioStreamEnd: true });
-          if (!siap || (x.pasti && !x.sementara)) return;
-          await new Promise<void>((ya) => {
-            x.dapat = ya;
-            setTimeout(ya, TUNGGU_MS);
-          });
+          if (!mati)
+            await new Promise<void>((ya) => {
+              dapat = ya;
+              setTimeout(ya, pasti && !sementara ? SUSULAN_MS : TUNGGU_MS);
+            });
+          tutup();
         },
       };
     },
-    tutup: () => {
-      siap = false;
-      ws.onclose = ws.onmessage = null;
-      ws.close();
+  };
+};
+
+export const buatLangsung = (
+  izin: Izin,
+  onTeks: (id: string, teks: string) => void,
+): Langsung => {
+  const buka = () => sambung(izin, onTeks);
+  let berikut: ReturnType<typeof buka> | null = buka();
+  return {
+    mulai: (id, awal) => {
+      // Yang lama menganggur bisa sudah diputus Google.
+      const s = berikut && !berikut.mati() ? berikut : buka();
+      berikut = null;
+      const g = s.mulai(id, awal);
+      return {
+        ...g,
+        selesai: () => {
+          berikut ??= buka();
+          return g.selesai();
+        },
+      };
     },
+    tutup: () => berikut?.tutup(),
   };
 };
