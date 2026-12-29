@@ -43,7 +43,10 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Pelajar bicara bahasa Indonesia: AI membantu dalam bahasa Indonesia, lalu bertanya lagi dalam bahasa
   Inggris. Aturannya di BE (`ngobrol.prompt.ts`), jadi balasan AI di layar bisa berisi dua bahasa.
 - Mikrofon earphone Bluetooth membuat AI salah dengar, jadi di laptop dipakai
-  mikrofon bawaannya (`suara.ts`).
+  mikrofon bawaannya (`suara.ts`). Safari tidak menandai mikrofon Bluetooth,
+  jadi di sana mikrofon laptop selalu didahulukan, juga dari mikrofon USB.
+- Ucapan yang tidak jelas tidak ditulis sama sekali (`SURE_MIN` di BE
+  `stt/core.py`): Whisper suka mengarang kalimat dari suara yang rusak.
 - Dijeda atau putus menutup sambungannya. Lanjut membuka sesi baru dan mengirim
   isi obrolannya sebagai teks, lalu AI bicara lebih dulu. Ingatan bawaan Google
   tidak dipakai: ia menolak selama sambungan lama belum dianggap mati, dan itu

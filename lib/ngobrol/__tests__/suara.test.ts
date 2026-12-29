@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { bukaSuara, keBase64, pcmKirim, pcmTerima, wav } from "../suara";
+import {
+  bukaMik,
+  bukaSuara,
+  keBase64,
+  pcmKirim,
+  pcmTerima,
+  wav,
+} from "../suara";
 
 describe("suara", () => {
   it("48 kHz dikirim sebagai 16 kHz, dan isinya tetap", () => {
@@ -39,5 +46,51 @@ describe("suara", () => {
     ).rejects.toMatchObject({
       jenis: "browser",
     });
+  });
+});
+
+describe("mikrofon yang dipakai", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** `bawaan` = yang dibuka browser kalau tidak diminta. */
+  const pakai = async (bawaan: string, semua: string[]) => {
+    const stream = (label: string) => ({
+      getAudioTracks: () => [{ label }],
+      getTracks: () => [{ stop: vi.fn() }],
+    });
+    vi.stubGlobal("navigator", {
+      mediaDevices: {
+        getUserMedia: async (c: { audio: { deviceId?: { exact: string } } }) =>
+          stream(c.audio.deviceId?.exact ?? bawaan),
+        enumerateDevices: async () =>
+          semua.map((label) => ({
+            kind: "audioinput",
+            label,
+            deviceId: label,
+          })),
+      },
+    });
+    return (await bukaMik()).getAudioTracks()[0].label;
+  };
+
+  it("earphone Bluetooth diganti mikrofon laptop, di Chrome dan Safari", async () => {
+    const chrome = "MacBook Air Microphone (Built-in)";
+    expect(
+      await pakai("soundcore R50i NC (Bluetooth)", ["x (Bluetooth)", chrome]),
+    ).toBe(chrome);
+    const safari = "MacBook Air Microphone";
+    expect(
+      await pakai("soundcore R50i NC", ["soundcore R50i NC", safari]),
+    ).toBe(safari);
+  });
+
+  it("mikrofon USB dan HP tidak diganti", async () => {
+    const usb = "Yeti Stereo Microphone (046d:0ab7)";
+    expect(await pakai(usb, [usb, "MacBook Air Microphone (Built-in)"])).toBe(
+      usb,
+    );
+    expect(await pakai("iPhone Microphone", ["iPhone Microphone"])).toBe(
+      "iPhone Microphone",
+    );
   });
 });

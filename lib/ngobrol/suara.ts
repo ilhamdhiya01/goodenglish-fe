@@ -105,11 +105,15 @@ const minta = (deviceId?: string) =>
 
 // Mikrofon earphone Bluetooth merekam seburuk telepon, jadi AI salah dengar.
 // Kalau laptopnya punya mikrofon sendiri, pakai itu; suara AI tetap di earphone.
+// Chrome menulis jenisnya di nama mikrofon ("… (Bluetooth)"). Safari hanya
+// menulis merek earphone-nya, jadi di sana selalu mikrofon laptop yang dipakai.
 // shortcut: hanya laptop, nama mikrofon HP belum dicek; tambah setelah uji di
 // HP asli.
-const bukaMik = async () => {
+export const bukaMik = async () => {
   const mik = await minta();
-  if (!BLUETOOTH.test(mik.getAudioTracks()[0].label)) return mik;
+  const nama = mik.getAudioTracks()[0].label;
+  if (LAPTOP.test(nama) || (nama.includes("(") && !BLUETOOTH.test(nama)))
+    return mik;
   const laptop = (await navigator.mediaDevices.enumerateDevices()).find(
     (d) => d.kind === "audioinput" && LAPTOP.test(d.label),
   );
