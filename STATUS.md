@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-30 · branch `feat/buka-ngobrol-live`
+**Terakhir diperbarui:** 2026-12-30 · branch `main`
 
 ## Ringkasan
 
@@ -22,7 +22,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
-- **Ngobrol Live dibuka untuk pelajar** (branch `feat/buka-ngobrol-live`, BE juga; belum digabung dan belum di-push, 30 Des): masuk paket Premium (3 obrolan seminggu) dan coba gratis baru (1 obrolan), tombol hapus di Riwayat, bagian baru di landing page ([mock yang disetujui](https://claude.ai/artifact/C82vqJYpxsVn6VfwDTmnu6)), dan teks privasinya. Sebelum digabung: F7 nomor 5 (uji di iPhone dan Android asli). Urutan rilis: BE dulu, lalu FE. Setelah rilis: tekan "Aktifkan Premium" di token Premium yang sudah ada; coba gratis yang sedang berjalan tidak ikut mendapatnya. Batasnya: key Gemini gratis hanya cukup untuk sekitar 6 sambungan tulis bersamaan. Hasil tes: 2.096 unit test lulus; E2E seluruh aplikasi 868 lulus, 162 dilewati, 3 gagal (Kosakata di desktop, halamannya lambat dimuat saat komputer sibuk; diulang sendiri 5 kali, lulus semua).
+- **Ngobrol Live dibuka untuk pelajar** (branch `feat/buka-ngobrol-live`, BE juga, digabung ke `main` 30 Des): masuk paket Premium (3 obrolan seminggu) dan coba gratis baru (1 obrolan), tombol hapus di Riwayat, bagian baru di landing page ([mock yang disetujui](https://claude.ai/artifact/C82vqJYpxsVn6VfwDTmnu6)), dan teks privasinya. Kurang: F7 nomor 5 (uji di iPhone dan Android asli). Urutan rilis: BE dulu, lalu FE. Setelah rilis: tekan "Aktifkan Premium" di token Premium yang sudah ada; coba gratis yang sedang berjalan tidak ikut mendapatnya. Batasnya: key Gemini gratis hanya cukup untuk sekitar 6 sambungan tulis bersamaan. Hasil tes: 2.096 unit test lulus; E2E seluruh aplikasi 868 lulus, 162 dilewati, 3 gagal (Kosakata di desktop, halamannya lambat dimuat saat komputer sibuk; diulang sendiri 5 kali, lulus semua).
 - **Jawaban "Malu kalau salah" dan privasi** (branch `fix/jawaban-privasi`, FE saja, digabung ke `main` 30 Des): landing page bilang tidak ada yang mendengar, padahal key Gemini di produksi gratis (kata pemilik), jadi Google boleh memakai dan membaca teksnya. Sekarang ditulis apa adanya di `Tanya.tsx` dan `IsiPrivasi.tsx`.
 - **Izin Ngobrol Live per pelajar** (branch `fix/izin-ngobrol-saat-ganti-paket`, FE saja, digabung ke `main` 29 Des): izinnya memang sudah ada (centang "Ngobrol Live" dan batas per minggu di form token). Dicoba ke server lokal: tanpa izin 403, setelah dicentang bisa, setelah dicabut langsung 403, batas 0 ditolak. Yang diperbaiki: tombol Basic/Premium dulu menghapus centangnya diam-diam (`paket.helper.ts`). Tombol itu juga dulu tidak memberi tanda setelah ditekan, jadi terlihat seperti tidak berfungsi; sekarang menyala kalau isi formnya sesuai paket (`cocokPaket`). Pelajar yang sedang membuka aplikasi perlu memuat ulang untuk melihat menunya.
 - **SEO teknis** (branch `feat/seo-teknis`, FE saja, digabung ke `main` 29 Des): `robots.txt` dan `sitemap.xml` terbuka tanpa login, `/access` `noindex`, www dialihkan permanen ke domain utama, JSON-LD di `/`, kebijakan privasi di `/privasi`, title, description, dan judul utama yang memuat "bahasa Inggris", dan lima gambar Gegi di bagian bawah baru dimuat saat didekati. Lighthouse HP di build lokal: Performance 84 jadi 85, SEO 92 jadi 100. Yang memakai aplikasi lewat www harus masuk sekali lagi (menambah satu perangkat di tokennya) dan memasang ulang aplikasinya. Dari pemilik: Google Search Console, dan alamat `/privasi` di layar izin login Google. Belum dibuat, menunggu keputusan: halaman publik simulasi TOEFL ITP dan tes level. Aturan: `areas/landing.md`.
@@ -65,7 +65,7 @@ Isi F7, berurutan:
 3. Selesai (29 Des, di container sementara yang sudah dihapus; 13 rekaman suara komputer). Waktu menulis satu ucapan, nilai tengah: mesin cepat (`base`) 1,4 detik, mesin lama (`small`) 3,3 detik. Saat keduanya sibuk terus: 2,1 dan 5,9 detik. Memori mesin cepat paling tinggi 591 MB. Belum termasuk jeda 0,4 detik dan waktu kirim. Disetujui pemilik dan sudah ada di `docker-compose.yml` produksi (`stt-fast`).
 4. Selesai (29 Des): rilis untuk admin saja. BE dan FE tayang dan sehat, kedua mesin teks menjawab dari server.
 5. **Berikutnya.** Pemilik mencoba di iPhone dan Android asli (mikrofon HP butuh https). Belum pernah diuji: suara orang asli, HP, tanpa earphone, dan Wi-Fi yang benar-benar mati.
-6. Selesai (30 Des, belum digabung): halaman privasi dan tombol hapus riwayat, di `feat/buka-ngobrol-live`.
+6. Selesai (30 Des): halaman privasi dan tombol hapus riwayat, di `feat/buka-ngobrol-live`.
 
 ### Melanjutkan Simulasi di perangkat lain
 
