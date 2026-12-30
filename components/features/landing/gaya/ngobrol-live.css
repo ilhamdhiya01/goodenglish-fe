@@ -1,0 +1,403 @@
+/* Ngobrol Live: layar telepon di langit malam, lalu kertas catatannya. */
+.landing .live {
+  background: var(--malam);
+  color: #fff;
+  .kepala {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .merek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+    font: 700 19px/1.2 var(--judul);
+  }
+  .merek .pkt {
+    font-family: var(--font);
+  }
+  .lead {
+    color: #d7def2;
+    text-wrap: pretty;
+  }
+
+  /* HP: satu tempat, dua tab */
+  .tab-l {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: #24315f;
+  }
+  .tab-l button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 11px;
+    background: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .tab-l button[aria-selected="true"] {
+    background: #fff;
+    color: var(--ink);
+  }
+  .dua-l {
+    display: grid;
+  }
+  .dua-l > * {
+    grid-area: 1 / 1;
+  }
+  .telepon {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .topik {
+    min-height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #d7def2;
+  }
+  .topik b {
+    margin-right: 6px;
+    font: 700 18px/1.3 var(--judul);
+    color: #fff;
+  }
+  .bola {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  /* Cahaya lembut di belakang bolanya, seperti lampu di malam hari. */
+  .bola::before {
+    content: "";
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(140 168 255 / 0.42),
+      rgb(140 168 255 / 0.12) 62%,
+      rgb(140 168 255 / 0)
+    );
+    pointer-events: none;
+  }
+  .bola > * {
+    position: relative;
+  }
+  .kabar-l {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    min-height: 58px;
+  }
+  /* Cincin bola memakai terakota yang lebih terang, supaya terlihat di biru tua. */
+  [data-ring] {
+    border-color: #f0a585;
+  }
+  .bola button:focus-visible {
+    border-radius: 50%;
+  }
+  .st {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 9px;
+    background: #33406f;
+    color: #fff;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: var(--tebal);
+  }
+  .st-ai {
+    background: #fbeee6;
+    color: #9a4426;
+  }
+  .st-aku,
+  .st-lama {
+    background: #e8eff5;
+    color: #33485c;
+  }
+  .pt-l {
+    margin-inline: -14px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #d7def2;
+  }
+  .gelombang {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 16px;
+  }
+  .gelombang i {
+    width: 3px;
+    border-radius: 9px;
+    background: currentColor;
+    animation: wave-tick 0.7s ease-in-out infinite;
+  }
+  .obrol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 220px;
+  }
+  .obrol li {
+    display: grid;
+    flex: none;
+    justify-items: start;
+    animation: muncul 0.35s var(--pantul) backwards;
+    transform-origin: 0 100%;
+  }
+  .obrol li > p {
+    max-width: 88%;
+    padding: 9px 14px;
+    border-radius: 14px;
+    background: #fbeee6;
+    color: var(--ink);
+    font-size: 16.5px;
+    line-height: 1.4;
+    font-weight: 700;
+    text-wrap: pretty;
+  }
+  .obrol .aku {
+    justify-items: end;
+    transform-origin: 100% 100%;
+  }
+  .obrol .aku > p {
+    background: #e8eff5;
+  }
+  .obrol .lalu > p {
+    background: #33406f;
+    color: #e6ebf9;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .obrol small {
+    display: block;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #e6bba8;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .nanti {
+    visibility: hidden;
+  }
+  .bantuan {
+    display: flex;
+  }
+  .tb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: var(--tebal);
+    white-space: nowrap;
+  }
+  .tb:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tb .i {
+    font-size: 17px;
+  }
+  & :is(.tb, .tab-l button):focus-visible {
+    outline-offset: -3px;
+  }
+  .obrol .awalan {
+    gap: 4px;
+  }
+  .awalan span {
+    font-size: 14px;
+    font-weight: var(--tebal);
+    color: #d7def2;
+  }
+  .obrol .awalan > p {
+    max-width: none;
+    padding: 1px 0 1px 12px;
+    border-left: 3px solid #93b4d3;
+    border-radius: 0;
+    background: none;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .catatan {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 24px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .judul-c {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .judul-c p {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ok);
+  }
+  .catatan ul {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+  .catatan li {
+    align-content: center;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+    animation: muncul 0.4s var(--pantul) backwards;
+  }
+  .catatan li:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .sl {
+    font-size: 15.5px;
+    color: var(--ink-2);
+  }
+  .catatan del,
+  .kurang {
+    padding-inline: 3px;
+    border-radius: 4px;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-weight: 700;
+  }
+  .catatan ins {
+    padding-inline: 3px;
+    border-radius: 4px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    text-underline-offset: 3px;
+  }
+  .bn {
+    font: 700 21px/1.3 var(--judul);
+  }
+  .al {
+    margin-top: 2px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .kaki-c {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  /* Selama contohnya diputar, catatannya belum ada. */
+  .tunggu :is(li p, .kaki-c) {
+    width: fit-content;
+    border-color: transparent;
+    background: linear-gradient(var(--sunken) 0 0) center / 100%
+      calc(100% - 6px) no-repeat;
+  }
+  .tunggu :is(li p, li p *, .kaki-c) {
+    color: transparent;
+    text-decoration-color: transparent;
+  }
+  .tunggu li p * {
+    background: none;
+  }
+  .topik-lain {
+    margin-top: 16px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #d7def2;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 699px) {
+    .tutup-hp {
+      visibility: hidden;
+    }
+  }
+  @media (min-width: 700px) {
+    .tab-l {
+      display: none;
+    }
+    .dua-l {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .dua-l > * {
+      grid-area: auto;
+    }
+    .obrol li > p {
+      max-width: 94%;
+    }
+    .catatan {
+      padding: 24px;
+    }
+    .telepon {
+      padding: 14px 20px 8px;
+      border-radius: 24px;
+      background: #1c2856;
+    }
+  }
+  @media (min-width: 900px) {
+    .kepala {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .dua-l {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+    }
+    .telepon {
+      padding: 18px 28px 12px;
+    }
+    .bola::before {
+      top: 56px;
+      width: 320px;
+      height: 320px;
+    }
+    .obrol {
+      height: 196px;
+    }
+    .obrol li > p {
+      max-width: 88%;
+    }
+    .catatan {
+      padding: 28px 32px;
+    }
+    .bn {
+      font-size: 27px;
+    }
+    .sl,
+    .al {
+      font-size: 16px;
+    }
+  }
+}

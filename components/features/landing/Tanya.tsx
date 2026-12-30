@@ -22,12 +22,19 @@ const pertanyaan = (
     tanya: "Malu kalau salah. Ada yang dengar?",
     jawab: (
       <>
-        Lawan ngobrolmu AI, bukan orang. Rekaman suaramu dihapus begitu selesai
-        diubah jadi teks. Teksnya diproses AI Google, dan disimpan supaya bisa
-        kamu baca lagi. Lagi di tempat ramai? Ketik saja.{" "}
+        Lawan ngobrolmu AI, bukan orang. Di Main peran, rekaman suaramu dihapus
+        begitu selesai diubah jadi teks, lalu teksnya diproses AI Google. Di
+        Ngobrol Live, suaramu langsung dikirim ke AI Google supaya bisa dijawab.
+        GoodEnglish cuma menyimpan teksnya, biar bisa kamu baca lagi. Lagi di
+        tempat ramai? Pilih Main peran, bisa diketik.{" "}
         <a href={ROUTES.PRIVASI}>Baca soal privasi</a>
       </>
     ),
+  },
+  {
+    tanya: "Apa bedanya Main peran dan Ngobrol Live?",
+    jawab:
+      "Di Main peran kamu pilih situasi, misalnya pesan kopi, lalu jawab satu per satu dengan bicara atau ketik. Di Ngobrol Live kamu pilih topik, lalu langsung bicara bergantian dengan AI, paling lama 5 menit. Koreksinya muncul setelah obrolan selesai.",
   },
   {
     tanya: "Berapa lama sampai lancar?",
@@ -45,9 +52,9 @@ const pertanyaan = (
   },
   {
     tanya: "AI-nya bisa dipakai sepuasnya?",
-    jawab: `Nggak, ada jatahnya. Di Premium, sehari ${JATAH.sesi} sesi ngobrol dan ${JATAH.tanya} pertanyaan. Cek kalimat${
+    jawab: `Nggak, ada jatahnya. Di Premium, sehari ${JATAH.sesi} sesi Main peran dan ${JATAH.tanya} pertanyaan. Cek kalimat${
       simulasi ? " dan catatan AI di simulasi tes" : ""
-    } ikut memakai jatah pertanyaan. Kalau habis, besok terisi lagi. Kosakata, Ulang, dan grammar nggak pakai jatah.`,
+    } ikut memakai jatah pertanyaan. Kalau habis, besok terisi lagi. Ngobrol Live punya jatah sendiri, ${JATAH.ngobrol} obrolan seminggu, dan terisi lagi tiap Senin. Kosakata, Ulang, dan grammar nggak pakai jatah.`,
   },
   {
     tanya: "Bisa di HP, tablet, dan laptop?",

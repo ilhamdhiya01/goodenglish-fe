@@ -131,9 +131,10 @@ test("situasi: tujuan dipilih dengan klik atau panah, isinya ikut berganti", asy
   page,
 }) => {
   await buka(page);
-  const tab = page.getByRole("tab");
+  const bagian = page.locator("#situasi");
+  const tab = bagian.getByRole("tab");
   await expect(tab).toHaveCount(3);
-  const daftar = page.getByRole("tabpanel");
+  const daftar = bagian.getByRole("tabpanel");
   for (const [i, n] of [4, 5, 4].entries()) {
     await tab.nth(i).click();
     await expect(tab.nth(i)).toHaveAttribute("aria-selected", "true");
@@ -148,6 +149,36 @@ test("situasi: tujuan dipilih dengan klik atau panah, isinya ikut berganti", asy
   await tab.nth(2).press("ArrowRight");
   await expect(tab.nth(0)).toBeFocused();
   await expect(daftar).toContainText("Memesan di kafe");
+});
+
+test("Ngobrol Live: contohnya diputar, dijeda, dibantu, lalu catatannya muncul", async ({
+  page,
+}, info) => {
+  await buka(page);
+  const bagian = page.locator("#ngobrol-live");
+  const hp = info.project.name === "mobile";
+  const catatan = bagian.getByText("2 bagian perlu dibetulkan");
+  await expect(catatan).toBeVisible({ visible: !hp });
+
+  await bagian.getByRole("button", { name: "Dengar contohnya" }).click();
+  await expect(bagian.getByRole("status")).toHaveText("AI bicara");
+  await expect(catatan).toHaveCount(0);
+  await bagian.getByRole("button", { name: "Bantu aku" }).click();
+  await expect(bagian.getByRole("status")).toHaveText("Dijeda");
+  await expect(bagian.getByText("I usually wake up at …")).toBeVisible();
+  await bagian.getByRole("button", { name: "Lanjut" }).first().click();
+
+  // Bolanya memajukan contoh satu giliran sampai selesai.
+  const bola = bagian.locator(".bola button").first();
+  await expect(async () => {
+    await bola.click({ timeout: 500 });
+    await expect(catatan).toBeVisible({ timeout: 100 });
+  }).toPass({ intervals: [50] });
+  await expect(bagian.getByText("“Office” di sini perlu “the”.")).toBeVisible();
+  if (hp)
+    await expect(
+      bagian.getByRole("tab", { name: "Setelah selesai" }),
+    ).toHaveAttribute("aria-selected", "true");
 });
 
 test("sehari: delapan langkah dikerjakan di HP dan tercentang di komputer", async ({
@@ -498,7 +529,7 @@ test("tanya jawab: hanya satu yang terbuka, dan Gegi ikut menjawab", async ({
   await buka(page);
   const bagian = page.locator("#tanya");
   const soal = bagian.locator("summary");
-  await expect(soal).toHaveCount(8);
+  await expect(soal).toHaveCount(9);
   // Di komputer Gegi langsung menjawab yang pertama; di HP semuanya tertutup.
   if (info.project.name === "desktop") {
     await expect(soal.first().locator("xpath=..")).toHaveAttribute("open", "");
@@ -506,7 +537,7 @@ test("tanya jawab: hanya satu yang terbuka, dan Gegi ikut menjawab", async ({
   }
   await expect(bagian.locator("details[open]")).toHaveCount(0);
   await expect(bagian.locator("[data-gegi=berpikir]")).toBeVisible();
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 9; i++) {
     await soal.nth(i).click();
     await expect(bagian.locator("details[open]")).toHaveCount(1);
     await expect(soal.nth(i).locator("xpath=..")).toHaveAttribute("open", "");
@@ -518,7 +549,7 @@ test("tanya jawab: hanya satu yang terbuka, dan Gegi ikut menjawab", async ({
     expect(atas).toBeGreaterThanOrEqual(0);
   }
   await expect(bagian.locator("[data-gegi=senang]")).toBeVisible();
-  await soal.nth(7).press("Enter");
+  await soal.nth(8).press("Enter");
   await expect(bagian.locator("details[open]")).toHaveCount(0);
   await expect(bagian.locator("[data-gegi=berpikir]")).toBeVisible();
 });
@@ -862,7 +893,7 @@ test.describe("mutu halaman", () => {
       () => document.documentElement.scrollHeight,
     );
     expect(tinggi).toBeLessThanOrEqual(
-      info.project.name === "desktop" ? 10800 : 12500,
+      info.project.name === "desktop" ? 12100 : 13900,
     );
   });
 

@@ -6,6 +6,7 @@ import {
   PASANGAN,
   TUJUAN,
 } from "./data";
+import { UCAPAN } from "./isiNgobrol";
 import { CONTOH, GILIRAN, PENUTUP, polos } from "./periksa";
 
 // Kalimat landing page yang suaranya sudah dibuat dengan model aplikasi
@@ -50,6 +51,7 @@ export const REKAMAN: Rekaman[] = [
     KALIMAT_AUDIO,
     KALIMAT_LANCAR,
   ].map((teks): Rekaman => ({ teks, suara: "af_heart" })),
+  ...UCAPAN.map((u) => ({ teks: u.en, suara: suaraBaris({}, u.siapa) })),
   ...TUJUAN.flatMap((t) =>
     t.situasi.flatMap((s) =>
       s.baris.map((b) => ({ teks: b.en, suara: suaraBaris(s, b.siapa) })),

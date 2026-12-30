@@ -20,7 +20,7 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 
 ## Isi folder
 
-- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Situasi`,
+- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Situasi`, `NgobrolLive`,
   `sehari/`, `latihan/`, `Level`, `Simulasi`, `Beda`, `Harga`, `Mulai`, `Tanya`,
   `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
 - `TombolCoba.tsx`: "Coba gratis" ke `API_AUTH_GOOGLE_TRIAL`. Di browser dalam
@@ -50,6 +50,9 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   `data.ts` atau `periksa.ts`, buat filenya dengan
   `node --experimental-strip-types docs/landing/buat-suara.mjs` (butuh container TTS
   di port 8201; hasilnya berbeda tiap kali dibuat, jadi dengarkan lagi). `__tests__/rekaman.test.ts` gagal kalau ada yang kurang atau lebih.
+- **Contoh Ngobrol Live** (`NgobrolLive.tsx`, naskahnya `isiNgobrol.ts`) maju sendiri
+  mengikuti suaranya. Teks statusnya ditulis ulang dari `lib/ngobrol/tampilan.ts`;
+  kalau yang di aplikasi berubah, samakan.
 - **Angka dan klaim harus cocok dengan isi aplikasi.** `__tests__/fakta.test.ts`
   gagal kalau situasi, kosakata, topik grammar, minggu, langkah, atau waktu tesnya
   berubah. Ubah kalimat di halaman, bukan tesnya.
@@ -71,7 +74,7 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   page menuju `/privasi`, tapi klik biasa membuka dialognya. Alamat itu dipasang di layar
   izin login Google, jadi harus terbuka untuk siapa saja, termasuk yang masa cobanya habis.
 - **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
-  sesi Main peran, riwayat Tanya AI, data dari akun Google). Kalau aturan
+  sesi Main peran, teks Ngobrol Live, riwayat Tanya AI, data dari akun Google). Kalau aturan
   simpannya berubah, ubah `IsiPrivasi.tsx` juga. Kalimat "petugasnya bisa
   membacanya" ditulis karena key Gemini di produksi gratis (pemilik, 30 Des);
   ubah kalau key-nya jadi berbayar.
@@ -94,9 +97,8 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Gegi jauh di bawah layar pertama memakai `lazy`**, supaya tidak diunduh di awal.
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
-- Panjang halaman dibatasi 10.800 px (1280×800) dan 12.500 px (390×844), dijaga e2e.
-  Batas lama 9.507 dan 10.214 px dinaikkan karena bagian Harga, dan yang HP 50 px lagi
-  karena judul utama memuat "bahasa Inggris" (satu baris lebih panjang).
+- Panjang halaman dibatasi 12.100 px (1280×800) dan 13.900 px (390×844), dijaga e2e.
+  Naik dari 10.800 dan 12.500 px karena bagian Ngobrol Live (disetujui pemilik, 30 Des).
 - **Teks di Linux sedikit lebih lebar daripada di Mac** (Windows dan Android belum
   dicek). Baris yang pas-pasan bisa pecah dan menambah tinggi halaman: di CI pernah 10.823 px, padahal
   di Mac 10.720. Beri sisa ruang di baris tombol dan menu. Untuk melihatnya, buka halaman

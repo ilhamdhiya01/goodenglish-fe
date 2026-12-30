@@ -57,9 +57,9 @@ const Harga = ({ simulasi }: { simulasi: boolean }) => (
         </h3>
         <p>
           Semua isi Premium bisa dicoba, dengan jatah {COBA.tanya} pertanyaan ke
-          AI dan {COBA.sesi} sesi ngobrol sehari. Habis itu berhenti sendiri,
-          nggak ada tagihan. Kalau lanjut beli dalam {COBA.simpan} hari,
-          progresmu masih ada.
+          AI dan {COBA.sesi} sesi Main peran sehari, plus {COBA.ngobrol} kali
+          Ngobrol Live. Habis itu berhenti sendiri, nggak ada tagihan. Kalau
+          lanjut beli dalam {COBA.simpan} hari, progresmu masih ada.
         </p>
         <TombolCoba />
       </div>

@@ -226,7 +226,7 @@ const PilihPaket = () => {
           <div className="geser">
             <KartuPaket
               jenis="premium"
-              slogan="Seperti waktu kamu coba, jatah AI-nya lebih banyak."
+              slogan="Semua yang kamu coba, dengan jatah AI lebih banyak."
               simulasi={SIMULASI_TAMPIL}
               tombol={beli("premium", "btn cta")}
             />

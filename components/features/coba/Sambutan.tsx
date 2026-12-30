@@ -8,6 +8,7 @@ import Gegi from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
 import Button from "@/components/ui/button";
 import { COBA } from "@/const/kontak.constant";
+import { MENIT_NGOBROL } from "@/const/ngobrol.constant";
 import { hariTerakhir, namaDepan } from "@/lib/helpers/trial.helper";
 import { SIMULASI_TAMPIL } from "@/lib/simulasi/daftar-set";
 import { ROUTES } from "@/routes";
@@ -17,7 +18,8 @@ import { useSesiCoba } from "./useSesiCoba";
 const DAPAT = [
   "Semua level, A1 sampai C1",
   `${COBA.tanya} pertanyaan ke AI sehari`,
-  `${COBA.sesi} sesi ngobrol dengan AI sehari`,
+  `${COBA.sesi} sesi Main peran sehari`,
+  `${COBA.ngobrol} kali Ngobrol Live, sampai ${MENIT_NGOBROL} menit`,
   ...(SIMULASI_TAMPIL ? ["12 simulasi tes"] : []),
 ];
 

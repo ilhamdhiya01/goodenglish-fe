@@ -30,8 +30,13 @@ const isiPaket = (simulasi: boolean): Isi[] => [
     : [{ tebal: "2.450-an soal", teks: " grammar dengan alasannya" }]),
   { tebal: "Bacaan dan audio", teks: " baru tiap hari" },
   {
-    tebal: "31 situasi ngobrol",
+    tebal: "31 situasi Main peran",
     teks: `, ${JATAH.sesi} sesi sehari`,
+    ai: true,
+  },
+  {
+    tebal: "Ngobrol Live",
+    teks: `, ${JATAH.ngobrol} obrolan seminggu`,
     ai: true,
   },
   { tebal: `${JATAH.tanya} pertanyaan ke AI`, teks: " sehari", ai: true },
@@ -62,7 +67,8 @@ const GAMBAR = {
 
 const CATATAN = {
   basic: `Nanti bisa naik ke Premium, tambah ${NAIK_PAKET.replace(" ", "\u00a0")}.`,
-  premium: "Jatah AI terisi lagi tiap pukul 00.00 WIB.",
+  premium:
+    "Jatah AI terisi lagi tiap pukul 00.00 WIB. Jatah Ngobrol Live tiap Senin.",
 };
 
 interface KartuPaketProps {

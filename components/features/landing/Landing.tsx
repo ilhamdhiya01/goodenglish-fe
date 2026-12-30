@@ -17,6 +17,7 @@ import Latihan from "./latihan/Latihan";
 import Level from "./Level";
 import Malam from "./Malam";
 import Mulai from "./Mulai";
+import NgobrolLive from "./NgobrolLive";
 import Penutup from "./Penutup";
 import Sehari from "./sehari/Sehari";
 import Simulasi from "./Simulasi";
@@ -38,6 +39,7 @@ const Landing = ({ data, simulasi }: LandingProps) => (
       <Kedai simulasi={simulasi} />
       <Malam />
       <Situasi />
+      <NgobrolLive />
       <Sehari />
       <Latihan />
       <Level />

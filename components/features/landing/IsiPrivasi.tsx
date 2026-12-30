@@ -29,6 +29,10 @@ const IsiPrivasi = ({
         Tanya AI, supaya bisa kamu baca lagi.
       </li>
       <li>
+        Teks obrolan Ngobrol Live dan catatan koreksinya, supaya bisa kamu baca
+        lagi.
+      </li>
+      <li>
         Nama yang ditulis admin di tokenmu, dan daftar perangkat yang
         memakainya.
       </li>
@@ -41,19 +45,24 @@ const IsiPrivasi = ({
     </ul>
     <J>Rekaman suara</J>
     <p>
-      Suaramu dikirim ke server GoodEnglish untuk diubah jadi teks, lalu
-      rekamannya langsung dihapus.
+      Kecuali di Ngobrol Live, suaramu dikirim ke server GoodEnglish untuk
+      diubah jadi teks, lalu rekamannya langsung dihapus.
       {simulasi &&
         " Khusus Speaking di simulasi tes, rekamannya dikirim ke AI Google untuk dinilai, dan tidak disimpan GoodEnglish."}
     </p>
+    <p>
+      Di Ngobrol Live, suaramu langsung dikirim ke AI Google supaya bisa
+      dijawab. Sebagian ucapanmu juga dikirim lewat server GoodEnglish, supaya
+      teksnya lebih tepat. GoodEnglish tidak menyimpan rekamannya.
+    </p>
     <J>AI</J>
     <p>
-      Obrolan Main peran, pertanyaan ke Tanya AI,{" "}
+      Obrolan Main peran dan Ngobrol Live, pertanyaan ke Tanya AI,{" "}
       {simulasi && "jawaban Writing dan Speaking di simulasi tes, "}dan kalimat
       yang kamu minta dicek diproses oleh Google Gemini. Menurut ketentuannya,
-      Google boleh memakai isinya untuk mengembangkan layanannya, dan petugasnya
-      bisa membacanya. Jadi, jangan tulis atau sebut kata sandi atau hal rahasia
-      di sana.
+      Google boleh memakai isinya, termasuk suaramu di Ngobrol Live, untuk
+      mengembangkan layanannya, dan petugasnya bisa membacanya. Jadi, jangan
+      tulis atau sebut kata sandi atau hal rahasia di sana.
     </p>
     <J>Yang bisa melihat</J>
     <p>
@@ -70,10 +79,11 @@ const IsiPrivasi = ({
     </p>
     <J>Menghapus datamu</J>
     <p>
-      Riwayat Tanya AI bisa kamu hapus sendiri. Kalau mau semuanya dihapus,
-      minta admin menghapus tokenmu. Progres, obrolan, dan tautan Google ikut
-      terhapus. Selama tokennya belum dihapus, datanya tetap disimpan. Setelah
-      coba gratis habis, datanya disimpan paling sedikit {COBA.simpan} hari.
+      Riwayat Tanya AI dan Ngobrol Live bisa kamu hapus sendiri. Kalau mau
+      semuanya dihapus, minta admin menghapus tokenmu. Progres, obrolan, dan
+      tautan Google ikut terhapus. Selama tokennya belum dihapus, datanya tetap
+      disimpan. Setelah coba gratis habis, datanya disimpan paling sedikit{" "}
+      {COBA.simpan} hari.
     </p>
     {penanggung && (
       <>

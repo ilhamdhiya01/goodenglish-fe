@@ -60,7 +60,7 @@ describe("harga", () => {
     const dicoret = basic.filter((x) => x.querySelector("s"));
     expect(basic).toHaveLength(premium.length);
     expect(premium.some((x) => x.querySelector("s"))).toBe(false);
-    expect(dicoret).toHaveLength(3);
+    expect(dicoret).toHaveLength(4);
     for (const x of dicoret) expect(x).toHaveTextContent(/^Tidak termasuk: /);
   });
 
