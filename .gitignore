@@ -61,4 +61,5 @@ next-env.d.ts
 !docs/landing/RENCANA.md
 !docs/coba-gratis/RENCANA.md
 !docs/tes-level/RENCANA.md
+!docs/ucapkan/RENCANA.md
 !.claude/agents/*.md
