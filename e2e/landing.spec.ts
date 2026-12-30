@@ -1030,7 +1030,10 @@ test.describe("mutu halaman", () => {
         ].map((e) => {
           const g = getComputedStyle(e);
           return [
-            e.tagName + "." + e.getAttribute("class"),
+            // Tanpa animasinya: Gegi berganti wajah sesaat setelah dibuka.
+            e.tagName +
+              "." +
+              e.getAttribute("class")?.replace(/animate-\S+/g, ""),
             g.color,
             g.backgroundColor,
             g.backgroundImage,
