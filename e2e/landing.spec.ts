@@ -831,6 +831,7 @@ test.describe("alamat", () => {
     const sitemap = await buka("/sitemap.xml", "application/xml");
     expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual([
       "<loc>https://goodenglish.my.id</loc>",
+      "<loc>https://goodenglish.my.id/tes-level</loc>",
       "<loc>https://goodenglish.my.id/privasi</loc>",
     ]);
 
@@ -842,11 +843,11 @@ test.describe("alamat", () => {
     }
   });
 
-  test("mesin pencari: / dan /privasi boleh diindeks, /access tidak", async ({
+  test("mesin pencari: halaman publik boleh diindeks, /access tidak", async ({
     page,
   }) => {
     const robots = page.locator('meta[name="robots"]');
-    for (const alamat of ["/", "/privasi"]) {
+    for (const alamat of ["/", "/tes-level", "/privasi"]) {
       await page.goto(alamat);
       await expect(robots).toHaveCount(0);
     }
