@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { openApp, settled } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { adminSession, fullSession } from "./support/mock-api";
 
@@ -24,8 +24,12 @@ const tombol = (page: Page, name: string | RegExp) =>
 const kabar = (page: Page) => page.locator("main").getByRole("status");
 
 const periksa = async (page: Page, nama: string) => {
-  // Setelah gambarnya selesai masuk: teks yang masih memudar dinilai pucat.
-  await page.waitForTimeout(400);
+  // Suara tidak ada di tes, jadi "Dengar bedanya" memunculkan kabar gagal
+  // sebentar. Kabar itu bukan bagian latihan ini.
+  await expect(page.getByText("Suara gagal dimuat")).toHaveCount(0, {
+    timeout: 15_000,
+  });
+  await settled(page);
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa"])
     .analyze();

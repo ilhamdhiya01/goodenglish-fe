@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 import { SOAL } from "../components/features/tes-level/soal";
+import { settled } from "./support/app";
 
 // Tes level (/tes-level) terbuka tanpa token dan tidak memanggil backend.
 
@@ -39,6 +40,7 @@ const rapi = async (page: Page) => {
       () => document.documentElement.scrollWidth - innerWidth,
     ),
   ).toBeLessThanOrEqual(0);
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 };
 

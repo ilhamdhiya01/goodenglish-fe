@@ -11,6 +11,18 @@ export const openApp = async (page: Page, path = "/plan") => {
   await expect(page.locator("main, body").first()).toBeVisible();
 };
 
+/** Wait until nothing fades or slides in or out any more: halfway, axe reads
+ * the text as too pale. Endless animations are left alone. */
+export const settled = (page: Page) =>
+  page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => null)),
+    ).then(() => undefined),
+  );
+
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 
 /** The global search field; on a phone it first opens the search screen. */
