@@ -358,6 +358,9 @@ export interface MockOptions {
   ngobrolUsage?: { used: number; limit: number | null; maxSec: number };
   /** What the STT "hears" from a recording ("" = 422 stt_no_speech). */
   roleplayTranscript?: string;
+  /** Ucapkan: what is heard in each recording, in order: "pas" (default),
+   * "ketukar" (the other word), "samar" (neither), or an error code. */
+  ucapan?: string[];
   /** How many "Main peran" turns fail (502) before they work. */
   roleplayFailTurns?: number;
   /** Published Menyimak audio the learner gets (default: today's and yesterday's). */
@@ -407,6 +410,8 @@ export interface MockApi {
   google: string[];
   /** "Pengingat belajar": each saved body, or "DELETE". */
   pengingat: unknown[];
+  /** The pairs sent to POST /stt/compare: [word asked for, the other]. */
+  compared: [string, string][];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
   /** Body of every PATCH /admin/tokens/:id. */
@@ -461,6 +466,7 @@ export const installMockApi = async (
     peta: [],
     server: {},
     chats: [],
+    compared: [],
     admin: [],
     tokenPatch: [],
     google: [],
@@ -1079,6 +1085,21 @@ export const installMockApi = async (
         text: "She goes to school.",
         language: "en",
         durationSec: 2,
+      });
+    }
+
+    // Pelafalan › Ucapkan: the next of `ucapan`, or the word asked for.
+    if (path === "/stt/compare" && method === "POST") {
+      const isi = req.postDataBuffer()?.toString("latin1") ?? "";
+      const kata = (nama: string) =>
+        isi.match(new RegExp(`name="${nama}"\\s+([a-z]+)`))?.[1] ?? "";
+      const [word, other] = [kata("word"), kata("other")];
+      api.compared.push([word, other]);
+      const u = opts.ucapan?.[api.compared.length - 1] ?? "pas";
+      if (u.startsWith("stt_"))
+        return json(route, { errors: [{ message: u }] }, 422);
+      return json(route, {
+        heard: u === "pas" ? word : u === "ketukar" ? other : "",
       });
     }
 
