@@ -46,7 +46,7 @@ const IsiPrivasi = ({
     <J>Rekaman suara</J>
     <p>
       Kecuali di Ngobrol Live, suaramu dikirim ke server GoodEnglish untuk
-      diubah jadi teks, lalu rekamannya langsung dihapus.
+      diubah jadi teks atau dicek ucapannya, lalu rekamannya langsung dihapus.
       {simulasi &&
         " Khusus Speaking di simulasi tes, rekamannya dikirim ke AI Google untuk dinilai, dan tidak disimpan GoodEnglish."}
     </p>
