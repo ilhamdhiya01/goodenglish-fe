@@ -22,9 +22,9 @@ const pertanyaan = (
     tanya: "Malu kalau salah. Ada yang dengar?",
     jawab: (
       <>
-        Nggak ada. Lawan ngobrolmu AI, dan rekaman suaramu dihapus begitu
-        selesai diubah jadi teks. Teksnya disimpan supaya bisa kamu baca lagi.
-        Lagi di tempat ramai? Ketik saja.{" "}
+        Lawan ngobrolmu AI, bukan orang. Rekaman suaramu dihapus begitu selesai
+        diubah jadi teks. Teksnya diproses AI Google, dan disimpan supaya bisa
+        kamu baca lagi. Lagi di tempat ramai? Ketik saja.{" "}
         <a href={ROUTES.PRIVASI}>Baca soal privasi</a>
       </>
     ),

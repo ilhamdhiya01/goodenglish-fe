@@ -48,9 +48,12 @@ const IsiPrivasi = ({
     </p>
     <J>AI</J>
     <p>
-      Obrolan Main peran, pertanyaan ke Tanya AI, dan kalimat yang kamu minta
-      dicek diproses oleh Google Gemini, mengikuti ketentuan Google. Jadi,
-      jangan tulis kata sandi atau hal rahasia di sana.
+      Obrolan Main peran, pertanyaan ke Tanya AI,{" "}
+      {simulasi && "jawaban Writing dan Speaking di simulasi tes, "}dan kalimat
+      yang kamu minta dicek diproses oleh Google Gemini. Menurut ketentuannya,
+      Google boleh memakai isinya untuk mengembangkan layanannya, dan petugasnya
+      bisa membacanya. Jadi, jangan tulis atau sebut kata sandi atau hal rahasia
+      di sana.
     </p>
     <J>Yang bisa melihat</J>
     <p>

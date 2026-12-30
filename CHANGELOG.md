@@ -55,6 +55,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- Tanya jawab "Malu kalau salah" dan kebijakan privasi di landing page sekarang menyebut bahwa teks yang diproses AI bisa dipakai dan dibaca Google.
 - Admin, Ngobrol Live: AI menunggu 3 detik lebih lama kalau kamu berhenti di tengah kalimat, jadi tidak lagi memotong saat kamu mencari kata.
 - Admin, catatan Ngobrol Live: koreksi berisi bagian kalimat yang salah saja, dan lebih jarang menyalahkan kalimat yang sudah benar. `[butuh BE]`
 - Admin: izin Ngobrol Live yang sudah diberikan ke pelajar tidak hilang lagi saat paketnya diganti ke Basic atau Premium.

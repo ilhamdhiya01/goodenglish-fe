@@ -72,7 +72,9 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   izin login Google, jadi harus terbuka untuk siapa saja, termasuk yang masa cobanya habis.
 - **Isi dialog privasi mengikuti kode BE** (rekaman dihapus setelah jadi teks, 50
   sesi Main peran, riwayat Tanya AI, data dari akun Google). Kalau aturan
-  simpannya berubah, ubah `IsiPrivasi.tsx` juga.
+  simpannya berubah, ubah `IsiPrivasi.tsx` juga. Kalimat "petugasnya bisa
+  membacanya" ditulis karena key Gemini di produksi gratis (pemilik, 30 Des);
+  ubah kalau key-nya jadi berbayar.
 - **CSS ditulis di dalam `.landing { … }`** dengan warna tetap, jadi tidak masuk ke
   aplikasi dan tidak ikut tema tersimpan. Token yang dipakai Logo, Gegi, dan bola
   suara dikembalikan ke Terang di `gaya/dasar.css`.
