@@ -1,6 +1,7 @@
 import { usePathname } from "next/navigation";
 
 import {
+  BOTTOM_NAV_PINNED,
   BOTTOM_NAV_SLOTS,
   isActivePath,
   NAV,
@@ -20,15 +21,18 @@ export const navItemsOf = (menus: MenuId[], pathname: string, due = 0) => {
     badge: n.id === "review" ? due : 0,
   }));
   const fitsBottom = items.length <= BOTTOM_NAV_SLOTS;
-  const bottom = fitsBottom ? items : items.slice(0, BOTTOM_NAV_SLOTS);
-  const more = fitsBottom ? [] : items.slice(BOTTOM_NAV_SLOTS);
+  const bottom = items.slice(0, BOTTOM_NAV_SLOTS);
+  const pinned = items.find((n) => n.id === BOTTOM_NAV_PINNED);
+  if (pinned && !bottom.includes(pinned)) bottom[bottom.length - 1] = pinned;
+  const more = items.filter((n) => !bottom.includes(n));
 
   return { items, bottom, more, fitsBottom };
 };
 
 // The menus this token may open, which one is active, and the "Ulang" badge
-// (word and mistake cards left for today). On a phone the first four go in the bottom nav and
-// the rest in "Lainnya" — unless there are four or fewer, then all fit.
+// (word and mistake cards left for today). On a phone four go in the bottom nav
+// (the first ones, Ngobrol Live in the last slot) and the rest in "Lainnya" —
+// unless there are four or fewer, then all fit.
 export const useNavItems = () => {
   const pathname = usePathname();
   const menus = useAccessStore((s) => s.session?.menus);

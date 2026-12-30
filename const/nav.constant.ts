@@ -24,6 +24,8 @@ export interface NavItem {
   id: Exclude<MenuId, "ai">;
   path: string;
   label: string;
+  /** Shorter label for the phone's bottom nav, where a slot is ~70px wide. */
+  shortLabel?: string;
   icon: IconType;
   group: NavGroup;
 }
@@ -39,7 +41,8 @@ export const NAV_GROUP_LABEL: Record<NavGroup, string | null> = {
 // The menus, in order and grouped. One source for the sidebar, the icon
 // rail, the phone bottom nav and its "Lainnya" sheet. The path equals the
 // MenuId. Latihan follows a Rencana day (Kata → Masuk → Bentuk → Pakai); the
-// phone's bottom nav takes the first BOTTOM_NAV_SLOTS of them.
+// phone's bottom nav takes the first BOTTOM_NAV_SLOTS of them, with
+// BOTTOM_NAV_PINNED in the last slot.
 const SEMUA: NavItem[] = [
   {
     id: "plan",
@@ -87,6 +90,7 @@ const SEMUA: NavItem[] = [
     id: "ngobrol",
     path: "/ngobrol",
     label: "Ngobrol Live",
+    shortLabel: "Ngobrol",
     icon: LuAudioLines,
     group: "latihan",
   },
@@ -138,6 +142,8 @@ export const NAV = SEMUA.filter((n) => n.id !== "simulasi" || SIMULASI_TAMPIL);
 
 /** Bottom-nav slots on a phone before the rest goes into "Lainnya". */
 export const BOTTOM_NAV_SLOTS = 4;
+/** Always in the bottom nav for a token that has it, in place of the last slot. */
+export const BOTTOM_NAV_PINNED: NavItem["id"] = "ngobrol";
 
 export const isActivePath = (pathname: string, path: string) =>
   pathname === path || pathname.startsWith(path + "/");

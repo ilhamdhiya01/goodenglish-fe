@@ -6,7 +6,12 @@ import {
   openSettings,
 } from "./support/app";
 import { expect, test } from "./support/fixtures";
-import { fullSession, limitedSession } from "./support/mock-api";
+import {
+  fullSession,
+  limitedSession,
+  ngobrolSession,
+  readingSession,
+} from "./support/mock-api";
 
 // The page frame: every element of the old header / tabs / level cards /
 // "Hari ini" bar is still reachable in at most two taps.
@@ -271,6 +276,60 @@ test("HP: Pengaturan di Lainnya; Tujuan, Tema dan Suara layar sendiri", async ({
   await expect(settings.getByText("Gelap")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test.describe("HP: Ngobrol Live di bar bawah", () => {
+  test.use({
+    mock: {
+      session: {
+        ...ngobrolSession,
+        menus: [...readingSession.menus, "ngobrol"],
+      },
+    },
+  });
+
+  test("menggantikan Bacaan, yang pindah ke Lainnya", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "mobile", "phone bottom nav");
+    // The narrowest phone: every label still fits on one line of its slot.
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openApp(page, "/plan");
+    const nav = page.getByRole("navigation", { name: "Menu utama" });
+    await expect(nav.getByRole("link")).toHaveText([
+      /Rencana$/,
+      /Ulang$/,
+      /Kosakata$/,
+      /^Ngobrol$/,
+    ]);
+    const slots = await nav.locator(":scope > *").evaluateAll((els) =>
+      els.map((el) => {
+        const text = document.createRange();
+        text.selectNodeContents(el.lastChild!);
+        return {
+          lines: text.getClientRects().length,
+          free: el.clientWidth - text.getBoundingClientRect().width,
+        };
+      }),
+    );
+    expect(slots).toHaveLength(5);
+    for (const { lines, free } of slots) {
+      expect(lines).toBe(1);
+      expect(free).toBeGreaterThanOrEqual(0);
+    }
+
+    const more = await openMore(page);
+    await expect(more.getByRole("link").first()).toHaveText(/^Bacaan/);
+    await expect(more.getByRole("link", { name: /Ngobrol/ })).toHaveCount(0);
+    await nav.getByRole("link", { name: "Ngobrol" }).click();
+    await expect(page).toHaveURL(/\/ngobrol$/);
+    await expect(more).toHaveCount(0);
+    // Ngobrol Live is a focus screen: no bottom nav until "Kembali".
+    await expect(nav).toBeHidden();
+    await page.getByRole("button", { name: "Kembali" }).click();
+    await expect(page).toHaveURL(/\/plan$/);
+    await expect(nav.getByRole("link", { name: "Ngobrol" })).toBeVisible();
+  });
 });
 
 test.describe("token terbatas", () => {

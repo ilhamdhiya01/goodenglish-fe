@@ -162,6 +162,9 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
   token habis dalam 14 hari ("Token habis …").
 - Satu komponen untuk semua lebar layar; HP hanya beda gaya (`max-md:`),
   tidak ada komponen atau kondisi tampil terpisah untuk isi yang sama.
+- Bar bawah HP: empat menu pertama lalu Lainnya. Ngobrol Live (`BOTTOM_NAV_PINNED`)
+  selalu dapat tempat keempat bila tokennya punya, dengan nama pendek "Ngobrol"
+  (`shortLabel`), dan menu yang digantikannya pindah ke Lainnya (`navItemsOf`).
 - Breakpoint: `md` = 700px, `lg` = 1100px. Panel kanan `--panel-w`: 380px saat
   melayang (<1100px) dan di ≥1440px, 340px di antaranya.
 - **Aturan halaman yang boleh dibuka hanya di `alihkan` (`lib/akses.ts`)**; jangan menulis

@@ -18,7 +18,7 @@ const SLOT =
 const slotTone = (on: boolean) =>
   on ? "font-extrabold text-nav-icon" : "font-semibold text-ink-2";
 
-// Below 700px: up to five slots at the bottom — the first four menus, then
+// Below 700px: up to five slots at the bottom — four menus (see navItemsOf), then
 // "Lainnya" with the other menus, Tes penempatan and Pengaturan. With four
 // menus or fewer they all fit and Pengaturan opens from the top bar's ⋯.
 export const BottomNavView = ({
@@ -58,23 +58,25 @@ export const BottomNavView = ({
               <Bone className="h-2 w-10" />
             </span>
           ))}
-        {nav?.bottom.map(({ id, path, label, icon: Icon, active, badge }) => (
-          <Link
-            key={id}
-            href={path}
-            aria-current={active && !open ? "page" : undefined}
-            onClick={() => setOpen(false)}
-            className={classNames(SLOT, slotTone(active && !open))}
-          >
-            <span className="relative">
-              <Icon aria-hidden size={22} />
-              {badge > 0 && (
-                <NavBadge n={badge} className="absolute -top-2 left-3.5" />
-              )}
-            </span>
-            {label}
-          </Link>
-        ))}
+        {nav?.bottom.map(
+          ({ id, path, label, shortLabel, icon: Icon, active, badge }) => (
+            <Link
+              key={id}
+              href={path}
+              aria-current={active && !open ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={classNames(SLOT, slotTone(active && !open))}
+            >
+              <span className="relative">
+                <Icon aria-hidden size={22} />
+                {badge > 0 && (
+                  <NavBadge n={badge} className="absolute -top-2 left-3.5" />
+                )}
+              </span>
+              {shortLabel ?? label}
+            </Link>
+          ),
+        )}
         {nav && !nav.fitsBottom && (
           <button
             type="button"
