@@ -37,6 +37,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Landing page: judul, penjelasan, dan syarat coba gratis di layar pertama ditulis ulang supaya lebih mudah dibaca, dan "Lihat harga" di sana bergaris bawah.
 - Landing page: tombol coba gratis dan harganya ada di layar pertama, dan harga lengkapnya naik ke tengah halaman. Main peran dan Ngobrol Live jadi satu bagian. Di HP, paket Premium dan Basic digeser, dan rincian Level dan Simulasi dilipat, jadi halamannya lebih pendek.
 - Landing page yang dibuka dari dalam Instagram atau TikTok: tombol coba gratis langsung menawarkan WhatsApp dan cara membuka di browser, karena Google tidak bisa dipakai di sana.
 - HP: **Ngobrol** (Ngobrol Live) sekarang ada di bar bawah untuk yang punya menunya, menggantikan Bacaan. Bacaan pindah ke urutan pertama di Lainnya. Tanpa Ngobrol Live, bar bawahnya tetap.
