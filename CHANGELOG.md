@@ -10,7 +10,10 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
-- Admin: menu **Ngobrol Live** (obrolan suara langsung dengan AI, paling lama 5 menit, dengan catatan koreksi, riwayat, dan transkrip setelahnya; koreksinya masuk Buku kesalahanku) dan batas obrolan per minggu di form token. Pelajar belum mendapatnya kecuali dicentang. `[butuh BE]`
+- **Ngobrol Live untuk pelajar**: Premium mendapat 3 obrolan seminggu, dan coba gratis yang baru mendapat 1 obrolan. Token Premium yang sudah ada mendapatnya setelah admin mengaktifkan Premium lagi. `[butuh BE]`
+- Ngobrol Live: obrolan di Riwayat bisa dihapus. `[butuh BE]`
+- Landing page: bagian Ngobrol Live dengan contoh obrolan yang bisa didengar, dan tanya jawab tentang bedanya dengan Main peran. Kebijakan privasi ikut menjelaskan ke mana suaranya dikirim.
+- Menu **Ngobrol Live** (obrolan suara langsung dengan AI, paling lama 5 menit, dengan catatan koreksi, riwayat, dan transkrip setelahnya; koreksinya masuk Buku kesalahanku) dan batas obrolan per minggu di form token. `[butuh BE]`
 - Tarik halaman ke bawah untuk memuat ulang di HP (Rencana, Kosakata, Bacaan, Menyimak, Progres). Paket yang baru diaktifkan admin langsung terlihat tanpa menutup aplikasi.
 - Landing page di `/` untuk yang belum masuk: demo pesan kopi yang salahnya muncul lagi besok pagi, situasi per tujuan, contoh satu hari belajar di HP dan komputer, contoh latihan, level, simulasi tes, cara beli, tanya jawab, dan kebijakan privasi (`/#privasi`). Yang sudah masuk tetap langsung ke Rencana.
 - Harga di landing page: Basic Rp35 ribu tanpa AI dan Premium Rp55 ribu dengan AI, sekali bayar. Tombol beli membuka chat admin dengan pesan yang sudah terisi.
@@ -58,7 +61,6 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 - Tanya jawab "Malu kalau salah" dan kebijakan privasi di landing page sekarang menyebut bahwa teks yang diproses AI bisa dipakai dan dibaca Google.
 - Admin, Ngobrol Live: AI menunggu 3 detik lebih lama kalau kamu berhenti di tengah kalimat, jadi tidak lagi memotong saat kamu mencari kata.
 - Admin, catatan Ngobrol Live: koreksi berisi bagian kalimat yang salah saja, dan lebih jarang menyalahkan kalimat yang sudah benar. `[butuh BE]`
-- Admin: izin Ngobrol Live yang sudah diberikan ke pelajar tidak hilang lagi saat paketnya diganti ke Basic atau Premium.
 - Admin: tombol Basic dan Premium di form token sekarang menyala saat isi formnya sesuai paket itu, dan keterangannya menyebut bahwa perubahannya baru berlaku setelah disimpan. Dulu tidak ada tanda apa pun setelah ditekan.
 - Admin, Ngobrol Live: lancar tanpa earphone. Suara AI dari speaker dan orang di sekitar tidak lagi dikira ucapan pelajar, jaringan yang mati lebih cepat disambung lagi, dan setelah jeda AI melanjutkan yang terakhir dibahas. `[butuh BE]`
 - Admin, Ngobrol Live: ucapan dari giliran sebelumnya tidak tertulis lagi, dan awal kalimat yang menyela AI tidak hilang di jaringan yang lambat. `[butuh BE]`

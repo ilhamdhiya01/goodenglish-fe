@@ -132,9 +132,13 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Semua isyarat untuk AI (pengingat, pertanyaan terakhir, pamit) hanya dikirim saat
   pelajar sedang bicara. Saat sunyi AI kadang langsung menjawabnya.
 - Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
-- **Belum dibuka untuk pelajar** (`BELUM_DIBUKA` di `access.constant.ts`): admin
-  selalu punya menunya; token baru, paket, dan coba gratis tidak. Pelajar baru
-  mendapatnya kalau admin mencentangnya di form token.
+- **Untuk siapa** (pemilik, 30 Des): Premium 3 obrolan seminggu (`JATAH.ngobrol`),
+  coba gratis 1 obrolan untuk seluruh masa coba (`COBA.ngobrol`), Basic tidak ada
+  (`MENU_AI`). Token yang sudah ada tidak ikut berubah: admin menekan "Aktifkan
+  Premium" atau mencentang menunya.
+- **Obrolan bisa dihapus dari Riwayat.** Di BE isinya dikosongkan dan detiknya
+  tetap, jadi jatahnya tidak kembali. Koreksi yang sudah masuk Buku kesalahanku
+  tetap ada.
 - Selain `NgobrolPage`, komponennya hanya menerima data dan memanggil balik.
 - Bola suara (`PlayPulse`) selalu di atas teks obrolan, juga di desktop.
 - Sudut di HP kecil seperti Simulasi (`data-ngobrol` di `globals.css`).

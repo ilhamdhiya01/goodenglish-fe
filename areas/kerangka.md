@@ -179,7 +179,7 @@ File di `src/common/` yang milik satu bagian diaudit di peta bagian itu:
     semua halaman dialihkan ke `/coba`, dan BE hanya menjawab `GET /auth/me`,
     `GET /auth/trial`, dan `POST /auth/logout`.
   - `BilahCoba` (sisa hari) hanya di Rencana. `JatahHabis` dipakai Tanya AI dan Main
-    peran; di hari terakhir tidak menyebut "besok".
+    peran; di hari terakhir tidak menyebut "besok". Ngobrol Live punya layar sendiri.
   - Tidak ada barrel di folder ini: `coba.css` dan gaya landing tidak boleh ikut
     termuat di aplikasi. Suasana `/coba` mengikuti `dayPart()`.
   - Token coba tidak pernah melihat tulisan tokennya, jadi "lepas tautan Google"
