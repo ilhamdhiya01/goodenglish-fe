@@ -11,8 +11,8 @@ import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
 import {
-  BELUM_DIBUKA,
   LEVEL_OPTIONS,
+  MENU_AI,
   MENU_OPTIONS,
   NON_TAB_MENUS,
 } from "@/const/access.constant";
@@ -25,10 +25,8 @@ import type { LevelId, MenuId } from "@/lib/types/session.types";
 const DEFAULT_VALUES: TokenFormValues = {
   label: "",
   role: "learner",
-  // Tanya AI and Main peran cost per use, so they're opt-in per learner.
-  menus: MENU_OPTIONS.map((m) => m.id).filter(
-    (id) => ![...NON_TAB_MENUS, ...BELUM_DIBUKA].includes(id),
-  ),
+  // The AI menus cost per use, so they're opt-in per learner.
+  menus: MENU_OPTIONS.map((m) => m.id).filter((id) => !MENU_AI.includes(id)),
   levels: ["beginner"],
   maxDevices: 2,
   expiresAt: null,
@@ -254,9 +252,7 @@ const TokenForm = React.memo(
                             ? "border-pill-on-line! bg-pill-on! text-on-pill-on!"
                             : undefined
                         }
-                        onClick={() =>
-                          setValues({ ...values, ...isiPaket(p, values.menus) })
-                        }
+                        onClick={() => setValues({ ...values, ...isiPaket(p) })}
                       >
                         {on && <span aria-hidden>✓</span>}
                         {PAKET[p].nama}

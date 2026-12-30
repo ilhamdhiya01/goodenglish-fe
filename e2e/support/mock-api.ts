@@ -299,7 +299,7 @@ export const roleplaySession: SessionData = {
   menus: [...ALL_MENUS, "roleplay"],
 };
 
-/** Ngobrol Live isn't open to learners yet: only when the admin ticks it. */
+/** A learner who may also use Ngobrol Live. */
 export const ngobrolSession: SessionData = {
   ...fullSession,
   menus: [...ALL_MENUS, "ngobrol"],

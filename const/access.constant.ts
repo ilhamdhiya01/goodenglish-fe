@@ -144,9 +144,9 @@ export const MENU_OPTIONS = SEMUA_MENU.filter(
 // Menus that are not pages: a learner token needs at least one other one.
 export const NON_TAB_MENUS: MenuId[] = ["ai", "roleplay"];
 
-/** Belum dibuka untuk pelajar: tidak ikut token baru atau paket mana pun,
- * hanya kalau admin mencentangnya. Admin selalu punya. */
-export const BELUM_DIBUKA: MenuId[] = ["ngobrol"];
+/** Menu yang memakai jatah AI: hanya di Premium, dan token baru tidak
+ * langsung mendapatnya. */
+export const MENU_AI: MenuId[] = ["ai", "roleplay", "ngobrol"];
 
 export const LEVEL_OPTIONS: { id: LevelId; label: string }[] = LEVELS.map(
   ([id, label]) => ({ id: id as LevelId, label }),

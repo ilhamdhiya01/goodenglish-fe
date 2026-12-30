@@ -125,8 +125,8 @@ const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
 };
 
 const ISI_PAKET: Record<keyof typeof PAKET, string> = {
-  basic: "Semua level dan menu, tanpa Tanya AI dan Main peran.",
-  premium: `Semua level dan menu, dengan ${JATAH.tanya} pertanyaan AI dan ${JATAH.sesi} sesi Main peran per hari.`,
+  basic: "Semua level dan menu, tanpa Tanya AI, Main peran, dan Ngobrol Live.",
+  premium: `Semua level dan menu, dengan ${JATAH.tanya} pertanyaan AI dan ${JATAH.sesi} sesi Main peran per hari, dan ${JATAH.ngobrol} obrolan Ngobrol Live per minggu.`,
 };
 
 const TokenManager = React.memo(() => {
@@ -222,7 +222,7 @@ const TokenManager = React.memo(() => {
       });
       if (!ok) return;
       try {
-        await handleUpdate({ id: t.id, values: isiPaket(jenis, t.menus) });
+        await handleUpdate({ id: t.id, values: isiPaket(jenis) });
         toast.success(`${nama} aktif untuk ${t.label}`);
       } catch {
         // Error toast is shown by useUpdateToken.
