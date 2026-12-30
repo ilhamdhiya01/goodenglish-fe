@@ -147,6 +147,7 @@ export const API_ADMIN_WORD_NOTE = (id: string) =>
 
 // Speech-to-text for "Betulkan kalimat" cards in Ulang
 export const API_STT_TRANSCRIBE = `${API_BASE_URL}/stt/transcribe`;
+export const API_STT_COMPARE = `${API_BASE_URL}/stt/compare`;
 
 // Landing page: daily totals, open to visitors without a session. Admins read
 // them in Ringkasan pelajar.

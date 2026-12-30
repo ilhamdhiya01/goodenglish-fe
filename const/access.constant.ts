@@ -74,6 +74,8 @@ export const ACCESS_ERRORS: Record<string, string> = {
   lookup_bad_word: "Kata ini tidak bisa dicari.",
   level_not_allowed: "Level ini tidak dibuka untuk token ini.",
   review_not_allowed: "Token ini belum bisa membuka Ulang. Hubungi admin.",
+  pronunciation_not_allowed:
+    "Token ini belum bisa membuka Pelafalan. Hubungi admin.",
   ngobrol_not_allowed:
     "Token ini belum bisa membuka Ngobrol Live. Hubungi admin.",
   ngobrol_quota_exceeded: "Jatah ngobrolmu sudah habis.",
