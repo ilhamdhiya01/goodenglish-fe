@@ -8,6 +8,7 @@ import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import { type Fakta, fakta } from "./data";
 import { GambarKedai, Gelas } from "./GambarKedai";
 import { gerakanMinimal } from "./gerak";
+import { hitung } from "./hitung";
 import { keBesok } from "./langit";
 import { bersih, CONTOH, GILIRAN, PENUTUP, periksa } from "./periksa";
 import Tenda from "./Tenda";
@@ -147,6 +148,7 @@ const Kedai = ({ simulasi }: { simulasi: boolean }) => {
     setAsing(!p);
     setTerakhir(p ? bersih(teks) : "");
     if (!p) return;
+    hitung("demo");
     const { salah, benar, kenapa } = p;
     useLandingStore.setState((s) => ({
       hasil: null,

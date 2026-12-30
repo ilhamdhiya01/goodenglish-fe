@@ -865,12 +865,13 @@ test.describe("mutu halaman", () => {
     expect(bergerak).toEqual([]);
   });
 
-  test("tidak bisa digeser ke samping, dan tidak memanggil backend", async ({
+  test("tidak bisa digeser ke samping, dan hanya mengirim hitungan", async ({
     page,
   }, info) => {
     const api: string[] = [];
     page.on("request", (r) => {
-      if (r.url().includes("/api/")) api.push(r.url());
+      if (r.url().includes("/api/"))
+        api.push(`${new URL(r.url()).pathname} ${r.postData()}`);
     });
     const lebar = info.project.name === "desktop" ? [1280, 900] : [360, 390];
     for (const width of lebar) {
@@ -884,7 +885,10 @@ test.describe("mutu halaman", () => {
         }),
       ).toEqual([0, width]);
     }
-    expect(api).toEqual([]);
+    const dihitung = ["visit", "price"].map(
+      (event) => `/api/v1/landing/events {"event":"${event}","inApp":false}`,
+    );
+    expect(api).toEqual([...dihitung, ...dihitung]);
   });
 
   test("tidak diam-diam bertambah panjang", async ({ page }, info) => {

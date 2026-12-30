@@ -218,6 +218,8 @@ test.describe("admin", () => {
     await expect(
       page.getByText("3 pelajar · 1 tidak aktif 3+ hari"),
     ).toBeVisible();
+    const depan = page.getByRole("row", { name: /Halaman dibuka/ });
+    await expect(depan).toContainText("1209080");
     const names = () =>
       page.locator("tbody tr td:first-child button").allTextContents();
     // Longest idle first by default.

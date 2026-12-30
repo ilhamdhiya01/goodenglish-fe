@@ -2,6 +2,7 @@ import axiosInstance from "@/lib/axios";
 import type {
   AccessTokenItem,
   CreatedToken,
+  LandingSummary,
   LearnerOverview,
   TokenFormValues,
   TokenSummary,
@@ -9,6 +10,7 @@ import type {
 import type { ApiResponse } from "@/lib/types/api.types";
 import type { ProgressMap } from "@/lib/types/progress-sync.types";
 import {
+  API_ADMIN_LANDING,
   API_ADMIN_LEARNERS,
   API_ADMIN_TOKEN,
   API_ADMIN_TOKEN_ACTIVATE,
@@ -106,5 +108,12 @@ export const getLearnersOverview = async (): Promise<
   ApiResponse<LearnerOverview[]>
 > => {
   const res = await axiosInstance.get(API_ADMIN_LEARNERS);
+  return res.data;
+};
+
+export const getLandingSummary = async (): Promise<
+  ApiResponse<LandingSummary>
+> => {
+  const res = await axiosInstance.get(API_ADMIN_LANDING);
   return res.data;
 };

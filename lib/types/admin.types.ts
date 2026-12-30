@@ -128,3 +128,26 @@ export interface LearnerOverview {
   retention: number | null;
   reviews28d: number;
 }
+
+/** Daily totals of the landing page (BE LANDING_EVENTS). */
+export type LandingEvent =
+  | "visit"
+  | "demo"
+  | "price"
+  | "trial_google"
+  | "trial_wa"
+  | "buy_basic"
+  | "buy_premium";
+
+export interface LandingSummary {
+  events: {
+    event: LandingEvent;
+    /** Last 7 days, today included. */
+    week: number;
+    /** Of `week`: opened inside an app (Instagram, TikTok…). */
+    weekInApp: number;
+    weekBefore: number;
+  }[];
+  /** Free trials that really started with Google. */
+  trials: { week: number; weekBefore: number };
+}

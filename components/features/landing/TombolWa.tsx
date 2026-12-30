@@ -2,6 +2,8 @@ import React from "react";
 
 import { PAKET, WA_ADMIN } from "@/const/kontak.constant";
 
+import type { Peristiwa } from "./hitung";
+
 // Nama di baris terakhir, supaya pembeli langsung mengetik di sana.
 const beli = ({ nama, harga }: { nama: string; harga: string }) =>
   `Halo Admin, aku mau beli GoodEnglish ${nama} yang ${harga}.\n` +
@@ -22,6 +24,13 @@ export const keWa = (pesan: string) => ({
   rel: "noopener noreferrer",
 });
 
+/** Yang dihitung saat tombolnya ditekan (Penghitung.tsx). */
+const HITUNG: Partial<Record<keyof typeof PESAN, Peristiwa>> = {
+  basic: "buy_basic",
+  premium: "buy_premium",
+  coba: "trial_wa",
+};
+
 interface TombolWaProps {
   pesan: keyof typeof PESAN;
   className?: string;
@@ -29,7 +38,7 @@ interface TombolWaProps {
 }
 
 const TombolWa = ({ pesan, className, children }: TombolWaProps) => (
-  <a className={className} {...keWa(PESAN[pesan])}>
+  <a className={className} data-hitung={HITUNG[pesan]} {...keWa(PESAN[pesan])}>
     {children}
   </a>
 );

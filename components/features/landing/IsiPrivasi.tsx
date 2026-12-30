@@ -75,7 +75,10 @@ const IsiPrivasi = ({
     <p>
       Ada satu cookie supaya kamu tidak perlu masuk berulang kali, ditambah
       salinan progres dan pengaturanmu. Kecepatan halaman juga diukur, tanpa
-      identitasmu, dan catatannya dihapus setelah 30 hari.
+      identitasmu, dan catatannya dihapus setelah 30 hari. Di halaman depan,
+      yang dicatat hanya jumlah per hari: berapa kunjungan (dari browser biasa
+      atau dari dalam aplikasi seperti Instagram), berapa yang sampai ke harga,
+      dan tombol apa yang ditekan. Jumlah itu tidak terhubung ke siapa pun.
     </p>
     <J>Menghapus datamu</J>
     <p>

@@ -18,6 +18,7 @@ import Level from "./Level";
 import Malam from "./Malam";
 import Mulai from "./Mulai";
 import NgobrolLive from "./NgobrolLive";
+import Penghitung from "./Penghitung";
 import Penutup from "./Penutup";
 import Sehari from "./sehari/Sehari";
 import Simulasi from "./Simulasi";
@@ -51,6 +52,7 @@ const Landing = ({ data, simulasi }: LandingProps) => (
     </main>
     <Penutup simulasi={simulasi} />
     <BawahHp />
+    <Penghitung />
     <DialogPrivasi>
       <IsiPrivasi simulasi={simulasi} penanggung={data.privasi} />
     </DialogPrivasi>

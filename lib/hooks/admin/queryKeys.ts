@@ -4,4 +4,5 @@ export const adminTokenKeys = {
   summary: (id: string) => [...adminTokenKeys.all, "summary", id] as const,
   progress: (id: string) => [...adminTokenKeys.all, "progress", id] as const,
   learners: () => [...adminTokenKeys.all, "learners"] as const,
+  landing: () => [...adminTokenKeys.all, "landing"] as const,
 };

@@ -1103,6 +1103,31 @@ export const installMockApi = async (
     if (path.startsWith("/admin/tokens/") && path.endsWith("/progress")) {
       return json(route, progressDocs());
     }
+    if (path === "/admin/landing") {
+      const total = (
+        event: string,
+        week = 0,
+        weekInApp = 0,
+        weekBefore = 0,
+      ) => ({
+        event,
+        week,
+        weekInApp,
+        weekBefore,
+      });
+      return json(route, {
+        events: [
+          total("visit", 120, 90, 80),
+          total("demo", 40, 25, 31),
+          total("price", 66, 41, 20),
+          total("trial_google", 9, 0, 4),
+          total("trial_wa", 5, 5, 1),
+          total("buy_basic"),
+          total("buy_premium", 2, 1, 1),
+        ],
+        trials: { week: 7, weekBefore: 3 },
+      });
+    }
     if (path === "/admin/learners/overview" && method === "GET") {
       const ago = (days: number) =>
         new Date(now() - days * 86400000).toISOString();

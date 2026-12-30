@@ -20,6 +20,7 @@ const TombolCoba = () => {
         className="btn"
         href={API_AUTH_GOOGLE_TRIAL}
         rel="nofollow"
+        data-hitung="trial_google"
         onClick={(e) => {
           if (!isInAppBrowser(navigator.userAgent)) return;
           e.preventDefault();

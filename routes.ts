@@ -146,6 +146,11 @@ export const API_ADMIN_WORD_NOTE = (id: string) =>
 // Speech-to-text for "Betulkan kalimat" cards in Ulang
 export const API_STT_TRANSCRIBE = `${API_BASE_URL}/stt/transcribe`;
 
+// Landing page: daily totals, open to visitors without a session. Admins read
+// them in Ringkasan pelajar.
+export const API_LANDING_EVENTS = `${API_BASE_URL}/landing/events`;
+export const API_ADMIN_LANDING = `${API_BASE_URL}/admin/landing`;
+
 // Page speed measured in the browser (Core Web Vitals), one page view a call.
 export const API_VITALS = `${API_BASE_URL}/vitals`;
 
