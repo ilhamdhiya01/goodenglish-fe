@@ -1,19 +1,26 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { NAIK_PAKET, PAKET, WA_ADMIN } from "@/const/kontak.constant";
 
+import AjakCoba from "../AjakCoba";
+import { GERAK_SCRIPT } from "../gerak";
 import Harga from "../Harga";
+import KeCoba from "../KeCoba";
 import Penutup from "../Penutup";
 
 const angka = (rupiah: string) => Number(rupiah.replace(/\D/g, ""));
 
+/** jsdom tidak memuat CSS, jadi tombol untuk browser biasa dan untuk browser
+ * dalam aplikasi terbaca dua-duanya. */
 const pesan = (tombol: string) => {
-  const url = new URL(
-    screen.getByRole("link", { name: tombol }).getAttribute("href")!,
-  );
-  expect(url.origin + url.pathname).toBe(`https://wa.me/${WA_ADMIN}`);
-  return url.searchParams.get("text");
+  const semua = screen.getAllByRole("link", { name: tombol }).map((t) => {
+    const url = new URL(t.getAttribute("href")!);
+    expect(url.origin + url.pathname).toBe(`https://wa.me/${WA_ADMIN}`);
+    return url.searchParams.get("text");
+  });
+  expect(new Set(semua).size).toBe(1);
+  return semua[0];
 };
 
 describe("harga", () => {
@@ -35,21 +42,45 @@ describe("harga", () => {
     expect(pesan("Minta lewat WhatsApp")).toContain("coba GoodEnglish");
   });
 
-  it("coba gratis masuk lewat Google; di browser dalam aplikasi diminta pindah", () => {
-    render(<Harga simulasi />);
-    const coba = screen.getByRole("link", {
-      name: "Coba gratis dengan akun Google",
-    });
-    expect(coba.getAttribute("href")).toMatch(/\/auth\/google\/start\?coba=1$/);
+  it("coba gratis masuk lewat Google; di browser dalam aplikasi lewat WhatsApp", () => {
+    render(
+      <>
+        <AjakCoba />
+        <KeCoba />
+        <Harga simulasi />
+      </>,
+    );
+    const google = screen
+      .getAllByRole("link")
+      .filter((t) => /\/auth\/google\//.test(t.getAttribute("href")!));
+    expect(google).toHaveLength(3);
+    for (const t of google) {
+      expect(t.getAttribute("href")).toMatch(/\/auth\/google\/start\?coba=1$/);
+      expect(t).toHaveClass("biasa");
+    }
+    expect(
+      screen.getByRole("link", { name: "Coba gratis 3 hari lewat WhatsApp" }),
+    ).toHaveClass("dalam");
+  });
+
+  it("kelas dalam-app hanya dipasang di browser dalam aplikasi", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    const wadah = document.createElement("div");
+    const jalankan = () => {
+      wadah.className = "";
+      vi.spyOn(document, "currentScript", "get").mockReturnValue({
+        parentElement: wadah,
+      } as unknown as HTMLScriptElement);
+      new Function(GERAK_SCRIPT)();
+      return wadah.className;
+    };
+    expect(jalankan()).toBe("");
     const ua = vi
       .spyOn(navigator, "userAgent", "get")
       .mockReturnValue("Mozilla/5.0 (iPhone) Instagram 300.0");
-    // false: pindah halamannya dibatalkan.
-    expect(fireEvent.click(coba)).toBe(false);
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Buka goodenglish.my.id di Chrome atau Safari, ya.",
-    );
+    expect(jalankan()).toBe("dalam-app");
     ua.mockRestore();
+    vi.unstubAllGlobals();
   });
 
   it("kedua daftarnya sama, dan yang memakai AI dicoret di Basic", () => {

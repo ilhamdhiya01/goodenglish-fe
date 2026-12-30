@@ -4,6 +4,7 @@ import React from "react";
 import Logo from "@/components/brand/Logo";
 import { ROUTES } from "@/routes";
 
+import KeCoba from "./KeCoba";
 import { menu } from "./menu";
 
 const Kepala = ({ simulasi }: { simulasi: boolean }) => (
@@ -22,9 +23,7 @@ const Kepala = ({ simulasi }: { simulasi: boolean }) => (
       <Link className="masuk" href={ROUTES.ACCESS} prefetch={false}>
         <span className="pt">Sudah punya akses? </span>Masuk
       </Link>
-      <a className="btn cta" href="#harga">
-        Lihat harga
-      </a>
+      <KeCoba />
     </div>
   </header>
 );

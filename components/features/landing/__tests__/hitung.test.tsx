@@ -58,7 +58,7 @@ describe("hitungan landing page", () => {
       "Beli Premium lewat WhatsApp",
       "Beli Premium lewat WhatsApp",
     ])
-      fireEvent.click(screen.getByRole("link", { name: nama }));
+      fireEvent.click(screen.getAllByRole("link", { name: nama })[0]);
     expect(await terkirim()).toEqual(
       [
         "visit",

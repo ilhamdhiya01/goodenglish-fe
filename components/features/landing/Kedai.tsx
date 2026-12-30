@@ -4,7 +4,9 @@ import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
 
 import Gegi, { type GegiMood } from "@/components/brand/Gegi";
+import { PEMBUAT } from "@/const/kontak.constant";
 
+import AjakCoba from "./AjakCoba";
 import { type Fakta, fakta } from "./data";
 import { GambarKedai, Gelas } from "./GambarKedai";
 import { gerakanMinimal } from "./gerak";
@@ -121,6 +123,14 @@ const DaftarFakta = ({ isi }: { isi: Fakta[] }) => (
         </li>
       ))}
     </ul>
+    <a className="wrap bikin" href="#pembuat">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={PEMBUAT.foto} alt="" width={400} height={500} loading="lazy" />
+      <span>
+        <b>{PEMBUAT.panggilan}</b> yang bikin aplikasi ini, karena dulu juga
+        kesulitan belajar bahasa. <u>Baca ceritanya</u>
+      </span>
+    </a>
   </div>
 );
 
@@ -191,9 +201,10 @@ const Kedai = ({ simulasi }: { simulasi: boolean }) => {
           <h1>Latihan ngomong bahasa Inggris sebelum ngomong beneran.</h1>
           <p className="lead">
             Aplikasi belajar bahasa Inggris untuk orang dewasa. Lawan ngobrolnya
-            AI, jadi salah sepuluh kali pun nggak ada yang menertawakan.
+            AI, jadi salah pun nggak ada yang menertawakan.
           </p>
         </div>
+        <AjakCoba />
         <div className="bar">
           <GambarKedai />
           <span
@@ -263,14 +274,6 @@ const Kedai = ({ simulasi }: { simulasi: boolean }) => {
           ) : (
             <Struk ulangi={ulangi} />
           )}
-        </div>
-        <div className="aksi">
-          <a className="btn cta" href="#harga">
-            Lihat harga
-          </a>
-          <a className="btn garis" href="#coba">
-            Coba gratis dulu
-          </a>
         </div>
         <p className="sr" role="status">
           {ke > 0 && `Gegi: ${kata}`}

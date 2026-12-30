@@ -1326,11 +1326,6 @@
       grid-column: 1/-1;
     }
   }
-  @media (min-width: 900px) and (max-width: 1099px) {
-    .kedai .aksi {
-      flex-wrap: wrap;
-    }
-  }
   @media (min-width: 1100px) {
     .pgg {
       grid-template-columns: minmax(0, 1fr) 290px 268px;

@@ -3,6 +3,8 @@
 import classNames from "classnames";
 import React, { useEffect, useState } from "react";
 
+import KeCoba from "./KeCoba";
+
 /** Bagian yang sudah punya tombolnya sendiri. */
 const PUNYA_TOMBOL = ["harga", "mulai", "penutup"];
 
@@ -31,12 +33,13 @@ const BawahHp = () => {
 
   return (
     <nav
-      aria-label="Harga"
+      aria-label="Harga dan coba gratis"
       className={classNames("bawah-hp", tampil && "naik-b")}
     >
-      <a className="btn cta" href="#harga">
+      <a className="btn tepi" href="#harga">
         Lihat harga
       </a>
+      <KeCoba />
     </nav>
   );
 };

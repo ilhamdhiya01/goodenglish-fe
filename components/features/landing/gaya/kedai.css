@@ -128,31 +128,51 @@
     position: relative;
     z-index: 5;
     margin-inline: calc(var(--sisi) * -1);
-    padding: 30px var(--sisi) 14px;
+    padding: 30px var(--sisi) 24px;
     background: var(--terakota-t);
     min-height: 256px;
     display: grid;
     align-content: start;
   }
-  .kedai .aksi {
-    margin-inline: calc(var(--sisi) * -1);
-    padding: 0 var(--sisi) 22px;
-    background: var(--terakota-t);
+  .ajak-c {
+    display: grid;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .ajak-c p {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #e9f0ff;
+    text-wrap: pretty;
+  }
+  .ajak-c p b {
+    color: #fff;
+    font-weight: 800;
+  }
+  .ajak-c p a {
+    display: inline-block;
+    padding-block: 11px;
+    margin-block: -11px;
+    font-weight: 800;
+    color: #fff;
+    text-underline-offset: 4px;
   }
   @media (max-width: 699px) {
     .hp-tidak {
       display: none;
     }
-    .kedai .aksi {
-      flex-wrap: nowrap;
-      gap: 10px;
-    }
-    .kedai .aksi .btn {
+    .ajak-c .btn {
       padding-inline: 8px;
     }
   }
-  .kedai .aksi .kecil {
-    width: 100%;
+  @media (min-width: 700px) {
+    .ajak-c .btn {
+      justify-self: start;
+      padding-inline: 28px;
+    }
+    .ajak-c p {
+      max-width: 46ch;
+    }
   }
   .meja {
     background: var(--terakota-t);
@@ -198,6 +218,29 @@
     font-size: 14px;
     line-height: 1.35;
     display: block;
+  }
+  .bikin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 14px 20px;
+    border-top: 1.5px solid #b9663f;
+    text-decoration: none;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .bikin img {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  .bikin u {
+    font-weight: 800;
+    text-underline-offset: 4px;
+    white-space: nowrap;
   }
 
   .tugas {
@@ -397,14 +440,15 @@
     .kata {
       grid-area: 1/1;
       align-content: end;
-      gap: 20px;
-      padding-bottom: 26px;
+      gap: 14px;
+      padding-bottom: 18px;
     }
-    .kedai .aksi {
+    .kata h1 {
+      font-size: clamp(38px, 4.3vw, 58px);
+    }
+    .ajak-c {
       grid-area: 2/1;
-      background: none;
-      margin: 0;
-      padding: 0 0 52px;
+      padding: 0 0 24px;
     }
     .bar {
       grid-area: 1/2/4/3;
@@ -422,14 +466,6 @@
     }
     .lampu {
       display: inline;
-    }
-    .kedai .aksi {
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-    .kedai .aksi .btn {
-      padding-inline: 16px;
-      white-space: nowrap;
     }
     .ucapan {
       left: 0;
@@ -500,6 +536,11 @@
     .fakta li:last-child {
       padding-right: 0;
     }
+    .bikin {
+      justify-content: center;
+      padding-block: 14px;
+      font-size: 15px;
+    }
   }
   @media (min-width: 900px) and (max-width: 1179px) {
     .bar .gegi {
@@ -515,12 +556,6 @@
     }
     .giliran {
       width: 310px;
-    }
-    h1 {
-      font-size: clamp(40px, 4.4vw, 50px);
-    }
-    .kata {
-      gap: 14px;
     }
     .kata .lead {
       font-size: 16.5px;

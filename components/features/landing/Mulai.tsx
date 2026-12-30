@@ -94,7 +94,7 @@ const Mulai = ({ lamaBalasan }: { lamaBalasan: string }) => {
             </p>
           </div>
         </details>
-        <div className="pembuat">
+        <div className="pembuat" id="pembuat">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={PEMBUAT.foto}

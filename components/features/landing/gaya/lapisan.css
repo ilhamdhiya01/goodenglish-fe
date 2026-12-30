@@ -12,6 +12,12 @@
     transition:
       transform 0.3s var(--ease),
       visibility 0.3s;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .bawah-hp .tepi {
+    border: 2px solid var(--ink);
   }
   .bawah-hp.naik-b {
     transform: none;

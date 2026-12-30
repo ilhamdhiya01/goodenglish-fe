@@ -8,6 +8,7 @@ import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
 import { type IdLangkah, LANGKAH, type Menit, PILIHAN_MENIT } from "../data";
 import { bergerak } from "../gerak";
+import KeCoba from "../KeCoba";
 import { panah } from "../panah";
 import { hentikanSuara } from "../suara";
 import Busur from "./Busur";
@@ -448,9 +449,7 @@ const Sehari = () => {
                       </div>
                     </div>
                     <div className="bwh">
-                      <a className="btn app" href="#harga">
-                        Lihat harga
-                      </a>
+                      <KeCoba className="btn app" />
                     </div>
                   </div>
                 )}

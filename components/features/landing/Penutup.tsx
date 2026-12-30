@@ -2,9 +2,10 @@ import React from "react";
 
 import Gegi from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
-import { WA_ADMIN } from "@/const/kontak.constant";
+import { COBA, WA_ADMIN } from "@/const/kontak.constant";
 import { ROUTES } from "@/routes";
 
+import KeCoba from "./KeCoba";
 import { menu } from "./menu";
 import Tenda from "./Tenda";
 
@@ -22,11 +23,9 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
           latihan.
         </p>
         <div className="aksi">
-          <a className="btn cta" href="#harga">
+          <KeCoba>Coba gratis {COBA.hari} hari</KeCoba>
+          <a className="btn garis" href="#harga">
             Lihat harga
-          </a>
-          <a className="btn garis" href="#coba">
-            Coba gratis dulu
           </a>
         </div>
       </div>

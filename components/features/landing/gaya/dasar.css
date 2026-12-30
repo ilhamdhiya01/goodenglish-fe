@@ -210,6 +210,11 @@
     flex-wrap: wrap;
     gap: 12px;
   }
+  /* Jalan coba gratis: `dalam` di browser dalam aplikasi, `biasa` di luarnya. */
+  &:not(.dalam-app) .dalam,
+  &.dalam-app .biasa {
+    display: none;
+  }
   .speak {
     display: inline-grid;
     place-items: center;

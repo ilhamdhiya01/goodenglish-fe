@@ -25,6 +25,7 @@ export const COBA = { hari: 3, tanya: 5, sesi: 1, ngobrol: 1, simpan: 90 };
 
 export const PEMBUAT = {
   nama: "Ilham Dhiya Ulhaq",
+  panggilan: "Ilham",
   foto: "/landing/pembuat.webp",
   linkedin: "https://www.linkedin.com/in/ilham-dhiya-ulhaq/",
   cerita:
