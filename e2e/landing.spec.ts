@@ -131,7 +131,7 @@ test("situasi: tujuan dipilih dengan klik atau panah, isinya ikut berganti", asy
   page,
 }) => {
   await buka(page);
-  const bagian = page.locator("#situasi");
+  const bagian = page.locator("#isi-main-peran");
   const tab = bagian.getByRole("tab");
   await expect(tab).toHaveCount(3);
   const daftar = bagian.getByRole("tabpanel");
@@ -155,7 +155,11 @@ test("Ngobrol Live: contohnya diputar, dijeda, dibantu, lalu catatannya muncul",
   page,
 }, info) => {
   await buka(page);
-  const bagian = page.locator("#ngobrol-live");
+  const cara = page.getByRole("tablist", { name: "Cara ngobrol" });
+  await cara.getByRole("tab", { name: /Main peran/ }).press("ArrowRight");
+  await expect(cara.getByRole("tab", { name: /Ngobrol Live/ })).toBeFocused();
+  await expect(page.locator("#isi-main-peran")).toBeHidden();
+  const bagian = page.locator("#isi-ngobrol-live");
   const hp = info.project.name === "mobile";
   const catatan = bagian.getByText("2 bagian perlu dibetulkan");
   await expect(catatan).toBeVisible({ visible: !hp });
@@ -359,6 +363,7 @@ test.describe("suara", () => {
     await page.getByRole("button", { name: "Dengarkan Gegi" }).click();
     await sapa;
 
+    await page.getByRole("tab", { name: "Sehari-hari" }).click();
     const bola = page.getByRole("button", { name: "Putar obrolan ini" });
     const baris = [
       "hi-what-can-i-get-for-you--michael",
@@ -618,16 +623,123 @@ test("harga: setiap tombol beli membuka WhatsApp admin dengan pesannya", async (
   await expect(
     page.getByRole("link", { name: "Coba gratis dengan akun Google" }),
   ).toHaveAttribute("href", "/api/v1/auth/google/start?coba=1");
-  // Tombol lain di halaman ini membawa ke harga atau coba gratis.
-  const awal = page.locator("#awal");
-  await awal.getByRole("link", { name: "Coba gratis dulu" }).click();
-  await expect(page.locator("#coba")).toBeInViewport();
-  await page.locator("#awal").scrollIntoViewIfNeeded();
-  await awal.getByRole("link", { name: "Lihat harga" }).click();
+  await page
+    .locator("#awal")
+    .getByRole("link", { name: "Lihat harga" })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Cukup bayar sekali." }),
   ).toBeInViewport();
   await expect(page.locator(".landing")).not.toContainText("belum diisi");
+});
+
+test("layar pertama: coba gratis dan harganya terlihat tanpa menggulir", async ({
+  page,
+}, info) => {
+  // Tinggi HP dikurangi bilah browsernya.
+  if (info.project.name === "mobile")
+    await page.setViewportSize({ width: 360, height: 640 });
+  await buka(page);
+  const awal = page.locator("#awal");
+  const coba = awal.getByRole("link", { name: "Coba gratis 3 hari" });
+  await expect(coba).toBeInViewport({ ratio: 1 });
+  await expect(coba).toHaveAttribute(
+    "href",
+    "/api/v1/auth/google/start?coba=1",
+  );
+  await expect(awal.getByText("Rp55 ribu sekali bayar")).toBeInViewport({
+    ratio: 1,
+  });
+  await awal.getByRole("link", { name: /Baca ceritanya/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Yang bikin GoodEnglish" }),
+  ).toBeInViewport();
+});
+
+test.describe("di dalam Instagram atau TikTok", () => {
+  test.use({ userAgent: "Mozilla/5.0 (iPhone) AppleWebKit Instagram 300.0" });
+
+  test("coba gratis lewat WhatsApp, dan Google hanya dijelaskan", async ({
+    page,
+  }) => {
+    await page.context().grantPermissions(["clipboard-write"]);
+    // axe di bawah tidak boleh mengukur balon yang masih memudar masuk.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const dihitung: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().endsWith("/landing/events")) dihitung.push(r.postData()!);
+    });
+    await buka(page);
+    const kelihatan = page.locator('a[href*="/auth/google/"]:visible');
+    await expect(kelihatan).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: "Coba gratis 3 hari lewat WhatsApp" }),
+    ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Coba gratis" })
+      .click();
+    const kotak = page.locator("#coba");
+    await expect(kotak).toBeInViewport();
+    await expect(kotak).toContainText("Mau pakai akun Google?");
+    await kotak.getByRole("button", { name: /Salin alamat/ }).click();
+    await expect(kotak).toContainText("Alamat disalin");
+    expect(dihitung).toContain('{"event":"visit","inApp":true}');
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+});
+
+test("harga: di HP kartunya digeser, di layar lebar berdampingan", async ({
+  page,
+}, info) => {
+  await buka(page);
+  const [basic, premium] = ["Basic", "Premium"].map((name) =>
+    page.getByRole("article").filter({
+      has: page.getByRole("heading", { name, exact: true }),
+    }),
+  );
+  const pilih = page.getByRole("group", { name: "Pilih paket" });
+  if (info.project.name === "desktop") {
+    await expect(pilih).toBeHidden();
+    const [b, p] = [await basic.boundingBox(), await premium.boundingBox()];
+    expect(b!.y).toBe(p!.y);
+    expect(b!.x).toBeLessThan(p!.x);
+    return;
+  }
+  // Premium dulu, dan tepi Basic terlihat supaya ketahuan bisa digeser.
+  await premium.scrollIntoViewIfNeeded();
+  expect((await premium.boundingBox())!.x).toBe(20);
+  const tepi = (await basic.boundingBox())!.x;
+  expect(tepi).toBeGreaterThan(300);
+  expect(tepi).toBeLessThan(370);
+  for (const [nama, kartu] of [
+    ["Basic", basic],
+    ["Premium", premium],
+  ] as const) {
+    const tombol = pilih.getByRole("button", { name: nama });
+    await tombol.click();
+    await expect(tombol).toHaveAttribute("aria-pressed", "true");
+    await expect(kartu).toBeInViewport({ ratio: 0.6 });
+  }
+});
+
+test("rincian simulasi dan level dilipat di HP, terbuka di komputer", async ({
+  page,
+}, info) => {
+  await buka(page);
+  const rinci = page.locator("#simulasi .ukur");
+  const bukti = page.locator("#level .bukti");
+  if (info.project.name === "desktop") {
+    for (const r of await rinci.all()) await expect(r).toBeVisible();
+    await expect(bukti).toBeVisible();
+    return;
+  }
+  await expect(page.locator("#simulasi .ukur:visible")).toHaveCount(0);
+  await page.getByRole("button", { name: "Isi tes IELTS" }).click();
+  await expect(page.locator("#simulasi .ukur:visible")).toHaveCount(1);
+  await expect(bukti).toBeHidden();
+  await page.getByText("Cek mingguan, ujian, dan sertifikat").click();
+  await expect(bukti).toBeVisible();
 });
 
 test.describe("keadaan lain, lewat /dev/landing", () => {
@@ -759,6 +871,8 @@ test.describe("alamat", () => {
       (await page.locator('script[type="application/ld+json"]').textContent())!,
     );
     const [organisasi, , aplikasi] = isi;
+    for (const akun of organisasi.sameAs)
+      await expect(page.locator(`.landing a[href="${akun}"]`)).toBeVisible();
     const badan = page.locator(".landing");
     await expect(badan).toContainText(aplikasi.description);
     await expect(badan).toContainText(organisasi.founder.name);
@@ -835,6 +949,7 @@ test.describe("mutu halaman", () => {
     await page.locator(".apk .mul").click();
     await page.getByRole("button", { name: "tanpa artikel" }).click();
     await page.getByRole("button", { name: "Indo → Inggris" }).click();
+    await page.getByRole("tab", { name: /Ngobrol Live/ }).click();
     await page.getByText("AI-nya bisa dipakai sepuasnya?").click();
     expect(await cek()).toEqual([]);
     await page
@@ -897,7 +1012,7 @@ test.describe("mutu halaman", () => {
       () => document.documentElement.scrollHeight,
     );
     expect(tinggi).toBeLessThanOrEqual(
-      info.project.name === "desktop" ? 12100 : 13900,
+      info.project.name === "desktop" ? 11700 : 12500,
     );
   });
 
