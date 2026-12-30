@@ -1,9 +1,4 @@
 .landing {
-  .situasi-s .kepala {
-    display: grid;
-    gap: 14px;
-    margin-bottom: 22px;
-  }
   .tuju {
     display: flex;
     gap: 8px;
@@ -16,7 +11,7 @@
     min-height: 46px;
     padding: 9px 18px;
     border-radius: 99px;
-    border: 2px solid var(--ink);
+    border: 1.5px solid var(--control);
     background: none;
     font-weight: 800;
     font-size: 15.5px;
@@ -24,8 +19,9 @@
     flex: none;
   }
   .tuju button[aria-selected="true"] {
-    background: var(--ink);
-    color: #fff;
+    border-color: var(--biru);
+    background: var(--biru-m);
+    color: var(--biru-t);
   }
   .daftar-s {
     display: flex;
@@ -163,12 +159,6 @@
     margin-top: 1px;
   }
   @media (min-width: 900px) {
-    .situasi-s .kepala {
-      grid-template-columns: 1.1fr 1fr;
-      gap: 48px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
     .meja-s {
       display: grid;
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);

@@ -59,13 +59,17 @@ const Percakapan = ({ s, hp }: { s: IsiSituasi; hp: boolean }) => {
         />
         <span>Putar obrolannya</span>
       </div>
+      <p className="di">
+        Di aplikasi, bagian yang biru kamu yang jawab. Kalau buntu, kamu bisa
+        minta contoh jawaban.
+      </p>
     </div>
   );
 };
 
 /** Tujuan belajar, situasinya, cuplikan percakapannya, dan misinya. */
 const Situasi = () => {
-  const [tujuan, setTujuan] = useState(0);
+  const [tujuan, setTujuan] = useState(1);
   const [ke, setKe] = useState(0);
   const hp = useMediaQuery("(max-width: 899px)");
   const daftar = useRef<HTMLDivElement>(null);
@@ -87,71 +91,59 @@ const Situasi = () => {
   };
 
   return (
-    <section className="situasi-s" id="situasi">
-      <div className="wrap">
-        <div className="kepala">
-          <h2>Kamu mau ngomong Inggris di mana?</h2>
-          <p className="lead">
-            Pilih satu, lalu intip obrolannya. Di aplikasi, bagian yang biru
-            kamu yang jawab, boleh bicara boleh ketik. Kalau buntu, kamu bisa
-            minta contoh jawaban. <span className="pkt">Ada di Premium</span>
-          </p>
-        </div>
-        <div className="meja-s">
-          <div
-            className="tuju"
-            role="tablist"
-            aria-label="Tujuan belajar"
-            onKeyDown={panah(pilihTujuan)}
+    <div className="meja-s">
+      <div
+        className="tuju"
+        role="tablist"
+        aria-label="Tujuan belajar"
+        onKeyDown={panah(pilihTujuan)}
+      >
+        {TUJUAN.map((t, i) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`tujuan-${t.id}`}
+            aria-controls="daftar-situasi"
+            aria-selected={i === tujuan}
+            tabIndex={i === tujuan ? 0 : -1}
+            onClick={() => pilihTujuan(i)}
           >
-            {TUJUAN.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                id={`tujuan-${t.id}`}
-                aria-controls="daftar-situasi"
-                aria-selected={i === tujuan}
-                tabIndex={i === tujuan ? 0 : -1}
-                onClick={() => pilihTujuan(i)}
-              >
-                {t.nama}
-              </button>
-            ))}
-          </div>
-          <div
-            ref={daftar}
-            className="daftar-s"
-            role="tabpanel"
-            id="daftar-situasi"
-            aria-labelledby={`tujuan-${TUJUAN[tujuan].id}`}
-          >
-            {situasi.map((s, i) => (
-              <button
-                key={s.judul}
-                type="button"
-                aria-pressed={i === ke}
-                onClick={(e) => pilihSituasi(i, e.currentTarget)}
-              >
-                {s.judul}
-              </button>
-            ))}
-          </div>
-          <Percakapan key={situasi[ke].judul} s={situasi[ke]} hp={hp} />
-          <details className="misi" open={!hp}>
-            <summary>
-              Misimu di sini
-              <LuChevronDown className="i" />
-            </summary>
-            <ol>
-              {situasi[ke].misi.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ol>
-          </details>
-        </div>
+            {t.nama}
+          </button>
+        ))}
       </div>
-    </section>
+      <div
+        ref={daftar}
+        className="daftar-s"
+        role="tabpanel"
+        id="daftar-situasi"
+        aria-labelledby={`tujuan-${TUJUAN[tujuan].id}`}
+      >
+        {situasi.map((s, i) => (
+          <button
+            key={s.judul}
+            type="button"
+            aria-pressed={i === ke}
+            onClick={(e) => pilihSituasi(i, e.currentTarget)}
+          >
+            {s.judul}
+          </button>
+        ))}
+      </div>
+      <Percakapan key={situasi[ke].judul} s={situasi[ke]} hp={hp} />
+      <details className="misi" open={!hp}>
+        <summary>
+          Misimu di sini
+          <LuChevronDown className="i" />
+        </summary>
+        <ol>
+          {situasi[ke].misi.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ol>
+      </details>
+    </div>
   );
 };
 

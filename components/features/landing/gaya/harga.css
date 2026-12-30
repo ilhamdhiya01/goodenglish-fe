@@ -19,14 +19,63 @@
   .rak-k .lead {
     max-width: none;
   }
-  .ke-coba {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: inherit;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  /* Harga kedua paket; di HP kartunya digeser, jadi yang satu bisa tersembunyi. */
+  .pilih-p {
+    display: none;
+  }
+  @media (min-width: 700px) {
+    .geser-p {
+      display: contents;
+    }
+  }
+  @media (max-width: 699px) {
+    .pilih-p {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: -12px;
+    }
+    .pilih-p button {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      align-content: center;
+      gap: 0 5px;
+      min-height: 48px;
+      padding: 10px 4px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pilih-p b {
+      font: 800 17px/1.2 var(--judul);
+    }
+    .pilih-p [aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+    .geser-p {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(340px, 87%);
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--sisi) * -1);
+      padding-inline: var(--sisi);
+      scroll-padding-inline: var(--sisi);
+      scrollbar-width: none;
+    }
+    .geser-p .kb {
+      scroll-snap-align: start;
+    }
+    .geser-p .kb.ai {
+      order: -1;
+    }
   }
   .kb.ai {
     color: #fff;
@@ -117,9 +166,6 @@
   .kb .tdk {
     color: var(--ink-2);
   }
-  .kb .tdk s {
-    text-decoration: line-through 1.5px rgb(181 83 47/0.5);
-  }
   .kb .tdk .i {
     color: var(--terakota);
   }
@@ -169,13 +215,13 @@
   .meja-h {
     background: var(--terakota-t);
     border-top: 20px solid #d2744b;
-    color: #fff;
-    padding-block: 22px 24px;
+    margin-top: 24px;
+    padding-bottom: 10px;
   }
   .icip {
     background: #fff0bf;
     color: var(--ink);
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 18px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -213,6 +259,9 @@
   .icip .btn:hover {
     background: #fffaf0;
   }
+  .icip .btn.cta {
+    border-color: var(--kuning);
+  }
   .icip .lewat span a {
     display: inline-block;
     padding-block: 10px;
@@ -225,11 +274,9 @@
     border-radius: 14px;
     background: #fff;
     text-align: left;
-    button {
-      min-height: 44px;
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .btn {
+      margin-top: 10px;
+      font-size: 15px;
     }
   }
   @media (max-width: 1023px) {
@@ -255,9 +302,9 @@
     }
     .meja-h {
       border-top-width: 30px;
-      padding-block: 26px 28px;
     }
     .icip {
+      grid-column: 1/-1;
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: 4px 22px;
       padding: 20px 24px;
@@ -415,6 +462,13 @@
     .kb .ucap {
       right: 8px;
       padding-inline: 8px;
+    }
+  }
+  @container (max-width: 290px) {
+    .geser-p .kb.ai .gegi {
+      width: 80px;
+      height: 80px;
+      left: 0;
     }
   }
   @media (min-width: 700px) and (max-width: 767px) {

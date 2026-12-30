@@ -15,35 +15,40 @@ import { GambarGelas } from "./GambarKedai";
 interface Isi {
   tebal: string;
   teks: string;
-  /** Hanya di Premium; dicoret di Basic. */
-  ai?: boolean;
+  /** Yang tidak didapat di paket ini. */
+  tidak?: boolean;
 }
 
-const isiPaket = (simulasi: boolean): Isi[] => [
-  { tebal: "Semua level", teks: ", A1 sampai C1" },
-  { tebal: "6.500-an kosakata", teks: " dan Ulang harian" },
-  ...(simulasi
-    ? [
-        { tebal: "4.000-an soal", teks: " dengan pembahasan" },
-        { tebal: "12 simulasi tes", teks: " TOEFL, TOEIC, IELTS" },
-      ]
-    : [{ tebal: "2.450-an soal", teks: " grammar dengan alasannya" }]),
-  { tebal: "Bacaan dan audio", teks: " baru tiap hari" },
-  {
-    tebal: "31 situasi Main peran",
-    teks: `, ${JATAH.sesi} sesi sehari`,
-    ai: true,
-  },
-  {
-    tebal: "Ngobrol Live",
-    teks: `, ${JATAH.ngobrol} obrolan sehari`,
-    ai: true,
-  },
-  { tebal: `${JATAH.tanya} pertanyaan ke AI`, teks: " sehari", ai: true },
-  ...(simulasi
-    ? [{ tebal: "Catatan AI", teks: " buat Writing dan Speaking", ai: true }]
-    : []),
-];
+const ISI: Record<keyof typeof PAKET, (simulasi: boolean) => Isi[]> = {
+  basic: (simulasi) => [
+    { tebal: "Semua level", teks: ", A1 sampai C1" },
+    { tebal: "6.500-an kosakata", teks: " dan Ulang harian" },
+    ...(simulasi
+      ? [
+          { tebal: "4.000-an soal", teks: " dengan pembahasan" },
+          { tebal: "12 simulasi tes", teks: " TOEFL, TOEIC, IELTS" },
+        ]
+      : [{ tebal: "2.450-an soal", teks: " grammar dengan alasannya" }]),
+    { tebal: "Bacaan dan audio", teks: " baru tiap hari" },
+    {
+      tebal: "Tanpa fitur AI:",
+      teks: ` Main peran, Ngobrol Live, Tanya AI${simulasi ? ", dan catatan AI" : ""}`,
+      tidak: true,
+    },
+  ],
+  premium: (simulasi) => [
+    {
+      tebal: "Semua isi Basic",
+      teks: `: kosakata, soal, dan ${simulasi ? "simulasi tes" : "bacaan"}`,
+    },
+    { tebal: "31 situasi Main peran", teks: `, ${JATAH.sesi} sesi sehari` },
+    { tebal: "Ngobrol Live", teks: `, ${JATAH.ngobrol} obrolan sehari` },
+    { tebal: `${JATAH.tanya} pertanyaan ke AI`, teks: " sehari" },
+    ...(simulasi
+      ? [{ tebal: "Catatan AI", teks: " buat Writing dan Speaking" }]
+      : []),
+  ],
+};
 
 const GAMBAR = {
   basic: (
@@ -109,28 +114,15 @@ const KartuPaket = ({ jenis, slogan, simulasi, tombol }: KartuPaketProps) => {
         {tombol}
         <hr />
         <ul>
-          {isiPaket(simulasi).map((x) => {
-            const teks = (
-              <>
-                <b>{x.tebal}</b>
-                {x.teks}
-              </>
-            );
-            return x.ai && !ai ? (
-              <li key={x.tebal} className="tdk">
-                <LuX className="i" />
-                <span>
-                  <span className="sr">Tidak termasuk: </span>
-                  <s>{teks}</s>
-                </span>
-              </li>
-            ) : (
-              <li key={x.tebal}>
-                <LuCheck className="i" />
-                <span>{teks}</span>
-              </li>
-            );
-          })}
+          {ISI[jenis](simulasi).map(({ tebal, teks, tidak }) => (
+            <li key={tebal} className={tidak ? "tdk" : undefined}>
+              {tidak ? <LuX className="i" /> : <LuCheck className="i" />}
+              <span>
+                <b>{tebal}</b>
+                {teks}
+              </span>
+            </li>
+          ))}
         </ul>
         <p className="kecil">{CATATAN[jenis]}</p>
       </div>

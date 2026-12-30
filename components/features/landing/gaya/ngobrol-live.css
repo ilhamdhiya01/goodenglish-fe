@@ -1,28 +1,5 @@
 /* Ngobrol Live: layar telepon di langit malam, lalu kertas catatannya. */
 .landing .live {
-  background: var(--malam);
-  color: #fff;
-  .kepala {
-    display: grid;
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-  .merek {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-    margin-bottom: 12px;
-    font: 700 19px/1.2 var(--judul);
-  }
-  .merek .pkt {
-    font-family: var(--font);
-  }
-  .lead {
-    color: #d7def2;
-    text-wrap: pretty;
-  }
-
   /* HP: satu tempat, dua tab */
   .tab-l {
     display: grid;
@@ -365,12 +342,6 @@
     }
   }
   @media (min-width: 900px) {
-    .kepala {
-      grid-template-columns: 1.1fr 1fr;
-      gap: 48px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
     .dua-l {
       grid-template-columns: 1.1fr 1fr;
       gap: 48px;

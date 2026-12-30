@@ -17,12 +17,11 @@ import Latihan from "./latihan/Latihan";
 import Level from "./Level";
 import Malam from "./Malam";
 import Mulai from "./Mulai";
-import NgobrolLive from "./NgobrolLive";
+import Ngobrol from "./Ngobrol";
 import Penghitung from "./Penghitung";
 import Penutup from "./Penutup";
 import Sehari from "./sehari/Sehari";
 import Simulasi from "./Simulasi";
-import Situasi from "./Situasi";
 import Tanya from "./Tanya";
 
 interface LandingProps {
@@ -39,15 +38,14 @@ const Landing = ({ data, simulasi }: LandingProps) => (
     <main>
       <Kedai simulasi={simulasi} />
       <Malam />
-      <Situasi />
-      <NgobrolLive />
+      <Ngobrol />
+      <Beda />
+      <Harga simulasi={simulasi} />
+      <Mulai lamaBalasan={data.lamaBalasan} />
       <Sehari />
       <Latihan />
       <Level />
       {simulasi && <Simulasi />}
-      <Beda />
-      <Harga simulasi={simulasi} />
-      <Mulai lamaBalasan={data.lamaBalasan} />
       <Tanya simulasi={simulasi} />
     </main>
     <Penutup simulasi={simulasi} />

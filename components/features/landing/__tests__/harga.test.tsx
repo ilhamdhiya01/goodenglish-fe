@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { NAIK_PAKET, PAKET, WA_ADMIN } from "@/const/kontak.constant";
@@ -83,16 +83,44 @@ describe("harga", () => {
     vi.unstubAllGlobals();
   });
 
-  it("kedua daftarnya sama, dan yang memakai AI dicoret di Basic", () => {
+  it("isi AI hanya di Premium, dan Basic bilang terus terang tidak punya", () => {
     render(<Harga simulasi />);
     const [basic, premium] = screen
       .getAllByRole("article")
       .map((k) => within(k).getAllByRole("listitem"));
-    const dicoret = basic.filter((x) => x.querySelector("s"));
-    expect(basic).toHaveLength(premium.length);
-    expect(premium.some((x) => x.querySelector("s"))).toBe(false);
-    expect(dicoret).toHaveLength(4);
-    for (const x of dicoret) expect(x).toHaveTextContent(/^Tidak termasuk: /);
+    expect(basic).toHaveLength(6);
+    expect(basic.at(-1)).toHaveTextContent(
+      "Tanpa fitur AI: Main peran, Ngobrol Live, Tanya AI, dan catatan AI",
+    );
+    expect(premium).toHaveLength(5);
+    expect(premium[0]).toHaveTextContent(/^Semua isi Basic: /);
+    for (const x of premium.slice(1))
+      expect(x).toHaveTextContent(/Main peran|Ngobrol Live|AI/);
+  });
+
+  it("HP: kedua harga terbaca di tombol, dan tombolnya menggeser kartunya", () => {
+    render(<Harga simulasi />);
+    const pilih = screen.getByRole("group", { name: "Pilih paket" });
+    const [premium, basic] = within(pilih).getAllByRole("button");
+    expect(premium).toHaveTextContent("PremiumRp55 ribu");
+    expect(basic).toHaveTextContent("BasicRp35 ribu");
+    expect(premium).toHaveAttribute("aria-pressed", "true");
+
+    const kartu = pilih.nextElementSibling as HTMLElement;
+    const ukuran = { scrollWidth: 660, clientWidth: 390 };
+    for (const [nama, value] of Object.entries(ukuran))
+      Object.defineProperty(kartu, nama, { value });
+    kartu.scrollTo = vi.fn(({ left }: ScrollToOptions) => {
+      kartu.scrollLeft = Math.min(left!, 270);
+      fireEvent.scroll(kartu);
+    }) as never;
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    fireEvent.click(basic);
+    expect(basic).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(premium);
+    expect(premium).toHaveAttribute("aria-pressed", "true");
+    expect(basic).toHaveAttribute("aria-pressed", "false");
+    vi.unstubAllGlobals();
   });
 
   it("nomor admin di footer mudah dibaca", () => {
