@@ -30,11 +30,14 @@ const BawahHp = () => {
   }, []);
 
   return (
-    <div className={classNames("bawah-hp", tampil && "naik-b")}>
+    <nav
+      aria-label="Harga"
+      className={classNames("bawah-hp", tampil && "naik-b")}
+    >
       <a className="btn cta" href="#harga">
         Lihat harga
       </a>
-    </div>
+    </nav>
   );
 };
 
