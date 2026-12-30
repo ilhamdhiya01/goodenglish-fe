@@ -1,0 +1,125 @@
+.landing {
+  .pijak {
+    background: var(--kuning);
+    border-radius: 0 0 10px 10px;
+    padding: 24px 18px 0;
+    display: grid;
+    gap: 14px;
+    overflow: clip;
+  }
+  .kata-p {
+    display: grid;
+    gap: 10px;
+  }
+  .pijak h3 {
+    font-size: 29px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .kata-p .btn {
+    margin-top: 6px;
+  }
+  .contoh-p {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .contoh-p img {
+    width: 124px;
+    height: 124px;
+    margin: 0 -4px -7px 0;
+  }
+  .secarik {
+    align-self: center;
+    margin-bottom: 14px;
+    background: #fffdf5;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 178px;
+    transform: rotate(-3deg);
+    box-shadow: 0 12px 18px -14px #6b5a1c;
+    font-weight: var(--tebal);
+    font-size: 14.5px;
+  }
+  .secarik p {
+    width: 100%;
+    font: 800 18px/1.25 var(--judul);
+    margin-bottom: 3px;
+  }
+  .secarik u {
+    display: inline-block;
+    width: 2.2em;
+    height: 0.9em;
+    border-bottom: 3px solid var(--kuning);
+  }
+  .secarik span {
+    border: 1.5px solid var(--control);
+    border-radius: 10px;
+    padding: 4px 12px;
+  }
+  @media (min-width: 700px) {
+    .pijak {
+      grid-template-columns: 1fr auto;
+      column-gap: 32px;
+      padding: 0 28px;
+    }
+    .kata-p {
+      padding-block: 30px 32px;
+      justify-items: start;
+      align-content: center;
+      max-width: 500px;
+    }
+    .contoh-p {
+      gap: 14px;
+      align-self: end;
+    }
+    .contoh-p img {
+      width: 170px;
+      height: 170px;
+      margin: 0 0 -9px;
+    }
+  }
+  @media (min-width: 900px) {
+    .pijak {
+      border-radius: 0 0 16px 16px;
+      padding: 0 40px;
+    }
+    .pijak h3 {
+      font-size: 40px;
+    }
+    .kata-p {
+      padding-block: 38px 40px;
+      max-width: 560px;
+    }
+    .kata-p p {
+      font-size: 17.5px;
+    }
+    .contoh-p {
+      gap: 26px;
+    }
+    .contoh-p img {
+      width: 236px;
+      height: 236px;
+      margin-bottom: -13px;
+    }
+    .secarik {
+      padding: 22px;
+      max-width: 270px;
+      gap: 9px;
+      font-size: 16.5px;
+      border-radius: 18px;
+    }
+    .secarik p {
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+    .secarik span {
+      padding: 6px 16px;
+      border-radius: 12px;
+    }
+  }
+}

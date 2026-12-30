@@ -220,6 +220,24 @@
     line-height: 1.35;
     display: block;
   }
+  .cek-level {
+    padding-block: 12px;
+    border-top: 1.5px solid #b9663f;
+    font-size: 15px;
+  }
+  .cek-level a {
+    display: inline-block;
+    margin-block: -10px;
+    padding-block: 10px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 900px) {
+    .cek-level {
+      text-align: center;
+    }
+  }
   .bikin {
     display: flex;
     align-items: center;

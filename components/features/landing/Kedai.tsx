@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import { PEMBUAT } from "@/const/kontak.constant";
+import { ROUTES } from "@/routes";
 
 import AjakCoba from "./AjakCoba";
 import { type Fakta, fakta } from "./data";
@@ -123,6 +124,9 @@ const DaftarFakta = ({ isi }: { isi: Fakta[] }) => (
         </li>
       ))}
     </ul>
+    <p className="wrap cek-level">
+      Belum tahu levelmu? <a href={ROUTES.TES_LEVEL}>Cek dulu di sini</a>
+    </p>
     <a className="wrap bikin" href="#pembuat">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={PEMBUAT.foto} alt="" width={400} height={500} loading="lazy" />

@@ -8,6 +8,7 @@ import Gegi from "@/components/brand/Gegi";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
 import { LEVEL } from "./data";
+import TesLevel from "./TesLevel";
 
 /** Lima level sebagai tangga, lalu bukti belajarnya (dilipat di HP). */
 const Level = () => {
@@ -36,8 +37,7 @@ const Level = () => {
           <h2>Dari kenalan sampai nego gaji.</h2>
           <p className="lead">
             Materinya 44 minggu dalam lima level, dirancang mengacu pada CEFR,
-            ukuran kemampuan bahasa yang dipakai banyak negara. Nggak tahu mulai
-            dari mana? Ada tes penempatan.
+            ukuran kemampuan bahasa yang dipakai banyak negara.
           </p>
         </div>
         <ol ref={tangga} className={classNames("tangga", tiba && "tiba")}>
@@ -64,6 +64,7 @@ const Level = () => {
             </li>
           ))}
         </ol>
+        <TesLevel />
         <details className="misi bukti-d" open={!hp}>
           <summary>
             Cek mingguan, ujian, dan sertifikat

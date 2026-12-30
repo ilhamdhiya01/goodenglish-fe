@@ -43,6 +43,7 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
               {nama}
             </a>
           ))}
+          <a href={ROUTES.TES_LEVEL}>Tes level</a>
           <a href={ROUTES.PRIVASI}>Privasi</a>
         </nav>
         <div className="kontak">
