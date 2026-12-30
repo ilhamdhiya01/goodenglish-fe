@@ -20,6 +20,11 @@ import { idOf, VOCAB_PRON } from "@/lib/content";
 import { speak } from "@/lib/helpers/speech.helper";
 import { useExId } from "@/lib/hooks/useExId";
 import { useSpeaking } from "@/lib/hooks/useSpeaking";
+import { useAccessStore } from "@/stores/useAccessStore";
+
+import Ucapkan from "../Ucapkan";
+import type { Bunyi } from "../Ucapkan/data";
+import Latihan from "../Ucapkan/Latihan";
 
 // The text the voice reads: without the "✗ …" slip note, the ↗/↘ tune
 // arrows (only the arrows: "EGGS ↗, MILK ↗, and BREAD ↘" keeps the list) and
@@ -74,16 +79,34 @@ const Hint = ({ children }: { children: React.ReactNode }) => (
 // Halaman Pelafalan: bunyi sulit, -ed, tekanan kata, intonasi, ucapan cepat, frasa saat mentok.
 const PronPage = React.memo(
   ({ initialSection }: { initialSection?: string }) => {
-    const [sec, setSec] = useState(
-      PRON_SECS.some(([id]) => id === initialSection)
-        ? (initialSection as string)
-        : "sounds",
+    // shortcut: adminOnly. Ucapkan is for admins until its checker is tried
+    // with single words said by Indonesians (docs/ucapkan/RENCANA.md); to
+    // open it, drop this filter and @AdminOnly on the server's /stt/compare.
+    const admin = useAccessStore((s) => s.session?.role === "admin");
+    const secs = PRON_SECS.filter(([id]) => id !== "ucapkan" || admin);
+    const [picked, setSec] = useState(initialSection);
+    const at = Math.max(
+      0,
+      secs.findIndex(([id]) => id === picked),
     );
+    const sec = secs[at][0];
     const [picking, setPicking] = useState(false);
+    /** The sound being practised in Ucapkan; it takes over the page. */
+    const [ucap, setUcap] = useState<Bunyi | null>(null);
     useExId();
     const D = VOCAB_PRON;
     if (!D) return null;
-    const at = PRON_SECS.findIndex(([id]) => id === sec);
+    if (ucap)
+      return (
+        <Latihan
+          bunyi={ucap}
+          onKeluar={() => setUcap(null)}
+          onBunyiMirip={() => {
+            setUcap(null);
+            setSec("bunyi");
+          }}
+        />
+      );
 
     return (
       <section className="flex flex-col gap-[22px] max-md:gap-3">
@@ -96,10 +119,10 @@ const PronPage = React.memo(
           className="flex min-h-11 cursor-pointer flex-col self-start text-left focus-ring md:hidden"
         >
           <span className="text-[13px] leading-[22px] font-semibold text-ink-2">
-            Pelafalan · {at + 1} dari {PRON_SECS.length}
+            Pelafalan · {at + 1} dari {secs.length}
           </span>
           <span className={PAGE_TITLE}>
-            {PRON_SECS[at][1]}
+            {secs[at][1]}
             <LuChevronDown
               aria-hidden
               size={20}
@@ -109,7 +132,7 @@ const PronPage = React.memo(
         </button>
         {picking && (
           <Sheet label="Bagian Pelafalan" onClose={() => setPicking(false)}>
-            {PRON_SECS.map(([id, label]) => (
+            {secs.map(([id, label]) => (
               <ListItem
                 key={id}
                 active={id === sec}
@@ -141,7 +164,7 @@ const PronPage = React.memo(
             label="Bagian Pelafalan"
             value={sec}
             onChange={setSec}
-            items={PRON_SECS.map(([id, label]) => ({ id, label }))}
+            items={secs.map(([id, label]) => ({ id, label }))}
             className="max-md:hidden"
           />
           {sec === "sounds" && (
@@ -418,6 +441,9 @@ const PronPage = React.memo(
         {/* Hear one word of a pair, pick which (results in the Menyimak
             progress doc). */}
         {sec === "bunyi" && <MinimalPairsTab />}
+
+        {/* Say one word; the picture follows the word that was heard. */}
+        {sec === "ucapkan" && <Ucapkan onMulai={setUcap} />}
 
         {sec === "stuck" && (
           <>
