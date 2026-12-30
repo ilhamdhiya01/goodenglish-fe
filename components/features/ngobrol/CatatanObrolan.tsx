@@ -150,8 +150,10 @@ interface CatatanObrolanProps {
   level: LevelId;
   detik: number;
   giliran: number;
-  /** Sisa obrolan minggu ini; `null` = tanpa batas. */
+  /** Sisa obrolan; `null` = tanpa batas. */
   sisa: number | null;
+  /** Sedang coba gratis. */
+  coba?: boolean;
   status: "menyusun" | "jadi" | "gagal" | "singkat";
   catatan?: Catatan;
   transkrip: Ucapan[];
@@ -171,6 +173,7 @@ const CatatanObrolan = ({
   detik,
   giliran,
   sisa,
+  coba,
   status,
   catatan,
   transkrip,
@@ -229,7 +232,7 @@ const CatatanObrolan = ({
         namaTopik(topik),
         `Level ${levelShort(level)}`,
         `${giliran} giliran bicara`,
-        teksJatah(sisa),
+        teksJatah(sisa, coba),
       ]
         .filter(Boolean)
         .map((t) => (

@@ -29,8 +29,10 @@ interface DepanProps {
   topik: TopikId;
   /** Topik yang disarankan hari ini. */
   hariIni: TopikId;
-  /** Sisa obrolan minggu ini; `null` = tanpa batas. */
+  /** Sisa obrolan; `null` = tanpa batas. */
   sisa: number | null;
+  /** Sedang coba gratis. */
+  coba?: boolean;
   pengaturan: Pengaturan;
   terakhir: Obrolan | null;
   /** Sedang meminta sambungan. */
@@ -51,6 +53,7 @@ const Depan = ({
   topik,
   hariIni,
   sisa,
+  coba,
   pengaturan,
   terakhir,
   sibuk,
@@ -61,7 +64,10 @@ const Depan = ({
   onKembali,
 }: DepanProps) => {
   const dipilih = TOPIK.find((t) => t.id === topik) ?? TOPIK[0];
-  const batas = [teksJatah(sisa), `maksimal ${MENIT_NGOBROL} menit per obrolan`]
+  const batas = [
+    teksJatah(sisa, coba),
+    `maksimal ${MENIT_NGOBROL} menit per obrolan`,
+  ]
     .filter(Boolean)
     .join(" · ")
     .replace(/^m/, "M");

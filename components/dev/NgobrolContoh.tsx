@@ -44,6 +44,7 @@ const LAYAR = {
   atur: "Pengaturan",
   riwayat: "Riwayat ngobrol",
   "jatah-habis": "Jatah minggu ini habis",
+  "jatah-coba": "Jatah coba gratis terpakai",
   izin: "Cara ngobrol, sebelum izin mikrofon",
   "mik-ditolak": "Mikrofon ditolak",
   "tanpa-mik": "Mikrofon tidak ada",
@@ -128,7 +129,7 @@ const Isi = ({ layar }: { layar: NamaLayar }) => {
   const [topik, setTopik] = useState<TopikId>("rutinitas");
   const [atur, setAtur] = useState<Pengaturan>({ tunggu: 2, teks: "inggris" });
   const [dihapus, setDihapus] = useState<string[]>([]);
-  const [riwayat] = useState(riwayatContoh);
+  const [riwayat, setRiwayat] = useState(riwayatContoh);
   const pernah = layar !== "depan" && layar !== "izin";
 
   const akhiri = async () => {
@@ -221,12 +222,14 @@ const Isi = ({ layar }: { layar: NamaLayar }) => {
       <Riwayat
         obrolan={riwayat}
         onBuka={() => ke("catatan")}
+        onHapus={(id) => setRiwayat((r) => r.filter((o) => o.id !== id))}
         onKembali={() => ke("depan-lagi")}
       />
     );
-  if (layar === "jatah-habis")
+  if (layar === "jatah-habis" || layar === "jatah-coba")
     return (
       <JatahHabis
+        coba={layar === "jatah-coba"}
         terakhir={riwayat[0]}
         onMainPeran={keluar}
         onPelafalan={keluar}

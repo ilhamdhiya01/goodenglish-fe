@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import type {
@@ -6,11 +6,14 @@ import type {
   Obrolan,
   RiwayatNgobrol,
 } from "@/lib/ngobrol/ngobrol.types";
+import { toast } from "@/lib/toast";
+import type { ApiResponse } from "@/lib/types/api.types";
 import type { MistakeInput } from "@/lib/types/mistake.types";
 import type { LevelId } from "@/lib/types/session.types";
 import {
   ambilKoreksiNgobrol,
   getRiwayatNgobrol,
+  hapusNgobrol,
 } from "@/services/ngobrol.service";
 import { useMistakeStore } from "@/stores/useMistakeStore";
 
@@ -45,6 +48,7 @@ const obrolanDari = (r: RiwayatNgobrol): Obrolan => ({
  * masuk Buku kesalahanku di sini, juga kalau catatannya jadi setelah
  * halamannya ditutup. */
 export const useRiwayatNgobrol = () => {
+  const qc = useQueryClient();
   const { data } = useQuery({
     queryKey: ngobrolKeys.riwayat,
     queryFn: getRiwayatNgobrol,
@@ -60,5 +64,18 @@ export const useRiwayatNgobrol = () => {
           () => {}, // dicoba lagi saat riwayatnya diambil berikutnya
         );
   }, [data]);
-  return data?.data.map(obrolanDari) ?? [];
+
+  const hapus = async (id: string) => {
+    try {
+      await hapusNgobrol(id);
+    } catch {
+      return void toast.error("Belum terhapus. Coba lagi, ya.");
+    }
+    qc.setQueryData<ApiResponse<RiwayatNgobrol[]>>(
+      ngobrolKeys.riwayat,
+      (r) => r && { ...r, data: r.data.filter((o) => o.id !== id) },
+    );
+    qc.removeQueries({ queryKey: ngobrolKeys.catatan(id) });
+  };
+  return { riwayat: data?.data.map(obrolanDari) ?? [], hapus };
 };

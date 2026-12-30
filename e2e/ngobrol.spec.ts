@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { openApp } from "./support/app";
+import { acceptConfirm, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
   bersuara,
@@ -81,6 +81,10 @@ const pasangServer = async (page: Page, words: typeof IZIN_TULIS | null) => {
             ]
           : [],
       );
+    if (req.method() === "DELETE") {
+      s.selesai = false;
+      return route.fulfill({ status: 204 });
+    }
     s.dipanggil.push(aksi.replace("/s1", "") || "mulai");
     if (!aksi || aksi.endsWith("/resume")) return jawab(izin);
     if (aksi.endsWith("/transcribe"))
@@ -171,6 +175,15 @@ test("ngobrol, dijeda, dilanjutkan, diakhiri, lalu catatan dan riwayatnya", asyn
   await expect(page.getByText(SAPA)).toBeVisible();
 
   // Koreksinya satu kali masuk Buku kesalahanku.
+  await page.goto("/errors?bagian=punyaku");
+  await expect(page.getByText("I wake up at six.")).toHaveCount(1);
+
+  // Obrolannya dihapus, koreksinya tetap di buku.
+  await page.goto("/ngobrol");
+  await page.getByRole("button", { name: /^Riwayat ngobrol/ }).click();
+  await page.getByRole("button", { name: /^Hapus obrolan/ }).click();
+  await acceptConfirm(page, "Hapus");
+  await expect(page.getByText("Belum ada obrolan.")).toBeVisible();
   await page.goto("/errors?bagian=punyaku");
   await expect(page.getByText("I wake up at six.")).toHaveCount(1);
   expect(server.dipanggil.filter((x) => x === "/end").length).toBeGreaterThan(

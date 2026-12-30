@@ -178,7 +178,7 @@ export const Kabar = ({
 }: {
   mood: GegiMood;
   judul: string;
-  teks: string;
+  teks: React.ReactNode;
 }) => (
   <div className="flex items-center gap-2.5 max-md:flex-col max-md:pt-1.5 max-md:text-center md:gap-3">
     <Gegi mood={mood} size={104} />

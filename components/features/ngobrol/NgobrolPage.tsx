@@ -61,6 +61,7 @@ const NgobrolPage = () => {
   const router = useRouter();
   const hp = useHp();
   const menus = useAccessStore((s) => s.session?.menus);
+  const coba = useAccessStore((s) => !!s.session?.trial);
   const level = useLevelStore((s) => s.level) as LevelId;
   const { jatah, isLoading } = useJatahNgobrol();
   const { pengaturan, ubah } = useNgobrolStore();
@@ -72,7 +73,7 @@ const NgobrolPage = () => {
   const [halangan, setHalangan] = useState<JenisHalangan | null>(null);
   const [dibuka, setDibuka] = useState<Dibuka | null>(null);
   const [bukaRiwayat, setBukaRiwayat] = useState(false);
-  const riwayat = useRiwayatNgobrol();
+  const { riwayat, hapus } = useRiwayatNgobrol();
   const catatan = useCatatanNgobrol(dibuka && !singkat(dibuka) ? dibuka : null);
   const topik = dipilih ?? hariIni;
 
@@ -177,6 +178,7 @@ const NgobrolPage = () => {
         detik={selesai.detik}
         giliran={selesai.giliran}
         sisa={sisa}
+        coba={coba}
         status={
           !dibuka ? "menyusun" : singkat(dibuka) ? "singkat" : catatan.status
         }
@@ -261,6 +263,7 @@ const NgobrolPage = () => {
       <Riwayat
         obrolan={riwayat}
         onBuka={(id) => setDibuka(riwayat.find((o) => o.id === id) ?? null)}
+        onHapus={hapus}
         onKembali={() => setBukaRiwayat(false)}
       />
     );
@@ -268,6 +271,7 @@ const NgobrolPage = () => {
     return (
       <JatahHabis
         tanpaJatah={jatah?.limit === 0}
+        coba={coba}
         terakhir={riwayat[0] ?? null}
         onMainPeran={mainPeran}
         onPelafalan={ke("pronunciation", ROUTES.PRONUNCIATION)}
@@ -285,6 +289,7 @@ const NgobrolPage = () => {
         topik={topik}
         hariIni={hariIni}
         sisa={sisa}
+        coba={coba}
         pengaturan={pengaturan}
         terakhir={riwayat[0] ?? null}
         onTopik={setDipilih}

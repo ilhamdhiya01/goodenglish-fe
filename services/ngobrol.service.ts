@@ -21,6 +21,7 @@ import {
   API_NGOBROL_PAUSE,
   API_NGOBROL_REMOVED,
   API_NGOBROL_RESUME,
+  API_NGOBROL_SESSION,
   API_NGOBROL_SESSIONS,
   API_NGOBROL_TRANSCRIBE,
   API_NGOBROL_USAGE,
@@ -97,6 +98,10 @@ export const akhiriNgobrol = (id: string, isi: BarisNgobrol[]) =>
 export const getRiwayatNgobrol = async (): Promise<
   ApiResponse<RiwayatNgobrol[]>
 > => (await axiosInstance.get(API_NGOBROL_SESSIONS)).data;
+
+/** Teks dan catatannya dihapus. Jatahnya tidak kembali. */
+export const hapusNgobrol = async (id: string) =>
+  void (await axiosInstance.delete(API_NGOBROL_SESSION(id)));
 
 /** Menunggu catatannya jadi, atau menyusunnya lagi kalau tadi gagal. */
 export const catatanNgobrol = async (

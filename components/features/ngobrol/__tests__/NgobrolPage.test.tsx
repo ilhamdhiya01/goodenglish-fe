@@ -24,7 +24,9 @@ import {
   getJatahNgobrol,
   getRiwayatNgobrol,
   hapusKoreksiNgobrol,
+  hapusNgobrol,
 } from "@/services/ngobrol.service";
+import { useAccessStore } from "@/stores/useAccessStore";
 import { useConfirmStore } from "@/stores/useConfirmStore";
 import { useMistakeStore } from "@/stores/useMistakeStore";
 import { useNgobrolStore } from "@/stores/useNgobrolStore";
@@ -38,6 +40,7 @@ vi.mock("@/services/ngobrol.service", () => ({
   akhiriNgobrol: vi.fn(),
   catatanNgobrol: vi.fn(),
   hapusKoreksiNgobrol: vi.fn(),
+  hapusNgobrol: vi.fn(),
   ambilKoreksiNgobrol: vi.fn(),
 }));
 vi.mock("@/lib/helpers/progress-sync.helper", () => ({
@@ -145,6 +148,7 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
   useMistakeStore.getState().hydrate();
+  useAccessStore.setState({ session: null });
   vi.clearAllMocks();
 });
 
@@ -167,6 +171,51 @@ describe("NgobrolPage", () => {
     cleanup();
     buka(0, 0);
     await screen.findByText("Kamu belum punya jatah ngobrol");
+  });
+
+  it("coba gratis: jatahnya untuk seluruh masa coba, lalu diarahkan ke paket", async () => {
+    useAccessStore.setState({
+      session: { trial: {} } as ReturnType<
+        typeof useAccessStore.getState
+      >["session"],
+    });
+    buka(0, 1);
+    expect(
+      (await screen.findAllByText(/^Sisa 1 obrolan selama coba gratis/)).length,
+    ).toBeGreaterThan(0);
+    cleanup();
+    buka(1, 1);
+    await screen.findByText("Jatah coba gratismu sudah terpakai");
+    screen.getByText(/3 obrolan seminggu/);
+    expect(screen.getByRole("link", { name: "Lihat paket" })).toHaveAttribute(
+      "href",
+      "/coba",
+    );
+    expect(screen.queryByText(/Senin/)).toBeNull();
+  });
+
+  it("riwayat: obrolan dihapus setelah ditanya; kalau gagal, tetap ada", async () => {
+    const jawab = (ok: boolean) =>
+      act(async () => useConfirmStore.getState().settle(ok));
+    jawabRiwayat({}, { id: "s2", topic: "rutinitas" });
+    buka(0, 3);
+    fireEvent.click(await screen.findByRole("button", { name: /^Riwayat/ }));
+    const tombol = () => screen.queryAllByRole("button", { name: /^Hapus/ });
+    expect(tombol()).toHaveLength(2);
+    fireEvent.click(tombol()[0]);
+    await jawab(false);
+    expect(hapusNgobrol).not.toHaveBeenCalled();
+    vi.mocked(hapusNgobrol).mockRejectedValueOnce(new Error("x"));
+    fireEvent.click(tombol()[0]);
+    await jawab(true);
+    expect(tombol()).toHaveLength(2);
+    fireEvent.click(tombol()[0]);
+    await jawab(true);
+    expect(hapusNgobrol).toHaveBeenLastCalledWith("s1");
+    await vi.waitFor(() => expect(tombol()).toHaveLength(1));
+    fireEvent.click(tombol()[0]);
+    await jawab(true);
+    await screen.findByText("Belum ada obrolan.");
   });
 
   it("cara ngobrol hanya pertama kali; berikutnya langsung mulai", async () => {

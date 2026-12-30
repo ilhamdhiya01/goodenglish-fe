@@ -128,8 +128,11 @@ export const teksLama = (detik: number) => {
 };
 
 /** "Sisa 3 obrolan minggu ini"; kosong kalau tanpa batas. */
-export const teksJatah = (sisa: number | null) =>
-  sisa === null ? "" : `Sisa ${sisa} obrolan minggu ini`;
+/** `coba`: jatahnya untuk seluruh masa coba gratis, bukan seminggu. */
+export const teksJatah = (sisa: number | null, coba = false) =>
+  sisa === null
+    ? ""
+    : `Sisa ${sisa} obrolan ${coba ? "selama coba gratis" : "minggu ini"}`;
 
 const TEKS: Record<ModeTeks, string> = {
   inggris: "teks Inggris tampil",

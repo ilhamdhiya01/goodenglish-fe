@@ -1,7 +1,10 @@
+import Link from "next/link";
 import React from "react";
 import { LuMessageSquare, LuVolume2 } from "react-icons/lu";
 
+import { JATAH } from "@/const/kontak.constant";
 import type { Obrolan } from "@/lib/ngobrol/ngobrol.types";
+import { ROUTES } from "@/routes";
 
 import { ringkasObrolan } from "./Depan";
 import { Baris, DaftarBaris, JudulBagian, Kabar, Layar } from "./Potongan";
@@ -9,6 +12,8 @@ import { Baris, DaftarBaris, JudulBagian, Kabar, Layar } from "./Potongan";
 interface JatahHabisProps {
   /** Batasnya 0 dari admin: tidak ada jatah baru di hari Senin. */
   tanpaJatah?: boolean;
+  /** Sedang coba gratis: jatahnya tidak terisi lagi. */
+  coba?: boolean;
   terakhir: Obrolan | null;
   /** Kosong kalau token ini tidak punya menunya. */
   onMainPeran?: () => void;
@@ -19,6 +24,7 @@ interface JatahHabisProps {
 
 const JatahHabis = ({
   tanpaJatah,
+  coba,
   terakhir,
   onMainPeran,
   onPelafalan,
@@ -31,12 +37,26 @@ const JatahHabis = ({
       judul={
         tanpaJatah
           ? "Kamu belum punya jatah ngobrol"
-          : "Jatah minggu ini sudah habis"
+          : coba
+            ? "Jatah coba gratismu sudah terpakai"
+            : "Jatah minggu ini sudah habis"
       }
       teks={
-        tanpaJatah
-          ? "Hubungi admin untuk mendapat jatah."
-          : "Jatah baru mulai Senin. Riwayat ngobrolmu tetap bisa dibuka kapan saja."
+        tanpaJatah ? (
+          "Hubungi admin untuk mendapat jatah."
+        ) : coba ? (
+          <>
+            Di Premium, jatahnya {JATAH.ngobrol} obrolan seminggu.{" "}
+            <Link
+              href={ROUTES.COBA}
+              className="hit-44 rounded-sm font-bold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
+            >
+              Lihat paket
+            </Link>
+          </>
+        ) : (
+          `Jatah baru mulai Senin.${terakhir ? " Riwayat ngobrolmu tetap bisa dibuka kapan saja." : ""}`
+        )
       }
     />
     {(onMainPeran || onPelafalan) && (
