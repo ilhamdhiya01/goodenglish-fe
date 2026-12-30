@@ -29,7 +29,8 @@ interface LandingProps {
   simulasi: boolean;
 }
 
-/** Halaman `/` untuk yang belum masuk. Tidak memanggil backend. */
+/** Halaman `/` untuk yang belum masuk. Ke backend hanya mengirim
+ * hitungan (`Penghitung`). */
 const Landing = ({ data, simulasi }: LandingProps) => (
   // GERAK_SCRIPT menambah kelas sebelum React berjalan.
   <div className={`landing ${gabarito.variable}`} suppressHydrationWarning>

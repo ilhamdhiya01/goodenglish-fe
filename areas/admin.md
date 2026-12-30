@@ -27,12 +27,16 @@ peta modulnya.
   pertama juga menghapus tanggal habis; selalu ke token yang sama, tidak membuat baru.
 - Token coba gratis ditandai dari `trial` di daftar token. Pencarian memakai nama dan
   email Google.
+- Kartu "Halaman depan" di Ringkasan pelajar (`LandingSummary/`) membandingkan 7 hari terakhir
+  dengan 7 hari sebelumnya, dari `GET /admin/landing`. Yang dihitung halaman dibuka, bukan
+  orang. Coba gratis yang benar-benar dimulai dihitung dari token, jadi ada juga untuk masa
+  sebelum hitungannya dipasang.
 - Peta minggu hanya mengatur skenario; kolom topik grammar tidak dipakai lagi.
 
 ## Tes
 
 - Unit: `components/features/admin/LearnerOverview/__tests__/`, BE
-  `src/modules/admin/*.spec.ts`.
+  `src/modules/admin/*.spec.ts` dan `src/modules/landing/*.spec.ts`.
 - E2E: `admin.spec.ts`.
 
 ## Fokus audit

@@ -3,7 +3,8 @@
 Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan harganya, lalu
 mengarahkan ke admin lewat WhatsApp (beli) atau ke Google (coba gratis). Yang punya
 sesi langsung ke `/plan`. Analisa isi dan keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun
-pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK.
+pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK, dan untuk layar pertama serta
+urutan sekarang: https://claude.ai/artifact/1AsMnYsP1omRed8ZUS3y6R (tes levelnya belum ada).
 
 ## Lingkup
 
@@ -20,12 +21,17 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 
 ## Isi folder
 
-- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Situasi`, `NgobrolLive`,
-  `sehari/`, `latihan/`, `Level`, `Simulasi`, `Beda`, `Harga`, `Mulai`, `Tanya`,
-  `Penutup`, lalu `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
-- `TombolCoba.tsx`: "Coba gratis" ke `API_AUTH_GOOGLE_TRIAL`. Di browser dalam
-  Instagram, TikTok, dan sejenisnya, Google menolak masuk, jadi yang muncul petunjuk
-  membuka Chrome atau Safari. Yang tidak punya akun Google lewat WhatsApp.
+- `Landing.tsx`: urutan bagian. Dari atas: `Kepala`, `Kedai`, `Malam`, `Ngobrol`, `Beda`,
+  `Harga`, `Mulai`, `sehari/`, `latihan/`, `Level`, `Simulasi`, `Tanya`, `Penutup`, lalu
+  `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
+- `Ngobrol.tsx`: dua tab, Main peran (`Situasi`) dan Ngobrol Live (`NgobrolLive`).
+- `DuaPaket.tsx`: kartu Premium dan Basic. Di HP digeser, dengan kedua harga di tombol
+  atasnya.
+- `KeCoba.tsx`: tombol "Coba gratis" di seluruh halaman, langsung ke
+  `API_AUTH_GOOGLE_TRIAL`. `AjakCoba.tsx` memasangkannya dengan syarat dan harga di layar
+  pertama. `TombolCoba.tsx`: kotak `#coba`, dengan jalan WhatsApp untuk yang tidak punya
+  akun Google.
+- `hitung.ts` dan `Penghitung.tsx`: hitungan pengunjung (lihat di bawah).
 - `KartuPaket.tsx`, `font.ts`, dan `gaya/harga.css` dipakai juga oleh `/coba`
   ([kerangka](kerangka.md)); ubah di sini, cek di dua tempat.
 - `TombolWa.tsx`: tautan ke chat admin dan pesannya (Basic, Premium, coba gratis,
@@ -42,7 +48,16 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 
 ## Aturan dan keputusan
 
-- **Demo memakai naskah tetap.** Tidak ada panggilan ke AI atau backend.
+- **Demo memakai naskah tetap.** Tidak ada panggilan ke AI. Yang dikirim ke backend hanya
+  hitungan pengunjung.
+- **Hitungan pengunjung** (`POST /landing/events`): nama peristiwa dan apakah dibuka dari
+  browser dalam aplikasi, paling banyak sekali per halaman dibuka. Tanpa cookie, alamat IP,
+  atau tanda pengenal, dan begitu yang tertulis di `IsiPrivasi.tsx`; jangan ditambah tanpa
+  mengubah teks itu. Tombol dihitung lewat atribut `data-hitung`. Hasilnya di Admin,
+  Ringkasan pelajar.
+- **Browser dalam Instagram, TikTok, dan sejenisnya:** Google menolak masuk di sana. Skrip di
+  `gerak.ts` memberi kelas `dalam-app` sebelum halaman tampil; unsur `.biasa` hilang dan
+  `.dalam` muncul. Tombol coba lalu menuju `#coba`, dan di sana WhatsApp didahulukan.
 - **Suaranya rekaman** dari model yang sama dengan aplikasi (Supertonic), karena `/tts`
   butuh sesi. Daftarnya di `rekaman.ts`, filenya di `public/landing/suara/`, dan baru
   dimuat saat tombolnya ditekan. Suara browser hanya cadangan: untuk kalimat yang
@@ -56,12 +71,14 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Angka dan klaim harus cocok dengan isi aplikasi.** `__tests__/fakta.test.ts`
   gagal kalau situasi, kosakata, topik grammar, minggu, langkah, atau waktu tesnya
   berubah. Ubah kalimat di halaman, bukan tesnya.
-- **Harga, jatah AI, coba gratis, nomor admin, dan data pembuat** hanya di
+- **Harga, jatah AI, coba gratis, nomor admin, akun Instagram dan TikTok, dan data pembuat** hanya di
   `const/kontak.constant.ts`. Nomor yang sama dipakai tombol "Hubungi admin" di
   Simulasi. `HARGA_SAMPAI` tidak mengganti harga sendiri: setelah tanggalnya lewat,
   ubah `PAKET` dan kalimat yang menyebut harga peluncuran (`Harga.tsx`, `Tanya.tsx`).
 - **Yang belum diputuskan pemilik** (`DATA_PEMILIK`: lama balasan admin dan
   penanggung jawab privasi) tidak tampil selama kosong.
+- **Harga di layar pertama harga Premium**, karena janji di sana tentang ngobrol dengan AI,
+  yang tidak ada di Basic. Jangan diganti "mulai Rp35 ribu".
 - **Jangan menulis** jaminan uang kembali, testimoni, jumlah pengguna, janji hasil,
   atau hitung mundur. Gayanya santai dan sopan, memakai "kamu".
 - **Simulasi dimatikan** lewat `SIMULASI_DI_LANDING`. Foto komputer di `sehari/`
@@ -97,8 +114,8 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
 - **Gegi jauh di bawah layar pertama memakai `lazy`**, supaya tidak diunduh di awal.
 - **Pratinjau link:** WhatsApp menyimpan gambar lama, jadi gambar pengganti
   `pratinjau.jpg` perlu nama baru.
-- Panjang halaman dibatasi 12.100 px (1280×800) dan 13.900 px (390×844), dijaga e2e.
-  Naik dari 10.800 dan 12.500 px karena bagian Ngobrol Live (disetujui pemilik, 30 Des).
+- Panjang halaman dibatasi 11.700 px (1280×800) dan 12.500 px (390×844), dijaga e2e.
+  Di HP, rincian Level dan Simulasi dilipat supaya tetap di bawah batas itu.
 - **Teks di Linux sedikit lebih lebar daripada di Mac** (Windows dan Android belum
   dicek). Baris yang pas-pasan bisa pecah dan menambah tinggi halaman: di CI pernah 10.823 px, padahal
   di Mac 10.720. Beri sisa ruang di baris tombol dan menu. Untuk melihatnya, buka halaman

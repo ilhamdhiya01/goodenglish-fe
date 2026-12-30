@@ -10,6 +10,8 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- Landing page: hitungan harian pengunjung (dibuka, demo dicoba, sampai ke harga, tombol coba dan beli ditekan), tanpa data pribadi. Hasilnya di Admin, Ringkasan pelajar, bersama jumlah coba gratis yang dimulai. `[butuh BE]`
+- Landing page: tautan ke Instagram dan TikTok GoodEnglish di bagian bawah.
 - **Ngobrol Live untuk pelajar**: Premium mendapat 2 obrolan sehari, dan coba gratis yang baru mendapat 1 obrolan. Token Premium yang sudah ada mendapatnya setelah admin mengaktifkan Premium lagi. `[butuh BE]`
 - Ngobrol Live: obrolan di Riwayat bisa dihapus. `[butuh BE]`
 - Landing page: bagian Ngobrol Live dengan contoh obrolan yang bisa didengar, dan tanya jawab tentang bedanya dengan Main peran. Kebijakan privasi ikut menjelaskan ke mana suaranya dikirim.
@@ -35,6 +37,8 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Landing page: tombol coba gratis dan harganya ada di layar pertama, dan harga lengkapnya naik ke tengah halaman. Main peran dan Ngobrol Live jadi satu bagian. Di HP, paket Premium dan Basic digeser, dan rincian Level dan Simulasi dilipat, jadi halamannya lebih pendek.
+- Landing page yang dibuka dari dalam Instagram atau TikTok: tombol coba gratis langsung menawarkan WhatsApp dan cara membuka di browser, karena Google tidak bisa dipakai di sana.
 - HP: **Ngobrol** (Ngobrol Live) sekarang ada di bar bawah untuk yang punya menunya, menggantikan Bacaan. Bacaan pindah ke urutan pertama di Lainnya. Tanpa Ngobrol Live, bar bawahnya tetap.
 - Admin, catatan Ngobrol Live: semua kalimat yang salah sekarang tampil (dulu paling banyak 5), dari yang paling penting. Kata yang salah, yang kurang, dan yang dibetulkan ditandai di kalimatnya, dan level obrolannya ditulis. `[butuh BE]`
 - Aplikasi tidak lagi mengunduh model suara (90–325 MB) dan kartu "Mengunduh suara AI" hilang. Model yang sudah terunduh dihapus dari browser saat suara pertama kali diputar. Suara dibuat server; saat offline atau server sibuk, yang membaca adalah suara browser, dengan suara berbeda untuk dua pembicara di dialog.
