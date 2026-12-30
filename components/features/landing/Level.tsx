@@ -2,13 +2,16 @@
 
 import classNames from "classnames";
 import React, { useEffect, useRef, useState } from "react";
+import { LuChevronDown } from "react-icons/lu";
 
 import Gegi from "@/components/brand/Gegi";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 
 import { LEVEL } from "./data";
 
-/** Lima level sebagai tangga, lalu bukti belajarnya. */
+/** Lima level sebagai tangga, lalu bukti belajarnya (dilipat di HP). */
 const Level = () => {
+  const hp = useMediaQuery("(max-width: 899px)");
   const tangga = useRef<HTMLOListElement>(null);
   /** Tangganya sudah terlihat, jadi naik satu per satu. */
   const [tiba, setTiba] = useState(false);
@@ -61,35 +64,41 @@ const Level = () => {
             </li>
           ))}
         </ol>
-        <div className="bukti">
-          <ul className="syarat">
-            <li>
-              <b>Tiap minggu ada cek kecil</b>
-              <span>
-                Kosakata, grammar, menyimak, dan satu tugas. Di aplikasi namanya
-                checkpoint.
-              </span>
-            </li>
-            <li>
-              <b>Di akhir level ada ujian dan sertifikat</b>
-              <span>
-                Lulusnya kalau total nilaimu minimal 75% dan tiap bagian minimal
-                60%. Sertifikatnya tanda lulus dari GoodEnglish, bukan
-                sertifikat tes resmi.
-              </span>
-            </li>
-          </ul>
-          <figure className="sertif">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/landing/sertifikat.webp"
-              alt="Contoh sertifikat kelulusan level dari GoodEnglish"
-              width={1000}
-              height={706}
-              loading="lazy"
-            />
-          </figure>
-        </div>
+        <details className="misi bukti-d" open={!hp}>
+          <summary>
+            Cek mingguan, ujian, dan sertifikat
+            <LuChevronDown className="i" />
+          </summary>
+          <div className="bukti">
+            <ul className="syarat">
+              <li>
+                <b>Tiap minggu ada cek kecil</b>
+                <span>
+                  Kosakata, grammar, menyimak, dan satu tugas. Di aplikasi
+                  namanya checkpoint.
+                </span>
+              </li>
+              <li>
+                <b>Di akhir level ada ujian dan sertifikat</b>
+                <span>
+                  Lulusnya kalau total nilaimu minimal 75% dan tiap bagian
+                  minimal 60%. Sertifikatnya tanda lulus dari GoodEnglish, bukan
+                  sertifikat tes resmi.
+                </span>
+              </li>
+            </ul>
+            <figure className="sertif">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/landing/sertifikat.webp"
+                alt="Contoh sertifikat kelulusan level dari GoodEnglish"
+                width={1000}
+                height={706}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
   );

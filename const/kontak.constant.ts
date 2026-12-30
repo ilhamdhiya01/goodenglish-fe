@@ -23,6 +23,12 @@ export const JATAH = { tanya: 25, sesi: 2, ngobrol: 2 };
  * progresnya disimpan (hari). */
 export const COBA = { hari: 3, tanya: 5, sesi: 1, ngobrol: 1, simpan: 90 };
 
+/** Akun resmi GoodEnglish. */
+export const SOSIAL = {
+  instagram: "https://www.instagram.com/goodenglish.my.id/",
+  tiktok: "https://www.tiktok.com/@good.english55",
+};
+
 export const PEMBUAT = {
   nama: "Ilham Dhiya Ulhaq",
   panggilan: "Ilham",

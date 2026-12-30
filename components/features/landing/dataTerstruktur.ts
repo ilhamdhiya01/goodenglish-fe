@@ -1,4 +1,4 @@
-import { PAKET, PEMBUAT, WA_ADMIN } from "@/const/kontak.constant";
+import { PAKET, PEMBUAT, SOSIAL, WA_ADMIN } from "@/const/kontak.constant";
 import { SITUS } from "@/const/situs.constant";
 
 /** "Rp35 ribu" jadi 35000. */
@@ -17,6 +17,7 @@ export const DATA_TERSTRUKTUR = {
       name: "GoodEnglish",
       url: SITUS,
       logo: `${SITUS}/brand/icon-512.png`,
+      sameAs: Object.values(SOSIAL),
       founder: {
         "@type": "Person",
         name: PEMBUAT.nama,

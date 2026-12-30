@@ -1,8 +1,9 @@
 import React from "react";
+import { FaInstagram, FaTiktok } from "react-icons/fa6";
 
 import Gegi from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
-import { COBA, WA_ADMIN } from "@/const/kontak.constant";
+import { COBA, SOSIAL, WA_ADMIN } from "@/const/kontak.constant";
 import { ROUTES } from "@/routes";
 
 import KeCoba from "./KeCoba";
@@ -44,7 +45,17 @@ const Penutup = ({ simulasi }: { simulasi: boolean }) => (
           ))}
           <a href={ROUTES.PRIVASI}>Privasi</a>
         </nav>
-        <span className="tanda">WhatsApp admin: {NOMOR}</span>
+        <div className="kontak">
+          <span className="tanda">WhatsApp admin: {NOMOR}</span>
+          <a href={SOSIAL.instagram} target="_blank" rel="noopener noreferrer">
+            <FaInstagram className="i" />
+            Instagram
+          </a>
+          <a href={SOSIAL.tiktok} target="_blank" rel="noopener noreferrer">
+            <FaTiktok className="i" />
+            TikTok
+          </a>
+        </div>
         {/* Wajib menurut lisensi model suaranya (BE tts-supertonic/README.md). */}
         <p>Suara di halaman ini dibuat oleh AI.</p>
         {simulasi && (

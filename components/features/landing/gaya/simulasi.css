@@ -84,6 +84,39 @@
     border-radius: 3px;
     background: var(--w);
   }
+  /* HP: rincian tiap tes dibuka satu per satu. */
+  .rinci {
+    display: none;
+  }
+  @media (max-width: 899px) {
+    .ljk > li {
+      position: relative;
+      gap: 3px;
+      padding-right: 44px;
+    }
+    .ljk > li:not(.buka-t) .ukur {
+      display: none;
+    }
+    .ljk .ukur {
+      margin: 8px -44px 0 0;
+    }
+    .rinci {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: end;
+      padding: 26px 8px 0 0;
+      border: 0;
+      background: none;
+      font-size: 22px;
+    }
+    .rinci .i {
+      transition: transform 0.2s;
+    }
+    .rinci[aria-expanded="true"] .i {
+      transform: rotate(180deg);
+    }
+  }
   .usai-t {
     margin-top: 16px;
     font-weight: 600;

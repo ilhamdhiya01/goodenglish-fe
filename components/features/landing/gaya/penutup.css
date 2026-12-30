@@ -67,8 +67,23 @@
     line-height: 1.5;
     max-width: 96ch;
   }
-  .kaki-h .tanda {
-    justify-self: start;
+  .kontak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+  }
+  .kontak a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  .kontak .i {
+    font-size: 19px;
   }
   @media (min-width: 900px) {
     .ajak {
