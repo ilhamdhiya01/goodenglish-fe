@@ -10,7 +10,7 @@ import { ringkasObrolan } from "./Depan";
 import { Baris, DaftarBaris, JudulBagian, Kabar, Layar } from "./Potongan";
 
 interface JatahHabisProps {
-  /** Batasnya 0 dari admin: tidak ada jatah baru di hari Senin. */
+  /** Batasnya 0 dari admin: tidak ada jatah baru besok. */
   tanpaJatah?: boolean;
   /** Sedang coba gratis: jatahnya tidak terisi lagi. */
   coba?: boolean;
@@ -39,14 +39,14 @@ const JatahHabis = ({
           ? "Kamu belum punya jatah ngobrol"
           : coba
             ? "Jatah coba gratismu sudah terpakai"
-            : "Jatah minggu ini sudah habis"
+            : "Jatah hari ini sudah habis"
       }
       teks={
         tanpaJatah ? (
           "Hubungi admin untuk mendapat jatah."
         ) : coba ? (
           <>
-            Di Premium, jatahnya {JATAH.ngobrol} obrolan seminggu.{" "}
+            Di Premium, jatahnya {JATAH.ngobrol} obrolan sehari.{" "}
             <Link
               href={ROUTES.COBA}
               className="hit-44 rounded-sm font-bold text-accent-edge underline decoration-2 underline-offset-[3px] focus-ring"
@@ -55,7 +55,7 @@ const JatahHabis = ({
             </Link>
           </>
         ) : (
-          `Jatah baru mulai Senin.${terakhir ? " Riwayat ngobrolmu tetap bisa dibuka kapan saja." : ""}`
+          `Besok terisi lagi.${terakhir ? " Riwayat ngobrolmu tetap bisa dibuka kapan saja." : ""}`
         )
       }
     />

@@ -17,9 +17,8 @@ export const PAKET = {
 export const HARGA_SAMPAI = "31 Maret 2027";
 /** Tambahan dari Basic ke Premium. */
 export const NAIK_PAKET = "Rp20 ribu";
-/** Jatah AI Premium: `tanya` dan `sesi` sehari, `ngobrol` (Ngobrol Live)
- * seminggu. */
-export const JATAH = { tanya: 25, sesi: 2, ngobrol: 3 };
+/** Jatah AI Premium sehari. `ngobrol` = Ngobrol Live. */
+export const JATAH = { tanya: 25, sesi: 2, ngobrol: 2 };
 /** Coba gratis: lama, jatah AI sehari, Ngobrol Live selama masa coba, dan lama
  * progresnya disimpan (hari). */
 export const COBA = { hari: 3, tanya: 5, sesi: 1, ngobrol: 1, simpan: 90 };

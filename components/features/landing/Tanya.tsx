@@ -52,9 +52,9 @@ const pertanyaan = (
   },
   {
     tanya: "AI-nya bisa dipakai sepuasnya?",
-    jawab: `Nggak, ada jatahnya. Di Premium, sehari ${JATAH.sesi} sesi Main peran dan ${JATAH.tanya} pertanyaan. Cek kalimat${
+    jawab: `Nggak, ada jatahnya. Di Premium, sehari ${JATAH.sesi} sesi Main peran, ${JATAH.ngobrol} obrolan Ngobrol Live, dan ${JATAH.tanya} pertanyaan. Cek kalimat${
       simulasi ? " dan catatan AI di simulasi tes" : ""
-    } ikut memakai jatah pertanyaan. Kalau habis, besok terisi lagi. Ngobrol Live punya jatah sendiri, ${JATAH.ngobrol} obrolan seminggu, dan terisi lagi tiap Senin. Kosakata, Ulang, dan grammar nggak pakai jatah.`,
+    } ikut memakai jatah pertanyaan. Kalau habis, besok terisi lagi. Kosakata, Ulang, dan grammar nggak pakai jatah.`,
   },
   {
     tanya: "Bisa di HP, tablet, dan laptop?",

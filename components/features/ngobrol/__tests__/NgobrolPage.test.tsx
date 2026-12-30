@@ -156,7 +156,7 @@ describe("NgobrolPage", () => {
   it("sisa jatah dari server; tanpa batas tidak ditulis", async () => {
     buka(1, 3);
     expect(
-      (await screen.findAllByText(/^Sisa 2 obrolan minggu ini/)).length,
+      (await screen.findAllByText(/^Sisa 2 obrolan hari ini/)).length,
     ).toBeGreaterThan(0);
     cleanup();
     buka(9, null);
@@ -167,7 +167,7 @@ describe("NgobrolPage", () => {
 
   it("jatah habis, juga kalau batasnya diturunkan di bawah yang terpakai", async () => {
     buka(3, 1);
-    await screen.findByText("Jatah minggu ini sudah habis");
+    await screen.findByText("Jatah hari ini sudah habis");
     cleanup();
     buka(0, 0);
     await screen.findByText("Kamu belum punya jatah ngobrol");
@@ -186,12 +186,12 @@ describe("NgobrolPage", () => {
     cleanup();
     buka(1, 1);
     await screen.findByText("Jatah coba gratismu sudah terpakai");
-    screen.getByText(/3 obrolan seminggu/);
+    screen.getByText(/2 obrolan sehari/);
     expect(screen.getByRole("link", { name: "Lihat paket" })).toHaveAttribute(
       "href",
       "/coba",
     );
-    expect(screen.queryByText(/Senin/)).toBeNull();
+    expect(screen.queryByText(/Besok/)).toBeNull();
   });
 
   it("riwayat: obrolan dihapus setelah ditanya; kalau gagal, tetap ada", async () => {

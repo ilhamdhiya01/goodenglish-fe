@@ -132,7 +132,7 @@ jeda, menyambung lagi, akhiri, teks kedua pihak, Arti, Ulangi, Bantu aku, catata
 - Semua isyarat untuk AI (pengingat, pertanyaan terakhir, pamit) hanya dikirim saat
   pelajar sedang bicara. Saat sunyi AI kadang langsung menjawabnya.
 - Waktu di layar mulai saat AI menyapa; jatah dan lama obrolan memakai jam server.
-- **Untuk siapa** (pemilik, 30 Des): Premium 3 obrolan seminggu (`JATAH.ngobrol`),
+- **Untuk siapa** (pemilik, 30 Des): Premium 2 obrolan sehari (`JATAH.ngobrol`),
   coba gratis 1 obrolan untuk seluruh masa coba (`COBA.ngobrol`), Basic tidak ada
   (`MENU_AI`). Token yang sudah ada tidak ikut berubah: admin menekan "Aktifkan
   Premium" atau mencentang menunya.

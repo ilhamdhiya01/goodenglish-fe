@@ -19,7 +19,7 @@ describe("teks Ngobrol Live", () => {
   });
 
   it("jatah tanpa batas tidak ditulis", () => {
-    expect(teksJatah(0)).toBe("Sisa 0 obrolan minggu ini");
+    expect(teksJatah(0)).toBe("Sisa 0 obrolan hari ini");
     expect(teksJatah(1, true)).toBe("Sisa 1 obrolan selama coba gratis");
     expect(teksJatah(null)).toBe("");
   });

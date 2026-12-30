@@ -87,7 +87,7 @@ export interface Obrolan {
   koreksi: number | null;
 }
 
-/** GET /ngobrol/usage: obrolan minggu ini. */
+/** GET /ngobrol/usage: obrolan hari ini. */
 export interface JatahNgobrol {
   used: number;
   /** `null` = tanpa batas. */

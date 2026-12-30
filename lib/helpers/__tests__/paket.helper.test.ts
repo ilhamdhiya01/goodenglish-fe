@@ -6,7 +6,7 @@ import type { TokenFormValues } from "@/lib/types/admin.types";
 import { cocokPaket, isiPaket } from "../paket.helper";
 
 describe("isiPaket", () => {
-  it("Premium: semua menu, 25 pertanyaan, 2 sesi, dan 3 obrolan, tanpa tanggal habis", () => {
+  it("Premium: semua menu, 25 pertanyaan, 2 sesi, dan 2 obrolan, tanpa tanggal habis", () => {
     const p = isiPaket("premium");
     expect(p.menus).toEqual(MENU_OPTIONS.map((m) => m.id));
     expect(p.levels).toHaveLength(LEVEL_OPTIONS.length);
@@ -14,7 +14,7 @@ describe("isiPaket", () => {
       expiresAt: null,
       aiDailyLimit: 25,
       roleplayDailyLimit: 2,
-      ngobrolWeeklyLimit: 3,
+      ngobrolDailyLimit: 2,
     });
   });
 
@@ -37,7 +37,7 @@ describe("isiPaket", () => {
       expiresAt: "2027-01-01T00:00:00.000Z",
       aiDailyLimit: 30,
       roleplayDailyLimit: 3,
-      ngobrolWeeklyLimit: 5,
+      ngobrolDailyLimit: 5,
       requireExam: false,
       timeZone: "Asia/Jakarta",
     };

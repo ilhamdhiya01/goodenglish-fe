@@ -154,7 +154,7 @@ test("form token: batas sesi main peran terpisah dari Tanya AI", async ({
   await expect.poll(() => api.admin).toContain("PATCH /admin/tokens/t0");
 });
 
-test("form token: Ngobrol Live ikut paket Premium, dengan batas per minggu", async ({
+test("form token: Ngobrol Live ikut paket Premium, dengan batas per hari", async ({
   page,
 }) => {
   await openTokens(page);
@@ -162,22 +162,22 @@ test("form token: Ngobrol Live ikut paket Premium, dengan batas per minggu", asy
   const dialog = page.getByRole("dialog");
   const menu = dialog.getByRole("button", { name: "Ngobrol Live" });
   const batas = dialog.getByRole("spinbutton", {
-    name: "Batas Ngobrol Live per minggu",
+    name: "Batas Ngobrol Live per hari",
   });
   await expect(batas).toHaveCount(0);
   await dialog.getByRole("button", { name: "Premium" }).click();
   await expect(menu).toHaveAttribute("aria-pressed", "true");
-  await expect(batas).toHaveValue("3");
+  await expect(batas).toHaveValue("2");
   await dialog.getByRole("button", { name: "Basic" }).click();
   await expect(menu).toHaveAttribute("aria-pressed", "false");
   await menu.click();
-  await batas.fill("2");
+  await batas.fill("4");
   const patch = page.waitForRequest(
     (r) => r.method() === "PATCH" && r.url().includes("/admin/tokens/t0"),
   );
   await dialog.getByRole("button", { name: "Simpan" }).click();
   const body = (await patch).postDataJSON() as Record<string, unknown>;
-  expect(body.ngobrolWeeklyLimit).toBe(2);
+  expect(body.ngobrolDailyLimit).toBe(4);
   expect(body.menus).toContain("ngobrol");
 });
 

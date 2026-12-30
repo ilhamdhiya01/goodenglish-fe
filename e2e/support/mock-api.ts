@@ -751,7 +751,7 @@ export const installMockApi = async (
     if (path === "/ngobrol/usage") {
       return json(
         route,
-        opts.ngobrolUsage ?? { used: 0, limit: 3, maxSec: 300 },
+        opts.ngobrolUsage ?? { used: 0, limit: 2, maxSec: 300 },
       );
     }
     if (path === "/roleplay/usage") {

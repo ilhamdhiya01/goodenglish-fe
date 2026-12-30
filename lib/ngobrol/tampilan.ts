@@ -127,12 +127,12 @@ export const teksLama = (detik: number) => {
   return m ? `${m} mnt ${String(s).padStart(2, "0")} dtk` : `${s} dtk`;
 };
 
-/** "Sisa 3 obrolan minggu ini"; kosong kalau tanpa batas. */
-/** `coba`: jatahnya untuk seluruh masa coba gratis, bukan seminggu. */
+/** "Sisa 2 obrolan hari ini"; kosong kalau tanpa batas. */
+/** `coba`: jatahnya untuk seluruh masa coba gratis, bukan sehari. */
 export const teksJatah = (sisa: number | null, coba = false) =>
   sisa === null
     ? ""
-    : `Sisa ${sisa} obrolan ${coba ? "selama coba gratis" : "minggu ini"}`;
+    : `Sisa ${sisa} obrolan ${coba ? "selama coba gratis" : "hari ini"}`;
 
 const TEKS: Record<ModeTeks, string> = {
   inggris: "teks Inggris tampil",

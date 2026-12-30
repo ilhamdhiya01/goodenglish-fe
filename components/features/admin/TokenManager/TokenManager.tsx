@@ -88,12 +88,12 @@ const roleplayLabel = (t: AccessTokenItem) =>
       : `Main peran: ${t.roleplayDailyLimit} sesi/hari`;
 
 const ngobrolLabel = (t: AccessTokenItem) =>
-  t.ngobrolWeeklyLimit === undefined ||
+  t.ngobrolDailyLimit === undefined ||
   (t.role !== "admin" && !t.menus.includes("ngobrol"))
     ? null
-    : t.ngobrolWeeklyLimit === null
+    : t.ngobrolDailyLimit === null
       ? "Ngobrol Live: tanpa batas"
-      : `Ngobrol Live: ${t.ngobrolWeeklyLimit} obrolan/minggu`;
+      : `Ngobrol Live: ${t.ngobrolDailyLimit} obrolan/hari`;
 
 const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
   revoke: {
@@ -126,7 +126,7 @@ const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
 
 const ISI_PAKET: Record<keyof typeof PAKET, string> = {
   basic: "Semua level dan menu, tanpa Tanya AI, Main peran, dan Ngobrol Live.",
-  premium: `Semua level dan menu, dengan ${JATAH.tanya} pertanyaan AI dan ${JATAH.sesi} sesi Main peran per hari, dan ${JATAH.ngobrol} obrolan Ngobrol Live per minggu.`,
+  premium: `Semua level dan menu, dengan ${JATAH.tanya} pertanyaan AI, ${JATAH.sesi} sesi Main peran, dan ${JATAH.ngobrol} obrolan Ngobrol Live per hari.`,
 };
 
 const TokenManager = React.memo(() => {
@@ -289,10 +289,10 @@ const TokenManager = React.memo(() => {
               expiresAt: editing.expiresAt,
               aiDailyLimit: editing.aiDailyLimit,
               roleplayDailyLimit: editing.roleplayDailyLimit,
-              ngobrolWeeklyLimit:
-                editing.ngobrolWeeklyLimit === undefined
+              ngobrolDailyLimit:
+                editing.ngobrolDailyLimit === undefined
                   ? 3
-                  : editing.ngobrolWeeklyLimit,
+                  : editing.ngobrolDailyLimit,
               requireExam: !!editing.requireExam,
               timeZone: editing.timeZone ?? PILOT.defaultTimeZone,
             }}

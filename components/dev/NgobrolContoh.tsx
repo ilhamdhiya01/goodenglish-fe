@@ -43,7 +43,7 @@ const LAYAR = {
   "depan-lagi": "Halaman depan, sudah pernah ngobrol",
   atur: "Pengaturan",
   riwayat: "Riwayat ngobrol",
-  "jatah-habis": "Jatah minggu ini habis",
+  "jatah-habis": "Jatah hari ini habis",
   "jatah-coba": "Jatah coba gratis terpakai",
   izin: "Cara ngobrol, sebelum izin mikrofon",
   "mik-ditolak": "Mikrofon ditolak",

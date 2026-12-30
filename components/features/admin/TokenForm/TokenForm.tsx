@@ -32,7 +32,7 @@ const DEFAULT_VALUES: TokenFormValues = {
   expiresAt: null,
   aiDailyLimit: 30,
   roleplayDailyLimit: 3,
-  ngobrolWeeklyLimit: 3,
+  ngobrolDailyLimit: 2,
   requireExam: false,
   timeZone: PILOT.defaultTimeZone,
 };
@@ -343,12 +343,12 @@ const TokenForm = React.memo(
 
           {hasNgobrol && (
             <LimitField
-              legend="Batas Ngobrol Live per minggu"
-              hint="Jumlah obrolan, masing-masing maksimal 5 menit. 0 = tidak bisa ngobrol. Dihitung ulang tiap Senin."
-              value={values.ngobrolWeeklyLimit}
+              legend="Batas Ngobrol Live per hari"
+              hint="Jumlah obrolan, masing-masing maksimal 5 menit. 0 = tidak bisa ngobrol. Dihitung ulang tiap tengah malam WIB."
+              value={values.ngobrolDailyLimit}
               max={NGOBROL_LIMIT_MAX}
-              fallback={3}
-              onChange={(v) => setValues({ ...values, ngobrolWeeklyLimit: v })}
+              fallback={2}
+              onChange={(v) => setValues({ ...values, ngobrolDailyLimit: v })}
             />
           )}
 

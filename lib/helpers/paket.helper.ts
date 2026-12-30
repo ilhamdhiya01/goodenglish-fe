@@ -14,7 +14,7 @@ export const isiPaket = (jenis: keyof typeof PAKET) =>
     ...(jenis === "premium" && {
       aiDailyLimit: JATAH.tanya,
       roleplayDailyLimit: JATAH.sesi,
-      ngobrolWeeklyLimit: JATAH.ngobrol,
+      ngobrolDailyLimit: JATAH.ngobrol,
     }),
   }) satisfies Partial<TokenFormValues>;
 
