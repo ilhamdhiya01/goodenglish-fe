@@ -6,12 +6,14 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 import Gegi, { type GegiMood } from "@/components/brand/Gegi";
 import Logo from "@/components/brand/Logo";
+import { hasilTersimpan } from "@/components/features/tes-level/hasilTersimpan";
+import { namaRentang } from "@/components/features/tes-level/mesin";
 import PlacementFlow from "@/components/features/tests/PlacementFlow";
 import Button from "@/components/ui/button";
 import Lead from "@/components/ui/lead";
 import PageHeading from "@/components/ui/page-heading";
 import TextButton from "@/components/ui/text-button";
-import { LEVELS } from "@/const/levels.constant";
+import { LEVELS, levelShort } from "@/const/levels.constant";
 import { type Tujuan, TUJUAN_BAWAAN } from "@/const/tujuan.constant";
 import type { LevelId } from "@/lib/types/session.types";
 import { useAccessStore } from "@/stores/useAccessStore";
@@ -105,8 +107,17 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
   const levels = useAccessStore((s) => s.session?.levels) ?? [];
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [tujuan, setTujuan] = useState<Tujuan | null>(null);
-  const [mode, setMode] = useState<"baru" | "tahu" | "tes" | null>(null);
-  const [level, setLevel] = useState<LevelId | null>(null);
+  // Level bawah dari tes level publik di browser ini, kalau dibuka tokennya.
+  const [saran] = useState(() => {
+    const hasil = hasilTersimpan();
+    if (!hasil?.jelas) return null;
+    const id = LEVELS[hasil.bawah]?.[0] as LevelId;
+    return levels.includes(id) ? { id, rentang: namaRentang(hasil) } : null;
+  });
+  const [mode, setMode] = useState<"baru" | "tahu" | "tes" | null>(
+    saran && "tahu",
+  );
+  const [level, setLevel] = useState<LevelId | null>(saran?.id ?? null);
   const [durasi, setDurasi] = useState<Durasi>(25);
   const [testing, setTesting] = useState(false);
 
@@ -222,6 +233,12 @@ const Pembuka = ({ onClose }: { onClose: () => void }) => {
             {mode === "baru" ? (
               <Sapa mood="senang">
                 Oke, kita mulai dari dasar. Pelan-pelan, pasti bisa.
+              </Sapa>
+            ) : mode === "tahu" && saran && saran.id === level ? (
+              <Sapa mood="senang">
+                Hasil tes levelmu <b>{saran.rentang}</b>, jadi{" "}
+                {levelShort(level)} sudah kupilihkan. Kalau kurang pas, ganti
+                saja.
               </Sapa>
             ) : mode === "tahu" ? (
               <Sapa mood="senang">Sip, pilih levelmu di bawah.</Sapa>

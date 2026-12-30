@@ -53,6 +53,34 @@ describe("Pembuka", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it("a finished public level test preselects its lower level", () => {
+    localStorage.setItem(
+      "ge-tes-level",
+      JSON.stringify({ hasil: { jelas: true, bawah: 2, atas: 3 } }),
+    );
+    render(<Pembuka onClose={onClose} />);
+    click(/Untuk kerja/);
+    click(/Lanjut/);
+    expect(screen.getByText("B1–B2")).toBeInTheDocument();
+    expect(screen.getByText(/B1 sudah kupilihkan/)).toBeInTheDocument();
+    click(/Lanjut/);
+    click(/Mulai belajar/);
+    expect(useLevelStore.getState().level).toBe("inter");
+  });
+
+  it("a level the token can't open is not suggested", () => {
+    localStorage.setItem(
+      "ge-tes-level",
+      JSON.stringify({ hasil: { jelas: true, bawah: 0, atas: 1 } }),
+    );
+    render(<Pembuka onClose={onClose} />);
+    click(/Untuk kerja/);
+    click(/Lanjut/);
+    expect(
+      screen.getByText("Sekarang, kamu mulai dari level mana?"),
+    ).toBeInTheDocument();
+  });
+
   it("goal, own level and daily time are all saved", () => {
     render(<Pembuka onClose={onClose} />);
     click(/Untuk kerja/);
