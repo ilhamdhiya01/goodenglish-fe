@@ -187,6 +187,14 @@
   .btn.app:hover {
     background: var(--accent-edge);
   }
+  .btn.biru {
+    background: var(--biru);
+    border-color: var(--biru);
+    color: #fff;
+  }
+  .btn.biru:hover {
+    background: var(--biru-t);
+  }
   .btn.garis {
     background: none;
     border: 1.5px solid currentColor;
