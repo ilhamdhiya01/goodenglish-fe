@@ -27,7 +27,7 @@ describe("alihkan", () => {
     const habis: Akses = { ...biasa, coba: "habis" };
     for (const p of ["/", "/progress", "/plan", "/admin", "/coba/mulai"])
       expect(alihkan(habis, p)).toBe("/coba");
-    for (const p of ["/coba", "/access", "/privasi"])
+    for (const p of ["/coba", "/access", "/privasi", "/tes-level"])
       expect(alihkan(habis, p)).toBeNull();
   });
 

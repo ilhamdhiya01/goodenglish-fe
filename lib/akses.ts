@@ -29,6 +29,9 @@ export const MENU_BERHALAMAN: readonly MenuId[] = [
   "progress",
 ];
 
+/** Boleh dibuka siapa saja, juga yang masa cobanya habis. */
+const UNTUK_SEMUA: string[] = [ROUTES.ACCESS, ROUTES.PRIVASI, ROUTES.TES_LEVEL];
+
 /** Isi cookie `akses` dari BE (auth.controller.ts), atau `null` kalau belum
  * ada (masuk sebelum BE mengirimnya) atau rusak. */
 export const aksesDariCookie = (
@@ -59,7 +62,7 @@ export const aksesDariSesi = (s: SessionData): Akses => ({
 export const alihkan = (akses: Akses, path: string): string | null => {
   const [, menu, sub] = path.split("/");
   const punya = (m: string) => akses.menus.includes(m as MenuId);
-  if (path === ROUTES.ACCESS || path === ROUTES.PRIVASI) return null;
+  if (UNTUK_SEMUA.includes(path)) return null;
   if (akses.coba === "habis") return path === ROUTES.COBA ? null : ROUTES.COBA;
 
   const awal = akses.menus.find((m) => MENU_BERHALAMAN.includes(m));

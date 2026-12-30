@@ -6,6 +6,8 @@ export const ROUTES = {
   COBA: "/coba",
   COBA_MULAI: "/coba/mulai",
   PRIVASI: "/privasi",
+  // The public level test, without a token.
+  TES_LEVEL: "/tes-level",
   // The landing page's prices (only without a session).
   HARGA: "/#harga",
   PLAN: "/plan",
@@ -187,4 +189,5 @@ export const publicRoutes = [
   ROUTES.ROOT,
   ROUTES.ACCESS,
   ROUTES.PRIVASI,
+  ROUTES.TES_LEVEL,
 ] as const;

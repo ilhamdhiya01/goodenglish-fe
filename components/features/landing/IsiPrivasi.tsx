@@ -79,6 +79,7 @@ const IsiPrivasi = ({
       yang dicatat hanya jumlah per hari: berapa kunjungan (dari browser biasa
       atau dari dalam aplikasi seperti Instagram), berapa yang sampai ke harga,
       dan tombol apa yang ditekan. Jumlah itu tidak terhubung ke siapa pun.
+      Jawaban tes level hanya tersimpan di browsermu dan tidak dikirim ke kami.
     </p>
     <J>Menghapus datamu</J>
     <p>
