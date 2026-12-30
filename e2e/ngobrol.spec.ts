@@ -216,3 +216,18 @@ test("tanpa teks langsung, lalu halaman ditinggal: teksnya tetap sampai ke serve
   await expect.poll(() => server.selesai).toBe(true);
   expect(server.transkrip.map((b) => b.text)).toEqual([SAPA, UCAPAN]);
 });
+
+test("obrolan panjang: yang bergulir teksnya, bukan halamannya", async ({
+  page,
+}) => {
+  const { google } = await mulai(page, [SAPA]);
+  const tinggi = () =>
+    page.evaluate(() => document.documentElement.scrollHeight);
+  const awal = await tinggi();
+  for (let i = 1; i <= 12; i++) {
+    google.bicara(`This is line number ${i}, and it tells you a little more.`);
+    await expect(page.getByText(`line number ${i},`)).toBeVisible();
+    await status(page, "Giliranmu");
+  }
+  expect(await tinggi()).toBe(awal);
+});

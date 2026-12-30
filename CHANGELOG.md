@@ -59,6 +59,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 ### Diperbaiki
 
 - Tanya jawab "Malu kalau salah" dan kebijakan privasi di landing page sekarang menyebut bahwa teks yang diproses AI bisa dipakai dan dibaca Google.
+- Admin, Ngobrol Live di desktop: layarnya tidak lagi tergulung ke atas dan menyisakan ruang kosong di bawah saat obrolannya panjang.
 - Admin, Ngobrol Live: AI menunggu 3 detik lebih lama kalau kamu berhenti di tengah kalimat, jadi tidak lagi memotong saat kamu mencari kata.
 - Admin, catatan Ngobrol Live: koreksi berisi bagian kalimat yang salah saja, dan lebih jarang menyalahkan kalimat yang sudah benar. `[butuh BE]`
 - Admin: tombol Basic dan Premium di form token sekarang menyala saat isi formnya sesuai paket itu, dan keterangannya menyebut bahwa perubahannya baru berlaku setelah disimpan. Dulu tidak ada tanda apa pun setelah ditekan.
