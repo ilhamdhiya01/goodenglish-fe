@@ -70,6 +70,11 @@ Commands):
 - Kata lain yang tidak ada hubungannya: 281 dari 290 dijawab "tidak jelas".
 - Hening, bising, dan gumaman: dijawab "tidak ada suara".
 - Waktu di server lokal dengan 2 CPU: sekitar 1,3 detik, paling lama 1,4.
+- Dari browser sampai pengeceknya, dengan rekaman orang sebagai mikrofon (30
+  putaran): kata yang diminta dijawab pas, pasangannya dijawab ketukar, dan kata
+  lain hampir selalu "tidak jelas". Jawabannya datang 1 sampai 2 detik setelah
+  Selesai ditekan. Yang meleset: `cat` diterima sebagai `hat`, jadi huruf lain di
+  kata itu tidak selalu ikut dicek.
 - Yang tidak dipakai: v dan f (20 dari 21), e dan a lebar (24 dari 27).
 
 Rekaman penutur Indonesia hanya ada dalam bentuk kalimat, di Speech Accent
