@@ -10,6 +10,8 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- **Tes level** di `/tes-level`: 20 soal bahasa Inggris yang mengikuti jawaban, gratis dan tanpa login. Hasilnya perkiraan dalam rentang dua level, dengan pembahasan tiap soal. Bisa dilanjutkan kalau ditinggal. Tautannya ada di landing page.
+- Layar pembuka aplikasi memilihkan level dari hasil tes level di browser yang sama, dan tetap bisa diganti.
 - Landing page: hitungan harian pengunjung (dibuka, demo dicoba, sampai ke harga, tombol coba dan beli ditekan), tanpa data pribadi. Hasilnya di Admin, Ringkasan pelajar, bersama jumlah coba gratis yang dimulai. `[butuh BE]`
 - Landing page: tautan ke Instagram dan TikTok GoodEnglish di bagian bawah.
 - **Ngobrol Live untuk pelajar**: Premium mendapat 2 obrolan sehari, dan coba gratis yang baru mendapat 1 obrolan. Token Premium yang sudah ada mendapatnya setelah admin mengaktifkan Premium lagi. `[butuh BE]`

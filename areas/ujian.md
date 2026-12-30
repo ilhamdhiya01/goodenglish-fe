@@ -13,6 +13,7 @@ Tes penempatan, ujian akhir level (terbuka saat 80% kata hafal, atau minggu
 - `lib/types/exam.types.ts`
 - `e2e/exams.spec.ts`
 
+Tes level publik di `/tes-level` terpisah dari tes penempatan: [tes-level](tes-level.md).
 Bersama: kartu ujian di panel kanan (`ExamPart` di
 `components/shared/layout/right-panel/TodayPane.tsx`, [rencana](rencana.md)).
 

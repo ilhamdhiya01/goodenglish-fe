@@ -4,7 +4,7 @@ Halaman `/` untuk yang belum masuk: menjelaskan aplikasi dan harganya, lalu
 mengarahkan ke admin lewat WhatsApp (beli) atau ke Google (coba gratis). Yang punya
 sesi langsung ke `/plan`. Analisa isi dan keputusannya di `docs/landing/RENCANA.md`. Mock acuannya privat di akun
 pemilik: https://claude.ai/artifact/S83v5G7eNDsyQRbmBMFmgK, dan untuk layar pertama serta
-urutan sekarang: https://claude.ai/artifact/1AsMnYsP1omRed8ZUS3y6R (tes levelnya belum ada).
+urutan sekarang: https://claude.ai/artifact/1AsMnYsP1omRed8ZUS3y6R.
 
 ## Lingkup
 
@@ -25,6 +25,9 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   `Harga`, `Mulai`, `sehari/`, `latihan/`, `Level`, `Simulasi`, `Tanya`, `Penutup`, lalu
   `BawahHp` (tombol yang menempel di HP) dan dialog privasi.
 - `Ngobrol.tsx`: dua tab, Main peran (`Situasi`) dan Ngobrol Live (`NgobrolLive`).
+- `TesLevel.tsx`: ajakan ke `/tes-level` di bawah tangga `Level`. Tautannya juga ada di
+  bawah daftar fakta di `Kedai` dan di `Penutup`. "Coba gratis" tetap ajakan utamanya.
+  Halamannya sendiri: [tes-level](tes-level.md), yang memakai `gaya/dasar.css` juga.
 - `DuaPaket.tsx`: kartu Premium dan Basic. Di HP digeser, dengan kedua harga di tombol
   atasnya.
 - `KeCoba.tsx`: tombol "Coba gratis" di seluruh halaman, langsung ke
@@ -103,7 +106,7 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   tetap terbaca.
 - `/` diberi `Cache-Control: private, no-cache` (`next.config.ts`), karena isinya
   bergantung pada sesi.
-- **Mesin pencari:** hanya `/` dan `/privasi` yang boleh diindeks dan ada di sitemap. Halaman tertutup
+- **Mesin pencari:** hanya `/`, `/tes-level`, dan `/privasi` yang boleh diindeks dan ada di sitemap. Halaman tertutup
   dan alamat yang tidak ada berakhir di `/access`, yang `noindex`. Jangan blokir
   `/access` di `robots.txt`, karena Google harus bisa membaca `noindex`-nya. Halaman
   publik baru perlu didaftarkan di `publicRoutes` dan `app/sitemap.ts`.
