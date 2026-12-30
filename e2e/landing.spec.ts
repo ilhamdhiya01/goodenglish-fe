@@ -647,7 +647,7 @@ test("layar pertama: coba gratis dan harganya terlihat tanpa menggulir", async (
     "href",
     "/api/v1/auth/google/start?coba=1",
   );
-  await expect(awal.getByText("Rp55 ribu sekali bayar")).toBeInViewport({
+  await expect(awal.getByText("Rp55 ribu, bayar sekali")).toBeInViewport({
     ratio: 1,
   });
   await awal.getByRole("link", { name: /Baca ceritanya/ }).click();

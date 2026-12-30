@@ -20,10 +20,11 @@ const AjakCoba = () => (
       Coba gratis {COBA.hari} hari lewat WhatsApp
     </TombolWa>
     <p>
-      <span className="biasa">Masuknya pakai akun Google. </span>
-      Nggak ada tagihan setelahnya. Kalau cocok,{" "}
-      <b>{PAKET.premium.harga.replace(" ", "\u00a0")} sekali bayar</b>, lengkap
-      dengan{"\u00a0"}AI. <a href="#harga">Lihat harga</a>
+      <span className="biasa">Masuk pakai akun Google. </span>
+      Habis {COBA.hari} hari berhenti sendiri, nggak ditagih. Kalau mau lanjut,{" "}
+      {PAKET.premium.nama}{" "}
+      <b>{PAKET.premium.harga.replace(" ", "\u00a0")}, bayar sekali</b>.{" "}
+      <a href="#harga">Lihat harga</a>
     </p>
   </div>
 );
