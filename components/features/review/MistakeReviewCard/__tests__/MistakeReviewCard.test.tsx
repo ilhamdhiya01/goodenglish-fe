@@ -343,10 +343,13 @@ describe("MistakeReviewCard › bentuk asli (form)", () => {
         form: {
           kind: "order",
           prompt: "Dia pergi ke sekolah.",
+          sub: "kebiasaan",
           tiles: ["to", "She", "goes", "school."],
         },
       }),
     );
+    // The hint says what is asked for.
+    expect(screen.getByText("kebiasaan")).toBeTruthy();
     for (const w of ["She", "to", "goes", "school."])
       fireEvent.click(screen.getByRole("button", { name: w }));
     fireEvent.click(screen.getByRole("button", { name: "Cek" }));

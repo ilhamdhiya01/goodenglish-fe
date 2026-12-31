@@ -46,7 +46,7 @@ const STAGES: [PracticeStage, string, string][] = [
   [
     "type",
     "3 · Ketik isian",
-    "Tahap 3. Ketik isi bagian kosong saja, tanpa pilihan. Tulis — kalau tidak perlu kata apa pun. Huruf besar dan singkatan (I've, don't) tidak dihitung salah.",
+    "Tahap 3. Ketik isi bagian kosong saja. Kata dalam kurung diubah ke bentuk yang tepat. Tulis — kalau tidak perlu kata apa pun. Huruf besar dan singkatan (I've, don't) tidak dihitung salah.",
   ],
 ];
 

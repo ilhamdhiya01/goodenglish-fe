@@ -22,7 +22,7 @@ import SpeakButton from "@/components/ui/speak-button";
 import TextButton from "@/components/ui/text-button";
 import { PRACTICE_CATEGORY } from "@/const/mistake-categories.constant";
 import { topikDariSet } from "@/const/rencana.config";
-import { ASK_GEN } from "@/lib/content";
+import { ASK_GEN } from "@/lib/helpers/ask-gen.helper";
 import {
   mistakeForm,
   noCue,
@@ -66,7 +66,7 @@ const ASK_STAGES: [PracticeStage, string, string][] = [
 interface Props {
   rule: string;
   ruleNo: string;
-  /** Sumber soal; default generator Bertanya. */
+  /** Sumber soal; default soal Bertanya. */
   gen?: PracticeGen | null;
   /** Judul di atas latihan. */
   title?: string;
@@ -166,14 +166,14 @@ const replaceOk = async (P: PracticeSession | null) =>
   });
 
 // Latihan per rumus/set: 20 soal per set, tiga tahap (pilihan ganda → susun kata → ketik).
-// Dipakai tab Bertanya (generator otomatis) dan sub-tab lain dengan bank soal (lib/bank-practice).
+// Dipakai tab Bertanya (lib/helpers/ask-gen) dan sub-tab lain dengan bank soal (lib/bank-practice).
 // Statistik per rumus/set di ask-practice store.
 const AskPractice = React.memo(
   ({
     rule,
     ruleNo,
     gen,
-    title = "Soal dibuat otomatis, 20 per set, tidak mengulang yang sudah kamu jawab benar",
+    title = "20 soal per set, yang sudah kamu jawab benar tidak diulang",
     stages: STAGES = ASK_STAGES,
     placeholder = "Ketik pertanyaannya, lalu Enter…",
     mistakeCategory = PRACTICE_CATEGORY.ask,
@@ -200,6 +200,7 @@ const AskPractice = React.memo(
     const begun = practiceBegun(P);
     const finished = !!P?.finished;
     const R = stats[rule] || { done: {}, seen: 0, right: 0, wrong: 0 };
+    const retry = R.retry?.filter((x) => G?.has?.(x.ans) ?? true);
     const acc = R.seen ? Math.round((R.right / R.seen) * 100) : 0;
     // Accuracy of the stage on screen (counted since this was added).
     const st = R.byStage?.[stage];
@@ -757,13 +758,13 @@ const AskPractice = React.memo(
         )}
 
         {/* Phone screen: with the result only. */}
-        {!!R.retry?.length && (!bar || finished) && (
+        {!!retry?.length && (!bar || finished) && (
           <div className="flex flex-col gap-2 max-md:order-2">
             <SectionLabel tone="red">
               Terakhir salah · akan muncul lagi
             </SectionLabel>
             <div className="grid gap-2 md:grid-cols-2">
-              {R.retry
+              {retry
                 .slice(-6)
                 .reverse()
                 .map((x) => (

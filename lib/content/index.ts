@@ -5,7 +5,6 @@ import { MEANING_CONTEXT } from "./meaning-context";
 import { PRON_WORD_PAIRS } from "./pron-extra";
 import adv from "./raw/adv.js";
 import ask from "./raw/ask.js";
-import askgen from "./raw/askgen.js";
 import beginner from "./raw/beginner.js";
 import extras from "./raw/extras.js";
 import extras2 from "./raw/extras2.js";
@@ -73,7 +72,6 @@ let exIdBase: Record<string, string> = {};
   forms,
   pron,
   ask,
-  askgen,
   idmap,
   notes,
   notesV2Index,
@@ -137,16 +135,6 @@ export const VOCAB_PRON: any = W.VOCAB_PRON
     }
   : null;
 export const VOCAB_ASK: any = W.VOCAB_ASK || null;
-export const ASK_GEN: {
-  make: (
-    rule: string,
-    n: number,
-    seed: number,
-    done: Record<string, 1>,
-  ) => any[];
-  norm: (s: string) => string;
-  explain: (q: any, opt: string) => string;
-} | null = W.ASK_GEN || null;
 
 // Bentuk V2 / V3 per kartu kata kerja: kunci "type|en|arti" → [V2, V3, 1 = tak beraturan].
 import verbCards from "./verb-forms.json";

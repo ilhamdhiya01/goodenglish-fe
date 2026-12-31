@@ -1,5 +1,6 @@
 import { categoryId } from "@/const/mistake-categories.constant";
 import { GAPS } from "@/const/srs.constant";
+import { ASK_RULES, isAskAnswer } from "@/lib/helpers/ask-gen.helper";
 import { ruleId } from "@/lib/helpers/cheat-rules.helper";
 import { nextSrs, type SrsAnswer } from "@/lib/helpers/srs.helper";
 import type {
@@ -46,7 +47,7 @@ const clean = (s: unknown, max: number) =>
 
 const strs = (v: unknown, max: number): string[] | null =>
   Array.isArray(v) && v.every((x) => typeof x === "string")
-    ? v.slice(0, 12).map((x) => clean(x, max))
+    ? v.slice(0, 24).map((x) => clean(x, max))
     : null;
 
 /** A stored or passed-in question form, or undefined when it is not usable. */
@@ -67,7 +68,7 @@ export const readForm = (raw: unknown): MistakeForm | undefined => {
   if (f.kind === "order") {
     const tiles = strs(f.tiles, 100);
     return prompt && tiles && tiles.length > 1
-      ? { kind: "order", prompt, tiles, ...acc }
+      ? { kind: "order", prompt, ...opt("sub", f.sub, 300), tiles, ...acc }
       : undefined;
   }
   if (f.kind === "type")
@@ -316,6 +317,13 @@ export const mergeMistakeData = (
   items: byPattern([cur.items, normalizeMistakes(incoming, T).items]),
 });
 
+// Bertanya questions from the old random generator, some of them wrong: they
+// stay in the book but no longer come back in Ulang.
+const retired = (m: MistakeRecord) =>
+  m.source === "Grammar" &&
+  ASK_RULES.includes(m.refId?.split(":")[0] ?? "") &&
+  !isAskAnswer(m.correct);
+
 const newToday = (d: MistakeData, T: number) =>
   d.intro.day === T ? d.intro.n : 0;
 
@@ -324,7 +332,7 @@ const newToday = (d: MistakeData, T: number) =>
 export const dueMistakesOf = (d: MistakeData, T: number): MistakeRecord[] => {
   if (!d.reviewOn) return [];
   const due = d.items
-    .filter((m) => m.status === "active" && m.srs.due <= T)
+    .filter((m) => m.status === "active" && m.srs.due <= T && !retired(m))
     .sort((a, b) => a.srs.due - b.srs.due || a.lastAt.localeCompare(b.lastAt));
   const reviews = due.filter((m) => m.srs.reps > 0);
   const fresh = due

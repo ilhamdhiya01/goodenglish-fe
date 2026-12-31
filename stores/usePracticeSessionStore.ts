@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { ASK_RULES, isAskAnswer } from "@/lib/helpers/ask-gen.helper";
 import { load, save, STORAGE_KEYS } from "@/lib/helpers/storage.helper";
 import type {
   PracticeSession,
@@ -52,11 +53,16 @@ const validSession = (x: unknown): x is RuleSession => {
   );
 };
 
+// Bertanya: sesi dari sebelum soalnya ditulis tangan memuat soal yang salah.
+const oldAsk = (rule: string, s: RuleSession) =>
+  ASK_RULES.includes(rule) && !!s.P?.qs.some((q) => !isAskAnswer(q.ans));
+
 const loadSaved = (): Saved => {
   const raw = load<Partial<Saved>>(STORAGE_KEYS.practiceSession, {});
   const sessions: Record<string, RuleSession> = {};
   for (const [rule, s] of Object.entries(raw.sessions || {}))
-    if (validSession(s)) sessions[rule] = s;
+    if (validSession(s))
+      sessions[rule] = oldAsk(rule, s) ? { stage: s.stage, P: null } : s;
   const sets: Record<string, string> = {};
   for (const [topic, id] of Object.entries(raw.sets || {}))
     if (typeof id === "string") sets[topic] = id;

@@ -38,11 +38,14 @@ export interface PracticeGen {
   full?: (q: AskQ, given: string, stage: PracticeStage) => string;
   /** Opsional: apa yang ditampilkan per tahap (default: prompt + promptId). */
   view?: (q: AskQ, stage: PracticeStage) => StageView;
-  /** Opsional (bank soal): kalimat di sekitar isian dan kunci lain yang juga benar. */
+  /** Opsional: kunci lain yang juga benar; bank soal juga memberi kalimat di sekitar isian. */
   keys?: (
     q: AskQ,
   ) =>
-    { pre: string; post: string; alt: string[]; orders: string[] } | undefined;
+    | { pre?: string; post?: string; alt: string[]; orders: string[] }
+    | undefined;
+  /** Opsional: soal dengan kunci ini masih dipakai (soal lama yang sudah diganti: tidak). */
+  has?: (ans: string) => boolean;
 }
 
 /** Soal ini apa adanya untuk Buku kesalahanku, supaya diulang dalam bentuk yang sama. */
@@ -52,20 +55,23 @@ export const mistakeForm = (
   stage: PracticeStage,
 ): MistakeForm => {
   const v = g?.view ? g.view(q, stage) : { main: q.prompt, sub: q.promptId };
+  // Petunjuknya ikut: tanpa "tanyakan bagian …" soalnya tidak bisa dijawab.
+  const sub = [v.sub, q.hint].filter(Boolean).join(" · ") || undefined;
   const k = g?.keys?.(q);
   if (stage === "mc")
-    return { kind: "mc", prompt: v.main, sub: v.sub, options: q.opts };
+    return { kind: "mc", prompt: v.main, sub, options: q.opts };
   if (stage === "order")
     return {
       kind: "order",
       prompt: v.main,
+      sub,
       tiles: q.shuffled.map((s) => s.t),
       accept: [...(k?.alt ?? []), ...(k?.orders ?? [])],
     };
   return {
     kind: "type",
     prompt: v.main,
-    sub: v.sub,
+    sub,
     ...(k && { pre: k.pre, post: k.post, accept: k.alt }),
   };
 };
@@ -89,7 +95,7 @@ export const shuffle = <T>(r: () => number, arr: T[]): T[] => {
 };
 
 // Samakan jawaban: huruf kecil, spasi tunggal, tanpa tanda baca, kontraksi tak-ambigu dibuka.
-// 's (is / has) dan 'd (had / would) sengaja dibiarkan — ditangani `variants` di bawah.
+// 's (is / has) dan 'd (had / would) sengaja dibiarkan — ditangani `readings` di bawah.
 export const normAnswer = (s: string): string => {
   return (
     String(s || "")
@@ -118,7 +124,7 @@ export const normAnswer = (s: string): string => {
 };
 
 // Semua kemungkinan bacaan 's → is | has | (kepemilikan) dan 'd → had | would.
-const variants = (s: string): string[] => {
+export const readings = (s: string): string[] => {
   let out = [normAnswer(s)];
   const step = (re: RegExp, a: string, b: string) => {
     out = out.flatMap((x) => {
@@ -141,7 +147,81 @@ const variants = (s: string): string[] => {
 /** Jawaban dianggap benar kalau salah satu bacaan kontraksinya sama persis dengan kunci. */
 export const sameAnswer = (given: string, key: string): boolean => {
   const k = normAnswer(key);
-  return variants(given).includes(k);
+  return readings(given).includes(k);
+};
+
+// ---------- Beda kata: jawaban pelajar dibanding kunci ----------
+
+export const toks = (s: string) => normAnswer(s).split(" ").filter(Boolean);
+
+/** Jumlah kata yang harus ditambah, dibuang, atau diganti. */
+const distance = (a: string[], b: string[]) => {
+  let row = b.map((_, j) => j + 1);
+  row.unshift(0);
+  a.forEach((x, i) => {
+    const next = [i + 1];
+    b.forEach((y, j) =>
+      next.push(
+        Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (x === y ? 0 : 1)),
+      ),
+    );
+    row = next;
+  });
+  return row[b.length];
+};
+
+/** Isi `a` yang tidak ada di `b`, dihitung per kata. */
+export const minus = (a: string[], b: string[]) => {
+  const left = [...b];
+  return a.filter((x) => {
+    const at = left.indexOf(x);
+    if (at < 0) return true;
+    left.splice(at, 1);
+    return false;
+  });
+};
+
+const near = (a: string, b: string) =>
+  a.slice(0, 3) === b.slice(0, 3) ||
+  (a.length > 3 && distance([...a], [...b]) <= 2);
+export const showWord = (w: string) =>
+  w === "i" ? "I" : w.replace(/_(\w+)_end$/, "'$1");
+
+/** Jawaban dan kunci yang paling mirip, sudah jadi deretan kata. */
+export const closest = (
+  given: string,
+  keys: string[],
+): [given: string[], key: string[]] => {
+  let out: [string[], string[]] = [toks(given), toks(keys[0])];
+  let best = Infinity;
+  for (const k of keys)
+    for (const g of readings(given)) {
+      const G = g.split(" ").filter(Boolean);
+      const K = toks(k);
+      // Kata yang beda dulu, baru urutannya.
+      const d =
+        (minus(G, K).length + minus(K, G).length) * 100 + distance(G, K);
+      if (d < best) [best, out] = [d, [G, K]];
+    }
+  return out;
+};
+
+/** Kata yang salah tulis, kurang, atau kelebihan; kosong kalau sama. */
+export const wordDiff = (extra: string[], miss: string[]): string[] => {
+  const out: string[] = [];
+  for (const m of miss) {
+    const e = extra.find((w) => near(w, m));
+    if (!e) continue;
+    out.push(`Tertulis "${showWord(e)}", seharusnya "${showWord(m)}".`);
+    extra = minus(extra, [e]);
+    miss = minus(miss, [m]);
+  }
+  const list = (w: string[], sep: string) => w.map(showWord).join(sep);
+  if (miss.length && extra.length)
+    out.push(`Seharusnya "${list(miss, " ")}", bukan "${list(extra, " ")}".`);
+  else if (miss.length) out.push(`Kurang kata: ${list(miss, ", ")}.`);
+  else if (extra.length) out.push(`Kelebihan kata: ${list(extra, ", ")}.`);
+  return out;
 };
 
 // Kata untuk kartu susun kata: tanpa tanda baca di ujung (urutan lain sering memindahkan titik/koma).
@@ -156,21 +236,25 @@ const EMPTY = /^(—|–|-|tanpa( preposisi)?|kosong|none|nothing)?$/i;
 interface Meta {
   pre: string;
   post: string;
+  /** Kata dalam kurung, ditampilkan di tahap ketik ("" = jangan). */
+  cue: string;
   keys: string[]; // kunci + alt (kalimat lengkap)
   orders: string[];
   wrong: [string, string][];
   extra: string[]; // kartu pengecoh
 }
 
-// Petunjuk dalam kurung tidak ditampilkan ke pengguna: "___ (know)" → "___", "lampau (last night)" → "lampau".
-// Data tetap memakai "___ (petunjuk)" karena split() butuh pola itu untuk memisahkan bagian kosong.
+// Kata dalam kurung hanya ditampilkan di tahap ketik ("___ (know)"); tahap lain memakai "___".
+// Di hint: "lampau (last night)" → "lampau".
 export const noCue = (prompt: string) => prompt.replace(/___ \([^)]*\)/, "___");
 export const noParen = (s: string) => s.replace(/\s*\([^)]*\)/g, "").trim();
 
 // Bagian sebelum/sesudah "___ (petunjuk)" dan isi bagian kosong pada sebuah opsi.
 const split = (prompt: string) => {
-  const m = prompt.match(/^(.*?)___ \([^)]*\)(.*)$/);
-  return m ? { pre: m[1], post: m[2] } : { pre: "", post: "" };
+  const m = prompt.match(/^(.*?)___ \(([^)]*)\)(.*)$/);
+  return m
+    ? { pre: m[1], cue: m[2], post: m[3] }
+    : { pre: "", cue: "", post: "" };
 };
 const fillOf = (opt: string, pre: string, post: string) => {
   const a = opt.slice(pre.trimEnd().length),
@@ -178,13 +262,23 @@ const fillOf = (opt: string, pre: string, post: string) => {
   return b.trim();
 };
 
+// Set yang kata dalam kurungnya sudah jawabannya: "(can)" → can.
+const CUE_IS_ANSWER = ["modal1", "modal3", "modal4", "bedo5"];
+/** Kata dasar untuk tahap ketik; tidak untuk daftar pilihan ("in / on / at"). */
+const typeCue = (set: string, cue: string, fill: string) => {
+  const choices = cue.split("/").map((x) => normAnswer(x.replace("—", "")));
+  return CUE_IS_ANSWER.includes(set) ||
+    (choices.length > 1 && choices.includes(normAnswer(fill)))
+    ? ""
+    : cue;
+};
+
 export const bankGen = (bank: BankItem[]): PracticeGen => {
   const meta = new Map<string, Meta>();
   for (const b of bank) {
-    const { pre, post } = split(b.prompt);
-    const ansFill = new Set(
-      words(fillOf(b.ans, pre, post)).map((w) => w.toLowerCase()),
-    );
+    const { pre, cue, post } = split(b.prompt);
+    const fill = fillOf(b.ans, pre, post);
+    const ansFill = new Set(words(fill).map((w) => w.toLowerCase()));
     const extra: string[] = [];
     for (const [w] of b.wrong)
       for (const t of words(fillOf(w, pre, post)))
@@ -196,12 +290,28 @@ export const bankGen = (bank: BankItem[]): PracticeGen => {
     meta.set(b.ans, {
       pre,
       post,
+      cue: typeCue(b.set, cue, fill),
       keys: [b.ans, ...(b.alt || [])],
       orders: b.orders || [],
       wrong: b.wrong,
       extra: extra.slice(0, 3),
     });
   }
+  // Soal dari sesi tersimpan yang kalimatnya sudah diganti di bank.
+  const metaOf = (q: AskQ): Meta => {
+    const [pre, post = ""] = q.prompt.split("___");
+    return (
+      meta.get(q.ans) ?? {
+        pre,
+        post,
+        cue: "",
+        keys: [q.ans],
+        orders: [],
+        wrong: [],
+        extra: [],
+      }
+    );
+  };
   // Isian ketik → kalimat lengkap, supaya kontraksi / alt / alasan salah tetap dinilai per kalimat.
   const assemble = (m: Meta, given: string) => {
     const g = given.trim();
@@ -250,23 +360,28 @@ export const bankGen = (bank: BankItem[]): PracticeGen => {
     },
     norm: normAnswer,
     check(given, q, stage) {
-      const m = meta.get(q.ans)!;
+      const m = metaOf(q);
       if (stage === "type")
         return m.keys.some((k) => sameAnswer(assemble(m, given), k));
       return [...m.keys, ...m.orders].some((k) => sameAnswer(given, k));
     },
     full(q, given, stage) {
-      const m = meta.get(q.ans);
-      return m && stage === "type" ? assemble(m, given) : given;
+      const m = metaOf(q);
+      return stage === "type" ? assemble(m, given) : given;
     },
     explain(q, given, stage) {
-      const m = meta.get(q.ans);
-      if (m && stage === "type") {
+      const m = metaOf(q);
+      if (stage === "type") {
         const full = assemble(m, given);
         const hit = m.wrong.find(([w]) => sameAnswer(full, w));
-        return hit ? hit[1] : "Bentuknya belum sesuai kunci. " + q.why;
+        if (hit) return hit[1];
+        const [G, K] = closest(full, m.keys);
+        return (
+          wordDiff(minus(G, K), minus(K, G)).join(" ") ||
+          "Kata-katanya sudah lengkap, tinggal urutannya."
+        );
       }
-      if (m && stage === "order") {
+      if (stage === "order") {
         const used = new Set(words(given).map((w) => w.toLowerCase()));
         const bad = m.extra.find(
           (t) =>
@@ -289,20 +404,23 @@ export const bankGen = (bank: BankItem[]): PracticeGen => {
       return hit ? q.explain![hit] : "Bentuknya belum sesuai kunci. " + q.why;
     },
     keys(q) {
-      const m = meta.get(q.ans);
-      return (
-        m && {
-          pre: m.pre,
-          post: m.post,
-          alt: m.keys.slice(1),
-          orders: m.orders,
-        }
-      );
+      const m = metaOf(q);
+      return {
+        pre: m.pre,
+        post: m.post,
+        alt: m.keys.slice(1),
+        orders: m.orders,
+      };
     },
     view(q, stage) {
       // Susun kata: hanya arti Indonesia (kalimat Inggris disembunyikan).
       if (stage === "order") return { main: q.promptId || q.prompt };
-      return { main: q.prompt, sub: q.promptId };
+      // Ketik isian: kata dasarnya ikut, supaya tidak menebak kata kerjanya.
+      const cue = stage === "type" && metaOf(q).cue;
+      return {
+        main: cue ? q.prompt.replace("___", `___ (${cue})`) : q.prompt,
+        sub: q.promptId,
+      };
     },
   };
 };

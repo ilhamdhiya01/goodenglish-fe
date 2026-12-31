@@ -312,6 +312,22 @@ describe("Ulang", () => {
     expect(dueMistakesOf(cur, T + 2)).toHaveLength(NEW_MISTAKES_PER_DAY);
   });
 
+  it("leaves out Bertanya questions the bank no longer has", () => {
+    let d: MistakeData = EMPTY_MISTAKES;
+    for (const correct of ["Where did the meeting come?", "Where is the bank?"])
+      d = add(d, {
+        source: "Grammar",
+        wrong: "x",
+        correct,
+        refId: `r2:${correct}`,
+      });
+    // Still in the book, but only the good one comes back.
+    expect(d.items).toHaveLength(2);
+    expect(dueMistakesOf(d, T + 1).map((m) => m.correct)).toEqual([
+      "Where is the bank?",
+    ]);
+  });
+
   it("shows nothing when switched off", () => {
     expect(dueMistakesOf({ ...many(2), reviewOn: false }, T + 1)).toEqual([]);
   });

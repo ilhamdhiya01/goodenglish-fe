@@ -19,7 +19,8 @@ import SectionLabel from "@/components/ui/section-label";
 import SpeakButton from "@/components/ui/speak-button";
 import Tabs from "@/components/ui/tabs";
 import TextButton from "@/components/ui/text-button";
-import { ASK_GEN, idOf } from "@/lib/content";
+import { idOf } from "@/lib/content";
+import { ASK_GEN } from "@/lib/helpers/ask-gen.helper";
 import { practiceBegun } from "@/lib/helpers/bank-practice.helper";
 import { useAskPracticeStore } from "@/stores/useAskPracticeStore";
 import { usePracticeSessionStore } from "@/stores/usePracticeSessionStore";
@@ -96,7 +97,7 @@ const AskPhone = ({
   // A rule without a session starts one, in the stage last used for it.
   const startRule = (id: string) => {
     const s = sessions[id];
-    if (ASK_GEN && !s?.P) {
+    if (!s?.P) {
       const stage = s?.stage ?? "mc";
       setSession(
         id,
@@ -107,7 +108,6 @@ const AskPhone = ({
     setTopicSet("ask", id);
   };
   const openPractice = (id: string) => {
-    if (!ASK_GEN) return;
     startRule(id);
     setScreen(true);
     setPlaying(true);
@@ -352,8 +352,8 @@ const AskPhone = ({
           ) : (
             <>
               <span className="text-[13px] leading-[18px] text-ink-2">
-                Soal dibuat otomatis, 20 per set, tidak mengulang yang sudah
-                kamu jawab benar. Pilih rumusnya.
+                20 soal per set, yang sudah kamu jawab benar tidak diulang.
+                Pilih rumusnya.
               </span>
               <div className="flex flex-col gap-2">
                 {rules.map((r) => {
@@ -362,7 +362,6 @@ const AskPhone = ({
                     <button
                       type="button"
                       key={r.id}
-                      disabled={!ASK_GEN}
                       onClick={() => openPractice(r.id)}
                       className="flex cursor-pointer flex-col gap-1.5 rounded-lg border-2 border-line bg-surface px-3.5 py-3 text-left focus-ring flat:border"
                     >

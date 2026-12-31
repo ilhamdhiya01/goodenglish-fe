@@ -498,7 +498,7 @@ const MistakeReviewCard = ({
               <p className="m-0 text-[28px] leading-9 font-bold tracking-[-0.015em] wrap-anywhere text-ink max-md:text-[22px] max-md:leading-8 flat:font-extrabold">
                 {form.prompt}
               </p>
-              {form.kind !== "order" && !!form.sub && (
+              {!!form.sub && (
                 <span className="text-[15px] text-ink-2">{form.sub}</span>
               )}
               {!!topic && (

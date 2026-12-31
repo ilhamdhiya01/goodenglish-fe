@@ -45,7 +45,13 @@ export interface MistakeSrs {
  * Records without one get the typing card. */
 export type MistakeForm =
   | { kind: "mc"; prompt: string; sub?: string; options: string[] }
-  | { kind: "order"; prompt: string; tiles: string[]; accept?: string[] }
+  | {
+      kind: "order";
+      prompt: string;
+      sub?: string;
+      tiles: string[];
+      accept?: string[];
+    }
   | {
       kind: "type";
       prompt: string;
