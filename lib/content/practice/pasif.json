@@ -338,7 +338,9 @@
     "These shoes jamak, jadi are, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "These shoes were made in Bandung."
+  ]
  },
  {
   "set": "pasif1",
@@ -731,7 +733,9 @@
     "Setelah are pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Where were these bags made?"
+  ]
  },
  {
   "set": "pasif2",
@@ -3199,27 +3203,27 @@
  },
  {
   "set": "pasif5",
-  "promptId": "Jalan tol itu terus dibangun sejak 2023 dan sampai sekarang belum selesai.",
-  "prompt": "The toll road ___ (build) since 2023 and is still unfinished.",
-  "hint": "terus di- sejak … (proses)",
-  "ans": "The toll road has been being built since 2023 and is still unfinished.",
-  "why": "Proses yang berlangsung sejak 2023 sampai sekarang dan jalan dibangun orang → present perfect continuous pasif: has been being built.",
+  "promptId": "Jalan tol itu masih dibangun waktu dananya habis tahun lalu.",
+  "prompt": "The toll road ___ (still / build) when the funding ran out last year.",
+  "hint": "masih di- waktu itu (proses)",
+  "ans": "The toll road was still being built when the funding ran out last year.",
+  "why": "Pembangunannya sedang berjalan pada satu waktu di masa lampau dan jalan dibangun orang → past continuous pasif: was still being built.",
   "wrong": [
    [
-    "The toll road has been building since 2023 and is still unfinished.",
-    "Has been building (aktif) berarti jalan itu yang membangun. Pasif: has been being built."
+    "The toll road was still building when the funding ran out last year.",
+    "Was building (aktif) berarti jalan itu yang membangun. Pasif: was still being built."
    ],
    [
-    "The toll road is being built since 2023 and is still unfinished.",
-    "Since 2023 menuntut bentuk perfect; is being built tidak bisa dipakai dengan since."
+    "The toll road is still being built when the funding ran out last year.",
+    "Last year itu lampau, jadi was, bukan is."
    ],
    [
-    "The toll road has being built since 2023 and is still unfinished.",
-    "Setelah has dipakai been dulu: has been being built."
+    "The toll road was still been built when the funding ran out last year.",
+    "Setelah was dipakai being, bukan been: was still being built."
    ]
   ],
   "alt": [
-   "The toll road has been under construction since 2023 and is still unfinished."
+   "The toll road was still under construction when the funding ran out last year."
   ]
  },
  {

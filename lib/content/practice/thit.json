@@ -329,7 +329,9 @@
     "Is tidak boleh hilang; \"itu\" tetap perlu is: that is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "There is my car across the street."
+  ]
  },
  {
   "set": "thit1",
@@ -692,7 +694,9 @@
     "That untuk satu benda; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "There is my cat on the roof of that house."
+  ]
  },
  {
   "set": "thit1",
@@ -965,7 +969,9 @@
     "Kata kerja is tidak boleh hilang setelah it."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It gets cold in Bandung at night."
+  ],
   "orders": [
    "At night it is cold in Bandung.",
    "It is cold at night in Bandung.",
@@ -1097,7 +1103,8 @@
    ]
   ],
   "alt": [
-   "Don't worry. That is okay."
+   "Don't worry. That is okay.",
+   "Don't worry. Everything is okay."
   ]
  },
  {

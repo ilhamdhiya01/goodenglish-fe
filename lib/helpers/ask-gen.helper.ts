@@ -115,7 +115,8 @@ const without = (rest: string, part: string, keep = "") =>
  * kuncinya. "to Bali" / "from home" boleh menyisakan to / from, "Why … for
  * work" boleh "What … for", dan "with someone" boleh "With whom". */
 const asks = (rest: string, [part, wh, , also = []]: AskPart) => {
-  const out = [wh, ...whAlso(wh, part), ...also].map((w) => {
+  const words = also.filter((w) => !w.endsWith("?"));
+  const out = [wh, ...whAlso(wh, part), ...words].map((w) => {
     const [first, keep] = w.split(" … ");
     return [first, without(rest, part, keep)];
   });
@@ -212,7 +213,7 @@ const whoTo = (form: string, left: string, them: string) =>
 
 const rule2 = (r: AskRow, a: AskPart, rule = "r2"): Item => {
   const [subject, aux, form, rest, id] = r;
-  const [part, wh, qId] = a;
+  const [part, wh, qId, also = []] = a;
   const s = statement(r);
   const p = parts(r);
   const [[, left], ...others] = asks(rest, a);
@@ -252,7 +253,10 @@ const rule2 = (r: AskRow, a: AskPart, rule = "r2"): Item => {
       rule === "r3"
         ? `Pelakunya sudah ada (${subject}), yang ditanya sasarannya. Jadi susunannya seperti Rumus 2: ${low(wh)} + ${aux} + ${subject}.`
         : `Buat dulu pertanyaan ya/tidaknya: "${yesNo}" Lalu "${part}" diganti ${low(wh)} di paling depan.`,
-    alt: others.map(([w, l]) => q(w, l)),
+    alt: [
+      ...others.map(([w, l]) => q(w, l)),
+      ...also.filter((w) => w.endsWith("?")),
+    ],
     traps: traps.filter((t): t is string => !!t),
     wh,
     part,

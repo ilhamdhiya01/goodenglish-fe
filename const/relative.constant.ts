@@ -161,8 +161,8 @@ export const REL_DETAIL: Detail = {
       "orang → who",
     ],
     [
-      "Kafe yang buka di dekat kantor itu enak.",
-      "The café that opened near the office is good.",
+      "Kafe yang baru buka di dekat kantor itu enak.",
+      "The café that just opened near the office is good.",
       "tempat sebagai pelaku → which/that",
     ],
   ],

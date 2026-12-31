@@ -50,7 +50,8 @@
    ]
   ],
   "alt": [
-   "Our flight was delayed due to the bad weather."
+   "Our flight was delayed due to the bad weather.",
+   "Our flight was delayed owing to the bad weather."
   ],
   "orders": [
    "Because of the bad weather, our flight was delayed."
@@ -205,7 +206,8 @@
    ]
   ],
   "alt": [
-   "The shop is closing early today due to the holiday."
+   "The shop is closing early today due to the holiday.",
+   "The shop is closing early today for the holiday."
   ],
   "orders": [
    "Because of the holiday, the shop is closing early today.",
@@ -286,7 +288,8 @@
   ],
   "alt": [
    "His success is because of hard work.",
-   "His success is thanks to hard work."
+   "His success is thanks to hard work.",
+   "His success is the result of hard work."
   ]
  },
  {
@@ -340,7 +343,8 @@
    ]
   ],
   "alt": [
-   "Did you leave the party early since you were tired?"
+   "Did you leave the party early since you were tired?",
+   "Did you leave the party early as you were tired?"
   ]
  },
  {
@@ -523,7 +527,8 @@
    ]
   ],
   "alt": [
-   "The school was closed due to the flood."
+   "The school was closed due to the flood.",
+   "The school was closed owing to the flood."
   ],
   "orders": [
    "Because of the flood, the school was closed."
@@ -625,7 +630,8 @@
    ]
   ],
   "alt": [
-   "The price of rice went up due to the long dry season."
+   "The price of rice went up due to the long dry season.",
+   "The price of rice went up owing to the long dry season."
   ],
   "orders": [
    "Because of the long dry season, the price of rice went up."
@@ -735,7 +741,8 @@
    ]
   ],
   "alt": [
-   "Due to the traffic jam, we missed the beginning of the film."
+   "Due to the traffic jam, we missed the beginning of the film.",
+   "Owing to the traffic jam, we missed the beginning of the film."
   ],
   "orders": [
    "We missed the beginning of the film because of the traffic jam."
@@ -1336,7 +1343,9 @@
   ],
   "alt": [
    "The test was difficult; nevertheless, most students passed.",
-   "The test was difficult; even so, most students passed."
+   "The test was difficult; even so, most students passed.",
+   "The test was difficult; nonetheless, most students passed.",
+   "The test was difficult; still, most students passed."
   ],
   "orders": [
    "The test was difficult; most students passed, however."
@@ -1630,7 +1639,8 @@
    "Is she going to the party although she has an exam tomorrow?",
    "Is she going to the party though she has an exam tomorrow?",
    "Is she going to the party despite the fact that she has an exam tomorrow?",
-   "Is she going to the party in spite of the fact that she has an exam tomorrow?"
+   "Is she going to the party in spite of the fact that she has an exam tomorrow?",
+   "Is she going to the party when she has an exam tomorrow?"
   ]
  },
  {
@@ -1767,7 +1777,8 @@
    ]
   ],
   "alt": [
-   "It rained heavily in the night."
+   "It rained heavily in the night.",
+   "It rained heavily throughout the night."
   ],
   "orders": [
    "During the night, it rained heavily."
@@ -1905,7 +1916,9 @@
     "Meanwhile adalah keterangan (\"sementara itu\"), tidak bisa diikuti kata benda seperti preposisi."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "No one is allowed to leave the room throughout the exam."
+  ],
   "orders": [
    "During the exam, no one is allowed to leave the room."
   ]
@@ -2102,7 +2115,8 @@
    "I went to the bank to withdraw some money.",
    "I went to the bank to take out some money.",
    "I went to the bank in order to withdraw some money.",
-   "I went to the bank in order to take out some money."
+   "I went to the bank in order to take out some money.",
+   "I went to the bank to collect some money."
   ]
  },
  {
@@ -2216,7 +2230,8 @@
    "He goes to the gym every morning to keep healthy.",
    "He goes to the gym every morning to remain healthy.",
    "He goes to the gym every morning in order to keep healthy.",
-   "He goes to the gym every morning in order to remain healthy."
+   "He goes to the gym every morning in order to remain healthy.",
+   "He goes to the gym every morning to be healthy."
   ],
   "orders": [
    "Every morning he goes to the gym to stay healthy."
@@ -2245,7 +2260,8 @@
   ],
   "alt": [
    "I called the hotel in order to ask about the price.",
-   "I called the hotel so as to ask about the price."
+   "I called the hotel so as to ask about the price.",
+   "I called the hotel to inquire about the price."
   ]
  },
  {
@@ -2359,7 +2375,8 @@
    "Did you come to Jakarta to look for a job?",
    "Did you come to Jakarta to search for a job?",
    "Did you come to Jakarta to seek a job?",
-   "Did you come to Jakarta in order to look for a job?"
+   "Did you come to Jakarta in order to look for a job?",
+   "Did you come to Jakarta to get a job?"
   ]
  },
  {
@@ -3046,7 +3063,9 @@
     "Meanwhile adalah keterangan (\"sementara itu\"), tidak bisa diikuti kata benda seperti preposisi."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Nobody spoke throughout the ceremony."
+  ],
   "orders": [
    "During the ceremony, nobody spoke."
   ]
@@ -3317,7 +3336,8 @@
    ]
   ],
   "alt": [
-   "The concert was postponed because of the singer's illness."
+   "The concert was postponed because of the singer's illness.",
+   "The concert was postponed owing to the singer's illness."
   ],
   "orders": [
    "Due to the singer's illness, the concert was postponed."

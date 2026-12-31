@@ -94,7 +94,7 @@ export const DETAIL: Record<string, Detail> = {
         "ago → past simple",
       ],
       [
-        "Dia sedang menyetir sekarang.",
+        "Dia (pr) sedang menyetir sekarang.",
         "She's driving right now.",
         "right now → continuous",
       ],
@@ -342,7 +342,7 @@ export const DETAIL: Record<string, Detail> = {
         "lampau → V2",
       ],
       ["Kamu sudah bertemu dia?", "Have you met him?", "have → V3 (pola B)"],
-      ["Harganya naik.", "The price has gone up.", "has → V3 (gone)"],
+      ["Harganya sudah naik.", "The price has gone up.", "has → V3 (gone)"],
       [
         "Aku menaruh kuncinya di sini.",
         "I put the keys here.",

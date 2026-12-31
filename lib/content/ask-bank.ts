@@ -3,7 +3,8 @@
 
 /** Bagian yang bisa ditanyakan: [bagian, kata tanya, pertanyaan Indonesia,
  * kata tanya lain yang juga benar]. "What … like": sisanya ditaruh di tempat
- * bagian yang ditanyakan ("What was the weather like?"). */
+ * bagian yang ditanyakan ("What was the weather like?"). Yang diakhiri "?"
+ * adalah pertanyaan utuh dengan susunan lain. */
 export type AskPart = [part: string, wh: string, id: string, also?: string[]];
 
 /** Satu kalimat. `form` = kata kerja di kalimat biasa ("works"), kosong kalau
@@ -44,7 +45,7 @@ export const ASK_ROWS: AskRow[] = [
   ["the kids", "do", "go", "go to school by bus", "Anak-anak pergi ke sekolah naik bus.", ["by bus", "How", "Anak-anak pergi ke sekolah naik apa?"]],
   ["she", "does", "needs", "need a new laptop", "Dia butuh laptop baru.", ["a new laptop", "What", "Apa yang dia butuhkan?"]],
   ["you", "do", "exercise", "exercise three times a week", "Kamu olahraga tiga kali seminggu.", ["three times a week", "How often", "Seberapa sering kamu olahraga?", ["How many times a week", "How many times per week", "How many times … a week"]]],
-  ["this bag", "does", "costs", "cost two hundred thousand rupiah", "Tas ini harganya dua ratus ribu rupiah.", ["two hundred thousand rupiah", "How much", "Berapa harga tas ini?", ["What", "How much money"]]],
+  ["this bag", "does", "costs", "cost two hundred thousand rupiah", "Tas ini harganya dua ratus ribu rupiah.", ["two hundred thousand rupiah", "How much", "Berapa harga tas ini?", ["What", "How much money", "How much is this bag?"]]],
   ["the class", "does", "starts", "start at seven", "Kelasnya mulai jam tujuh.", ["at seven", "What time", "Jam berapa kelasnya mulai?"]],
   ["your parents", "do", "want", "want a smaller house", "Orang tuamu mau rumah yang lebih kecil.", ["a smaller house", "What", "Apa yang orang tuamu mau?"]],
   ["he", "does", "cooks", "cook dinner every night", "Dia memasak makan malam setiap malam.", ["every night", "How often", "Seberapa sering dia memasak makan malam?"]],
@@ -72,7 +73,7 @@ export const ASK_ROWS: AskRow[] = [
   ["she", "does", "visits", "visit her grandmother every weekend", "Dia mengunjungi neneknya setiap akhir pekan.", ["her grandmother", "Who", "Siapa yang dia kunjungi setiap akhir pekan?"], ["every weekend", "How often", "Seberapa sering dia mengunjungi neneknya?"]],
   ["the doctor", "does", "comes", "come on Tuesdays", "Dokter itu datang setiap hari Selasa.", ["on Tuesdays", "When", "Kapan dokter itu datang?"]],
   ["you", "do", "watch", "watch movies in English", "Kamu menonton film berbahasa Inggris."],
-  ["the trip", "does", "takes", "take four hours by car", "Perjalanan itu makan waktu empat jam naik mobil.", ["four hours", "How long", "Berapa lama perjalanan itu naik mobil?", ["How many hours", "How much time"]]],
+  ["the trip", "does", "takes", "take four hours by car", "Perjalanan itu makan waktu empat jam naik mobil.", ["four hours", "How long", "Berapa lama perjalanan itu naik mobil?", ["How many hours", "How much time", "How long does the trip by car take?"]]],
   ["she", "did", "went", "go to Bali last week", "Dia pergi ke Bali minggu lalu.", ["to Bali", "Where", "Ke mana dia pergi minggu lalu?"], ["last week", "When", "Kapan dia pergi ke Bali?"]],
   ["they", "did", "bought", "buy a new car last month", "Mereka membeli mobil baru bulan lalu.", ["a new car", "What", "Apa yang mereka beli bulan lalu?"], ["last month", "When", "Kapan mereka membeli mobil baru?"]],
   ["you", "did", "called", "call the hotel this morning", "Kamu menelepon hotel itu tadi pagi.", ["this morning", "When", "Kapan kamu menelepon hotel itu?"]],
@@ -133,11 +134,11 @@ export const ASK_ROWS: AskRow[] = [
   ["the tickets", "were", "", "expensive", "Tiketnya mahal."],
   ["your shoes", "are", "", "under the bed", "Sepatumu ada di bawah tempat tidur.", ["under the bed", "Where", "Sepatumu ada di mana?"]],
   ["the weather", "was", "", "terrible", "Cuacanya buruk sekali.", ["terrible", "How", "Bagaimana cuacanya?", ["What … like"]]],
-  ["she", "is", "", "from Makassar", "Dia berasal dari Makassar.", ["Makassar", "Where", "Dia berasal dari mana?"]],
+  ["she", "is", "", "from Makassar", "Dia berasal dari Makassar.", ["Makassar", "Where", "Dia berasal dari mana?", ["Where does she come from?"]]],
   ["your brother", "is", "", "good at math", "Kakakmu pintar matematika.", ["math", "What", "Kakakmu pintar apa?", ["What subject", "Which subject"]]],
   ["they", "are", "", "afraid of dogs", "Mereka takut anjing.", ["dogs", "What", "Mereka takut apa?"]],
   ["the party", "was", "", "last Saturday", "Pestanya hari Sabtu lalu.", ["last Saturday", "When", "Kapan pestanya?", ["What day", "Which day"]]],
-  ["your teacher", "is", "", "from Australia", "Gurumu berasal dari Australia.", ["Australia", "Where", "Gurumu berasal dari mana?", ["Which country", "What country"]]],
+  ["your teacher", "is", "", "from Australia", "Gurumu berasal dari Australia.", ["Australia", "Where", "Gurumu berasal dari mana?", ["Which country", "What country", "Where does your teacher come from?"]]],
   ["the keys", "are", "", "on the table", "Kuncinya ada di atas meja.", ["on the table", "Where", "Kuncinya ada di mana?"]],
   ["he", "is", "", "thirty years old", "Umurnya tiga puluh tahun.", ["thirty years old", "How old", "Berapa umurnya?"]],
   ["the flight", "is", "", "at seven", "Penerbangannya jam tujuh.", ["at seven", "What time", "Jam berapa penerbangannya?"]],
@@ -171,14 +172,14 @@ export const ASK_ROWS: AskRow[] = [
   ["your sister", "will", "", "study in Japan", "Adikmu akan kuliah di Jepang.", ["in Japan", "Where", "Di mana adikmu akan kuliah?"]],
   ["you", "will", "", "pay by card", "Kamu akan membayar dengan kartu.", ["by card", "How", "Kamu akan membayar dengan apa?", ["What … with"]]],
   ["they", "can", "", "fix the printer", "Mereka bisa memperbaiki printer itu."],
-  ["the new phone", "will", "", "cost ten million rupiah", "Harga HP baru itu nanti sepuluh juta rupiah.", ["ten million rupiah", "How much", "Berapa harga HP baru itu nanti?", ["What", "How much money"]]],
+  ["the new phone", "will", "", "cost ten million rupiah", "Harga HP baru itu nanti sepuluh juta rupiah.", ["ten million rupiah", "How much", "Berapa harga HP baru itu nanti?", ["What", "How much money", "How much will the new phone be?"]]],
   ["you", "have", "", "finished the report", "Kamu sudah menyelesaikan laporan itu."],
-  ["she", "has", "", "lived here for ten years", "Dia sudah tinggal di sini selama sepuluh tahun.", ["for ten years", "How long", "Sudah berapa lama dia tinggal di sini?", ["How many years"]]],
+  ["she", "has", "", "lived here for ten years", "Dia sudah tinggal di sini selama sepuluh tahun.", ["for ten years", "How long", "Sudah berapa lama dia tinggal di sini?", ["How many years", "How long has she been living here?"]]],
   ["they", "have", "", "been to Bali twice", "Mereka sudah dua kali ke Bali.", ["twice", "How many times", "Sudah berapa kali mereka ke Bali?", ["How often"]]],
   ["he", "has", "", "eaten breakfast", "Dia sudah sarapan."],
   ["the train", "has", "", "left", "Kereta itu sudah berangkat."],
   ["your parents", "have", "", "bought three tickets", "Orang tuamu sudah membeli tiga tiket.", ["three tickets", "How many tickets", "Berapa tiket yang sudah orang tuamu beli?"]],
-  ["she", "has", "", "worked there since 2020", "Dia sudah bekerja di sana sejak 2020.", ["since 2020", "How long", "Sudah berapa lama dia bekerja di sana?", ["Since when", "How many years"]]],
+  ["she", "has", "", "worked there since 2020", "Dia sudah bekerja di sana sejak 2020.", ["since 2020", "How long", "Sudah berapa lama dia bekerja di sana?", ["Since when", "How many years", "How long has she been working there?"]]],
   ["you", "have", "", "met the new manager", "Kamu sudah bertemu manajer yang baru."],
   ["the company", "has", "", "changed its name", "Perusahaan itu sudah mengganti namanya."],
   ["they", "have", "", "been married for five years", "Mereka sudah menikah selama lima tahun.", ["for five years", "How long", "Sudah berapa lama mereka menikah?", ["How many years"]]],

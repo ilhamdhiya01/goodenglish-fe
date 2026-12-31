@@ -4080,7 +4080,9 @@
     "Setelah will be, kata kerja harus bentuk -ing: driving."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Tomorrow at noon, I am driving to Bandung, so text me instead of calling."
+  ],
   "orders": []
  },
  {
@@ -5181,7 +5183,8 @@
    ]
   ],
   "alt": [
-   "Ayu didn't know then that this small job was going to change her career."
+   "Ayu didn't know then that this small job was going to change her career.",
+   "Ayu didn't know then that this small job was to change her career."
   ],
   "orders": []
  },
@@ -5236,7 +5239,8 @@
    "Little did the team realize that the deal was going to collapse only a week later.",
    "Little did the team realize that the deal would fail only a week later.",
    "Little did the team realize that the deal was going to fail only a week later.",
-   "Little did the team realize that the deal would fall through only a week later."
+   "Little did the team realize that the deal would fall through only a week later.",
+   "Little did the team realize that the deal was to collapse only a week later."
   ],
   "orders": []
  },
@@ -5262,7 +5266,8 @@
    ]
   ],
   "alt": [
-   "Fajar promised his manager that he would complete the report by Friday."
+   "Fajar promised his manager that he would complete the report by Friday.",
+   "Fajar promised his manager that he was going to finish the report by Friday."
   ],
   "orders": []
  },
@@ -5291,7 +5296,8 @@
    "On that rainy evening in Bogor, Dewi met the man who later became her business partner.",
    "On that rainy evening in Bogor, Dewi met the man who would become her business partner.",
    "On that rainy evening in Bogor, Dewi met the man who became her business partner.",
-   "On that rainy evening in Bogor, Dewi met the man who would eventually become her business partner."
+   "On that rainy evening in Bogor, Dewi met the man who would eventually become her business partner.",
+   "On that rainy evening in Bogor, Dewi met the man who was later to become her business partner."
   ],
   "orders": []
  },

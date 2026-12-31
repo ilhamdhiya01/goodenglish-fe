@@ -801,7 +801,7 @@
   "set": "emph2",
   "promptId": "Jarang sekali kami mendapat masukan seberguna itu.",
   "prompt": "Rarely ___ (we / get) such useful feedback.",
-  "hint": "rarely di depan, tanpa kata bantu",
+  "hint": "rarely di depan, kata kerja biasa",
   "ans": "Rarely do we get such useful feedback.",
   "why": "Rarely di depan → urutan seperti kalimat tanya. Tidak ada kata bantu, jadi tambahkan do: do we get.",
   "wrong": [
@@ -1835,7 +1835,7 @@
   "set": "emph3",
   "promptId": "Tidak sekali pun menteri mengakui kesalahan.",
   "prompt": "At no time ___ (the minister / admit) any wrongdoing.",
-  "hint": "at no time, tanpa kata bantu",
+  "hint": "at no time, kata kerja biasa, lampau",
   "ans": "At no time did the minister admit any wrongdoing.",
   "why": "At no time di depan → did + subjek + V1.",
   "wrong": [
@@ -2288,7 +2288,8 @@
   ],
   "alt": [
    "At no time had we planned to close the Bandung branch.",
-   "At no time have we planned to close the Bandung branch."
+   "At no time have we planned to close the Bandung branch.",
+   "At no time were we planning to close the Bandung branch."
   ],
   "orders": []
  },

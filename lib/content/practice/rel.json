@@ -592,7 +592,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "This is the café in which we first met."
+  ],
   "orders": []
  },
  {
@@ -616,7 +618,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Bandung is the city in which I grew up."
+  ],
   "orders": []
  },
  {
@@ -640,7 +644,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The office in which Dimas works is on the tenth floor."
+  ],
   "orders": []
  },
  {
@@ -664,7 +670,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We ate at the food stall at which my father usually has breakfast."
+  ],
   "orders": []
  },
  {
@@ -688,7 +696,10 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The hotel in which we stayed was close to the beach.",
+   "The hotel at which we stayed was close to the beach."
+  ],
   "orders": []
  },
  {
@@ -736,7 +747,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The meeting room in which we are presenting tomorrow is quite small."
+  ],
   "orders": []
  },
  {
@@ -760,7 +773,9 @@
     "What tidak dipakai untuk \"yang/tempat\" setelah kata benda; pakai where."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "That is the hospital in which my little brother was born."
+  ],
   "orders": []
  },
  {
@@ -1232,7 +1247,8 @@
    "The hotel that we booked turned out to be near the station.",
    "The hotel we reserved turned out to be near the station.",
    "The hotel which we reserved turned out to be near the station.",
-   "The hotel that we reserved turned out to be near the station."
+   "The hotel that we reserved turned out to be near the station.",
+   "The hotel we had booked turned out to be near the station."
   ],
   "orders": []
  },

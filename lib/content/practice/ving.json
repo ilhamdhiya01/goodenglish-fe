@@ -1664,7 +1664,8 @@
   ],
   "alt": [
    "I have gotten used to eating spicy food now.",
-   "I have got used to eating spicy food now."
+   "I have got used to eating spicy food now.",
+   "I am accustomed to eating spicy food now."
   ],
   "orders": [
    "Now I am used to eating spicy food."
@@ -2961,7 +2962,8 @@
    ]
   ],
   "alt": [
-   "I apologize for not responding to your message sooner."
+   "I apologize for not responding to your message sooner.",
+   "I apologize for not having replied to your message sooner."
   ]
  }
 ]

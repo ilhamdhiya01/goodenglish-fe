@@ -626,7 +626,9 @@
     "Setelah subjek perlu kata kerja yang lengkap (stops), bukan V-ing saja."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If the rain has stopped, we will walk to the market."
+  ],
   "orders": [
    "We will walk to the market if the rain stops."
   ]
@@ -3328,7 +3330,8 @@
    ]
   ],
   "alt": [
-   "If Dimas had gone to bed earlier, he would not be so tired right now."
+   "If Dimas had gone to bed earlier, he would not be so tired right now.",
+   "If Dimas had gone to bed earlier, he would not be feeling so tired right now."
   ],
   "orders": []
  },
