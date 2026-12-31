@@ -414,7 +414,7 @@ const ReviewPage = React.memo(() => {
             "gap-5 max-md:gap-3",
             !revealed && "max-md:border-transparent max-md:bg-sunken",
             // Opening the answer turns the card over once (CSS only).
-            revealed && "animate-[card-flip_400ms_var(--ease-lompat)]",
+            revealed && "card-flip",
           )}
         >
           <span className="text-[13px] font-medium text-ink-3 max-md:text-ink-2">

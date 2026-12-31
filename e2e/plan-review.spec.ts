@@ -1,3 +1,5 @@
+import type { Page } from "@playwright/test";
+
 import { openAiPanel, openApp } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import { DUE_KEYS, progressWithDue, today } from "./support/mock-api";
@@ -161,5 +163,106 @@ test.describe("ulang: batas 30 kartu per hari", () => {
     await expect(page.getByRole("button", { name: /^Ulang \d/ })).toHaveCount(
       0,
     );
+  });
+});
+
+// Opening the answer turns the card over. The bar with Lanjut has to stay at
+// the bottom of the phone's screen the whole time, not start inside the card.
+test.describe("ulang: tombol di bawah layar saat kartu dibalik", () => {
+  test.beforeEach(({}, info) => {
+    test.skip(info.project.name !== "mobile", "phone sizes only");
+  });
+
+  // Where the bar's bottom edge is, in every frame while the card turns.
+  const bottomsWhile = async (page: Page, open: () => Promise<void>) => {
+    const frames = page.evaluate(
+      () =>
+        new Promise<{ flips: number; bottoms: number[] }>((resolve) => {
+          const bottoms: number[] = [];
+          let flips = 0;
+          document.addEventListener("animationstart", (e) => {
+            if (e.animationName === "card-flip") flips++;
+          });
+          const until = performance.now() + 1500;
+          const frame = () => {
+            const bar = document.querySelector("[data-action-bar]");
+            if (bar)
+              bottoms.push(Math.round(bar.getBoundingClientRect().bottom));
+            if (performance.now() < until) requestAnimationFrame(frame);
+            else resolve({ flips, bottoms: [...new Set(bottoms)] });
+          };
+          frame();
+        }),
+    );
+    await open();
+    return frames;
+  };
+
+  test.describe("kata", () => {
+    test.use({ mock: { progress: { ...progressWithDue(), flip: "1" } } });
+
+    test("jawaban diketik", async ({ page }) => {
+      await openApp(page, "/review");
+      const box = page.getByPlaceholder("Ketik kata Inggrisnya");
+      await box.fill("be");
+      const { flips, bottoms } = await bottomsWhile(page, () =>
+        box.press("Enter"),
+      );
+      await expect(page.getByRole("button", { name: "Lanjut" })).toBeVisible();
+      expect(flips).toBeGreaterThan(0);
+      expect(bottoms).toHaveLength(1);
+    });
+  });
+
+  test.describe("kesalahan", () => {
+    test.use({
+      mock: {
+        progress: {
+          level: "pre",
+          mistakes: {
+            v: 2,
+            items: [
+              {
+                id: "mk1",
+                key: "she go to school→she goes to school",
+                source: "Grammar",
+                wrong: "She go to school.",
+                correct: "She goes to school.",
+                explanation_id: "He/she/it pakai -s.",
+                category: "aturan-dasar",
+                level: "pre",
+                createdAt: "2026-11-10T00:00:00.000Z",
+                lastAt: "2026-11-12T00:00:00.000Z",
+                count: 2,
+                status: "active",
+                srs: {
+                  st: 1,
+                  due: today() - 1,
+                  streak: 1,
+                  lastGap: 3,
+                  reps: 1,
+                },
+              },
+            ],
+            reviewOn: true,
+            intro: { day: 0, n: 0 },
+          },
+        },
+      },
+    });
+
+    test("kalimat dibetulkan", async ({ page }) => {
+      await openApp(page, "/review");
+      const box = page.getByRole("textbox", {
+        name: /Tulis atau ucapkan versi yang benar/,
+      });
+      await box.fill("she goes to school");
+      const { flips, bottoms } = await bottomsWhile(page, () =>
+        box.press("Enter"),
+      );
+      await expect(page.getByRole("button", { name: "Lanjut" })).toBeVisible();
+      expect(flips).toBeGreaterThan(0);
+      expect(bottoms).toHaveLength(1);
+    });
   });
 });

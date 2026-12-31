@@ -67,6 +67,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- Ulang di HP: tombol Lanjut (juga Lupa, Ragu, Ingat) tidak lagi muncul menumpuk di isi kartu lalu melompat ke bawah saat jawaban dibuka.
 - Tanya jawab "Malu kalau salah" dan kebijakan privasi di landing page sekarang menyebut bahwa teks yang diproses AI bisa dipakai dan dibaca Google.
 - Admin, Ngobrol Live di desktop: layarnya tidak lagi tergulung ke atas dan menyisakan ruang kosong di bawah saat obrolannya panjang.
 - Admin, Ngobrol Live: AI menunggu 3 detik lebih lama kalau kamu berhenti di tengah kalimat, jadi tidak lagi memotong saat kamu mencari kata.

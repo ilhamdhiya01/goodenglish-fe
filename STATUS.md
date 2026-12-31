@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-30 · branch `main`
+**Terakhir diperbarui:** 2026-12-31 · branch `main`
 
 ## Ringkasan
 
@@ -23,6 +23,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
+- **Tombol Lanjut di Ulang (HP)** (branch `fix/tombol-lanjut-ulang`, FE saja, belum digabung): saat jawaban dibuka, tombolnya sempat menumpuk di isi kartu sekitar 0,4 detik lalu melompat ke bawah, karena animasi balik kartu membuat `ActionBar` menempel ke kartu. Di HP sekarang isi kartunya yang dibalik (`.card-flip` di `globals.css`). Berlaku untuk kartu kata dan kartu Kesalahan. Dijaga `plan-review.spec.ts` yang memeriksa posisi tombol di tiap frame. 2.249 unit test dan E2E terkait (66) lulus; E2E seluruh aplikasi belum dijalankan. Kurang: dicoba di HP asli dengan papan ketik terbuka.
 - **Ucapkan di Pelafalan** (branch `feat/ucapkan`, BE juga, tayang di produksi 31 Des): ucapkan satu kata, lalu gambar yang muncul mengikuti kata yang terdengar (ship atau sheep). Tiga bunyi, 23 kata, tanpa skor, tidak ada yang disimpan. **Hanya tampil untuk admin**: pengeceknya benar 121 dari 124 pada rekaman penutur asli, tetapi satu kata dari orang Indonesia belum pernah diuji. Yang perlu dicoba pemilik dan cara membukanya untuk pelajar: `docs/ucapkan/RENCANA.md`. Urutan rilis: BE dan image `stt` dulu, lalu FE. Hasil tes: 2.249 unit test lulus; E2E seluruh aplikasi 896 lulus, 163 dilewati, 2 gagal karena tesnya memeriksa kontras saat elemen masih memudar (sudah diperbaiki, lulus 10 kali berturut-turut).
 - **Teks layar pertama landing page** (branch `feat/teks-layar-pertama`, FE saja, tayang di produksi 31 Des): judul, penjelasan, dan kalimat di bawah tombol diganti dengan teks dari pemilik, dan "Lihat harga" bergaris bawah. Dicek di 360 sampai 1440 px: kata "sebelum" tidak lagi sendirian di satu baris, dan tombolnya tidak turun.
 - **Layar pertama landing page** (branch `feat/landing-layar-pertama`, BE juga, digabung ke `main` 30 Des): coba gratis dan harganya di layar pertama, jalan lewat WhatsApp untuk yang datang dari dalam Instagram atau TikTok, harga naik ke tengah dan digeser di HP, Main peran dan Ngobrol Live jadi satu bagian, rincian Level dan Simulasi dilipat di HP, dan hitungan pengunjung tanpa data pribadi di Admin, Ringkasan pelajar. [Mock](https://claude.ai/artifact/1AsMnYsP1omRed8ZUS3y6R). Urutan rilis: BE dulu, lalu FE. Hitungannya mulai dari nol; yang bisa dibandingkan dengan minggu sebelumnya hanya jumlah coba gratis yang dimulai. Kurang: dicoba di HP asli dan dari dalam aplikasi Instagram dan TikTok. Hasil tes: 2.103 unit test lulus; E2E seluruh aplikasi 880 lulus, 163 dilewati, 2 gagal (tema Gelap di HP yang memang belum stabil, dan Main peran di HP yang lulus 3 kali saat diulang).

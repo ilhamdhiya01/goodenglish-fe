@@ -1223,6 +1223,21 @@ input::placeholder {
     transform: perspective(1200px) rotateY(0);
   }
 }
+/* Di HP yang dibalik isi kartunya, bukan kartunya: transform di kartu membuat
+   ActionBar (position: fixed) di dalamnya menempel ke kartu, bukan ke layar,
+   jadi tombolnya menumpuk di isi kartu lalu melompat ke bawah. */
+@layer components {
+  .card-flip {
+    @variant md {
+      animation: card-flip 400ms var(--ease-lompat);
+    }
+    @variant max-md {
+      & > :not([data-action-bar]) {
+        animation: card-flip 400ms var(--ease-lompat);
+      }
+    }
+  }
+}
 /* Jawaban salah: opsi bergeser 4px sekali. */
 @keyframes nudge {
   25% {
