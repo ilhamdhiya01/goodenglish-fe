@@ -1,6 +1,7 @@
 import React from "react";
 
 import { COBA } from "@/const/kontak.constant";
+import { GA_ID } from "@/const/situs.constant";
 
 interface IsiPrivasiProps {
   /** Tingkat judul bagiannya: h3 di dialog, h2 di `/privasi`. */
@@ -81,6 +82,21 @@ const IsiPrivasi = ({
       dan tombol apa yang ditekan. Jumlah itu tidak terhubung ke siapa pun.
       Jawaban tes level hanya tersimpan di browsermu dan tidak dikirim ke kami.
     </p>
+    {GA_ID && (
+      <>
+        <J>Google Analytics</J>
+        <p>
+          Di halaman depan, tes level, dan halaman sambutan coba gratis, ada
+          Google Analytics, supaya kami tahu pengunjung datang dari mana dan
+          bagian mana yang dibuka. Google memasang cookie berisi nomor acak di
+          browsermu, lalu menerima halaman dan tombol yang kamu buka, jenis
+          perangkat, dan perkiraan kotamu. Nama, email, jawaban tes, dan isi
+          belajarmu tidak dikirim ke sana, dan fitur iklannya kami matikan.
+          Kalau tidak mau, blokir atau hapus cookie-nya di pengaturan browsermu;
+          semuanya tetap bisa dipakai.
+        </p>
+      </>
+    )}
     <J>Menghapus datamu</J>
     <p>
       Riwayat Tanya AI dan Ngobrol Live bisa kamu hapus sendiri. Kalau mau

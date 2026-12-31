@@ -58,6 +58,12 @@ Bersama: `proxy.ts` dan `routes.ts` (alamat), `components/brand/` (Gegi, Logo),
   atau tanda pengenal, dan begitu yang tertulis di `IsiPrivasi.tsx`; jangan ditambah tanpa
   mengubah teks itu. Tombol dihitung lewat atribut `data-hitung`. Hasilnya di Admin,
   Ringkasan pelajar.
+- **Google Analytics** (`components/shared/analitik/`, ID-nya `GA_ID` di
+  `const/situs.constant.ts`; kosong = mati): hanya di `/`, `/tes-level`, dan `/coba/mulai`,
+  bukan di halaman belajar, dan hanya di alamat aslinya, jadi tes dan komputer developer
+  tidak terhitung. Peristiwanya sama dengan hitungan di atas, ditambah `sign_up` saat coba
+  gratis dimulai. Fitur iklannya mati, dan di Eropa berjalan tanpa cookie. Kalau yang
+  dikirim atau halamannya bertambah, ubah juga `IsiPrivasi.tsx`.
 - **Browser dalam Instagram, TikTok, dan sejenisnya:** Google menolak masuk di sana. Skrip di
   `gerak.ts` memberi kelas `dalam-app` sebelum halaman tampil; unsur `.biasa` hilang dan
   `.dalam` muncul. Tombol coba lalu menuju `#coba`, dan di sana WhatsApp didahulukan.

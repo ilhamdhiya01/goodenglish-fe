@@ -2,6 +2,7 @@ import "./landing.css";
 
 import React from "react";
 
+import Analitik from "@/components/shared/analitik";
 import type { DataPemilik } from "@/const/kontak.constant";
 
 import BawahHp from "./BawahHp";
@@ -52,6 +53,7 @@ const Landing = ({ data, simulasi }: LandingProps) => (
     <Penutup simulasi={simulasi} />
     <BawahHp />
     <Penghitung />
+    <Analitik />
     <DialogPrivasi>
       <IsiPrivasi simulasi={simulasi} penanggung={data.privasi} />
     </DialogPrivasi>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import TesLevel from "@/components/features/tes-level/TesLevel";
+import Analitik from "@/components/shared/analitik";
 import { SITUS } from "@/const/situs.constant";
 import { ROUTES } from "@/routes";
 
@@ -35,6 +36,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#fdfcf9" };
 
 /** Terbuka untuk siapa saja, juga yang sudah masuk. */
-const TesLevelPage = () => <TesLevel />;
+const TesLevelPage = () => (
+  <>
+    <TesLevel />
+    <Analitik />
+  </>
+);
 
 export default TesLevelPage;
