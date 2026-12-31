@@ -108,25 +108,33 @@ self.addEventListener("fetch", (event) => {
 });
 
 // "Pengingat belajar": { title, body } from the backend (pengingat module).
+// A message from the admin (kabar module) also has its own tag and the page
+// it opens.
 self.addEventListener("push", (event) => {
-  const { title, body } = event.data.json();
+  const { title, body, tag = "pengingat", url } = event.data.json();
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
       icon: "/brand/icon-192.png",
       lang: "id",
       // One at a time: today's replaces yesterday's.
-      tag: "pengingat",
+      tag,
+      data: { url },
     }),
   );
 });
 
-// Back to the app where it was left, or open it on Rencana.
+// Back to the app where it was left (a message: on its page), or open it.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  const url = event.notification.data?.url;
   event.waitUntil(
     self.clients
       .matchAll({ type: "window", includeUncontrolled: true })
-      .then(([open]) => (open ? open.focus() : self.clients.openWindow("/plan"))),
+      .then(async ([open]) => {
+        if (!open) return self.clients.openWindow(url ?? "/plan");
+        await open.focus();
+        if (url) await open.navigate(url);
+      }),
   );
 });

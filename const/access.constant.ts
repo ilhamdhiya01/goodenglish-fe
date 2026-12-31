@@ -16,6 +16,8 @@ export const ACCESS_ERRORS: Record<string, string> = {
   last_admin: "Harus tetap ada minimal satu token admin yang aktif.",
   menus_required: "Pilih minimal satu menu.",
   levels_required: "Pilih minimal satu level.",
+  kabar_no_recipient: "Orang ini tidak bisa dikirimi pesan lagi.",
+  kabar_not_found: "Balon pesan ini sudah dihapus.",
   word_exists: "Kata ini sudah ada di level tersebut.",
   word_not_found: "Kata tidak ditemukan. Mungkin sudah dihapus.",
   ai_not_allowed: "Token ini belum bisa memakai Tanya AI. Hubungi admin.",

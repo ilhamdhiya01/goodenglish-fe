@@ -3,6 +3,7 @@ import { default as AiSettingsCard } from "./AiSettingsCard";
 import { default as LandingSummary } from "./LandingSummary";
 import { default as LearnerOverview } from "./LearnerOverview";
 import { default as ListeningManager } from "./ListeningManager";
+import { default as PesanManager } from "./PesanManager";
 import { default as PetaMingguManager } from "./PetaMingguManager";
 import { default as ReadingManager } from "./ReadingManager";
 import { default as SharedWordManager } from "./SharedWordManager";
@@ -16,6 +17,7 @@ export const Admin = {
   LandingSummary,
   LearnerOverview,
   ListeningManager,
+  PesanManager,
   PetaMingguManager,
   ReadingManager,
   TokenManager,

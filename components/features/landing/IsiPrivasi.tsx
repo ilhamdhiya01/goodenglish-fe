@@ -43,6 +43,11 @@ const IsiPrivasi = ({
         satu akun mencoba gratis sekali saja. Tautannya bisa kamu lepas, kecuali
         kalau tokenmu dibuat dari akun Google itu.
       </li>
+      <li>
+        Kalau kamu menyalakan Pengingat belajar: alamat notifikasi perangkatmu,
+        supaya pengingat dan kabar dari GoodEnglish sampai.
+      </li>
+      <li>Kabar dari GoodEnglish mana yang sudah kamu lihat atau tutup.</li>
     </ul>
     <J>Rekaman suara</J>
     <p>

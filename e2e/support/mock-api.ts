@@ -369,6 +369,8 @@ export interface MockOptions {
   readingTexts?: unknown[];
   /** "Dari bacaan": words admins added for a level (GET /vocab/shared-words). */
   sharedWords?: { level: string; [k: string]: unknown }[];
+  /** The admin's message waiting for this learner (default: none). */
+  kabar?: { id: string; title: string; body: string; target: string };
   /**
    * Behave like the real progress API: documents have versions, saves
    * update them (a reload sees them) and a save from an outdated version
@@ -412,6 +414,8 @@ export interface MockApi {
   pengingat: unknown[];
   /** The pairs sent to POST /stt/compare: [word asked for, the other]. */
   compared: [string, string][];
+  /** "Kirim pesan": each message sent, each bubble mark or removal. */
+  kabar: { call: string; body?: unknown }[];
   /** Every token action, "METHOD /admin/tokens/…". */
   admin: string[];
   /** Body of every PATCH /admin/tokens/:id. */
@@ -457,6 +461,30 @@ export const installMockApi = async (
   opts: MockOptions = {},
 ): Promise<MockApi> => {
   let session = opts.session === undefined ? fullSession : opts.session;
+  // "Kirim pesan", kept in memory: one learner allows notifications, one doesn't.
+  const kabarAdmin = {
+    people: [
+      { id: "t0", label: "Budi", admin: false, devices: 2 },
+      { id: "t1", label: "Sari", admin: false, devices: 0 },
+      { id: "t9", label: "Ilham", admin: true, devices: 1 },
+    ],
+    sent: [
+      {
+        id: "k1",
+        title: "Ngobrol Live sudah dibuka",
+        body: "Coba ngobrol 5 menit dengan Gegi.",
+        target: "ngobrol",
+        toLabel: null as string | null,
+        createdAt: "2026-12-30T09:05:00.000Z",
+        pushSent: 2,
+        pushFailed: 1,
+        recipients: 5,
+        seen: 4,
+        removed: false,
+      },
+    ],
+  };
+
   const api: MockApi = {
     setSession: (s) => (session = s),
     puts: [],
@@ -471,6 +499,7 @@ export const installMockApi = async (
     tokenPatch: [],
     google: [],
     pengingat: [],
+    kabar: [],
     roleplay: [],
     listening: [],
     reading: [],
@@ -575,6 +604,31 @@ export const installMockApi = async (
     }
     if (path === "/me/pengingat") {
       api.pengingat.push(method === "PUT" ? req.postDataJSON() : method);
+      return json(route, null);
+    }
+    // The admin's message: the learner's bubble, and "Kirim pesan".
+    if (path === "/me/kabar") return json(route, opts.kabar ?? null);
+    if (path.startsWith("/me/kabar/") || path.startsWith("/admin/kabar")) {
+      if (path === "/admin/kabar" && method === "GET")
+        return json(route, kabarAdmin);
+      const body = method === "DELETE" ? undefined : req.postDataJSON();
+      api.kabar.push({ call: `${method} ${path}`, body });
+      if (method === "POST")
+        kabarAdmin.sent.unshift({
+          id: "k2",
+          ...(body as { title: string; body: string; target: string }),
+          toLabel:
+            kabarAdmin.people.find((p) => p.id === (body as { to: string }).to)
+              ?.label ?? null,
+          createdAt: new Date(now()).toISOString(),
+          pushSent: 2,
+          pushFailed: 0,
+          recipients: 2,
+          seen: 0,
+          removed: false,
+        });
+      if (method === "DELETE")
+        kabarAdmin.sent.find((k) => path.endsWith(`/${k.id}`))!.removed = true;
       return json(route, null);
     }
     // Like the backend: once a trial is over, nothing but these answers.

@@ -43,7 +43,7 @@ export const PengingatFields = () => {
     <>
       <p className={TEXT}>
         Gegi mengingatkan paling banyak sekali sehari, hanya kalau streak hari
-        itu belum aman.
+        itu belum aman. Sesekali ada juga kabar dari GoodEnglish.
       </p>
       <div
         role="group"

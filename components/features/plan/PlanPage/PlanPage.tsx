@@ -15,6 +15,7 @@ import PageHead from "@/components/ui/page-head";
 import { type LangkahId, RENCANA } from "@/const/rencana.config";
 import { dayPart } from "@/lib/helpers/date.helper";
 import { dayToDate } from "@/lib/helpers/streak.helper";
+import { useKabar } from "@/lib/hooks/useKabar";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useShellData } from "@/lib/hooks/useShellData";
 import type { StatusLangkah } from "@/lib/rencana/evaluasi";
@@ -26,6 +27,7 @@ import { confirmDialog } from "@/stores/useConfirmStore";
 import { usePlanStore } from "@/stores/usePlanStore";
 
 import InstallNudge, { useInstallNudge } from "../InstallNudge";
+import KabarBalon from "../KabarBalon";
 import PakaiKalimat from "../PakaiKalimat";
 import PengingatNudge, { usePengingatNudge } from "../PengingatNudge";
 import PlanOrbit from "../PlanOrbit";
@@ -96,6 +98,10 @@ const PlanPage = React.memo(() => {
         ? "Selesai untuk hari ini."
         : "Biar belajarnya nggak kelewat.";
   const pasang = !sapa && !beres && !tawar && nudge;
+  // A message from the admin goes before all of them, until it is closed;
+  // they wait for the answer, so none flashes by first.
+  const { kabar, memuat, dilihat, tutup } = useKabar();
+  const pesan = dimuat && sapa?.jenis !== "balik" ? kabar : null;
   const pakai = hari.langkah.find((l) => l.aksi === "pakai_kalimat");
   const pakaiSudah =
     pakai?.progres?.n ?? (pakai?.selesai ? RENCANA.kalimatHarian : 0);
@@ -316,10 +322,16 @@ const PlanPage = React.memo(() => {
             </div>
           )}
 
-          {tawar && <PengingatNudge judul={judulTawar} nudge={tawar} />}
-          {sapa && !tawar && <Sapaan s={sapa} onClose={tutupSapa} />}
-          {beres && !tawar && <HariBeres />}
-          {pasang && <InstallNudge nudge={pasang} />}
+          {pesan ? (
+            <KabarBalon kabar={pesan} dilihat={dilihat} tutup={tutup} />
+          ) : memuat ? null : (
+            <>
+              {tawar && <PengingatNudge judul={judulTawar} nudge={tawar} />}
+              {sapa && !tawar && <Sapaan s={sapa} onClose={tutupSapa} />}
+              {beres && !tawar && <HariBeres />}
+              {pasang && <InstallNudge nudge={pasang} />}
+            </>
+          )}
 
           <PlanOrbit
             hari={hari}
@@ -328,8 +340,10 @@ const PlanPage = React.memo(() => {
             mood={
               pikir
                 ? "berpikir"
-                : (sapa?.mood ??
-                  (beres ? "bangga" : pasang || tawar ? "bicara" : "biasa"))
+                : pesan
+                  ? "bicara"
+                  : (sapa?.mood ??
+                    (beres ? "bangga" : pasang || tawar ? "bicara" : "biasa"))
             }
             pakai={
               pakai && (

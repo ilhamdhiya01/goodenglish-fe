@@ -250,5 +250,54 @@ test.describe("service worker", () => {
         worker.evaluate(() => (self as unknown as { shown: unknown[] }).shown),
       )
       .toEqual([["Streak 3 harimu", "Yuk.", "pengingat"]]);
+
+    // The admin's message: its own tag, and the page it opens.
+    await cdp.send("ServiceWorker.deliverPushMessage", {
+      origin: baseURL!,
+      registrationId: await id,
+      data: JSON.stringify({
+        title: "Halo",
+        body: "Kabar.",
+        tag: "kabar",
+        url: "/ngobrol",
+      }),
+    });
+    await expect
+      .poll(() =>
+        worker.evaluate(() =>
+          (self as unknown as { shown: unknown[] }).shown.at(-1),
+        ),
+      )
+      .toEqual(["Halo", "Kabar.", "kabar"]);
+    const klik = (url?: string, terbuka = true) =>
+      worker.evaluate(
+        async ([url, terbuka]) => {
+          const log: unknown[] = [];
+          const w = self as unknown as {
+            clients: { matchAll: unknown; openWindow: unknown };
+          };
+          const tab = {
+            focus: async () => log.push("fokus"),
+            navigate: async (u: string) => log.push(u),
+          };
+          w.clients.matchAll = async () => (terbuka ? [tab] : []);
+          w.clients.openWindow = async (u: string) => log.push(`buka ${u}`);
+          const e = new Event("notificationclick");
+          let selesai: Promise<unknown> = Promise.resolve();
+          Object.assign(e, {
+            notification: { close: () => {}, data: { url } },
+            waitUntil: (p: Promise<unknown>) => (selesai = p),
+          });
+          self.dispatchEvent(e);
+          await selesai;
+          return log;
+        },
+        [url, terbuka] as const,
+      );
+    expect(await klik("/ngobrol")).toEqual(["fokus", "/ngobrol"]);
+    expect(await klik("/ngobrol", false)).toEqual(["buka /ngobrol"]);
+    // The reminder leaves an open app where it was.
+    expect(await klik()).toEqual(["fokus"]);
+    expect(await klik(undefined, false)).toEqual(["buka /plan"]);
   });
 });

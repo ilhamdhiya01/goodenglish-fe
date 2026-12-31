@@ -28,6 +28,7 @@ export const ROUTES = {
   ADMIN_LEARNERS: "/admin/learners",
   ADMIN_READING: "/admin/reading",
   ADMIN_RENCANA: "/admin/rencana",
+  ADMIN_PESAN: "/admin/pesan",
   ADMIN_TOKENS: "/admin/tokens",
   ADMIN_AI: "/admin/ai",
   grammarSub: (sub: string) => `/grammar/${sub}`,
@@ -61,6 +62,11 @@ export const API_PROGRESS_KEY = (key: string) => `${API_PROGRESS}/${key}`;
 export const API_LAPORAN = `${API_BASE_URL}/me/laporan`;
 // "Pengingat belajar" of this device (PUT, DELETE).
 export const API_PENGINGAT = `${API_BASE_URL}/me/pengingat`;
+// "Kirim pesan": Gegi's bubble for the learner, and the admin's side.
+export const API_KABAR = `${API_BASE_URL}/me/kabar`;
+export const API_KABAR_ONE = (id: string) => `${API_KABAR}/${id}`;
+export const API_ADMIN_KABAR = `${API_BASE_URL}/admin/kabar`;
+export const API_ADMIN_KABAR_ONE = (id: string) => `${API_ADMIN_KABAR}/${id}`;
 export const API_RENCANA_MINGGU = `${API_BASE_URL}/rencana/minggu`;
 export const API_ADMIN_RENCANA_MINGGU = `${API_BASE_URL}/admin/rencana/minggu`;
 export const API_AI_CHECK_SENTENCES = `${API_BASE_URL}/ai/check-sentences`;
