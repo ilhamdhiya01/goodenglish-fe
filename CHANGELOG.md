@@ -10,6 +10,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- **Google Analytics** di halaman depan, tes level, dan sambutan coba gratis: asal pengunjung, jenis perangkat, dan tombol yang ditekan. Halaman belajar tidak ikut, fitur iklannya mati, dan kebijakan privasi menjelaskannya.
 - **Tes level** di `/tes-level`: 20 soal bahasa Inggris yang mengikuti jawaban, gratis dan tanpa login. Hasilnya perkiraan dalam rentang dua level, dengan pembahasan tiap soal. Bisa dilanjutkan kalau ditinggal. Tautannya ada di landing page.
 - Layar pembuka aplikasi memilihkan level dari hasil tes level di browser yang sama, dan tetap bisa diganti.
 - Pelafalan: bagian **Ucapkan**, untuk sementara hanya untuk admin. Ucapkan satu kata, dan gambarnya mengikuti kata yang terdengar, lengkap dengan cara mulut kalau ketukar. `[butuh BE]`
