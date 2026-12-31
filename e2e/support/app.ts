@@ -325,3 +325,9 @@ export const markKnown = async (card: Locator) => {
   await box.press("Enter");
   await expect(box).toHaveCount(0, { timeout: 5_000 });
 };
+
+/** An item of the ⋯ menu of one row or card in Admin. */
+export const rowAction = async (page: Page, row: Locator, item: string) => {
+  await row.getByRole("button", { name: /^Aksi / }).click();
+  await page.getByRole("menuitem", { name: item, exact: true }).click();
+};

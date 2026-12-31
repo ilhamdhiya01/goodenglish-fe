@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { acceptConfirm, openApp } from "./support/app";
+import { acceptConfirm, openApp, rowAction } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
   adminSession,
@@ -400,7 +400,7 @@ test.describe("admin", () => {
     ).toBeVisible();
 
     const station = page.locator("li", { hasText: "Station draft" });
-    await station.getByRole("button", { name: "Terbitkan" }).click();
+    await rowAction(page, station, "Terbitkan");
     await expect
       .poll(() => api.listening.map((c) => c.call))
       .toContain("POST /admin/listening/bank1/publish");
@@ -424,14 +424,14 @@ test.describe("admin", () => {
       .toMatchObject({ title: "Edited title" });
 
     const edited = page.locator("li", { hasText: "Edited title" });
-    await edited.getByRole("button", { name: "Sembunyikan" }).click();
+    await rowAction(page, edited, "Sembunyikan");
     await expect
       .poll(() => api.listening.map((c) => c.call))
       .toContain("POST /admin/listening/bank1/unpublish");
     await expect(
       edited.getByText("Disembunyikan", { exact: true }),
     ).toBeVisible();
-    await edited.getByRole("button", { name: "Hapus" }).click();
+    await rowAction(page, edited, "Hapus");
     await acceptConfirm(page, "Hapus");
     await expect
       .poll(() => api.listening.map((c) => c.call))

@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import React, { useCallback, useState } from "react";
+import { LuChevronDown } from "react-icons/lu";
 
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
@@ -59,41 +60,54 @@ const CellLabel = ({ children }: { children: React.ReactNode }) => (
   </span>
 );
 
-const menuLabels = (t: AccessTokenItem) =>
-  t.role === "admin"
-    ? "Semua menu"
-    : MENU_OPTIONS.filter((m) => t.menus.includes(m.id))
-        .map((m) => m.label)
-        .join(", ");
+const namaMenu = (t: AccessTokenItem) =>
+  MENU_OPTIONS.filter((m) => t.menus.includes(m.id)).map((m) => m.label);
 
-const levelLabels = (t: AccessTokenItem) =>
-  t.role === "admin"
-    ? "Semua level"
-    : LEVEL_OPTIONS.filter((l) => t.levels.includes(l.id))
-        .map((l) => l.label)
-        .join(", ");
+const namaLevel = (t: AccessTokenItem) =>
+  LEVEL_OPTIONS.filter((l) => t.levels.includes(l.id)).map((l) => l.label);
 
-const aiLabel = (t: AccessTokenItem) =>
-  t.role !== "admin" && !t.menus.includes("ai")
-    ? null
-    : t.aiDailyLimit === null
-      ? "Tanya AI: tanpa batas"
-      : `Tanya AI: ${t.aiDailyLimit}/hari`;
+// "9 menu, 2 level": the names only when asked for, they fill a phone.
+const Akses = ({ t }: { t: AccessTokenItem }) => {
+  if (t.role === "admin") return <span>Semua menu dan level</span>;
+  const menu = namaMenu(t);
+  const level = namaLevel(t);
+  const semua = (n: number, dari: number, apa: string) =>
+    n === dari ? `Semua ${apa}` : `${n} ${apa}`;
+  return (
+    <details className="group">
+      <summary className="hit-44 inline-flex cursor-pointer list-none items-center gap-1 rounded-sm font-semibold text-ink focus-ring [&::-webkit-details-marker]:hidden">
+        {semua(menu.length, MENU_OPTIONS.length, "menu")},{" "}
+        {semua(level.length, LEVEL_OPTIONS.length, "level").toLowerCase()}
+        <LuChevronDown
+          aria-hidden
+          size={15}
+          className="text-ink-2 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <p className="m-0 pt-1 text-[13px] leading-[19px] text-ink-2">
+        {menu.join(", ")}
+        <br />
+        {level.join(", ")}
+      </p>
+    </details>
+  );
+};
 
-const roleplayLabel = (t: AccessTokenItem) =>
-  t.role !== "admin" && !t.menus.includes("roleplay")
-    ? null
-    : t.roleplayDailyLimit === null || t.roleplayDailyLimit === undefined
-      ? "Main peran: tanpa batas"
-      : `Main peran: ${t.roleplayDailyLimit} sesi/hari`;
-
-const ngobrolLabel = (t: AccessTokenItem) =>
-  t.ngobrolDailyLimit === undefined ||
-  (t.role !== "admin" && !t.menus.includes("ngobrol"))
-    ? null
-    : t.ngobrolDailyLimit === null
-      ? "Ngobrol Live: tanpa batas"
-      : `Ngobrol Live: ${t.ngobrolDailyLimit} obrolan/hari`;
+/** "Tanya AI 25/hari · Main peran 2/hari": only what this token has. */
+const jatahAi = (t: AccessTokenItem) =>
+  (
+    [
+      ["ai", "Tanya AI", t.aiDailyLimit],
+      ["roleplay", "Main peran", t.roleplayDailyLimit ?? null],
+      ["ngobrol", "Ngobrol Live", t.ngobrolDailyLimit],
+    ] as const
+  )
+    .filter(
+      ([id, , n]) =>
+        n !== undefined && (t.role === "admin" || t.menus.includes(id)),
+    )
+    .map(([, nama, n]) => `${nama} ${n === null ? "tanpa batas" : `${n}/hari`}`)
+    .join(" · ");
 
 const CONFIRM: Partial<Record<TokenAction, ConfirmOptions>> = {
   revoke: {
@@ -364,9 +378,11 @@ const TokenManager = React.memo(() => {
                       busy ? "bg-sunken" : "max-lg:bg-surface",
                     )}
                   >
-                    <td className={classNames(TD, "max-lg:pr-12")}>
+                    <td
+                      className={classNames(TD, "max-lg:-order-2 max-lg:pr-12")}
+                    >
                       <div className="flex flex-col gap-0.5">
-                        <span className="font-semibold text-ink">
+                        <span className="font-semibold text-ink max-lg:text-base max-lg:font-bold">
                           {t.label}
                           {t.role === "admin" && (
                             <span className="ml-1.5 rounded-sm bg-accent-tint px-1.5 py-px align-[1px] text-[12px] font-semibold text-accent-edge">
@@ -392,24 +408,11 @@ const TokenManager = React.memo(() => {
                     <td className={classNames(TD, "lg:max-w-[300px]")}>
                       <CellLabel>{HEADS[1]}</CellLabel>
                       <div className="flex min-w-0 flex-col gap-0.5">
-                        <div className="text-ink">{menuLabels(t)}</div>
-                        <div className="text-[13px] text-ink-2">
-                          {levelLabels(t)}
-                        </div>
-                        {aiLabel(t) && (
-                          <div className="text-[13px] font-semibold text-accent-edge">
-                            {aiLabel(t)}
-                          </div>
-                        )}
-                        {roleplayLabel(t) && (
-                          <div className="text-[13px] font-semibold text-accent-edge">
-                            {roleplayLabel(t)}
-                          </div>
-                        )}
-                        {ngobrolLabel(t) && (
-                          <div className="text-[13px] font-semibold text-accent-edge">
-                            {ngobrolLabel(t)}
-                          </div>
+                        <Akses t={t} />
+                        {jatahAi(t) && (
+                          <span className="text-[13px] leading-[19px] text-ink-2">
+                            {jatahAi(t)}
+                          </span>
                         )}
                       </div>
                     </td>
@@ -419,7 +422,12 @@ const TokenManager = React.memo(() => {
                         {t.activeDevices} / {t.maxDevices}
                       </span>
                     </td>
-                    <td className={TD}>
+                    <td
+                      className={classNames(
+                        TD,
+                        !t.expiresAt && "max-lg:hidden",
+                      )}
+                    >
                       <CellLabel>{HEADS[3]}</CellLabel>
                       <span>
                         {!t.expiresAt
@@ -435,8 +443,8 @@ const TokenManager = React.memo(() => {
                         {t.lastUsedAt ? formatDateTime(t.lastUsedAt) : "belum"}
                       </span>
                     </td>
-                    <td className={TD}>
-                      <CellLabel>{HEADS[5]}</CellLabel>
+                    {/* Phones: right under the name. */}
+                    <td className={classNames(TD, "max-lg:-order-1")}>
                       <span
                         className={classNames(
                           "inline-flex items-baseline gap-1.5 font-semibold whitespace-nowrap",

@@ -6,9 +6,7 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
 import Input from "@/components/ui/input";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { useAdminWordMeanings } from "@/lib/hooks/reading/useReading";
 import type { SavedWordMeaning } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
@@ -124,8 +122,7 @@ const Row = ({
 // Admin › Kelola › Bacaan › Arti kata: meanings the AI gave for words
 // learners tapped (one per word and sentence), to correct or remove a wrong
 // one. A removed meaning is asked again on the next tap.
-const WordMeaningManager = () => {
-  const [level, setLevel] = useState<LevelId>("pre");
+const WordMeaningManager = ({ level }: { level: LevelId }) => {
   const [q, setQ] = useState("");
   const M = useAdminWordMeanings(level, q);
   const list = M.meanings ?? [];
@@ -149,13 +146,6 @@ const WordMeaningManager = () => {
           Arti kata yang dicari pelajar saat membaca, satu per kalimat. Ubah
           yang kurang tepat, atau hapus supaya dicari ulang.
         </span>
-      </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-        {LEVEL_OPTIONS.map((l) => (
-          <Pill key={l.id} on={level === l.id} onClick={() => setLevel(l.id)}>
-            {l.label}
-          </Pill>
-        ))}
       </div>
       <FieldLabel label="Cari kata">
         <Input

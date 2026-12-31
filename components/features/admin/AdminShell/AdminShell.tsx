@@ -3,15 +3,16 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
-import { LuArrowLeft, LuLogOut, LuPalette } from "react-icons/lu";
+import React, { useEffect, useRef, useState } from "react";
+import { LuArrowLeft, LuEllipsis, LuLogOut, LuPalette } from "react-icons/lu";
 
 import Logo from "@/components/brand/Logo";
 import ConnectionError from "@/components/shared/connection-error";
 import { ThemeDialog } from "@/components/shared/layout/account/ThemeFields";
 import ListItem from "@/components/shared/patterns/list-item";
+import IconButton from "@/components/ui/icon-button";
+import Menu from "@/components/ui/menu";
 import SectionLabel from "@/components/ui/section-label";
-import TextButton from "@/components/ui/text-button";
 import { useJagaHalaman } from "@/lib/hooks/auth/useJagaHalaman";
 import { useLogout } from "@/lib/hooks/auth/useLogout";
 import { ROUTES } from "@/routes";
@@ -64,6 +65,15 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
     SECTIONS.find(([path]) => pathname.startsWith(path)) ?? SECTIONS[0];
   const { handleLogout, isLoggingOut } = useLogout();
   const [themeOpen, setThemeOpen] = useState(false);
+  // Phones: the current tab in the middle of its row, not past the edge.
+  const tabsRef = useRef<HTMLElement>(null);
+  const siap = !!session && !dialihkan;
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.querySelector<HTMLElement>("[aria-current]");
+    if (row && tab)
+      row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+  }, [pathname, siap]);
 
   // Offline / server down: stay signed in and offer a retry.
   if (isError && !isUnauthorized) {
@@ -133,26 +143,36 @@ const AdminShell = React.memo(({ children }: AdminShellProps) => {
         {/* <700px: brand + exits, then the menus as tabs. */}
         <header className="flex items-center justify-between gap-4 md:hidden">
           <Brand />
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href={ROUTES.ROOT}
-              className="hit-44 rounded-sm text-sm font-semibold text-accent-edge focus-ring"
+              className="hit-44 rounded-sm text-sm font-semibold whitespace-nowrap text-accent-edge focus-ring"
             >
               ← App
             </Link>
-            <TextButton className="hit-44" onClick={() => setThemeOpen(true)}>
-              Tema
-            </TextButton>
-            <TextButton
-              className="hit-44"
-              disabled={isLoggingOut}
-              onClick={() => handleLogout()}
+            <Menu
+              label="Menu akun"
+              button={(p) => (
+                <IconButton aria-label="Menu akun" title="Menu akun" {...p}>
+                  <LuEllipsis aria-hidden size={18} />
+                </IconButton>
+              )}
             >
-              Keluar
-            </TextButton>
+              <Menu.Item icon={LuPalette} onSelect={() => setThemeOpen(true)}>
+                Tema
+              </Menu.Item>
+              <Menu.Item
+                icon={LuLogOut}
+                disabled={isLoggingOut}
+                onSelect={() => handleLogout()}
+              >
+                {isLoggingOut ? "Keluar…" : "Keluar"}
+              </Menu.Item>
+            </Menu>
           </div>
         </header>
         <nav
+          ref={tabsRef}
           aria-label="Halaman admin"
           className="sticky top-0 z-20 -mx-[clamp(14px,3vw,28px)] -mt-2 flex [scrollbar-width:none] gap-2 overflow-x-auto border-b-2 border-line bg-paper px-[clamp(14px,3vw,28px)] py-2.5 md:hidden"
         >

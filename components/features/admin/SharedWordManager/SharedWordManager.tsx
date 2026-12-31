@@ -6,9 +6,7 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
 import Input from "@/components/ui/input";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { useAdminSharedWords } from "@/lib/hooks/reading/useReading";
 import type { LevelId } from "@/lib/types/session.types";
 import type { SharedWord } from "@/lib/types/vocab.types";
@@ -112,8 +110,7 @@ const Row = ({
 // Admin › Kelola › Bacaan › Kata bersama: words added from Bacaan for every
 // learner of a level ("Dari bacaan" in Kosakata). Their explanation is
 // edited under "Penjelasan kata". A removed word leaves Kosakata and Ulang.
-const SharedWordManager = () => {
-  const [level, setLevel] = useState<LevelId>("pre");
+const SharedWordManager = ({ level }: { level: LevelId }) => {
   const S = useAdminSharedWords(level);
   const list = S.words ?? [];
 
@@ -137,13 +134,6 @@ const SharedWordManager = () => {
           Tidak dihitung ke target level maupun ujian. Penjelasannya diubah di
           bagian Penjelasan kata.
         </span>
-      </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-        {LEVEL_OPTIONS.map((l) => (
-          <Pill key={l.id} on={level === l.id} onClick={() => setLevel(l.id)}>
-            {l.label}
-          </Pill>
-        ))}
       </div>
       {S.isLoading ? (
         <span className="text-[13px] font-semibold text-ink-2">Memuat…</span>

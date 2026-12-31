@@ -10,10 +10,9 @@ import FieldLabel from "@/components/ui/field-label";
 import Input from "@/components/ui/input";
 import { FIELD_CLASS } from "@/components/ui/input/Input";
 import Modal from "@/components/ui/modal";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { untukTujuan } from "@/const/tujuan.constant";
+import { formatDate } from "@/lib/helpers/date.helper";
 import { splitSentences, warningText } from "@/lib/helpers/reading.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useAdminReading } from "@/lib/hooks/reading/useReading";
@@ -25,6 +24,9 @@ import {
 } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { confirmDialog } from "@/stores/useConfirmStore";
+
+import TerbitLabel from "../TerbitLabel";
+import TokenRowMenu from "../TokenRowMenu";
 
 const LETTERS = ["A", "B", "C", "D"];
 const countWords = (ps: ReadingParagraph[]) =>
@@ -392,8 +394,7 @@ const Preview = ({ text }: { text: ReadingText }) => (
 // Admin › Kelola › Bacaan: the texts the server writes each day (one per
 // level and goal), published right away. Here they can be checked, edited,
 // hidden or deleted.
-const ReadingManager = () => {
-  const [level, setLevel] = useState<LevelId>("pre");
+const ReadingManager = ({ level }: { level: LevelId }) => {
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const R = useAdminReading(level);
@@ -457,33 +458,18 @@ const ReadingManager = () => {
 
   return (
     <section className="flex flex-col gap-5">
-      <Card tone="line" pad="lg" className="gap-4">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-          {LEVEL_OPTIONS.map((l) => (
-            <Pill
-              key={l.id}
-              size="sm"
-              on={level === l.id}
-              onClick={() => {
-                setLevel(l.id);
-                setEditing(null);
-              }}
-            >
-              {l.label}
-            </Pill>
-          ))}
-        </div>
-        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-          Server membuat satu bacaan untuk setiap level dan tujuan belajar
-          setiap hari (WIB) dan langsung menerbitkannya. Pelajar melihat bacaan
-          minggu ini (Senin–Minggu); bacaan minggu lalu dihapus otomatis. Hapus
-          = dibuat ulang dalam satu jam; sembunyikan = hari itu kosong.
-        </span>
-        <span className="text-sm font-semibold text-ink-2" aria-live="polite">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold text-ink" aria-live="polite">
           Minggu ini: {published} terbit · {texts.length - published}{" "}
           disembunyikan
         </span>
-      </Card>
+        <span className="max-w-[72ch] text-[13px] leading-[19px] text-ink-2">
+          Dibuat server tiap hari untuk setiap tujuan belajar, dan langsung
+          terbit. Pelajar hanya melihat bacaan minggu ini; bacaan minggu lalu
+          dihapus otomatis. Yang dihapus dibuat ulang dalam satu jam, yang
+          disembunyikan tidak diganti.
+        </span>
+      </div>
 
       {R.isLoading ? (
         <span className="text-sm font-semibold text-ink-2">Memuat…</span>
@@ -503,26 +489,39 @@ const ReadingManager = () => {
           {texts.map((t) => (
             <li key={t.id}>
               <Card className="gap-3">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-[15px] font-bold text-ink">
                       {t.title}
                     </span>
-                    <span className="text-[13px] font-medium text-ink-2">
-                      {t.day} · {t.wordCount} kata · {untukTujuan(t.goal)} ·{" "}
-                      {t.createdBy ?? "—"}
+                    <span className="text-[13px] leading-[19px] font-medium text-ink-2">
+                      <TerbitLabel terbit={t.status === "published"} /> ·{" "}
+                      {formatDate(t.day)} · {t.wordCount} kata ·{" "}
+                      {untukTujuan(t.goal)} · {t.createdBy ?? "—"}
                     </span>
                   </div>
-                  <span
-                    className={classNames(
-                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-semibold",
-                      t.status === "published"
-                        ? "border-ok-line bg-ok-bg text-ok"
-                        : "border-line bg-sunken text-ink-2",
-                    )}
-                  >
-                    {t.status === "published" ? "Terbit" : "Disembunyikan"}
-                  </span>
+                  <TokenRowMenu
+                    label="Aksi bacaan"
+                    disabled={R.busyId === t.id}
+                    groups={[
+                      [
+                        {
+                          label:
+                            t.status === "published"
+                              ? "Sembunyikan"
+                              : "Terbitkan",
+                          onSelect: () => void publish(t),
+                        },
+                      ],
+                      [
+                        {
+                          label: "Hapus",
+                          tone: "red",
+                          onSelect: () => void remove(t),
+                        },
+                      ],
+                    ]}
+                  />
                 </div>
 
                 {!!t.warnings.length && (
@@ -631,22 +630,6 @@ const ReadingManager = () => {
                       onClick={() => setEditing(t.id)}
                     >
                       Ubah
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant={t.status === "published" ? "outline" : "green"}
-                      disabled={R.busyId === t.id}
-                      onClick={() => void publish(t)}
-                    >
-                      {t.status === "published" ? "Sembunyikan" : "Terbitkan"}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="danger"
-                      disabled={R.busyId === t.id}
-                      onClick={() => void remove(t)}
-                    >
-                      Hapus
                     </Button>
                   </div>
                 </>

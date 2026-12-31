@@ -8,9 +8,7 @@ import Card from "@/components/ui/card";
 import FieldLabel from "@/components/ui/field-label";
 import Input from "@/components/ui/input";
 import { FIELD_CLASS } from "@/components/ui/input/Input";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
-import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { useAdminWordNotes } from "@/lib/hooks/reading/useReading";
 import type { SavedWordNote } from "@/lib/types/reading.types";
 import type { LevelId } from "@/lib/types/session.types";
@@ -145,8 +143,7 @@ const Row = ({
 // words learners saved (one per word, meaning and level), to correct one,
 // mark it as not needed, or remove it so the AI writes it again. Cards
 // already saved keep their own copy.
-const WordNoteManager = () => {
-  const [level, setLevel] = useState<LevelId>("pre");
+const WordNoteManager = ({ level }: { level: LevelId }) => {
   const [q, setQ] = useState("");
   const N = useAdminWordNotes(level, q);
   const list = N.notes ?? [];
@@ -171,13 +168,6 @@ const WordNoteManager = () => {
           kurang tepat, tandai tidak perlu, atau hapus supaya dibuat ulang.
           Perubahan berlaku untuk kartu yang disimpan setelahnya.
         </span>
-      </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-        {LEVEL_OPTIONS.map((l) => (
-          <Pill key={l.id} on={level === l.id} onClick={() => setLevel(l.id)}>
-            {l.label}
-          </Pill>
-        ))}
       </div>
       <FieldLabel label="Cari kata">
         <Input

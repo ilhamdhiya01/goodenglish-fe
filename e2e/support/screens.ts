@@ -166,6 +166,22 @@ export const SCREENS: Screen[] = [
   },
   { name: "simulasi", path: "/simulasi" },
   { name: "ngobrol", path: "/ngobrol", mock: { session: ngobrolSession } },
+  ...(
+    [
+      ["admin-pesan", "pesan", "Sudah dikirim"],
+      ["admin-pelajar", "learners", "3 pelajar · 1 tidak aktif 3+ hari"],
+      ["admin-bacaan", "reading", "Warned draft"],
+      ["admin-menyimak", "listening", "Station draft"],
+      ["admin-peta", "rencana", "Minggu 12"],
+    ] as const
+  ).map(([name, path, tampil]): Screen => ({
+    name,
+    path: `/admin/${path}`,
+    mock: { session: adminSession },
+    bare: true,
+    setup: (page) =>
+      expect(page.getByText(tampil, { exact: true }).first()).toBeVisible(),
+  })),
   {
     name: "admin-tokens",
     path: "/admin/tokens",

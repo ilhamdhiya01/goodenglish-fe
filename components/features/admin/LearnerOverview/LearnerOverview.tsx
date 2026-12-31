@@ -83,11 +83,13 @@ export const goalSummary = (rows: Row[]): string =>
     .map(([label, list]) => `${label as string} ${list.length}`)
     .join(" · ");
 
+// From 1100px a table; below it each learner is a card: name and last
+// activity on top, then the numbers two by two (four across on tablets).
 const TD =
-  "lg:border-b-2 lg:border-line lg:px-3 lg:py-2.5 max-lg:flex max-lg:items-baseline max-lg:gap-3";
+  "lg:border-b-2 lg:border-line lg:px-3 lg:py-2.5 max-lg:flex max-lg:min-w-0 max-lg:flex-col";
 
 const CellLabel = ({ children }: { children: React.ReactNode }) => (
-  <span className="w-[130px] shrink-0 text-[13px] leading-5 font-semibold text-ink-3 lg:hidden">
+  <span className="text-[13px] leading-5 font-medium text-ink-2 lg:hidden">
     {children}
   </span>
 );
@@ -234,19 +236,18 @@ const LearnerOverview = () => {
                     data-inactive={red || undefined}
                     className={classNames(
                       "align-top lg:h-11",
-                      "max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:rounded-xl max-lg:border-2 max-lg:p-4 max-lg:edge-card",
+                      "max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-4 max-lg:gap-y-2.5 max-lg:rounded-xl max-lg:border-2 max-lg:p-4 max-lg:edge-card md:max-lg:grid-cols-4",
                       red
                         ? "bg-bad-bg max-lg:border-bad-line"
                         : "max-lg:border-line max-lg:bg-surface",
                     )}
                   >
-                    <td className={TD}>
-                      <CellLabel>Nama</CellLabel>
+                    <td className={classNames(TD, "md:max-lg:col-span-2")}>
                       <span className="flex flex-col items-start gap-0.5">
                         <button
                           type="button"
                           onClick={() => setOpen(r)}
-                          className="rounded-sm text-left font-semibold text-accent-edge underline-offset-2 focus-ring hover:underline"
+                          className="rounded-sm text-left font-semibold text-accent-edge underline-offset-2 focus-ring hover:underline max-lg:text-base max-lg:font-bold"
                         >
                           {r.label}
                         </button>
@@ -259,8 +260,7 @@ const LearnerOverview = () => {
                         )}
                       </span>
                     </td>
-                    <td className={TD}>
-                      <CellLabel>Terakhir aktif</CellLabel>
+                    <td className={classNames(TD, "md:max-lg:col-span-2")}>
                       <span className="flex flex-col gap-0.5">
                         <span
                           className={classNames(
@@ -321,7 +321,12 @@ const LearnerOverview = () => {
                         </span>
                       )}
                     </td>
-                    <td className={classNames(TD, "font-semibold")}>
+                    <td
+                      className={classNames(
+                        TD,
+                        "font-semibold max-lg:col-span-full",
+                      )}
+                    >
                       <CellLabel>Level</CellLabel>
                       {r.level ? levelName(r.level) : "–"}
                       <span className="block text-[13px] font-medium text-ink-2">

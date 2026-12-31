@@ -10,6 +10,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Ditambahkan
 
+- Admin: **Kirim pesan** ke semua pelajar atau satu orang, sebagai notif HP (untuk yang mengizinkan) dan balon Gegi di Rencana, dengan contoh tampilan sebelum dikirim, riwayat, dan jumlah yang sudah melihat. Balonnya bisa dihapus. `[butuh BE]`
 - **Google Analytics** di halaman depan, tes level, dan sambutan coba gratis: asal pengunjung, jenis perangkat, dan tombol yang ditekan. Halaman belajar tidak ikut, fitur iklannya mati, dan kebijakan privasi menjelaskannya.
 - **Tes level** di `/tes-level`: 20 soal bahasa Inggris yang mengikuti jawaban, gratis dan tanpa login. Hasilnya perkiraan dalam rentang dua level, dengan pembahasan tiap soal. Bisa dilanjutkan kalau ditinggal. Tautannya ada di landing page.
 - Layar pembuka aplikasi memilihkan level dari hasil tes level di browser yang sama, dan tetap bisa diganti.
@@ -41,6 +42,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diubah
 
+- Admin lebih ringkas, terutama di HP: menu yang aktif selalu terlihat, daftar menu token dibuka saat diketuk, angka pelajar dua kolom, dan level satu baris. Bacaan dibagi jadi tab Teks, Kata bersama, Arti kata, dan Penjelasan dengan satu pilihan level. "Sembunyikan" dan "Hapus" di Bacaan dan Menyimak pindah ke menu ⋯.
 - Landing page: judul, penjelasan, dan syarat coba gratis di layar pertama ditulis ulang supaya lebih mudah dibaca, dan "Lihat harga" di sana bergaris bawah.
 - Landing page: tombol coba gratis dan harganya ada di layar pertama, dan harga lengkapnya naik ke tengah halaman. Main peran dan Ngobrol Live jadi satu bagian. Di HP, paket Premium dan Basic digeser, dan rincian Level dan Simulasi dilipat, jadi halamannya lebih pendek.
 - Landing page yang dibuka dari dalam Instagram atau TikTok: tombol coba gratis langsung menawarkan WhatsApp dan cara membuka di browser, karena Google tidak bisa dipakai di sana.

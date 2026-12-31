@@ -1,6 +1,6 @@
 # Status goodenglish-fe
 
-**Terakhir diperbarui:** 2026-12-31 · branch `main`
+**Terakhir diperbarui:** 2027-01-01 · branch `main`
 
 ## Ringkasan
 
@@ -23,6 +23,7 @@ Frontend Next.js 16 untuk goodenglish.my.id. Simulasi tes sudah masuk `main` (PR
 
 ## Sedang dikerjakan
 
+- **Kirim pesan dan perapian Admin** (branch `feat/kirim-pesan`, BE juga, belum digabung): halaman `/admin/pesan` mengirim satu pesan sebagai notif HP dan balon Gegi di Rencana, dari mock yang disetujui pemilik. Balonnya menggantikan sapaan dan tawaran pengingat sampai ditutup. Di HP, Admin diringkas: tab yang aktif selalu terlihat, Tema dan Keluar di menu ⋯, kartu token dan pelajar lebih pendek, tombol level satu baris, dan Bacaan dibagi jadi empat tab. BE harus dirilis sebelum FE. Kurang: dicoba di HP asli.
 - **Google Analytics** (branch `feat/google-analytics`, FE saja, tayang di produksi 31 Des): ID `G-6R6TBZ6PD8`, dibuat pemilik di akun Google-nya. Hanya di `/`, `/tes-level`, dan `/coba/mulai`, dan hanya di alamat aslinya. Peristiwa: `demo`, `price`, `trial_google`, `trial_wa`, `buy_basic`, `buy_premium`, dan `sign_up` saat coba gratis dimulai. Pembelian tidak terlihat karena lewat WhatsApp. Hitungan sendiri di Admin tetap jalan. Aturan: `areas/landing.md`. Diperiksa di browser: yang diketik (email, nomor HP) tidak terkirim, dan halaman belajar serta `/privasi` tidak mengirim apa pun. 2.283 unit test dan 150 E2E halaman terkait lulus.
 - **Audit soal Grammar** (branch `fix/soal-grammar`, FE saja, tayang di produksi 31 Des): soal Bertanya yang dulu dirangkai acak (sampai 17% cacat di Rumus 2) diganti kalimat yang ditulis tangan (`lib/content/ask-bank.ts`). Di 18 bank topik: kata dasar tampil di tahap ketik, hampir 1.000 jawaban benar lain diterima, 73 soal dibetulkan, dan alasan salah menyebut kata yang keliru. Tanpa AI dan tanpa tombol baru. Akibatnya: set Bertanya yang sedang berjalan mulai dari awal, dan kartu Bertanya lama tidak muncul lagi di Ulang (tetap ada di Buku kesalahanku). Kurang: pemeriksanya AI, bukan guru, jadi jawaban benar yang belum terpikir masih bisa ditolak; belum dicoba di HP asli. Aturan: `areas/grammar.md`. Tes buta setelahnya: 2.933 soal (semua bank, Rumus 1 sampai 3, dan 120 contoh Rumus 4) dijawab AI tanpa melihat kunci; 2.932 jawaban utamanya diterima, dan 44 jawaban lain yang sempat ditolak sudah ditambahkan. Latihan cepat di semua panduan juga sudah dibaca; 6 artinya diperjelas. Hasil tes: 2.279 unit test lulus; E2E seluruh aplikasi 899 lulus, 165 dilewati, 1 gagal (tema Gelap di HP, masalah lama di "Masalah dan hambatan").
 - **Tombol Lanjut di Ulang (HP)** (branch `fix/tombol-lanjut-ulang`, FE saja, tayang di produksi 31 Des): saat jawaban dibuka, tombolnya sempat menumpuk di isi kartu sekitar 0,4 detik lalu melompat ke bawah, karena animasi balik kartu membuat `ActionBar` menempel ke kartu. Di HP sekarang isi kartunya yang dibalik (`.card-flip` di `globals.css`). Berlaku untuk kartu kata dan kartu Kesalahan. Dijaga `plan-review.spec.ts` yang memeriksa posisi tombol di tiap frame. 2.249 unit test lulus, dan E2E seluruh aplikasi lulus di GitHub. Kurang: dicoba di HP asli dengan papan ketik terbuka.

@@ -6,6 +6,7 @@ import {
   navLink,
   openApp,
   pickVocabType,
+  rowAction,
 } from "./support/app";
 import { expect, test } from "./support/fixtures";
 import {
@@ -435,7 +436,7 @@ test.describe("admin", () => {
     await expect(page.getByRole("combobox", { name: "Minggu" })).toHaveCount(0);
 
     // Publishing a draft with warnings asks first.
-    await warned.getByRole("button", { name: "Terbitkan" }).click();
+    await rowAction(page, warned, "Terbitkan");
     await expect(page.getByRole("alertdialog")).toContainText(
       "Yakin terbitkan?",
     );
@@ -472,11 +473,11 @@ test.describe("admin", () => {
     expect(patch.questions).toHaveLength(5);
 
     const edited = page.locator("li", { hasText: "Edited reading" });
-    await edited.getByRole("button", { name: "Sembunyikan" }).click();
+    await rowAction(page, edited, "Sembunyikan");
     await expect
       .poll(() => api.reading.map((c) => c.call))
       .toContain("POST /admin/reading/rd1/unpublish");
-    await edited.getByRole("button", { name: "Hapus" }).click();
+    await rowAction(page, edited, "Hapus");
     await acceptConfirm(page, "Hapus");
     await expect
       .poll(() => api.reading.map((c) => c.call))
@@ -490,6 +491,7 @@ test.describe("admin: arti kata", () => {
 
   test("arti kata dari AI bisa diubah dan dihapus", async ({ page, api }) => {
     await openApp(page, "/admin/reading");
+    await page.getByRole("tab", { name: "Arti kata" }).click();
     const list = page.getByRole("list", { name: "Arti kata tersimpan" });
     const row = list.locator("li", { hasText: "went" });
     await expect(row).toContainText("The light went out.");
@@ -525,6 +527,7 @@ test.describe("admin: penjelasan kata", () => {
     api,
   }) => {
     await openApp(page, "/admin/reading");
+    await page.getByRole("tab", { name: "Penjelasan" }).click();
     const list = page.getByRole("list", { name: "Penjelasan kata tersimpan" });
     const row = list.locator("li", { hasText: "lift" });
     await expect(row).toContainText("bahasa Inggris Amerika");
@@ -618,6 +621,7 @@ test.describe("admin: kata bersama", () => {
 
   test("kata bersama bisa diubah dan dihapus", async ({ page, api }) => {
     await openApp(page, "/admin/reading");
+    await page.getByRole("tab", { name: "Kata bersama" }).click();
     const list = page.getByRole("list", { name: "Kata bersama tersimpan" });
     const row = list.locator("li", { hasText: "hoist" });
     await expect(row).toContainText("hoist → hoisted → hoisted");

@@ -6,11 +6,9 @@ import React, { useMemo, useState } from "react";
 
 import Card from "@/components/ui/card";
 import Lead from "@/components/ui/lead";
-import PageHeading from "@/components/ui/page-heading";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
-import { accessErrorText, LEVEL_OPTIONS } from "@/const/access.constant";
+import { accessErrorText } from "@/const/access.constant";
 import { VOCAB_SCEN } from "@/lib/content";
 import { levelData } from "@/lib/helpers/level-data.helper";
 import { skenarioBergilir } from "@/lib/rencana/useRencana";
@@ -19,6 +17,8 @@ import type { ErrorResponse } from "@/lib/types/api.types";
 import type { Scenario } from "@/lib/types/scenario.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { getAdminPetaMinggu, putPetaMinggu } from "@/services/rencana.service";
+
+import LevelPicker from "../LevelPicker";
 
 const SC = VOCAB_SCEN as Scenario[];
 
@@ -49,22 +49,15 @@ const PetaMingguManager = () => {
 
   return (
     <section className="flex flex-col gap-5">
-      <div className="flex max-w-[760px] flex-col gap-1.5">
-        <PageHeading>Peta minggu</PageHeading>
+      <div className="max-w-[760px]">
         <Lead>
           Skenario tiap minggu (Masuk Rabu, Pakai Rabu–Kamis, tugas nyata).
           Kosong = skenario level ini secara bergilir. Latihan grammar tidak
           perlu diatur: Rencana memilihnya otomatis tiap hari.
         </Lead>
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-        {LEVEL_OPTIONS.map((l) => (
-          <Pill key={l.id} on={level === l.id} onClick={() => setLevel(l.id)}>
-            {l.label}
-          </Pill>
-        ))}
-      </div>
-      <Card className="gap-0 p-0">
+      <LevelPicker value={level} onChange={setLevel} />
+      <Card className="gap-0 p-0!">
         {list.isLoading ? (
           <span className="p-4 text-[13px] font-semibold text-ink-2">
             Memuat…

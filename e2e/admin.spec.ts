@@ -21,6 +21,30 @@ const rowAction = async (page: Page, owner: string, item: string) => {
   await page.getByRole("menuitem", { name: item }).click();
 };
 
+test("menu HP: tab yang aktif terlihat, akun di ⋯", async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 700, "phones only");
+  await page.goto("/admin/ai");
+  await expect(page.getByRole("link", { name: "Tanya AI" })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.getByRole("button", { name: "Menu akun" }).click();
+  await expect(page.getByRole("menuitem", { name: "Keluar" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Tema" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("akses token diringkas, rinciannya dibuka saat diketuk", async ({
+  page,
+}) => {
+  await openTokens(page);
+  const row = page.locator("tr", { hasText: "Budi" });
+  await expect(row.getByText("Tanya AI 20/hari")).toBeVisible();
+  const rinci = row.getByText(/^Rencana, Kosakata/);
+  await expect(rinci).toBeHidden();
+  await row.getByText(/menu, 2 level/).click();
+  await expect(rinci).toBeVisible();
+});
+
 test("tab admin dan status bertanda", async ({ page }) => {
   await openTokens(page);
   await expect(page.getByRole("link", { name: "Token akses" })).toHaveAttribute(

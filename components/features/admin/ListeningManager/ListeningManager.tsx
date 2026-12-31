@@ -9,11 +9,10 @@ import FieldLabel from "@/components/ui/field-label";
 import Input from "@/components/ui/input";
 import { FIELD_CLASS } from "@/components/ui/input/Input";
 import Modal from "@/components/ui/modal";
-import Pill from "@/components/ui/pill";
 import SectionLabel from "@/components/ui/section-label";
 import Select from "@/components/ui/select";
-import { LEVEL_OPTIONS } from "@/const/access.constant";
 import { untukTujuan } from "@/const/tujuan.constant";
+import { formatDate } from "@/lib/helpers/date.helper";
 import { speakAll, stopSpeaking } from "@/lib/helpers/speech.helper";
 import { useAdminListening } from "@/lib/hooks/listening/useListening";
 import { VOICE_F, VOICE_M } from "@/lib/tts/voices";
@@ -24,6 +23,10 @@ import type {
 } from "@/lib/types/listening.types";
 import type { LevelId } from "@/lib/types/session.types";
 import { confirmDialog } from "@/stores/useConfirmStore";
+
+import LevelPicker from "../LevelPicker";
+import TerbitLabel from "../TerbitLabel";
+import TokenRowMenu from "../TokenRowMenu";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -260,34 +263,19 @@ const ListeningManager = () => {
 
   return (
     <section className="flex flex-col gap-5">
-      <Card tone="line" pad="lg" className="gap-4">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-          {LEVEL_OPTIONS.map((l) => (
-            <Pill
-              key={l.id}
-              size="sm"
-              on={level === l.id}
-              onClick={() => {
-                setLevel(l.id);
-                setEditing(null);
-              }}
-            >
-              {l.label}
-            </Pill>
-          ))}
-        </div>
-        <span className="text-[13px] leading-[18px] font-medium text-ink-2">
-          Server membuat satu dialog dan satu monolog untuk setiap level dan
-          tujuan belajar setiap hari (WIB) dan langsung menerbitkannya. Pelajar
-          melihat soal minggu ini (Senin–Minggu); soal minggu lalu dihapus
-          otomatis. Hapus = dibuat ulang dalam satu jam; sembunyikan = hari itu
-          kosong.
-        </span>
-        <span className="text-sm font-semibold text-ink-2" aria-live="polite">
+      <LevelPicker value={level} onChange={setLevel} />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold text-ink" aria-live="polite">
           Minggu ini: {published} terbit · {items.length - published}{" "}
           disembunyikan
         </span>
-      </Card>
+        <span className="max-w-[72ch] text-[13px] leading-[19px] text-ink-2">
+          Dibuat server tiap hari, satu dialog dan satu monolog untuk setiap
+          tujuan belajar, dan langsung terbit. Pelajar hanya melihat soal minggu
+          ini; soal minggu lalu dihapus otomatis. Yang dihapus dibuat ulang
+          dalam satu jam, yang disembunyikan tidak diganti.
+        </span>
+      </div>
 
       {L.isLoading ? (
         <span className="text-sm font-semibold text-ink-2">Memuat…</span>
@@ -307,27 +295,45 @@ const ListeningManager = () => {
           {items.map((it) => (
             <li key={it.id}>
               <Card className="gap-3">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-[15px] font-bold text-ink">
                       {it.title}
                     </span>
-                    <span className="text-[13px] font-medium text-ink-2">
-                      {it.day} · {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
+                    <span className="text-[13px] leading-[19px] font-medium text-ink-2">
+                      <TerbitLabel terbit={it.status === "published"} /> ·{" "}
+                      {formatDate(it.day)} ·{" "}
+                      {it.type === "dialog" ? "Dialog" : "Monolog"} ·{" "}
                       {it.wordCount} kata · {untukTujuan(it.goal)} ·{" "}
                       {it.createdBy ?? "—"}
                     </span>
                   </div>
-                  <span
-                    className={classNames(
-                      "rounded-full border-2 px-2.5 py-0.5 text-[12px] font-semibold",
-                      it.status === "published"
-                        ? "border-ok-line bg-ok-bg text-ok"
-                        : "border-line bg-sunken text-ink-2",
-                    )}
-                  >
-                    {it.status === "published" ? "Terbit" : "Disembunyikan"}
-                  </span>
+                  <TokenRowMenu
+                    label="Aksi soal"
+                    disabled={L.busyId === it.id}
+                    groups={[
+                      [
+                        {
+                          label:
+                            it.status === "published"
+                              ? "Sembunyikan"
+                              : "Terbitkan",
+                          onSelect: () =>
+                            void L.setPublished({
+                              id: it.id,
+                              published: it.status !== "published",
+                            }).catch(() => {}),
+                        },
+                      ],
+                      [
+                        {
+                          label: "Hapus",
+                          tone: "red",
+                          onSelect: () => void remove(it),
+                        },
+                      ],
+                    ]}
+                  />
                 </div>
 
                 {editing === it.id && (
@@ -440,27 +446,6 @@ const ListeningManager = () => {
                       onClick={() => setEditing(it.id)}
                     >
                       Ubah
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant={it.status === "published" ? "outline" : "green"}
-                      disabled={L.busyId === it.id}
-                      onClick={() =>
-                        void L.setPublished({
-                          id: it.id,
-                          published: it.status !== "published",
-                        }).catch(() => {})
-                      }
-                    >
-                      {it.status === "published" ? "Sembunyikan" : "Terbitkan"}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="danger"
-                      disabled={L.busyId === it.id}
-                      onClick={() => void remove(it)}
-                    >
-                      Hapus
                     </Button>
                   </div>
                 </>
