@@ -1,7 +1,7 @@
 # Grammar
 
-Menu Grammar (topik, penjelasan, drill), Bertanya (rumus r1–r4 dengan soal
-buatan generator), bank latihan per topik, dan Cheat sheet.
+Menu Grammar (topik, penjelasan, drill), Bertanya (rumus r1–r4, soalnya
+diturunkan dari kalimat yang ditulis tangan), bank latihan per topik, dan Cheat sheet.
 
 ## Lingkup
 
@@ -12,7 +12,8 @@ buatan generator), bank latihan per topik, dan Cheat sheet.
 - `components/features/cheatsheet/`
 - `lib/content/practice/`
 - `lib/content/raw/ask.js`
-- `lib/content/raw/askgen.js`
+- `lib/content/ask-bank.ts`
+- `lib/helpers/ask-gen.helper.ts`
 - `lib/helpers/bank-practice.helper.ts`
 - `lib/helpers/cheat-rules.helper.ts`
 - `lib/helpers/practice-ref.helper.ts`
@@ -56,7 +57,11 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
   `setsForLevel`. Set C1 (`adv`): pasif5, pasif6, cond6, emph3, modal7,
   tense7; diajarkan di langkah lanjutan panduan passive, conditionals, dan
   modals (terbuka untuk upper dan adv).
-- Bertanya: rumus di `ask.js`, soal dibuat `askgen.js`.
+- Bertanya: rumus di `ask.js`. Kalimatnya ditulis tangan di
+  `lib/content/ask-bank.ts` (Inggris dan artinya), lalu `ask-gen.helper.ts`
+  hanya mengubahnya menjadi pertanyaan. Jangan kembali merangkai subjek, kata
+  kerja, dan keterangan secara acak: itu dulu menghasilkan kalimat aneh dan
+  arti yang tidak cocok.
 - Cheat sheet: `const/cheatsheet.constant.ts` (FE) dan
   `src/common/cheat-rules.ts` (BE) harus punya id aturan yang sama.
 
@@ -64,6 +69,17 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
 
 - `AskPractice` dipakai bersama oleh Bertanya dan bank topik; tahap
   `mc` / `order` / `type`.
+- Jawaban lain yang juga benar ditulis di `alt` pada soalnya. Kalau ada
+  laporan "jawabanku benar tapi disalahkan", tambah di situ. Pengecoh tidak
+  boleh sama dengan jawaban yang diterima (dijaga `practice-banks.test.ts`).
+- Kata dalam kurung pada `prompt` tampil di tahap ketik supaya pelajar tidak
+  menebak kata kerjanya; disembunyikan kalau isinya sudah jawabannya
+  (`CUE_IS_ANSWER`, dan daftar pilihan seperti "in / on / at").
+- Alasan salah diambil dari pengecoh yang sama; kalau tidak ada, dari kata
+  yang beda dengan jawaban benar terdekat (`wordDiff`). Koreksinya tidak
+  memakai AI.
+- "been" dan "gone" sengaja dibedakan (panduan was/have been), jadi "gone"
+  tidak diterima untuk pengalaman.
 - Tautan langsung `/grammar/<halaman>?latihan=<tahap>&set=<set>` memilih set
   dan tahap lalu menggulir ke latihan; URL dibersihkan dengan
   `history.replaceState` (bukan `router.replace`, yang me-remount).
@@ -74,10 +90,11 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
 
 ## Tes
 
-- Unit: `lib/content/__tests__/` (practice-banks, askgen-norm, tense),
+- Unit: `lib/content/__tests__/` (practice-banks, tense),
   `components/features/ask/AskPractice/__tests__/`,
   `components/features/grammar/GrammarDetail/__tests__/`,
-  `lib/helpers/__tests__/` (cheat-rules, practice-ref).
+  `lib/helpers/__tests__/` (ask-gen, bank-practice, cheat-rules,
+  practice-ref), `stores/__tests__/usePracticeSessionStore.test.ts`.
 - E2E: `grammar.spec.ts`, `grammar-topics.spec.ts`, ditambah `rencana.spec.ts`
   kalau tautan latihan atau laporan berubah.
 
@@ -85,5 +102,5 @@ dipakai cek kalimat AI ([tanya-ai](tanya-ai.md), [kesalahan](kesalahan.md)).
 
 - Isi: soal ambigu (lebih dari satu jawaban benar), kunci salah, penjelasan
   bertentangan dengan rumus, set salah level, contoh tidak natural.
-- Logika: generator Bertanya, penilaian ketik/susun kata, deep link, laporan
+- Logika: pertanyaan yang diturunkan dari `ask-bank.ts`, penilaian ketik/susun kata, deep link, laporan
   set selesai.

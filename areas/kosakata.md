@@ -50,8 +50,8 @@ isi kosakata (data mentah) yang dipakai juga oleh pencarian.
 - `e2e/flows.spec.ts`
 
 Bersama (baca kalau perlu, audit di peta lain): `stores/useProgressStore.ts`
-dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`,
-`askgen.js` ([grammar](grammar.md)); `lib/content/raw/pron.js`
+dan sinkron progres ([kerangka](kerangka.md)); `lib/content/raw/ask.js`
+([grammar](grammar.md)); `lib/content/raw/pron.js`
 ([pelafalan](pelafalan.md)); `MistakeReviewCard`, `RuleSheet`
 ([kesalahan](kesalahan.md)).
 

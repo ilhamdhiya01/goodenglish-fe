@@ -67,6 +67,9 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- Bertanya: semua soalnya diganti dengan kalimat yang ditulis tangan, jadi tidak ada lagi kalimat aneh atau arti yang tidak cocok. Kalau salah, keterangannya menyebut kata yang keliru atau kurang.
+- Latihan grammar, tahap ketik: kata dasarnya sekarang tampil, misalnya "___ (know)", jadi tidak perlu menebak kata kerjanya. Hampir 1.000 jawaban lain yang juga benar sekarang diterima, dan 73 soal dibetulkan (arti, pilihan, atau penjelasannya).
+- Ulang: kartu dari Bertanya sekarang menyebut bagian mana yang ditanyakan. Kartu Bertanya lama yang soalnya sudah diganti tidak muncul lagi di Ulang, tetapi tetap ada di Buku kesalahanku.
 - Ulang di HP: tombol Lanjut (juga Lupa, Ragu, Ingat) tidak lagi muncul menumpuk di isi kartu lalu melompat ke bawah saat jawaban dibuka.
 - Tanya jawab "Malu kalau salah" dan kebijakan privasi di landing page sekarang menyebut bahwa teks yang diproses AI bisa dipakai dan dibaca Google.
 - Admin, Ngobrol Live di desktop: layarnya tidak lagi tergulung ke atas dan menyisakan ruang kosong di bawah saat obrolannya panjang.
