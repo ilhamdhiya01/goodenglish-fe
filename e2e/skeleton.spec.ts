@@ -50,6 +50,9 @@ for (const [path, real] of [
   ["/listening", "main a[href^='/listening/']"],
 ] as const)
   test(`${path}: tombol utama muncul di tempat bloknya`, async ({ page }) => {
+    // The skeleton keeps two lines for Rencana's date line; a short date
+    // ("Jumat, 1 Jan") fits on one with some fonts and moves the button up.
+    await page.clock.setFixedTime(new Date("2026-12-31T07:30:00Z"));
     await visitedBefore(page);
     const release = await hold(page, "**/me/progress*");
     await page.goto(path);
