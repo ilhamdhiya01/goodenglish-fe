@@ -7,7 +7,8 @@ import { adminSession, fullSession } from "./support/mock-api";
 // "Kirim pesan": the admin writes one, a learner gets it as Gegi's bubble.
 
 test.describe("admin", () => {
-  test.use({ mock: { session: adminSession } });
+  // The late-hour warning follows the admin's own clock.
+  test.use({ mock: { session: adminSession }, timezoneId: "Asia/Jakarta" });
 
   test("tulis, lihat contohnya, kirim, lalu hapus balonnya", async ({
     page,
