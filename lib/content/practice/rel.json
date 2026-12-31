@@ -367,7 +367,7 @@
   "set": "rel1",
   "promptId": "Kami punya kucing yang suka tidur di atas laptopku.",
   "prompt": "We have a cat ___ (who / which / that / where) likes to sleep on my laptop.",
-  "hint": "hewan (kucing)",
+  "hint": "hewan, jangan pakai who",
   "ans": "We have a cat which likes to sleep on my laptop.",
   "why": "A cat adalah hewan dan langsung diikuti kata kerja (likes), jadi pakai which. That juga benar.",
   "wrong": [
@@ -1057,7 +1057,10 @@
   ],
   "alt": [
    "The film which we watched last night was boring.",
-   "The film that we watched last night was boring."
+   "The film that we watched last night was boring.",
+   "The film we saw last night was boring.",
+   "The film which we saw last night was boring.",
+   "The film that we saw last night was boring."
   ],
   "orders": []
  },
@@ -1118,9 +1121,9 @@
  },
  {
   "set": "rel2",
-  "promptId": "Masakan yang dibuat ibuku selalu enak.",
+  "promptId": "Masakan yang ibuku masak selalu enak.",
   "prompt": "The food ___ (my mother / cook) is always delicious.",
-  "hint": "objek: kata penghubung boleh hilang",
+  "hint": "objek, kalimat aktif, penghubung boleh hilang",
   "ans": "The food my mother cooks is always delicious.",
   "why": "The food adalah objek dari cooks dan setelahnya langsung ada subjek baru (my mother), jadi kata penghubungnya boleh dihilangkan. Dengan that/which juga benar.",
   "wrong": [
@@ -1139,7 +1142,12 @@
   ],
   "alt": [
    "The food which my mother cooks is always delicious.",
-   "The food that my mother cooks is always delicious."
+   "The food that my mother cooks is always delicious.",
+   "The food my mother makes is always delicious.",
+   "The food that my mother makes is always delicious.",
+   "The food which my mother makes is always delicious.",
+   "The food my mom cooks is always delicious.",
+   "The food my mum cooks is always delicious."
   ],
   "orders": []
  },
@@ -1215,13 +1223,16 @@
     "What tidak dipakai setelah kata benda; hilangkan saja kata penghubungnya, atau pakai that/which."
    ],
    [
-    "The hotel where we booked turned out to be near the station.",
-    "Booked butuh objek (hotelnya yang dipesan), jadi tidak memakai where; hilangkan kata penghubungnya, atau pakai which/that."
+    "The hotel who we booked turned out to be near the station.",
+    "Who untuk orang, sedangkan hotel itu benda; hilangkan kata penghubungnya, atau pakai which/that."
    ]
   ],
   "alt": [
    "The hotel which we booked turned out to be near the station.",
-   "The hotel that we booked turned out to be near the station."
+   "The hotel that we booked turned out to be near the station.",
+   "The hotel we reserved turned out to be near the station.",
+   "The hotel which we reserved turned out to be near the station.",
+   "The hotel that we reserved turned out to be near the station."
   ],
   "orders": []
  },
@@ -1447,7 +1458,7 @@
   "set": "rel2",
   "promptId": "Dia terlambat lagi, dan itu membuat manajernya marah.",
   "prompt": "He arrived late again, ___ (which / what / that) made the manager angry.",
-  "hint": "menunjuk seluruh kalimat",
+  "hint": "satu kata, menunjuk seluruh kalimat",
   "ans": "He arrived late again, which made the manager angry.",
   "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
   "wrong": [
@@ -1471,7 +1482,7 @@
   "set": "rel2",
   "promptId": "Rapatnya dibatalkan, sehingga kami punya lebih banyak waktu untuk bersiap.",
   "prompt": "The meeting was cancelled, ___ (which / what / that) gave us more time to prepare.",
-  "hint": "menunjuk seluruh kalimat",
+  "hint": "satu kata, menunjuk seluruh kalimat",
   "ans": "The meeting was cancelled, which gave us more time to prepare.",
   "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
   "wrong": [
@@ -1495,7 +1506,7 @@
   "set": "rel2",
   "promptId": "Rani lulus ujian dengan nilai sempurna, dan itu mengejutkan semua orang.",
   "prompt": "Rani passed the exam with a perfect score, ___ (which / what / that) surprised everyone.",
-  "hint": "menunjuk seluruh kalimat",
+  "hint": "satu kata, menunjuk seluruh kalimat",
   "ans": "Rani passed the exam with a perfect score, which surprised everyone.",
   "why": "Yang dimaksud adalah seluruh kejadian sebelumnya (dan hal itu ...), jadi setelah koma pakai which.",
   "wrong": [

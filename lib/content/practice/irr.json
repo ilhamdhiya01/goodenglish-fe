@@ -13,7 +13,7 @@
    ],
    [
     "My parents gone to Yogyakarta last weekend.",
-    "Gone adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Gone adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "My parents go to Yogyakarta last weekend.",
@@ -65,7 +65,7 @@
    ],
    [
     "She written a long email to her boss last night.",
-    "Written adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Written adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "She writes a long email to her boss last night.",
@@ -91,14 +91,16 @@
    ],
    [
     "Budi eaten three plates of fried rice at the party last night.",
-    "Eaten adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Eaten adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Budi eats three plates of fried rice at the party last night.",
     "Last night menunjukkan lampau, jadi bentuk sekarang eats salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Budi had three plates of fried rice at the party last night."
+  ],
   "orders": [
    "Last night Budi ate three plates of fried rice at the party."
   ]
@@ -113,7 +115,7 @@
   "wrong": [
    [
     "They seen a famous actor at the airport yesterday.",
-    "Seen adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Seen adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "They see a famous actor at the airport yesterday.",
@@ -143,7 +145,7 @@
    ],
    [
     "I taken a lot of photos during our trip to Lombok last year.",
-    "Taken adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Taken adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "I take a lot of photos during our trip to Lombok last year.",
@@ -170,14 +172,16 @@
    ],
    [
     "My brother driven me to the office yesterday morning.",
-    "Driven adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Driven adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "My brother drives me to the office yesterday morning.",
     "Yesterday morning menunjukkan lampau, jadi bentuk sekarang drives salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My brother took me to the office yesterday morning."
+  ],
   "orders": [
    "Yesterday morning my brother drove me to the office."
   ]
@@ -196,7 +200,7 @@
    ],
    [
     "The teacher given us a lot of homework last Friday.",
-    "Given adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Given adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "The teacher gives us a lot of homework last Friday.",
@@ -222,7 +226,7 @@
    ],
    [
     "We spoken English with our guide during the tour last week.",
-    "Spoken adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Spoken adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "We speak English with our guide during the tour last week.",
@@ -256,7 +260,9 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti yesterday."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rina had two cups of coffee before the meeting yesterday."
+  ],
   "orders": [
    "Yesterday Rina drank two cups of coffee before the meeting.",
    "Before the meeting yesterday, Rina drank two cups of coffee."
@@ -276,7 +282,7 @@
    ],
    [
     "I known the answer, but I was too shy to say it.",
-    "Known adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Known adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "I knows the answer, but I was too shy to say it.",
@@ -299,14 +305,16 @@
    ],
    [
     "The meeting begun at nine o'clock yesterday.",
-    "Begun adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Begun adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "The meeting begins at nine o'clock yesterday.",
     "Yesterday menunjukkan lampau, jadi bentuk sekarang begins salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The meeting started at nine o'clock yesterday."
+  ],
   "orders": [
    "Yesterday the meeting began at nine o'clock.",
    "The meeting began yesterday at nine o'clock."
@@ -326,7 +334,7 @@
    ],
    [
     "My little sister broken my glasses last week.",
-    "Broken adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Broken adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "My little sister breaks my glasses last week.",
@@ -352,14 +360,17 @@
    ],
    [
     "He chosen the blue shirt for the wedding last Saturday.",
-    "Chosen adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Chosen adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "He chooses the blue shirt for the wedding last Saturday.",
     "Last Saturday menunjukkan lampau, jadi bentuk sekarang chooses salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "He picked the blue shirt for the wedding last Saturday.",
+   "He selected the blue shirt for the wedding last Saturday."
+  ],
   "orders": [
    "Last Saturday he chose the blue shirt for the wedding."
   ]
@@ -368,7 +379,7 @@
   "set": "irr1",
   "promptId": "Kemarin dompet saya ketinggalan di rumah.",
   "prompt": "I ___ (leave) my wallet at home yesterday.",
-  "hint": "kejadian kemarin",
+  "hint": "kejadian kemarin, bukan forget",
   "ans": "I left my wallet at home yesterday.",
   "why": "Yesterday = lampau → V2 dari leave: left.",
   "wrong": [
@@ -404,7 +415,7 @@
    ],
    [
     "She worn a red dress to the party last night.",
-    "Worn adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Worn adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "She wears a red dress to the party last night.",
@@ -430,7 +441,7 @@
    ],
    [
     "We flown to Singapore for a business meeting last Tuesday.",
-    "Flown adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Flown adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "We fly to Singapore for a business meeting last Tuesday.",
@@ -463,14 +474,16 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti yesterday."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The children were swimming in the hotel pool all afternoon yesterday."
+  ],
   "orders": [
    "Yesterday the children swam in the hotel pool all afternoon."
   ]
  },
  {
   "set": "irr1",
-  "promptId": "Andi naik motor ke kampus setiap hari minggu lalu.",
+  "promptId": "Minggu lalu Andi naik motor ke kampus setiap hari.",
   "prompt": "Andi ___ (ride) his motorbike to campus every day last week.",
   "hint": "lampau: last week",
   "ans": "Andi rode his motorbike to campus every day last week.",
@@ -482,7 +495,7 @@
    ],
    [
     "Andi ridden his motorbike to campus every day last week.",
-    "Ridden adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Ridden adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Andi rides his motorbike to campus every day last week.",
@@ -508,7 +521,7 @@
    ],
    [
     "Someone stolen my bicycle in front of the library yesterday.",
-    "Stolen adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Stolen adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Someone steals my bicycle in front of the library yesterday.",
@@ -534,7 +547,7 @@
    ],
    [
     "My grandmother fallen in the bathroom two days ago.",
-    "Fallen adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Fallen adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "My grandmother falls in the bathroom two days ago.",
@@ -560,14 +573,16 @@
    ],
    [
     "Dewi grown tomatoes in her garden last year.",
-    "Grown adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Grown adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Dewi grows tomatoes in her garden last year.",
     "Last year menunjukkan lampau, jadi bentuk sekarang grows salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Dewi planted tomatoes in her garden last year."
+  ],
   "orders": [
    "Last year Dewi grew tomatoes in her garden."
   ]
@@ -586,7 +601,7 @@
    ],
    [
     "The boy thrown a ball at the window an hour ago.",
-    "Thrown adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Thrown adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "The boy throws a ball at the window an hour ago.",
@@ -742,14 +757,16 @@
    ],
    [
     "The cat hidden under the bed during the storm last night.",
-    "Hidden adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Hidden adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "The cat hides under the bed during the storm last night.",
     "Last night menunjukkan lampau, jadi bentuk sekarang hides salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The cat was hiding under the bed during the storm last night."
+  ],
   "orders": [
    "Last night the cat hid under the bed during the storm.",
    "During the storm last night, the cat hid under the bed."
@@ -802,7 +819,9 @@
     "See tidak beraturan; V3-nya seen, bukan seed."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I have watched that movie three times."
+  ]
  },
  {
   "set": "irr2",
@@ -894,7 +913,9 @@
     "Drive tidak beraturan; V3-nya driven, bukan drived."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My uncle has been driving a taxi for twenty years."
+  ]
  },
  {
   "set": "irr2",
@@ -940,7 +961,9 @@
     "Begin tidak beraturan; V3-nya begun, bukan beginned."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time we arrived, the movie had already started."
+  ],
   "orders": [
    "The movie had already begun by the time we arrived."
   ]
@@ -966,7 +989,10 @@
     "Fly tidak beraturan; V3-nya flown, bukan flyed."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I have never ridden in a helicopter.",
+   "I have never been in a helicopter."
+  ]
  },
  {
   "set": "irr2",
@@ -1160,7 +1186,9 @@
     "Speak tidak beraturan; V3-nya spoken, bukan speaked."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "English is used in many countries."
+  ],
   "orders": [
    "In many countries, English is spoken."
   ]
@@ -1186,7 +1214,10 @@
     "Grow tidak beraturan; V3-nya grown, bukan growed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rice is planted in many parts of Indonesia.",
+   "Rice is cultivated in many parts of Indonesia."
+  ],
   "orders": [
    "In many parts of Indonesia, rice is grown."
   ]
@@ -1262,7 +1293,10 @@
     "Choose tidak beraturan; V3-nya chosen, bukan choosed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The winner will be selected next Monday.",
+   "The winner will be picked next Monday."
+  ],
   "orders": [
    "Next Monday the winner will be chosen."
   ]
@@ -1288,7 +1322,9 @@
     "Have/has/had + teaching tidak gramatikal; yang benar have/has/had + V3 (taught)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Our teacher has been teaching at this school since 2015."
+  ],
   "orders": [
    "Since 2015 our teacher has taught at this school."
   ]
@@ -1314,7 +1350,9 @@
     "Have/has/had + drinking tidak gramatikal; yang benar have/has/had + V3 (drunk)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Someone had finished all the milk before I got home."
+  ],
   "orders": [
    "Before I got home, someone had drunk all the milk."
   ]
@@ -1340,7 +1378,9 @@
     "Have/has/had + leaving tidak gramatikal; yang benar have/has/had + V3 (left)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Has the train departed yet?"
+  ]
  },
  {
   "set": "irr2",
@@ -1363,7 +1403,9 @@
     "Wear tidak beraturan; V3-nya worn, bukan weared."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My brother has been wearing the same jacket for three years."
+  ]
  },
  {
   "set": "irr2",
@@ -1501,7 +1543,9 @@
     "Arti kalimat ini pasif, jadi be + V3 (caught), bukan be + catching."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The thief was arrested by the police this morning."
+  ],
   "orders": [
    "This morning the thief was caught by the police.",
    "The thief was caught this morning by the police."
@@ -1554,7 +1598,9 @@
     "Setelah have harus V3 (eaten), bukan V2 ate; lagi pula left menunjukkan lampau, jadi pakai Did."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did you have breakfast before you left home?"
+  ]
  },
  {
   "set": "irr3",
@@ -1733,13 +1779,13 @@
   "set": "irr3",
   "promptId": "Kemarin kami pergi ke Bandung naik mobil.",
   "prompt": "Yesterday we ___ (drive) to Bandung.",
-  "hint": "lampau positif: V2",
+  "hint": "lampau positif: V2, naik mobil",
   "ans": "Yesterday we drove to Bandung.",
   "why": "Kalimat positif lampau tanpa kata bantu → V2 dari drive: drove.",
   "wrong": [
    [
     "Yesterday we driven to Bandung.",
-    "Driven adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Driven adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Yesterday we did drove to Bandung.",
@@ -1776,7 +1822,9 @@
     "Setelah did/did not, kata kerja selalu V1 tanpa -s (tell), bukan tells."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Why didn't you inform me about the party?"
+  ]
  },
  {
   "set": "irr3",
@@ -1894,7 +1942,9 @@
     "Setelah did/did not, kata kerja selalu V1 tanpa -s (bring), bukan brings."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did she take her laptop to the meeting yesterday?"
+  ]
  },
  {
   "set": "irr3",
@@ -2015,7 +2065,9 @@
     "Setelah did/did not, kata kerja selalu V1 tanpa -s (speak), bukan speaks."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did you talk to the manager about your salary?"
+  ]
  },
  {
   "set": "irr3",
@@ -2038,7 +2090,10 @@
     "Choose tidak beraturan; V3-nya chosen, bukan choosed."
    ]
   ],
-  "alt": []
+  "alt": [
+   "They have picked a name for their baby.",
+   "They have selected a name for their baby."
+  ]
  },
  {
   "set": "irr3",
@@ -2050,7 +2105,7 @@
   "wrong": [
    [
     "He forgotten to lock the door last night.",
-    "Forgotten adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Forgotten adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "He did forgot to lock the door last night.",
@@ -2087,7 +2142,10 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti yesterday."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The plane did not depart on time yesterday.",
+   "The plane did not take off on time yesterday."
+  ],
   "orders": [
    "Yesterday the plane did not leave on time."
   ]
@@ -2162,7 +2220,10 @@
     "Last Sunday menunjukkan lampau, jadi bentuk sekarang catch salah; perlu V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We took a taxi to the airport last Sunday.",
+   "We got a taxi to the airport last Sunday."
+  ],
   "orders": [
    "Last Sunday we caught a taxi to the airport."
   ]
@@ -2211,7 +2272,9 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti last night."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The movie did not start until eight o'clock last night."
+  ],
   "orders": [
    "Last night the movie did not begin until eight o'clock."
   ]
@@ -2434,7 +2497,9 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti last week."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She injured her back while carrying the boxes last week."
+  ],
   "orders": [
    "Last week she hurt her back while carrying the boxes."
   ]
@@ -2460,7 +2525,9 @@
     "Shutting tidak bisa menjadi kata kerja utama tanpa be; kalimat ini perlu V2 shut."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "He closed the door quietly and left the room."
+  ],
   "orders": [
    "He quietly shut the door and left the room."
   ]
@@ -2486,7 +2553,11 @@
     "Setting tidak bisa menjadi kata kerja utama tanpa be; kalimat ini perlu V2 set."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We laid the table before the guests arrived.",
+   "We prepared the table before the guests arrived.",
+   "We had set the table before the guests arrived."
+  ],
   "orders": [
    "Before the guests arrived, we set the table."
   ]
@@ -2512,7 +2583,9 @@
     "Have/has/had + hurting tidak gramatikal; yang benar have/has/had + V3 (hurt)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Have you ever injured yourself playing basketball?"
+  ]
  },
  {
   "set": "irr4",
@@ -2607,7 +2680,9 @@
     "Comes salah: subjeknya jamak (our guests) dan kejadiannya lampau."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Our guests arrived an hour early last night, so the food wasn't ready."
+  ],
   "orders": [
    "Last night our guests came an hour early, so the food wasn't ready."
   ]
@@ -2708,7 +2783,10 @@
     "Have/has/had + hitting tidak gramatikal; yang benar have/has/had + V3 (hit)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Someone has crashed into my car in the parking area.",
+   "Someone has bumped into my car in the parking area."
+  ]
  },
  {
   "set": "irr4",
@@ -2731,7 +2809,9 @@
     "Setelah did/did not, kata kerja selalu V1 tanpa -s (run), bukan runs."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did you bump into anyone you knew at the mall?"
+  ]
  },
  {
   "set": "irr4",
@@ -2754,7 +2834,9 @@
     "Have/has/had + shutting tidak gramatikal; yang benar have/has/had + V3 (shut)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The shop has already closed, so we can't buy anything."
+  ],
   "orders": [
    "The shop has shut already, so we can't buy anything."
   ]
@@ -2803,7 +2885,10 @@
     "Have/has/had + coming tidak gramatikal; yang benar have/has/had + V3 (come)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Has Lina gotten back from lunch yet?",
+   "Has Lina got back from lunch yet?"
+  ]
  },
  {
   "set": "irr4",
@@ -2826,7 +2911,10 @@
     "Have/has/had + becoming tidak gramatikal; yang benar have/has/had + V3 (become)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It has gotten harder to find a cheap apartment in this city.",
+   "It has got harder to find a cheap apartment in this city."
+  ]
  },
  {
   "set": "irr4",
@@ -2925,7 +3013,10 @@
     "Spreading tidak bisa menjadi kata kerja utama tanpa be; kalimat ini perlu V2 spread."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She unfolded the map on the table and showed us the route.",
+   "She spread out the map on the table and showed us the route."
+  ]
  },
  {
   "set": "irr4",
@@ -2974,7 +3065,9 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti yesterday."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The bad news saddened my grandmother yesterday."
+  ],
   "orders": [
    "Yesterday the bad news upset my grandmother."
   ]
@@ -3000,7 +3093,9 @@
     "Present perfect tidak dipakai dengan keterangan waktu lampau yang jelas seperti last night."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I was thinking about your offer a lot last night."
+  ],
   "orders": [
    "Last night I thought about your offer a lot.",
    "I thought a lot about your offer last night.",
@@ -3032,7 +3127,7 @@
  },
  {
   "set": "irr5",
-  "promptId": "Kakek saya masih menyimpan semua surat lamanya.",
+  "promptId": "Kakek saya menyimpan semua surat lamanya sampai sekarang.",
   "prompt": "My grandfather has ___ (keep) all his old letters.",
   "hint": "has + V3",
   "ans": "My grandfather has kept all his old letters.",
@@ -3051,7 +3146,9 @@
     "Setelah has harus V3 (kept), bukan bentuk -s keeps."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My grandfather has saved all his old letters."
+  ]
  },
  {
   "set": "irr5",
@@ -3161,7 +3258,7 @@
   "wrong": [
    [
     "He shown us his new apartment last weekend.",
-    "Shown adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Shown adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "He show us his new apartment last weekend.",
@@ -3240,7 +3337,7 @@
    ],
    [
     "My mother hidden the snacks on the top shelf so my little brother couldn't find them.",
-    "Hidden adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Hidden adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "My mother hides the snacks on the top shelf so my little brother couldn't find them.",
@@ -3319,7 +3416,10 @@
     "Rise tidak beraturan; V3-nya risen, bukan rised."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The price of rice has increased again.",
+   "The price of rice has gone up again."
+  ]
  },
  {
   "set": "irr5",
@@ -3365,7 +3465,10 @@
     "Choose tidak beraturan; V3-nya chosen, bukan choosed."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Has your sister picked a university yet?",
+   "Has your sister selected a university yet?"
+  ]
  },
  {
   "set": "irr5",
@@ -3411,7 +3514,9 @@
     "Pasif memakai be (is), bukan does; does + V3 tidak gramatikal."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Excuse me, is this seat occupied?"
+  ]
  },
  {
   "set": "irr5",
@@ -3427,7 +3532,7 @@
    ],
    [
     "He given me his phone number before he left.",
-    "Given adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Given adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "He gives me his phone number before he left.",
@@ -3476,7 +3581,7 @@
    ],
    [
     "We fallen asleep in the middle of the movie last night.",
-    "Fallen adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Fallen adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "We fall asleep in the middle of the movie last night.",
@@ -3555,7 +3660,9 @@
     "Have/has/had + telling tidak gramatikal; yang benar have/has/had + V3 (told)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Have you informed your parents about the new job?"
+  ]
  },
  {
   "set": "irr5",
@@ -3623,7 +3730,7 @@
    ],
    [
     "Who eaten my sandwich? It was on my desk.",
-    "Eaten adalah V3; V3 tidak bisa berdiri sendiri tanpa have/has/had."
+    "Eaten adalah V3; V3 perlu kata bantu (have/has/had atau be)."
    ],
    [
     "Who did ate my sandwich? It was on my desk.",
@@ -3655,7 +3762,9 @@
     "Costing tidak bisa menjadi kata kerja utama tanpa be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The concert tickets were too much, so we didn't go."
+  ]
  },
  {
   "set": "irr5",
@@ -3678,7 +3787,10 @@
     "Have/has/had + running tidak gramatikal; yang benar have/has/had + V3 (run)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "He has been running this company for ten years.",
+   "He has managed this company for ten years."
+  ]
  },
  {
   "set": "irr5",
@@ -3701,6 +3813,8 @@
     "Setelah did/did not, kata kerja selalu V1 tanpa -s (forget), bukan forgets."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I hope you didn't forget to bring your passport."
+  ]
  }
 ]

@@ -39,7 +39,7 @@ describe.each(Object.keys(PRACTICE) as PracticeTopic[])("bank %s", (topic) => {
       (b) =>
         !fits(b.ans, b.prompt) ||
         b.wrong.length < 2 ||
-        (b.alt || []).some((a) => !fits(a, b.prompt)) ||
+        (b.alt || []).some((a) => !fits(a, b.prompt) || a === b.ans) ||
         // A wrong option the app would read as a right answer.
         b.wrong.some(
           ([w]) =>

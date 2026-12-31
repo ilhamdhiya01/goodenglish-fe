@@ -20,7 +20,9 @@
     "Can tidak memakai be (is) di depannya."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She is able to swim very well."
+  ]
  },
  {
   "set": "modal1",
@@ -43,7 +45,9 @@
     "Setelah can dipakai V1 (cook), bukan V2 (cooked)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I can make fried rice."
+  ]
  },
  {
   "set": "modal1",
@@ -66,7 +70,9 @@
     "Setelah can langsung V1 (drive), tanpa to."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My father is able to drive a truck."
+  ]
  },
  {
   "set": "modal1",
@@ -89,7 +95,9 @@
     "Setelah can langsung kata kerjanya (speak); be tidak diperlukan di sini."
    ]
   ],
-  "alt": []
+  "alt": [
+   "They are able to speak Mandarin."
+  ]
  },
  {
   "set": "modal1",
@@ -135,7 +143,9 @@
     "Setelah can dipakai V1 (see), bukan bentuk -ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Cats are able to see in the dark."
+  ]
  },
  {
   "set": "modal1",
@@ -159,7 +169,8 @@
    ]
   ],
   "alt": [
-   "You may use my phone."
+   "You may use my phone.",
+   "You are allowed to use my phone."
   ]
  },
  {
@@ -183,7 +194,10 @@
     "Setelah can't langsung V1 (find), tanpa to."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I am not able to find my keys.",
+   "I am unable to find my keys."
+  ]
  },
  {
   "set": "modal1",
@@ -206,7 +220,10 @@
     "Setelah can't langsung V1 (come), tanpa to."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "He is not able to come today.",
+   "He is unable to come today."
+  ],
   "orders": [
    "Today he can't come."
   ]
@@ -255,7 +272,10 @@
     "Setelah can't dipakai V1 (hear), bukan bentuk -ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "We are not able to hear you.",
+   "We are unable to hear you."
+  ]
  },
  {
   "set": "modal1",
@@ -278,7 +298,9 @@
     "Setelah can't langsung V1 (walk), tanpa to."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The baby is not able to walk yet."
+  ]
  },
  {
   "set": "modal1",
@@ -469,7 +491,8 @@
   ],
   "alt": [
    "You mustn't park here.",
-   "You may not park here."
+   "You may not park here.",
+   "You are not allowed to park here."
   ]
  },
  {
@@ -1071,7 +1094,8 @@
   ],
   "alt": [
    "You can't smoke inside this building.",
-   "You may not smoke inside this building."
+   "You may not smoke inside this building.",
+   "You are not allowed to smoke inside this building."
   ]
  },
  {
@@ -1096,7 +1120,8 @@
    ]
   ],
   "alt": [
-   "We can't be late for the meeting."
+   "We can't be late for the meeting.",
+   "We are not allowed to be late for the meeting."
   ]
  },
  {
@@ -1144,7 +1169,8 @@
    ]
   ],
   "alt": [
-   "You can't tell anyone. It is a secret."
+   "You can't tell anyone. It is a secret.",
+   "You are not allowed to tell anyone. It is a secret."
   ]
  },
  {
@@ -1672,7 +1698,7 @@
  },
  {
   "set": "modal3",
-  "promptId": "Anak-anak sebaiknya tidak menonton TV sampai larut malam.",
+  "promptId": "Anak-anak sebaiknya tidak menonton TV larut malam.",
   "prompt": "Children ___ (should / not) watch TV late at night.",
   "hint": "saran negatif",
   "ans": "Children shouldn't watch TV late at night.",
@@ -2352,26 +2378,26 @@
  {
   "set": "modal4",
   "promptId": "Kamu belum makan sejak pagi. Kamu pasti lapar.",
-  "prompt": "You haven't eaten since morning. You ___ (must / be) hungry.",
+  "prompt": "You haven't eaten since this morning. You ___ (must / be) hungry.",
   "hint": "menebak: yakin sekali",
-  "ans": "You haven't eaten since morning. You must be hungry.",
+  "ans": "You haven't eaten since this morning. You must be hungry.",
   "why": "Belum makan sejak pagi membuat kita yakin: must be hungry (pasti lapar).",
   "wrong": [
    [
-    "You haven't eaten since morning. You must hungry.",
+    "You haven't eaten since this morning. You must hungry.",
     "Hungry adalah kata sifat; setelah must harus ada be."
    ],
    [
-    "You haven't eaten since morning. You are must be hungry.",
+    "You haven't eaten since this morning. You are must be hungry.",
     "Must tidak memakai be (are) di depannya; cukup must be."
    ],
    [
-    "You haven't eaten since morning. You can't be hungry.",
+    "You haven't eaten since this morning. You can't be hungry.",
     "Can't be berarti tidak mungkin lapar, padahal belum makan sejak pagi."
    ]
   ],
   "alt": [
-   "You haven't eaten since morning. You have to be hungry."
+   "You haven't eaten since this morning. You have to be hungry."
   ]
  },
  {
@@ -2725,7 +2751,9 @@
     "Mustn't berarti tidak boleh; maksud kalimatnya dia bisa (mampu)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "He is able to speak three languages fluently."
+  ]
  },
  {
   "set": "modal4",
@@ -2774,7 +2802,8 @@
    ]
   ],
   "alt": [
-   "You may go home early today if your work is done."
+   "You may go home early today if your work is done.",
+   "You are allowed to go home early today if your work is done."
   ]
  },
  {
@@ -2800,7 +2829,8 @@
   ],
   "alt": [
    "This is a hospital. You can't be noisy here.",
-   "This is a hospital. You may not be noisy here."
+   "This is a hospital. You may not be noisy here.",
+   "This is a hospital. You are not allowed to be noisy here."
   ]
  },
  {
@@ -3546,7 +3576,9 @@
     "Setelah must have dipakai V3 (rained), bukan V1."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The streets are wet. It must have been raining last night."
+  ]
  },
  {
   "set": "modal5",
@@ -3645,26 +3677,28 @@
  {
   "set": "modal5",
   "promptId": "Tidak mungkin dia (lk) sudah menyelesaikan laporan itu. Dia baru mulai sejam lalu.",
-  "prompt": "He ___ (can / not / finish) the report already. He started an hour ago.",
+  "prompt": "He ___ (can / not / finish) the report already. He only started an hour ago.",
   "hint": "tidak mungkin sudah terjadi",
-  "ans": "He can't have finished the report already. He started an hour ago.",
+  "ans": "He can't have finished the report already. He only started an hour ago.",
   "why": "Yakin bahwa sesuatu tidak mungkin sudah terjadi: can't have + V3 (finished).",
   "wrong": [
    [
-    "He can't finished the report already. He started an hour ago.",
+    "He can't finished the report already. He only started an hour ago.",
     "Di antara can't dan V3 harus ada have: can't have finished."
    ],
    [
-    "He can't have finish the report already. He started an hour ago.",
+    "He can't have finish the report already. He only started an hour ago.",
     "Setelah can't have dipakai V3 (finished), bukan V1."
    ],
    [
-    "He can't had finished the report already. He started an hour ago.",
+    "He can't had finished the report already. He only started an hour ago.",
     "Setelah modal selalu have, bukan had: can't have finished."
    ]
   ],
   "alt": [
-   "He couldn't have finished the report already. He started an hour ago."
+   "He couldn't have finished the report already. He only started an hour ago.",
+   "He can't have completed the report already. He only started an hour ago.",
+   "He couldn't have completed the report already. He only started an hour ago."
   ]
  },
  {
@@ -3787,7 +3821,9 @@
     "Setelah should have dipakai V3 (come), bukan bentuk dengan -s."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The movie was great. You should have gone with us."
+  ]
  },
  {
   "set": "modal6",
@@ -3845,7 +3881,7 @@
   "set": "modal6",
   "promptId": "Paketnya tidak mungkin sudah sampai. Saya baru pesan tadi pagi.",
   "prompt": "The package ___ (can't / arrive) yet. I only ordered it this morning.",
-  "hint": "baru dipesan tadi pagi",
+  "hint": "baru dipesan tadi pagi, pakai have + V3",
   "ans": "The package can't have arrived yet. I only ordered it this morning.",
   "why": "Baru dipesan tadi pagi, jadi mustahil paketnya sudah sampai: can't have + V3 (arrived).",
   "wrong": [
@@ -3863,7 +3899,9 @@
    ]
   ],
   "alt": [
-   "The package couldn't have arrived yet. I only ordered it this morning."
+   "The package couldn't have arrived yet. I only ordered it this morning.",
+   "The package can't have come yet. I only ordered it this morning.",
+   "The package couldn't have come yet. I only ordered it this morning."
   ],
   "orders": []
  },
@@ -3884,8 +3922,8 @@
     "Setelah can't have dipakai V3 (spent), bukan V1."
    ],
    [
-    "You mustn't have spent all your salary already! It's only the fifth.",
-    "Mustn't have tidak dipakai untuk menebak; untuk mustahil pakai can't have spent."
+    "You can't had spent all your salary already! It's only the fifth.",
+    "Setelah can't selalu have, bukan had: can't have spent."
    ]
   ],
   "alt": [
@@ -3941,7 +3979,11 @@
    ]
   ],
   "alt": [
-   "The thief couldn't have come in through the window. It was locked from the inside."
+   "The thief couldn't have come in through the window. It was locked from the inside.",
+   "The thief can't have got in through the window. It was locked from the inside.",
+   "The thief can't have gotten in through the window. It was locked from the inside.",
+   "The thief couldn't have got in through the window. It was locked from the inside.",
+   "The thief couldn't have gotten in through the window. It was locked from the inside."
   ],
   "orders": []
  },
@@ -4001,7 +4043,7 @@
   "set": "modal6",
   "promptId": "Printernya tidak mungkin sudah kehabisan kertas. Saya baru mengisinya sepuluh menit lalu.",
   "prompt": "The printer ___ (can't / run) out of paper. I filled it ten minutes ago.",
-  "hint": "baru diisi tadi",
+  "hint": "baru diisi tadi, pakai have + V3",
   "ans": "The printer can't have run out of paper. I filled it ten minutes ago.",
   "why": "Kertas baru diisi sepuluh menit lalu, jadi mustahil sudah habis: can't have + V3 (run).",
   "wrong": [
@@ -4027,7 +4069,7 @@
   "set": "modal6",
   "promptId": "Bu Rina tidak mungkin mendengar bel pintu. Dia sedang pakai headphone.",
   "prompt": "Bu Rina ___ (couldn't / hear) the doorbell. She was wearing headphones.",
-  "hint": "dia pakai headphone",
+  "hint": "dia pakai headphone, bentuk have + V3",
   "ans": "Bu Rina couldn't have heard the doorbell. She was wearing headphones.",
   "why": "Bu Rina memakai headphone, jadi mustahil dia mendengar bel: couldn't have + V3 (heard).",
   "wrong": [
@@ -4071,7 +4113,9 @@
    ]
   ],
   "alt": [
-   "Fajar couldn't have eaten all that food alone. There was enough for ten people."
+   "Fajar couldn't have eaten all that food alone. There was enough for ten people.",
+   "Fajar can't have finished all that food alone. There was enough for ten people.",
+   "Fajar couldn't have finished all that food alone. There was enough for ten people."
   ],
   "orders": []
  },
@@ -4097,7 +4141,11 @@
    ]
   ],
   "alt": [
-   "The bus couldn't have left already. It's only 6.50 and it leaves at 7."
+   "The bus couldn't have left already. It's only 6.50 and it leaves at 7.",
+   "The bus can't have departed already. It's only 6.50 and it leaves at 7.",
+   "The bus couldn't have departed already. It's only 6.50 and it leaves at 7.",
+   "The bus can't have gone already. It's only 6.50 and it leaves at 7.",
+   "The bus couldn't have gone already. It's only 6.50 and it leaves at 7."
   ],
   "orders": []
  },
@@ -4151,7 +4199,10 @@
   ],
   "alt": [
    "The meeting room is empty. The meeting might have finished early.",
-   "The meeting room is empty. The meeting could have finished early."
+   "The meeting room is empty. The meeting could have finished early.",
+   "The meeting room is empty. The meeting may have ended early.",
+   "The meeting room is empty. The meeting might have ended early.",
+   "The meeting room is empty. The meeting could have ended early."
   ],
   "orders": []
  },
@@ -4159,7 +4210,7 @@
   "set": "modal6",
   "promptId": "Lina tidak membalas email saya. Mungkin emailnya masuk ke folder spam.",
   "prompt": "Lina didn't reply to my email. It ___ (might / end up) in her spam folder.",
-  "hint": "mungkin masuk spam",
+  "hint": "mungkin masuk spam, pakai have + V3",
   "ans": "Lina didn't reply to my email. It might have ended up in her spam folder.",
   "why": "Ini dugaan tentang alasan Lina belum membalas: might have + V3 (ended up).",
   "wrong": [
@@ -4178,7 +4229,10 @@
   ],
   "alt": [
    "Lina didn't reply to my email. It may have ended up in her spam folder.",
-   "Lina didn't reply to my email. It could have ended up in her spam folder."
+   "Lina didn't reply to my email. It could have ended up in her spam folder.",
+   "Lina didn't reply to my email. It might have landed in her spam folder.",
+   "Lina didn't reply to my email. It may have landed in her spam folder.",
+   "Lina didn't reply to my email. It could have landed in her spam folder."
   ],
   "orders": []
  },
@@ -4259,7 +4313,11 @@
   ],
   "alt": [
    "Nadia looks upset. She may have had an argument with her boss.",
-   "Nadia looks upset. She could have had an argument with her boss."
+   "Nadia looks upset. She could have had an argument with her boss.",
+   "Nadia looks upset. She might have just had an argument with her boss.",
+   "Nadia looks upset. She may have just had an argument with her boss.",
+   "Nadia looks upset. She could have just had an argument with her boss.",
+   "Nadia looks upset. She might just have had an argument with her boss."
   ],
   "orders": []
  },
@@ -4294,7 +4352,7 @@
   "set": "modal6",
   "promptId": "Reza terlambat. Mungkin dia terjebak macet di jalan.",
   "prompt": "Reza is late. He ___ (could / get) stuck in traffic on the way here.",
-  "hint": "mungkin kena macet",
+  "hint": "mungkin kena macet, pakai have + V3",
   "ans": "Reza is late. He could have got stuck in traffic on the way here.",
   "why": "Reza terlambat dan kita menduga penyebabnya macet: could have + V3 (got).",
   "wrong": [
@@ -4316,7 +4374,10 @@
    "Reza is late. He might have got stuck in traffic on the way here.",
    "Reza is late. He might have gotten stuck in traffic on the way here.",
    "Reza is late. He may have got stuck in traffic on the way here.",
-   "Reza is late. He may have gotten stuck in traffic on the way here."
+   "Reza is late. He may have gotten stuck in traffic on the way here.",
+   "Reza is late. He might have been stuck in traffic on the way here.",
+   "Reza is late. He may have been stuck in traffic on the way here.",
+   "Reza is late. He could have been stuck in traffic on the way here."
   ],
   "orders": []
  },
@@ -4324,7 +4385,7 @@
   "set": "modal6",
   "promptId": "Sebenarnya kita tidak perlu membawa makanan sebanyak itu. Yang datang cuma lima orang.",
   "prompt": "We ___ (needn't / bring) so much food. Only five people came.",
-  "hint": "sudah dibawa, ternyata tak perlu",
+  "hint": "sudah dibawa, ternyata tak perlu, pakai needn't have",
   "ans": "We needn't have brought so much food. Only five people came.",
   "why": "Makanan sudah dibawa tapi ternyata tidak perlu karena yang datang sedikit: needn't have + V3 (brought).",
   "wrong": [
@@ -4348,7 +4409,7 @@
   "set": "modal6",
   "promptId": "Sebenarnya saya tidak perlu naik taksi. Kantornya cuma lima menit jalan kaki.",
   "prompt": "I ___ (needn't / take) a taxi. The office was only a five-minute walk.",
-  "hint": "sudah naik, ternyata tak perlu",
+  "hint": "sudah naik, ternyata tak perlu, pakai needn't have",
   "ans": "I needn't have taken a taxi. The office was only a five-minute walk.",
   "why": "Taksi sudah dinaiki padahal kantornya dekat, jadi tidak perlu: needn't have + V3 (taken).",
   "wrong": [
@@ -4372,7 +4433,7 @@
   "set": "modal6",
   "promptId": "Kamu sebenarnya tidak perlu membelikan saya hadiah, tapi terima kasih banyak!",
   "prompt": "You ___ (needn't / buy) me a present, but thank you so much!",
-  "hint": "hadiah sudah dibeli",
+  "hint": "hadiah sudah dibeli, pakai needn't have",
   "ans": "You needn't have bought me a present, but thank you so much!",
   "why": "Hadiah sudah dibeli (ada thank you), tapi sebenarnya tidak perlu: needn't have + V3 (bought).",
   "wrong": [
@@ -4389,14 +4450,17 @@
     "Needn't tidak diikuti to: needn't have bought."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "You needn't have got me a present, but thank you so much!",
+   "You needn't have gotten me a present, but thank you so much!"
+  ],
   "orders": []
  },
  {
   "set": "modal6",
   "promptId": "Dia sebenarnya tidak perlu khawatir soal wawancaranya. Wawancaranya berjalan sangat lancar.",
   "prompt": "She ___ (needn't / worry) about the interview. It went really well.",
-  "hint": "sudah khawatir, ternyata tak perlu",
+  "hint": "sudah khawatir, ternyata tak perlu, pakai needn't have",
   "ans": "She needn't have worried about the interview. It went really well.",
   "why": "Dia sudah khawatir padahal wawancaranya lancar (went well): needn't have + V3 (worried).",
   "wrong": [
@@ -4409,8 +4473,8 @@
     "Setelah needn't have dipakai V3 (worried), bukan V1."
    ],
    [
-    "She didn't need to have worried about the interview. It went really well.",
-    "Didn't need to diikuti V1, bukan have + V3; yang benar needn't have worried."
+    "She needn't worried about the interview. It went really well.",
+    "Setelah needn't harus ada have sebelum V3: needn't have worried."
    ]
   ],
   "alt": [],
@@ -4420,7 +4484,7 @@
   "set": "modal6",
   "promptId": "Ayu sebenarnya tidak perlu mencuci mobil. Sejam kemudian hujan deras.",
   "prompt": "Ayu ___ (needn't / wash) the car. It rained heavily an hour later.",
-  "hint": "sudah dicuci, sia-sia",
+  "hint": "sudah dicuci, sia-sia, pakai needn't have",
   "ans": "Ayu needn't have washed the car. It rained heavily an hour later.",
   "why": "Ayu sudah mencuci mobil tapi sia-sia karena hujan sejam kemudian: needn't have + V3 (washed).",
   "wrong": [
@@ -4462,7 +4526,9 @@
    ]
   ],
   "alt": [
-   "The train was half empty, so we didn't have to book seats. We just got on and sat down."
+   "The train was half empty, so we didn't have to book seats. We just got on and sat down.",
+   "The train was half empty, so we didn't need to reserve seats. We just got on and sat down.",
+   "The train was half empty, so we didn't have to reserve seats. We just got on and sat down."
   ],
   "orders": []
  },
@@ -4505,8 +4571,8 @@
     "Needn't have berarti alarmnya sudah dipasang; padahal tidak: didn't need to set."
    ],
    [
-    "It was a public holiday, so I didn't need to have set an alarm. I slept until ten.",
-    "Didn't need to diikuti V1, bukan have + V3: didn't need to set."
+    "It was a public holiday, so I didn't need set an alarm. I slept until ten.",
+    "Need sebagai kata kerja biasa diikuti to: didn't need to set."
    ],
    [
     "It was a public holiday, so I didn't needed to set an alarm. I slept until ten.",
@@ -4540,7 +4606,8 @@
    ]
   ],
   "alt": [
-   "Mira already knew the way, so she didn't have to use Google Maps."
+   "Mira already knew the way, so she didn't have to use Google Maps.",
+   "Mira already knew the way, so she didn't need Google Maps."
   ],
   "orders": []
  },
@@ -4566,28 +4633,30 @@
    ]
   ],
   "alt": [
-   "The hotel included breakfast, so we didn't have to look for a café in the morning."
+   "The hotel included breakfast, so we didn't have to look for a café in the morning.",
+   "The hotel included breakfast, so we didn't need to search for a café in the morning.",
+   "The hotel included breakfast, so we didn't have to search for a café in the morning."
   ],
   "orders": []
  },
  {
   "set": "modal7",
-  "promptId": "Kalau klien menolak drafnya, kami pasti terpaksa menulis ulang seluruh proposal di akhir pekan.",
-  "prompt": "If the client had rejected the draft, we ___ (would / have to / rewrite) the whole proposal over the weekend.",
-  "hint": "terpaksa, tapi tidak terjadi",
-  "ans": "If the client had rejected the draft, we would have had to rewrite the whole proposal over the weekend.",
-  "why": "Pengandaian masa lampau (had rejected) tentang kewajiban yang tidak terjadi: would have had to + V1 (rewrite).",
+  "promptId": "Kalau klien waktu itu menolak drafnya, akhir pekan lalu kami pasti terpaksa menulis ulang seluruh proposal.",
+  "prompt": "If the client had rejected the draft, we ___ (would / have to / rewrite) the whole proposal last weekend.",
+  "hint": "terpaksa, tapi tidak terjadi, pakai have to",
+  "ans": "If the client had rejected the draft, we would have had to rewrite the whole proposal last weekend.",
+  "why": "Last weekend sudah lewat dan penolakannya tidak terjadi, jadi pakai would have had to + V1 (rewrite).",
   "wrong": [
    [
-    "If the client had rejected the draft, we would have to rewrite the whole proposal over the weekend.",
-    "Would have to untuk pengandaian masa kini; klausa if memakai had rejected, jadi would have had to rewrite."
+    "If the client had rejected the draft, we would have to rewrite the whole proposal last weekend.",
+    "Last weekend sudah lewat, jadi would have had to rewrite. Would have to dipakai untuk sekarang atau nanti."
    ],
    [
-    "If the client had rejected the draft, we would had to rewrite the whole proposal over the weekend.",
+    "If the client had rejected the draft, we would had to rewrite the whole proposal last weekend.",
     "Setelah would harus have, bukan had: would have had to rewrite."
    ],
    [
-    "If the client had rejected the draft, we would have had to rewritten the whole proposal over the weekend.",
+    "If the client had rejected the draft, we would have had to rewritten the whole proposal last weekend.",
     "Setelah to selalu V1: would have had to rewrite."
    ]
   ],
@@ -4598,7 +4667,7 @@
   "set": "modal7",
   "promptId": "Tanpa dana tambahan, klinik di Kupang itu pasti terpaksa menutup bangsal malamnya tahun lalu.",
   "prompt": "Without the extra funding, the clinic in Kupang ___ (would / have to / close) its night ward last year.",
-  "hint": "terpaksa tutup, tapi tidak",
+  "hint": "terpaksa tutup, tapi tidak, pakai have to",
   "ans": "Without the extra funding, the clinic in Kupang would have had to close its night ward last year.",
   "why": "Ada 'last year' dan pengandaian 'without the extra funding' yang tidak terjadi: would have had to + V1 (close).",
   "wrong": [
@@ -4620,22 +4689,22 @@
  },
  {
   "set": "modal7",
-  "promptId": "Seandainya feri dibatalkan, delegasi itu terpaksa menginap semalam lagi di Labuan Bajo.",
-  "prompt": "Had the ferry been canceled, the delegation ___ (would / have to / stay) another night in Labuan Bajo.",
-  "hint": "terpaksa menginap, andai saja",
-  "ans": "Had the ferry been canceled, the delegation would have had to stay another night in Labuan Bajo.",
-  "why": "Had the ferry been canceled adalah pengandaian masa lampau (inversi if), jadi kewajibannya would have had to + V1 (stay).",
+  "promptId": "Seandainya feri malam itu dibatalkan, delegasi itu terpaksa menginap semalam lagi di Labuan Bajo.",
+  "prompt": "Had the ferry been canceled that night, the delegation ___ (would / have to / stay) another night in Labuan Bajo.",
+  "hint": "andai lampau, terpaksa menginap, pakai have to",
+  "ans": "Had the ferry been canceled that night, the delegation would have had to stay another night in Labuan Bajo.",
+  "why": "Had the ferry been canceled that night adalah pengandaian masa lampau (inversi if), jadi kewajibannya would have had to + V1 (stay).",
   "wrong": [
    [
-    "Had the ferry been canceled, the delegation would have to stayed another night in Labuan Bajo.",
+    "Had the ferry been canceled that night, the delegation would have to stayed another night in Labuan Bajo.",
     "Setelah to selalu V1, dan pengandaian lampau butuh have had: would have had to stay."
    ],
    [
-    "Had the ferry been canceled, the delegation would had to stay another night in Labuan Bajo.",
+    "Had the ferry been canceled that night, the delegation would had to stay another night in Labuan Bajo.",
     "Setelah would harus have, bukan had: would have had to stay."
    ],
    [
-    "Had the ferry been canceled, the delegation would have had to stayed another night in Labuan Bajo.",
+    "Had the ferry been canceled that night, the delegation would have had to stayed another night in Labuan Bajo.",
     "Setelah to selalu V1 (stay), bukan V2."
    ]
   ],
@@ -4644,23 +4713,23 @@
  },
  {
   "set": "modal7",
-  "promptId": "Kalau Pak Rudi tidak menandatangani izinnya tepat waktu, kontraktor pasti terpaksa menghentikan pekerjaan jembatan.",
-  "prompt": "If Pak Rudi hadn't signed the permit in time, the contractor ___ (would / have to / stop) work on the bridge.",
-  "hint": "terpaksa berhenti, tapi tidak",
-  "ans": "If Pak Rudi hadn't signed the permit in time, the contractor would have had to stop work on the bridge.",
-  "why": "Klausa if memakai hadn't signed (lampau, tidak terjadi), jadi hasilnya would have had to + V1 (stop).",
+  "promptId": "Kalau Pak Rudi tidak menandatangani izinnya tepat waktu, bulan lalu kontraktor pasti terpaksa menghentikan pekerjaan jembatan.",
+  "prompt": "If Pak Rudi hadn't signed the permit in time, the contractor ___ (would / have to / stop) work on the bridge last month.",
+  "hint": "terpaksa berhenti, tapi tidak, pakai have to",
+  "ans": "If Pak Rudi hadn't signed the permit in time, the contractor would have had to stop work on the bridge last month.",
+  "why": "Last month sudah lewat dan itu tidak terjadi, jadi pakai would have had to + V1 (stop).",
   "wrong": [
    [
-    "If Pak Rudi hadn't signed the permit in time, the contractor would have had stopped work on the bridge.",
+    "If Pak Rudi hadn't signed the permit in time, the contractor would have had stopped work on the bridge last month.",
     "Have to tidak boleh kehilangan to, dan setelah to pakai V1: would have had to stop."
    ],
    [
-    "If Pak Rudi hadn't signed the permit in time, the contractor would has had to stop work on the bridge.",
+    "If Pak Rudi hadn't signed the permit in time, the contractor would has had to stop work on the bridge last month.",
     "Setelah would selalu have, bukan has: would have had to stop."
    ],
    [
-    "If Pak Rudi hadn't signed the permit in time, the contractor would have to stop work on the bridge.",
-    "Would have to untuk pengandaian masa kini; klausa if-nya lampau (hadn't signed), jadi would have had to stop."
+    "If Pak Rudi hadn't signed the permit in time, the contractor would have to stop work on the bridge last month.",
+    "Last month sudah lewat, jadi would have had to stop. Would have to dipakai untuk sekarang atau nanti."
    ]
   ],
   "alt": [],
@@ -4670,7 +4739,7 @@
   "set": "modal7",
   "promptId": "Jangan terlalu cepat menyalahkan Sari. Angkanya sangat mungkin sudah salah sebelum sampai ke mejanya.",
   "prompt": "Don't blame Sari too quickly. The figures ___ (might well / be) wrong before they reached her desk.",
-  "hint": "sangat mungkin, masa lampau",
+  "hint": "sangat mungkin, masa lampau, pakai modal + well",
   "ans": "Don't blame Sari too quickly. The figures might well have been wrong before they reached her desk.",
   "why": "'Before they reached her desk' menunjukkan masa lampau; dugaan kuat memakai might well have + V3 (been).",
   "wrong": [
@@ -4687,14 +4756,17 @@
     "Well diletakkan langsung setelah might: might well have been."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Don't blame Sari too quickly. The figures may well have been wrong before they reached her desk.",
+   "Don't blame Sari too quickly. The figures could well have been wrong before they reached her desk."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Sang menteri sangat mungkin sudah tahu soal kebocoran itu sebelum pers tahu.",
   "prompt": "The minister ___ (might well / know) about the leak before the press did.",
-  "hint": "sangat mungkin sudah tahu",
+  "hint": "sangat mungkin sudah tahu, pakai modal + well",
   "ans": "The minister might well have known about the leak before the press did.",
   "why": "Dugaan kuat tentang masa lampau (before the press did): might well have + V3 (known).",
   "wrong": [
@@ -4711,14 +4783,17 @@
     "Setelah modal tidak boleh V2; untuk masa lampau pakai might well have known."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The minister may well have known about the leak before the press did.",
+   "The minister could well have known about the leak before the press did."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Melihat betapa lelahnya dia, Andi sangat mungkin terlewat kesalahan di tabel ketiga.",
   "prompt": "Given how tired he looked, Andi ___ (might well / miss) the error in the third table.",
-  "hint": "sangat mungkin terlewat",
+  "hint": "sangat mungkin terlewat, pakai modal + well",
   "ans": "Given how tired he looked, Andi might well have missed the error in the third table.",
   "why": "Dugaan kuat tentang kejadian lampau (he looked tired): might well have + V3 (missed).",
   "wrong": [
@@ -4735,14 +4810,19 @@
     "Bentuk 'must well' tidak ada; dugaan kuat memakai might well have missed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Given how tired he looked, Andi may well have missed the error in the third table.",
+   "Given how tired he looked, Andi could well have missed the error in the third table.",
+   "Given how tired he looked, Andi might well have overlooked the error in the third table.",
+   "Given how tired he looked, Andi may well have overlooked the error in the third table."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Tidak ada yang mengangkat telepon di cabang Medan; para staf sangat mungkin sudah pulang lebih awal karena libur.",
   "prompt": "Nobody answered the phone at the Medan branch; the staff ___ (might well / go) home early for the holiday.",
-  "hint": "sangat mungkin sudah pulang",
+  "hint": "sangat mungkin sudah pulang, pakai modal + well",
   "ans": "Nobody answered the phone at the Medan branch; the staff might well have gone home early for the holiday.",
   "why": "Telepon tidak diangkat (lampau), jadi dugaan kuatnya might well have + V3 (gone).",
   "wrong": [
@@ -4759,110 +4839,113 @@
     "Might well go untuk dugaan masa kini atau nanti; teleponnya sudah tidak diangkat, jadi might well have gone."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Nobody answered the phone at the Medan branch; the staff may well have gone home early for the holiday.",
+   "Nobody answered the phone at the Medan branch; the staff could well have gone home early for the holiday."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
-  "promptId": "Rapatnya tidak menghasilkan apa-apa. Lebih baik tadi kami tetap di meja saja.",
-  "prompt": "The meeting achieved nothing. We ___ (may as well / stay) at our desks.",
-  "hint": "lebih baik tadi begitu saja",
-  "ans": "The meeting achieved nothing. We may as well have stayed at our desks.",
-  "why": "Rapatnya sia-sia, jadi 'lebih baik tadi' tetap di meja: may as well have + V3 (stayed).",
+  "promptId": "Rapatnya tidak menghasilkan apa-apa. Sama saja seandainya tadi kami tetap di meja.",
+  "prompt": "The meeting achieved nothing. We ___ (might as well / stay) at our desks.",
+  "hint": "hasilnya sama saja",
+  "ans": "The meeting achieved nothing. We might as well have stayed at our desks.",
+  "why": "Yang dilakukan ternyata sia-sia, jadi hasilnya sama saja seandainya melakukan yang lain: might as well have + V3 (stayed).",
   "wrong": [
    [
-    "The meeting achieved nothing. We may as well stayed at our desks.",
-    "Di antara may as well dan V3 harus ada have: may as well have stayed."
+    "The meeting achieved nothing. We might as well stayed at our desks.",
+    "Di antara might as well dan V3 harus ada have: might as well have stayed."
    ],
    [
-    "The meeting achieved nothing. We may as well have stay at our desks.",
+    "The meeting achieved nothing. We might as well have stay at our desks.",
     "Setelah have harus V3: stayed."
    ],
    [
-    "The meeting achieved nothing. We may well have stayed at our desks.",
-    "May well have berarti 'sangat mungkin sudah'; untuk 'lebih baik tadi saja' pakai may as well have stayed."
+    "The meeting achieved nothing. We might well have stayed at our desks.",
+    "Might well have berarti 'sangat mungkin sudah'; untuk 'sama saja seandainya' pakai might as well have stayed."
    ]
   ],
   "alt": [
-   "The meeting achieved nothing. We might as well have stayed at our desks."
+   "The meeting achieved nothing. We may as well have stayed at our desks."
   ],
   "orders": []
  },
  {
   "set": "modal7",
-  "promptId": "Ujung-ujungnya tidak ada yang membaca laporannya, jadi lebih baik saya tidak usah menulisnya saja.",
-  "prompt": "Nobody read the report in the end, so I ___ (may as well / not / write) it.",
-  "hint": "lebih baik tadi tidak usah",
-  "ans": "Nobody read the report in the end, so I may as well not have written it.",
-  "why": "Laporan sudah ditulis tapi tak dibaca, jadi 'lebih baik tadi tidak usah': may as well not have + V3 (written).",
+  "promptId": "Ujung-ujungnya tidak ada yang membaca laporannya, jadi sama saja seandainya saya tidak menulisnya.",
+  "prompt": "Nobody read the report in the end, so I ___ (might as well / not / write) it.",
+  "hint": "hasilnya sama saja",
+  "ans": "Nobody read the report in the end, so I might as well not have written it.",
+  "why": "Yang dilakukan ternyata sia-sia, jadi hasilnya sama saja seandainya itu tidak dilakukan: might as well not have + V3 (written).",
   "wrong": [
    [
-    "Nobody read the report in the end, so I may as well not have wrote it.",
+    "Nobody read the report in the end, so I might as well not have wrote it.",
     "Wrote adalah V2; setelah have harus V3: written."
    ],
    [
-    "Nobody read the report in the end, so I may not as well have written it.",
-    "Not diletakkan setelah may as well: may as well not have written."
+    "Nobody read the report in the end, so I might not as well have written it.",
+    "Not diletakkan setelah might as well: might as well not have written."
    ],
    [
-    "Nobody read the report in the end, so I may as well not written it.",
-    "Di antara not dan V3 harus ada have: may as well not have written."
+    "Nobody read the report in the end, so I might as well not written it.",
+    "Di antara not dan V3 harus ada have: might as well not have written."
    ]
   ],
   "alt": [
-   "Nobody read the report in the end, so I might as well not have written it."
+   "Nobody read the report in the end, so I may as well not have written it."
   ],
   "orders": []
  },
  {
   "set": "modal7",
-  "promptId": "Keretanya terlambat sekali, sampai-sampai lebih baik kami menyetir sendiri ke Bandung.",
-  "prompt": "The train was so delayed that we ___ (may as well / drive) to Bandung ourselves.",
-  "hint": "lebih baik tadi menyetir",
-  "ans": "The train was so delayed that we may as well have driven to Bandung ourselves.",
-  "why": "Keretanya sudah sangat terlambat, jadi 'lebih baik tadi' menyetir sendiri: may as well have + V3 (driven).",
+  "promptId": "Keretanya terlambat sekali, sampai-sampai sama saja seandainya kami menyetir sendiri ke Bandung.",
+  "prompt": "The train was so delayed that we ___ (might as well / drive) to Bandung ourselves.",
+  "hint": "hasilnya sama saja",
+  "ans": "The train was so delayed that we might as well have driven to Bandung ourselves.",
+  "why": "Yang dilakukan ternyata sia-sia, jadi hasilnya sama saja seandainya melakukan yang lain: might as well have + V3 (driven).",
   "wrong": [
    [
-    "The train was so delayed that we may as well have drove to Bandung ourselves.",
+    "The train was so delayed that we might as well have drove to Bandung ourselves.",
     "Drove adalah V2; setelah have harus V3: driven."
    ],
    [
-    "The train was so delayed that we may as well drove to Bandung ourselves.",
-    "Setelah modal tidak boleh V2; pakai may as well have driven."
+    "The train was so delayed that we might as well drove to Bandung ourselves.",
+    "Setelah modal tidak boleh V2; pakai might as well have driven."
    ],
    [
-    "The train was so delayed that we may well have driven to Bandung ourselves.",
-    "May well have berarti 'sangat mungkin sudah'; untuk 'lebih baik tadi' pakai may as well have driven."
+    "The train was so delayed that we might well have driven to Bandung ourselves.",
+    "Might well have berarti 'sangat mungkin sudah'; untuk 'sama saja seandainya' pakai might as well have driven."
    ]
   ],
   "alt": [
-   "The train was so delayed that we might as well have driven to Bandung ourselves."
+   "The train was so delayed that we may as well have driven to Bandung ourselves."
   ],
   "orders": []
  },
  {
   "set": "modal7",
-  "promptId": "Vendornya mengabaikan semua masukan, jadi tim hukum lebih baik mengirim halaman kosong saja.",
-  "prompt": "The vendor ignored every comment, so the legal team ___ (may as well / send) a blank page.",
-  "hint": "sia-sia, lebih baik kosong",
-  "ans": "The vendor ignored every comment, so the legal team may as well have sent a blank page.",
-  "why": "Masukan sudah dikirim tapi diabaikan, jadi 'lebih baik tadi' kirim halaman kosong: may as well have + V3 (sent).",
+  "promptId": "Vendornya mengabaikan semua masukan, jadi sama saja seandainya tim hukum mengirim halaman kosong.",
+  "prompt": "The vendor ignored every comment, so the legal team ___ (might as well / send) a blank page.",
+  "hint": "hasilnya sama saja",
+  "ans": "The vendor ignored every comment, so the legal team might as well have sent a blank page.",
+  "why": "Yang dilakukan ternyata sia-sia, jadi hasilnya sama saja seandainya melakukan yang lain: might as well have + V3 (sent).",
   "wrong": [
    [
-    "The vendor ignored every comment, so the legal team may as well have send a blank page.",
+    "The vendor ignored every comment, so the legal team might as well have send a blank page.",
     "Setelah have harus V3: sent."
    ],
    [
-    "The vendor ignored every comment, so the legal team may as well sent a blank page.",
-    "Di antara may as well dan V3 harus ada have: may as well have sent."
+    "The vendor ignored every comment, so the legal team might as well sent a blank page.",
+    "Di antara might as well dan V3 harus ada have: might as well have sent."
    ],
    [
-    "The vendor ignored every comment, so the legal team may as well had sent a blank page.",
-    "Setelah modal selalu have, bukan had: may as well have sent."
+    "The vendor ignored every comment, so the legal team might as well had sent a blank page.",
+    "Setelah modal selalu have, bukan had: might as well have sent."
    ]
   ],
   "alt": [
-   "The vendor ignored every comment, so the legal team might as well have sent a blank page."
+   "The vendor ignored every comment, so the legal team may as well have sent a blank page."
   ],
   "orders": []
  },
@@ -4894,7 +4977,7 @@
   "set": "modal7",
   "promptId": "Para auditor hampir tidak mungkin mengabaikan celah sejelas itu di pembukuan.",
   "prompt": "The auditors ___ (could hardly / ignore) such an obvious gap in the accounts.",
-  "hint": "hampir mustahil diabaikan",
+  "hint": "hampir mustahil diabaikan, pakai hardly have + V3",
   "ans": "The auditors could hardly have ignored such an obvious gap in the accounts.",
   "why": "Celahnya begitu jelas sehingga hampir mustahil diabaikan di masa lampau: could hardly have + V3 (ignored).",
   "wrong": [
@@ -4942,7 +5025,7 @@
   "set": "modal7",
   "promptId": "Waktunya benar-benar buruk: servernya mati saat pidato langsung presiden.",
   "prompt": "The timing ___ (could hardly / be) worse: the server crashed during the president's live address.",
-  "hint": "hampir mustahil lebih buruk",
+  "hint": "hampir mustahil lebih buruk, hardly have + V3",
   "ans": "The timing could hardly have been worse: the server crashed during the president's live address.",
   "why": "Servernya mati di masa lampau (crashed), jadi penilaiannya could hardly have + V3 (been).",
   "wrong": [
@@ -4984,7 +5067,9 @@
    ]
   ],
   "alt": [
-   "When the director walked in at ten, the interns were chatting in the pantry; they should have checked the guest list."
+   "When the director walked in at ten, the interns were chatting in the pantry; they should have checked the guest list.",
+   "When the director walked in at ten, the interns were chatting in the pantry; they were supposed to be checking the guest list.",
+   "When the director walked in at ten, the interns were chatting in the pantry; they ought to have been checking the guest list."
   ],
   "orders": []
  },
@@ -5010,7 +5095,9 @@
    ]
   ],
   "alt": [
-   "Rizal was scrolling through his phone during the safety briefing when he should have listened."
+   "Rizal was scrolling through his phone during the safety briefing when he should have listened.",
+   "Rizal was scrolling through his phone during the safety briefing when he was supposed to be listening.",
+   "Rizal was scrolling through his phone during the safety briefing when he ought to have been listening."
   ],
   "orders": []
  },
@@ -5036,7 +5123,9 @@
    ]
   ],
   "alt": [
-   "You should not have been driving so fast when the police stopped you on the toll road."
+   "You should not have been driving so fast when the police stopped you on the toll road.",
+   "You shouldn't have been going so fast when the police stopped you on the toll road.",
+   "You ought not to have been driving so fast when the police stopped you on the toll road."
   ],
   "orders": []
  },
@@ -5063,7 +5152,9 @@
   ],
   "alt": [
    "The guard was asleep at 2 a.m. He should have been patrolling the warehouse.",
-   "The guard was asleep at 2 a.m. He ought to have patrolled the warehouse."
+   "The guard was asleep at 2 a.m. He ought to have patrolled the warehouse.",
+   "The guard was asleep at 2 a.m. He should have patrolled the warehouse.",
+   "The guard was asleep at 2 a.m. He was supposed to be patrolling the warehouse."
   ],
   "orders": []
  },
@@ -5071,7 +5162,7 @@
   "set": "modal7",
   "promptId": "Setelah semalaman menerjemahkan kontrak, Fajar tahu bahwa sebenarnya dia tidak perlu repot: klien sudah menyewa agensi.",
   "prompt": "Having spent the whole night translating the contract, Fajar learned that he ___ (needn't / bother): the client had already hired an agency.",
-  "hint": "sudah repot, ternyata sia-sia",
+  "hint": "sudah repot, ternyata sia-sia, pakai needn't have",
   "ans": "Having spent the whole night translating the contract, Fajar learned that he needn't have bothered: the client had already hired an agency.",
   "why": "Fajar sudah repot menerjemahkan, tapi ternyata tidak perlu: needn't have + V3 (bothered).",
   "wrong": [
@@ -5097,7 +5188,7 @@
   "set": "modal7",
   "promptId": "Karena tempat acaranya sudah menyediakan proyektor, Lina, yang membawa proyektornya jauh-jauh dari Depok, sebenarnya tidak perlu membawanya.",
   "prompt": "Since the venue already provided a projector, Lina, who had carried hers all the way from Depok, ___ (needn't / bring) it.",
-  "hint": "sudah dibawa, ternyata tak perlu",
+  "hint": "sudah dibawa, ternyata tak perlu, pakai needn't have",
   "ans": "Since the venue already provided a projector, Lina, who had carried hers all the way from Depok, needn't have brought it.",
   "why": "Lina sudah membawa proyektornya, padahal tidak perlu: needn't have + V3 (brought).",
   "wrong": [
@@ -5122,28 +5213,28 @@
  {
   "set": "modal7",
   "promptId": "Pidato menteri sudah diterjemahkan, jadi para juru bahasa, yang bersiaga sejak pagi, tidak perlu bekerja sama sekali.",
-  "prompt": "The minister's speech was already translated, so the interpreters, who had been on standby all morning, ___ (not need / work) at all.",
+  "prompt": "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, ___ (not need / work) at all.",
   "hint": "tidak perlu dan tidak dilakukan",
-  "ans": "The minister's speech was already translated, so the interpreters, who had been on standby all morning, didn't need to work at all.",
+  "ans": "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, didn't need to work at all.",
   "why": "Mereka memang tidak bekerja karena tidak perlu: didn't need to + V1 (work).",
   "wrong": [
    [
-    "The minister's speech was already translated, so the interpreters, who had been on standby all morning, needn't have worked at all.",
+    "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, needn't have worked at all.",
     "Needn't have berarti sudah dilakukan tapi sia-sia; padahal mereka tidak bekerja: didn't need to work."
    ],
    [
-    "The minister's speech was already translated, so the interpreters, who had been on standby all morning, didn't needed to work at all.",
+    "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, didn't needed to work at all.",
     "Setelah didn't, need kembali ke V1: didn't need to work."
    ],
    [
-    "The minister's speech was already translated, so the interpreters, who had been on standby all morning, didn't need work at all.",
+    "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, didn't need work at all.",
     "Need sebagai kata kerja biasa diikuti to: didn't need to work."
    ]
   ],
   "alt": [
-   "The minister's speech was already translated, so the interpreters, who had been on standby all morning, did not need to work at all.",
-   "The minister's speech was already translated, so the interpreters, who had been on standby all morning, didn't have to work at all.",
-   "The minister's speech was already translated, so the interpreters, who had been on standby all morning, did not have to work at all."
+   "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, did not need to work at all.",
+   "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, didn't have to work at all.",
+   "The minister's speech had already been translated, so the interpreters, who had been on standby all morning, did not have to work at all."
   ],
   "orders": []
  },
@@ -5179,7 +5270,7 @@
   "set": "modal7",
   "promptId": "Rina buru-buru ke bandara naik taksi yang mahal sekali, ternyata penerbangannya ditunda; sebenarnya dia tidak perlu terburu-buru.",
   "prompt": "Rina rushed to the airport in a taxi that cost a fortune, only to find that the flight was delayed; she ___ (needn't / hurry).",
-  "hint": "sudah buru-buru, ternyata sia-sia",
+  "hint": "sudah buru-buru, ternyata sia-sia, pakai needn't have",
   "ans": "Rina rushed to the airport in a taxi that cost a fortune, only to find that the flight was delayed; she needn't have hurried.",
   "why": "Rina sudah terburu-buru, tapi ternyata tidak perlu karena pesawatnya ditunda: needn't have + V3 (hurried).",
   "wrong": [
@@ -5197,7 +5288,8 @@
    ]
   ],
   "alt": [
-   "Rina rushed to the airport in a taxi that cost a fortune, only to find that the flight was delayed; she need not have hurried."
+   "Rina rushed to the airport in a taxi that cost a fortune, only to find that the flight was delayed; she need not have hurried.",
+   "Rina rushed to the airport in a taxi that cost a fortune, only to find that the flight was delayed; she needn't have rushed."
   ],
   "orders": []
  },
@@ -5233,7 +5325,7 @@
   "set": "modal7",
   "promptId": "Terminal baru itu semestinya dibuka bulan Maret, tetapi pembukaannya ditunda setelah banjir.",
   "prompt": "The new terminal ___ (be to / open) in March, but the opening was postponed after the flood.",
-  "hint": "rencana lampau yang batal",
+  "hint": "rencana lampau yang batal, pakai be to",
   "ans": "The new terminal was to have opened in March, but the opening was postponed after the flood.",
   "why": "Rencana di masa lampau yang akhirnya tidak terjadi memakai was to have + V3 (opened).",
   "wrong": [
@@ -5250,14 +5342,18 @@
     "Subjeknya tunggal (the new terminal), jadi was, bukan were."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The new terminal was to open in March, but the opening was postponed after the flood.",
+   "The new terminal was to be opened in March, but the opening was postponed after the flood.",
+   "The new terminal was to have been opened in March, but the opening was postponed after the flood."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Bu Wulan semestinya memimpin KTT itu, tetapi dia jatuh sakit sehari sebelumnya.",
   "prompt": "Bu Wulan ___ (be to / chair) the summit, but she fell ill the day before.",
-  "hint": "dijadwalkan, tapi batal",
+  "hint": "dijadwalkan, tapi batal, pakai be to",
   "ans": "Bu Wulan was to have chaired the summit, but she fell ill the day before.",
   "why": "Rencana lampau yang batal karena dia sakit: was to have + V3 (chaired).",
   "wrong": [
@@ -5274,14 +5370,18 @@
     "Ceritanya lampau (fell ill), jadi was, bukan is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Bu Wulan was to chair the summit, but she fell ill the day before.",
+   "Bu Wulan was to have led the summit, but she fell ill the day before.",
+   "Bu Wulan was to lead the summit, but she fell ill the day before."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Kedua menteri semestinya menandatangani perjanjian itu di Jakarta, tetapi upacaranya dibatalkan.",
   "prompt": "The two ministers ___ (be to / sign) the agreement in Jakarta, but the ceremony was called off.",
-  "hint": "rencana bersama yang batal",
+  "hint": "rencana bersama yang batal, pakai be to",
   "ans": "The two ministers were to have signed the agreement in Jakarta, but the ceremony was called off.",
   "why": "Subjeknya jamak dan rencananya batal: were to have + V3 (signed).",
   "wrong": [
@@ -5298,14 +5398,16 @@
     "Kurang have; rencana yang batal memakai were to have signed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The two ministers were to sign the agreement in Jakarta, but the ceremony was called off."
+  ],
   "orders": []
  },
  {
   "set": "modal7",
   "promptId": "Laporan itu semestinya diterbitkan Jumat lalu, tetapi editor menemukan kesalahan serius.",
   "prompt": "The report ___ (be to / publish) last Friday, but the editors found a serious error.",
-  "hint": "rencana pasif yang batal",
+  "hint": "rencana pasif yang batal, pakai be to",
   "ans": "The report was to have been published last Friday, but the editors found a serious error.",
   "why": "Laporan diterbitkan orang lain (pasif) dan rencananya batal: was to have been + V3 (published).",
   "wrong": [
@@ -5322,7 +5424,9 @@
     "Kurang have; bentuknya was to have been published."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The report was to be published last Friday, but the editors found a serious error."
+  ],
   "orders": []
  }
 ]

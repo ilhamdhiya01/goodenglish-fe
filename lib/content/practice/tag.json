@@ -730,7 +730,7 @@
   "set": "tag2",
   "promptId": "A: Aku suka durian. B: Aku juga.",
   "prompt": "A: I love durian. B: ___ (so / I).",
-  "hint": "setuju, kalimat positif",
+  "hint": "setuju, kalimat positif, mulai dengan So",
   "ans": "A: I love durian. B: So do I.",
   "why": "Love tidak punya kata bantu, jadi pakai do: So do I. Versi santainya Me too.",
   "wrong": [
@@ -840,7 +840,7 @@
   "set": "tag2",
   "promptId": "A: Rina ke Bali bulan lalu. B: Dewi juga.",
   "prompt": "A: Rina went to Bali last month. B: ___ (so / Dewi).",
-  "hint": "setuju, lampau positif",
+  "hint": "setuju, lampau positif, mulai dengan So",
   "ans": "A: Rina went to Bali last month. B: So did Dewi.",
   "why": "Went lampau tanpa kata bantu, jadi pakai did: So did Dewi.",
   "wrong": [
@@ -866,7 +866,7 @@
   "set": "tag2",
   "promptId": "A: Budi sudah pernah ke Jepang. B: Anton juga.",
   "prompt": "A: Budi has been to Japan. B: ___ (so / Anton).",
-  "hint": "setuju, present perfect",
+  "hint": "setuju, present perfect, mulai dengan So",
   "ans": "A: Budi has been to Japan. B: So has Anton.",
   "why": "Kalimat A positif dengan has, jadi jawabannya so + has + subjek. Subjeknya Anton, jadi tetap has.",
   "wrong": [
@@ -890,7 +890,7 @@
  },
  {
   "set": "tag2",
-  "promptId": "A: Kakakku tidak makan daging. B: Adikku juga tidak.",
+  "promptId": "A: Kakakku tidak makan daging. B: Adik perempuanku juga tidak.",
   "prompt": "A: My brother doesn't eat meat. B: ___ (neither / my sister).",
   "hint": "setuju, kalimat negatif",
   "ans": "A: My brother doesn't eat meat. B: Neither does my sister.",
@@ -911,7 +911,9 @@
   ],
   "alt": [
    "A: My brother doesn't eat meat. B: Nor does my sister.",
-   "A: My brother doesn't eat meat. B: My sister doesn't either."
+   "A: My brother doesn't eat meat. B: My sister doesn't either.",
+   "A: My brother doesn't eat meat. B: Neither does my younger sister.",
+   "A: My brother doesn't eat meat. B: Neither does my little sister."
   ],
   "orders": []
  },
@@ -974,7 +976,7 @@
   "set": "tag2",
   "promptId": "A: Apa nanti sore akan hujan? B: Kayaknya iya.",
   "prompt": "A: Will it rain this afternoon? B: ___ (think / so).",
-  "hint": "jawaban pendek, dugaan ya",
+  "hint": "jawaban pendek, dugaan ya, pakai think",
   "ans": "A: Will it rain this afternoon? B: I think so.",
   "why": "So menggantikan seluruh jawaban (it will rain), jadi cukup I think so.",
   "wrong": [
@@ -998,7 +1000,7 @@
   "set": "tag2",
   "promptId": "A: Tokonya buka hari Minggu? B: Mudah-mudahan iya.",
   "prompt": "A: Is the shop open on Sunday? B: ___ (hope / so).",
-  "hint": "jawaban pendek, harapan ya",
+  "hint": "jawaban pendek, harapan ya, pakai hope",
   "ans": "A: Is the shop open on Sunday? B: I hope so.",
   "why": "So menggantikan seluruh jawaban (it is open), jadi cukup I hope so.",
   "wrong": [
@@ -1015,14 +1017,16 @@
     "That harus diikuti kalimat lengkap; untuk jawaban pendek pakai so: I hope so."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "A: Is the shop open on Sunday? B: Let's hope so."
+  ],
   "orders": []
  },
  {
   "set": "tag2",
   "promptId": "A: Apa penerbangannya akan ditunda? B: Mudah-mudahan tidak.",
   "prompt": "A: Will the flight be delayed? B: ___ (hope / not).",
-  "hint": "jawaban pendek, harapan tidak",
+  "hint": "jawaban pendek, harapan tidak, pakai hope",
   "ans": "A: Will the flight be delayed? B: I hope not.",
   "why": "Not menggantikan jawaban negatif (it won't be delayed), jadi cukup I hope not.",
   "wrong": [
@@ -1039,14 +1043,16 @@
     "Not sudah menggantikan seluruh jawaban, tanpa so: I hope not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "A: Will the flight be delayed? B: Let's hope not."
+  ],
   "orders": []
  },
  {
   "set": "tag2",
   "promptId": "A: Pak Hadi ikut rapat? B: Kayaknya tidak.",
   "prompt": "A: Is Pak Hadi coming to the meeting? B: ___ (don't / think).",
-  "hint": "jawaban pendek, dugaan tidak",
+  "hint": "jawaban pendek, dugaan tidak, pakai think",
   "ans": "A: Is Pak Hadi coming to the meeting? B: I don't think so.",
   "why": "Untuk dugaan negatif, yang paling umum I don't think so; so menggantikan seluruh jawaban.",
   "wrong": [
@@ -1064,7 +1070,8 @@
    ]
   ],
   "alt": [
-   "A: Is Pak Hadi coming to the meeting? B: I think not."
+   "A: Is Pak Hadi coming to the meeting? B: I think not.",
+   "A: Is Pak Hadi coming to the meeting? B: I don't think he is."
   ],
   "orders": []
  },
@@ -1072,7 +1079,7 @@
   "set": "tag2",
   "promptId": "A: Kita dapat kontraknya? B: Sayangnya tidak.",
   "prompt": "A: Did we get the contract? B: ___ (afraid / not).",
-  "hint": "kabar buruk, sopan",
+  "hint": "kabar buruk, sopan, pakai afraid",
   "ans": "A: Did we get the contract? B: I'm afraid not.",
   "why": "I'm afraid not menyampaikan jawaban 'tidak' yang mengecewakan dengan sopan.",
   "wrong": [
@@ -1089,14 +1096,16 @@
     "I'm not afraid berarti 'aku tidak takut'; untuk kabar buruk pakai I'm afraid not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "A: Did we get the contract? B: I'm afraid we didn't."
+  ],
   "orders": []
  },
  {
   "set": "tag2",
   "promptId": "A: Kita harus lembur malam ini? B: Sayangnya iya.",
   "prompt": "A: Do we have to work overtime tonight? B: ___ (afraid / so).",
-  "hint": "kabar buruk, jawaban ya",
+  "hint": "kabar buruk, jawaban ya, pakai afraid",
   "ans": "A: Do we have to work overtime tonight? B: I'm afraid so.",
   "why": "I'm afraid so menyampaikan jawaban 'iya' yang tidak menyenangkan dengan sopan.",
   "wrong": [
@@ -1113,14 +1122,16 @@
     "It tidak bisa menggantikan jawabannya; pakai so: I'm afraid so."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "A: Do we have to work overtime tonight? B: I'm afraid we do."
+  ],
   "orders": []
  },
  {
   "set": "tag2",
   "promptId": "Aku baru bikin kopi. Mau?",
   "prompt": "I just made coffee. ___ (want / some)?",
-  "hint": "ellipsis, tawaran santai",
+  "hint": "ellipsis, tawaran santai, pakai want",
   "ans": "I just made coffee. Want some?",
   "why": "Do you want some? disingkat jadi Want some?; do dan you dibuang, kata kerjanya tetap want.",
   "wrong": [
@@ -1138,7 +1149,8 @@
    ]
   ],
   "alt": [
-   "I just made coffee. Do you want some?"
+   "I just made coffee. Do you want some?",
+   "I just made coffee. You want some?"
   ],
   "orders": []
  },
@@ -1146,7 +1158,7 @@
   "set": "tag2",
   "promptId": "A: Makan siang di warung dekat kantor, yuk. B: Oke, boleh.",
   "prompt": "A: Let's have lunch at the warung near the office. B: ___ (sound / good).",
-  "hint": "ellipsis, setuju",
+  "hint": "ellipsis, setuju, pakai sound",
   "ans": "A: Let's have lunch at the warung near the office. B: Sounds good.",
   "why": "That sounds good disingkat jadi Sounds good; that dibuang, tapi sounds tetap memakai -s.",
   "wrong": [
@@ -1164,7 +1176,9 @@
    ]
   ],
   "alt": [
-   "A: Let's have lunch at the warung near the office. B: That sounds good."
+   "A: Let's have lunch at the warung near the office. B: That sounds good.",
+   "A: Let's have lunch at the warung near the office. B: Sounds great.",
+   "A: Let's have lunch at the warung near the office. B: That sounds great."
   ],
   "orders": []
  },
@@ -1190,13 +1204,18 @@
    ]
   ],
   "alt": [
-   "A: Have you finished the slides? B: Not yet. I'm almost done."
+   "A: Have you finished the slides? B: Not yet. I'm almost done.",
+   "A: Have you finished the slides? B: Not yet. Almost finished.",
+   "A: Have you finished the slides? B: Not yet. Nearly done.",
+   "A: Have you finished the slides? B: Not yet. Nearly finished.",
+   "A: Have you finished the slides? B: Not yet. I'm almost finished.",
+   "A: Have you finished the slides? B: Not yet. I'm nearly done."
   ],
   "orders": []
  },
  {
   "set": "tag2",
-  "promptId": "A: Sinta bisa main gitar. B: Kakaknya juga.",
+  "promptId": "A: Sinta bisa main gitar. B: Kakak laki-lakinya juga.",
   "prompt": "A: Sinta can play the guitar. B: ___ (so / her brother).",
   "hint": "setuju, kalimat dengan can",
   "ans": "A: Sinta can play the guitar. B: So can her brother.",
@@ -1216,7 +1235,10 @@
    ]
   ],
   "alt": [
-   "A: Sinta can play the guitar. B: Her brother can too."
+   "A: Sinta can play the guitar. B: Her brother can too.",
+   "A: Sinta can play the guitar. B: So can her older brother.",
+   "A: Sinta can play the guitar. B: So can her big brother.",
+   "A: Sinta can play the guitar. B: Her older brother can too."
   ],
   "orders": []
  },
@@ -1298,7 +1320,10 @@
   ],
   "alt": [
    "A: Our team didn't hit the target this month. B: Nor did ours.",
-   "A: Our team didn't hit the target this month. B: Ours didn't either."
+   "A: Our team didn't hit the target this month. B: Ours didn't either.",
+   "A: Our team didn't hit the target this month. B: Neither did our team.",
+   "A: Our team didn't hit the target this month. B: Nor did our team.",
+   "A: Our team didn't hit the target this month. B: Our team didn't either."
   ],
   "orders": []
  },
@@ -1334,7 +1359,7 @@
   "set": "tag2",
   "promptId": "A: Pak Joko kerja dari rumah setiap Jumat. B: Manajerku juga.",
   "prompt": "A: Pak Joko works from home on Fridays. B: ___ (so / my manager).",
-  "hint": "setuju, orang ketiga tunggal",
+  "hint": "setuju, orang ketiga tunggal, mulai dengan So",
   "ans": "A: Pak Joko works from home on Fridays. B: So does my manager.",
   "why": "Works tidak punya kata bantu, dan my manager orang ketiga tunggal, jadi pakai does: So does my manager.",
   "wrong": [
@@ -1387,7 +1412,7 @@
   "set": "tag2",
   "promptId": "A: Menurutmu bos akan setuju? B: Kurasa iya.",
   "prompt": "A: Do you think the boss will agree? B: ___ (suppose / so).",
-  "hint": "jawaban pendek, dugaan ya",
+  "hint": "jawaban pendek, dugaan ya, pakai suppose",
   "ans": "A: Do you think the boss will agree? B: I suppose so.",
   "why": "So menggantikan seluruh jawaban (the boss will agree), jadi cukup I suppose so.",
   "wrong": [
@@ -1411,7 +1436,7 @@
   "set": "tag2",
   "promptId": "A: Kamu bisa datang ke reuni di Semarang? B: Sayangnya tidak. Aku harus kerja.",
   "prompt": "A: Can you come to the reunion in Semarang? B: ___ (afraid / not). I have to work.",
-  "hint": "menolak dengan sopan",
+  "hint": "menolak dengan sopan, pakai afraid",
   "ans": "A: Can you come to the reunion in Semarang? B: I'm afraid not. I have to work.",
   "why": "I'm afraid not menolak dengan sopan; not menggantikan I can't come.",
   "wrong": [
@@ -1428,7 +1453,9 @@
     "Afraid adalah kata sifat, jadi butuh am ('m): I'm afraid not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "A: Can you come to the reunion in Semarang? B: I'm afraid I can't. I have to work."
+  ],
   "orders": []
  },
  {
@@ -1454,7 +1481,10 @@
   ],
   "alt": [
    "A: My laptop isn't charging. B: Nor is mine.",
-   "A: My laptop isn't charging. B: Mine isn't either."
+   "A: My laptop isn't charging. B: Mine isn't either.",
+   "A: My laptop isn't charging. B: Neither is my laptop.",
+   "A: My laptop isn't charging. B: Nor is my laptop.",
+   "A: My laptop isn't charging. B: My laptop isn't either."
   ],
   "orders": []
  },
@@ -1480,7 +1510,8 @@
    ]
   ],
   "alt": [
-   "A: Fajar has never tried gudeg. B: Nor has Maya."
+   "A: Fajar has never tried gudeg. B: Nor has Maya.",
+   "A: Fajar has never tried gudeg. B: Maya hasn't either."
   ],
   "orders": []
  },

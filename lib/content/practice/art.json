@@ -735,7 +735,7 @@
   "set": "art2",
   "promptId": "Saya membeli sebuah jaket, tetapi jaket itu terlalu kecil.",
   "prompt": "I bought a jacket, but ___ (a / an / the) jacket is too small.",
-  "hint": "sudah disebut sebelumnya",
+  "hint": "pakai artikel, sudah disebut sebelumnya",
   "ans": "I bought a jacket, but the jacket is too small.",
   "why": "Jaketnya sudah disebut (a jacket), jadi penyebutan kedua memakai the.",
   "wrong": [
@@ -812,7 +812,7 @@
   "set": "art2",
   "promptId": "Sari mengirimi saya sebuah pesan. Saya membaca pesan itu tadi pagi.",
   "prompt": "Sari sent me a message. I read ___ (a / an / the) message this morning.",
-  "hint": "sudah disebut sebelumnya",
+  "hint": "pakai artikel, sudah disebut sebelumnya",
   "ans": "Sari sent me a message. I read the message this morning.",
   "why": "Pesannya sudah disebut di kalimat pertama, jadi the message.",
   "wrong": [
@@ -886,7 +886,7 @@
   "set": "art2",
   "promptId": "Kami menemukan sebuah hotel di internet, tetapi hotel itu penuh.",
   "prompt": "We found a hotel online, but ___ (a / an / the) hotel was full.",
-  "hint": "hotel yang tadi disebut",
+  "hint": "pakai artikel, hotel yang tadi disebut",
   "ans": "We found a hotel online, but the hotel was full.",
   "why": "Hotelnya sudah disebut (a hotel), jadi penyebutan kedua memakai the.",
   "wrong": [
@@ -1120,7 +1120,7 @@
   "set": "art2",
   "promptId": "Ibu sedang memasak di dapur.",
   "prompt": "Mom is cooking in ___ (a / an / the) kitchen.",
-  "hint": "dapur di rumah sendiri",
+  "hint": "pakai artikel, dapur di rumah sendiri",
   "ans": "Mom is cooking in the kitchen.",
   "why": "Yang dimaksud dapur di rumah itu, jadi sudah jelas yang mana → the kitchen.",
   "wrong": [
@@ -1565,7 +1565,7 @@
   "set": "art3",
   "promptId": "Kata orang, uang tidak bisa membeli kebahagiaan.",
   "prompt": "They say ___ (a / an / the / —) money cannot buy happiness.",
-  "hint": "uang secara umum",
+  "hint": "perlu artikel atau tidak? uang secara umum",
   "ans": "They say money cannot buy happiness.",
   "why": "Uang secara umum (tak terhitung) → tanpa artikel.",
   "wrong": [
@@ -2063,7 +2063,7 @@
   "set": "art3",
   "promptId": "Bisakah kamu memberi makan anjing-anjing itu selama saya pergi?",
   "prompt": "Could you feed ___ (a / an / the / —) dogs while I am away?",
-  "hint": "anjing tertentu, jamak",
+  "hint": "perlu artikel atau tidak? anjing tertentu, jamak",
   "ans": "Could you feed the dogs while I am away?",
   "why": "Anjingnya spesifik (anjing-anjing yang sama-sama kita tahu), jadi the dogs.",
   "wrong": [
@@ -2112,7 +2112,7 @@
   "set": "art3",
   "promptId": "Tolong beri tahu anak-anak itu bahwa makan malam sudah siap.",
   "prompt": "Please tell ___ (a / an / the / —) children that dinner is ready.",
-  "hint": "anak-anak tertentu",
+  "hint": "perlu artikel atau tidak? anak-anak tertentu",
   "ans": "Please tell the children that dinner is ready.",
   "why": "Anak-anak yang dimaksud jelas (anak-anak di rumah itu), jadi the children.",
   "wrong": [
@@ -2204,7 +2204,9 @@
     "Ejaannya salah: y diganti i lalu ditambah es → cities."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We visited many towns in Java last year."
+  ],
   "orders": [
    "Last year we visited many cities in Java."
   ]
@@ -2520,7 +2522,9 @@
    ]
   ],
   "alt": [
-   "How much baggage do you have?"
+   "How much baggage do you have?",
+   "How many bags do you have?",
+   "How many pieces of luggage do you have?"
   ]
  },
  {
@@ -2729,7 +2733,8 @@
   "alt": [
    "I have two items of luggage to check in.",
    "I have two pieces of baggage to check in.",
-   "I have two bags to check in."
+   "I have two bags to check in.",
+   "I have two suitcases to check in."
   ]
  },
  {

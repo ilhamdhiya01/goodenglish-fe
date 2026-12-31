@@ -2179,7 +2179,8 @@
   "alt": [
    "The new printer is a lot faster than the old one.",
    "The new printer is far faster than the old one.",
-   "The new printer is way faster than the old one."
+   "The new printer is way faster than the old one.",
+   "The new printer is so much faster than the old one."
   ]
  },
  {
@@ -2206,7 +2207,8 @@
   "alt": [
    "Plane tickets are much more expensive during Lebaran.",
    "Plane tickets are far more expensive during Lebaran.",
-   "Plane tickets are way more expensive during Lebaran."
+   "Plane tickets are way more expensive during Lebaran.",
+   "Plane tickets are so much more expensive during Lebaran."
   ]
  },
  {
@@ -2484,7 +2486,8 @@
    ]
   ],
   "alt": [
-   "This route is less busy than the main road."
+   "This route is less busy than the main road.",
+   "This route is less congested than the main road."
   ]
  },
  {
@@ -2579,7 +2582,9 @@
     "Setelah the best tidak bisa ada an, dan kata bendanya harus jamak: one of the best employees."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She is one of the best workers in our company."
+  ]
  },
  {
   "set": "comp4",
@@ -2674,7 +2679,9 @@
    ]
   ],
   "alt": [
-   "Of the three hotels, this one is most comfortable."
+   "Of the three hotels, this one is most comfortable.",
+   "Of the three hotels, this one is the comfiest.",
+   "Of the three hotels, this one is comfiest."
   ]
  },
  {

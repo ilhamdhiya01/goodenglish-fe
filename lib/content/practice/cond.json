@@ -348,7 +348,9 @@
     "V2 di klausa if dipakai untuk khayalan (bersama would); di sini akibatnya memakai will, jadi klausa if memakai present simple: goes."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If the price comes down, I will buy that phone."
+  ],
   "orders": [
    "I will buy that phone if the price goes down."
   ]
@@ -405,7 +407,10 @@
   ],
   "alt": [
    "If we leave late, we may get stuck in traffic.",
-   "If we leave late, we could get stuck in traffic."
+   "If we leave late, we could get stuck in traffic.",
+   "If we leave late, we might be stuck in traffic.",
+   "If we leave late, we may be stuck in traffic.",
+   "If we leave late, we could be stuck in traffic."
   ],
   "orders": [
    "We might get stuck in traffic if we leave late."
@@ -513,7 +518,9 @@
   ],
   "alt": [
    "We will have dinner after Dad comes home.",
-   "We will have dinner after Dad arrives home."
+   "We will have dinner after Dad arrives home.",
+   "We will have dinner after Dad returns home.",
+   "We will have dinner after Dad is home."
   ],
   "orders": [
    "After Dad gets home, we will have dinner."
@@ -700,7 +707,9 @@
    ]
   ],
   "alt": [
-   "If you tell her the truth, she is not going to be angry."
+   "If you tell her the truth, she is not going to be angry.",
+   "If you tell her the truth, she will not get angry.",
+   "If you tell her the truth, she is not going to get angry."
   ],
   "orders": [
    "She will not be angry if you tell her the truth."
@@ -870,7 +879,7 @@
   "set": "cond2",
   "promptId": "Seandainya saya jadi kamu, saya tidak akan membeli mobil bekas itu.",
   "prompt": "If I ___ (be) you, I would not buy that used car.",
-  "hint": "be untuk khayalan",
+  "hint": "be untuk khayalan, bentuk baku",
   "ans": "If I were you, I would not buy that used car.",
   "why": "Untuk khayalan, be menjadi were untuk semua subjek: If I were you.",
   "wrong": [
@@ -1050,7 +1059,9 @@
     "Setelah did not dipakai V1 (have), bukan V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I did not need to work today, I would go swimming."
+  ],
   "orders": [
    "I would go swimming if I did not have to work today."
   ]
@@ -1296,7 +1307,7 @@
  },
  {
   "set": "cond2",
-  "promptId": "Seandainya Andi tidak begitu sering merokok, dia akan lebih sehat.",
+  "promptId": "Seandainya Andi tidak merokok sebanyak itu, dia akan lebih sehat.",
   "prompt": "If Andi ___ (not / smoke) so much, he would be healthier.",
   "hint": "klausa if negatif, khayalan",
   "ans": "If Andi did not smoke so much, he would be healthier.",
@@ -1369,7 +1380,8 @@
   ],
   "alt": [
    "If I knew how to cook, I would not eat out every day.",
-   "If I were able to cook, I would not eat out every day."
+   "If I were able to cook, I would not eat out every day.",
+   "If I was able to cook, I would not eat out every day."
   ],
   "orders": [
    "I would not eat out every day if I could cook."
@@ -1483,7 +1495,7 @@
   "set": "cond2",
   "promptId": "Seandainya kamu bertanya dengan sopan, dia (pr) mungkin akan membantumu.",
   "prompt": "If you asked her politely, she ___ (might / help) you.",
-  "hint": "akibat: mungkin (khayalan)",
+  "hint": "akibat: mungkin, pakai might",
   "ans": "If you asked her politely, she might help you.",
   "why": "Akibat khayalan yang tidak pasti memakai might + V1.",
   "wrong": [
@@ -1549,7 +1561,9 @@
     "Setelah would not dipakai V1 (worry), bukan V-ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I were you, I would not be worried about that."
+  ],
   "orders": [
    "I would not worry about that if I were you."
   ]
@@ -1815,7 +1829,9 @@
     "V3 dari pay adalah paid, bukan payed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If we had booked the tickets earlier, we could have paid less."
+  ],
   "orders": [
    "We might have paid less if we had booked the tickets earlier."
   ]
@@ -1841,7 +1857,9 @@
     "Setelah would langsung V1 tanpa to: would be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had studied medicine, I would already be a doctor now."
+  ],
   "orders": [
    "I would be a doctor now if I had studied medicine."
   ]
@@ -1983,27 +2001,29 @@
  {
   "set": "cond3",
   "promptId": "Seandainya tadi malam saya tidur lebih awal, sekarang saya tidak akan mengantuk.",
-  "prompt": "If I had slept earlier last night, I ___ (not / be) sleepy now.",
+  "prompt": "If I had gone to bed earlier last night, I ___ (not / be) sleepy now.",
   "hint": "syarat lampau, akibat sekarang",
-  "ans": "If I had slept earlier last night, I would not be sleepy now.",
-  "why": "Syaratnya tadi malam (had slept) tetapi akibatnya sekarang (now), jadi would not + be.",
+  "ans": "If I had gone to bed earlier last night, I would not be sleepy now.",
+  "why": "Syaratnya tadi malam (had gone) tetapi akibatnya sekarang (now), jadi would not + be.",
   "wrong": [
    [
-    "If I had slept earlier last night, I will not be sleepy now.",
+    "If I had gone to bed earlier last night, I will not be sleepy now.",
     "Will untuk kemungkinan nyata; ini akibat khayalan dari syarat lampau yang tidak terjadi, jadi pakai would."
    ],
    [
-    "If I had slept earlier last night, I would not been sleepy now.",
+    "If I had gone to bed earlier last night, I would not been sleepy now.",
     "Setelah would not dipakai V1 (be), bukan V3 (been)."
    ],
    [
-    "If I had slept earlier last night, I would not sleepy now.",
+    "If I had gone to bed earlier last night, I would not sleepy now.",
     "Sebelum kata sifat (sleepy) harus ada be: would not be sleepy."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had gone to bed earlier last night, I would not feel sleepy now."
+  ],
   "orders": [
-   "I would not be sleepy now if I had slept earlier last night."
+   "I would not be sleepy now if I had gone to bed earlier last night."
   ]
  },
  {
@@ -2132,7 +2152,9 @@
    ]
   ],
   "alt": [
-   "If you had not helped me, I would not have been able to finish the report."
+   "If you had not helped me, I would not have been able to finish the report.",
+   "If you had not helped me, I could not have completed the report.",
+   "If you had not helped me, I would not have been able to complete the report."
   ],
   "orders": [
    "I could not have finished the report if you had not helped me."
@@ -2450,7 +2472,8 @@
   ],
   "alt": [
    "I wish I could go to your wedding, but I have to work.",
-   "I wish I were able to come to your wedding, but I have to work."
+   "I wish I were able to come to your wedding, but I have to work.",
+   "I wish I was able to come to your wedding, but I have to work."
   ]
  },
  {
@@ -2640,7 +2663,8 @@
    ]
   ],
   "alt": [
-   "Dimas wishes he were able to work from home, but his boss says no."
+   "Dimas wishes he were able to work from home, but his boss says no.",
+   "Dimas wishes he was able to work from home, but his boss says no."
   ]
  },
  {
@@ -2768,7 +2792,8 @@
   ],
   "alt": [
    "We will not renew the contract unless they reduce the price.",
-   "We will not renew the contract unless they cut the price."
+   "We will not renew the contract unless they cut the price.",
+   "We will not renew the contract unless they decrease the price."
   ],
   "orders": [
    "Unless they lower the price, we will not renew the contract."
@@ -2825,7 +2850,9 @@
    ]
   ],
   "alt": [
-   "I will let you know as soon as the manager has made a decision."
+   "I will let you know as soon as the manager has made a decision.",
+   "I will let you know as soon as the manager takes a decision.",
+   "I will let you know as soon as the manager has taken a decision."
   ],
   "orders": [
    "As soon as the manager makes a decision, I will let you know."
@@ -2930,7 +2957,9 @@
     "Present simple menyatakan kenyataan; akibat dari khayalan memakai would not + V1."
    ]
   ],
-  "alt": []
+  "alt": [
+   "If the internet here were faster, I would not be complaining about it."
+  ]
  },
  {
   "set": "cond4",
@@ -3110,7 +3139,9 @@
     "Am menyatakan kenyataan; ini akibat khayalan dari syarat yang tidak terjadi, jadi pakai would be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had kept taking English lessons, I would feel more confident now."
+  ],
   "orders": [
    "I would be more confident now if I had kept taking English lessons."
   ]
@@ -3162,7 +3193,9 @@
     "Sebelum kata sifat (hungry) harus ada be: would not be so hungry."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had eaten breakfast this morning, I would not feel so hungry now."
+  ],
   "orders": [
    "I would not be so hungry now if I had eaten breakfast this morning."
   ]
@@ -3177,7 +3210,7 @@
   "wrong": [
    [
     "If I had taken that job, I would have lived in Jakarta now.",
-    "Would have + V3 untuk akibat lampau; ada kata now, jadi pakai would live."
+    "Would have + V3 untuk akibat yang sudah lewat; ada kata now, jadi pakai would live."
    ],
    [
     "If I had taken that job, I will live in Jakarta now.",
@@ -3188,7 +3221,9 @@
     "Setelah would langsung V1 (live), bukan V2/V3."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had taken that job, I would be living in Jakarta now."
+  ],
   "orders": [
    "I would live in Jakarta now if I had taken that job."
   ]
@@ -3229,7 +3264,7 @@
   "wrong": [
    [
     "If Sari had saved more money last year, she would not have needed a loan now.",
-    "Would have + V3 untuk akibat lampau; akibatnya terjadi sekarang (now), jadi pakai would + V1."
+    "Would have + V3 untuk akibat yang sudah lewat; akibatnya terjadi sekarang (now), jadi pakai would + V1."
    ],
    [
     "If Sari had saved more money last year, she will not need a loan now.",
@@ -3264,33 +3299,37 @@
     "Have + V3 bukan bentuk pengandaian; pakai had booked."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If we had reserved the hotel earlier, we would have a room tonight."
+  ],
   "orders": [
    "We would have a room tonight if we had booked the hotel earlier."
   ]
  },
  {
   "set": "cond5",
-  "promptId": "Seandainya Dimas tidur lebih awal, hari ini dia tidak secapek ini.",
-  "prompt": "If Dimas had gone to bed earlier, he ___ (not / feel) so tired today.",
-  "hint": "perasaan hari ini",
-  "ans": "If Dimas had gone to bed earlier, he would not feel so tired today.",
-  "why": "Syaratnya tadi malam (had gone), tapi capeknya hari ini (today), jadi pakai would not + V1.",
+  "promptId": "Seandainya Dimas tidur lebih awal, sekarang dia tidak secapek ini.",
+  "prompt": "If Dimas had gone to bed earlier, he ___ (not / feel) so tired right now.",
+  "hint": "perasaan sekarang",
+  "ans": "If Dimas had gone to bed earlier, he would not feel so tired right now.",
+  "why": "Syaratnya tadi malam (had gone), tapi capeknya sekarang (right now), jadi pakai would not + V1.",
   "wrong": [
    [
-    "If Dimas had gone to bed earlier, he would not have felt so tired today.",
-    "Would have + V3 untuk akibat lampau; capeknya hari ini (today), jadi pakai would not feel."
+    "If Dimas had gone to bed earlier, he would not have felt so tired right now.",
+    "Would have + V3 untuk akibat yang sudah lewat; capeknya sekarang (right now), jadi pakai would not feel."
    ],
    [
-    "If Dimas had gone to bed earlier, he will not feel so tired today.",
+    "If Dimas had gone to bed earlier, he will not feel so tired right now.",
     "Will untuk kemungkinan nyata; ini andai-andai, jadi pakai would not feel."
    ],
    [
-    "If Dimas had gone to bed earlier, he would not felt so tired today.",
+    "If Dimas had gone to bed earlier, he would not felt so tired right now.",
     "Setelah would not langsung V1 (feel), bukan V2/V3."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If Dimas had gone to bed earlier, he would not be so tired right now."
+  ],
   "orders": []
  },
  {
@@ -3314,7 +3353,10 @@
     "Setelah could langsung V1 (work), bukan V2/V3."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If Andi had learned English as a child, he would be able to work abroad now.",
+   "If Andi had learned English as a child, he could be working abroad now."
+  ],
   "orders": [
    "Andi could work abroad now if he had learned English as a child."
   ]
@@ -3375,7 +3417,7 @@
   "set": "cond5",
   "promptId": "Seandainya Putri pindah ke Bandung, mungkin sekarang dia lebih bahagia.",
   "prompt": "If Putri had moved to Bandung, she ___ (might / be) happier now.",
-  "hint": "kemungkinan sekarang",
+  "hint": "kemungkinan sekarang, pakai might",
   "ans": "If Putri had moved to Bandung, she might be happier now.",
   "why": "Syaratnya di masa lalu (had moved), akibatnya sekarang (now), jadi pakai might + V1.",
   "wrong": [
@@ -3409,7 +3451,7 @@
   "wrong": [
    [
     "If you had listened to the doctor, you would have been healthier now.",
-    "Would have + V3 untuk akibat lampau; ada kata now, jadi pakai would be."
+    "Would have + V3 untuk akibat yang sudah lewat; ada kata now, jadi pakai would be."
    ],
    [
     "If you had listened to the doctor, you will be healthier now.",
@@ -3446,7 +3488,9 @@
     "Has + V3 bukan bentuk pengandaian; pakai had fixed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If Fajar had repaired the roof last month, water would not be coming in now."
+  ],
   "orders": []
  },
  {
@@ -3470,7 +3514,10 @@
     "Setelah would not perlu be sebelum V-ing: would not be sitting."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If we had left the office on time, we would not be stuck in this traffic jam right now.",
+   "If we had left the office on time, we would not be in this traffic jam right now."
+  ],
   "orders": [
    "We would not be sitting in this traffic jam right now if we had left the office on time."
   ]
@@ -3485,7 +3532,7 @@
   "wrong": [
    [
     "If Maya had accepted Reza's proposal, she would have lived in Medan with him now.",
-    "Would have + V3 untuk akibat lampau; akibatnya terjadi sekarang (now), jadi pakai would + V1."
+    "Would have + V3 untuk akibat yang sudah lewat; akibatnya terjadi sekarang (now), jadi pakai would + V1."
    ],
    [
     "If Maya had accepted Reza's proposal, she will live in Medan with him now.",
@@ -3537,7 +3584,7 @@
   "wrong": [
    [
     "If Nadia had not lost her passport last week, she would have attended the conference in Singapore right now.",
-    "Would have + V3 untuk akibat lampau; ada right now, jadi pakai would be attending."
+    "Would have + V3 untuk akibat yang sudah lewat; ada right now, jadi pakai would be attending."
    ],
    [
     "If Nadia had not lost her passport last week, she will attend the conference in Singapore right now.",
@@ -3549,7 +3596,9 @@
    ]
   ],
   "alt": [
-   "If Nadia had not lost her passport last week, she could be attending the conference in Singapore right now."
+   "If Nadia had not lost her passport last week, she could be attending the conference in Singapore right now.",
+   "If Nadia had not lost her passport last week, she would be participating in the conference in Singapore right now.",
+   "If Nadia had not lost her passport last week, she would be taking part in the conference in Singapore right now."
   ],
   "orders": []
  },
@@ -3610,7 +3659,7 @@
  },
  {
   "set": "cond5",
-  "promptId": "Seandainya Sari bisa bahasa Jepang, dia pasti paham pemandu wisata di Kyoto minggu lalu.",
+  "promptId": "Seandainya Sari bisa bahasa Jepang, dia pasti paham omongan pemandu wisata di Kyoto minggu lalu.",
   "prompt": "If Sari spoke Japanese, she ___ (understand) the tour guide in Kyoto last week.",
   "hint": "akibat minggu lalu",
   "ans": "If Sari spoke Japanese, she would have understood the tour guide in Kyoto last week.",
@@ -3689,7 +3738,7 @@
  },
  {
   "set": "cond5",
-  "promptId": "Seandainya rumahmu lebih dekat ke kantor, kamu tidak akan telat tadi pagi.",
+  "promptId": "Seandainya kamu tinggal lebih dekat ke kantor, kamu tidak akan telat tadi pagi.",
   "prompt": "If you ___ (live) closer to the office, you wouldn't have been late this morning.",
   "hint": "klausa if, keadaan sekarang",
   "ans": "If you lived closer to the office, you wouldn't have been late this morning.",
@@ -3737,7 +3786,9 @@
    ]
   ],
   "alt": [
-   "If our team were bigger, we could have finished the project last month."
+   "If our team were bigger, we could have finished the project last month.",
+   "If our team were bigger, we would have completed the project last month.",
+   "If our team were bigger, we could have completed the project last month."
   ],
   "orders": [
    "We would have finished the project last month if our team were bigger."
@@ -3790,7 +3841,11 @@
     "Setelah could harus ada have dulu sebelum V3: could have driven."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If I had a car, I could have taken you to the airport yesterday.",
+   "If I had a car, I would have been able to drive you to the airport yesterday.",
+   "If I had a car, I would have been able to take you to the airport yesterday."
+  ],
   "orders": [
    "I could have driven you to the airport yesterday if I had a car."
   ]
@@ -3845,7 +3900,9 @@
    ]
   ],
   "alt": [
-   "If Dimas were taller, he might have gotten into the basketball team last year."
+   "If Dimas were taller, he might have gotten into the basketball team last year.",
+   "If Dimas were taller, he could have got into the basketball team last year.",
+   "If Dimas were taller, he could have gotten into the basketball team last year."
   ],
   "orders": []
  },
@@ -3870,7 +3927,9 @@
     "Will untuk kemungkinan nyata; ini andai-andai yang sudah lewat, jadi pakai would not have needed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If the printer worked properly, I would not have had to go to the print shop this morning."
+  ],
   "orders": []
  },
  {
@@ -3990,8 +4049,8 @@
   "why": "Izinnya tidak disetujui bulan lalu, dan akibatnya ada di masa depan (next week), jadi pakai would be + V-ing.",
   "wrong": [
    [
-    "If the ministry had approved the permit last month, construction would have started next week.",
-    "Would have + V3 untuk akibat lampau; ada next week, jadi pakai would be starting."
+    "If the ministry had approved the permit last month, construction would starting next week.",
+    "Di antara would dan V-ing harus ada be: would be starting."
    ],
    [
     "If the ministry had approved the permit last month, construction will start next week.",
@@ -4003,13 +4062,15 @@
    ]
   ],
   "alt": [
-   "If the ministry had approved the permit last month, construction would start next week."
+   "If the ministry had approved the permit last month, construction would start next week.",
+   "If the ministry had approved the permit last month, construction would begin next week.",
+   "If the ministry had approved the permit last month, construction would be beginning next week."
   ],
   "orders": []
  },
  {
   "set": "cond6",
-  "promptId": "Seandainya Pak Hasan tidak menandatangani kesepakatan itu tahun 2023, tahun depan kami tidak sedang berekspansi ke Makassar.",
+  "promptId": "Seandainya Pak Hasan tidak menandatangani kesepakatan itu tahun 2023, tahun depan kami tidak akan berekspansi ke Makassar.",
   "prompt": "If Pak Hasan ___ (not / sign) that deal in 2023, we would not be expanding to Makassar next year.",
   "hint": "klausa if, kejadian 2023",
   "ans": "If Pak Hasan had not signed that deal in 2023, we would not be expanding to Makassar next year.",
@@ -4066,8 +4127,8 @@
   "why": "Pendanaan gagal di bulan Januari, tetapi akibatnya kuartal depan, jadi pakai would be + V-ing.",
   "wrong": [
    [
-    "If we had secured the funding in January, we would have launched the app next quarter.",
-    "Would have + V3 untuk akibat lampau; ada next quarter, jadi pakai would be launching."
+    "If we had secured the funding in January, we would launching the app next quarter.",
+    "Di antara would dan V-ing harus ada be: would be launching."
    ],
    [
     "If we had secured the funding in January, we will launch the app next quarter.",
@@ -4085,7 +4146,7 @@
  },
  {
   "set": "cond6",
-  "promptId": "Seandainya Nadia tidak gagal ujian sertifikasi, bulan depan dia sudah bergabung dengan tim audit.",
+  "promptId": "Seandainya Nadia tidak gagal ujian sertifikasi, bulan depan dia akan bergabung dengan tim audit.",
   "prompt": "If Nadia ___ (not / fail) the certification exam, she would be joining the audit team next month.",
   "hint": "klausa if, ujian sudah lewat",
   "ans": "If Nadia had not failed the certification exam, she would be joining the audit team next month.",
@@ -4116,8 +4177,8 @@
   "why": "Anggarannya tidak disahkan, dan akibatnya tahun depan, jadi pakai would be + V-ing.",
   "wrong": [
    [
-    "If the city council had passed the budget, the new bus lanes would have opened next year.",
-    "Would have + V3 untuk akibat lampau; ada next year, jadi pakai would be opening."
+    "If the city council had passed the budget, the new bus lanes would opening next year.",
+    "Di antara would dan V-ing harus ada be: would be opening."
    ],
    [
     "If the city council had passed the budget, the new bus lanes will open next year.",
@@ -4129,7 +4190,8 @@
    ]
   ],
   "alt": [
-   "If the city council had passed the budget, the new bus lanes would open next year."
+   "If the city council had passed the budget, the new bus lanes would open next year.",
+   "If the city council had passed the budget, the new bus lanes would be opened next year."
   ],
   "orders": []
  },
@@ -4142,8 +4204,8 @@
   "why": "Tawarannya sudah ditolak, tetapi pindahnya bulan depan, jadi pakai would be + V-ing.",
   "wrong": [
    [
-    "If I had accepted the transfer to Balikpapan, I would have moved there next month.",
-    "Would have + V3 untuk akibat lampau; ada next month, jadi pakai would be moving."
+    "If I had accepted the transfer to Balikpapan, I would moving there next month.",
+    "Di antara would dan V-ing harus ada be: would be moving."
    ],
    [
     "If I had accepted the transfer to Balikpapan, I will move there next month.",
@@ -4182,7 +4244,9 @@
   ],
   "alt": [
    "But for the government's subsidy, many small farmers could have gone bankrupt last year.",
-   "But for the government's subsidy, many small farmers might have gone bankrupt last year."
+   "But for the government's subsidy, many small farmers might have gone bankrupt last year.",
+   "But for the government's subsidy, many small farmers would have been bankrupt last year.",
+   "But for the government's subsidy, many small farmers would have become bankrupt last year."
   ],
   "orders": []
  },
@@ -4208,9 +4272,9 @@
    ]
   ],
   "alt": [
-   "Without your recommendation, I would not have gotten the position last year.",
    "Without your recommendation, I could not have got the position last year.",
-   "Without your recommendation, I could not have gotten the position last year."
+   "Without your recommendation, I could not have gotten the position last year.",
+   "Without your recommendation, I would not have got the position last year."
   ],
   "orders": []
  },
@@ -4282,13 +4346,15 @@
    ],
    [
     "If not Pak Wahyu's support, the cooperative would have closed years ago.",
-    "If not bukan bentuk yang benar; pakai But for Pak Wahyu's support."
+    "If not perlu for: If not for Pak Wahyu's support, atau But for Pak Wahyu's support."
    ]
   ],
   "alt": [
    "Without Pak Wahyu's support, the cooperative would have closed years ago.",
    "If it had not been for Pak Wahyu's support, the cooperative would have closed years ago.",
-   "Had it not been for Pak Wahyu's support, the cooperative would have closed years ago."
+   "Had it not been for Pak Wahyu's support, the cooperative would have closed years ago.",
+   "If not for Pak Wahyu's support, the cooperative would have closed years ago.",
+   "But for the support of Pak Wahyu, the cooperative would have closed years ago."
   ],
   "orders": []
  },
@@ -4392,7 +4458,8 @@
    ]
   ],
   "alt": [
-   "If it had not been for the volunteers, the festival in Solo would have been a disaster."
+   "If it had not been for the volunteers, the festival in Solo would have been a disaster.",
+   "Were it not for the volunteers, the festival in Solo would have been a disaster."
   ],
   "orders": []
  },
@@ -4446,7 +4513,8 @@
   ],
   "alt": [
    "If you need any further information, please contact our office in Medan.",
-   "If you should need any further information, please contact our office in Medan."
+   "If you should need any further information, please contact our office in Medan.",
+   "Should you require any further information, please contact our office in Medan."
   ],
   "orders": []
  },
@@ -4500,7 +4568,8 @@
   ],
   "alt": [
    "If the government raised fuel prices again, public transport fares would rise sharply.",
-   "If the government were to raise fuel prices again, public transport fares would rise sharply."
+   "If the government were to raise fuel prices again, public transport fares would rise sharply.",
+   "Were the government to increase fuel prices again, public transport fares would rise sharply."
   ],
   "orders": []
  },
@@ -4533,26 +4602,27 @@
  {
   "set": "cond6",
   "promptId": "Seandainya Pak Budi tidak turun tangan, sengketa itu sudah sampai ke pengadilan.",
-  "prompt": "___ (Pak Budi / not / intervene), the dispute would have reached the court.",
+  "prompt": "___ (Pak Budi / not / intervene), the dispute would have gone to court.",
   "hint": "inversi had, negatif",
-  "ans": "Had Pak Budi not intervened, the dispute would have reached the court.",
+  "ans": "Had Pak Budi not intervened, the dispute would have gone to court.",
   "why": "Bentuk negatif inversi: Had + subjek + not + V3, tanpa singkatan hadn't.",
   "wrong": [
    [
-    "Hadn't Pak Budi intervened, the dispute would have reached the court.",
+    "Hadn't Pak Budi intervened, the dispute would have gone to court.",
     "Inversi pengandaian tidak memakai singkatan; not diletakkan setelah subjek."
    ],
    [
-    "Had Pak Budi not intervene, the dispute would have reached the court.",
+    "Had Pak Budi not intervene, the dispute would have gone to court.",
     "Setelah had dipakai V3: intervened."
    ],
    [
-    "Did Pak Budi not intervene, the dispute would have reached the court.",
+    "Did Pak Budi not intervene, the dispute would have gone to court.",
     "Did tidak dipakai untuk inversi pengandaian; pakai Had Pak Budi not intervened."
    ]
   ],
   "alt": [
-   "If Pak Budi had not intervened, the dispute would have reached the court."
+   "If Pak Budi had not intervened, the dispute would have gone to court.",
+   "Had Pak Budi not stepped in, the dispute would have gone to court."
   ],
   "orders": []
  },
@@ -4579,13 +4649,15 @@
   ],
   "alt": [
    "If any problems arise during the audit, Bu Lestari will handle them personally.",
-   "If any problems should arise during the audit, Bu Lestari will handle them personally."
+   "If any problems should arise during the audit, Bu Lestari will handle them personally.",
+   "Should there be any problems during the audit, Bu Lestari will handle them personally.",
+   "Should any problems occur during the audit, Bu Lestari will handle them personally."
   ],
   "orders": []
  },
  {
   "set": "cond6",
-  "promptId": "Andai saja tahun lalu saya tidak setuju menjadi ketua panitia; itu menyita hidup saya.",
+  "promptId": "Andai saja tahun lalu saya tidak setuju menjadi ketua panitia; tugas itu menyita seluruh waktu saya.",
   "prompt": "I wish I ___ (not / agree) to chair the committee last year; it has taken over my life.",
   "hint": "wish, penyesalan lampau",
   "ans": "I wish I had not agreed to chair the committee last year; it has taken over my life.",
@@ -4628,7 +4700,9 @@
     "Has + V3 tidak dipakai setelah if only; pakai had consulted."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "If only the minister had consulted with local residents before approving the toll road last year."
+  ],
   "orders": []
  },
  {
@@ -4652,12 +4726,14 @@
     "Has + V3 tidak dipakai setelah wish; pakai had spoken up."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rina wishes she had spoken at the meeting instead of staying silent."
+  ],
   "orders": []
  },
  {
   "set": "cond6",
-  "promptId": "Saya berharap manajer kami berhenti mengubah tenggat setiap minggu.",
+  "promptId": "Andai saja manajer kami berhenti mengubah tenggat setiap minggu.",
   "prompt": "I wish our manager ___ (stop) changing the deadlines every week.",
   "hint": "wish, kebiasaan menjengkelkan",
   "ans": "I wish our manager would stop changing the deadlines every week.",
@@ -4705,7 +4781,7 @@
  },
  {
   "set": "cond6",
-  "promptId": "Banyak warga kini menyesal kota membangun mal di atas bekas sawah itu.",
+  "promptId": "Banyak warga kini menyesalkan pemerintah kota membangun mal di atas bekas sawah itu.",
   "prompt": "Many residents now wish the city ___ (not / build) the mall on the old rice fields.",
   "hint": "wish, mal sudah dibangun",
   "ans": "Many residents now wish the city had not built the mall on the old rice fields.",

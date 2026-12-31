@@ -70,7 +70,9 @@
     "The dry season tanpa preposisi tidak bisa menjadi keterangan waktu; perlu in."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It is very hot here during the dry season."
+  ],
   "orders": [
    "In the dry season it is very hot here."
   ]
@@ -96,7 +98,11 @@
     "Winter tanpa preposisi (dan tanpa this / last / next) perlu in."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My cousin in Canada goes skiing in the winter.",
+   "My cousin in Canada goes skiing during winter.",
+   "My cousin in Canada goes skiing during the winter."
+  ],
   "orders": [
    "In winter my cousin in Canada goes skiing."
   ]
@@ -148,7 +154,9 @@
     "The 1980s tanpa preposisi tidak bisa menjadi keterangan waktu; perlu in."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "People did not have smartphones during the 1980s."
+  ],
   "orders": [
    "In the 1980s people did not have smartphones."
   ]
@@ -374,7 +382,9 @@
     "Night tanpa preposisi tidak bisa menjadi keterangan waktu di sini."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I cannot sleep well during the night because of the noise."
+  ],
   "orders": [
    "At night I cannot sleep well because of the noise.",
    "Because of the noise, I cannot sleep well at night."
@@ -450,7 +460,9 @@
     "Sunset tanpa preposisi tidak bisa menjadi keterangan waktu di sini."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Many tourists come to this beach to take photos during sunset."
+  ],
   "orders": [
    "Many tourists come to this beach at sunset to take photos.",
    "At sunset many tourists come to this beach to take photos."
@@ -477,7 +489,9 @@
     "Breakfast tanpa at tidak bisa menjadi keterangan waktu di sini."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We never use our phones during breakfast."
+  ],
   "orders": [
    "At breakfast we never use our phones."
   ]
@@ -775,7 +789,7 @@
   "set": "prep2",
   "promptId": "Ibu saya sedang memasak di dapur.",
   "prompt": "My mother is cooking ___ (in / on / at / —) the kitchen.",
-  "hint": "di dalam ruangan",
+  "hint": "kata depan dua huruf, di dalam ruangan",
   "ans": "My mother is cooking in the kitchen.",
   "why": "Ruangan memakai in: in the kitchen.",
   "wrong": [
@@ -861,7 +875,9 @@
     "My passport a drawer salah; perlu in."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I keep my passport inside a drawer."
+  ]
  },
  {
   "set": "prep2",
@@ -1235,7 +1251,10 @@
     "Someone the door salah; perlu at."
    ]
   ],
-  "alt": []
+  "alt": [
+   "There is someone in front of the door. Can you open it?",
+   "There is someone outside the door. Can you open it?"
+  ]
  },
  {
   "set": "prep2",
@@ -1307,7 +1326,9 @@
     "My son is the dentist berarti anak saya adalah dokter giginya, bukan sedang berada di tempat praktik; perlu at."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My son is with the dentist right now."
+  ],
   "orders": [
    "Right now my son is at the dentist."
   ]
@@ -1521,7 +1542,9 @@
     "Taken away an ambulance salah; perlu in."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The injured man was taken away by an ambulance."
+  ]
  },
  {
   "set": "prep3",
@@ -1550,7 +1573,7 @@
   "set": "prep3",
   "promptId": "Tolong jangan main ponsel saat kamu sedang naik sepeda.",
   "prompt": "Please do not use your phone while you are ___ (in / on / at / —) your bike.",
-  "hint": "naik sepeda",
+  "hint": "kata depan, naik sepeda",
   "ans": "Please do not use your phone while you are on your bike.",
   "why": "Sepeda memakai on: on your bike.",
   "wrong": [
@@ -1593,7 +1616,9 @@
     "Three hours the flight salah; perlu on."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I slept for three hours during the flight to Tokyo."
+  ],
   "orders": [
    "On the flight to Tokyo I slept for three hours."
   ]
@@ -2680,7 +2705,7 @@
   "set": "prep4",
   "promptId": "Siapa gadis yang memakai gaun merah itu?",
   "prompt": "Who is the girl ___ (in / on / at / —) the red dress?",
-  "hint": "memakai pakaian",
+  "hint": "kata depan, memakai pakaian",
   "ans": "Who is the girl in the red dress?",
   "why": "Orang yang memakai pakaian tertentu: in the red dress.",
   "wrong": [
@@ -2720,7 +2745,9 @@
     "My phone is my back pocket salah; perlu in."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My phone is inside my back pocket."
+  ]
  },
  {
   "set": "prep4",
@@ -2886,7 +2913,7 @@
  },
  {
   "set": "prep4",
-  "promptId": "Kami sedang duduk di meja makan, menikmati makan malam.",
+  "promptId": "Waktu itu kami sedang duduk di meja makan, menikmati makan malam.",
   "prompt": "We were sitting ___ (in / on / at / —) the table, having dinner.",
   "hint": "duduk menghadap meja",
   "ans": "We were sitting at the table, having dinner.",
@@ -2905,6 +2932,8 @@
     "Sitting the table salah; perlu at."
    ]
   ],
-  "alt": []
+  "alt": [
+   "We were sitting around the table, having dinner."
+  ]
  }
 ]

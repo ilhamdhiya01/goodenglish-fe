@@ -3,7 +3,7 @@
   "set": "bedo1",
   "promptId": "Kakak perempuan saya seorang perawat di sebuah rumah sakit di Bandung.",
   "prompt": "My sister ___ (a nurse) at a hospital in Bandung.",
-  "hint": "profesi, kata benda",
+  "hint": "profesi, kata benda, pakai be",
   "ans": "My sister is a nurse at a hospital in Bandung.",
   "why": "Sebelum kata benda (a nurse) kalimat butuh be; subjek tunggal → is.",
   "wrong": [
@@ -120,7 +120,10 @@
     "This bag tunggal, jadi pakai is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "This bag is so heavy.",
+   "This bag is really heavy."
+  ]
  },
  {
   "set": "bedo1",
@@ -166,7 +169,10 @@
     "Am hanya untuk I; children memakai are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The children are inside the classroom.",
+   "The children are in class."
+  ]
  },
  {
   "set": "bedo1",
@@ -189,7 +195,11 @@
     "My grandmother tunggal, jadi pakai is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My grandmother is 80 years old.",
+   "My grandmother is eighty.",
+   "My grandmother is 80."
+  ]
  },
  {
   "set": "bedo1",
@@ -213,7 +223,9 @@
    ]
   ],
   "alt": [
-   "Our office is located on the third floor."
+   "Our office is located on the third floor.",
+   "Our office is on the 3rd floor.",
+   "Our office is located on the 3rd floor."
   ]
  },
  {
@@ -337,7 +349,10 @@
     "Subjek I memakai am, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I am so happy with my new job.",
+   "I am really happy with my new job."
+  ]
  },
  {
   "set": "bedo1",
@@ -360,7 +375,10 @@
     "Your English tunggal, jadi pakai is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Your English is really good.",
+   "Your English is so good."
+  ]
  },
  {
   "set": "bedo1",
@@ -475,7 +493,10 @@
     "Subjek she perlu -s: speaks."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She can speak three languages.",
+   "She knows three languages."
+  ]
  },
  {
   "set": "bedo1",
@@ -763,7 +784,9 @@
     "She memakai is, bukan are."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She is not home right now."
+  ],
   "orders": [
    "Right now, she is not at home."
   ]
@@ -1323,7 +1346,9 @@
     "Not butuh kata bantu; di sini does not."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Our manager cannot speak Japanese."
+  ]
  },
  {
   "set": "bedo2",
@@ -1490,7 +1515,9 @@
     "Do dan are tidak dipakai bersama; cukup Are they."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are they in the hotel now?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1536,7 +1563,11 @@
     "Your brother tunggal, jadi pakai is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Is your older brother married?",
+   "Is your big brother married?",
+   "Is your elder brother married?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1582,7 +1613,9 @@
     "This seat tunggal, jadi pakai is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Is this chair free?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1605,7 +1638,11 @@
     "Children jamak, jadi pakai are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are the kids asleep?",
+   "Are the children already asleep?",
+   "Are the kids already asleep?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1628,7 +1665,9 @@
     "He memakai is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Is he your supervisor?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1697,7 +1736,9 @@
     "Do dan are tidak dipakai bersama; cukup Are we."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are we on the correct train?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1743,7 +1784,9 @@
     "Is cukup satu kali, di depan subjek."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Is the restaurant close to the beach?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1789,7 +1832,9 @@
     "You memakai do, bukan does."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Can you speak English?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1835,7 +1880,9 @@
     "Setelah does pakai bentuk dasar, bukan -ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Does your dad drive to work?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1927,7 +1974,9 @@
     "Setelah do pakai bentuk dasar: eat."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Do your children eat vegetables?"
+  ]
  },
  {
   "set": "bedo3",
@@ -1951,7 +2000,9 @@
    ]
   ],
   "alt": [
-   "Has the library got English books?"
+   "Has the library got English books?",
+   "Does that library have English books?",
+   "Has that library got English books?"
   ]
  },
  {
@@ -1975,7 +2026,9 @@
     "Your grandmother tunggal (dia), jadi pakai does."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Does your grandma need help with her bags?"
+  ]
  },
  {
   "set": "bedo3",
@@ -2067,7 +2120,9 @@
     "Setelah do pakai bentuk dasar: wear."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Do students wear uniforms?"
+  ]
  },
  {
   "set": "bedo3",
@@ -2208,7 +2263,9 @@
     "Arti sedang butuh is + -ing; lagi pula she perlu -s jika present simple."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She is speaking on the phone at the moment."
+  ],
   "orders": [
    "At the moment, she is talking on the phone."
   ]
@@ -2261,7 +2318,9 @@
     "Bentuk sedang memakai are + -ing, bukan do."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We are eating dinner right now. Can I call you back?"
+  ],
   "orders": [
    "Right now we are having dinner. Can I call you back?"
   ]
@@ -2287,7 +2346,10 @@
     "The students jamak, jadi pakai are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Be quiet! The students are doing a test.",
+   "Be quiet! The students are having a test."
+  ]
  },
  {
   "set": "bedo4",
@@ -2408,7 +2470,10 @@
     "Is dan comes tidak digabung; yang benar is coming."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Hurry up! The bus is on its way.",
+   "Hurry up! The bus is on the way."
+  ]
  },
  {
   "set": "bedo4",
@@ -2483,7 +2548,9 @@
     "The kids jamak, jadi pakai are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are the children playing outside right now?"
+  ]
  },
  {
   "set": "bedo4",
@@ -2555,7 +2622,9 @@
     "Is dan gets up tidak digabung; cukup gets up."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My husband usually wakes up at five."
+  ],
   "orders": [
    "Usually my husband gets up at five."
   ]
@@ -2581,7 +2650,9 @@
     "The train tunggal perlu -s: leaves."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The train to Bandung departs at seven every morning."
+  ],
   "orders": [
    "The train to Bandung leaves every morning at seven.",
    "Every morning, the train to Bandung leaves at seven."
@@ -2634,7 +2705,10 @@
     "Subjek he perlu -s: takes."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "He rides the bus to work every day.",
+   "He catches the bus to work every day."
+  ],
   "orders": [
    "Every day, he takes the bus to work."
   ]
@@ -2683,7 +2757,9 @@
     "Setelah do not pakai bentuk dasar: eat."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "They do not have breakfast on weekdays."
+  ],
   "orders": [
    "On weekdays, they do not eat breakfast."
   ]
@@ -2709,7 +2785,11 @@
     "Is dan plays tidak digabung; pakai Does … play."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Does your older brother play badminton every week?",
+   "Does your big brother play badminton every week?",
+   "Does your elder brother play badminton every week?"
+  ]
  },
  {
   "set": "bedo4",
@@ -2807,7 +2887,10 @@
     "We memakai are, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "We are so thirsty now.",
+   "We are really thirsty now."
+  ]
  },
  {
   "set": "bedo4",
@@ -3526,7 +3609,8 @@
    ]
   ],
   "alt": [
-   "My parents have got a small shop."
+   "My parents have got a small shop.",
+   "My parents own a small shop."
   ]
  },
  {

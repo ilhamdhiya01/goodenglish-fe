@@ -39,7 +39,7 @@
    ],
    [
     "I need charging my phone.",
-    "Need tidak diikuti V-ing; yang benar need to charge."
+    "Untuk orang yang perlu melakukan sesuatu, need diikuti to + V1: need to charge."
    ],
    [
     "I need to charged my phone.",
@@ -128,7 +128,7 @@
   "set": "ving1",
   "promptId": "Saya berharap bisa segera bertemu kamu lagi.",
   "prompt": "I hope ___ (see) you again soon.",
-  "hint": "setelah hope",
+  "hint": "setelah hope, pilih to atau -ing",
   "ans": "I hope to see you again soon.",
   "why": "Hope diikuti to + V1: hope to see.",
   "wrong": [
@@ -145,7 +145,9 @@
     "Setelah to dipakai bentuk dasar (see), bukan V-ing (seeing)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I hope to meet you again soon."
+  ]
  },
  {
   "set": "ving1",
@@ -197,7 +199,7 @@
   "set": "ving1",
   "promptId": "Budi berjanji akan menelepon saya malam ini.",
   "prompt": "Budi promised ___ (call) me tonight.",
-  "hint": "setelah promise",
+  "hint": "setelah promise, pilih to atau -ing",
   "ans": "Budi promised to call me tonight.",
   "why": "Promise diikuti to + V1: promised to call.",
   "wrong": [
@@ -378,7 +380,8 @@
    ]
   ],
   "alt": [
-   "Nice meeting you, Bu Sari."
+   "Nice meeting you, Bu Sari.",
+   "Nice to see you, Bu Sari."
   ]
  },
  {
@@ -448,7 +451,9 @@
     "For tidak bisa diikuti kata kerja dasar; yang benar ready to go."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are you ready to leave?"
+  ]
  },
  {
   "set": "ving1",
@@ -573,7 +578,9 @@
    ]
   ],
   "alt": [
-   "She moved to Jakarta in order to look for a job."
+   "She moved to Jakarta in order to look for a job.",
+   "She moved to Jakarta to search for a job.",
+   "She moved to Jakarta in order to search for a job."
   ]
  },
  {
@@ -599,7 +606,10 @@
   ],
   "alt": [
    "I use this app for learning English.",
-   "I use this app in order to learn English."
+   "I use this app in order to learn English.",
+   "I use this app to study English.",
+   "I use this app in order to study English.",
+   "I use this app for studying English."
   ]
  },
  {
@@ -865,7 +875,7 @@
  },
  {
   "set": "ving2",
-  "promptId": "Kamu harus berlatih berbicara bahasa Inggris setiap hari.",
+  "promptId": "Kamu sebaiknya berlatih berbicara bahasa Inggris setiap hari.",
   "prompt": "You should practice ___ (speak) English every day.",
   "hint": "setelah practice",
   "ans": "You should practice speaking English every day.",
@@ -1059,7 +1069,9 @@
    ]
   ],
   "alt": [
-   "Please turn off the lights before you leave."
+   "Please turn off the lights before you leave.",
+   "Please turn off the lights before going.",
+   "Please turn off the lights before you go."
   ]
  },
  {
@@ -1226,7 +1238,9 @@
     "Setelah preposisi of dipakai V-ing (hearing), bukan V2 (heard)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I am tired of listening to the same excuses."
+  ]
  },
  {
   "set": "ving2",
@@ -1298,12 +1312,14 @@
    ]
   ],
   "alt": [
-   "To learn a new language takes time."
+   "To learn a new language takes time.",
+   "Studying a new language takes time.",
+   "To study a new language takes time."
   ]
  },
  {
   "set": "ving2",
-  "promptId": "Mencari tempat parkir di Jakarta bisa sangat sulit.",
+  "promptId": "Menemukan tempat parkir di Jakarta bisa sangat sulit.",
   "prompt": "___ (find) a parking spot in Jakarta can be very hard.",
   "hint": "kata kerja sebagai subjek",
   "ans": "Finding a parking spot in Jakarta can be very hard.",
@@ -1323,7 +1339,9 @@
    ]
   ],
   "alt": [
-   "To find a parking spot in Jakarta can be very hard."
+   "To find a parking spot in Jakarta can be very hard.",
+   "Looking for a parking spot in Jakarta can be very hard.",
+   "Searching for a parking spot in Jakarta can be very hard."
   ]
  },
  {
@@ -1476,7 +1494,9 @@
     "Pasangan look forward adalah to, bukan for, dan kata kerjanya V-ing: to meeting."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I look forward to seeing you next week."
+  ]
  },
  {
   "set": "ving3",
@@ -1909,7 +1929,9 @@
     "Setelah would rather dipakai kata kerja dasar (stay), bukan V2 (stayed)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I would rather stay at home tonight."
+  ],
   "orders": [
    "Tonight I would rather stay home."
   ]
@@ -2039,7 +2061,9 @@
     "Setelah stop dipakai V-ing (talking), bukan V2 (talked)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Please stop chatting and listen to me."
+  ]
  },
  {
   "set": "ving3",
@@ -2085,7 +2109,9 @@
     "Setelah remember dipakai V-ing (meeting), bukan V2 (met)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I remember having met her at a wedding last year."
+  ]
  },
  {
   "set": "ving3",
@@ -2108,7 +2134,9 @@
     "Setelah to dipakai kata kerja dasar (reply), bukan V2 (replied)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Sorry, I forgot to respond to your email yesterday."
+  ],
   "orders": [
    "Sorry, yesterday I forgot to reply to your email."
   ]
@@ -2138,7 +2166,7 @@
  },
  {
   "set": "ving3",
-  "promptId": "Rina sedang berusaha mencari pekerjaan baru tahun ini.",
+  "promptId": "Rina sedang berusaha mendapatkan pekerjaan baru tahun ini.",
   "prompt": "Rina is trying ___ (find) a new job this year.",
   "hint": "berusaha: try + ?",
   "ans": "Rina is trying to find a new job this year.",
@@ -2157,7 +2185,9 @@
     "Setelah to dipakai kata kerja dasar (find), bukan V-ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rina is trying to get a new job this year."
+  ],
   "orders": [
    "This year Rina is trying to find a new job."
   ]
@@ -2330,7 +2360,9 @@
     "Setelah to dipakai kata kerja dasar (finish), bukan V-ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "We managed to complete the report before the deadline."
+  ]
  },
  {
   "set": "ving4",
@@ -2353,7 +2385,11 @@
     "Setelah to dipakai kata kerja dasar (run), bukan V-ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Monday meetings tend to last longer than planned.",
+   "Monday meetings tend to go on longer than planned.",
+   "Monday meetings tend to take longer than planned."
+  ]
  },
  {
   "set": "ving4",
@@ -2452,7 +2488,8 @@
   ],
   "alt": [
    "We expect they will reply by Friday at the latest.",
-   "We expect that they will reply by Friday at the latest."
+   "We expect that they will reply by Friday at the latest.",
+   "We expect them to respond by Friday at the latest."
   ]
  },
  {
@@ -2502,7 +2539,10 @@
     "Setelah to dipakai kata kerja dasar (postpone), bukan V-ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Management decided to delay the launch until next month.",
+   "Management decided to put off the launch until next month."
+  ]
  },
  {
   "set": "ving4",
@@ -2574,7 +2614,9 @@
     "Setelah considered dipakai V-ing (hiring), bukan V2/V3 (hired)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Have you considered recruiting a part-time assistant?"
+  ]
  },
  {
   "set": "ving4",
@@ -2622,7 +2664,9 @@
     "Setelah to dipakai kata kerja dasar (extend), bukan V2 (extended)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The client agreed to renew the contract for another year."
+  ]
  },
  {
   "set": "ving4",
@@ -2654,7 +2698,7 @@
  },
  {
   "set": "ving4",
-  "promptId": "Galat sistem itu membuat kami melewatkan tenggatnya.",
+  "promptId": "Kesalahan sistem itu membuat kami melewatkan tenggatnya.",
   "prompt": "The system error made us ___ (miss) the deadline.",
   "hint": "make + orang + ?",
   "ans": "The system error made us miss the deadline.",
@@ -2843,7 +2887,9 @@
     "Setelah wants dipakai kata ganti objek (us), bukan we."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The director wants us to send the proposal by Monday."
+  ]
  },
  {
   "set": "ving4",
@@ -2914,6 +2960,8 @@
     "Setelah preposisi for dipakai V-ing (replying), bukan V2 (replied)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I apologize for not responding to your message sooner."
+  ]
  }
 ]

@@ -142,7 +142,9 @@
     "Have tidak mundur dan tidak cocok dengan she; pakai had finished."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Sinta said she had already finished the report by then."
+  ],
   "orders": []
  },
  {
@@ -193,7 +195,8 @@
    ]
   ],
   "alt": [
-   "Lina said to me that the meeting was cancelled."
+   "Lina said to me that the meeting was cancelled.",
+   "Lina informed me that the meeting was cancelled."
   ],
   "orders": []
  },
@@ -293,7 +296,8 @@
    ]
   ],
   "alt": [
-   "Last month, Rina said she would visit us the following day."
+   "Last month, Rina said she would visit us the following day.",
+   "Last month, Rina said she would visit us the day after."
   ],
   "orders": []
  },
@@ -422,7 +426,8 @@
    ]
   ],
   "alt": [
-   "Pak Darto said he had been living in Solo for ten years by then."
+   "Pak Darto said he had been living in Solo for ten years by then.",
+   "Pak Darto said he had already lived in Solo for ten years by then."
   ],
   "orders": []
  },
@@ -474,7 +479,8 @@
    ]
   ],
   "alt": [
-   "Hendra said to his manager that he needed a day off."
+   "Hendra said to his manager that he needed a day off.",
+   "Hendra informed his manager that he needed a day off."
   ],
   "orders": []
  },
@@ -549,7 +555,9 @@
     "Sudah terjadi sebelum kejadian lampau lain (we arrived), jadi had left."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Pak Bambang said the train had already left by the time we arrived."
+  ],
   "orders": []
  },
  {
@@ -700,7 +708,8 @@
    ]
   ],
   "alt": [
-   "Sari said to the class that the test had been postponed."
+   "Sari said to the class that the test had been postponed.",
+   "Sari informed the class that the test had been postponed."
   ],
   "orders": []
  },
@@ -827,7 +836,9 @@
     "Did tidak dipakai di laporan pertanyaan; cukup I lived."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Bu Rina asked me where I was living at that time."
+  ],
   "orders": []
  },
  {
@@ -1603,7 +1614,10 @@
     "Setelah told dipakai kata ganti objek: us, bukan we."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Pak Hadi ordered us to wait outside.",
+   "Pak Hadi instructed us to wait outside."
+  ],
   "orders": []
  },
  {
@@ -1843,7 +1857,10 @@
     "Ceritanya lampau dan subjeknya Bu Lina; pakai told."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Bu Lina instructed the new staff to wear their ID cards.",
+   "Bu Lina ordered the new staff to wear their ID cards."
+  ],
   "orders": []
  },
  {
@@ -1920,7 +1937,7 @@
  },
  {
   "set": "rep3",
-  "promptId": "Manajer menyuruh semua orang menyelesaikan laporan sebelum hari Jumat.",
+  "promptId": "Manajer menyuruh semua orang menyelesaikan laporan paling lambat hari Jumat.",
   "prompt": "The manager told everyone ___ (finish) the reports by Friday.",
   "hint": "asli: \"Finish the reports by Friday.\"",
   "ans": "The manager told everyone to finish the reports by Friday.",
@@ -2184,7 +2201,7 @@
  },
  {
   "set": "rep3",
-  "promptId": "Pak Guru mengingatkan kami agar tidak lupa PR.",
+  "promptId": "Pak Guru berpesan kepada kami agar tidak lupa PR.",
   "prompt": "Pak Guru told us ___ (not / forget) our homework.",
   "hint": "asli: \"Don't forget your homework.\"",
   "ans": "Pak Guru told us not to forget our homework.",

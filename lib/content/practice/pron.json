@@ -231,9 +231,9 @@
  },
  {
   "set": "pron1",
-  "promptId": "Saya punya mobil baru. Warnanya merah.",
+  "promptId": "Saya punya mobil baru. Mobilnya merah.",
   "prompt": "I have a new car. ___ (It / He / They) is red.",
-  "hint": "subjek, satu benda",
+  "hint": "kata ganti subjek, satu benda",
   "ans": "I have a new car. It is red.",
   "why": "Car satu benda → it.",
   "wrong": [
@@ -256,7 +256,7 @@
   "set": "pron1",
   "promptId": "Ada ular di kebun. Ular itu sangat panjang.",
   "prompt": "There is a snake in the garden. ___ (It / They / Its) is very long.",
-  "hint": "subjek, satu hewan",
+  "hint": "kata ganti subjek, satu hewan",
   "ans": "There is a snake in the garden. It is very long.",
   "why": "Seekor hewan (a snake) → it.",
   "wrong": [
@@ -348,7 +348,7 @@
   "set": "pron1",
   "promptId": "Saya tidak suka film ini. Film ini terlalu panjang.",
   "prompt": "I do not like this movie. ___ (It / She / They) is too long.",
-  "hint": "subjek, satu benda",
+  "hint": "kata ganti subjek, satu benda",
   "ans": "I do not like this movie. It is too long.",
   "why": "This movie satu benda → it.",
   "wrong": [
@@ -486,7 +486,7 @@
   "set": "pron1",
   "promptId": "Jangan beli pisang-pisang itu. Pisangnya tidak segar.",
   "prompt": "Do not buy those bananas. ___ (They / It / Them) are not fresh.",
-  "hint": "subjek, benda jamak",
+  "hint": "kata ganti subjek, benda jamak",
   "ans": "Do not buy those bananas. They are not fresh.",
   "why": "Those bananas benda jamak → they.",
   "wrong": [
@@ -2717,7 +2717,9 @@
     "Ours berarti \"milik kami\" (pengganti kata benda); yang ingin ditemui adalah orangnya → us."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The manager wants to meet with us after lunch."
+  ],
   "orders": [
    "After lunch the manager wants to meet us."
   ]

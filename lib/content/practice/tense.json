@@ -141,7 +141,10 @@
     "V-ing tidak bisa berdiri sendiri tanpa to be; untuk kebiasaan pakai takes."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She usually rides the bus to the office.",
+   "She usually catches the bus to the office."
+  ],
   "orders": [
    "Usually she takes the bus to the office."
   ]
@@ -291,7 +294,9 @@
     "V-ing butuh to be (is) di depannya."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Shh! Dad is speaking to his boss on the phone right now."
+  ],
   "orders": [
    "Shh! Right now Dad is talking to his boss on the phone.",
    "Shh! Dad is talking on the phone to his boss right now."
@@ -413,7 +418,9 @@
     "Bentuk -ing tidak bisa berdiri sendiri tanpa be, dan jadwal rutin memakai present simple."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The school bus comes at 6:30 every morning."
+  ],
   "orders": [
    "Every morning, the school bus arrives at 6:30.",
    "The school bus arrives every morning at 6:30."
@@ -463,7 +470,9 @@
     "V-ing tidak bisa berdiri sendiri tanpa to be; untuk kebiasaan pakai washes."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My sister does the dishes after dinner every night."
+  ],
   "orders": [
    "My sister washes the dishes every night after dinner.",
    "Every night, my sister washes the dishes after dinner."
@@ -516,7 +525,9 @@
     "Do tidak dipakai dengan V-ing; yang benar Are the kids doing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It is very quiet upstairs. Are the children doing their homework right now?"
+  ]
  },
  {
   "set": "tense1",
@@ -539,7 +550,9 @@
     "V-ing tidak bisa berdiri sendiri tanpa to be; untuk kebiasaan pakai have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We eat a big family dinner every Sunday."
+  ],
   "orders": [
    "Every Sunday, we have a big family dinner."
   ]
@@ -786,7 +799,9 @@
     "'Yesterday' menunjukkan lampau, jadi pakai did not, bukan do not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I did not come to school yesterday because I was sick."
+  ],
   "orders": [
    "Yesterday I did not go to school because I was sick.",
    "Because I was sick, I did not go to school yesterday."
@@ -813,7 +828,9 @@
     "'Last night' menunjukkan lampau, jadi pakai did, bukan do."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did you watch the news last night?"
+  ]
  },
  {
   "set": "tense2",
@@ -862,7 +879,11 @@
     "'An hour ago' menunjukkan lampau, jadi tidak memakai present continuous."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She phoned me an hour ago.",
+   "She telephoned me an hour ago.",
+   "She rang me an hour ago."
+  ],
   "orders": [
    "An hour ago, she called me."
   ]
@@ -916,7 +937,9 @@
     "Kalimat positif past simple cukup V2 (watched); did tidak dipakai bersama V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Last Saturday, we saw a movie at the mall."
+  ],
   "orders": [
    "We watched a movie at the mall last Saturday."
   ]
@@ -1043,7 +1066,9 @@
     "Subjek Andi (orang ketiga tunggal) → kata kerja + s: eats."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Andi always has breakfast before he goes to school."
+  ],
   "orders": [
    "Before he goes to school, Andi always eats breakfast."
   ]
@@ -1096,7 +1121,9 @@
     "'Yesterday' menunjukkan lampau, jadi pakai did, bukan does."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did Tono complete his report yesterday?"
+  ]
  },
  {
   "set": "tense2",
@@ -1145,7 +1172,9 @@
     "Kalimat positif past simple cukup V2 (started); did tidak dipakai bersama V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The meeting began at nine o'clock yesterday."
+  ],
   "orders": [
    "Yesterday, the meeting started at nine o'clock."
   ]
@@ -1171,7 +1200,9 @@
     "'When they were young' menunjukkan masa lalu, jadi pakai did not, bukan do not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My grandparents did not own a car when they were young."
+  ],
   "orders": [
    "When they were young, my grandparents did not have a car."
   ]
@@ -1224,7 +1255,8 @@
    ]
   ],
   "alt": [
-   "My grandfather is retired now, so these days he is swimming every morning."
+   "My grandfather is retired now, so these days he is swimming every morning.",
+   "My grandfather is retired now, so these days he goes swimming every morning."
   ],
   "orders": [
    "My grandfather is now retired, so these days he swims every morning.",
@@ -1486,7 +1518,9 @@
     "V-ing butuh to be (am) di depannya."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Wait a minute. I am searching for my glasses right now."
+  ],
   "orders": [
    "Wait a minute. Right now I am looking for my glasses."
   ]
@@ -1539,7 +1573,10 @@
     "Setelah will tidak ada to; yang benar will get."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Someone is at the door. I will open it.",
+   "Someone is at the door. I will answer it."
+  ]
  },
  {
   "set": "tense3",
@@ -1562,7 +1599,10 @@
     "Will dan going to tidak dipakai bersamaan."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Your bag looks heavy. I can carry it for you.",
+   "Your bag looks heavy. I will take it for you."
+  ]
  },
  {
   "set": "tense3",
@@ -1585,7 +1625,12 @@
     "Setelah will, kata kerja harus bentuk dasar: bring."
    ]
   ],
-  "alt": []
+  "alt": [
+   "You look thirsty. I will get you some water.",
+   "You look thirsty. I will fetch you some water.",
+   "You look thirsty. I can get you some water.",
+   "You look thirsty. I can bring you some water."
+  ]
  },
  {
   "set": "tense3",
@@ -1609,7 +1654,8 @@
    ]
   ],
   "alt": [
-   "It is cold in here. I am going to close the window."
+   "It is cold in here. I am going to close the window.",
+   "It is cold in here. I will shut the window."
   ]
  },
  {
@@ -1658,7 +1704,11 @@
     "Setelah will tidak ada to; yang benar Will you help."
    ]
   ],
-  "alt": []
+  "alt": [
+   "This box is too heavy for me. Can you help me, please?",
+   "This box is too heavy for me. Could you help me, please?",
+   "This box is too heavy for me. Would you help me, please?"
+  ]
  },
  {
   "set": "tense3",
@@ -1705,7 +1755,10 @@
    ]
   ],
   "alt": [
-   "Oh no, the last bus has left! I am going to call a taxi."
+   "Oh no, the last bus has left! I am going to call a taxi.",
+   "Oh no, the last bus has left! I will order a taxi.",
+   "Oh no, the last bus has left! I will book a taxi.",
+   "Oh no, the last bus has left! I will get a taxi."
   ]
  },
  {
@@ -1729,7 +1782,9 @@
     "Going to tidak bisa langsung setelah I tanpa am; untuk tawaran spontan pakai will wash."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Sit down and rest. I will do the dishes tonight."
+  ],
   "orders": [
    "Sit down and rest. Tonight I will wash the dishes."
   ]
@@ -1755,7 +1810,10 @@
     "Setelah will, to be selalu berbentuk be: will be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I promise I will come on time tomorrow.",
+   "I promise I will arrive on time tomorrow."
+  ],
   "orders": [
    "I promise tomorrow I will be on time."
   ]
@@ -1806,13 +1864,15 @@
     "Am tidak bisa langsung diikuti V1; tawaran spontan memakai will make."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are you hungry? I can make you a sandwich."
+  ]
  },
  {
   "set": "tense3",
   "promptId": "Ayu sudah memesan tiketnya. Dia (pr) akan terbang ke Medan Jumat depan.",
   "prompt": "Ayu has already booked the tickets. She ___ (fly) to Medan next Friday.",
-  "hint": "rencana, tiket sudah dipesan",
+  "hint": "rencana, tiket sudah dipesan, pakai be going to",
   "ans": "Ayu has already booked the tickets. She is going to fly to Medan next Friday.",
   "why": "Rencana sudah diputuskan dan ada buktinya (tiket sudah dipesan) → is going to fly.",
   "wrong": [
@@ -1841,7 +1901,7 @@
   "set": "tense3",
   "promptId": "Kami sudah beli catnya kemarin. Kami akan mengecat ruang tamu akhir pekan ini.",
   "prompt": "We bought the paint yesterday. We ___ (paint) the living room this weekend.",
-  "hint": "rencana, cat sudah dibeli",
+  "hint": "rencana, cat sudah dibeli, pakai be going to",
   "ans": "We bought the paint yesterday. We are going to paint the living room this weekend.",
   "why": "Rencana sudah disiapkan (cat sudah dibeli) → are going to paint.",
   "wrong": [
@@ -1870,7 +1930,7 @@
   "set": "tense3",
   "promptId": "Andi sudah menabung selama setahun. Dia (lk) akan membeli laptop baru bulan depan.",
   "prompt": "Andi has saved money for a year. He ___ (buy) a new laptop next month.",
-  "hint": "rencana yang sudah disiapkan",
+  "hint": "rencana yang sudah disiapkan, pakai be going to",
   "ans": "Andi has saved money for a year. He is going to buy a new laptop next month.",
   "why": "Rencana sudah disiapkan (menabung setahun) → is going to buy.",
   "wrong": [
@@ -1898,7 +1958,7 @@
   "set": "tense3",
   "promptId": "Kudengar kamu dapat beasiswa. Kamu akan kuliah di luar negeri tahun depan?",
   "prompt": "I heard you got a scholarship. ___ (you / study) abroad next year?",
-  "hint": "rencana, kalimat tanya",
+  "hint": "rencana, kalimat tanya, pakai be going to",
   "ans": "I heard you got a scholarship. Are you going to study abroad next year?",
   "why": "Menanyakan rencana yang sudah ada buktinya (dapat beasiswa) → Are you going to study.",
   "wrong": [
@@ -1923,7 +1983,7 @@
   "set": "tense3",
   "promptId": "Maya sudah memutuskan untuk menabung. Dia (pr) tidak akan makan di luar bulan ini.",
   "prompt": "Maya has decided to save her money. She ___ (not / eat) out this month.",
-  "hint": "keputusan sudah dibuat, negatif",
+  "hint": "keputusan sudah dibuat, negatif, pakai be going to",
   "ans": "Maya has decided to save her money. She is not going to eat out this month.",
   "why": "Keputusan sudah dibuat sebelumnya → is not going to + V1: is not going to eat.",
   "wrong": [
@@ -1951,7 +2011,7 @@
   "set": "tense3",
   "promptId": "Mereka sudah mengirim undangannya. Mereka akan menikah bulan Desember.",
   "prompt": "They have already sent the invitations. They ___ (get) married in December.",
-  "hint": "rencana, undangan sudah dikirim",
+  "hint": "rencana, undangan sudah dikirim, pakai be going to",
   "ans": "They have already sent the invitations. They are going to get married in December.",
   "why": "Rencana sudah pasti (undangan sudah dikirim) → are going to get married.",
   "wrong": [
@@ -1980,7 +2040,7 @@
   "set": "tense3",
   "promptId": "Aku sudah mengemas tasku. Aku akan berangkat besok pagi-pagi.",
   "prompt": "I have already packed my bag. I ___ (leave) early tomorrow morning.",
-  "hint": "rencana, tas sudah dikemas",
+  "hint": "rencana, tas sudah dikemas, pakai be going to",
   "ans": "I have already packed my bag. I am going to leave early tomorrow morning.",
   "why": "Rencana sudah disiapkan (tas sudah dikemas) → am going to leave.",
   "wrong": [
@@ -2008,7 +2068,7 @@
   "set": "tense3",
   "promptId": "Ayah sudah membeli semua bahannya. Dia (lk) akan memasak nasi goreng malam ini.",
   "prompt": "Dad has bought all the ingredients. He ___ (cook) fried rice tonight.",
-  "hint": "rencana, bahan sudah dibeli",
+  "hint": "rencana, bahan sudah dibeli, pakai be going to",
   "ans": "Dad has bought all the ingredients. He is going to cook fried rice tonight.",
   "why": "Rencana sudah disiapkan (bahan sudah dibeli) → is going to cook.",
   "wrong": [
@@ -2026,7 +2086,9 @@
    ]
   ],
   "alt": [
-   "Dad has bought all the ingredients. He is cooking fried rice tonight."
+   "Dad has bought all the ingredients. He is cooking fried rice tonight.",
+   "Dad has bought all the ingredients. He is going to make fried rice tonight.",
+   "Dad has bought all the ingredients. He is making fried rice tonight."
   ],
   "orders": [
    "Dad has bought all the ingredients. Tonight he is going to cook fried rice."
@@ -2036,7 +2098,7 @@
   "set": "tense3",
   "promptId": "Kami sudah menyewa mobil. Kami akan menyetir ke Bandung hari Minggu.",
   "prompt": "We have already rented a car. We ___ (drive) to Bandung on Sunday.",
-  "hint": "rencana, mobil sudah disewa",
+  "hint": "rencana, mobil sudah disewa, pakai be going to",
   "ans": "We have already rented a car. We are going to drive to Bandung on Sunday.",
   "why": "Rencana sudah disiapkan (mobil sudah disewa) → are going to drive.",
   "wrong": [
@@ -2065,7 +2127,7 @@
   "set": "tense3",
   "promptId": "Sepupuku baru saja menandatangani kontrak dengan perusahaan di Jakarta. Dia (lk) akan pindah ke sana bulan depan.",
   "prompt": "My cousin has just signed a contract with a company in Jakarta. He ___ (move) there next month.",
-  "hint": "rencana, kontrak sudah diteken",
+  "hint": "rencana, kontrak sudah diteken, pakai be going to",
   "ans": "My cousin has just signed a contract with a company in Jakarta. He is going to move there next month.",
   "why": "Rencana sudah pasti (kontrak sudah ditandatangani) → is going to move.",
   "wrong": [
@@ -2188,7 +2250,9 @@
     "Sick adalah kata sifat, jadi setelah going to tetap perlu be: am going to be sick."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I ate too much durian. I am going to get sick!"
+  ]
  },
  {
   "set": "tense3",
@@ -2212,7 +2276,11 @@
    ]
   ],
   "alt": [
-   "My phone battery is almost empty. It will turn off soon."
+   "My phone battery is almost empty. It will turn off soon.",
+   "My phone battery is almost empty. It is going to shut off soon.",
+   "My phone battery is almost empty. It will shut off soon.",
+   "My phone battery is almost empty. It is going to switch off soon.",
+   "My phone battery is almost empty. It will switch off soon."
   ]
  },
  {
@@ -2262,7 +2330,9 @@
    ]
   ],
   "alt": [
-   "The train leaves in five minutes, and we are still at home. We will not catch it."
+   "The train leaves in five minutes, and we are still at home. We will not catch it.",
+   "The train leaves in five minutes, and we are still at home. We are not going to make it.",
+   "The train leaves in five minutes, and we are still at home. We will not make it."
   ]
  },
  {
@@ -2311,7 +2381,9 @@
     "Subjek I memakai do, bukan does."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I cannot understand this word. What does it mean?"
+  ]
  },
  {
   "set": "tense4",
@@ -2387,7 +2459,11 @@
     "Kalimat tanya present simple butuh does di depan subjek."
    ]
   ],
-  "alt": []
+  "alt": [
+   "What time does your class usually end?",
+   "What time do your classes usually finish?",
+   "What time do your classes usually end?"
+  ]
  },
  {
   "set": "tense4",
@@ -2433,7 +2509,9 @@
     "Setelah am untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (holding)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Can you open the door for me? My hands are full. I am carrying a big box."
+  ]
  },
  {
   "set": "tense4",
@@ -2456,7 +2534,9 @@
     "Setelah is untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (fixing)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Dad is repairing the motorcycle in the garage right now."
+  ],
   "orders": [
    "Right now, Dad is fixing the motorcycle in the garage."
   ]
@@ -2482,7 +2562,12 @@
     "'Right now' menanyakan kegiatan yang sedang terjadi, jadi tidak memakai do (present simple)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Who are you chatting with right now? You keep smiling.",
+   "Who are you chatting to right now? You keep smiling.",
+   "Who are you messaging right now? You keep smiling.",
+   "Who are you texting with right now? You keep smiling."
+  ]
  },
  {
   "set": "tense4",
@@ -2531,7 +2616,9 @@
     "V-ing butuh to be (is) di depannya."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Look! The cat is climbing up the tree."
+  ]
  },
  {
   "set": "tense4",
@@ -2554,7 +2641,11 @@
     "Setelah are untuk kegiatan yang sedang berlangsung, kata kerjanya harus V-ing (taking)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The students are doing an exam right now, so please wait outside.",
+   "The students are having an exam right now, so please wait outside.",
+   "The students are sitting an exam right now, so please wait outside."
+  ],
   "orders": [
    "Right now the students are taking an exam, so please wait outside."
   ]
@@ -2563,7 +2654,7 @@
   "set": "tense4",
   "promptId": "Payungku ketinggalan di kantor kemarin.",
   "prompt": "I ___ (leave) my umbrella at the office yesterday.",
-  "hint": "yesterday = lampau",
+  "hint": "yesterday = lampau, bukan pakai forget",
   "ans": "I left my umbrella at the office yesterday.",
   "why": "'Yesterday' = lampau → past simple: left (V2 dari leave).",
   "wrong": [
@@ -2759,7 +2850,9 @@
     "Am tidak bisa langsung diikuti V1; tawaran spontan memakai will lend."
    ]
   ],
-  "alt": []
+  "alt": [
+   "You don't have a pen? Here, I can lend you mine."
+  ]
  },
  {
   "set": "tense4",
@@ -2841,7 +2934,7 @@
   "set": "tense4",
   "promptId": "Nina sudah membeli banyak tepung dan telur. Dia (pr) akan membuat kue untuk ulang tahun ibunya besok.",
   "prompt": "Nina has bought a lot of flour and eggs. She ___ (bake) a cake for her mother's birthday tomorrow.",
-  "hint": "rencana, ada buktinya",
+  "hint": "rencana, ada buktinya, pakai be going to",
   "ans": "Nina has bought a lot of flour and eggs. She is going to bake a cake for her mother's birthday tomorrow.",
   "why": "Rencana sudah disiapkan (tepung dan telur sudah dibeli) → is going to bake.",
   "wrong": [
@@ -2859,7 +2952,9 @@
    ]
   ],
   "alt": [
-   "Nina has bought a lot of flour and eggs. She is baking a cake for her mother's birthday tomorrow."
+   "Nina has bought a lot of flour and eggs. She is baking a cake for her mother's birthday tomorrow.",
+   "Nina has bought a lot of flour and eggs. She is going to make a cake for her mother's birthday tomorrow.",
+   "Nina has bought a lot of flour and eggs. She is making a cake for her mother's birthday tomorrow."
   ],
   "orders": [
    "Nina has bought a lot of flour and eggs. Tomorrow she is going to bake a cake for her mother's birthday."
@@ -2869,7 +2964,7 @@
   "set": "tense4",
   "promptId": "Mila sudah memilih gaunnya. Dia (pr) akan memakainya ke pesta pernikahan Sabtu depan.",
   "prompt": "Mila has already chosen her dress. She ___ (wear) it to the wedding next Saturday.",
-  "hint": "rencana sudah diputuskan",
+  "hint": "rencana sudah diputuskan, pakai be going to",
   "ans": "Mila has already chosen her dress. She is going to wear it to the wedding next Saturday.",
   "why": "Rencana sudah diputuskan (gaun sudah dipilih) → is going to wear.",
   "wrong": [
@@ -2895,7 +2990,7 @@
  },
  {
   "set": "tense4",
-  "promptId": "Hati-hati dengan cangkir itu! Kopinya bisa tumpah.",
+  "promptId": "Hati-hati dengan cangkir itu! Kamu bakal menumpahkan kopinya.",
   "prompt": "Be careful with that cup! You ___ (spill) the coffee.",
   "hint": "prediksi dari yang terlihat",
   "ans": "Be careful with that cup! You are going to spill the coffee.",
@@ -3019,7 +3114,9 @@
    ]
   ],
   "alt": [
-   "We already finished our project, so we can relax now."
+   "We already finished our project, so we can relax now.",
+   "We have already completed our project, so we can relax now.",
+   "We already completed our project, so we can relax now."
   ],
   "orders": [
    "We have finished our project already, so we can relax now.",
@@ -3048,7 +3145,10 @@
    ]
   ],
   "alt": [
-   "This is the best fried rice I ever ate."
+   "This is the best fried rice I ever ate.",
+   "This is the best fried rice I have ever had.",
+   "This is the best fried rice I have ever tasted.",
+   "This is the best fried rice I ever had."
   ]
  },
  {
@@ -3118,7 +3218,9 @@
     "V-ing dibentuk dari kata dasar (eat → eating), bukan dari V2 ate."
    ]
   ],
-  "alt": []
+  "alt": [
+   "We were having lunch when Pak Joko arrived."
+  ]
  },
  {
   "set": "tense5",
@@ -3385,7 +3487,10 @@
     "Was + V1 tidak benar; cukup V2: had."
    ]
   ],
-  "alt": []
+  "alt": [
+   "When I was a student, I owned an old motorbike.",
+   "When I was a student, I used to have an old motorbike."
+  ]
  },
  {
   "set": "tense5",
@@ -3602,7 +3707,9 @@
     "Setelah was untuk kegiatan yang masih berlangsung, kata kerjanya harus V-ing (talking)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "At noon yesterday, Bu Sari was still speaking to a client."
+  ]
  },
  {
   "set": "tense5",
@@ -3649,7 +3756,9 @@
    ]
   ],
   "alt": [
-   "My phone rang while I talked to a customer."
+   "My phone rang while I talked to a customer.",
+   "My phone rang while I was speaking to a customer.",
+   "My phone rang while I spoke to a customer."
   ],
   "orders": [
    "While I was talking to a customer, my phone rang."
@@ -3843,14 +3952,16 @@
     "Setelah will be, kata kerja tidak boleh bentuk dasar; pakai sitting."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Don't call me between 9 and 11 tomorrow morning. I will be in a meeting with the director."
+  ],
   "orders": []
  },
  {
   "set": "tense6",
   "promptId": "Minggu depan jam segini, Rina sedang berbaring di pantai di Lombok.",
   "prompt": "This time next week, Rina ___ (lie) on the beach in Lombok.",
-  "hint": "sedang santai minggu depan",
+  "hint": "sedang berbaring minggu depan",
   "ans": "This time next week, Rina will be lying on the beach in Lombok.",
   "why": "'This time next week' → kegiatan sedang berlangsung pada saat itu, jadi will be lying.",
   "wrong": [
@@ -3993,7 +4104,9 @@
     "Setelah will pakai be, lalu kata kerja -ing: will be interviewing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "From 1 to 3 pm on Friday, Pak Hendra is interviewing new candidates."
+  ],
   "orders": [
    "Pak Hendra will be interviewing new candidates from 1 to 3 pm on Friday."
   ]
@@ -4020,7 +4133,10 @@
    ]
   ],
   "alt": [
-   "Are you using the car this evening? I need to go to the pharmacy."
+   "Are you using the car this evening? I need to go to the pharmacy.",
+   "Are you going to use the car this evening? I need to go to the pharmacy.",
+   "Will you use the car this evening? I need to go to the pharmacy.",
+   "Are you going to be using the car this evening? I need to go to the pharmacy."
   ],
   "orders": []
  },
@@ -4045,7 +4161,9 @@
     "Setelah be, kata kerja harus bentuk -ing: sleeping."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Don't worry about the noise at 9 pm. We will not be asleep yet."
+  ],
   "orders": []
  },
  {
@@ -4119,7 +4237,9 @@
     "Setelah will tidak boleh V2; pakai will still be sitting."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When you finish work at 5, I will still be stuck in traffic on the toll road."
+  ],
   "orders": [
    "I will still be sitting in traffic on the toll road when you finish work at 5."
   ]
@@ -4171,7 +4291,9 @@
     "Will be finished tidak bisa diikuti objek the report; yang benar will have finished."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By Friday, we will have completed the report."
+  ],
   "orders": [
    "We will have finished the report by Friday."
   ]
@@ -4198,7 +4320,11 @@
    ]
   ],
   "alt": [
-   "By the time you get to the office, the meeting will have already started."
+   "By the time you get to the office, the meeting will have already started.",
+   "By the time you get to the office, the meeting will have started.",
+   "By the time you get to the office, the meeting will have begun.",
+   "By the time you get to the office, the meeting will already have begun.",
+   "By the time you get to the office, the meeting will have already begun."
   ],
   "orders": [
    "The meeting will already have started by the time you get to the office."
@@ -4234,28 +4360,28 @@
  },
  {
   "set": "tense6",
-  "promptId": "Tahun 2027 nanti, mereka sudah melunasi KPR rumahnya.",
-  "prompt": "By 2027, they ___ (pay off) their house loan.",
-  "hint": "lunas sebelum 2027",
-  "ans": "By 2027, they will have paid off their house loan.",
-  "why": "'By 2027' → selesai sebelum tahun itu, jadi will have + V3: will have paid off.",
+  "promptId": "Tahun 2035 nanti, mereka sudah melunasi KPR rumahnya.",
+  "prompt": "By 2035, they ___ (pay off) their house loan.",
+  "hint": "lunas sebelum 2035",
+  "ans": "By 2035, they will have paid off their house loan.",
+  "why": "'By 2035' → selesai sebelum tahun itu, jadi will have + V3: will have paid off.",
   "wrong": [
    [
-    "By 2027, they will have pay off their house loan.",
+    "By 2035, they will have pay off their house loan.",
     "Setelah will have, pakai V3: paid off."
    ],
    [
-    "By 2027, they will paid off their house loan.",
+    "By 2035, they will paid off their house loan.",
     "Kurang have; setelah will tidak boleh V2/V3 langsung."
    ],
    [
-    "By 2027, they will be paid off their house loan.",
+    "By 2035, they will be paid off their house loan.",
     "Will be paid off itu pasif dan tidak bisa diikuti objek their house loan; yang benar will have paid off."
    ]
   ],
   "alt": [],
   "orders": [
-   "They will have paid off their house loan by 2027."
+   "They will have paid off their house loan by 2035."
   ]
  },
  {
@@ -4305,7 +4431,9 @@
     "Will be cooked itu pasif dan tidak bisa diikuti objek all the food; yang benar will have cooked."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the guests come at 7, Ibu will have finished cooking all the food."
+  ],
   "orders": [
    "Ibu will have cooked all the food by the time the guests come at 7."
   ]
@@ -4355,7 +4483,11 @@
     "Will be repaired itu pasif dan tidak bisa diikuti objek the bridge; yang benar will have repaired."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By next Monday, the workers will have finished repairing the bridge in our village.",
+   "By next Monday, the workers will have fixed the bridge in our village.",
+   "By next Monday, the workers will have finished fixing the bridge in our village."
+  ],
   "orders": [
    "The workers will have repaired the bridge in our village by next Monday."
   ]
@@ -4381,7 +4513,10 @@
     "Pakai will not have + V3: will not have finished."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Don't come at 8. I will not be finished packing by then.",
+   "Don't come at 8. I will not be done packing by then."
+  ],
   "orders": []
  },
  {
@@ -4405,7 +4540,9 @@
     "Urutan pertanyaan: Will + subjek + have + V3: Will you have completed."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Will you have finished the training by the end of June?"
+  ],
   "orders": []
  },
  {
@@ -4455,7 +4592,10 @@
     "V3 dari find adalah found, bukan finded."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the semester starts, Maya will have got a room near campus.",
+   "By the time the semester starts, Maya will have gotten a room near campus."
+  ],
   "orders": [
    "Maya will have found a room near campus by the time the semester starts."
   ]
@@ -4507,7 +4647,10 @@
     "Will tidak diikuti -ing; yang benar will have sold out."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time we reach the cinema, the tickets will be sold out.",
+   "By the time we reach the cinema, the tickets will already be sold out."
+  ],
   "orders": [
    "The tickets will have sold out by the time we reach the cinema."
   ]
@@ -4533,7 +4676,9 @@
     "Will be saved itu pasif dan tidak bisa diikuti objek enough money; yang benar will have saved."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By December, Lina will have saved up enough money for a new laptop."
+  ],
   "orders": [
    "Lina will have saved enough money for a new laptop by December."
   ]
@@ -4542,7 +4687,7 @@
   "set": "tense7",
   "promptId": "Saat auditor tiba di Makassar, tim keuangan sudah menyiapkan dokumen selama tiga minggu.",
   "prompt": "By the time the auditors arrived in Makassar, the finance team ___ (prepare) the documents for three weeks.",
-  "hint": "sudah berlangsung sebelum itu",
+  "hint": "sudah berlangsung sebelum itu, pakai -ing",
   "ans": "By the time the auditors arrived in Makassar, the finance team had been preparing the documents for three weeks.",
   "why": "Kegiatan berlangsung terus selama tiga minggu sampai titik lampau (arrived): had been + -ing (preparing).",
   "wrong": [
@@ -4559,14 +4704,16 @@
     "Ceritanya lampau (arrived), jadi had been, bukan have been."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the auditors arrived in Makassar, the finance team had already been preparing the documents for three weeks."
+  ],
   "orders": []
  },
  {
   "set": "tense7",
   "promptId": "Mata Arif merah karena dia sudah menatap spreadsheet sejak subuh.",
   "prompt": "Arif's eyes were red because he ___ (stare) at spreadsheets since dawn.",
-  "hint": "sudah lama, ada akibatnya",
+  "hint": "sudah lama, ada akibatnya, pakai -ing",
   "ans": "Arif's eyes were red because he had been staring at spreadsheets since dawn.",
   "why": "Matanya merah (lampau) akibat kegiatan panjang sejak subuh: had been + -ing (staring).",
   "wrong": [
@@ -4607,7 +4754,10 @@
     "Kurang been; bentuknya had been waiting."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The villagers had waited for clean water for years when the pipeline finally reached Sumba.",
+   "The villagers had already been waiting for clean water for years when the pipeline finally reached Sumba."
+  ],
   "orders": []
  },
  {
@@ -4631,7 +4781,12 @@
     "Itu bentuk pasif; massa yang meneriakkan dan sudah lama, jadi had been chanting."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When the mayor finally took the microphone, the crowd had been shouting for almost an hour.",
+   "When the mayor finally took the microphone, the crowd had been cheering for almost an hour.",
+   "When the mayor finally took the microphone, the crowd had chanted for almost an hour.",
+   "When the mayor finally took the microphone, the crowd had already been chanting for almost an hour."
+  ],
   "orders": []
  },
  {
@@ -4655,7 +4810,9 @@
     "Kurang been; bentuknya had been negotiating."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Putri was exhausted; she had negotiated with the union all night."
+  ],
   "orders": []
  },
  {
@@ -4679,7 +4836,9 @@
     "Rain tidak dipakai pasif; bentuknya had been raining."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The roads were flooded because it had rained non-stop since Tuesday."
+  ],
   "orders": []
  },
  {
@@ -4704,7 +4863,9 @@
    ]
   ],
   "alt": [
-   "Nobody at the press conference was told that the minister had resigned."
+   "Nobody at the press conference was told that the minister had resigned.",
+   "Nobody at the press conference had been informed that the minister had resigned.",
+   "Nobody at the press conference was informed that the minister had resigned."
   ],
   "orders": []
  },
@@ -4730,7 +4891,11 @@
    ]
   ],
   "alt": [
-   "When Dimas reached the office, his desk was already cleared and his badge had stopped working."
+   "When Dimas reached the office, his desk was already cleared and his badge had stopped working.",
+   "When Dimas reached the office, his desk had been cleared and his badge had stopped working.",
+   "When Dimas reached the office, his desk had been emptied and his badge had stopped working.",
+   "When Dimas reached the office, his desk had already been emptied and his badge had stopped working.",
+   "When Dimas reached the office, his desk had been cleared out and his badge had stopped working."
   ],
   "orders": []
  },
@@ -4756,7 +4921,8 @@
    ]
   ],
   "alt": [
-   "The contract was signed before the lawyers noticed the error in clause seven."
+   "The contract was signed before the lawyers noticed the error in clause seven.",
+   "The contract had already been signed before the lawyers noticed the error in clause seven."
   ],
   "orders": []
  },
@@ -4783,7 +4949,9 @@
   ],
   "alt": [
    "By the time the rescue team arrived, all the passengers had moved to the village hall.",
-   "By the time the rescue team arrived, all the passengers were moved to the village hall."
+   "By the time the rescue team arrived, all the passengers were moved to the village hall.",
+   "By the time the rescue team arrived, all the passengers had been transferred to the village hall.",
+   "By the time the rescue team arrived, all the passengers had already been moved to the village hall."
   ],
   "orders": []
  },
@@ -4809,7 +4977,8 @@
    ]
   ],
   "alt": [
-   "The journalists learned that the funds were transferred to a private account months earlier."
+   "The journalists learned that the funds were transferred to a private account months earlier.",
+   "The journalists learned that the funds had already been transferred to a private account months earlier."
   ],
   "orders": []
  },
@@ -4884,7 +5053,9 @@
     "Ceritanya lampau (couldn't, at the time), jadi was, bukan is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We couldn't use the main hall because it was under renovation at the time."
+  ],
   "orders": []
  },
  {
@@ -4908,7 +5079,9 @@
     "Setelah being harus V3: questioned."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "While the suspect was being interrogated, his lawyer arrived with new evidence."
+  ],
   "orders": []
  },
  {
@@ -4980,7 +5153,10 @@
     "'At that moment' di sini lampau, jadi was, bukan is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "At that moment, the new bridge was being checked by engineers from the ministry.",
+   "At that moment, the new bridge was being examined by engineers from the ministry."
+  ],
   "orders": []
  },
  {
@@ -5011,27 +5187,27 @@
  },
  {
   "set": "tense7",
-  "promptId": "Para pendiri yakin aplikasi mereka akan menjangkau setiap desa di Indonesia dalam sepuluh tahun.",
-  "prompt": "The founders believed that their app ___ (reach) every village in Indonesia within ten years.",
+  "promptId": "Tahun 2010 dulu, para pendiri yakin aplikasi mereka akan menjangkau setiap desa di Indonesia dalam sepuluh tahun.",
+  "prompt": "Back in 2010, the founders believed that their app ___ (reach) every village in Indonesia within ten years.",
   "hint": "keyakinan lampau tentang nanti",
-  "ans": "The founders believed that their app would reach every village in Indonesia within ten years.",
+  "ans": "Back in 2010, the founders believed that their app would reach every village in Indonesia within ten years.",
   "why": "Keyakinan di masa lampau (believed) tentang masa depan: would + V1 (reach).",
   "wrong": [
    [
-    "The founders believed that their app will reach every village in Indonesia within ten years.",
+    "Back in 2010, the founders believed that their app will reach every village in Indonesia within ten years.",
     "Kata kerja utamanya lampau (believed), jadi would, bukan will."
    ],
    [
-    "The founders believed that their app would reached every village in Indonesia within ten years.",
+    "Back in 2010, the founders believed that their app would reached every village in Indonesia within ten years.",
     "Setelah would selalu V1: reach."
    ],
    [
-    "The founders believed that their app would reaching every village in Indonesia within ten years.",
+    "Back in 2010, the founders believed that their app would reaching every village in Indonesia within ten years.",
     "Setelah would selalu V1, bukan bentuk -ing: reach."
    ]
   ],
   "alt": [
-   "The founders believed that their app was going to reach every village in Indonesia within ten years."
+   "Back in 2010, the founders believed that their app was going to reach every village in Indonesia within ten years."
   ],
   "orders": []
  },
@@ -5057,7 +5233,10 @@
    ]
   ],
   "alt": [
-   "Little did the team realize that the deal was going to collapse only a week later."
+   "Little did the team realize that the deal was going to collapse only a week later.",
+   "Little did the team realize that the deal would fail only a week later.",
+   "Little did the team realize that the deal was going to fail only a week later.",
+   "Little did the team realize that the deal would fall through only a week later."
   ],
   "orders": []
  },
@@ -5082,7 +5261,9 @@
     "Setelah will tidak boleh V3, dan kata kerja utamanya lampau: would finish."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Fajar promised his manager that he would complete the report by Friday."
+  ],
   "orders": []
  },
  {
@@ -5107,7 +5288,10 @@
    ]
   ],
   "alt": [
-   "On that rainy evening in Bogor, Dewi met the man who later became her business partner."
+   "On that rainy evening in Bogor, Dewi met the man who later became her business partner.",
+   "On that rainy evening in Bogor, Dewi met the man who would become her business partner.",
+   "On that rainy evening in Bogor, Dewi met the man who became her business partner.",
+   "On that rainy evening in Bogor, Dewi met the man who would eventually become her business partner."
   ],
   "orders": []
  },
@@ -5133,7 +5317,8 @@
    ]
   ],
   "alt": [
-   "The forecast said the storm was going to hit the coast of Java the next morning."
+   "The forecast said the storm was going to hit the coast of Java the next morning.",
+   "The forecast said the storm would strike the coast of Java the next morning."
   ],
   "orders": []
  },
@@ -5141,7 +5326,7 @@
   "set": "tense7",
   "promptId": "Pak Hendra baru saja akan meninggalkan kantor ketika teleponnya berdering.",
   "prompt": "Pak Hendra ___ (be about to / leave) the office when the phone rang.",
-  "hint": "hampir pergi, lalu terganggu",
+  "hint": "hampir pergi, lalu terganggu, pakai be about to",
   "ans": "Pak Hendra was about to leave the office when the phone rang.",
   "why": "Dia hampir pergi tepat sebelum telepon berdering (lampau): was about to + V1 (leave).",
   "wrong": [
@@ -5167,7 +5352,7 @@
   "set": "tense7",
   "promptId": "Kami baru saja akan naik feri ketika kapten membatalkan penyeberangan.",
   "prompt": "We ___ (be about to / board) the ferry when the captain canceled the crossing.",
-  "hint": "hampir naik, lalu batal",
+  "hint": "hampir naik, lalu batal, pakai be about to",
   "ans": "We were about to board the ferry when the captain canceled the crossing.",
   "why": "Subjeknya we dan kejadiannya lampau: were about to + V1 (board).",
   "wrong": [
@@ -5185,7 +5370,8 @@
    ]
   ],
   "alt": [
-   "We were just about to board the ferry when the captain canceled the crossing."
+   "We were just about to board the ferry when the captain canceled the crossing.",
+   "We were about to get on the ferry when the captain canceled the crossing."
   ],
   "orders": []
  },
@@ -5193,7 +5379,7 @@
   "set": "tense7",
   "promptId": "Tepat saat panitia akan mengumumkan pemenang, layarnya mati.",
   "prompt": "Just as the committee ___ (be about to / announce) the winner, the screen went black.",
-  "hint": "hampir mengumumkan",
+  "hint": "hampir mengumumkan, pakai be about to",
   "ans": "Just as the committee was about to announce the winner, the screen went black.",
   "why": "Panitia hampir mengumumkan tepat sebelum layar mati (lampau): was about to + V1 (announce).",
   "wrong": [
@@ -5211,7 +5397,8 @@
    ]
   ],
   "alt": [
-   "Just as the committee was just about to announce the winner, the screen went black."
+   "Just as the committee was just about to announce the winner, the screen went black.",
+   "Just as the committee were about to announce the winner, the screen went black."
   ],
   "orders": []
  },
@@ -5219,7 +5406,7 @@
   "set": "tense7",
   "promptId": "Lina baru saja akan menandatangani kontrak sewa ketika dia melihat biaya tersembunyi.",
   "prompt": "Lina ___ (be about to / sign) the lease when she noticed the hidden fee.",
-  "hint": "hampir tanda tangan",
+  "hint": "hampir tanda tangan, pakai be about to",
   "ans": "Lina was about to sign the lease when she noticed the hidden fee.",
   "why": "Lina hampir menandatangani tepat sebelum melihat biaya itu (lampau): was about to + V1 (sign).",
   "wrong": [
@@ -5245,7 +5432,7 @@
   "set": "tense7",
   "promptId": "Para tamu hampir menyerah menunggu pembicara ketika dia akhirnya muncul.",
   "prompt": "The guests ___ (be about to / give up) on the speaker when he finally appeared.",
-  "hint": "hampir menyerah",
+  "hint": "hampir menyerah, pakai be about to",
   "ans": "The guests were about to give up on the speaker when he finally appeared.",
   "why": "Subjeknya jamak (the guests) dan kejadiannya lampau: were about to + V1 (give up).",
   "wrong": [
@@ -5271,7 +5458,7 @@
   "set": "tense7",
   "promptId": "Saya baru saja mau meneleponmu; kamu pasti bisa membaca pikiranku!",
   "prompt": "I ___ (be about to / call) you; you must have read my mind!",
-  "hint": "baru saja mau",
+  "hint": "baru saja mau, pakai be about to",
   "ans": "I was about to call you; you must have read my mind!",
   "why": "Saya hampir menelepon tepat sebelum kamu menghubungi: was about to + V1 (call).",
   "wrong": [

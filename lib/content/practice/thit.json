@@ -285,27 +285,27 @@
  },
  {
   "set": "thit1",
-  "promptId": "Kamu bisa melihat burung-burung di pohon itu? Itu burung beo.",
-  "prompt": "Can you see the birds on that tree? ___ (Those are / These are) parrots.",
+  "promptId": "Kamu bisa melihat burung-burung di pohon itu? Itu burung nuri.",
+  "prompt": "Can you see the birds in that tree? ___ (Those are / These are) parrots.",
   "hint": "jamak, jauh",
-  "ans": "Can you see the birds on that tree? Those are parrots.",
-  "why": "Burungnya banyak dan jauh (on that tree) → those are.",
+  "ans": "Can you see the birds in that tree? Those are parrots.",
+  "why": "Burungnya banyak dan jauh (in that tree) → those are.",
   "wrong": [
    [
-    "Can you see the birds on that tree? These are parrots.",
+    "Can you see the birds in that tree? These are parrots.",
     "These untuk yang dekat, padahal burungnya di pohon itu."
    ],
    [
-    "Can you see the birds on that tree? That is parrots.",
+    "Can you see the birds in that tree? That is parrots.",
     "That is untuk satu benda, padahal parrots jamak."
    ],
    [
-    "Can you see the birds on that tree? Those is parrots.",
+    "Can you see the birds in that tree? Those is parrots.",
     "Those untuk jamak; kata kerjanya are, bukan is."
    ]
   ],
   "alt": [
-   "Can you see the birds on that tree? They are parrots."
+   "Can you see the birds in that tree? They are parrots."
   ]
  },
  {
@@ -352,7 +352,9 @@
     "This untuk satu benda/orang; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Here is a photo of my family."
+  ]
  },
  {
   "set": "thit1",
@@ -375,7 +377,9 @@
     "Are tidak boleh hilang; these perlu are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Here are the tickets for tonight's concert."
+  ]
  },
  {
   "set": "thit1",
@@ -423,7 +427,9 @@
     "This untuk satu benda/orang; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Welcome to our home. Here is the living room."
+  ]
  },
  {
   "set": "thit1",
@@ -470,7 +476,8 @@
    ]
   ],
   "alt": [
-   "Look, there is our bus, at the end of the road."
+   "Look, there is our bus, at the end of the road.",
+   "Look, it is our bus, at the end of the road."
   ]
  },
  {
@@ -612,7 +619,9 @@
     "Are tidak boleh hilang; these perlu are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Here are the answers to today's homework."
+  ]
  },
  {
   "set": "thit1",
@@ -635,7 +644,9 @@
     "This untuk satu benda/orang; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Here is your room key, sir."
+  ]
  },
  {
   "set": "thit1",
@@ -710,7 +721,7 @@
   "set": "thit2",
   "promptId": "Hari ini di luar sangat panas.",
   "prompt": "___ (It is / This is) very hot outside today.",
-  "hint": "membicarakan cuaca",
+  "hint": "pakai kata ganti, membicarakan cuaca",
   "ans": "It is very hot outside today.",
   "why": "Cuaca memakai it kosong: it is hot.",
   "wrong": [
@@ -781,7 +792,9 @@
     "Kata kerja is tidak boleh hilang setelah it."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It is already seven o'clock. Wake up!"
+  ]
  },
  {
   "set": "thit2",
@@ -852,7 +865,9 @@
     "It tunggal; walaupun two hours jamak, kata kerjanya tetap is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It takes about two hours by car from Jakarta to Bandung."
+  ],
   "orders": [
    "It is about two hours from Jakarta to Bandung by car.",
    "From Jakarta to Bandung, it is about two hours by car."
@@ -862,7 +877,7 @@
   "set": "thit2",
   "promptId": "Saya membeli laptop baru. Laptopnya sangat ringan.",
   "prompt": "I bought a new laptop. ___ (It is / Is) very light.",
-  "hint": "merujuk benda tadi",
+  "hint": "pakai kata ganti, merujuk benda tadi",
   "ans": "I bought a new laptop. It is very light.",
   "why": "It merujuk ke laptop yang sudah disebut.",
   "wrong": [
@@ -885,7 +900,7 @@
   "set": "thit2",
   "promptId": "Ini ponsel baru saya. Ponselnya sangat cepat.",
   "prompt": "This is my new phone. ___ (It is / Is) very fast.",
-  "hint": "merujuk benda tadi",
+  "hint": "pakai kata ganti, merujuk benda tadi",
   "ans": "This is my new phone. It is very fast.",
   "why": "It merujuk ke ponsel yang sudah disebut.",
   "wrong": [
@@ -978,7 +993,9 @@
     "It tunggal; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It is already half past nine. We are late!"
+  ]
  },
  {
   "set": "thit2",
@@ -1035,7 +1052,7 @@
   "set": "thit2",
   "promptId": "Sore ini di pantai berangin.",
   "prompt": "___ (It is / This is) windy on the beach this afternoon.",
-  "hint": "membicarakan cuaca",
+  "hint": "pakai kata ganti, membicarakan cuaca",
   "ans": "It is windy on the beach this afternoon.",
   "why": "Cuaca memakai it kosong: it is windy.",
   "wrong": [
@@ -1173,13 +1190,15 @@
     "It tunggal; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I like your shirt. It looks very nice."
+  ]
  },
  {
   "set": "thit2",
   "promptId": "Minggu ini di Bali cerah.",
   "prompt": "___ (It is / This is) sunny in Bali this week.",
-  "hint": "membicarakan cuaca",
+  "hint": "pakai kata ganti, membicarakan cuaca",
   "ans": "It is sunny in Bali this week.",
   "why": "Cuaca memakai it kosong: it is sunny.",
   "wrong": [
@@ -1230,22 +1249,22 @@
  },
  {
   "set": "thit2",
-  "promptId": "Jam tangan saya menunjukkan pukul empat lewat sepuluh.",
-  "prompt": "My watch says ___ (it is / is) ten past four.",
+  "promptId": "Lihat jam tanganku. Sekarang pukul empat lewat sepuluh.",
+  "prompt": "Look at my watch. ___ (It is / Is) ten past four.",
   "hint": "menyebut jam",
-  "ans": "My watch says it is ten past four.",
+  "ans": "Look at my watch. It is ten past four.",
   "why": "Jam memakai it kosong: it is ten past four.",
   "wrong": [
    [
-    "My watch says is ten past four.",
+    "Look at my watch. Is ten past four.",
     "Subjek tidak boleh hilang; bahasa Inggris perlu it sebelum is."
    ],
    [
-    "My watch says it ten past four.",
+    "Look at my watch. It ten past four.",
     "Kata kerja is tidak boleh hilang setelah it."
    ],
    [
-    "My watch says this is ten past four.",
+    "Look at my watch. This is ten past four.",
     "Untuk waktu/jam dipakai it, bukan this."
    ]
   ],
@@ -1307,7 +1326,7 @@
   "set": "thit2",
   "promptId": "Kami menginap di hotel kecil di Yogyakarta. Hotelnya dekat Jalan Malioboro.",
   "prompt": "We stayed at a small hotel in Yogyakarta. ___ (It is / Is) near Malioboro Street.",
-  "hint": "merujuk tempat tadi",
+  "hint": "pakai kata ganti, merujuk tempat tadi",
   "ans": "We stayed at a small hotel in Yogyakarta. It is near Malioboro Street.",
   "why": "It merujuk ke hotel yang sudah disebut.",
   "wrong": [
@@ -1324,7 +1343,9 @@
     "\"Ada di dekat\" untuk tempat yang sudah disebut memakai it is, bukan there is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We stayed at a small hotel in Yogyakarta. It was near Malioboro Street."
+  ],
   "orders": [
    "In Yogyakarta, we stayed at a small hotel. It is near Malioboro Street."
   ]
@@ -1404,7 +1425,7 @@
   "set": "thit2",
   "promptId": "Kakak perempuan saya memberi saya syal. Syalnya dari Jepang.",
   "prompt": "My sister gave me a scarf. ___ (It is / Is) from Japan.",
-  "hint": "merujuk benda tadi",
+  "hint": "pakai kata ganti, merujuk benda tadi",
   "ans": "My sister gave me a scarf. It is from Japan.",
   "why": "It merujuk ke syal yang sudah disebut.",
   "wrong": [
@@ -1421,13 +1442,15 @@
     "It tunggal; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My sister gave me a scarf. It comes from Japan."
+  ]
  },
  {
   "set": "thit2",
   "promptId": "Mendung, tetapi tidak hujan.",
   "prompt": "___ (It is / This is) cloudy, but it is not raining.",
-  "hint": "membicarakan cuaca",
+  "hint": "pakai kata ganti, membicarakan cuaca",
   "ans": "It is cloudy, but it is not raining.",
   "why": "Cuaca memakai it kosong: it is cloudy.",
   "wrong": [
@@ -1700,7 +1723,9 @@
     "It tunggal; kata kerjanya is, bukan are."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Is it already time to go home?"
+  ]
  },
  {
   "set": "thit3",
@@ -1754,7 +1779,7 @@
   "prompt": "___ (Is this / Does this) Pak Rudi's office?",
   "hint": "tanya tempat",
   "ans": "Is this Pak Rudi's office?",
-  "why": "Tanya tempat tempat kita berada: is this …?",
+  "why": "Bertanya tentang tempat kita berada: is this …?",
   "wrong": [
    [
     "Does this Pak Rudi's office?",
@@ -1775,13 +1800,13 @@
   "set": "thit3",
   "promptId": "Apakah ini tasmu? Ya, betul.",
   "prompt": "Is this your bag? Yes, ___ (it is / this is).",
-  "hint": "jawaban pendek positif",
+  "hint": "jawaban pendek positif: kata ganti + be",
   "ans": "Is this your bag? Yes, it is.",
   "why": "Jawaban pendek untuk \"Is this …?\" memakai it: Yes, it is.",
   "wrong": [
    [
     "Is this your bag? Yes, this is.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is this your bag? Yes, it's.",
@@ -1827,7 +1852,7 @@
   "wrong": [
    [
     "Is it cold in Jakarta? No, this is not. It is very hot.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is it cold in Jakarta? No, it not. It is very hot.",
@@ -1850,7 +1875,7 @@
   "wrong": [
    [
     "Is it Tuesday today? Yes, this is.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is it Tuesday today? Yes, it's.",
@@ -1873,7 +1898,7 @@
   "wrong": [
    [
     "Is this seat free? No, this is not. My friend is sitting here.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is this seat free? No, it does not. My friend is sitting here.",
@@ -1927,7 +1952,7 @@
    ],
    [
     "Is it hot in Medan now? Yes, this is.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ]
   ],
   "alt": [],
@@ -1945,7 +1970,7 @@
   "wrong": [
    [
     "Is this the right bus to Bogor? No, this is not.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is this the right bus to Bogor? No, it does not.",
@@ -1995,7 +2020,7 @@
    ],
    [
     "Is this your phone? No, this is not. Mine is black.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is this your phone? No, it not. Mine is black.",
@@ -2060,7 +2085,7 @@
   "wrong": [
    [
     "Is this your coffee? Yes, this is. Thank you.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is this your coffee? Yes, it's. Thank you.",
@@ -2106,7 +2131,7 @@
   "wrong": [
    [
     "Is that your house? Yes, this is.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is that your house? Yes, it's.",
@@ -2129,7 +2154,7 @@
   "wrong": [
    [
     "Is it my turn? No, this is not. It is Andi's turn.",
-    "Jawaban pendek selalu memakai it, bukan this."
+    "Untuk satu benda, jawaban pendeknya memakai it, bukan this."
    ],
    [
     "Is it my turn? No, is not. It is Andi's turn.",
@@ -2169,7 +2194,7 @@
   "set": "thit4",
   "promptId": "Saya menonton film tadi malam. Filmnya lucu sekali.",
   "prompt": "I watched a movie last night. ___ (It was / Was) very funny.",
-  "hint": "merujuk benda tadi, lampau",
+  "hint": "pakai kata ganti, merujuk benda tadi, lampau",
   "ans": "I watched a movie last night. It was very funny.",
   "why": "It merujuk ke film yang sudah disebut; lampau → it was.",
   "wrong": [
@@ -2195,7 +2220,7 @@
   "set": "thit4",
   "promptId": "Hari ini di Surabaya 30 derajat.",
   "prompt": "___ (It is / This is) 30 degrees in Surabaya today.",
-  "hint": "suhu udara",
+  "hint": "pakai kata ganti, suhu udara",
   "ans": "It is 30 degrees in Surabaya today.",
   "why": "Suhu/cuaca memakai it kosong.",
   "wrong": [
@@ -2343,7 +2368,7 @@
   "set": "thit4",
   "promptId": "Selamat siang, ini Dewi dari agen perjalanan. Saya menelepon soal tiket Anda.",
   "prompt": "Good afternoon, ___ (this is / that is) Dewi from the travel agency. I am calling about your tickets.",
-  "hint": "menyebut diri di telepon",
+  "hint": "pakai kata tunjuk, menyebut diri di telepon",
   "ans": "Good afternoon, this is Dewi from the travel agency. I am calling about your tickets.",
   "why": "Di telepon, untuk menyebut diri sendiri dipakai this is (UK juga lazim it's Dewi).",
   "wrong": [
@@ -2460,7 +2485,7 @@
   "set": "thit4",
   "promptId": "Saya punya pekerjaan baru. Tempatnya di sebuah hotel besar.",
   "prompt": "I have a new job. ___ (It is / Is) in a big hotel.",
-  "hint": "merujuk hal tadi",
+  "hint": "pakai kata ganti, merujuk hal tadi",
   "ans": "I have a new job. It is in a big hotel.",
   "why": "It merujuk ke pekerjaan yang sudah disebut.",
   "wrong": [
@@ -2716,7 +2741,8 @@
    ]
   ],
   "alt": [
-   "This coffee is delicious. Is this from Aceh?"
+   "This coffee is delicious. Is this from Aceh?",
+   "This coffee is delicious. Does it come from Aceh?"
   ]
  },
  {

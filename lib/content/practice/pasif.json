@@ -121,7 +121,9 @@
    ]
   ],
   "alt": [
-   "Where is the spare key stored?"
+   "Where is the spare key stored?",
+   "Where are the spare keys kept?",
+   "Where are the spare keys stored?"
   ]
  },
  {
@@ -214,7 +216,9 @@
     "Tickets jamak, jadi are, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Are the tickets sold at the station?"
+  ]
  },
  {
   "set": "pasif1",
@@ -433,7 +437,9 @@
     "Subjek you memakai are, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Do you get paid every week or every month?"
+  ]
  },
  {
   "set": "pasif1",
@@ -603,7 +609,9 @@
     "Kata am hilang. Pasif negatif: am not + V3 (am not paid)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I do not get paid for overtime."
+  ]
  },
  {
   "set": "pasif1",
@@ -1198,7 +1206,7 @@
   "set": "pasif2",
   "promptId": "Semua tiket terjual dalam satu jam kemarin.",
   "prompt": "All the tickets ___ (sell) in one hour yesterday.",
-  "hint": "terjual kemarin, subjek jamak",
+  "hint": "terjual kemarin, subjek jamak, pakai pasif",
   "ans": "All the tickets were sold in one hour yesterday.",
   "why": "Yesterday = lampau; tickets jamak dan dijual (terjual) → were + V3: were sold.",
   "wrong": [
@@ -1238,7 +1246,9 @@
     "Subjek I memakai was, bukan were."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I did not get paid for that project last year."
+  ]
  },
  {
   "set": "pasif2",
@@ -1261,7 +1271,10 @@
     "Yesterday sudah lampau, jadi was, bukan is."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Was the parcel delivered yesterday?",
+   "Did the package get delivered yesterday?"
+  ]
  },
  {
   "set": "pasif2",
@@ -1699,7 +1712,9 @@
     "Setelah is pada kalimat pasif harus V3 (made), bukan bentuk dasar make."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How is tempe made from soybeans?"
+  ]
  },
  {
   "set": "pasif3",
@@ -1914,7 +1929,9 @@
     "The documents jamak, jadi were, bukan was."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Were those documents sent to the client yesterday?"
+  ]
  },
  {
   "set": "pasif3",
@@ -2192,7 +2209,10 @@
     "Kata were hilang. \"Lahir\" selalu be + born: Where were … born?"
    ]
   ],
-  "alt": []
+  "alt": [
+   "Where were both your children born?",
+   "Where were both of your children born?"
+  ]
  },
  {
   "set": "pasif3",
@@ -2266,7 +2286,9 @@
     "Complaints jamak, jadi have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Over fifty complaints have already been received since Monday."
+  ]
  },
  {
   "set": "pasif4",
@@ -2336,7 +2358,9 @@
    ]
   ],
   "alt": [
-   "Will tomorrow's meeting be recorded?"
+   "Will tomorrow's meeting be recorded?",
+   "Is the meeting tomorrow going to be recorded?",
+   "Will the meeting tomorrow be recorded?"
   ]
  },
  {
@@ -2689,7 +2713,8 @@
    ]
   ],
   "alt": [
-   "This road has been fixed three times since January."
+   "This road has been fixed three times since January.",
+   "This road has already been repaired three times since January."
   ]
  },
  {
@@ -2815,7 +2840,8 @@
    ]
   ],
   "alt": [
-   "Rina was just promoted to team leader."
+   "Rina was just promoted to team leader.",
+   "Rina just got promoted to team leader."
   ]
  },
  {
@@ -2866,7 +2892,9 @@
    ]
   ],
   "alt": [
-   "Two new managers will be hired next month."
+   "Two new managers will be hired next month.",
+   "Two new managers are going to be recruited next month.",
+   "Two new managers will be recruited next month."
   ],
   "orders": [
    "Next month two new managers are going to be hired."
@@ -2918,7 +2946,9 @@
     "People jamak, jadi have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How many people have already been invited so far?"
+  ]
  },
  {
   "set": "pasif4",
@@ -2968,7 +2998,7 @@
  },
  {
   "set": "pasif5",
-  "promptId": "Laporan audit itu akan sudah diselesaikan sebelum direksi rapat hari Jumat.",
+  "promptId": "Laporan audit itu sudah akan selesai dikerjakan saat direksi rapat hari Jumat.",
   "prompt": "The audit report ___ (will / complete) by the time the board meets on Friday.",
   "hint": "akan sudah di- (by Friday)",
   "ans": "The audit report will have been completed by the time the board meets on Friday.",
@@ -2987,7 +3017,9 @@
     "Setelah have dipakai been, bukan being: will have been completed."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The audit report will have been finished by the time the board meets on Friday."
+  ]
  },
  {
   "set": "pasif5",
@@ -3010,7 +3042,11 @@
     "Setelah have dipakai been, bukan be: should have been told."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Rina should have been informed about the schedule change; nobody mentioned it to her.",
+   "Rina ought to have been told about the schedule change; nobody mentioned it to her.",
+   "Rina ought to have been informed about the schedule change; nobody mentioned it to her."
+  ]
  },
  {
   "set": "pasif5",
@@ -3080,7 +3116,11 @@
    ]
   ],
   "alt": [
-   "We got the office roof repaired last month after the heavy rains."
+   "We got the office roof repaired last month after the heavy rains.",
+   "We had the office roof fixed last month after the heavy rains.",
+   "We got the office roof fixed last month after the heavy rains.",
+   "We had our office roof repaired last month after the heavy rains.",
+   "We had our office roof fixed last month after the heavy rains."
   ]
  },
  {
@@ -3136,7 +3176,7 @@
  },
  {
   "set": "pasif5",
-  "promptId": "Terminal baru itu akan sudah diresmikan Presiden pada bulan Maret.",
+  "promptId": "Paling lambat bulan Maret, terminal baru itu sudah akan diresmikan Presiden.",
   "prompt": "The new terminal ___ (will / inaugurate) by the President by March.",
   "hint": "akan sudah di- (by March)",
   "ans": "The new terminal will have been inaugurated by the President by March.",
@@ -3178,7 +3218,9 @@
     "Setelah has dipakai been dulu: has been being built."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The toll road has been under construction since 2023 and is still unfinished."
+  ]
  },
  {
   "set": "pasif5",
@@ -3346,7 +3388,9 @@
    ]
   ],
   "alt": [
-   "All documents must be signed by five o'clock, or the tender is void."
+   "All documents must be signed by five o'clock, or the tender is void.",
+   "All documents have to be signed by five o'clock, or the tender is void.",
+   "All documents need to be signed by five o'clock, or the tender is void."
   ]
  },
  {
@@ -3370,7 +3414,9 @@
     "Setelah been pada kalimat pasif harus V3 (deleted)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "By the time the auditors arrived, the files had already been deleted."
+  ]
  },
  {
   "set": "pasif5",
@@ -3393,7 +3439,9 @@
     "Setelah been pada kalimat pasif harus V3 (reported)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "This problem should have been reported much earlier."
+  ]
  },
  {
   "set": "pasif5",
@@ -3448,27 +3496,28 @@
  {
   "set": "pasif5",
   "promptId": "Rumah Pak Budi dibobol pencuri saat ia sedang dinas ke luar kota.",
-  "prompt": "Pak Budi ___ (have / his house / burgle) while he was away on business.",
+  "prompt": "Pak Budi ___ (have / his house / burglarize) while he was away on business.",
   "hint": "have + objek + V3 (musibah)",
   "ans": "Pak Budi had his house burglarized while he was away on business.",
   "why": "Have + objek + V3 juga dipakai untuk musibah yang dilakukan orang lain: had his house burglarized.",
   "wrong": [
    [
     "Pak Budi burglarized his house while he was away on business.",
-    "Burgled his house berarti Pak Budi sendiri yang membobol rumahnya. Yang benar: had his house burglarized."
+    "Burglarized his house berarti Pak Budi sendiri yang membobol rumahnya. Yang benar: had his house burglarized."
    ],
    [
     "Pak Budi had burglarized his house while he was away on business.",
     "Had burglarized his house adalah past perfect aktif: ia yang membobol. Yang benar: had his house burglarized."
    ],
    [
-    "Pak Budi had his house burgle while he was away on business.",
+    "Pak Budi had his house burglarize while he was away on business.",
     "Setelah objek pada struktur ini dipakai V3 (burglarized)."
    ]
   ],
   "alt": [
-   "Pak Budi had his house burglarized while he was away on business.",
-   "Pak Budi had his house broken into while he was away on business."
+   "Pak Budi had his house burgled while he was away on business.",
+   "Pak Budi had his house broken into while he was away on business.",
+   "Pak Budi had his house robbed while he was away on business."
   ]
  },
  {
@@ -3492,7 +3541,10 @@
     "Currently investigates aktif: kasus yang menyelidiki. Pasif: is currently being investigated."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The case is being investigated by the Corruption Eradication Commission.",
+   "The case is now being investigated by the Corruption Eradication Commission."
+  ]
  },
  {
   "set": "pasif5",
@@ -3639,7 +3691,8 @@
    ]
   ],
   "alt": [
-   "The accident couldn't have been avoided, according to the investigators."
+   "The accident couldn't have been avoided, according to the investigators.",
+   "The accident could not be avoided, according to the investigators."
   ]
  },
  {
@@ -3656,7 +3709,7 @@
    ],
    [
     "I am honored being invited to speak at this forum.",
-    "Honoured diikuti to-infinitive: to have been invited."
+    "Honored diikuti to-infinitive: to have been invited."
    ],
    [
     "I am honored to been invited to speak at this forum.",
@@ -3740,7 +3793,7 @@
   "set": "pasif6",
   "promptId": "Perusahaan itu dilaporkan merugi lebih dari dua miliar rupiah tahun lalu.",
   "prompt": "The company ___ (report / lose) over two billion rupiah last year.",
-  "hint": "dilaporkan + kejadian lampau",
+  "hint": "dilaporkan, kejadian lampau: to have + V3",
   "ans": "The company is reported to have lost over two billion rupiah last year.",
   "why": "Laporannya sekarang, kerugiannya tahun lalu → is reported + to have + V3: to have lost.",
   "wrong": [
@@ -3783,7 +3836,8 @@
    ]
   ],
   "alt": [
-   "There are believed to be more than five hundred victims of the scam."
+   "There are believed to be more than five hundred victims of the scam.",
+   "There are estimated to be more than five hundred victims of the scam."
   ]
  },
  {
@@ -3808,7 +3862,8 @@
    ]
   ],
   "alt": [
-   "It is reported that the governor will visit Labuan Bajo next week."
+   "It is reported that the governor will visit Labuan Bajo next week.",
+   "It was reported that the governor will visit Labuan Bajo next week."
   ]
  },
  {
@@ -3832,7 +3887,11 @@
     "Believes aktif berarti tersangka yang meyakini. Pola pasif: is believed to have fled."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The suspect is believed to have escaped to Malaysia two days ago.",
+   "The suspect is thought to have fled to Malaysia two days ago.",
+   "The suspect is thought to have escaped to Malaysia two days ago."
+  ]
  },
  {
   "set": "pasif6",
@@ -3878,7 +3937,14 @@
     "Setelah is pada kalimat pasif harus V3 (expected)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It is predicted that inflation will fall below three percent next year.",
+   "It is estimated that inflation will fall below three percent next year.",
+   "It is projected that inflation will fall below three percent next year.",
+   "It is forecast that inflation will fall below three percent next year.",
+   "It is anticipated that inflation will fall below three percent next year.",
+   "It is thought that inflation will fall below three percent next year."
+  ]
  },
  {
   "set": "pasif6",
@@ -3901,7 +3967,15 @@
     "Setelah to harus bentuk dasar: to handle."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The new airport in Kulon Progo is expected to serve twenty million passengers a year.",
+   "The new airport in Kulon Progo is estimated to serve twenty million passengers a year.",
+   "The new airport in Kulon Progo is estimated to handle twenty million passengers a year.",
+   "The new airport in Kulon Progo is predicted to serve twenty million passengers a year.",
+   "The new airport in Kulon Progo is predicted to handle twenty million passengers a year.",
+   "The new airport in Kulon Progo is projected to serve twenty million passengers a year.",
+   "The new airport in Kulon Progo is projected to handle twenty million passengers a year."
+  ]
  },
  {
   "set": "pasif6",
@@ -3925,7 +3999,8 @@
    ]
   ],
   "alt": [
-   "The ancient temple is believed to have been built in the ninth century."
+   "The ancient temple is believed to have been built in the ninth century.",
+   "The ancient temple is estimated to have been built in the ninth century."
   ]
  },
  {
@@ -3950,7 +4025,9 @@
    ]
   ],
   "alt": [
-   "Dr. Ratna is regarded as one of the leading experts on tropical diseases."
+   "Dr. Ratna is regarded as one of the leading experts on tropical diseases.",
+   "Dr. Ratna is considered to be one of the leading experts on tropical diseases.",
+   "Dr. Ratna is seen as one of the leading experts on tropical diseases."
   ]
  },
  {
@@ -3981,9 +4058,9 @@
  },
  {
   "set": "pasif6",
-  "promptId": "Sang direktur dipahami sedang berunding dengan investor asing.",
+  "promptId": "Menurut informasi yang beredar, sang direktur sedang berunding dengan investor asing.",
   "prompt": "The director ___ (understand / be) in talks with a foreign investor.",
-  "hint": "dipahami + to be",
+  "hint": "menurut informasi + to be",
   "ans": "The director is understood to be in talks with a foreign investor.",
   "why": "Subjek + is understood + to be untuk keadaan yang sedang berlangsung.",
   "wrong": [
@@ -4049,7 +4126,12 @@
    ]
   ],
   "alt": [
-   "It isn't known how the documents were leaked to the press."
+   "It isn't known how the documents were leaked to the press.",
+   "It is not yet known how the documents were leaked to the press.",
+   "It is not known yet how the documents were leaked to the press.",
+   "It is still not known how the documents were leaked to the press.",
+   "It is unknown how the documents were leaked to the press.",
+   "It is still unknown how the documents were leaked to the press."
   ]
  },
  {
@@ -4081,7 +4163,7 @@
   "set": "pasif6",
   "promptId": "CEO itu diduga telah menerima suap dari beberapa kontraktor.",
   "prompt": "The CEO ___ (allege / accept) bribes from several contractors.",
-  "hint": "diduga telah …",
+  "hint": "diduga telah: to have + V3",
   "ans": "The CEO is alleged to have accepted bribes from several contractors.",
   "why": "Dugaannya sekarang, penerimaan suapnya di masa lalu → is alleged to have + V3.",
   "wrong": [
@@ -4098,7 +4180,14 @@
     "Setelah is alleged dipakai to-infinitive: to have accepted."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The CEO is alleged to have received bribes from several contractors.",
+   "The CEO is alleged to have taken bribes from several contractors.",
+   "The CEO is believed to have accepted bribes from several contractors.",
+   "The CEO is believed to have received bribes from several contractors.",
+   "The CEO is thought to have accepted bribes from several contractors.",
+   "The CEO is thought to have received bribes from several contractors."
+  ]
  },
  {
   "set": "pasif6",
@@ -4147,7 +4236,9 @@
    ]
   ],
   "alt": [
-   "The two companies are rumored to be planning a merger."
+   "The two companies are rumoured to be planning a merger.",
+   "The two companies are reported to be planning a merger.",
+   "The two companies are said to be planning a merger."
   ]
  },
  {
@@ -4269,7 +4360,9 @@
     "Report aktif berarti para pendaki yang melapor. Pola pasif: are reported to be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The hikers were reported to be safe and well after being found near Mount Rinjani."
+  ]
  },
  {
   "set": "pasif6",
@@ -4363,7 +4456,10 @@
   ],
   "alt": [
    "It was suggested that the meeting be postponed until after the election.",
-   "It is suggested that the meeting be postponed until after the election."
+   "It is suggested that the meeting be postponed until after the election.",
+   "It has been proposed that the meeting be postponed until after the election.",
+   "It was proposed that the meeting be postponed until after the election.",
+   "It is proposed that the meeting be postponed until after the election."
   ]
  },
  {
@@ -4388,7 +4484,8 @@
    ]
   ],
   "alt": [
-   "The documents are believed to have been destroyed before the investigators arrived."
+   "The documents are believed to have been destroyed before the investigators arrived.",
+   "The documents are alleged to have been destroyed before the investigators arrived."
   ]
  },
  {

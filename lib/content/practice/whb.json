@@ -181,7 +181,9 @@
     "be tidak memakai did untuk negatif; cukup were not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The shops did not open last Sunday."
+  ],
   "orders": [
    "Last Sunday the shops were not open."
   ]
@@ -560,7 +562,11 @@
     "have been tidak bisa dipakai dengan 'last night'."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The kids were already asleep when I got home last night.",
+   "The kids had fallen asleep when I got home last night.",
+   "The kids had already fallen asleep when I got home last night."
+  ],
   "orders": [
    "When I got home last night, the kids were asleep.",
    "Last night the kids were asleep when I got home."
@@ -914,7 +920,11 @@
    ]
   ],
   "alt": [
-   "Has your brother got a girlfriend?"
+   "Has your brother got a girlfriend?",
+   "Does your older brother have a girlfriend?",
+   "Does your big brother have a girlfriend?",
+   "Has your older brother got a girlfriend?",
+   "Has your big brother got a girlfriend?"
   ]
  },
  {
@@ -963,7 +973,9 @@
     "Lampau dari have adalah had, bukan was have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When I was a child, I used to have a cat named Mimi."
+  ],
   "orders": [
    "I had a cat named Mimi when I was a child."
   ]
@@ -1066,7 +1078,9 @@
     "Setelah subjek butuh kata kerja lengkap (has), bukan having saja."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She eats breakfast at 7 every morning."
+  ],
   "orders": [
    "Every morning she has breakfast at 7."
   ]
@@ -1092,7 +1106,9 @@
     "Negatif have di masa lampau memakai did not, bukan was not."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "He did not eat breakfast this morning because he was late."
+  ],
   "orders": [
    "This morning he did not have breakfast because he was late.",
    "Because he was late, he did not have breakfast this morning."
@@ -1119,7 +1135,9 @@
     "Setelah subjek butuh kata kerja lengkap (have), bukan having saja."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "They eat dinner together every Sunday."
+  ],
   "orders": [
    "Every Sunday they have dinner together."
   ]
@@ -1145,7 +1163,10 @@
     "Lampau dari have adalah had, bukan were have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We held a big party for my father's birthday last month.",
+   "We threw a big party for my father's birthday last month."
+  ],
   "orders": [
    "Last month we had a big party for my father's birthday."
   ]
@@ -1223,7 +1244,8 @@
    ]
   ],
   "alt": [
-   "Sorry, I have not got time to talk right now."
+   "Sorry, I have not got time to talk right now.",
+   "Sorry, I have no time to talk right now."
   ],
   "orders": [
    "Sorry, right now I do not have time to talk."
@@ -1277,7 +1299,10 @@
    ]
   ],
   "alt": [
-   "The kids have not got school tomorrow because it's a holiday."
+   "The kids have not got school tomorrow because it's a holiday.",
+   "The kids will not have school tomorrow because it's a holiday.",
+   "The kids have no school tomorrow because it's a holiday.",
+   "The kids are not going to school tomorrow because it's a holiday."
   ],
   "orders": [
    "Tomorrow the kids do not have school because it's a holiday.",
@@ -1330,7 +1355,9 @@
     "Lampau dari have adalah had, bukan was have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Ani gave birth to a baby boy last month."
+  ],
   "orders": [
    "Last month Ani had a baby boy."
   ]
@@ -1357,7 +1384,9 @@
    ]
   ],
   "alt": [
-   "Excuse me, has this shop got phone chargers?"
+   "Excuse me, has this shop got phone chargers?",
+   "Excuse me, does this store have phone chargers?",
+   "Excuse me, has this store got phone chargers?"
   ]
  },
  {
@@ -1381,7 +1410,10 @@
     "Lampau dari have adalah had, bukan was have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I caught a cold last week, but I feel better now.",
+   "I got a cold last week, but I feel better now."
+  ],
   "orders": [
    "Last week I had a cold, but I feel better now.",
    "I had a cold last week, but now I feel better.",
@@ -1436,7 +1468,11 @@
    ]
   ],
   "alt": [
-   "How many children has your sister got?"
+   "How many children has your sister got?",
+   "How many children does your older sister have?",
+   "How many children does your big sister have?",
+   "How many children has your older sister got?",
+   "How many children has your big sister got?"
   ]
  },
  {
@@ -1460,7 +1496,11 @@
     "Setelah Let's langsung bentuk dasar tanpa to."
    ]
   ],
-  "alt": []
+  "alt": [
+   "It's 1 p.m. Let's eat lunch.",
+   "It's 1 p.m. Let's get lunch.",
+   "It's 1 p.m. Let's grab lunch."
+  ]
  },
  {
   "set": "whb2",
@@ -1483,7 +1523,9 @@
     "Setelah subjek butuh kata kerja lengkap (has), bukan having saja."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My little brother often gets stomachaches after eating spicy food."
+  ],
   "orders": [
    "After eating spicy food, my little brother often has stomachaches."
   ]
@@ -1509,7 +1551,9 @@
     "Pertanyaan dengan What time butuh did sebelum subjek: did you have."
    ]
   ],
-  "alt": []
+  "alt": [
+   "What time did you eat dinner last night?"
+  ]
  },
  {
   "set": "whb2",
@@ -1532,7 +1576,9 @@
     "Setelah subjek butuh kata kerja lengkap (have), bukan having saja."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My brother and I share the same birthday."
+  ]
  },
  {
   "set": "whb3",
@@ -1607,7 +1653,9 @@
    ]
   ],
   "alt": [
-   "Did you ever eat durian?"
+   "Did you ever eat durian?",
+   "Have you ever tried durian?",
+   "Have you ever had durian?"
   ]
  },
  {
@@ -1671,7 +1719,7 @@
   "wrong": [
    [
     "They did not call me since last week.",
-    "since (sejak … sampai sekarang) tidak dipakai dengan past simple; harus have not called."
+    "Dengan since (sejak … sampai sekarang), kalimat utamanya memakai have not called, bukan past simple."
    ],
    [
     "They have not call me since last week.",
@@ -1735,7 +1783,9 @@
    ]
   ],
   "alt": [
-   "The meeting just started, so please be quiet."
+   "The meeting just started, so please be quiet.",
+   "The meeting has just begun, so please be quiet.",
+   "The meeting just began, so please be quiet."
   ]
  },
  {
@@ -1759,7 +1809,9 @@
     "seen adalah V3 dan tidak bisa berdiri sendiri tanpa have; bentuk lampaunya saw."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I watched that movie last weekend."
+  ],
   "orders": [
    "Last weekend I saw that movie."
   ]
@@ -1786,7 +1838,11 @@
    ]
   ],
   "alt": [
-   "Did she finish her homework yet?"
+   "Did she finish her homework yet?",
+   "Has she done her homework yet?",
+   "Has she completed her homework yet?",
+   "Did she do her homework yet?",
+   "Did she complete her homework yet?"
   ]
  },
  {
@@ -1810,7 +1866,9 @@
     "Subjek we memakai have, bukan has."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We have already sold 50 tickets so far."
+  ],
   "orders": [
    "So far we have sold 50 tickets."
   ]
@@ -1836,7 +1894,9 @@
     "am living adalah bentuk sekarang, padahal masa kecil sudah lewat."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When I was a child, I used to live in Surabaya."
+  ],
   "orders": [
    "I lived in Surabaya when I was a child."
   ]
@@ -1863,7 +1923,9 @@
    ]
   ],
   "alt": [
-   "She already paid the bill, so we can leave."
+   "She already paid the bill, so we can leave.",
+   "She has paid the bill, so we can leave.",
+   "She paid the bill, so we can leave."
   ]
  },
  {
@@ -1887,7 +1949,9 @@
     "Setelah did not harus bentuk dasar (come), bukan V2 came."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Andi did not go to the office yesterday."
+  ],
   "orders": [
    "Yesterday Andi did not come to the office."
   ]
@@ -1936,7 +2000,9 @@
     "are tidak dipakai bersama V3 untuk arti \"sudah mengunjungi\"; pakai have you visited."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How many countries have you been to so far?"
+  ]
  },
  {
   "set": "whb3",
@@ -1959,7 +2025,9 @@
     "were tidak dipakai bersama kata kerja bentuk dasar; cukup got married."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My parents were married thirty years ago."
+  ],
   "orders": [
    "Thirty years ago my parents got married."
   ]
@@ -1986,7 +2054,8 @@
    ]
   ],
   "alt": [
-   "Tom never drove a car before."
+   "Tom never drove a car before.",
+   "Tom has not driven a car before."
   ]
  },
  {
@@ -2010,7 +2079,9 @@
     "was tidak dipakai bersama kata kerja bentuk dasar; cukup met."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I saw your sister at the party last night."
+  ],
   "orders": [
    "Last night I met your sister at the party.",
    "I met your sister last night at the party."
@@ -2038,7 +2109,12 @@
    ]
   ],
   "alt": [
-   "The kids ate all the cookies, and now the jar is empty."
+   "The kids ate all the cookies, and now the jar is empty.",
+   "The kids have finished all the cookies, and now the jar is empty.",
+   "The kids finished all the cookies, and now the jar is empty.",
+   "The kids have already eaten all the cookies, and now the jar is empty.",
+   "The kids have already finished all the cookies, and now the jar is empty.",
+   "The kids already ate all the cookies, and now the jar is empty."
   ],
   "orders": [
    "The kids have eaten all the cookies, and the jar is now empty.",
@@ -2066,7 +2142,10 @@
     "Setelah did harus bentuk dasar, bukan started; kalimat positif biasa cukup started."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "In 2020, she set up her own business.",
+   "In 2020, she began her own business."
+  ],
   "orders": [
    "She started her own business in 2020."
   ]
@@ -2093,7 +2172,9 @@
    ]
   ],
   "alt": [
-   "I did not finish the report yet, so I can't send it."
+   "I did not finish the report yet, so I can't send it.",
+   "I have not completed the report yet, so I can't send it.",
+   "I did not complete the report yet, so I can't send it."
   ],
   "orders": [
    "I have not yet finished the report, so I can't send it."
@@ -2120,14 +2201,16 @@
     "Setelah did harus bentuk dasar, bukan had; kalimat positif biasa cukup had."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We ate dinner at a Padang restaurant last night."
+  ],
   "orders": [
    "Last night we had dinner at a Padang restaurant."
   ]
  },
  {
   "set": "whb3",
-  "promptId": "Ponselku sudah tiga kali mendadak mati minggu ini.",
+  "promptId": "Ponselku sudah tiga kali berhenti berfungsi minggu ini.",
   "prompt": "My phone ___ (stop) working three times this week.",
   "hint": "minggu ini belum selesai",
   "ans": "My phone has stopped working three times this week.",
@@ -2147,7 +2230,8 @@
    ]
   ],
   "alt": [
-   "My phone stopped working three times this week."
+   "My phone stopped working three times this week.",
+   "My phone has already stopped working three times this week."
   ],
   "orders": [
    "This week my phone has stopped working three times."
@@ -2163,7 +2247,7 @@
   "wrong": [
    [
     "Dina wrote three emails since this morning.",
-    "since (sejak … sampai sekarang) tidak dipakai dengan past simple; harus has written."
+    "Dengan since (sejak … sampai sekarang), kalimat utamanya memakai has written, bukan past simple."
    ],
    [
     "Dina has wrote three emails since this morning.",
@@ -2174,7 +2258,9 @@
     "Setelah has harus V3 (written), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Dina has already written three emails since this morning."
+  ],
   "orders": [
    "Since this morning, Dina has written three emails."
   ]
@@ -2225,7 +2311,8 @@
   ],
   "alt": [
    "The team won every match this season, and the final is next week.",
-   "The team have won every match this season, and the final is next week."
+   "The team have won every match this season, and the final is next week.",
+   "The team has already won every match this season, and the final is next week."
   ],
   "orders": [
    "This season the team has won every match, and the final is next week."
@@ -2353,7 +2440,9 @@
     "Setelah has harus been (V3 dari be), bukan be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Lisa has never flown on a plane."
+  ]
  },
  {
   "set": "whb4",
@@ -2425,7 +2514,10 @@
     "Setelah have harus been (V3 dari be), bukan be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How long have you worked at this company? Since 2020?",
+   "How long have you been working at this company? Since 2020?"
+  ]
  },
  {
   "set": "whb4",
@@ -2448,7 +2540,9 @@
     "was dan been tidak dipakai berdampingan; pakai has been."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She has already been to Yogyakarta three times."
+  ]
  },
  {
   "set": "whb4",
@@ -2546,7 +2640,10 @@
     "be tidak memakai did dalam kalimat tanya; cukup Was Rudi."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Did Rudi arrive late for work yesterday?",
+   "Did Rudi come late for work yesterday?"
+  ]
  },
  {
   "set": "whb4",
@@ -2569,13 +2666,15 @@
     "Setelah has harus been (V3 dari be), bukan be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My laptop has already been broken for a week now, so I can't do my work."
+  ]
  },
  {
   "set": "whb4",
-  "promptId": "Saudara perempuanku sudah dirawat di rumah sakit sejak hari Jumat.",
+  "promptId": "Saudara perempuanku sudah berada di rumah sakit sejak hari Jumat.",
   "prompt": "My sister ___ (be) in the hospital since Friday.",
-  "hint": "sejak Jumat sampai sekarang",
+  "hint": "sejak Jumat sampai sekarang, pakai be",
   "ans": "My sister has been in the hospital since Friday.",
   "why": "since Friday menunjukkan keadaan dari Jumat sampai sekarang → has been.",
   "wrong": [
@@ -2716,7 +2815,9 @@
     "was dan been tidak dipakai berdampingan; pakai has been."
    ]
   ],
-  "alt": []
+  "alt": [
+   "She has already been a doctor for ten years, and she still loves her job."
+  ]
  },
  {
   "set": "whb4",
@@ -2765,7 +2866,11 @@
     "are tidak dipakai bersama been; pakai Have … ever been."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Have your parents ever traveled to Europe?",
+   "Have your parents ever travelled to Europe?",
+   "Did your parents ever go to Europe?"
+  ]
  },
  {
   "set": "whb4",
@@ -2788,7 +2893,9 @@
     "Subjek I memakai was, bukan were."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I felt tired yesterday, so I went to bed early."
+  ],
   "orders": [
    "Yesterday I was tired, so I went to bed early."
   ]
@@ -2866,7 +2973,9 @@
     "Setelah have harus been (V3 dari be), bukan be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My grandparents have already been married for fifty years, and they are still happy together."
+  ]
  },
  {
   "set": "whb4",
@@ -3038,7 +3147,10 @@
    ]
   ],
   "alt": [
-   "You're all wet. Were you swimming?"
+   "You're all wet. Were you swimming?",
+   "You're all wet. Did you swim?",
+   "You're all wet. Did you go swimming?",
+   "You're all wet. Have you just been swimming?"
   ]
  },
  {
@@ -3093,7 +3205,10 @@
    ]
   ],
   "alt": [
-   "Her eyes are red. She was crying."
+   "Her eyes are red. She was crying.",
+   "Her eyes are red. She has just been crying.",
+   "Her eyes are red. She just cried.",
+   "Her eyes are red. She was just crying."
   ]
  },
  {
@@ -3143,14 +3258,15 @@
    ]
   ],
   "alt": [
-   "We have waited for you for an hour! Where were you?"
+   "We have waited for you for an hour! Where were you?",
+   "We have already been waiting for you for an hour! Where were you?"
   ]
  },
  {
   "set": "whb5",
   "promptId": "Sudah berapa lama kamu belajar bahasa Inggris?",
   "prompt": "How long ___ (you / learn) English?",
-  "hint": "berapa lama sampai sekarang",
+  "hint": "berapa lama sampai sekarang, pakai -ing",
   "ans": "How long have you been learning English?",
   "why": "How long menanyakan lamanya kegiatan yang masih berlangsung sampai sekarang → have you been + -ing.",
   "wrong": [
@@ -3167,7 +3283,9 @@
     "are tidak dipakai bersama been; yang benar have you been."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How long have you been studying English?"
+  ]
  },
  {
   "set": "whb5",
@@ -3218,7 +3336,11 @@
   ],
   "alt": [
    "The kitchen smells of paint. Have they painted the walls?",
-   "The kitchen smells of paint. Did they paint the walls?"
+   "The kitchen smells of paint. Did they paint the walls?",
+   "The kitchen smells of paint. Have they just painted the walls?",
+   "The kitchen smells of paint. Did they just paint the walls?",
+   "The kitchen smells of paint. Were they painting the walls?",
+   "The kitchen smells of paint. Have they just been painting the walls?"
   ]
  },
  {
@@ -3244,7 +3366,8 @@
   ],
   "alt": [
    "Sorry I'm late. Have you waited long?",
-   "Sorry I'm late. Did you wait long?"
+   "Sorry I'm late. Did you wait long?",
+   "Sorry I'm late. Were you waiting long?"
   ]
  },
  {
@@ -3295,7 +3418,10 @@
    ]
   ],
   "alt": [
-   "I have looked for my keys for twenty minutes. Have you seen them?"
+   "I have looked for my keys for twenty minutes. Have you seen them?",
+   "I have been searching for my keys for twenty minutes. Have you seen them?",
+   "I have searched for my keys for twenty minutes. Have you seen them?",
+   "I have already been looking for my keys for twenty minutes. Have you seen them?"
   ]
  },
  {
@@ -3320,7 +3446,9 @@
    ]
   ],
   "alt": [
-   "Your hands are dirty. Were you working in the garden?"
+   "Your hands are dirty. Were you working in the garden?",
+   "Your hands are dirty. Did you work in the garden?",
+   "Your hands are dirty. Have you just been working in the garden?"
   ]
  },
  {
@@ -3346,7 +3474,8 @@
   ],
   "alt": [
    "He looks sleepy because he studied all night.",
-   "He looks sleepy because he was studying all night."
+   "He looks sleepy because he was studying all night.",
+   "He looks sleepy because he has studied all night."
   ],
   "orders": [
    "Because he has been studying all night, he looks sleepy."
@@ -3373,7 +3502,12 @@
     "Subjek they memakai have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "They have been on the phone for two hours, and they're still talking.",
+   "They have been chatting on the phone for two hours, and they're still talking.",
+   "They have been speaking on the phone for two hours, and they're still talking.",
+   "They have already been talking on the phone for two hours, and they're still talking."
+  ]
  },
  {
   "set": "whb5",
@@ -3396,7 +3530,10 @@
     "Subjek the baby (tunggal) memakai has, bukan have."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How long has the baby been asleep? It's very quiet in here.",
+   "How long has the baby slept? It's very quiet in here."
+  ]
  },
  {
   "set": "whb5",
@@ -3443,7 +3580,8 @@
    ]
   ],
   "alt": [
-   "I have not slept well lately because of the noise."
+   "I have not slept well lately because of the noise.",
+   "I have not been able to sleep well lately because of the noise."
   ],
   "orders": [
    "Lately I have not been sleeping well because of the noise.",
@@ -3472,7 +3610,9 @@
    ]
   ],
   "alt": [
-   "Your sister's face is red. Was she sitting in the sun?"
+   "Your sister's face is red. Was she sitting in the sun?",
+   "Your sister's face is red. Did she sit in the sun?",
+   "Your sister's face is red. Has she just been sitting in the sun?"
   ]
  },
  {
@@ -3497,7 +3637,8 @@
    ]
   ],
   "alt": [
-   "The children have watched TV for three hours. Turn it off now!"
+   "The children have watched TV for three hours. Turn it off now!",
+   "The children have already been watching TV for three hours. Turn it off now!"
   ]
  },
  {
@@ -3550,7 +3691,9 @@
     "Setelah been harus bentuk -ing (ringing), bukan bentuk dasar."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The phone has already been ringing for two minutes. Can someone answer it?"
+  ]
  },
  {
   "set": "whb5",
@@ -3574,7 +3717,9 @@
    ]
   ],
   "alt": [
-   "My sister has not exercised since she hurt her knee."
+   "My sister has not exercised since she hurt her knee.",
+   "My sister has not worked out since she hurt her knee.",
+   "My sister has not been working out since she hurt her knee."
   ],
   "orders": [
    "Since she hurt her knee, my sister has not been exercising."
@@ -3602,7 +3747,8 @@
    ]
   ],
   "alt": [
-   "We have driven for five hours. Let's stop for a break."
+   "We have driven for five hours. Let's stop for a break.",
+   "We have already been driving for five hours. Let's stop for a break."
   ]
  },
  {
@@ -3627,7 +3773,9 @@
    ]
   ],
   "alt": [
-   "What were you doing? You're covered in mud!"
+   "What were you doing? You're covered in mud!",
+   "What did you do? You're covered in mud!",
+   "What have you done? You're covered in mud!"
   ]
  },
  {
@@ -3651,7 +3799,10 @@
     "Subjek the kids (jamak) memakai have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "The kids next door have been screaming all evening, and I can't sleep.",
+   "The kids next door have been yelling all evening, and I can't sleep."
+  ]
  },
  {
   "set": "whb5",
@@ -3674,7 +3825,16 @@
     "Subjek Mom (tunggal) memakai has, bukan have."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Something smells delicious. Has Mum been baking?",
+   "Something smells delicious. Has Mother been baking?",
+   "Something smells delicious. Has Mom been baking a cake?",
+   "Something smells delicious. Has Mum been baking a cake?",
+   "Something smells delicious. Has Mom been baking cakes?",
+   "Something smells delicious. Did Mom bake a cake?",
+   "Something smells delicious. Did Mom bake?",
+   "Something smells delicious. Was Mom baking?"
+  ]
  },
  {
   "set": "whb5",
@@ -3697,7 +3857,9 @@
     "Setelah have/has harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": []
+  "alt": [
+   "He has sat at his desk since lunch. He must be tired."
+  ]
  },
  {
   "set": "whb5",
@@ -3749,7 +3911,9 @@
   ],
   "alt": [
    "The team has prepared for the match for weeks, so they feel ready.",
-   "The team have been preparing for the match for weeks, so they feel ready."
+   "The team have been preparing for the match for weeks, so they feel ready.",
+   "The team have prepared for the match for weeks, so they feel ready.",
+   "The team has already been preparing for the match for weeks, so they feel ready."
   ]
  },
  {
@@ -3774,7 +3938,9 @@
    ]
   ],
   "alt": [
-   "Your eyes look tired. Were you using your phone in the dark again?"
+   "Your eyes look tired. Were you using your phone in the dark again?",
+   "Your eyes look tired. Did you use your phone in the dark again?",
+   "Your eyes look tired. Have you been on your phone in the dark again?"
   ]
  },
  {
@@ -3798,7 +3964,11 @@
     "V3 dari leave adalah left, bukan leaved."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time we got to the station, the train had left.",
+   "By the time we got to the station, the train had already departed.",
+   "By the time we got to the station, the train had departed."
+  ],
   "orders": [
    "The train had already left by the time we got to the station."
   ]
@@ -3825,7 +3995,10 @@
    ]
   ],
   "alt": [
-   "Before my trip to Bali last year, I never flew on a plane."
+   "Before my trip to Bali last year, I never flew on a plane.",
+   "Before my trip to Bali last year, I had never been on a plane.",
+   "Before my trip to Bali last year, I had not flown on a plane.",
+   "Before my trip to Bali last year, I had not been on a plane."
   ],
   "orders": [
    "I had never flown on a plane before my trip to Bali last year."
@@ -3881,7 +4054,9 @@
   "alt": [
    "His eyes were red because he had cried.",
    "His eyes were red because he cried.",
-   "His eyes were red because he was crying."
+   "His eyes were red because he was crying.",
+   "His eyes were red because he had just been crying.",
+   "His eyes were red because he had just cried."
   ],
   "orders": [
    "Because he had been crying, his eyes were red."
@@ -3908,7 +4083,13 @@
     "have tidak dipakai untuk subjek tunggal (the TV show), dan titik acuannya lampau (I finished) sehingga harus had."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time I finished my homework, the TV show had ended.",
+   "By the time I finished my homework, the TV show had already finished.",
+   "By the time I finished my homework, the TV show had finished.",
+   "By the time I finished my homework, the TV show was already over.",
+   "By the time I finished my homework, the TV show was over."
+  ],
   "orders": [
    "The TV show had already ended by the time I finished my homework."
   ]
@@ -3935,7 +4116,8 @@
    ]
   ],
   "alt": [
-   "We had waited for an hour when the bus finally came."
+   "We had waited for an hour when the bus finally came.",
+   "We had already been waiting for an hour when the bus finally came."
   ],
   "orders": [
    "When the bus finally came, we had been waiting for an hour."
@@ -4017,7 +4199,9 @@
     "was + V3 adalah bentuk pasif; untuk \"sudah bekerja\" yang benar had worked."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time Budi joined our company, he had already worked in three different banks."
+  ],
   "orders": [
    "Budi had worked in three different banks by the time he joined our company."
   ]
@@ -4046,7 +4230,12 @@
   "alt": [
    "The kitchen was a mess because the kids had baked cookies.",
    "The kitchen was a mess because the kids baked cookies.",
-   "The kitchen was a mess because the kids were baking cookies."
+   "The kitchen was a mess because the kids were baking cookies.",
+   "The kitchen was a mess because the kids had been making cookies.",
+   "The kitchen was a mess because the kids had made cookies.",
+   "The kitchen was a mess because the kids made cookies.",
+   "The kitchen was a mess because the kids were making cookies.",
+   "The kitchen was a mess because the kids had just baked cookies."
   ],
   "orders": [
    "Because the kids had been baking cookies, the kitchen was a mess."
@@ -4074,7 +4263,11 @@
    ]
   ],
   "alt": [
-   "I didn't watch the movie with them because I already saw it."
+   "I didn't watch the movie with them because I already saw it.",
+   "I didn't watch the movie with them because I had seen it.",
+   "I didn't watch the movie with them because I had already watched it.",
+   "I didn't watch the movie with them because I had watched it.",
+   "I didn't watch the movie with them because I already watched it."
   ]
  },
  {
@@ -4099,7 +4292,8 @@
    ]
   ],
   "alt": [
-   "By the time we found a hotel, we had walked around the city for three hours."
+   "By the time we found a hotel, we had walked around the city for three hours.",
+   "By the time we found a hotel, we had already been walking around the city for three hours."
   ],
   "orders": [
    "We had been walking around the city for three hours by the time we found a hotel."
@@ -4126,7 +4320,9 @@
     "Klausa utama yang menyatakan keadaan sejak breakfast sampai titik lampau memakai bentuk perfect (had not eaten), bukan past simple."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "She was very hungry because she had not had anything since breakfast."
+  ],
   "orders": [
    "Because she had not eaten anything since breakfast, she was very hungry."
   ]
@@ -4178,7 +4374,10 @@
     "Setelah did not harus bentuk dasar, dan konteks by the time menuntut had not made."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the meeting ended, we had not yet made a final decision.",
+   "By the time the meeting ended, we still had not made a final decision."
+  ],
   "orders": [
    "We had not made a final decision by the time the meeting ended."
   ]
@@ -4204,7 +4403,9 @@
     "Setelah had harus V3 (been), bukan bentuk dasar be."
    ]
   ],
-  "alt": []
+  "alt": [
+   "When I first met Rina's parents, they had already been married for thirty years."
+  ]
  },
  {
   "set": "whb6",
@@ -4253,7 +4454,8 @@
    ]
   ],
   "alt": [
-   "Did you ever meet Sarah before the party last night?"
+   "Did you ever meet Sarah before the party last night?",
+   "Had you met Sarah before the party last night?"
   ]
  },
  {
@@ -4278,7 +4480,8 @@
    ]
   ],
   "alt": [
-   "I knew who she was immediately because I saw her photo many times."
+   "I knew who she was immediately because I saw her photo many times.",
+   "I knew who she was immediately because I had already seen her photo many times."
   ],
   "orders": [
    "I immediately knew who she was because I had seen her photo many times.",
@@ -4333,7 +4536,11 @@
     "Setelah had harus V3 (been), bukan bentuk dasar be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Lisa was nervous on the plane because she had never traveled abroad before.",
+   "Lisa was nervous on the plane because she had never travelled abroad before.",
+   "Lisa was nervous on the plane because she had not been abroad before."
+  ],
   "orders": [
    "Because she had never been abroad before, Lisa was nervous on the plane."
   ]
@@ -4362,7 +4569,12 @@
   "alt": [
    "My hands were dirty because I had fixed my bike.",
    "My hands were dirty because I fixed my bike.",
-   "My hands were dirty because I was fixing my bike."
+   "My hands were dirty because I was fixing my bike.",
+   "My hands were dirty because I had been repairing my bike.",
+   "My hands were dirty because I had repaired my bike.",
+   "My hands were dirty because I repaired my bike.",
+   "My hands were dirty because I was repairing my bike.",
+   "My hands were dirty because I had just fixed my bike."
   ],
   "orders": [
    "Because I had been fixing my bike, my hands were dirty."
@@ -4415,7 +4627,11 @@
    ]
   ],
   "alt": [
-   "Did she already finish her report by the time the meeting started?"
+   "Did she already finish her report by the time the meeting started?",
+   "Had she finished her report by the time the meeting started?",
+   "Had she already completed her report by the time the meeting started?",
+   "Had she completed her report by the time the meeting started?",
+   "Did she finish her report by the time the meeting started?"
   ],
   "orders": [
    "By the time the meeting started, had she already finished her report?"
@@ -4474,7 +4690,13 @@
    ]
   ],
   "alt": [
-   "We didn't need to buy tickets because my brother already booked them."
+   "We didn't need to buy tickets because my brother already booked them.",
+   "We didn't need to buy tickets because my brother had booked them.",
+   "We didn't need to buy tickets because my brother booked them.",
+   "We didn't need to buy tickets because my brother had already reserved them.",
+   "We didn't need to buy tickets because my brother had reserved them.",
+   "We didn't need to buy tickets because my brother had already ordered them.",
+   "We didn't need to buy tickets because my brother had ordered them."
   ]
  },
  {
@@ -4499,27 +4721,29 @@
    ]
   ],
   "alt": [
-   "Rudi didn't come to the party because nobody told him about it."
+   "Rudi didn't come to the party because nobody told him about it.",
+   "Rudi didn't come to the party because nobody had informed him about it.",
+   "Rudi didn't come to the party because nobody informed him about it."
   ]
  },
  {
   "set": "whb6",
-  "promptId": "Sepupuku kelihatan sangat berbeda karena aku belum bertemu dengannya sejak kami kecil.",
-  "prompt": "My cousin looked very different because I ___ (not / see) him since we were kids.",
+  "promptId": "Aku tidak mengenali sepupuku karena aku belum bertemu dengannya sejak kami kecil.",
+  "prompt": "I didn't recognize my cousin because I ___ (not / see) him since we were kids.",
   "hint": "sejak … sampai titik lampau",
-  "ans": "My cousin looked very different because I had not seen him since we were kids.",
-  "why": "Since we were kids sampai titik lampau (looked different) → had not + V3.",
+  "ans": "I didn't recognize my cousin because I had not seen him since we were kids.",
+  "why": "Since we were kids sampai titik lampau (didn't recognize) → had not + V3.",
   "wrong": [
    [
-    "My cousin looked very different because I did not see him since we were kids.",
+    "I didn't recognize my cousin because I did not see him since we were kids.",
     "Klausa utama yang menyatakan keadaan sejak kecil sampai titik lampau memakai bentuk perfect (had not seen), bukan past simple."
    ],
    [
-    "My cousin looked very different because I had not saw him since we were kids.",
+    "I didn't recognize my cousin because I had not saw him since we were kids.",
     "Setelah had harus V3 (seen), bukan V2 (saw)."
    ],
    [
-    "My cousin looked very different because I was not seen him since we were kids.",
+    "I didn't recognize my cousin because I was not seen him since we were kids.",
     "was + V3 adalah bentuk pasif (dilihat); untuk \"belum melihat\" yang benar had not seen."
    ]
   ],
@@ -4547,7 +4771,8 @@
    ]
   ],
   "alt": [
-   "Before the exam, Sinta was calm because she had studied for weeks."
+   "Before the exam, Sinta was calm because she had studied for weeks.",
+   "Before the exam, Sinta was calm because she had already been studying for weeks."
   ],
   "orders": [
    "Sinta was calm before the exam because she had been studying for weeks.",
@@ -4556,7 +4781,7 @@
  },
  {
   "set": "whb7",
-  "promptId": "Berapa banyak orang yang datang ke pernikahanmu tahun lalu?",
+  "promptId": "Ada berapa orang di pernikahanmu tahun lalu?",
   "prompt": "How many people ___ (be) at your wedding last year?",
   "hint": "tahun lalu, subjek jamak",
   "ans": "How many people were at your wedding last year?",
@@ -4575,7 +4800,9 @@
     "are untuk sekarang, padahal ada penanda lampau (last year)."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How many people were there at your wedding last year?"
+  ]
  },
  {
   "set": "whb7",
@@ -4621,7 +4848,10 @@
     "is untuk sekarang, padahal ada penanda lampau (yesterday)."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Did the meeting last long yesterday?",
+   "Did the meeting take long yesterday?"
+  ],
   "orders": [
    "Was the meeting yesterday long?"
   ]
@@ -4728,7 +4958,9 @@
    ]
   ],
   "alt": [
-   "Has your new apartment got a balcony?"
+   "Has your new apartment got a balcony?",
+   "Does your new flat have a balcony?",
+   "Has your new flat got a balcony?"
   ]
  },
  {
@@ -4805,7 +5037,11 @@
    ]
   ],
   "alt": [
-   "I already saw that movie twice, so let's watch something else."
+   "I already saw that movie twice, so let's watch something else.",
+   "I have seen that movie twice, so let's watch something else.",
+   "I have already watched that movie twice, so let's watch something else.",
+   "I have watched that movie twice, so let's watch something else.",
+   "I already watched that movie twice, so let's watch something else."
   ]
  },
  {
@@ -4863,7 +5099,7 @@
   "set": "whb7",
   "promptId": "Apakah anak laki-lakimu pernah naik kuda?",
   "prompt": "___ (your son / ever / ride) a horse?",
-  "hint": "pengalaman (ever)",
+  "hint": "pengalaman, pakai ever",
   "ans": "Has your son ever ridden a horse?",
   "why": "Ever menanyakan pengalaman sampai sekarang dan your son tunggal → Has … ever + V3.",
   "wrong": [
@@ -4957,7 +5193,10 @@
     "Subjek you memakai have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "How long have you worked as a nurse?",
+   "How long have you been working as a nurse?"
+  ]
  },
  {
   "set": "whb7",
@@ -4980,7 +5219,11 @@
     "Subjek you memakai have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "Have you been to Lombok?",
+   "Have you ever traveled to Lombok?",
+   "Have you ever travelled to Lombok?"
+  ]
  },
  {
   "set": "whb7",
@@ -5003,7 +5246,9 @@
     "Subjek my boss tunggal, jadi memakai has, bukan have."
    ]
   ],
-  "alt": []
+  "alt": [
+   "My boss has already been in a meeting for two hours, and she still hasn't come out."
+  ]
  },
  {
   "set": "whb7",
@@ -5052,7 +5297,9 @@
     "Subjek I memakai have, bukan has."
    ]
   ],
-  "alt": []
+  "alt": [
+   "I have already been reading this book for two weeks, and I'm only on page fifty."
+  ]
  },
  {
   "set": "whb7",
@@ -5148,7 +5395,12 @@
    ]
   ],
   "alt": [
-   "My parents already ate dinner by the time I got home."
+   "My parents already ate dinner by the time I got home.",
+   "My parents had eaten dinner by the time I got home.",
+   "My parents had already had dinner by the time I got home.",
+   "My parents had had dinner by the time I got home.",
+   "My parents had already finished dinner by the time I got home.",
+   "My parents had finished dinner by the time I got home."
   ],
   "orders": [
    "By the time I got home, my parents had already eaten dinner."
@@ -5175,7 +5427,11 @@
     "was + V3 adalah bentuk pasif (dikunjungi); untuk \"sudah mengunjungi\" yang benar had visited."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time I was twenty, I had already visited ten countries.",
+   "By the time I was twenty, I had been to ten countries.",
+   "By the time I was twenty, I had already been to ten countries."
+  ],
   "orders": [
    "I had visited ten countries by the time I was twenty."
   ]
@@ -5202,7 +5458,9 @@
    ]
   ],
   "alt": [
-   "When we got to the airport, we discovered that we forgot our passports."
+   "When we got to the airport, we discovered that we forgot our passports.",
+   "When we got to the airport, we discovered that we had forgotten to bring our passports.",
+   "When we got to the airport, we discovered that we forgot to bring our passports."
   ]
  },
  {
@@ -5226,7 +5484,9 @@
     "was + V3 adalah bentuk pasif (dibicarakan); untuk \"belum pernah berbicara\" yang benar had never spoken."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Andi was nervous because he had not spoken in public before."
+  ],
   "orders": [
    "Because he had never spoken in public before, Andi was nervous."
   ]
@@ -5252,7 +5512,9 @@
     "Setelah had harus V3 (been), bukan bentuk dasar be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When I met my wife's grandfather in 2015, he had already been retired for ten years."
+  ],
   "orders": [
    "In 2015, when I met my wife's grandfather, he had been retired for ten years."
   ]
@@ -5278,7 +5540,9 @@
     "Setelah had harus V3 (been), bukan bentuk dasar be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the train finally left, we had already been at the station for three hours."
+  ],
   "orders": [
    "We had been at the station for three hours by the time the train finally left."
   ]
@@ -5330,7 +5594,10 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Dina had waited for forty minutes when the doctor finally called her name.",
+   "Dina had already been waiting for forty minutes when the doctor finally called her name."
+  ],
   "orders": [
    "When the doctor finally called her name, Dina had been waiting for forty minutes."
   ]
@@ -5356,7 +5623,11 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Budi's shirt was wet because he had played football in the rain.",
+   "Budi's shirt was wet because he played football in the rain.",
+   "Budi's shirt was wet because he was playing football in the rain."
+  ],
   "orders": []
  },
  {
@@ -5381,7 +5652,10 @@
    ]
   ],
   "alt": [
-   "By the time the meeting ended, we had talked for almost four hours."
+   "By the time the meeting ended, we had talked for almost four hours.",
+   "By the time the meeting ended, we had been chatting for almost four hours.",
+   "By the time the meeting ended, we had chatted for almost four hours.",
+   "By the time the meeting ended, we had already been talking for almost four hours."
   ],
   "orders": [
    "We had been talking for almost four hours by the time the meeting ended."
@@ -5389,33 +5663,33 @@
  },
  {
   "set": "whb8",
-  "promptId": "Rina sudah bekerja di bank sejak 2010 waktu dia memutuskan membuka kafe sendiri.",
-  "prompt": "Rina ___ (work) at the bank since 2010 when she decided to open her own café.",
+  "promptId": "Waktu memutuskan membuka kafe sendiri, Rina sudah bekerja di bank sejak 2010.",
+  "prompt": "When she decided to open her own café, Rina ___ (work) at the bank since 2010.",
   "hint": "sejak 2010 sampai momen lampau",
-  "ans": "Rina had been working at the bank since 2010 when she decided to open her own café.",
+  "ans": "When she decided to open her own café, Rina had been working at the bank since 2010.",
   "why": "Since 2010 + when she decided (masa lalu) → kegiatan berlangsung sampai momen lampau itu, jadi had been + -ing.",
   "wrong": [
    [
-    "Rina has been working at the bank since 2010 when she decided to open her own café.",
+    "When she decided to open her own café, Rina has been working at the bank since 2010.",
     "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
    ],
    [
-    "Rina was working at the bank since 2010 when she decided to open her own café.",
+    "When she decided to open her own café, Rina was working at the bank since 2010.",
     "Past continuous tidak dipakai dengan since untuk kegiatan yang berlangsung sampai momen lampau."
    ],
    [
-    "Rina had been work at the bank since 2010 when she decided to open her own café.",
+    "When she decided to open her own café, Rina had been work at the bank since 2010.",
     "Setelah been harus bentuk -ing (working), bukan bentuk dasar."
    ]
   ],
   "alt": [
-   "Rina had worked at the bank since 2010 when she decided to open her own café."
+   "When she decided to open her own café, Rina had worked at the bank since 2010."
   ],
   "orders": []
  },
  {
   "set": "whb8",
-  "promptId": "Bayinya akhirnya tidur. Dia sudah menangis sepanjang sore.",
+  "promptId": "Bayinya akhirnya tidur. Dia sudah menangis sepanjang malam.",
   "prompt": "The baby finally fell asleep. She ___ (cry) all evening.",
   "hint": "menangis sebelum tertidur",
   "ans": "The baby finally fell asleep. She had been crying all evening.",
@@ -5435,7 +5709,9 @@
    ]
   ],
   "alt": [
-   "The baby finally fell asleep. She had cried all evening."
+   "The baby finally fell asleep. She had cried all evening.",
+   "The baby finally fell asleep. She was crying all evening.",
+   "The baby finally fell asleep. She cried all evening."
   ],
   "orders": []
  },
@@ -5460,7 +5736,13 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Andi's eyes were tired because he had stared at his laptop all day.",
+   "Andi's eyes were tired because he stared at his laptop all day.",
+   "Andi's eyes were tired because he was staring at his laptop all day.",
+   "Andi's eyes were tired because he had been looking at his laptop all day.",
+   "Andi's eyes were tired because he had looked at his laptop all day."
+  ],
   "orders": []
  },
  {
@@ -5485,7 +5767,8 @@
    ]
   ],
   "alt": [
-   "How long had you lived in Bandung before you moved to Jakarta?"
+   "How long had you lived in Bandung before you moved to Jakarta?",
+   "How long did you live in Bandung before you moved to Jakarta?"
   ],
   "orders": []
  },
@@ -5510,7 +5793,9 @@
     "Setelah been harus bentuk -ing (repairing), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The road was closed because the workers had been fixing the bridge since Monday."
+  ],
   "orders": []
  },
  {
@@ -5535,7 +5820,8 @@
    ]
   ],
   "alt": [
-   "When Pak Joko retired, he had taught at the same school for thirty-five years."
+   "When Pak Joko retired, he had taught at the same school for thirty-five years.",
+   "When Pak Joko retired, he had already been teaching at the same school for thirty-five years."
   ],
   "orders": [
    "Pak Joko had been teaching at the same school for thirty-five years when he retired."
@@ -5562,32 +5848,38 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The kitchen smelled great because Ibu had cooked rendang all afternoon.",
+   "The kitchen smelled great because Ibu cooked rendang all afternoon.",
+   "The kitchen smelled great because Ibu was cooking rendang all afternoon.",
+   "The kitchen smelled great because Ibu had been making rendang all afternoon."
+  ],
   "orders": []
  },
  {
   "set": "whb8",
-  "promptId": "Sari baru belajar bahasa Inggris enam bulan waktu dia lulus tes TOEFL.",
-  "prompt": "Sari ___ (study) English for only six months when she passed the TOEFL test.",
+  "promptId": "Sari baru belajar bahasa Inggris enam bulan waktu dia lulus tes bahasa Inggris.",
+  "prompt": "Sari ___ (study) English for only six months when she passed the English test.",
   "hint": "durasi sebelum lulus tes",
-  "ans": "Sari had been studying English for only six months when she passed the TOEFL test.",
+  "ans": "Sari had been studying English for only six months when she passed the English test.",
   "why": "For only six months + when she passed (masa lalu) → durasi kegiatan sampai momen lampau, had been + -ing.",
   "wrong": [
    [
-    "Sari has been studying English for only six months when she passed the TOEFL test.",
+    "Sari has been studying English for only six months when she passed the English test.",
     "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
    ],
    [
-    "Sari was studying English for only six months when she passed the TOEFL test.",
+    "Sari was studying English for only six months when she passed the English test.",
     "Durasi for six months sampai momen lampau butuh had been + -ing, bukan past continuous."
    ],
    [
-    "Sari had been study English for only six months when she passed the TOEFL test.",
+    "Sari had been study English for only six months when she passed the English test.",
     "Setelah been harus bentuk -ing (studying), bukan bentuk dasar."
    ]
   ],
   "alt": [
-   "Sari had studied English for only six months when she passed the TOEFL test."
+   "Sari had studied English for only six months when she passed the English test.",
+   "Sari had been learning English for only six months when she passed the English test."
   ],
   "orders": []
  },
@@ -5612,7 +5904,11 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "We were sweating because we had carried boxes up the stairs all morning.",
+   "We were sweating because we carried boxes up the stairs all morning.",
+   "We were sweating because we were carrying boxes up the stairs all morning."
+  ],
   "orders": []
  },
  {
@@ -5636,7 +5932,12 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The client was angry because he had tried to call us for two hours.",
+   "The client was angry because he tried to call us for two hours.",
+   "The client was angry because he was trying to call us for two hours.",
+   "The client was angry because he had already been trying to call us for two hours."
+  ],
   "orders": []
  },
  {
@@ -5652,8 +5953,8 @@
     "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
    ],
    [
-    "Before the company hired her, Maya was looking for a job for almost a year.",
-    "Durasi for almost a year sebelum momen lampau butuh had been + -ing, bukan past continuous."
+    "Before the company hired her, Maya had looking for a job for almost a year.",
+    "Setelah had harus ada been sebelum bentuk -ing: had been looking."
    ],
    [
     "Before the company hired her, Maya had been look for a job for almost a year.",
@@ -5661,7 +5962,12 @@
    ]
   ],
   "alt": [
-   "Before the company hired her, Maya had looked for a job for almost a year."
+   "Before the company hired her, Maya had looked for a job for almost a year.",
+   "Before the company hired her, Maya had been searching for a job for almost a year.",
+   "Before the company hired her, Maya had searched for a job for almost a year.",
+   "Before the company hired her, Maya looked for a job for almost a year.",
+   "Before the company hired her, Maya searched for a job for almost a year.",
+   "Before the company hired her, Maya had already been looking for a job for almost a year."
   ],
   "orders": [
    "Maya had been looking for a job for almost a year before the company hired her."
@@ -5688,7 +5994,11 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The phone battery was dead because Dimas had watched videos on it all night.",
+   "The phone battery was dead because Dimas watched videos on it all night.",
+   "The phone battery was dead because Dimas was watching videos on it all night."
+  ],
   "orders": []
  },
  {
@@ -5704,8 +6014,8 @@
     "has/have been dipakai untuk sampai sekarang; ceritanya di masa lalu, jadi pakai had been."
    ],
    [
-    "They were dating for five years before they finally got married.",
-    "Durasi for five years sebelum momen lampau butuh had been + -ing, bukan past continuous."
+    "They had dating for five years before they finally got married.",
+    "Setelah had harus ada been sebelum bentuk -ing: had been dating."
    ],
    [
     "They had been date for five years before they finally got married.",
@@ -5713,7 +6023,11 @@
    ]
   ],
   "alt": [
-   "They had dated for five years before they finally got married."
+   "They had dated for five years before they finally got married.",
+   "They dated for five years before they finally got married.",
+   "They had been together for five years before they finally got married.",
+   "They were together for five years before they finally got married.",
+   "They had already been dating for five years before they finally got married."
   ],
   "orders": []
  },
@@ -5739,13 +6053,15 @@
    ]
   ],
   "alt": [
-   "The passengers had sat on the plane for two hours before it took off."
+   "The passengers had sat on the plane for two hours before it took off.",
+   "The passengers sat on the plane for two hours before it took off.",
+   "The passengers had already been sitting on the plane for two hours before it took off."
   ],
   "orders": []
  },
  {
   "set": "whb8",
-  "promptId": "Tetanggaku sudah bertengkar keras selama satu jam waktu satpam mengetuk pintu mereka.",
+  "promptId": "Tetanggaku sudah bertengkar dengan suara keras selama satu jam waktu satpam mengetuk pintu mereka.",
   "prompt": "My neighbours ___ (argue) loudly for an hour when the security guard knocked on their door.",
   "hint": "durasi sampai satpam datang",
   "ans": "My neighbours had been arguing loudly for an hour when the security guard knocked on their door.",
@@ -5764,7 +6080,13 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "My neighbours had been fighting loudly for an hour when the security guard knocked on their door.",
+   "My neighbours had been quarreling loudly for an hour when the security guard knocked on their door.",
+   "My neighbours had been quarrelling loudly for an hour when the security guard knocked on their door.",
+   "My neighbours had argued loudly for an hour when the security guard knocked on their door.",
+   "My neighbours had already been arguing loudly for an hour when the security guard knocked on their door."
+  ],
   "orders": [
    "When the security guard knocked on their door, my neighbours had been arguing loudly for an hour."
   ]
@@ -5790,7 +6112,12 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Fajar's hands were covered in paint because he had painted the fence.",
+   "Fajar's hands were covered in paint because he painted the fence.",
+   "Fajar's hands were covered in paint because he was painting the fence.",
+   "Fajar's hands were covered in paint because he had just painted the fence."
+  ],
   "orders": []
  },
  {
@@ -5866,7 +6193,12 @@
     "Setelah had harus ada been sebelum bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The air conditioner had made a strange noise for days before it finally broke down.",
+   "The air conditioner made a strange noise for days before it finally broke down.",
+   "The air conditioner was making a strange noise for days before it finally broke down.",
+   "The air conditioner had already been making a strange noise for days before it finally broke down."
+  ],
   "orders": []
  },
  {
@@ -5890,7 +6222,11 @@
     "Setelah had harus V3 (started), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When we got to the cinema, the film had started.",
+   "When we got to the cinema, the film had already begun.",
+   "When we got to the cinema, the film had begun."
+  ],
   "orders": [
    "The film had already started when we got to the cinema."
   ]
@@ -5898,25 +6234,27 @@
  {
   "set": "whb8",
   "promptId": "Nina nggak bisa bayar di kasir karena dompetnya ketinggalan di rumah.",
-  "prompt": "Nina couldn't pay at the cashier because she ___ (leave) her wallet at home.",
+  "prompt": "Nina couldn't pay at the checkout because she ___ (leave) her wallet at home.",
   "hint": "kejadian sekali, sudah tuntas",
-  "ans": "Nina couldn't pay at the cashier because she had left her wallet at home.",
+  "ans": "Nina couldn't pay at the checkout because she had left her wallet at home.",
   "why": "Meninggalkan dompet adalah kejadian sekali yang sudah terjadi sebelum momen lampau → had + V3.",
   "wrong": [
    [
-    "Nina couldn't pay at the cashier because she had been leaving her wallet at home.",
+    "Nina couldn't pay at the checkout because she had been leaving her wallet at home.",
     "Meninggalkan dompet adalah kejadian sekali, bukan kegiatan berlangsung, jadi pakai had left."
    ],
    [
-    "Nina couldn't pay at the cashier because she has left her wallet at home.",
+    "Nina couldn't pay at the checkout because she has left her wallet at home.",
     "Ceritanya di masa lalu (couldn't pay), jadi pakai had left, bukan has left."
    ],
    [
-    "Nina couldn't pay at the cashier because she had leave her wallet at home.",
+    "Nina couldn't pay at the checkout because she had leave her wallet at home.",
     "Setelah had harus V3 (left), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Nina couldn't pay at the checkout because she left her wallet at home."
+  ],
   "orders": []
  },
  {
@@ -5940,7 +6278,9 @@
     "Setelah had harus V3 (finished), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "By the time the guests arrived, Rudi had already finished cooking all the food."
+  ],
   "orders": [
    "Rudi had finished cooking all the food by the time the guests arrived."
   ]
@@ -5966,7 +6306,10 @@
     "Setelah had harus V3 (read), bukan bentuk -ing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I read the whole novel three times before I watched the movie.",
+   "I had already read the whole novel three times before I watched the movie."
+  ],
   "orders": [
    "Before I watched the movie, I had read the whole novel three times."
   ]
@@ -5992,7 +6335,9 @@
     "Setelah had harus V3 (gone), bukan bentuk dasar."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "The office was empty when I arrived because everyone had already gone home."
+  ],
   "orders": []
  },
  {
@@ -6016,7 +6361,9 @@
     "had tidak langsung diikuti -ing; untuk kegiatan yang terpotong pakai was taking."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I was having a shower when the electricity went off."
+  ],
   "orders": []
  },
  {
@@ -6040,7 +6387,10 @@
     "had tidak langsung diikuti -ing; dengan while pakai was cooking."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "While Putri was making dinner, her phone rang.",
+   "While Putri was preparing dinner, her phone rang."
+  ],
   "orders": [
    "Her phone rang while Putri was cooking dinner."
   ]
@@ -6066,7 +6416,9 @@
     "had tidak langsung diikuti -ing; untuk titik waktu di masa lalu pakai were having."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "At 8 p.m. yesterday, we were eating dinner at a restaurant in Kemang."
+  ],
   "orders": [
    "We were having dinner at a restaurant in Kemang at 8 p.m. yesterday."
   ]

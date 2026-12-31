@@ -69,7 +69,8 @@
    ]
   ],
   "alt": [
-   "It's the process that's broken, not the people."
+   "It's the process that's broken, not the people.",
+   "It's the process which is broken, not the people."
   ],
   "orders": []
  },
@@ -148,7 +149,10 @@
   ],
   "alt": [
    "The thing that I like most about this office is the atmosphere.",
-   "What I like most about this office is the atmosphere."
+   "What I like most about this office is the atmosphere.",
+   "The thing I love most about this office is the atmosphere.",
+   "The thing that I love most about this office is the atmosphere.",
+   "What I love most about this office is the atmosphere."
   ],
   "orders": []
  },
@@ -198,7 +202,9 @@
    ]
   ],
   "alt": [
-   "What Sari did was to call the client right away."
+   "What Sari did was to call the client right away.",
+   "What Sari did was phone the client right away.",
+   "What Sari did was to phone the client right away."
   ],
   "orders": []
  },
@@ -206,7 +212,7 @@
   "set": "emph1",
   "promptId": "Hari Senin-lah kami meluncurkan aplikasinya.",
   "prompt": "It was on Monday ___ (that / we / launch) the app.",
-  "hint": "it-cleft, menekankan waktu",
+  "hint": "it-cleft lengkap dengan kata sambung, menekankan waktu",
   "ans": "It was on Monday that we launched the app.",
   "why": "It was + waktu yang ditekankan + that + subjek + V2.",
   "wrong": [
@@ -247,7 +253,9 @@
     "Is worried berarti merasa khawatir; di sini yang membuat khawatir: worries me."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "What concerns me is the deadline."
+  ],
   "orders": []
  },
  {
@@ -322,7 +330,10 @@
    ]
   ],
   "alt": [
-   "What I do not understand is why the client cancelled the order."
+   "What I do not understand is why the client cancelled the order.",
+   "What I still don't understand is why the client cancelled the order.",
+   "What I don't yet understand is why the client cancelled the order.",
+   "What I don't understand yet is why the client cancelled the order."
   ],
   "orders": []
  },
@@ -330,7 +341,7 @@
   "set": "emph1",
   "promptId": "Di Bandung-lah aku pertama kali bertemu dengannya.",
   "prompt": "It was in Bandung ___ (that / I / first / meet) her.",
-  "hint": "it-cleft, menekankan tempat",
+  "hint": "it-cleft lengkap dengan kata sambung, menekankan tempat",
   "ans": "It was in Bandung that I first met her.",
   "why": "It was + tempat yang ditekankan + that + subjek + V2.",
   "wrong": [
@@ -395,7 +406,9 @@
     "Setelah that butuh kata kerja utama: needs, bukan needing."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It is the financial report that has to be checked again."
+  ],
   "orders": []
  },
  {
@@ -541,14 +554,16 @@
     "Bagian what butuh kata kerja utama: we offer."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "What we are offering is 24-hour service."
+  ],
   "orders": []
  },
  {
   "set": "emph1",
   "promptId": "Karena hujanlah kami terlambat.",
   "prompt": "It was because of the rain ___ (that / we / be) late.",
-  "hint": "it-cleft, menekankan sebab",
+  "hint": "it-cleft lengkap dengan kata sambung, menekankan sebab",
   "ans": "It was because of the rain that we were late.",
   "why": "It was + sebab yang ditekankan + that + subjek + kata kerja. We → were.",
   "wrong": [
@@ -565,7 +580,10 @@
     "It-cleft memakai that, bukan what."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It was because of the rain that we arrived late.",
+   "It was because of the rain that we came late."
+  ],
   "orders": []
  },
  {
@@ -590,7 +608,11 @@
    ]
   ],
   "alt": [
-   "The thing which annoys me most is the noise."
+   "The thing which annoys me most is the noise.",
+   "The thing that bothers me most is the noise.",
+   "The thing which bothers me most is the noise.",
+   "The thing that disturbs me most is the noise.",
+   "The thing which disturbs me most is the noise."
   ],
   "orders": []
  },
@@ -639,7 +661,9 @@
     "It-cleft memakai that, bukan what."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "It was only last week I found out about it."
+  ],
   "orders": []
  },
  {
@@ -719,7 +743,7 @@
  },
  {
   "set": "emph1",
-  "promptId": "Yang Budi lakukan adalah memperbaiki laporannya sendiri.",
+  "promptId": "Yang Budi lakukan adalah memperbaiki sendiri laporan itu.",
   "prompt": "What Budi did was ___ (fix) the report himself.",
   "hint": "what … did was + V1",
   "ans": "What Budi did was fix the report himself.",
@@ -739,7 +763,11 @@
    ]
   ],
   "alt": [
-   "What Budi did was to fix the report himself."
+   "What Budi did was to fix the report himself.",
+   "What Budi did was correct the report himself.",
+   "What Budi did was to correct the report himself.",
+   "What Budi did was revise the report himself.",
+   "What Budi did was to revise the report himself."
   ],
   "orders": []
  },
@@ -790,7 +818,9 @@
     "Do harus di depan subjek: do we get."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rarely do we receive such useful feedback."
+  ],
   "orders": []
  },
  {
@@ -862,7 +892,10 @@
     "Pak Joko orang ketiga tunggal, jadi does."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Seldom does Pak Joko come late.",
+   "Seldom is Pak Joko late."
+  ],
   "orders": []
  },
  {
@@ -910,7 +943,9 @@
     "Did harus di depan subjek: did Rina finish."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not only did Rina complete her report early, but she also helped the others."
+  ],
   "orders": []
  },
  {
@@ -935,7 +970,9 @@
    ]
   ],
   "alt": [
-   "Never before had the company recorded such high sales."
+   "Never before had the company recorded such high sales.",
+   "Never before has this company recorded such high sales.",
+   "Never before had this company recorded such high sales."
   ],
   "orders": []
  },
@@ -984,7 +1021,9 @@
     "Get tidak memakai was; pakai did: did the problem get."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Only when the manager arrived was the problem solved."
+  ],
   "orders": []
  },
  {
@@ -1081,7 +1120,8 @@
    ]
   ],
   "alt": [
-   "Only after reading the contract did we realise there was a mistake."
+   "Only after reading the contract did we realise there was a mistake.",
+   "Only after reading the contract did we notice there was a mistake."
   ],
   "orders": []
  },
@@ -1130,7 +1170,9 @@
     "Reply bukan bentuk be; pakai does: does Bu Sinta reply."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Seldom does Bu Sinta respond to emails on weekends."
+  ],
   "orders": []
  },
  {
@@ -1180,7 +1222,10 @@
     "Did harus di depan subjek: did Andi notice."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Only then did Andi realize that his wallet was missing.",
+   "Only then did Andi realise that his wallet was missing."
+  ],
   "orders": []
  },
  {
@@ -1230,7 +1275,9 @@
     "He orang ketiga tunggal, jadi does."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not only can he speak English, but he also speaks Japanese."
+  ],
   "orders": []
  },
  {
@@ -1327,7 +1374,10 @@
    ]
   ],
   "alt": [
-   "Never did Pak Agus refuse a client's request."
+   "Never did Pak Agus refuse a client's request.",
+   "Never has Pak Agus rejected a client's request.",
+   "Never has Pak Agus turned down a client's request.",
+   "Never has Pak Agus declined a client's request."
   ],
   "orders": []
  },
@@ -1352,7 +1402,10 @@
     "Arrive tidak memakai was; pakai did: did the train arrive."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not only was the train late, but the air conditioning was also broken.",
+   "Not only did the train come late, but the air conditioning was also broken."
+  ],
   "orders": []
  },
  {
@@ -1400,7 +1453,9 @@
     "Did harus di depan subjek: did everyone understand."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Only after Lina explained it did everybody understand."
+  ],
   "orders": []
  },
  {
@@ -1424,12 +1479,14 @@
     "Miss tidak memakai is; pakai does: does the team miss."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Rarely does this team miss a deadline."
+  ],
   "orders": []
  },
  {
   "set": "emph2",
-  "promptId": "Aplikasinya tidak hanya sering error, tapi layanan pelanggannya juga lambat.",
+  "promptId": "Aplikasinya tidak hanya sering crash, tapi layanan pelanggannya juga lambat.",
   "prompt": "Not only ___ (the app / crash) often, but customer support is also slow.",
   "hint": "not only, sekarang",
   "ans": "Not only does the app crash often, but customer support is also slow.",
@@ -1522,7 +1579,9 @@
     "Kejadiannya lampau, jadi pakai had, bukan have."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Hardly had we begun the meeting when the power went out."
+  ],
   "orders": []
  },
  {
@@ -1546,7 +1605,10 @@
     "Kejadiannya lampau, jadi pakai had, bukan has."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Scarcely had the new policy come into effect when complaints began to arrive.",
+   "Scarcely had the new policy gone into effect when complaints began to arrive."
+  ],
   "orders": []
  },
  {
@@ -1570,7 +1632,16 @@
     "Setelah should dipakai V1: share."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Under no circumstances may staff share client passwords.",
+   "Under no circumstances must staff share client passwords.",
+   "Under no circumstances can staff share client passwords.",
+   "Under no circumstances should the staff share client passwords.",
+   "Under no circumstances may the staff share client passwords.",
+   "Under no circumstances must the staff share client passwords.",
+   "Under no circumstances can the staff share client passwords.",
+   "Under no circumstances are staff allowed to share client passwords."
+  ],
   "orders": []
  },
  {
@@ -1595,7 +1666,9 @@
    ]
   ],
   "alt": [
-   "At no time had the company informed us about the risks."
+   "At no time had the company informed us about the risks.",
+   "At no time did the company tell us about the risks.",
+   "At no time had the company told us about the risks."
   ],
   "orders": []
  },
@@ -1621,7 +1694,7 @@
    ]
   ],
   "alt": [
-   "Not until the audit was finished did we realize how much money was missing."
+   "Not until the audit was finished did we realise how much money was missing."
   ],
   "orders": []
  },
@@ -1670,7 +1743,10 @@
     "The flooding tunggal, jadi pakai was."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "So serious was the flood that the airport was closed.",
+   "So serious were the floods that the airport was closed."
+  ],
   "orders": []
  },
  {
@@ -1744,7 +1820,15 @@
     "Pasif memakai V3: be left."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Under no circumstances should this door be left unlocked.",
+   "Under no circumstances must the door be left unlocked.",
+   "Under no circumstances must this door be left unlocked.",
+   "Under no circumstances may the door be left unlocked.",
+   "Under no circumstances may this door be left unlocked.",
+   "Under no circumstances can the door be left unlocked.",
+   "Under no circumstances can this door be left unlocked."
+  ],
   "orders": []
  },
  {
@@ -1794,7 +1878,9 @@
     "Did harus di depan subjek: did the village get."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not until 2019 did the village receive electricity."
+  ],
   "orders": []
  },
  {
@@ -1823,9 +1909,9 @@
  },
  {
   "set": "emph3",
-  "promptId": "Acara itu begitu populer sampai tiketnya habis dalam satu jam.",
+  "promptId": "Acara itu menjadi begitu populer sampai tiketnya habis dalam satu jam.",
   "prompt": "So popular ___ (the event / become) that tickets sold out in an hour.",
-  "hint": "so … that, kata kerja biasa",
+  "hint": "so … that, kata kerja menjadi, lampau",
   "ans": "So popular did the event become that tickets sold out in an hour.",
   "why": "So popular di depan, kata kerjanya bukan be → pakai did + subjek + V1.",
   "wrong": [
@@ -1918,7 +2004,10 @@
     "Setelah must dipakai V1: be."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Under no circumstances must you arrive late for the interview.",
+   "Under no circumstances must you come late for the interview."
+  ],
   "orders": []
  },
  {
@@ -1968,7 +2057,12 @@
     "Inversi kata kerja biasa memakai did: did the employees return."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not until the CEO apologized did the employees go back to work.",
+   "Not until the CEO apologized did the employees come back to work.",
+   "Not until the CEO apologized did the workers return to work.",
+   "Not until the CEO apologized did the workers go back to work."
+  ],
   "orders": []
  },
  {
@@ -1993,7 +2087,8 @@
    ]
   ],
   "alt": [
-   "Only by improving public transport can Jakarta reduce traffic jams."
+   "Only by improving public transport can Jakarta reduce traffic jams.",
+   "Only by improving public transport will Jakarta be able to reduce traffic jams."
   ],
   "orders": []
  },
@@ -2066,7 +2161,10 @@
     "Did harus di depan subjek: did Ayu notice."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Not until she read the email again did Ayu realize the mistake.",
+   "Not until she read the email again did Ayu realise the mistake."
+  ],
   "orders": []
  },
  {
@@ -2196,7 +2294,7 @@
  },
  {
   "set": "emph3",
-  "promptId": "Tim itu begitu sedikit tahu tentang pasar sampai peluncurannya gagal.",
+  "promptId": "Tim itu begitu minim pengetahuan tentang pasar sampai peluncurannya gagal.",
   "prompt": "So little ___ (the team / know) about the market that the launch failed.",
   "hint": "so little … that",
   "ans": "So little did the team know about the market that the launch failed.",

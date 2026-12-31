@@ -285,7 +285,8 @@
    ]
   ],
   "alt": [
-   "His success is because of hard work."
+   "His success is because of hard work.",
+   "His success is thanks to hard work."
   ]
  },
  {
@@ -438,7 +439,8 @@
    ]
   ],
   "alt": [
-   "He lost his job due to being late every day."
+   "He lost his job due to being late every day.",
+   "He lost his job for being late every day."
   ]
  },
  {
@@ -994,7 +996,10 @@
    "Although she was tired, she finished her homework.",
    "Even though she was tired, she finished her homework.",
    "Though she was tired, she finished her homework.",
-   "Although tired, she finished her homework."
+   "Although tired, she finished her homework.",
+   "Despite feeling tired, she finished her homework.",
+   "In spite of feeling tired, she finished her homework.",
+   "Though tired, she finished her homework."
   ],
   "orders": [
    "She finished her homework despite being tired."
@@ -1076,7 +1081,8 @@
   "alt": [
    "My sister is very smart, yet she is lazy.",
    "My sister is very smart, although she is lazy.",
-   "My sister is very smart, though she is lazy."
+   "My sister is very smart, though she is lazy.",
+   "My sister is very smart, even though she is lazy."
   ]
  },
  {
@@ -1587,7 +1593,13 @@
    "She passed the exam despite having missed many classes.",
    "She passed the exam although she missed many classes.",
    "She passed the exam even though she missed many classes.",
-   "She passed the exam though she missed many classes."
+   "She passed the exam though she missed many classes.",
+   "She passed the exam despite skipping many classes.",
+   "She passed the exam in spite of skipping many classes.",
+   "She passed the exam although she skipped many classes.",
+   "She passed the exam even though she skipped many classes.",
+   "She passed the exam though she skipped many classes.",
+   "She passed the exam despite having skipped many classes."
   ],
   "orders": [
    "Despite missing many classes, she passed the exam."
@@ -2055,7 +2067,8 @@
    ]
   ],
   "alt": [
-   "I usually listen to music when I do my homework."
+   "I usually listen to music when I do my homework.",
+   "I usually listen to music as I do my homework."
   ],
   "orders": [
    "While I do my homework, I usually listen to music.",
@@ -2085,7 +2098,11 @@
   ],
   "alt": [
    "I went to the bank in order to get some money.",
-   "I went to the bank so as to get some money."
+   "I went to the bank so as to get some money.",
+   "I went to the bank to withdraw some money.",
+   "I went to the bank to take out some money.",
+   "I went to the bank in order to withdraw some money.",
+   "I went to the bank in order to take out some money."
   ]
  },
  {
@@ -2166,7 +2183,10 @@
   ],
   "alt": [
    "She stayed up late in order to finish her report.",
-   "She stayed up late so as to finish her report."
+   "She stayed up late so as to finish her report.",
+   "She stayed up late to complete her report.",
+   "She stayed up late in order to complete her report.",
+   "She stayed up late so as to complete her report."
   ]
  },
  {
@@ -2192,7 +2212,11 @@
   ],
   "alt": [
    "He goes to the gym every morning in order to stay healthy.",
-   "He goes to the gym every morning so as to stay healthy."
+   "He goes to the gym every morning so as to stay healthy.",
+   "He goes to the gym every morning to keep healthy.",
+   "He goes to the gym every morning to remain healthy.",
+   "He goes to the gym every morning in order to keep healthy.",
+   "He goes to the gym every morning in order to remain healthy."
   ],
   "orders": [
    "Every morning he goes to the gym to stay healthy."
@@ -2310,7 +2334,7 @@
  },
  {
   "set": "conj3",
-  "promptId": "Apakah kamu datang ke Jakarta untuk mencari kerja?",
+  "promptId": "Apakah kamu datang ke Jakarta untuk mendapatkan pekerjaan?",
   "prompt": "Did you come to Jakarta ___ (to find / for finding) a job?",
   "hint": "tujuan + kata kerja",
   "ans": "Did you come to Jakarta to find a job?",
@@ -2331,7 +2355,11 @@
   ],
   "alt": [
    "Did you come to Jakarta in order to find a job?",
-   "Did you come to Jakarta so as to find a job?"
+   "Did you come to Jakarta so as to find a job?",
+   "Did you come to Jakarta to look for a job?",
+   "Did you come to Jakarta to search for a job?",
+   "Did you come to Jakarta to seek a job?",
+   "Did you come to Jakarta in order to look for a job?"
   ]
  },
  {
@@ -2440,7 +2468,9 @@
    ]
   ],
   "alt": [
-   "I am writing in order to tell you about my new job."
+   "I am writing in order to tell you about my new job.",
+   "I am writing to inform you about my new job.",
+   "I am writing in order to inform you about my new job."
   ]
  },
  {
@@ -2473,7 +2503,7 @@
   "set": "conj4",
   "promptId": "Saya akan meneleponmu begitu saya tiba di hotel.",
   "prompt": "I will call you ___ (as soon as / I / arrive) at the hotel.",
-  "hint": "masa depan, pakai present",
+  "hint": "begitu: langsung setelahnya; masa depan, pakai present",
   "ans": "I will call you as soon as I arrive at the hotel.",
   "why": "Setelah as soon as untuk masa depan, pakai present: I arrive.",
   "wrong": [
@@ -2491,7 +2521,9 @@
    ]
   ],
   "alt": [
-   "I will call you as soon as I have arrived at the hotel."
+   "I will call you as soon as I have arrived at the hotel.",
+   "I will call you once I arrive at the hotel.",
+   "I will call you once I have arrived at the hotel."
   ],
   "orders": [
    "As soon as I arrive at the hotel, I will call you."
@@ -2501,7 +2533,7 @@
   "set": "conj4",
   "promptId": "Ayah saya akan menjemputmu begitu dia selesai kerja.",
   "prompt": "My father will pick you up ___ (as soon as / he / finish) work.",
-  "hint": "masa depan, pakai present",
+  "hint": "begitu: langsung setelahnya; masa depan, pakai present",
   "ans": "My father will pick you up as soon as he finishes work.",
   "why": "Setelah as soon as untuk masa depan, pakai present; he → finishes.",
   "wrong": [
@@ -2519,7 +2551,9 @@
    ]
   ],
   "alt": [
-   "My father will pick you up as soon as he has finished work."
+   "My father will pick you up as soon as he has finished work.",
+   "My father will pick you up once he finishes work.",
+   "My father will pick you up once he has finished work."
   ],
   "orders": [
    "As soon as he finishes work, my father will pick you up."
@@ -2546,7 +2580,10 @@
     "Bentuk -ing tidak bisa berdiri sendiri tanpa is."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "When she arrives home, she will cook dinner.",
+   "When she comes home, she will cook dinner."
+  ],
   "orders": [
    "She will cook dinner when she gets home."
   ]
@@ -2573,7 +2610,11 @@
    ]
   ],
   "alt": [
-   "We will have lunch after the meeting has ended."
+   "We will have lunch after the meeting has ended.",
+   "We will have lunch after the meeting finishes.",
+   "We will have lunch after the meeting has finished.",
+   "We will have lunch after the meeting is over.",
+   "We will have lunch after the meeting is finished."
   ],
   "orders": [
    "After the meeting ends, we will have lunch."
@@ -2627,7 +2668,9 @@
    ]
   ],
   "alt": [
-   "You will miss the bus if you do not hurry."
+   "You will miss the bus if you do not hurry.",
+   "You will miss the bus unless you hurry up.",
+   "You will miss the bus if you do not hurry up."
   ],
   "orders": [
    "Unless you hurry, you will miss the bus."
@@ -2656,7 +2699,9 @@
   ],
   "alt": [
    "I will not go to the party if you do not come with me.",
-   "I will not go to the party unless you are coming with me."
+   "I will not go to the party unless you are coming with me.",
+   "I will not go to the party unless you go with me.",
+   "I will not go to the party if you do not go with me."
   ],
   "orders": [
    "Unless you come with me, I will not go to the party."
@@ -2692,7 +2737,7 @@
   "set": "conj4",
   "promptId": "Begitu hujan berhenti, kita akan keluar.",
   "prompt": "___ (as soon as / the rain / stop), we will go out.",
-  "hint": "masa depan, pakai present",
+  "hint": "begitu: langsung setelahnya; masa depan, pakai present",
   "ans": "As soon as the rain stops, we will go out.",
   "why": "Setelah as soon as untuk masa depan, pakai present; the rain → stops.",
   "wrong": [
@@ -2710,7 +2755,11 @@
    ]
   ],
   "alt": [
-   "As soon as the rain has stopped, we will go out."
+   "As soon as the rain has stopped, we will go out.",
+   "As soon as it stops raining, we will go out.",
+   "Once the rain stops, we will go out.",
+   "Once it stops raining, we will go out.",
+   "Once the rain has stopped, we will go out."
   ],
   "orders": [
    "We will go out as soon as the rain stops."
@@ -2765,7 +2814,9 @@
     "Am tidak dipakai bersama kata kerja dasar; cukup I see."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "I will tell him the news when I meet him tomorrow."
+  ],
   "orders": [
    "When I see him tomorrow, I will tell him the news."
   ]
@@ -2791,7 +2842,9 @@
     "Keretanya belum berangkat, jadi tidak pakai V2."
    ]
   ],
-  "alt": [],
+  "alt": [
+   "Let's buy some snacks before the train departs."
+  ],
   "orders": [
    "Before the train leaves, let's buy some snacks."
   ]
@@ -2800,7 +2853,7 @@
   "set": "conj4",
   "promptId": "Saya akan membantumu setelah makan siang.",
   "prompt": "I will help you ___ (after / I / have) lunch.",
-  "hint": "masa depan, pakai present",
+  "hint": "masa depan, pakai subjek I + present",
   "ans": "I will help you after I have lunch.",
   "why": "Setelah after untuk masa depan, pakai present: I have lunch.",
   "wrong": [
@@ -2819,7 +2872,10 @@
   ],
   "alt": [
    "I will help you after I have had lunch.",
-   "I will help you after having lunch."
+   "I will help you after having lunch.",
+   "I will help you after I eat lunch.",
+   "I will help you after I have eaten lunch.",
+   "I will help you after eating lunch."
   ],
   "orders": [
    "After I have lunch, I will help you."
