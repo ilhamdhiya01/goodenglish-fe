@@ -4,7 +4,9 @@ import { ASK_GEN, ASK_RULES, isAskAnswer } from "@/lib/helpers/ask-gen.helper";
 import { mistakeForm } from "@/lib/helpers/bank-practice.helper";
 import type { AskQ } from "@/lib/types/ask-practice.types";
 
-const all = (rule: string) => ASK_GEN.make(rule, 9999, 1, {});
+// Every question of a rule, built once: r4 has some 1,400.
+const built: Record<string, AskQ[]> = {};
+const all = (rule: string) => (built[rule] ??= ASK_GEN.make(rule, 9999, 1, {}));
 const find = (rule: string, ans: string) => {
   const q = all(rule).find((x) => x.ans === ans);
   if (!q) throw new Error("no question " + ans);
