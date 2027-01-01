@@ -79,7 +79,9 @@ const PlanOrbit = ({
   if (!l) return null;
 
   return (
-    <div className="flex flex-col">
+    // Phones: clipped at the screen's edges. A ball bouncing past one would
+    // widen the page for a moment, and the bottom nav would jump with it.
+    <div className="flex flex-col max-md:-mx-5 max-md:overflow-x-clip max-md:px-5">
       <OrbitRing
         label="Langkah hari ini"
         animateItems

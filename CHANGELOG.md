@@ -70,6 +70,7 @@ Tanda `[butuh BE]` berarti perubahan itu memakai endpoint atau data baru dari `g
 
 ### Diperbaiki
 
+- HP: menu bawah tidak lagi bergeser sesaat setiap kali Rencana dibuka.
 - Bertanya: semua soalnya diganti dengan kalimat yang ditulis tangan, jadi tidak ada lagi kalimat aneh atau arti yang tidak cocok. Kalau salah, keterangannya menyebut kata yang keliru atau kurang.
 - Latihan grammar, tahap ketik: kata dasarnya sekarang tampil, misalnya "___ (know)", jadi tidak perlu menebak kata kerjanya. Hampir 1.000 jawaban lain yang juga benar sekarang diterima, dan 73 soal dibetulkan (arti, pilihan, atau penjelasannya).
 - Ulang: kartu dari Bertanya sekarang menyebut bagian mana yang ditanyakan. Kartu Bertanya lama yang soalnya sudah diganti tidak muncul lagi di Ulang, tetapi tetap ada di Buku kesalahanku.
